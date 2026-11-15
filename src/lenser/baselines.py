@@ -1,0 +1,280 @@
+"""P3 in-distribution baselines: data -> train -> evaluate -> compare with published numbers (D-030).
+
+One config = one dataset (`kaggle_copy` or `sim`) x several models x several seeds. Each (model, seed) is a
+resumable chunk (lenser.checkpoint). For each chunk we save the best-validation weights and the validation
+and test logits (later phases need them: temperature scaling is fitted on validation logits), and record
+metrics. `compare` then checks the pre-stated tolerances against the published numbers in
+results/p3/published_baselines.json. Every number in the final results comes from this code.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import time
+from pathlib import Path
+
+import numpy as np
+
+from lenser import metrics
+from lenser.data import digest, generate_sim_split, load_folder_dataset, stratified_split
+
+# ------------------------------------------------------------------ data
+
+
+def find_kaggle_root(search_roots: list[str]) -> Path:
+    """First folder under the search roots that contains train/no and val/no (the Kaggle copy layout)."""
+    for base in search_roots:
+        base = Path(base)
+        if not base.exists():
+            continue
+        for cand in [base, *sorted(p for p in base.rglob("dataset") if p.is_dir())]:
+            if (cand / "train" / "no").is_dir() and (cand / "val" / "no").is_dir():
+                return cand
+    raise FileNotFoundError(f"Kaggle copy (dataset/train/no, dataset/val/no) not found under {search_roots}")
+
+
+def verify_manifest(root: Path, manifest: Path) -> dict:
+    """Every file listed in the manifest exists under root with the same SHA-256 (and nothing is missing)."""
+    from lenser.hashing import file_sha256
+
+    bad, n = [], 0
+    for line in manifest.read_text().splitlines():
+        if not line.strip():
+            continue
+        sha, _size, rel = line.split(None, 2)
+        p = root / rel
+        n += 1
+        if not p.exists() or file_sha256(p) != sha:
+            bad.append(rel)
+            if len(bad) > 20:
+                break
+    if bad:
+        raise RuntimeError(f"{len(bad)}+ files differ from the manifest, e.g. {bad[:5]}")
+    return {"n_files_verified": n, "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest()}
+
+
+def prepare_kaggle(cfg: dict, repo: Path, log=print) -> tuple[dict, dict]:
+    kc = cfg["kaggle_copy"]
+    root = find_kaggle_root(kc["search_roots"])
+    info = {"root": str(root)}
+    if kc.get("verify_manifest", True):
+        info.update(verify_manifest(root, repo / kc["manifest"]))
+        log(f"manifest verified: {info['n_files_verified']} files")
+    lim = kc.get("limit_per_class")
+    X, y, names = load_folder_dataset(root, "train", limit_per_class=lim)
+    tr, va = stratified_split(y, float(kc["val_fraction"]), int(kc["split_seed"]))
+    Xte, yte, names_te = load_folder_dataset(root, "val", limit_per_class=lim)  # the copy's "val" folder = our test
+    data = {"train": (X[tr], y[tr]), "val": (X[va], y[va]), "test": (Xte, yte)}
+    info.update({
+        "dataset_version": f"kaggle_lumijek_deeplense:manifest:{info.get('manifest_sha256', 'unverified')[:16]}",
+        "file_list_digest": {"train+val": digest(names), "test": digest(names_te)},
+        "counts": {k: np.bincount(v[1], minlength=3).tolist() for k, v in data.items()},
+    })
+    return data, info
+
+
+def prepare_sim(cfg: dict, log=print) -> tuple[dict, dict]:
+    from lenser.hashing import assert_disjoint
+    from lenser.registry import check_config_against_registry, load_registry
+    from lenser.sim.deeplense_like import PRESETS, SimSettings
+
+    sc = cfg["sim"]
+    reg_view = {"name": cfg["name"], "base_seed": sc["base_seed"], "splits": sc["splits"]}
+    check_config_against_registry(reg_view, load_registry())
+    settings = SimSettings.from_dict(sc.get("overrides") or {}, base=PRESETS[sc["preset"]]).to_dict()
+    data, hashes, t0 = {}, {}, time.time()
+    for split, spec in sc["splits"].items():
+        X, y, h = generate_sim_split(settings, int(sc["base_seed"]), int(spec["split_id"]),
+                                     int(spec["n_per_class"]), workers=int(sc.get("workers", 1)))
+        data[split], hashes[split] = (X, y), h
+        log(f"simulated {split}: {len(X)} images")
+    assert_disjoint(hashes)
+    d = digest([f"{k}:{x}" for k in sorted(hashes) for x in hashes[k]])
+    info = {"settings": settings, "seconds_to_generate": time.time() - t0, "image_hash_digest": d,
+            "splits_disjoint_by_content_hash": True,
+            "dataset_version": f"lenser.sim:{sc['preset']}:{cfg['name']}:{d[:16]}",
+            "counts": {k: np.bincount(v[1], minlength=3).tolist() for k, v in data.items()}}
+    return data, info
+
+
+# ------------------------------------------------------------------ one run
+
+
+def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, device, pretrained: bool = True,
+            log=print) -> dict:
+    import torch
+
+    from lenser.models import build_model, n_parameters, state_sha256
+    from lenser.train import TrainConfig, predict_logits, train_model
+
+    tc = TrainConfig(**train_cfg)
+    torch.manual_seed(seed)
+    model = build_model(model_name, pretrained=pretrained)
+    init_hash = state_sha256(model)
+    (Xtr, ytr), (Xva, yva), (Xte, yte) = data["train"], data["val"], data["test"]
+    t0 = time.time()
+    hist = train_model(model, Xtr, ytr, Xva, yva, tc, seed, device, log=log)
+    train_seconds = time.time() - t0
+    lv = predict_logits(model, Xva, hist["input_mean"], hist["input_std"], device)
+    lt = predict_logits(model, Xte, hist["input_mean"], hist["input_std"], device)
+    tag = f"{model_name}__s{seed}"
+    (out / "logits").mkdir(parents=True, exist_ok=True)
+    (out / "models").mkdir(parents=True, exist_ok=True)
+    logits_path, model_path = out / "logits" / f"{tag}.npz", out / "models" / f"{tag}.pt"
+    np.savez_compressed(logits_path, val_logits=lv, val_labels=yva, test_logits=lt, test_labels=yte)
+    torch.save({"state_dict": model.state_dict(), "model_name": model_name, "input_mean": hist["input_mean"],
+                "input_std": hist["input_std"]}, model_path)
+    from lenser.hashing import file_sha256
+
+    return {
+        "model": model_name, "seed": seed, "train_config": tc.to_dict(), "pretrained": bool(pretrained and model_name == "vit_tiny"),
+        "n_parameters": n_parameters(model), "init_state_sha256": init_hash, "final_state_sha256": state_sha256(model),
+        "best_epoch": hist["best_epoch"], "history": hist["history"], "train_seconds": train_seconds,
+        "input_mean": hist["input_mean"], "input_std": hist["input_std"],
+        "val": metrics.summary(metrics.softmax(lv), yva), "test": metrics.summary(metrics.softmax(lt), yte),
+        "files": {"logits": {"path": f"logits/{tag}.npz", "sha256": file_sha256(logits_path)},
+                  "model": {"path": f"models/{tag}.pt", "sha256": file_sha256(model_path)}},
+    }
+
+
+# ------------------------------------------------------------------ aggregate and compare
+
+
+def aggregate(chunks: list[dict]) -> dict:
+    out: dict[str, dict] = {}
+    for c in chunks:
+        out.setdefault(c["model"], {"seeds": [], "test_accuracy": [], "test_macro_auc": [], "test_nll": [],
+                                    "test_ece_15": []})
+        a = out[c["model"]]
+        a["seeds"].append(c["seed"])
+        a["test_accuracy"].append(c["test"]["accuracy"])
+        a["test_macro_auc"].append(c["test"]["macro_auc"])
+        a["test_nll"].append(c["test"]["nll"])
+        a["test_ece_15"].append(c["test"]["ece_15_equal_width"])
+    for a in out.values():
+        for k in ("test_accuracy", "test_macro_auc", "test_nll", "test_ece_15"):
+            v = np.asarray(a[k], dtype=float)
+            a[k + "_mean"] = float(v.mean())
+            a[k + "_sd"] = float(v.std(ddof=1)) if len(v) > 1 else 0.0
+    return out
+
+
+def compare(comparisons: list[dict], agg: dict, published: dict) -> list[dict]:
+    """Apply each pre-stated tolerance. Accuracy in percent points; AUC absolute."""
+    res = []
+    for c in comparisons:
+        ours = agg.get(c["ours_model"])
+        if ours is None:
+            res.append({"id": c["id"], "status": "NOT RUN"})
+            continue
+        acc_pp = 100.0 * ours["test_accuracy_mean"]
+        row = {"id": c["id"], "ours_model": c["ours_model"], "ours_accuracy_percent_mean": acc_pp,
+               "ours_macro_auc_mean": ours["test_macro_auc_mean"], "n_seeds": len(ours["seeds"])}
+        p = c["published"]
+        if p["kind"] == "domain_adaptation":
+            ref = [r for r in published["domain_adaptation"] if r["model"] == p["model"] and r["tested_on"] == p["tested_on"]]
+            if len(ref) != 1:
+                raise ValueError(f"{c['id']}: expected one published row, found {len(ref)}")
+            ref = ref[0]
+            d_acc, d_auc = acc_pp - ref["accuracy_percent"], ours["test_macro_auc_mean"] - ref["auroc"]
+            ok = abs(d_acc) <= c["tolerance"]["accuracy_pp"] and abs(d_auc) <= c["tolerance"]["auc"]
+            row.update({"published_accuracy_percent": ref["accuracy_percent"], "published_auroc": ref["auroc"],
+                        "published_source_line": ref["source_line"], "delta_accuracy_pp": d_acc, "delta_auc": d_auc})
+        elif p["kind"] == "accuracy_range":
+            s = published["transformers_accuracy_summary"][p["dataset"]]
+            lo, hi = s["min"] - c["tolerance"]["accuracy_pp_outside_range"], s["max"] + c["tolerance"]["accuracy_pp_outside_range"]
+            ok = lo <= acc_pp <= hi
+            row.update({"published_range_percent": [s["min"], s["max"]], "published_n_models": s["n"],
+                        "allowed_range_percent": [lo, hi]})
+        else:
+            raise ValueError(f"unknown comparison kind {p['kind']!r}")
+        row["status"] = "WITHIN TOLERANCE" if ok else "OUTSIDE TOLERANCE (must be explained)"
+        res.append(row)
+    return res
+
+
+# ------------------------------------------------------------------ the whole job
+
+
+def _restore(source: Path, out: Path, stamp: dict, log=print) -> None:
+    """Copy finished chunks (same stamp) and their logits/model files from a previous run's output."""
+    import shutil
+
+    from lenser.checkpoint import read_stamp
+
+    for prev in sorted(source.rglob("checkpoints/*.json")):
+        target = out / "checkpoints" / prev.name
+        if target.exists() or read_stamp(prev) != stamp:
+            continue
+        run_dir = prev.parent.parent
+        tag = prev.stem
+        for sub, ext in (("logits", ".npz"), ("models", ".pt")):
+            src = run_dir / sub / f"{tag}{ext}"
+            if not src.exists():
+                break
+        else:
+            for sub, ext in (("logits", ".npz"), ("models", ".pt")):
+                (out / sub).mkdir(parents=True, exist_ok=True)
+                shutil.copy2(run_dir / sub / f"{tag}{ext}", out / sub / f"{tag}{ext}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(prev, target)
+            log(f"restored chunk {tag}")
+
+
+def run_job(config_path: str, repo: Path, out: Path, entry_point: Path, restore_from: Path | None = None,
+            allow_dirty: bool = False, device: str = "auto", log=print) -> Path | None:
+    import platform
+
+    import yaml
+
+    from lenser import provenance
+    from lenser.checkpoint import ChunkCheckpoint, make_stamp
+    from lenser.results_io import read_results, write_results
+    from lenser.train import pick_device
+
+    t_start = time.monotonic()
+    cfg = yaml.safe_load((repo / config_path).read_text())
+    out.mkdir(parents=True, exist_ok=True)
+    if cfg["dataset"] == "kaggle_copy":
+        cfg_k = dict(cfg)
+        cfg_k["kaggle_copy"] = dict(cfg["kaggle_copy"])
+        cfg_k["kaggle_copy"]["search_roots"] = [r if Path(r).is_absolute() else str(repo / r)
+                                                for r in cfg["kaggle_copy"]["search_roots"]]
+        data, info = prepare_kaggle(cfg_k, repo, log=log)
+    elif cfg["dataset"] == "sim":
+        data, info = prepare_sim(cfg, log=log)
+    else:
+        raise ValueError(f"unknown dataset {cfg['dataset']!r}")
+    stamp = make_stamp(config_sha256=provenance.config_sha256(cfg), seed=int(cfg["seeds"][0]),
+                       git_commit=provenance.git_commit(repo), worktree=provenance.worktree_fingerprint(repo),
+                       dataset_version=info["dataset_version"])
+    ckpt = ChunkCheckpoint(out / "checkpoints", stamp)
+    if restore_from is not None and restore_from.exists():
+        _restore(restore_from, out, stamp, log=log)
+    dev = pick_device(device)
+    ids = [f"{m}__s{s}" for m in cfg["models"] for s in cfg["seeds"]]
+    for cid in ckpt.pending(ids):
+        if time.monotonic() - t_start > float(cfg.get("max_seconds", 11 * 3600)):
+            log("time budget reached; re-run with the previous output attached to resume")
+            return None
+        model_name, seed = cid.split("__s")
+        log(f"--- {cfg['name']}: {cid} on {dev}")
+        payload = run_one(model_name, int(seed), data, cfg["train"][model_name], out, dev,
+                          pretrained=bool(cfg.get("pretrained", True)), log=log)
+        ckpt.save(cid, payload)
+    chunks = [ckpt.load(c) for c in ids]
+    agg = aggregate(chunks)
+    published = read_results(repo / "results/p3/published_baselines.json")["results"]
+    device_info = {"type": dev.type, "platform": platform.platform()}
+    if dev.type == "cuda":
+        import torch
+
+        device_info["name"] = torch.cuda.get_device_name(0)
+    results = {"data": info, "device": device_info, "chunks": chunks, "aggregate": agg,
+               "comparisons": compare(cfg.get("comparisons", []), agg, published)}
+    prov = provenance.collect(seed=int(cfg["seeds"][0]), config=cfg, dataset_version=info["dataset_version"],
+                              entry_point=entry_point, repo_root=repo,
+                              packages=(*provenance.DEFAULT_PACKAGES, "torchvision", "timm", "astropy"))
+    path = write_results(out / "results.json", results=results, provenance=prov, allow_dirty=allow_dirty)
+    log(f"wrote {path}")
+    return path

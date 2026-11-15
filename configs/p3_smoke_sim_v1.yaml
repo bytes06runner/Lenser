@@ -1,0 +1,20 @@
+# P3 smoke test on simulated data (parallel generation, training end to end), NOT a result. Never edit after its committed run.
+name: p3_smoke_sim_v1
+dataset: sim
+sim:
+  preset: deeplensesim_model_I
+  overrides: {}
+  base_seed: 20261117
+  splits:
+    train: {split_id: 0, n_per_class: 200}
+    val:   {split_id: 1, n_per_class: 50}
+    test:  {split_id: 2, n_per_class: 50}
+  workers: 4
+models: [resnet18, vit_tiny]
+seeds: [0]
+pretrained: true
+train:
+  resnet18: {epochs: 2, batch_size: 64, lr: 1.0e-3, weight_decay: 0.05, warmup_epochs: 1, augment: true, amp: true}
+  vit_tiny: {epochs: 2, batch_size: 64, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 1, augment: true, amp: true}
+comparisons: []
+max_seconds: 3600

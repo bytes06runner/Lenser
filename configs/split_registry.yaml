@@ -7,3 +7,9 @@
 entries:
   - {base_seed: 20261115, split_id: 0, dataset: timing_v1, split: train, role: sanity}
   - {base_seed: 20261115, split_id: 1, dataset: timing_v1, split: val, role: sanity}
+  - {base_seed: 20261116, split_id: 0, dataset: p3_baselines_sim_v1, split: train, role: train}
+  - {base_seed: 20261116, split_id: 1, dataset: p3_baselines_sim_v1, split: val, role: val}
+  - {base_seed: 20261116, split_id: 2, dataset: p3_baselines_sim_v1, split: test, role: test}
+  - {base_seed: 20261117, split_id: 0, dataset: p3_smoke_sim_v1, split: train, role: sanity}
+  - {base_seed: 20261117, split_id: 1, dataset: p3_smoke_sim_v1, split: val, role: sanity}
+  - {base_seed: 20261117, split_id: 2, dataset: p3_smoke_sim_v1, split: test, role: sanity}

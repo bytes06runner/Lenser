@@ -1,0 +1,22 @@
+# P3 smoke test (paths, GPU, data, end-to-end), NOT a result. Never edit after its committed run.
+name: p3_smoke_kaggle_v1
+dataset: kaggle_copy
+kaggle_copy:
+  search_roots: ["/kaggle/input", "data/raw/kaggle_lumijek_deeplense/extracted"]
+  manifest: data/manifests/kaggle_lumijek_deeplense.sha256
+  verify_manifest: true
+  val_fraction: 0.1
+  split_seed: 0
+  limit_per_class: 300
+models: [resnet18, vit_tiny]
+seeds: [0]
+pretrained: true
+train:
+  resnet18: {epochs: 2, batch_size: 64, lr: 1.0e-3, weight_decay: 0.05, warmup_epochs: 1, augment: true, amp: true}
+  vit_tiny: {epochs: 2, batch_size: 64, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 1, augment: true, amp: true}
+comparisons:
+  - id: smoke_kaggle_resnet18_vs_upstream_da_resnet18
+    ours_model: resnet18
+    published: {kind: domain_adaptation, model: ResNet-18, tested_on: source}
+    tolerance: {accuracy_pp: 2.0, auc: 0.01}
+max_seconds: 3600

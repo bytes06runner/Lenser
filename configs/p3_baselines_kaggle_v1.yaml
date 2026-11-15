@@ -1,0 +1,26 @@
+# P3 baselines on the Kaggle copy of the GSoC Common Test I data (D-030). Never edit after its committed run.
+# Split: the copy's train folder -> 90% train / 10% val (stratified, split_seed); its val folder -> our test.
+# Comparison target and tolerance are fixed here BEFORE training (gate of P3).
+name: p3_baselines_kaggle_v1
+dataset: kaggle_copy
+kaggle_copy:
+  search_roots: ["/kaggle/input", "data/raw/kaggle_lumijek_deeplense/extracted"]
+  manifest: data/manifests/kaggle_lumijek_deeplense.sha256
+  verify_manifest: true
+  val_fraction: 0.1
+  split_seed: 0
+  limit_per_class: null
+models: [resnet18, vit_tiny]
+seeds: [0, 1, 2]
+pretrained: true
+train:
+  resnet18: {epochs: 30, batch_size: 128, lr: 1.0e-3, weight_decay: 0.05, warmup_epochs: 1, augment: true, amp: true}
+  vit_tiny: {epochs: 20, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, augment: true, amp: true}
+comparisons:
+  # The copy matches the size and classes of the source set ("Model A", 10,000 / 2,500 per class) of the
+  # upstream domain-adaptation project, which reports a ResNet-18 trained and tested on it.
+  - id: kaggle_resnet18_vs_upstream_da_resnet18
+    ours_model: resnet18
+    published: {kind: domain_adaptation, model: ResNet-18, tested_on: source}
+    tolerance: {accuracy_pp: 2.0, auc: 0.01}
+max_seconds: 39600
