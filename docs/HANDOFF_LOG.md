@@ -26,3 +26,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Downloaded and inventoried the Kaggle copy `lumijek/deeplense`: 37,500 files, per-file SHA-256 manifest committed, no duplicates across splits.
 - P2 audit (3 FAILs fixed, D-026) and focused re-check (18/19 PASS; registry defects fixed, D-027).
 - Waiting for Srijeet: P2 gate reading, D-019, Kaggle token, second-mirror sample download.
+
+## 2026-11-15 16:18 IST | Account B | Phase P2 | 1e457bc
+- Srijeet closed P2 under the amended gate reading (D-028): simulator checksums + Kaggle-copy manifest + official Model I-IV documented unavailable.
+- Waiting for Srijeet: P3 approval, D-019, Kaggle `GITHUB_TOKEN` secret, second-mirror sample download.

@@ -191,3 +191,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
   - D8: the guards and the `n_sub_poisson` pairing caveat are explained in `docs/learning/P2_simulator_walkthrough.md`.
 - **Not re-audited:** these fixes came after the re-check. Tests cover them, and the P4 audit must cover the registry again before any test set is sealed.
 - **Srijeet's explanation:** _to fill_
+
+### D-028 | 2026-11-15 | P2 | P2 closed under the amended gate reading
+- **Decision (Srijeet, chat, 2026-11-15: "Yes, close P2"):** the P2 gate is met by (a) the simulator data inventory: committed configs plus generator results with file SHA-256s, an image-hash digest and the split-disjointness check (`results/p2/generate_timing_v1.json`; every later generation run adds its own); (b) the Kaggle-copy manifest (`data/manifests/kaggle_lumijek_deeplense.sha256`, `results/p2/inventory_kaggle_lumijek_deeplense.json`); (c) official Model I-IV documented as unavailable (`docs/generated/P2_evidence.md` E1, data cards). This supersedes the original wording *dataset inventory complete and checksummed* for P2 only. It resolves audit F1 and the gate questions of D-021 and D-024.
+- **Still open:** D-019 (whether the earlier instruction was P1 approval); the "Srijeet's explanation" fields.
+- **Consequence:** P3 must commit and register its training/validation generation config (`configs/split_registry.yaml`) before training, and its results carry the generator checksums.
+- **Srijeet's explanation:** _to fill_

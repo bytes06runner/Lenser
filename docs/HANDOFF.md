@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-15 16:17 IST | Account: B | Phase: P2 (deliverables done and audited; gate reading awaits Srijeet) | Last commit: d6f6347 (handoff commit follows)
+Updated: 2026-11-15 16:18 IST | Account: B | Phase: P2 CLOSED (D-028); awaiting Srijeet's approval to start P3 | Last commit: 1e457bc (closure commit follows)
 
 ## Done this session
 - Morning: research pass, `docs/research/P2_findings.md`, source check (`results/p2/source_check.json`), evidence page `docs/generated/P2_evidence.md`, notebook, maths primer (see previous log entry).
@@ -11,15 +11,15 @@ Updated: 2026-11-15 16:17 IST | Account: B | Phase: P2 (deliverables done and au
 - Docs: data cards (simulator, Kaggle copy, Model I-IV), claims C007-C010, D-019..D-027, `docs/learning/P2_simulator_walkthrough.md`, P2 glossary terms.
 
 ## In progress (exact files/functions, what is half-finished)
-- Nothing half-written. P2 closes when Srijeet confirms the gate reading (D-024 / audit F1).
+- Nothing half-written. P2 closed by Srijeet under the amended gate reading (D-028). P3 not started (needs approval).
 
 ## Next 3 steps (concrete commands)
-1. Srijeet: read `docs/audits/P2_audit.md` (verdict), `docs/learning/P2_explained.md`, `docs/learning/P2_simulator_walkthrough.md`; decide the P2 gate reading and confirm D-019; fill the "Srijeet's explanation" fields you can.
+1. Srijeet: approve P3 (or not); read `docs/learning/P2_explained.md` and `docs/learning/P2_simulator_walkthrough.md`; confirm D-019; fill the "Srijeet's explanation" fields you can.
 2. On P3 approval: register the P3 training/val splits in `configs/split_registry.yaml`, write `configs/p3_*` (generation inside the Kaggle job, ResNet-18 + small ViT), and estimate GPU hours before any run (rule 9). Kaggle needs the `GITHUB_TOKEN` secret (open question 3).
 3. P3 comparison on the Kaggle copy: train/evaluate on `data/raw/kaggle_lumijek_deeplense/extracted/dataset` (re-download with the command in `configs/p2_inventory_kaggle_lumijek.yaml` on a new machine, and check against the manifest).
 
 ## Open questions for Srijeet
-1. P2 gate: accept *simulator config + generator checksums + Kaggle-copy manifest + Model I-III documented unavailable*? Or require the P3 training-set config and checksums first?
+1. Approve P3 (ResNet-18 + small ViT baselines; GPU-hour estimate first)?
 2. D-019: was the 2026-11-15 chat instruction your approval of P1?
 3. Kaggle `GITHUB_TOKEN` secret (read-only fine-grained token) for jobs on the private repo?
 4. OK to download a few files (about 1 MB) from the second mirror `dmitriizagorulia/gsoc-deeplense-common` to compare with our manifest?
