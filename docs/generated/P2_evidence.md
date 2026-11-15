@@ -77,3 +77,20 @@ Hand-picked Model IV source galaxies (`arr` list in Model_IV/sim_cdm.py): **47**
 |---|---|---|---|---|
 | -0.9 (code) | 2.79e+08 | 1.51e+09 | 0.613 | 0.343 |
 | -1.9 (docstring) | 2.16e+06 | 1.37e+07 | 0.0158 | 0.00183 |
+
+## 6. Simulator timing and sanity run (`lenser.sim`)
+
+Source: `results/p2/generate_timing_v1.json` | commit `73f716bfef` | dirty: False | preset `deeplensesim_model_I` | base seed 20261115
+
+- Images: **180**, shape [150, 150], float32; splits disjoint by content hash: **True**.
+- Time: **8.2 ms per image** on the machine that ran it (single process).
+- Extrapolated: 105000 images ~ **0.24 CPU-hours** (single core).
+
+| Split/class | n | min | mean | max |
+|---|---|---|---|---|
+| train/axion | 40 | 0 | 19.5 | 750 |
+| train/cdm | 40 | 0 | 20.6 | 760 |
+| train/no_sub | 40 | 0 | 18 | 741 |
+| val/axion | 20 | 0 | 17.3 | 776 |
+| val/cdm | 20 | 0 | 19.2 | 754 |
+| val/no_sub | 20 | 0 | 17.5 | 718 |

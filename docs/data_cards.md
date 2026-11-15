@@ -71,3 +71,14 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 ### ML4SCI/DeepLense (code)
 - Source: https://github.com/ML4SCI/DeepLense at `0f17e80` (latest on 2026-11-15).
 - License: **none detected** (E3). Default copyright applies: read, run and cite only; **no code copied into this repository**.
+
+### lenser.sim DeepLense-like simulations (our own data; primary, D-024)
+- Source: `src/lenser/sim/deeplense_like.py` + a committed generation config (`configs/p2_generate_*.yaml`) run by `scripts/p2_generate.py`.
+- Version: the git commit and package versions in each generator results file (`results/p2/generate_*.json`); dataset version string `lenser.sim:<preset>:<name>:<image-hash digest>`.
+- License: ours (MIT, repository licence). Recipe derived from DeepLenseSim (MIT): attribute DeepLenseSim and its papers.
+- Files / checksums: every file's SHA-256 in the generator results file; generated images are gitignored (`data/generated/`).
+- Classes: `no_sub`, `cdm`, `axion` (DeepLenseSim's three Model I classes).
+- Image shape, dtype: `num_pix` × `num_pix` float32 counts (150 × 150 for the Model I presets).
+- Split used here and seeds: each split has its own `split_id`; image seed = `SeedSequence(base_seed, (split_id, class_id, index))`. Disjointness is guaranteed by construction and checked by content hash in every run.
+- Runs so far: `timing_v1` (E6): a small sanity and timing run, not a training set.
+- Known issues: point-mass subhalos only; Model II/III (Euclid/HST-like) presets not written yet; pixel values do not match DeepLenseSim's files bit for bit (different lenstronomy version, different random numbers).

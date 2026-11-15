@@ -145,3 +145,16 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Decision:** `notebooks/P2_lenstronomy_tour.ipynb` is committed *with outputs* so it can be read without running it. Its printed numbers are illustrations, not results: none may be copied into docs or the paper (rule 1). It is seeded and re-executable (`nbclient`).
 - **Why:** the brief asks for a notebook of about 10 images changing one setting at a time. Saved outputs make the GitHub view useful.
 - **Srijeet's explanation:** _to fill_
+
+### D-024 | 2026-11-15 | P2 | Data strategy chosen: own seeded simulator + one Kaggle copy (resolves D-021)
+- **Decision (Srijeet, 2026-11-15, chat: "Simulator + Kaggle copy"):** primary data come from `lenser.sim.deeplense_like` (a seeded re-implementation of DeepLenseSim Model I with every setting and quirk as a switch); one third-party Kaggle mirror of the GSoC Common Test I data (`lumijek/deeplense`) is downloaded once, inventoried and used only to compare P3 with published numbers. EMAIL-002 stays a draft until Srijeet decides.
+- **Simulator design:** per-image `SeedSequence(base_seed, (split_id, class_id, index))` (disjoint splits by construction, rule 4); one child stream per ingredient so switching a factor gives *paired* images; DeepLenseSim defaults checked by tests; presets `deeplensesim_model_I` (quirks kept) and `model_I_corrected` (textbook Einstein radius, single noise draw, Poisson subhalo count). Explained in `docs/learning/P2_simulator_walkthrough.md`.
+- **Why the mirror `lumijek/deeplense`:** the oldest of the same-size uploads found (Feb 2024), with the folder layout of the Common Test I data; no mirror states a licence or provenance, so the choice is otherwise arbitrary and is recorded.
+- **Cost:** timing run (`docs/generated/P2_evidence.md` E6) puts a Model-I-sized set at a fraction of a CPU-hour, but its float32 size is several GB; full sets will be generated inside the Kaggle job that uses them (P3), from a committed config, rather than stored or uploaded.
+- **Proposed P2 gate reading:** simulator data = committed config + generator results (file hashes, image-hash digest, disjointness check); Kaggle copy = per-file SHA-256 manifest. Official Model I-III = documented unavailable. Still for Srijeet to confirm.
+- **Srijeet's explanation:** _to fill_
+
+### D-025 | 2026-11-15 | P2 | Handling third-party data safely
+- **Decision:** downloaded archives live in `data/raw/<name>/` (gitignored) and are extracted into their own `extracted/` folder; `scripts/p2_inventory.py` runs with `python -I` and loads arrays with `allow_pickle=False` (a pickled `.npy` can execute code when loaded; such files are refused and listed). The per-file SHA-256 list is committed under `data/manifests/` so any later copy can be compared file by file.
+- **Why:** rule 11 (record what we use) and basic safety for files whose origin we cannot verify.
+- **Srijeet's explanation:** _to fill_

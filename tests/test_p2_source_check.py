@@ -109,3 +109,17 @@ def test_p2_report_rejects_unexplained_patterns(monkeypatch):
     doc["results"]["deeplensesim"]["patterns"]["new_unexplained"] = {"file": "x", "regex": "y", "found": False, "lines": []}
     with pytest.raises(rp2.ReportError):
         rp2.render(doc)
+
+
+def test_p2_report_inventory_section_renders():
+    doc = {"provenance": {"git_commit": "a" * 40, "git_dirty": False},
+           "results": {"source": {"kaggle_ref": "x/y", "kaggle_licence_field": "unknown"},
+                       "archive": {"path": "d.zip", "bytes": 10, "sha256": "f" * 64},
+                       "manifest": {"path": "data/manifests/m.sha256", "n_lines": 2, "sha256": "e" * 64},
+                       "n_files": 2, "total_bytes": 20, "n_refused_pickle": 0,
+                       "shapes": {"(4, 4)": 2}, "dtypes": {"float64": 2},
+                       "duplicates_within_split": {"train": 0}, "duplicates_across_splits": {},
+                       "counts": {"train/no": 2}, "value_range": {"train/no": {"min": 0.0, "max": 1.0}},
+                       "corner_std": {"train/no": {"n": 2, "median": 0.1, "fraction_exactly_zero": 0.0}}}}
+    text = "\n".join(rp2.render_inventory(doc))
+    assert "x/y" in text and "| train/no | 2 |" in text and "none" in text

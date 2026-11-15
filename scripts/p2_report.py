@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build the P2 evidence page from committed results (hard rule 1).
 
-Input:  results/p2/source_check.json  (scripts/p2_source_check.py, configs/p2_source_check.yaml)
+Inputs: results/p2/source_check.json  (scripts/p2_source_check.py, configs/p2_source_check.yaml)
+        results/p2/generate_timing_v1.json  (scripts/p2_generate.py; optional section E6)
+        results/p2/inventory_kaggle_lumijek_deeplense.json  (scripts/p2_inventory.py; optional section E7)
 Output: docs/generated/P2_evidence.md  every number quoted by docs/research/P2_findings.md and
                                        docs/data_cards.md lives here (do not edit by hand)
 
@@ -18,6 +20,8 @@ from pathlib import Path
 from lenser.results_io import read_results
 
 SOURCE = Path("results/p2/source_check.json")
+TIMING = Path("results/p2/generate_timing_v1.json")
+INVENTORY = Path("results/p2/inventory_kaggle_lumijek_deeplense.json")
 OUT = Path("docs/generated/P2_evidence.md")
 
 # Plain-word meaning of each code pattern (the regexes are in the config).
@@ -50,7 +54,53 @@ def _fmt(x, spec=".3g"):
     return "n/a" if x is None else format(x, spec)
 
 
-def render(doc: dict) -> str:
+def render_timing(doc: dict) -> list[str]:
+    prov, r = doc["provenance"], doc["results"]
+    L = ["## 6. Simulator timing and sanity run (`lenser.sim`)", "",
+         f"Source: `{TIMING.as_posix()}` | commit `{prov['git_commit'][:10]}` | dirty: {prov['git_dirty']} | "
+         f"preset `{prov['config']['preset']}` | base seed {prov['seed']}", "",
+         f"- Images: **{r['n_images']}**, shape {r['image_shape']}, {r['dtype']}; "
+         f"splits disjoint by content hash: **{r['splits_disjoint_by_content_hash']}**.",
+         f"- Time: **{r['seconds_per_image'] * 1000:.1f} ms per image** on the machine that ran it "
+         f"(single process).", ]
+    if "estimate" in r:
+        e = r["estimate"]
+        L.append(f"- Extrapolated: {e['n_images']} images ~ **{e['cpu_hours_single_core']:.2f} CPU-hours** (single core).")
+    L += ["", "| Split/class | n | min | mean | max |", "|---|---|---|---|---|"]
+    for k, v in r["pixel_stats"].items():
+        L.append(f"| {k} | {v['n']} | {_fmt(v['min'])} | {_fmt(v['mean'])} | {_fmt(v['max'])} |")
+    L.append("")
+    return L
+
+
+def render_inventory(doc: dict) -> list[str]:
+    prov, r = doc["provenance"], doc["results"]
+    src = r.get("source", {})
+    L = ["## 7. Inventory of the Kaggle mirror (third-party copy, provenance unverified)", "",
+         f"Source: `{INVENTORY.as_posix()}` | commit `{prov['git_commit'][:10]}` | dirty: {prov['git_dirty']} | "
+         f"Kaggle `{src.get('kaggle_ref', '?')}` (licence field: {src.get('kaggle_licence_field', '?')})", ""]
+    if "archive" in r:
+        a = r["archive"]
+        L.append(f"- Archive `{a['path']}`: {a['bytes']} bytes, SHA-256 `{a['sha256']}`.")
+    m = r["manifest"]
+    L += [f"- Files: **{r['n_files']}** `.npy` ({r['total_bytes']} bytes); refused because they need pickle: "
+          f"**{r['n_refused_pickle']}**.",
+          f"- Per-file SHA-256 list: `{m['path']}` ({m['n_lines']} lines, SHA-256 `{m['sha256']}`).",
+          f"- Shapes: {', '.join(f'{k} x{v}' for k, v in r['shapes'].items())}; dtypes: "
+          f"{', '.join(f'{k} x{v}' for k, v in r['dtypes'].items())}.",
+          f"- Duplicate images within a split: {r['duplicates_within_split']}; across splits: "
+          f"{r['duplicates_across_splits'] or 'none'}.", "",
+          "| Split/class | Images | Min value | Max value | Corner std: median | Corner std: fraction exactly 0 |",
+          "|---|---|---|---|---|---|"]
+    for k, n in r["counts"].items():
+        vr, cs = r["value_range"].get(k, {}), r["corner_std"].get(k, {})
+        L.append(f"| {k} | {n} | {_fmt(vr.get('min'))} | {_fmt(vr.get('max'))} | {_fmt(cs.get('median'))} | "
+                 f"{_fmt(cs.get('fraction_exactly_zero'))} |")
+    L.append("")
+    return L
+
+
+def render(doc: dict, timing: dict | None = None, inventory: dict | None = None) -> str:
     prov, r = doc["provenance"], doc["results"]
     unknown = set(r["deeplensesim"]["patterns"]) - set(PATTERN_MEANING)
     if unknown:
@@ -108,14 +158,22 @@ def render(doc: dict) -> str:
         L.append(f"| {s['beta']} ({label.replace('slope_', '')}) | {_fmt(s['median_msun'])} | {_fmt(s['mean_msun'])} | "
                  + " | ".join(_fmt(s['fraction_above'][t]) for t in thresholds) + " |")
     L.append("")
+    if timing is not None:
+        L += render_timing(timing)
+    if inventory is not None:
+        L += render_inventory(inventory)
     return "\n".join(L)
+
+
+def _optional(path: Path) -> dict | None:
+    return read_results(path) if path.exists() else None
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    text = render(read_results(SOURCE))
+    text = render(read_results(SOURCE), _optional(TIMING), _optional(INVENTORY))
     if args.check:
         ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text
         print("p2_report: up to date" if ok else "p2_report: docs/generated/P2_evidence.md is stale; run scripts/p2_report.py")
