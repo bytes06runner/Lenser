@@ -20,3 +20,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - All official DeepLense Model I-III links dead; DeepLenseSim code differs from its READMEs (no noise in Models II/III, fixed lens shape and subhalo count, slope, Einstein-radius distances, Model IV source leakage); hypotheses H1-H4 for P4.
 - Added source-check script/results, generated P2 evidence page, `sim` extra, 11-image lenstronomy notebook, maths primer, data cards, D-019..D-023, EMAIL-002/ISSUE-001 drafts.
 - Waiting for Srijeet: D-021 data strategy (own simulator / Kaggle mirror / email), P2 gate amendment.
+
+## 2026-11-15 16:17 IST | Account B | Phase P2 | d6f6347
+- Srijeet chose own simulator + one Kaggle copy (D-024). Built the seeded `lenser.sim.deeplense_like` simulator, generator, split registry and timing run.
+- Downloaded and inventoried the Kaggle copy `lumijek/deeplense`: 37,500 files, per-file SHA-256 manifest committed, no duplicates across splits.
+- P2 audit (3 FAILs fixed, D-026) and focused re-check (18/19 PASS; registry defects fixed, D-027).
+- Waiting for Srijeet: P2 gate reading, D-019, Kaggle token, second-mirror sample download.
