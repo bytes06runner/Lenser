@@ -14,7 +14,7 @@ Searches are dated: arXiv changes daily, so the file records when it was run.
 The script waits 3 s between requests, as the arXiv API terms ask.
 
 Usage:
-  python scripts/lit_search.py configs/p1_lit_search_v2.yaml results/p1/lit_search_v2.json
+  python scripts/lit_search.py configs/p1_lit_search_v3.yaml results/p1/lit_search_v3.json
   python scripts/lit_search.py CONFIG OUT --allow-dirty     # trial run, cannot reach docs
 """
 

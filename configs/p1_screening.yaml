@@ -22,6 +22,10 @@
 # 1708.08843, 2403.13881, 2308.09739, 2310.10714. Search results now come from
 # results/p1/lit_search_v2.json (same queries as v1).
 #
+# AMENDMENT 3 2026-11-15 (P3 methods review, D-033): 15 method papers added through
+# configs/p1_lit_search_v3.yaml (known_ids) and screened as "method". Results now come from
+# results/p1/lit_search_v3.json (same queries as v1/v2).
+#
 # Non-arXiv sources (ML4PS PDFs, deeplense.org manuscripts, upstream repo) are covered by
 # configs/p1_fulltext_scan.yaml and configs/p1_upstream_scan.yaml.
 
@@ -81,3 +85,18 @@ papers:
   "2012.07421": {category: method, why: "WILDS distribution-shift benchmark"}
   "2401.12708": {category: method, why: "benchmarks for selective classification"}
   "2505.15008": {category: method, why: "selective classification incl. covariate shift"}
+  "1805.08206": {category: method, why: "AURC and excess AURC for selective prediction (P3 review)"}
+  "2407.01032": {category: method, why: "AUGRC; shows AURC over-weights high-confidence failures (P3 review)"}
+  "2309.12236": {category: method, why: "smooth ECE: binning-free calibration error (P3 review)"}
+  "1910.12656": {category: method, why: "class-wise ECE; Dirichlet calibration (P3 review)"}
+  "2012.08668": {category: method, why: "bias of binned calibration estimators; equal-mass bins (P3 review)"}
+  "2007.08792": {category: method, why: "ensembles of calibrated members are under-confident; scale after pooling (P3 review)"}
+  "2002.06470": {category: method, why: "compare uncertainty after temperature scaling; pitfalls (P3 review)"}
+  "1901.09960": {category: method, why: "pre-training improves robustness and calibration (P3 review)"}
+  "1708.07120": {category: method, why: "one-cycle learning-rate schedule (P3 review)"}
+  "1711.05101": {category: method, why: "AdamW, decoupled weight decay (P3 review)"}
+  "2211.15259": {category: method, why: "failure-detection evaluation practice (P3 review)"}
+  "2103.03098": {category: method, why: "sources of variance in benchmarks: seeds and data sampling (P3 review)"}
+  "2007.01434": {category: method, why: "model selection must not use target-domain data (P3 review)"}
+  "1512.03385": {category: method, why: "ResNet architecture (P3 review)"}
+  "2010.11929": {category: method, why: "Vision Transformer architecture (P3 review)"}
