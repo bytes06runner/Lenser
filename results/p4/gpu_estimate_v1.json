@@ -1,0 +1,83 @@
+{
+  "provenance": {
+    "config": {
+      "plan": {
+        "models": [
+          {
+            "epochs": 50,
+            "name": "resnet18_scratch",
+            "reference": "sim",
+            "reference_model": "resnet18"
+          },
+          {
+            "epochs": 50,
+            "name": "resnet18_pt",
+            "reference": "kaggle_v2",
+            "reference_model": "resnet18_pt"
+          },
+          {
+            "epochs": 50,
+            "name": "vit_tiny",
+            "reference": "sim",
+            "reference_model": "vit_tiny"
+          }
+        ],
+        "overhead_seconds_per_run": 120,
+        "seeds": 5,
+        "train_images": 90000
+      },
+      "references": {
+        "kaggle_v2": "results/kaggle/p3_baselines_kaggle_v2/20261116-0312_e98efc9/p3_baselines_kaggle_v2/results.json",
+        "sim": "results/kaggle/p3_baselines_sim/20261116-0235_18ba9ca/p3_baselines_sim_v1/results.json"
+      }
+    },
+    "config_sha256": "be6821711d8f6367a79c7b14506c96a7c7f3c65579916a3625b354fe7cbd53cd",
+    "created_utc": "2026-11-15T22:09:17+00:00",
+    "dataset_version": "estimate",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_gpu_estimate.py",
+      "sha256": "69d91fde601312456c05427e317bf35aa299f5582085d285809830389e393d7b",
+      "tracked": true
+    },
+    "git_commit": "b66ead4d72ae83b5dfd94f8c07932f5776a258e9",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.3",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "models": {
+      "resnet18_pt": {
+        "epochs": 50,
+        "gpu_hours": 6.111991778445342,
+        "seconds_per_epoch_reference": 25.683804482883875,
+        "seeds": 5,
+        "size_scale": 3.3333333333333335
+      },
+      "resnet18_scratch": {
+        "epochs": 50,
+        "gpu_hours": 6.508933509941455,
+        "seconds_per_epoch_reference": 91.32864254315695,
+        "seeds": 5,
+        "size_scale": 1.0
+      },
+      "vit_tiny": {
+        "epochs": 50,
+        "gpu_hours": 10.129077359482093,
+        "seconds_per_epoch_reference": 143.45871397654216,
+        "seeds": 5,
+        "size_scale": 1.0
+      }
+    },
+    "total_gpu_hours": 22.75000264786889
+  },
+  "schema": "lenser.results/v1"
+}
