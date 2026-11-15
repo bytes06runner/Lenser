@@ -1,0 +1,45 @@
+"""Resample an image from one pixel grid to another (U5/F7: instrument images onto the R0 model input grid).
+
+The trained models take R0 images (150 x 150 pixels of 0.05 arcsec). An instrument rung renders the same lens with
+the instrument's pixel scale over (about) the same field of view, then this function maps it onto the R0 grid:
+
+- both grids are centred on the same sky position (the lens centre, pixel-centre convention as in lenstronomy);
+- values are treated as SURFACE BRIGHTNESS samples and interpolated (bilinear by default; `order` = spline order);
+  multiplying by the pixel-area ratio converts to counts per output pixel, so the total flux in a region is kept;
+- output pixels outside the input field of view get `fill` (0 by default).
+
+This is what an analyst does to feed survey images to a model trained at another resolution; the interpolation
+itself is part of the realism shift being tested, and is reported as such.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+
+def fov_num_pix(target_num_pix: int, target_scale: float, source_scale: float) -> int:
+    """Number of source pixels (odd or even like the target) covering at least the target field of view."""
+    n = int(np.ceil(target_num_pix * target_scale / source_scale))
+    if n % 2 != target_num_pix % 2:
+        n += 1
+    return n
+
+
+def resample_to_grid(img: np.ndarray, source_scale: float, target_num_pix: int, target_scale: float,
+                     order: int = 1, fill: float = 0.0, conserve_flux: bool = True) -> np.ndarray:
+    from scipy import ndimage
+
+    img = np.asarray(img, dtype=np.float64)
+    if img.ndim != 2 or img.shape[0] != img.shape[1]:
+        raise ValueError("expected a square 2-D image")
+    n_in = img.shape[0]
+    # sky coordinate (arcsec) of each output pixel centre, relative to the common centre
+    c_out = (np.arange(target_num_pix) - (target_num_pix - 1) / 2.0) * target_scale
+    # corresponding fractional input pixel index
+    idx = c_out / source_scale + (n_in - 1) / 2.0
+    yy, xx = np.meshgrid(idx, idx, indexing="ij")
+    out = ndimage.map_coordinates(img, [yy, xx], order=order, mode="constant", cval=np.nan)
+    out = np.where(np.isnan(out), fill, out)
+    if conserve_flux:
+        out = out * (target_scale / source_scale) ** 2
+    return out

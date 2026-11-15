@@ -36,7 +36,7 @@ R0's (150 × 150 pixels of 0.05″) unless stated.
 | F4 source complexity | `source_model`: `cosmos_twin` → `cosmos` (test-pool galaxies) | twin (control) and real galaxy | real sources (U6); twin isolates complexity |
 | F5 physical subhaloes | `substructure_model: pyhalo_cdm` (cdm class only) with `pyhalo_sigma_sub` levels | 2-3 normalisations | claim C2 (U4) |
 | F6 line-of-sight haloes | `pyhalo_los_normalization` | 0, 0.5, 1 | interlopers (R3 of the brief) |
-| F7 instrument | full `instrument_settings` (Euclid VIS, HST F160W), resampled to the R0 grid (resampling NOT implemented yet) | 2 instruments | realism as an astronomer means it |
+| F7 instrument | full `instrument_settings` (Euclid VIS, HST F160W), resampled to the R0 grid (`lenser.sim.resample`, flux-conserving bilinear; the interpolation is part of the shift) | 2 instruments | realism as an astronomer means it |
 | R4 combined | F1-F4, F6 at their medium severity | 1 | the realistic case |
 
 **Test size:** 2,500 images per class per rung (OPEN §10.3; chosen from `results/p4/power_v2.json`, which gives
