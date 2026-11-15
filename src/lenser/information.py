@@ -107,6 +107,12 @@ def smooth_jacobian(sim, parts, nuisance=DEFAULT_NUISANCE, step_scale: float = 1
     """
     n_macro = 2
     lens_list, src_list = parts.lens_list[:n_macro], parts.src_list
+    for block, idx, name, _, _ in nuisance:
+        target = parts.lens_kw if block == "lens" else parts.src_kw
+        if idx >= len(target) or name not in target[idx]:
+            raise ValueError(f"nuisance parameter {block}{idx}.{name} does not exist for this image's models "
+                             f"({src_list if block == 'source' else lens_list}); choose a nuisance set that matches "
+                             f"the source model (e.g. a real-galaxy INTERPOL source has no R_sersic)")
     base_lens = [dict(k) for k in parts.lens_kw[:n_macro]]
     base_src = [dict(k) for k in parts.src_kw]
     cols, names = [], []

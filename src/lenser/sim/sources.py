@@ -1,0 +1,125 @@
+"""Real-galaxy sources from the GalSim COSMOS sample (U6; licence and DOI in results/p3b/source_licences_v1.json).
+
+The COSMOS F814W<23.5 training sample (Zenodo 10.5281/zenodo.3242143, CC-BY-4.0) holds HST ACS postage stamps
+(0.03 arcsec pixels) and, for every galaxy, a single-Sersic fit (`real_galaxy_catalog_23.5_fits.fits`,
+field SERSICFIT; see the sample's readme). This module:
+
+- selects galaxies by configurable cuts (magnitude, fitted half-light radius, Sersic index range, valid fit);
+- assigns every galaxy to a POOL by a hash of its COSMOS identifier (buckets 0-9), so train, validation and
+  test sources are disjoint by construction (rule 4; P2 finding H4: DeepLense Model IV shared galaxies);
+- prepares a stamp: subtract the catalogued background mean, zero pixels below `denoise_nsigma` x the
+  catalogued noise sigma (removes most HST sky noise, which lensing magnification would otherwise turn into fake
+  structure), crop to the galaxy, normalise to unit total flux;
+- gives, for the same galaxy, its smooth Sersic "twin" (lenstronomy SERSIC_ELLIPSE parameters from SERSICFIT), so
+  a source-complexity rung can compare a real galaxy with its own smooth version.
+
+Sizes are kept in arcsec as observed (no redshift rescaling): a stated simplification.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import math
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+COSMOS_PIXEL = 0.03  # arcsec, every stamp of the sample (readme)
+CATALOG = "real_galaxy_catalog_23.5.fits"
+FITS_CATALOG = "real_galaxy_catalog_23.5_fits.fits"
+
+
+def pool_bucket(ident: int | str, n_buckets: int = 10) -> int:
+    """Deterministic bucket 0..n_buckets-1 from a galaxy identifier (SHA-256 of its decimal string)."""
+    h = hashlib.sha256(str(int(ident)).encode()).hexdigest()
+    return int(h, 16) % n_buckets
+
+
+@dataclass(frozen=True)
+class Selection:
+    mag_max: float = 22.5
+    hlr_min_arcsec: float = 0.15       # circularised half-light radius of the Sersic fit
+    hlr_max_arcsec: float = 0.6
+    n_min: float = 0.5
+    n_max: float = 6.0
+
+
+def sersic_twin(sersicfit: np.ndarray) -> dict:
+    """lenstronomy SERSIC_ELLIPSE shape parameters (no amplitude, centred) from a COSMOS SERSICFIT row.
+
+    hlr = 0.03 * sqrt(q) * R_1/2 (readme); e1, e2 from axis ratio q and angle phi: e = (1-q)/(1+q).
+    """
+    _, r_half_pix, n, q, _, _, _, phi = (float(v) for v in sersicfit)
+    q = min(max(q, 1e-3), 1.0)
+    e = (1.0 - q) / (1.0 + q)
+    return {"R_sersic": COSMOS_PIXEL * math.sqrt(q) * r_half_pix, "n_sersic": n,
+            "e1": e * math.cos(2.0 * phi), "e2": e * math.sin(2.0 * phi)}
+
+
+def prepare_stamp(stamp: np.ndarray, noise_mean: float, noise_variance: float, denoise_nsigma: float,
+                  pad: int = 2) -> np.ndarray:
+    """Background-subtract, threshold, crop to the galaxy (square, centred on the flux peak), normalise to sum 1."""
+    img = np.asarray(stamp, dtype=np.float64) - float(noise_mean)
+    sigma = math.sqrt(max(float(noise_variance), 0.0))
+    if denoise_nsigma > 0 and sigma > 0:
+        img = np.where(img > denoise_nsigma * sigma, img, 0.0)
+    img = np.clip(img, 0.0, None)
+    if img.sum() <= 0:
+        raise ValueError("stamp has no flux above the threshold")
+    ys, xs = np.nonzero(img)
+    cy, cx = np.unravel_index(np.argmax(img), img.shape)
+    half = max(cy - ys.min(), ys.max() - cy, cx - xs.min(), xs.max() - cx) + pad
+    y0, y1, x0, x1 = cy - half, cy + half + 1, cx - half, cx + half + 1
+    out = np.zeros((2 * half + 1, 2 * half + 1))
+    sy0, sx0 = max(y0, 0), max(x0, 0)
+    sy1, sx1 = min(y1, img.shape[0]), min(x1, img.shape[1])
+    out[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0] = img[sy0:sy1, sx0:sx1]
+    return out / out.sum()
+
+
+class CosmosPool:
+    """Galaxies of one pool (a set of hash buckets) after selection, with lazily loaded, prepared stamps."""
+
+    def __init__(self, root: str | Path, buckets: list[int], selection: Selection = Selection(),
+                 denoise_nsigma: float = 2.0, n_buckets: int = 10):
+        from astropy.io import fits
+
+        self.root = Path(root)
+        self.denoise_nsigma = float(denoise_nsigma)
+        cat = fits.getdata(self.root / CATALOG, 1)
+        fit = fits.getdata(self.root / FITS_CATALOG, 1)
+        if len(cat) != len(fit) or not np.array_equal(np.asarray(cat["IDENT"]), np.asarray(fit["IDENT"])):
+            raise ValueError("catalog and fits catalog are not aligned")
+        keep = []
+        for i in range(len(cat)):
+            sf = np.asarray(fit["SERSICFIT"][i], dtype=np.float64)
+            if not np.all(np.isfinite(sf)) or sf[1] <= 0 or not (0 < sf[3] <= 1):
+                continue
+            twin = sersic_twin(sf)
+            hlr = twin["R_sersic"]
+            if (float(cat["MAG"][i]) <= selection.mag_max and selection.hlr_min_arcsec <= hlr <= selection.hlr_max_arcsec
+                    and selection.n_min <= twin["n_sersic"] <= selection.n_max
+                    and pool_bucket(cat["IDENT"][i], n_buckets) in set(buckets)):
+                keep.append(i)
+        self.index = np.asarray(keep, dtype=int)
+        self.ident = np.asarray(cat["IDENT"])[self.index].astype(np.int64)
+        self._cat, self._fit = cat, fit
+        self._cache: dict[int, np.ndarray] = {}
+
+    def __len__(self) -> int:
+        return len(self.index)
+
+    def stamp(self, k: int) -> np.ndarray:
+        """Prepared stamp (unit total flux) of the k-th galaxy of the pool."""
+        if k not in self._cache:
+            from astropy.io import fits
+
+            i = self.index[k]
+            row = self._cat[i]
+            data = fits.getdata(self.root / str(row["GAL_FILENAME"]).strip(), int(row["GAL_HDU"]))
+            self._cache[k] = prepare_stamp(data, row["NOISE_MEAN"], row["NOISE_VARIANCE"], self.denoise_nsigma)
+        return self._cache[k]
+
+    def twin(self, k: int) -> dict:
+        return sersic_twin(np.asarray(self._fit["SERSICFIT"][self.index[k]], dtype=np.float64))

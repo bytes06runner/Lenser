@@ -53,6 +53,7 @@ import numpy as np
 
 CLASSES: tuple[str, ...] = ("no_sub", "cdm", "axion")
 SUBSTRUCTURE_MODELS: tuple[str, ...] = ("deeplensesim_point_masses", "pyhalo_cdm")
+SOURCE_MODELS: tuple[str, ...] = ("sersic", "cosmos", "cosmos_twin")
 ARCSEC_PER_RAD = 180.0 / math.pi * 3600.0
 
 
@@ -98,6 +99,14 @@ class SimSettings:
     source_knot_amp: float = 40.0
     source_knot_r_sersic: float = 0.03
     source_knot_spread: float = 0.15
+    # real-galaxy sources (U6, lenser.sim.sources); "sersic" keeps the recipe
+    source_model: str = "sersic"            # "sersic" | "cosmos" (real HST galaxy) | "cosmos_twin" (its Sersic fit)
+    cosmos_root: str = "data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample"
+    cosmos_buckets: tuple[float, ...] = (0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0)   # galaxy pool (hash buckets)
+    cosmos_mag_max: float = 22.5
+    cosmos_hlr_min: float = 0.15
+    cosmos_hlr_max: float = 0.6
+    cosmos_denoise_nsigma: float = 2.0
     # CDM subhalos (DeepLenseSim make_old_cdm / draw_old_cdm_sub_masses)
     n_sub: int = 25
     n_sub_poisson: bool = False              # DeepLenseSim computes a Poisson count but does not use it
@@ -122,6 +131,8 @@ class SimSettings:
     def __post_init__(self) -> None:
         if self.einstein_radius_convention not in ("deeplensesim", "angular_diameter"):
             raise ValueError(f"unknown einstein_radius_convention {self.einstein_radius_convention!r}")
+        if self.source_model not in SOURCE_MODELS:
+            raise ValueError(f"unknown source_model {self.source_model!r}; choose from {SOURCE_MODELS}")
         if self.substructure_model not in SUBSTRUCTURE_MODELS:
             raise ValueError(f"unknown substructure_model {self.substructure_model!r}; choose from {SUBSTRUCTURE_MODELS}")
         if self.sub_slope == -1.0:
@@ -320,9 +331,58 @@ class DeepLenseLikeSimulator:
         return ["POINT_MASS"] * s.vortex_n, kw, {"axion_mass_ev": m_a, "vortex_half_length": half,
                                                 "vortex_angle": ang}
 
+    def _cosmos_pool(self):
+        if getattr(self, "_pool", None) is None:
+            from lenser.sim.sources import CosmosPool, Selection
+
+            s = self.s
+            self._pool = CosmosPool(s.cosmos_root, buckets=[int(b) for b in s.cosmos_buckets],
+                                    selection=Selection(mag_max=s.cosmos_mag_max, hlr_min_arcsec=s.cosmos_hlr_min,
+                                                        hlr_max_arcsec=s.cosmos_hlr_max),
+                                    denoise_nsigma=s.cosmos_denoise_nsigma)
+            if len(self._pool) == 0:
+                raise ValueError("the COSMOS pool is empty after selection")
+        return self._pool
+
+    def _recipe_source_flux(self) -> float:
+        """Total flux of the recipe's Sersic source: real-galaxy sources are scaled to the same total flux."""
+        from lenstronomy.LightModel.light_model import LightModel
+
+        s = self.s
+        kw = {"amp": s.source_amp, "R_sersic": s.source_r_sersic, "n_sersic": s.source_n_sersic,
+              "e1": s.source_e1, "e2": s.source_e2, "center_x": 0.0, "center_y": 0.0}
+        return float(LightModel(["SERSIC_ELLIPSE"]).total_flux([kw])[0])
+
+    def _real_source(self, rng: np.random.Generator, cx: float, cy: float) -> tuple[list[str], list[dict], dict]:
+        from lenstronomy.LightModel.light_model import LightModel
+
+        from lenser.sim.sources import COSMOS_PIXEL
+
+        s = self.s
+        pool = self._cosmos_pool()
+        k = int(rng.integers(0, len(pool)))
+        angle = float(rng.uniform(0.0, 2.0 * np.pi))       # random rotation (drawn in both modes: pairing)
+        target = self._recipe_source_flux()
+        if s.source_model == "cosmos":
+            kw = {"image": pool.stamp(k), "amp": 1.0, "center_x": float(cx), "center_y": float(cy),
+                  "phi_G": angle, "scale": COSMOS_PIXEL}
+            name = "INTERPOL"
+        else:  # cosmos_twin: the same galaxy's single-Sersic fit, rotated by the same angle
+            t = pool.twin(k)
+            e = math.hypot(t["e1"], t["e2"])
+            phi = 0.5 * math.atan2(t["e2"], t["e1"]) + angle
+            kw = {"amp": 1.0, "R_sersic": t["R_sersic"], "n_sersic": t["n_sersic"], "e1": e * math.cos(2 * phi),
+                  "e2": e * math.sin(2 * phi), "center_x": float(cx), "center_y": float(cy)}
+            name = "SERSIC_ELLIPSE"
+        kw["amp"] = target / float(LightModel([name]).total_flux([kw])[0])
+        return [name], [kw], {"source_x": float(cx), "source_y": float(cy), "source_galaxy": int(pool.ident[k]),
+                              "source_rotation": angle}
+
     def _source(self, rng: np.random.Generator, knot_rng: np.random.Generator) -> tuple[list[str], list[dict], dict]:
         s = self.s
         cx, cy = rng.uniform(-s.source_offset_max, s.source_offset_max, 2)
+        if s.source_model != "sersic":
+            return self._real_source(rng, cx, cy)
         kw = [{"amp": s.source_amp, "R_sersic": s.source_r_sersic, "n_sersic": s.source_n_sersic,
                "e1": s.source_e1, "e2": s.source_e2, "center_x": float(cx), "center_y": float(cy)}]
         knots = knot_rng.uniform(-s.source_knot_spread, s.source_knot_spread, (s.source_knots, 2))
