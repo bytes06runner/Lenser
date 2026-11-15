@@ -23,18 +23,34 @@ Source: `results/p3b/cosmos_inventory_v1.json`. Archive `COSMOS_23.5_training_sa
 | train | [0, 1, 2, 3, 4, 5, 6, 7] | 13389 |
 | val | [8] | 1643 |
 
-## Sample sizes for the pre-registration (Monte Carlo)
+## Sample sizes for the pre-registration (Monte Carlo) — unit: per_class (n images)
 
-Source: `results/p4/power_v1.json`. n = images per class per rung (3 classes). Holm first-step level 0.0025.
+Source: `results/p4/power_v2.json`. n = images per class per rung (3 classes). Holm first-step level 0.0025.
 
 | n | accuracy 95% half-width at p = 0.6 / 0.8 / 0.95 | ECE noise floor of a calibrated model (median, 95th pct.) |
 |---|---|---|
-| 1000 | 0.0175 / 0.0142 / 0.0078 | beta_2_2: 0.0261, 0.0325; beta_5_1: 0.0151, 0.0211 |
-| 2500 | 0.0112 / 0.0091 / 0.0049 | beta_2_2: 0.0157, 0.0207; beta_5_1: 0.0100, 0.0134 |
-| 5000 | 0.0078 / 0.0064 / 0.0035 | beta_2_2: 0.0113, 0.0152; beta_5_1: 0.0069, 0.0095 |
+| 1000 | 0.0310 / 0.0245 / 0.0135 | beta_2_2: 0.0428, 0.0594; beta_5_1: 0.0270, 0.0364 |
+| 2500 | 0.0192 / 0.0158 / 0.0086 | beta_2_2: 0.0262, 0.0359; beta_5_1: 0.0172, 0.0234 |
+| 5000 | 0.0137 / 0.0110 / 0.0060 | beta_2_2: 0.0193, 0.0258; beta_5_1: 0.0121, 0.0171 |
 
 | n | McNemar power (alpha / Holm first step) per (discordance, true difference) |
 |---|---|
-| 1000 | disc_0.05_delta_0.01: 0.62 / 0.26; disc_0.1_delta_0.02: 0.93 / 0.63; disc_0.1_delta_0.03: 1.00 / 0.98; disc_0.2_delta_0.05: 1.00 / 1.00 |
-| 2500 | disc_0.05_delta_0.01: 0.97 / 0.79; disc_0.1_delta_0.02: 1.00 / 0.99; disc_0.1_delta_0.03: 1.00 / 1.00; disc_0.2_delta_0.05: 1.00 / 1.00 |
+| 1000 | disc_0.05_delta_0.01: 0.27 / 0.04; disc_0.1_delta_0.02: 0.44 / 0.14; disc_0.1_delta_0.03: 0.81 / 0.45; disc_0.2_delta_0.05: 0.93 / 0.68 |
+| 2500 | disc_0.05_delta_0.01: 0.56 / 0.18; disc_0.1_delta_0.02: 0.88 / 0.54; disc_0.1_delta_0.03: 1.00 / 0.97; disc_0.2_delta_0.05: 1.00 / 0.99 |
+| 5000 | disc_0.05_delta_0.01: 0.88 / 0.51; disc_0.1_delta_0.02: 0.99 / 0.92; disc_0.1_delta_0.03: 1.00 / 1.00; disc_0.2_delta_0.05: 1.00 / 1.00 |
+
+## Sample sizes for the pre-registration (Monte Carlo) — unit: pooled (n x 3 images)
+
+Source: `results/p4/power_v2.json`. n = images per class per rung (3 classes). Holm first-step level 0.0025.
+
+| n | accuracy 95% half-width at p = 0.6 / 0.8 / 0.95 | ECE noise floor of a calibrated model (median, 95th pct.) |
+|---|---|---|
+| 1000 | 0.0175 / 0.0143 / 0.0078 | beta_2_2: 0.0248, 0.0334; beta_5_1: 0.0153, 0.0211 |
+| 2500 | 0.0113 / 0.0091 / 0.0049 | beta_2_2: 0.0153, 0.0211; beta_5_1: 0.0101, 0.0144 |
+| 5000 | 0.0078 / 0.0063 / 0.0035 | beta_2_2: 0.0110, 0.0148; beta_5_1: 0.0068, 0.0093 |
+
+| n | McNemar power (alpha / Holm first step) per (discordance, true difference) |
+|---|---|
+| 1000 | disc_0.05_delta_0.01: 0.68 / 0.26; disc_0.1_delta_0.02: 0.92 / 0.64; disc_0.1_delta_0.03: 1.00 / 0.98; disc_0.2_delta_0.05: 1.00 / 1.00 |
+| 2500 | disc_0.05_delta_0.01: 0.96 / 0.79; disc_0.1_delta_0.02: 1.00 / 0.99; disc_0.1_delta_0.03: 1.00 / 1.00; disc_0.2_delta_0.05: 1.00 / 1.00 |
 | 5000 | disc_0.05_delta_0.01: 1.00 / 0.99; disc_0.1_delta_0.02: 1.00 / 1.00; disc_0.1_delta_0.03: 1.00 / 1.00; disc_0.2_delta_0.05: 1.00 / 1.00 |
