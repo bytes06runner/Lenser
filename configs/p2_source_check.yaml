@@ -1,0 +1,85 @@
+# P2 source check (scripts/p2_source_check.py). Never edit after the committed run;
+# copy to p2_source_check_v2.yaml instead.
+#
+# What it checks, and why (docs/research/P2_findings.md explains each item):
+#   1. links:        do the documented DeepLense dataset download links still resolve?
+#   2. deeplensesim: fetch DeepLenseSim at a pinned commit, record file SHA-256s, and record
+#                    which code patterns (e.g. the missing-noise line) are present.
+#   3. licenses:     SPDX licence of each code repository we depend on (GitHub API).
+#   4. einstein_radius: DeepLenseSim's main-halo Einstein radius formula (luminosity
+#                    distances, D_LS = D_S - D_L) vs the textbook one (angular-diameter
+#                    distances), for the settings DeepLenseSim uses.
+#   5. subhalo_mass_function: what DeepLenseSim's sampler draws with the slope in its code
+#                    vs the slope in its docstring (seeded Monte Carlo).
+
+links:
+  # Google Drive files listed in DeepLenseSim Model_*/README.md (commit below)
+  - {name: model_I_train,   url: "https://drive.google.com/file/d/1QMVLpqag6S9JWqzmGM_pK4C0F1eBVIfV/view", documented_in: "DeepLenseSim Model_I/README.md"}
+  - {name: model_I_test,    url: "https://drive.google.com/file/d/1rUAKLLS3p9jDaL9R9m84JVKvMcUuVsO1/view", documented_in: "DeepLenseSim Model_I/README.md"}
+  - {name: model_II_train,  url: "https://drive.google.com/file/d/1HYPkdtVUj9xsoGzFDxT4rhl37KmqDCg4/view", documented_in: "DeepLenseSim Model_II/README.md"}
+  - {name: model_II_test,   url: "https://drive.google.com/file/d/1PFdpqk7XOAKtg0Cnav4HTzyJiudx9dZv/view", documented_in: "DeepLenseSim Model_II/README.md"}
+  - {name: model_III_train, url: "https://drive.google.com/file/d/1ynKMJoEeKKJqLfuKRR1Y7rQjeBMM0w94/view", documented_in: "DeepLenseSim Model_III/README.md"}
+  - {name: model_III_test,  url: "https://drive.google.com/file/d/18BuCv40t6qmiNnhjJF1y9rqSBhBOfDon/view", documented_in: "DeepLenseSim Model_III/README.md"}
+  # Drive folder linked from ML4SCI/DeepLense Transformers_Classification_DeepLense_Kartik_Sachdev/README.md @ 0f17e80
+  - {name: kartik_sachdev_models_folder, url: "https://drive.google.com/drive/folders/1m7QzSzXyE8u_QoYplN9dIe-X2pf1KXxt", documented_in: "ML4SCI/DeepLense Transformers_Classification_DeepLense_Kartik_Sachdev/README.md"}
+  # Model IV README has empty links (nothing to check).
+
+deeplensesim:
+  repo: mwt5345/DeepLenseSim
+  commit: a0c01910820a1c30593c56e728c7fdb3ac3701b4
+  files:
+    - deeplense/lens.py
+    - Model_I/sim_cdm.py
+    - Model_I/sim_axion.py
+    - Model_I/sim_no_sub.py
+    - Model_II/sim_cdm.py
+    - Model_III/sim_cdm.py
+    - Model_IV/sim_cdm.py
+    - Model_IV/sim_axion.py
+    - Model_IV/README.md
+  # name -> [file, regex]. Each is recorded as found / not found, with the matching line numbers.
+  patterns:
+    noise_not_added_in_simple_sim_2: ["deeplense/lens.py", 'self\.image_real\s*=\s*self\.image_model\s*\+\s*self\.image_model']
+    hst_branch_missing_in_set_instrument: ["deeplense/lens.py", "elif inst_name\\.lower\\(\\) == 'euclid'"]
+    model_III_requests_hst: ["Model_III/sim_cdm.py", "set_instrument\\('hst'\\)"]
+    poisson_draw_unused_fixed_n_sub: ["deeplense/lens.py", 'u = np\.random\.uniform\(0, 1, size=n_sub\)']
+    mass_function_slope_in_code: ["deeplense/lens.py", 'beta=-0\.9']
+    mass_function_slope_in_docstring: ["deeplense/lens.py", 'beta = -1\.9']
+    einstein_radius_uses_luminosity_distance: ["deeplense/lens.py", 'luminosity_distance']
+    fixed_macro_ellipticity_and_shear: ["deeplense/lens.py", "'e1': 0\\.1, 'e2': 0"]
+    model_I_double_poisson: ["deeplense/lens.py", 'np\.random\.poisson\(image_real']
+    no_random_seed_set: ["deeplense/lens.py", 'np\.random\.seed|default_rng']
+    model_IV_sigma_v_drawn: ["Model_IV/sim_cdm.py", 'np\.random\.normal\(260,20\)']
+    model_IV_theta_E_fixed: ["Model_IV/sim_cdm.py", "'theta_E': 1\\.5"]
+    model_IV_hand_picked_galaxy_list: ["Model_IV/sim_cdm.py", '^arr = \[']
+    model_IV_train_val_split_by_index: ["Model_IV/sim_cdm.py", 'if i % 10 == 0']
+    model_IV_three_channels: ["Model_IV/sim_cdm.py", 'np\.zeros\(\(image_g\.shape\[0\], image_g\.shape\[1\], 3\)']
+    model_IV_readme_single_channel: ["Model_IV/README.md", 'Single channel']
+    model_IV_axion_uses_uldm: ["Model_IV/sim_axion.py", 'ULDM\(']
+  # Count the hand-picked galaxy indices (Model_IV/sim_cdm.py `arr = [...]`).
+  count_list_items: {file: Model_IV/sim_cdm.py, regex: '^arr = \[([^\]]*)\]'}
+
+licenses:
+  github_repos:
+    - mwt5345/DeepLenseSim
+    - ML4SCI/DeepLense
+    - lenstronomy/lenstronomy
+    - dangilman/pyHalo
+
+einstein_radius:
+  # DeepLenseSim defaults (lens.py DeepLens.__init__ and make_single_halo(1e12))
+  mass_msun: 1.0e+12
+  z_lens: 0.5
+  z_source: 1.0
+  H0: 70.0
+  Om0: 0.3
+  Ob0: 0.05
+
+subhalo_mass_function:
+  seed: 20261115
+  n_draws: 200000
+  m_min: 1.0e+6
+  m_max: 1.0e+10
+  slope_code: -0.9
+  slope_docstring: -1.9
+  thresholds_msun: [1.0e+8, 1.0e+9]

@@ -27,6 +27,17 @@ dev = [
 lit = [
   "pypdf>=4.0",
 ]
+# P2 simulation and learning notebook (decision D-020). lenstronomy is pinned exactly
+# because image pixels depend on its numerics; bump only with a new decision entry.
+sim = [
+  "lenstronomy==1.14.3",
+  "astropy>=7.0,<9",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "nbformat>=5.9",
+  "nbclient>=0.10",
+  "ipykernel>=6.29",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lenser"]

@@ -5,4 +5,4 @@ config, and the full config plus its SHA-256 goes into the results file's proven
 (`lenser.provenance.collect`). Never change a config that a committed result used:
 copy it to a new name instead, so old results stay reproducible.
 
-P0 has no run configs yet; the first ones arrive in P2/P3.
+P1 configs: `p1_*.yaml`. P2: `p2_source_check.yaml` (dataset links, DeepLenseSim code checks, licences).

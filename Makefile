@@ -62,3 +62,7 @@ p1-fulltext:
 	$(PY) scripts/fulltext_scan.py configs/p1_fulltext_scan_v2.yaml results/p1/fulltext_scan_v2.json
 p1-report:
 	$(PY) scripts/p1_report.py
+
+# ---- P2 (network; needs the sim extra: uv pip install -e ".[dev,sim]") ----
+p2-source-check:
+	$(PY) scripts/p2_source_check.py configs/p2_source_check.yaml results/p2/source_check.json
