@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from lenser import metrics
+from lenser import metrics, uncertainty
 from lenser.data import digest, generate_sim_split, load_folder_dataset, stratified_split
 
 # ------------------------------------------------------------------ data
@@ -104,7 +104,7 @@ def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, 
             log=print) -> dict:
     import torch
 
-    from lenser.models import build_model, n_parameters, state_sha256
+    from lenser.models import build_model, n_parameters, state_sha256, uses_pretrained
     from lenser.train import TrainConfig, predict_logits, train_model
 
     tc = TrainConfig(**train_cfg)
@@ -117,6 +117,7 @@ def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, 
     train_seconds = time.time() - t0
     lv = predict_logits(model, Xva, hist["input_mean"], hist["input_std"], device)
     lt = predict_logits(model, Xte, hist["input_mean"], hist["input_std"], device)
+    temperature = uncertainty.fit_temperature(lv, yva)
     tag = f"{model_name}__s{seed}"
     (out / "logits").mkdir(parents=True, exist_ok=True)
     (out / "models").mkdir(parents=True, exist_ok=True)
@@ -127,11 +128,17 @@ def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, 
     from lenser.hashing import file_sha256
 
     return {
-        "model": model_name, "seed": seed, "train_config": tc.to_dict(), "pretrained": bool(pretrained and model_name == "vit_tiny"),
+        "model": model_name, "seed": seed, "train_config": tc.to_dict(), "pretrained": uses_pretrained(model_name, pretrained),
         "n_parameters": n_parameters(model), "init_state_sha256": init_hash, "final_state_sha256": state_sha256(model),
         "best_epoch": hist["best_epoch"], "history": hist["history"], "train_seconds": train_seconds,
         "input_mean": hist["input_mean"], "input_std": hist["input_std"],
         "val": metrics.summary(metrics.softmax(lv), yva), "test": metrics.summary(metrics.softmax(lt), yte),
+        # candidate estimators (descriptive until P4 fixes the confirmatory ones); temperature is fitted on
+        # validation logits only and then applied to the test logits
+        "test_uncertainty": uncertainty.summary(metrics.softmax(lt), yte),
+        "temperature_from_val": temperature,
+        "test_after_temperature": {**metrics.summary(uncertainty.apply_temperature(lt, temperature), yte),
+                                   **uncertainty.summary(uncertainty.apply_temperature(lt, temperature), yte)},
         "files": {"logits": {"path": f"logits/{tag}.npz", "sha256": file_sha256(logits_path)},
                   "model": {"path": f"models/{tag}.pt", "sha256": file_sha256(model_path)}},
     }

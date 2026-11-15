@@ -143,7 +143,7 @@ def test_dihedral_group_elements():
 
 
 @torch_needed
-@pytest.mark.parametrize("name", ["resnet18", "vit_tiny"])
+@pytest.mark.parametrize("name", ["resnet18", "resnet18_pt", "vit_tiny"])
 def test_models_take_150px_single_channel(name):
     import torch
 
@@ -192,3 +192,92 @@ def test_compare_accuracy_median_excludes_failed_runs():
     r = B.compare(comp, agg, pub)[0]
     assert r["published_median_percent"] == 90.0 and r["published_n_models_used"] == 3
     assert r["status"] == "WITHIN TOLERANCE" and r["delta_accuracy_pp"] == pytest.approx(-2.0)
+
+
+# ---------------------------------------------------------------- recipe options added for the v2 diagnostic (D-033)
+
+def _easy_data():
+    rng = np.random.default_rng(0)
+    X = rng.random((60, 32, 32)).astype(np.float16)
+    y = np.repeat([0, 1, 2], 20)
+    X[y == 1, :16] += 1.0
+    X[y == 2, 16:] += 1.0
+    return X, y
+
+
+@torch_needed
+def test_adam_onecycle_recipe_runs_and_learns():
+    import torch
+
+    from lenser.models import build_model
+    from lenser.train import TrainConfig, train_model
+
+    X, y = _easy_data()
+    cfg = TrainConfig(epochs=4, batch_size=16, lr=1e-3, weight_decay=5e-5, optimizer="adam", schedule="onecycle", amp=False)
+    hist = train_model(build_model("resnet18"), X, y, X, y, cfg, seed=0, device=torch.device("cpu"), log=lambda *_: None)
+    assert len(hist["history"]) == 4
+    assert min(h["val_nll"] for h in hist["history"]) < 1.0  # better than chance (ln 3 = 1.0986)
+
+
+@torch_needed
+def test_patience_stops_early():
+    import torch
+
+    from lenser.models import build_model
+    from lenser.train import TrainConfig, train_model
+
+    X, y = _easy_data()
+    rng = np.random.default_rng(1)
+    cfg = TrainConfig(epochs=30, batch_size=16, lr=1e-3, amp=False, patience=1)
+    # validation labels are random, so validation NLL cannot keep improving
+    hist = train_model(build_model("resnet18"), X, y, X, rng.integers(0, 3, 60), cfg, seed=0,
+                       device=torch.device("cpu"), log=lambda *_: None)
+    assert len(hist["history"]) < 30
+
+
+@torch_needed
+def test_param_groups_leave_norm_and_bias_out_of_decay():
+    from lenser.models import build_model
+    from lenser.train import param_groups
+
+    m = build_model("resnet18")
+    all_in = param_groups(m, 0.05, True)
+    assert len(all_in) == 1 and all_in[0]["weight_decay"] == 0.05
+    decay, no_decay = param_groups(m, 0.05, False)
+    assert decay["weight_decay"] == 0.05 and no_decay["weight_decay"] == 0.0
+    assert all(p.ndim > 1 for p in decay["params"]) and all(p.ndim <= 1 for p in no_decay["params"])
+    n = sum(p.numel() for p in m.parameters())
+    assert sum(p.numel() for g in (decay, no_decay) for p in g["params"]) == n
+
+
+def test_train_config_rejects_unknown_options():
+    from lenser.train import TrainConfig
+
+    with pytest.raises(ValueError):
+        TrainConfig(optimizer="sgd")
+    with pytest.raises(ValueError):
+        TrainConfig(schedule="step")
+
+
+def test_uses_pretrained_flag():
+    from lenser.models import uses_pretrained
+
+    assert uses_pretrained("vit_tiny", True) and uses_pretrained("resnet18_pt", True)
+    assert not uses_pretrained("resnet18", True) and not uses_pretrained("resnet18_pt", False)
+
+
+@pytest.mark.parametrize("cfg_name", ["p3_baselines_kaggle_v1", "p3_baselines_kaggle_v2", "p3_baselines_sim_v1"])
+def test_baseline_configs_are_well_formed(cfg_name):
+    import yaml
+
+    from conftest import REPO_ROOT
+    from lenser.models import MODEL_NAMES
+    from lenser.train import TrainConfig
+
+    cfg = yaml.safe_load((REPO_ROOT / "configs" / f"{cfg_name}.yaml").read_text())
+    assert cfg["name"] == cfg_name
+    for m in cfg["models"]:
+        assert m in MODEL_NAMES
+        TrainConfig(**cfg["train"][m])  # every key is a known option
+    for c in cfg.get("comparisons", []):
+        assert c["ours_model"] in cfg["models"]

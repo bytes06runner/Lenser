@@ -1,0 +1,247 @@
+"""Calibration estimators, selective prediction (abstention) and temperature scaling (pure numpy).
+
+Status: a tested library of CANDIDATE estimators. Which of them are confirmatory, with which bins
+and thresholds, is fixed in the P4 pre-registration; until then every number from here is descriptive.
+
+Why more than the plain 15-bin ECE of lenser.metrics:
+- the plain ("plug-in") binned ECE is biased upward for finite samples and depends on the binning
+  (Nixon et al. 2019; Kumar et al. 2019), so equal-mass bins and a debiased estimator are provided;
+- top-label ECE ignores the non-predicted classes, so a class-wise version is provided;
+- abstention is scored by the risk-coverage curve and its areas (AURC, E-AURC: Geifman et al. 2019;
+  AUGRC: Traub et al. 2024), which do not depend on any one confidence threshold.
+
+Conventions: `probs` is (n, K) with rows summing to 1; `labels` is (n,) int; confidence = max probability
+unless a `confidence` array is given. All functions are deterministic.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+from lenser.metrics import _check, softmax
+
+# ------------------------------------------------------------------ binning helpers
+
+
+def _bins_equal_width(conf: np.ndarray, n_bins: int) -> np.ndarray:
+    return np.minimum((conf * n_bins).astype(int), n_bins - 1)
+
+
+def _bins_equal_mass(conf: np.ndarray, n_bins: int) -> np.ndarray:
+    """Bin index per item from its rank, so bins hold (almost) equal numbers of items.
+
+    Tied confidences get the same (average) rank and therefore the same bin, so the result does not
+    depend on the order of the data. With many ties the bins are then not exactly equal in size."""
+    n = len(conf)
+    order = np.argsort(conf, kind="mergesort")
+    sorted_conf = conf[order]
+    ranks = np.empty(n, dtype=np.float64)
+    start = np.flatnonzero(np.r_[True, sorted_conf[1:] != sorted_conf[:-1]])  # first index of each tie group
+    stop = np.r_[start[1:], n]
+    for i, j in zip(start, stop):
+        ranks[order[i:j]] = (i + j - 1) / 2.0 + 1.0  # average 1-based rank
+    return np.minimum(((ranks - 0.5) / n * n_bins).astype(int), n_bins - 1)
+
+
+def _binned(conf: np.ndarray, hit: np.ndarray, bins: np.ndarray, n_bins: int):
+    """Per non-empty bin: (count, mean confidence, mean outcome)."""
+    out = []
+    for b in range(n_bins):
+        m = bins == b
+        if m.any():
+            out.append((int(m.sum()), float(conf[m].mean()), float(hit[m].mean())))
+    return out
+
+
+def _top_label(probs, labels):
+    p, y = _check(probs, labels)
+    return p.max(axis=1), (p.argmax(axis=1) == y).astype(float)
+
+
+# ------------------------------------------------------------------ calibration error
+
+
+def ece(probs, labels, n_bins: int = 15, binning: str = "equal_width") -> float:
+    """Top-label expected calibration error: sum over bins of (bin share) * |accuracy - mean confidence|.
+
+    binning = "equal_width" reproduces lenser.metrics.ece; "equal_mass" puts the same number of
+    images in every bin (bins are narrow where predictions are dense), which is less sensitive to
+    almost-empty bins.
+    """
+    conf, hit = _top_label(probs, labels)
+    if binning == "equal_width":
+        bins = _bins_equal_width(conf, n_bins)
+    elif binning == "equal_mass":
+        bins = _bins_equal_mass(conf, n_bins)
+    else:
+        raise ValueError(f"unknown binning {binning!r}")
+    n = len(conf)
+    return float(sum(c / n * abs(acc - mc) for c, mc, acc in _binned(conf, hit, bins, n_bins)))
+
+
+def squared_ce(probs, labels, n_bins: int = 15, debiased: bool = True) -> float:
+    """Squared (L2) top-label calibration error with equal-mass bins.
+
+    plug-in:  sum_b p_b (c_b - a_b)^2,
+    debiased: sum_b p_b [ (c_b - a_b)^2 - a_b (1 - a_b) / (n_b - 1) ]     (Kumar et al. 2019, Def. 5.2)
+    with p_b the share of images in bin b, n_b their number, c_b the mean confidence, a_b the accuracy.
+    The subtracted term is the sampling variance of a_b, which inflates the plug-in estimate even for a
+    perfectly calibrated model. The debiased value can be slightly negative; report it as is, or use
+    `debiased_ce` for the signed square root. Bins with one image contribute their plug-in term.
+    """
+    conf, hit = _top_label(probs, labels)
+    bins = _bins_equal_mass(conf, n_bins)
+    n = len(conf)
+    total = 0.0
+    for c, mc, acc in _binned(conf, hit, bins, n_bins):
+        term = (mc - acc) ** 2
+        if debiased and c > 1:
+            term -= acc * (1.0 - acc) / (c - 1)
+        total += c / n * term
+    return float(total)
+
+
+def debiased_ce(probs, labels, n_bins: int = 15) -> float:
+    """sign(x) * sqrt(|x|) of the debiased squared calibration error, in the same units as ECE."""
+    x = squared_ce(probs, labels, n_bins, debiased=True)
+    return float(np.sign(x) * np.sqrt(abs(x)))
+
+
+def classwise_ece(probs, labels, n_bins: int = 15) -> float:
+    """Class-wise ECE (Kull et al. 2019): for each class k, bin the predicted probability of k
+    (equal width) and compare it with the frequency of k; average the K per-class errors."""
+    p, y = _check(probs, labels)
+    n, k = p.shape
+    total = 0.0
+    for c in range(k):
+        conf, hit = p[:, c], (y == c).astype(float)
+        bins = _bins_equal_width(conf, n_bins)
+        total += sum(cnt / n * abs(freq - mc) for cnt, mc, freq in _binned(conf, hit, bins, n_bins))
+    return float(total / k)
+
+
+def reliability_table(probs, labels, n_bins: int = 15, binning: str = "equal_mass") -> list[dict]:
+    """Rows of a reliability diagram: count, mean confidence and accuracy per non-empty bin."""
+    conf, hit = _top_label(probs, labels)
+    bins = _bins_equal_mass(conf, n_bins) if binning == "equal_mass" else _bins_equal_width(conf, n_bins)
+    return [{"n": c, "confidence": mc, "accuracy": acc} for c, mc, acc in _binned(conf, hit, bins, n_bins)]
+
+
+# ------------------------------------------------------------------ selective prediction
+
+
+def risk_coverage(probs, labels, confidence=None) -> tuple[np.ndarray, np.ndarray]:
+    """Risk-coverage curve. Images are sorted by decreasing confidence; for i = 1..n the model answers
+    the i most confident images: coverage_i = i/n, risk_i = (errors among them) / i.
+    Ties keep their original order (stable sort)."""
+    p, y = _check(probs, labels)
+    conf = p.max(axis=1) if confidence is None else np.asarray(confidence, dtype=np.float64)
+    if conf.shape != (len(y),):
+        raise ValueError("confidence must have shape (n,)")
+    wrong = (p.argmax(axis=1) != y).astype(np.float64)
+    order = np.argsort(-conf, kind="mergesort")
+    cum_err = np.cumsum(wrong[order])
+    i = np.arange(1, len(y) + 1)
+    return i / len(y), cum_err / i
+
+
+def aurc(probs, labels, confidence=None) -> float:
+    """Area under the risk-coverage curve = mean of risk_i over i = 1..n (Geifman et al. 2019). Lower is better."""
+    return float(risk_coverage(probs, labels, confidence)[1].mean())
+
+
+def optimal_aurc(n: int, n_errors: int) -> float:
+    """AURC of the best possible ranking (all errors ranked last), computed exactly."""
+    i = np.arange(1, n + 1)
+    return float((np.maximum(0, i - (n - n_errors)) / i).mean())
+
+
+def e_aurc(probs, labels, confidence=None) -> float:
+    """Excess AURC = AURC minus the AURC of a perfect ranking at the same accuracy (Geifman et al. 2019).
+    It isolates how well confidence ranks errors from how many errors there are."""
+    p, y = _check(probs, labels)
+    n_err = int((p.argmax(axis=1) != y).sum())
+    return aurc(p, y, confidence) - optimal_aurc(len(y), n_err)
+
+
+def augrc(probs, labels, confidence=None) -> float:
+    """Area under the generalized risk-coverage curve (Traub et al. 2024): mean over i of
+    (errors among the i most confident images) / n, i.e. the rate of *undetected* errors averaged over
+    all coverages. Unlike AURC it weights every error by how many thresholds fail to catch it."""
+    cov, risk = risk_coverage(probs, labels, confidence)
+    return float((risk * cov).mean())
+
+
+def selective_accuracy(probs, labels, coverage: float, confidence=None) -> float:
+    """Accuracy on the ceil(coverage * n) most confident images."""
+    if not 0.0 < coverage <= 1.0:
+        raise ValueError("coverage must be in (0, 1]")
+    cov, risk = risk_coverage(probs, labels, confidence)
+    i = int(np.ceil(coverage * len(cov)))
+    return float(1.0 - risk[i - 1])
+
+
+def coverage_at_risk(probs, labels, max_risk: float, confidence=None) -> float:
+    """Largest coverage whose selective risk is <= max_risk (0 if none)."""
+    cov, risk = risk_coverage(probs, labels, confidence)
+    ok = np.flatnonzero(risk <= max_risk)
+    return float(cov[ok[-1]]) if len(ok) else 0.0
+
+
+# ------------------------------------------------------------------ temperature scaling
+
+
+def _nll_slope(logits: np.ndarray, labels: np.ndarray, beta: float) -> float:
+    """d/d(beta) of the mean NLL of softmax(beta * logits): mean( E_p[z] - z_true )."""
+    p = softmax(beta * logits)
+    return float(np.mean((p * logits).sum(axis=1) - logits[np.arange(len(labels)), labels]))
+
+
+def fit_temperature(logits, labels, lo: float = 1e-2, hi: float = 1e2, iters: int = 80) -> float:
+    """Temperature T > 0 minimising the NLL of softmax(logits / T) (Guo et al. 2017).
+
+    The NLL is convex in beta = 1/T, so its slope has one sign change; we bisect on log(beta).
+    Returns T clipped to [1/hi, 1/lo]. Fit on in-distribution VALIDATION logits only.
+    """
+    z = np.asarray(logits, dtype=np.float64)
+    y = np.asarray(labels).astype(int)
+    if z.ndim != 2 or y.shape != (z.shape[0],):
+        raise ValueError("logits must be (n, K) and labels (n,)")
+    a, b = np.log(lo), np.log(hi)
+    if _nll_slope(z, y, np.exp(a)) >= 0:
+        return float(1.0 / lo)
+    if _nll_slope(z, y, np.exp(b)) <= 0:
+        return float(1.0 / hi)
+    for _ in range(iters):
+        mid = 0.5 * (a + b)
+        if _nll_slope(z, y, np.exp(mid)) < 0:
+            a = mid
+        else:
+            b = mid
+    return float(1.0 / np.exp(0.5 * (a + b)))
+
+
+def apply_temperature(logits, temperature: float) -> np.ndarray:
+    if temperature <= 0:
+        raise ValueError("temperature must be positive")
+    return softmax(np.asarray(logits, dtype=np.float64) / temperature)
+
+
+def ensemble_probs(logits_list) -> np.ndarray:
+    """Deep-ensemble prediction: the mean of the members' probabilities (Lakshminarayanan et al. 2017)."""
+    return np.mean([softmax(z) for z in logits_list], axis=0)
+
+
+def summary(probs, labels, n_bins: int = 15) -> dict:
+    """Descriptive bundle of the candidate estimators."""
+    return {
+        "ece_equal_mass": ece(probs, labels, n_bins, "equal_mass"),
+        "debiased_ce": debiased_ce(probs, labels, n_bins),
+        "squared_ce_debiased": squared_ce(probs, labels, n_bins, debiased=True),
+        "classwise_ece": classwise_ece(probs, labels, n_bins),
+        "aurc": aurc(probs, labels),
+        "e_aurc": e_aurc(probs, labels),
+        "augrc": augrc(probs, labels),
+        "selective_accuracy_at_80": selective_accuracy(probs, labels, 0.8),
+        "selective_accuracy_at_50": selective_accuracy(probs, labels, 0.5),
+    }

@@ -1,0 +1,35 @@
+# P3 POST-HOC diagnostic on the Kaggle copy (decision D-032/D-033). Never edit after its committed run.
+# Written AFTER seeing p3_baselines_kaggle_v1 (ResNet-18 about 20 points below the published value and
+# still improving when its 30 epochs ended). v1 stays as the pre-stated run; nothing here replaces it.
+# Question: is the v1 gap a training-recipe effect?
+#   resnet18     from scratch with the upstream recipe (domain-adaptation project at 0f17e80): Adam with
+#                L2 weight decay 5e-5, one-cycle schedule, 50 epochs. Differences that remain on purpose:
+#                the kept epoch is chosen by validation NLL on OUR validation split (upstream chose by
+#                accuracy on its test loader), all 8 square symmetries as augmentation (upstream: flips),
+#                no early stopping, batch size 128 (upstream's is not stated).
+#   resnet18_pt  the same network started from ImageNet weights, AdamW recipe. A Mac trial on a small
+#                subset (not a result) showed pretraining leaves the chance-level plateau within a few
+#                epochs; this arm is a candidate study baseline that matches the ViT's pretraining.
+# Data, split and seeds are identical to v1, so runs are comparable image by image.
+name: p3_baselines_kaggle_v2
+dataset: kaggle_copy
+kaggle_copy:
+  search_roots: ["/kaggle/input", "data/raw/kaggle_lumijek_deeplense/extracted"]
+  manifest: data/manifests/kaggle_lumijek_deeplense.sha256
+  verify_manifest: true
+  val_fraction: 0.1
+  split_seed: 0
+  limit_per_class: null
+models: [resnet18, resnet18_pt]
+seeds: [0, 1, 2]
+pretrained: true
+train:
+  resnet18: {epochs: 50, batch_size: 128, lr: 1.0e-3, weight_decay: 5.0e-5, optimizer: adam, schedule: onecycle, augment: true, amp: true}
+  resnet18_pt: {epochs: 30, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, decay_norm_and_bias: false, augment: true, amp: true}
+comparisons:
+  # Same published row and tolerance as v1; this comparison is POST HOC (it explains a gap, it is not the gate test).
+  - id: posthoc_kaggle_resnet18_upstream_recipe_vs_upstream_da_resnet18
+    ours_model: resnet18
+    published: {kind: domain_adaptation, model: ResNet-18, tested_on: source}
+    tolerance: {accuracy_pp: 2.0, auc: 0.01}
+max_seconds: 39600
