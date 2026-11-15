@@ -146,3 +146,17 @@ These refine the planned metrics. None is cited yet: each paper must first enter
   re-checked on the original files.
 - P4 gets candidate rungs: macro-model diversity, mass-matched no-substructure (H2), physical subhalo slope (H3),
   noise on/off for Euclid-like images (H1), and galaxy-ID-split real sources (H4).
+
+---
+
+## 9. Addendum (same day): simulator built, Kaggle copy inventoried
+
+- **Kaggle copy** (`lumijek/deeplense`, D-024): every file loads without pickle; one channel-first 150×150 image
+  per file; per-image [0, 1] scaling; class folders `no`, `sphere`, `vort`; no duplicates within or across its
+  train/val splits (*E7*). It looks like a Model-I-style set, but who made it and with which code is unverified.
+- **Our simulator** (`lenser.sim.deeplense_like`) reproduces the Model I recipe with seeds, switches and
+  paired draws. Timing and the extrapolated cost of a Model-I-sized set are in *E6*.
+- **H5 (new hint, weak):** in the small timing run the mean pixel value differs slightly by class (*E6* table).
+  Extra mass near the ring (subhalos or vortex) magnifies the source more, so total brightness could be one more
+  easy cue, like ring size (H2). With so few images this is only a hint. Test it in P3 with a
+  *brightness-only* baseline, and remove it in the ladder by per-image normalisation as the GSoC copy already does.

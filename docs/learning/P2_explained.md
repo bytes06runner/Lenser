@@ -29,11 +29,16 @@ part is complete.*
   brilliant, then fail confidently on real lenses whose masses vary. This is a **hypothesis** to test, not a finding.
   *Like a student who passes because every correct answer in the practice test was option C.*
 
-## Decision waiting for you
+## Data: what you chose and what happened (D-024)
 
-How to get data (D-021): (1) build our own seeded simulator that reproduces Model I and can switch each realism
-factor on and off (recommended), (2) download one third-party Kaggle copy of the GSoC test data only for the P3
-comparison, (3) email ML4SCI for current links. These can be combined.
+You chose **our own simulator + one Kaggle copy**.
+- **Simulator** (`src/lenser/sim/deeplense_like.py`, walkthrough in `docs/learning/P2_simulator_walkthrough.md`):
+  re-makes DeepLense Model I with a seed per image, so train and test can never overlap and any image can be
+  re-made. Every hard-coded number is a switch. *Like a recipe card where every ingredient amount is written down
+  and can be changed one at a time.*
+- **Kaggle copy:** downloaded, unpacked safely (no pickled files allowed), every file fingerprinted (SHA-256 list
+  committed). It has the expected layout, but we still do not know who made it, so it is used only to compare with
+  published numbers.
 
 ## New terms
 

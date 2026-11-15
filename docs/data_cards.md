@@ -44,10 +44,17 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - License: source images come from Galaxy10 DECaLS; **its terms are not checked yet**.
 - Known issues: README says *single channel*, code saves 3 channels (E2).
 
-### GSoC Common Test I data (third-party Kaggle mirrors) — CANDIDATE, not downloaded
-- Source: several Kaggle uploads by GSoC applicants (search `kaggle datasets list -s deeplense`, 2026-11-15, not stored). Folders `dataset/train|val/{no,sphere,vort}/*.npy`.
-- Provenance: **unverified**. No uploader states the original source or a licence.
-- Planned use (if Srijeet approves, D-021): download one copy once, checksum every file, check that two independent mirrors are byte-identical, and use it only to compare our P3 baseline with published numbers.
+### GSoC Common Test I data, Kaggle copy `lumijek/deeplense` — CHECKSUMMED (third-party; provenance unverified)
+- Source: Kaggle dataset `lumijek/deeplense` (uploaded 2024-02-29 by a third party). Download and extract commands in `configs/p2_inventory_kaggle_lumijek.yaml`. **Not an ML4SCI release**: the uploader states no source and the Kaggle licence field is *unknown*.
+- License / terms of use: unknown. Use limited to comparing our P3 baseline with published numbers; not redistributed; not part of any sealed test set. Ask ML4SCI about terms (EMAIL-002) before publishing anything that depends on it.
+- How to cite: cite DeepLense (`alexander2019`) and the Kaggle URL with the archive SHA-256; state that it is a third-party copy.
+- Downloaded on (IST): 2026-11-15, by `kaggle datasets download` (Srijeet's approval in chat, D-024); inventoried by `scripts/p2_inventory.py`.
+- Files: archive size and SHA-256 in `docs/generated/P2_evidence.md` E7; per-file SHA-256 for every `.npy` in `data/manifests/kaggle_lumijek_deeplense.sha256` (committed). Data files themselves are gitignored (`data/raw/`).
+- Classes and counts: folders `no`, `sphere` (CDM-like subhalos), `vort` (vortex); counts per split and class in E7.
+- Image shape, dtype, value range: E7 (one channel-first image per file; each image scaled to the range [0, 1]). Exploratory look (not a committed result): far fewer distinct values per image than pixels, consistent with integer photon counts that were min-max normalised, as in a Model-I-style recipe.
+- Simulation settings that matter: not documented by the uploader. Its layout and image size match the Model-I-style GSoC Common Test I; this is an inference, not a verified fact.
+- Split used here: as provided (train / val). No duplicate images within or across splits (E7).
+- Known issues: provenance unverified. A second mirror with the same archive size exists (`dmitriizagorulia/gsoc-deeplense-common`); comparing a sample of its files with our manifest needs a small second download (open question for Srijeet).
 
 ### DeepLenseSim (code)
 - Source: https://github.com/mwt5345/DeepLenseSim, commit `a0c01910820a1c30593c56e728c7fdb3ac3701b4` (latest on 2026-11-15).

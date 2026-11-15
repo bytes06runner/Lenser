@@ -63,3 +63,8 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **AUGRC** (P2): area under the generalised risk-coverage curve: the average rate of answered-and-wrong predictions; proposed as a fix for AURC's flaws.
 - **Covariate / label / concept shift** (P2): the images change / the class frequencies change / the rule linking images to classes changes.
 - **Provenance (of a dataset)** (P2): where a file really came from and who made it; unknown for the Kaggle mirrors.
+- **SeedSequence / spawn key** (P2): numpy's way to make many independent random streams from one seed; our key is (split, class, index, ingredient). *Numbered lottery drums that never share balls.*
+- **Paired images** (P2): two images from the same seed under different settings, identical except for the one switched factor; lets a ladder rung measure that factor alone.
+- **Min-max normalisation** (P2): rescaling each image so its smallest pixel is 0 and its largest is 1 (as in the GSoC copy).
+- **Manifest** (P2): a list of every file with its size and SHA-256 fingerprint, so a copy can be checked file by file.
+- **Pickle (in .npy files)** (P2): Python's object serialisation; loading a pickled file can run code, so we refuse such files from unverified sources.
