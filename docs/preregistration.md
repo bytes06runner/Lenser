@@ -110,8 +110,9 @@ are reported in a separate, labelled section and cannot support claims in the ab
    50 epochs), which reproduced the published ResNet-18 on the Kaggle copy within tolerance (C012, post hoc);
    (b) ResNet-18 pretrained and ViT-Tiny pretrained: AdamW with warm-up and cosine decay as in P3, with the
    epoch budget chosen by a short validation-only comparison (30 vs 50 epochs) on the R0 training data before
-   freezing; (c) model selection by validation NLL for all; 5 seeds each. GPU-hour estimate to be printed by a
-   script from the `train_seconds` recorded in the P3 results before any launch (rule 9).
+   freezing; (c) model selection by validation NLL for all; 5 seeds each. GPU-hour estimate printed by `scripts/p4_gpu_estimate.py` (`results/p4/gpu_estimate_v1.json`, shown in
+   `docs/generated/P3b_evidence.md`): close to one week of Kaggle GPU quota, so the run may need two weeks or a
+   smaller plan (fewer epochs for the pretrained models). Srijeet decides.
 2. Exact severities for F1-F7 (proposal: chosen so that the median refit S/N spans from far above to below 3
    across each factor's severities, computed on a separate registered DESIGN split, never on test lenses:
    `configs/p4_design_severities_v1.yaml` and `_v2`; no model involved).

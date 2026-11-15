@@ -54,3 +54,15 @@ Source: `results/p4/power_v2.json`. n = images per class per rung (3 classes). H
 | 1000 | disc_0.05_delta_0.01: 0.68 / 0.26; disc_0.1_delta_0.02: 0.92 / 0.64; disc_0.1_delta_0.03: 1.00 / 0.98; disc_0.2_delta_0.05: 1.00 / 1.00 |
 | 2500 | disc_0.05_delta_0.01: 0.96 / 0.79; disc_0.1_delta_0.02: 1.00 / 0.99; disc_0.1_delta_0.03: 1.00 / 1.00; disc_0.2_delta_0.05: 1.00 / 1.00 |
 | 5000 | disc_0.05_delta_0.01: 1.00 / 0.99; disc_0.1_delta_0.02: 1.00 / 1.00; disc_0.1_delta_0.03: 1.00 / 1.00; disc_0.2_delta_0.05: 1.00 / 1.00 |
+
+## GPU-hour estimate for the proposed final training run (P4 draft 10.1)
+
+Source: `results/p4/gpu_estimate_v1.json` (from the epoch times recorded in the committed P3 results).
+
+| Model | epochs | seeds | GPU-hours |
+|---|---|---|---|
+| resnet18_pt | 50 | 5 | 6.1 |
+| resnet18_scratch | 50 | 5 | 6.5 |
+| vit_tiny | 50 | 5 | 10.1 |
+
+Total: **22.8 GPU-hours** (T4).
