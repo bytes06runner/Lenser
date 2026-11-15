@@ -260,3 +260,10 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Not done:** nothing here is a result. The trials are exploratory (`docs/research/exploratory/`), used unregistered seeds, and the subhalo-population claim (C2) needs a properly normalised population before it can be stated.
 - **Cost:** the oracle computation is cheap (seconds per hundred images on the Mac); the extra cost is design care, a pyHalo-based population for C2, and one more axis in the P5 analysis.
 - **Srijeet's explanation:** _to fill_
+
+### D-035 | 2026-11-16 | P3 | D-034 accepted by Srijeet; oracle signal-to-noise implemented for the P3 test split
+- **Srijeet's decision (2026-11-16, in chat):** adopt D-034: the physical information limit becomes the study's centrepiece.
+- **Implemented:** `lenser.oracle` (definition, noise-variance model, paired noise-free renderings), `scripts/p3_oracle_snr.py`, `configs/p3_oracle_snr_v1.yaml`, tests (`tests/test_oracle.py`, including a Monte-Carlo check that the variance formula equals the simulator's noise, and that the signal is zero without subhalos and grows with subhalo mass).
+- **Seeds:** the config re-renders the P3 simulator TEST images (same base seed and split id) without noise; it is registered in `configs/split_registry.yaml` as a pairing with `p3_baselines_sim_v1/test`, which the registry allows for test splits only. Nothing new is drawn, so image i of class c lines up with the test logits.
+- **Status of claims:** this run supports C1 only (signal size in the recipe as coded). C2 (physical subhalo population) still needs a properly normalised population; C3/C4 need the trained models' logits and belong in the P4 pre-registration for the confirmatory version.
+- **Srijeet's explanation:** _to fill_
