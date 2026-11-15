@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 00:45 IST | Account: A | Phase: P3 (in progress: simulator job running, v2 diagnostic waiting for a Kaggle GPU slot) | Last commit: 9042007 (handoff commit follows)
+Updated: 2026-11-16 00:55 IST | Account: A | Phase: P3 (in progress: simulator job and v2 diagnostic both RUNNING on Kaggle) | Last commit: a927a3b (handoff commit follows)
 
 ## Done this session
 - Kaggle-copy baselines v1 pulled and committed (`results/kaggle/p3_baselines_kaggle/20261115-2133_18ba9ca/`). ResNet-18 is OUTSIDE its pre-stated tolerance (about 20 points below the published value); ViT-Tiny has no published counterpart. Weights and logits are in `models/p3/p3_baselines_kaggle_v1/` (gitignored; hashes match results.json).
@@ -10,17 +10,16 @@ Updated: 2026-11-16 00:45 IST | Account: A | Phase: P3 (in progress: simulator j
 
 ## In progress (exact files/functions, what is half-finished)
 - `srijeetbanerjee/lenser-p3-baselines-sim` (version 2 of the kernel, pinned `18ba9ca`): RUNNING since about 21:35 IST on 2026-11-15; estimate 3.5-4 GPU-hours.
-- `srijeetbanerjee/lenser-p3-baselines-kaggle-v2`: **NOT YET PUSHED.** Kaggle refused with *Maximum batch GPU session count of 2 reached* (the running simulator job plus, probably, its stale queued first version). Push it when a slot frees:
-  `uvx --with six kaggle kernels push -p kaggle/jobs/p3_baselines_kaggle_v2 --accelerator NvidiaTeslaT4`
-  Estimate about 2 GPU-hours. If the stale queued session never clears, Srijeet can cancel it on kaggle.com (the "..." menu in the Active Events panel).
+- `srijeetbanerjee/lenser-p3-baselines-kaggle-v2` (pinned `e98efc9`): **RUNNING** since about 00:45 IST on 2026-11-16 (Srijeet cancelled a duplicate first version of the simulator job that held the second GPU slot). Estimate about 2 GPU-hours.
 - `scripts/p3_report.py` knows the v1 Kaggle job and the simulator job only; add the v2 job when its results exist.
 
 ## Next 3 steps (concrete commands)
 1. Simulator job: `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-sim`; when COMPLETE pull with `kaggle kernels output ... -p <scratch>`, copy `p3_baselines_sim_v1/results.json` to `results/kaggle/p3_baselines_sim/<YYYYMMDD-HHMM>_18ba9ca/p3_baselines_sim_v1/`, weights and logits to `models/p3/p3_baselines_sim_v1/`, check hashes, commit.
-2. v2 job: push (command above), wait, pull the same way into `results/kaggle/p3_baselines_kaggle_v2/<run_id>/p3_baselines_kaggle_v2/` and `models/p3/p3_baselines_kaggle_v2/`.
+2. v2 job: `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-kaggle-v2`; when COMPLETE pull the same way into `results/kaggle/p3_baselines_kaggle_v2/<run_id>/p3_baselines_kaggle_v2/` and `models/p3/p3_baselines_kaggle_v2/`.
 3. Extend `scripts/p3_report.py` (+ test) with the v2 job, generate `docs/generated/P3_evidence.md`, write the gate verdict (v1 outside tolerance; v2 explains it or not), propose the final simulator training run (recipe, 5 seeds, GPU estimate) for Srijeet's approval, then run the P3 audit.
 
 ## Open questions for Srijeet
+0. Which improvements from the plan below do you want in scope (items 2, 4, 5, 8 change the size of the study)?
 1. After v2: approve a final 5-seed training run of the study models on the simulator (estimate to follow)?
 2. D-019: was the 2026-11-15 instruction your approval of P1?
 3. OK to download about 1 MB from the second mirror `dmitriizagorulia/gsoc-deeplense-common` to compare with our manifest?
@@ -31,7 +30,7 @@ Updated: 2026-11-16 00:45 IST | Account: A | Phase: P3 (in progress: simulator j
 - `lenser-p3-smoke`: COMPLETE (pass).
 - `lenser-p3-baselines-kaggle`: COMPLETE; results committed (see above).
 - `lenser-p3-baselines-sim`: RUNNING; outputs go to `results/kaggle/p3_baselines_sim/<run_id>/`.
-- `lenser-p3-baselines-kaggle-v2`: waiting to be pushed; outputs go to `results/kaggle/p3_baselines_kaggle_v2/<run_id>/`.
+- `lenser-p3-baselines-kaggle-v2`: RUNNING; outputs go to `results/kaggle/p3_baselines_kaggle_v2/<run_id>/`.
 - Code dataset `srijeetbanerjee/lenser-src` (private): bundle of `main` at `aaa9abc`. Refresh before pinning a newer commit: `git bundle create <dir>/lenser.bundle main`, a `dataset-metadata.json` with `{"id": "srijeetbanerjee/lenser-src", "title": "lenser-src", "licenses": [{"name": "other"}]}`, then `uvx --with six kaggle datasets version -p <dir> -m "main at <sha>"`.
 - Kaggle limit: 2 GPU batch sessions at once per account.
 
@@ -49,6 +48,14 @@ Updated: 2026-11-16 00:45 IST | Account: A | Phase: P3 (in progress: simulator j
 - Never edit a committed config; new sims must be registered in `configs/split_registry.yaml` first.
 - Do not run two accounts in this folder at once (both would push the same jobs).
 
+### Project position and improvement plan (Srijeet asked for this on 2026-11-16; full text: `docs/research/P3_position_and_improvements.md`)
+- **What we do, simply:** DeepLense networks guess the kind of dark matter from simulated lensing images. We do not find dark matter; we test whether those networks stay accurate AND honest about their confidence as images get more realistic, whether they can say "I don't know", and whether common fixes restore honesty.
+- **Honest position:** a careful measurement study, not a field-beating result; no "first"/"best" claims. Engineering discipline is strong; science results do not exist yet (no shifted evaluation; first ResNet-18 baseline below the published number, v2 diagnostic running).
+- **GSoC:** emailing ml4-sci@cern.ch is fine any time (never mentors directly). Admission is separate and not guaranteed: test tasks + CV + proposal fitting an idea on their list (2027 list, tests and dates not published yet; unverified).
+- **DeepLense has:** many classifiers, domain adaptation judged by accuracy/AUROC, simulators. **It lacks:** any calibration, abstention or out-of-distribution evaluation in code; working dataset links, seeds, checksums; noise in Models II/III as coded; realistic-image tests of the classification task.
+- **Improvement plan, in order:** (1) sound baselines: read v2, then one final 5-seed simulator run, CNN and transformer both pretrained; (2) dose-response curves: several severities per realism factor; (3) physically grounded rungs (instrument settings with real noise, licensed real sources, pyHalo line-of-sight halos, lens multipoles); (4) shortcut audit: does the classifier use physics or simulator quirks (P2 findings H1-H5); (5) extended (NFW-type) subhalos as an extra factor; (6) evaluation fixed in P4: proper scores first, debiased calibration error, risk-coverage areas, paired statistics; (7) abstention framed as follow-up triage; (8) label-free look at real lens images (later list unless approved); (9) upstream drafts: evaluation utility, data note, reproducibility findings.
+- **For the next session:** do not start any of (2)-(5), (8) without Srijeet's choice; they belong in the P4 pre-registration discussion.
+
 ## Resume commands
 ```
 git pull
@@ -56,5 +63,5 @@ git config user.name bytes06runner && git config user.email cybrobasics@gmail.co
 make setup && uv pip install --python .venv/bin/python -e ".[dev,lit,sim,ml]"
 make test
 uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-sim
-uvx --with six kaggle kernels push -p kaggle/jobs/p3_baselines_kaggle_v2 --accelerator NvidiaTeslaT4
+uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-kaggle-v2
 ```

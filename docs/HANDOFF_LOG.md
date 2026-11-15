@@ -40,3 +40,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Kaggle-copy v1 baselines committed: ResNet-18 outside its pre-stated tolerance (D-032); Srijeet chose a methods review then the v2 diagnostic (D-033).
 - Review done (`docs/research/P3_methods_review.md`); recipe options, pretrained ResNet-18, candidate calibration/abstention/statistics library with tests; 15 method papers via the v3 search.
 - v2 diagnostic job ready and pinned (`e98efc9`) but not pushed yet: Kaggle allows 2 GPU sessions; simulator job still running.
+
+## 2026-11-16 00:55 IST | Account A | Phase P3 | a927a3b
+- v2 diagnostic launched after Srijeet cancelled a duplicate simulator session; both Kaggle jobs RUNNING.
+- Position and improvement plan written (`docs/research/P3_position_and_improvements.md`) and summarised in HANDOFF; upstream repos unchanged; no new overlapping paper found.
