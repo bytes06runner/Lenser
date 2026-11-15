@@ -24,8 +24,13 @@ from lenser.results_io import read_results
 
 JOBS = {
     "Kaggle copy (GSoC Common Test I data)": "results/kaggle/p3_baselines_kaggle",
+    "Kaggle copy, v2 diagnostic (POST HOC, D-033)": "results/kaggle/p3_baselines_kaggle_v2",
     "Simulator (DeepLenseSim Model I recipe)": "results/kaggle/p3_baselines_sim",
 }
+# Descriptive information-limit results (optional sections; shown when the committed file exists)
+ORACLE = Path("results/p3/oracle_snr_v1.json")
+INFORMATION = Path("results/p3/information_v1.json")
+JOIN = Path("results/p3/snr_join_v1.json")
 OUT = Path("docs/generated/P3_evidence.md")
 METRICS = (("test_accuracy", "accuracy", 100.0, ".2f"), ("test_macro_auc", "macro AUC", 1.0, ".4f"),
            ("test_nll", "NLL", 1.0, ".4f"), ("test_ece_15", "ECE (15 bins)", 1.0, ".4f"))
@@ -108,6 +113,83 @@ def render(docs: dict[str, tuple[Path, dict]]) -> str:
     return "\n".join(out)
 
 
+def _q(d: dict, spec: str = ".3g") -> str:
+    return " / ".join(format(d[k], spec) for k in ("q05", "q25", "q50", "q75", "q95"))
+
+
+def render_oracle(path: Path, doc: dict) -> list[str]:
+    r, pr = doc["results"], doc["provenance"]
+    L = ["## Oracle substructure S/N, simulator test split (descriptive, D-035)", "",
+         f"Source: `{path.as_posix()}` (commit `{pr['git_commit'][:10]}`; paired with `{r['pairs_with']}`).", "",
+         "| Class | n | S/N quantiles 5 / 25 / 50 / 75 / 95 % | share below 1 / 3 / 5 |", "|---|---|---|---|"]
+    for cls, c in r["classes"].items():
+        sb = " / ".join(format(c["share_below"][k], ".4f") for k in sorted(c["share_below"], key=float))
+        L.append(f"| {cls} | {c['n']} | {_q(c['quantiles'])} | {sb} |")
+    return L + [""]
+
+
+def render_information(path: Path, doc: dict) -> list[str]:
+    r, pr = doc["results"], doc["provenance"]
+    L = ["## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038)", "",
+         f"Source: `{path.as_posix()}` (commit `{pr['git_commit'][:10]}`; paired with `{r['pairs_with']}`). "
+         "Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source "
+         "parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.", ""]
+    if "oracle_cross_check_max_rel_diff" in r:
+        cc = ", ".join(f"{k} {v:.2e}" for k, v in r["oracle_cross_check_max_rel_diff"].items())
+        L += [f"Oracle values cross-checked against `{ORACLE.as_posix()}`: max relative difference {cc}.", ""]
+    for name, v in r["variants"].items():
+        L += [f"### Variant `{name}` (overrides: `{v['overrides']}`)", "",
+              "| Class | measure | S/N quantiles | share below 1 / 3 / 5 |", "|---|---|---|---|"]
+        for cls, c in v["classes"].items():
+            for meas in ("snr_oracle", "snr_linear", "snr_refit"):
+                sm = c["summary"][meas]
+                sb = " / ".join(format(sm["share_below"][k], ".4f") for k in sorted(sm["share_below"], key=float))
+                L.append(f"| {cls} | {meas} | {_q(sm['quantiles'])} | {sb} |")
+        L += ["", "| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |",
+              "|---|---|---|---|---|"]
+        for cls, c in v["classes"].items():
+            L.append(f"| {cls} | {_q(c['fraction_absorbed_linear_quantiles'], '.3f')} | "
+                     f"{_q(c['refit_over_linear_quantiles'], '.3f')} | {c['condition_number_max']:.3g} | "
+                     f"{c['refit_status_counts']} |")
+        L.append("")
+    return L
+
+
+def render_join(path: Path, doc: dict) -> list[str]:
+    r, pr = doc["results"], doc["provenance"]
+    L = ["## Accuracy and confidence against the information measures (descriptive, P3)", "",
+         f"Source: `{path.as_posix()}` (commit `{pr['git_commit'][:10]}`); variant `{r['variant']}`; seed ensemble "
+         "(mean of probabilities, no temperature scaling). Spearman correlation between each measure and P(true "
+         "class), with a 95% bootstrap interval.", "",
+         "| Model | class | measure | Spearman (95% CI) | accuracy, lowest / highest bin | mean confidence, lowest / highest bin |",
+         "|---|---|---|---|---|---|"]
+    for model, m in r["models"].items():
+        ens = m["ensemble"]
+        for cls in ("cdm", "axion"):
+            for meas, t in ens[cls].items():
+                ci = t["spearman_measure_vs_p_true"]
+                b0, b1 = t["bins"][0], t["bins"][-1]
+                L.append(f"| `{model}` | {cls} | {meas} | {ci['estimate']:.3f} ({ci['lo']:.3f}, {ci['hi']:.3f}) | "
+                         f"{b0['accuracy']:.3f} / {b1['accuracy']:.3f} | {b0['mean_confidence']:.3f} / {b1['mean_confidence']:.3f} |")
+        L.append(f"| `{model}` | no_sub (reference) | — | — | accuracy {ens['no_sub_reference']['accuracy']:.3f} | "
+                 f"confidence {ens['no_sub_reference']['mean_confidence']:.3f} |")
+    L.append("")
+    for model, m in r["models"].items():
+        L.append(f"![{model}]({Path(m['figure']).relative_to('docs/generated').as_posix()})")
+    return L + [""]
+
+
+def render_extras(root: Path) -> list[str]:
+    out = []
+    for path, fn in ((ORACLE, render_oracle), (INFORMATION, render_information), (JOIN, render_join)):
+        if (root / path).exists():
+            doc = read_results(root / path)
+            if doc["provenance"]["git_dirty"]:
+                raise ReportError(f"{path}: written from a dirty tree")
+            out += fn(path, doc)
+    return out
+
+
 def load(root: Path) -> dict[str, tuple[Path, dict]]:
     docs = {}
     for label, job_dir in JOBS.items():
@@ -123,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    text = render(load(Path(".")))
+    text = render(load(Path("."))) + "\n" + "\n".join(render_extras(Path(".")))
     if args.check:
         ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text
         print("p3_report: up to date" if ok else "p3_report: docs/generated/P3_evidence.md is stale; run scripts/p3_report.py")
