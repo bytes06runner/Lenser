@@ -1,0 +1,163 @@
+{
+  "provenance": {
+    "config": {
+      "archive": "data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample.tar.gz",
+      "denoise_nsigma": 2.0,
+      "manifest": "data/manifests/cosmos_23.5.sha256",
+      "n_check": 5,
+      "pools": {
+        "test": [
+          9
+        ],
+        "train": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "val": [
+          8
+        ]
+      },
+      "root": "data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample",
+      "selection": {
+        "hlr_max_arcsec": 0.6,
+        "hlr_min_arcsec": 0.15,
+        "mag_max": 22.5,
+        "n_max": 6.0,
+        "n_min": 0.5
+      },
+      "source": {
+        "doi": "10.5281/zenodo.3242143",
+        "download_command": "curl -L -o data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample.tar.gz https://zenodo.org/records/3242143/files/COSMOS_23.5_training_sample.tar.gz?download=1",
+        "extract_command": "tar -xzf data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample.tar.gz -C data/raw/cosmos_real_galaxy",
+        "file": "COSMOS_23.5_training_sample.tar.gz",
+        "zenodo_record": "3242143"
+      }
+    },
+    "config_sha256": "9870de186725591073bdcee8dd731eec048fa3cbfdbc502c040462b35a76c15c",
+    "created_utc": "2026-11-15T21:42:37+00:00",
+    "dataset_version": "cosmos_23.5:907f80d32ef63392",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p3b_cosmos_inventory.py",
+      "sha256": "8758c49498b21786c2f9520d9a64d4ba4b13bf00682f2efa056cb0635e223aa1",
+      "tracked": true
+    },
+    "git_commit": "416a2092af1f5696d8e2ae9d79435f3ba81ce315",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.3",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "archive": {
+      "bytes": 4420324733,
+      "name": "COSMOS_23.5_training_sample.tar.gz",
+      "sha256": "8e84899c9e696da1790cae54871e69a79c406f2e29d08f2f191fc50a5b2b38d3"
+    },
+    "catalogue_galaxies": 56062,
+    "manifest": {
+      "n_files": 119,
+      "path": "data/manifests/cosmos_23.5.sha256",
+      "sha256": "907f80d32ef63392bebaa8dd36b679853d10ae411bcd3ba471d2a25ca9419672",
+      "total_bytes": 5877474462
+    },
+    "pools": {
+      "test": {
+        "buckets": [
+          9
+        ],
+        "first_idents": [
+          67356,
+          95137,
+          136925,
+          167918,
+          155137
+        ],
+        "n_galaxies": 1606,
+        "stamp_side_pixels_checked": [
+          71,
+          109,
+          139,
+          191,
+          117
+        ]
+      },
+      "train": {
+        "buckets": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "first_idents": [
+          143346,
+          166341,
+          9205,
+          29162,
+          91214
+        ],
+        "n_galaxies": 13389,
+        "stamp_side_pixels_checked": [
+          143,
+          149,
+          107,
+          87,
+          179
+        ]
+      },
+      "val": {
+        "buckets": [
+          8
+        ],
+        "first_idents": [
+          81583,
+          147475,
+          156919,
+          99468,
+          156619
+        ],
+        "n_galaxies": 1643,
+        "stamp_side_pixels_checked": [
+          95,
+          99,
+          241,
+          79,
+          101
+        ]
+      }
+    },
+    "selection": {
+      "hlr_max_arcsec": 0.6,
+      "hlr_min_arcsec": 0.15,
+      "mag_max": 22.5,
+      "n_max": 6.0,
+      "n_min": 0.5
+    },
+    "source": {
+      "doi": "10.5281/zenodo.3242143",
+      "download_command": "curl -L -o data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample.tar.gz https://zenodo.org/records/3242143/files/COSMOS_23.5_training_sample.tar.gz?download=1",
+      "extract_command": "tar -xzf data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample.tar.gz -C data/raw/cosmos_real_galaxy",
+      "file": "COSMOS_23.5_training_sample.tar.gz",
+      "zenodo_record": "3242143"
+    }
+  },
+  "schema": "lenser.results/v1"
+}
