@@ -14,3 +14,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Verdict: calibration + abstention of substructure classifiers across a realism ladder not found; gap open but narrow (`docs/novelty_check.md`).
 - Independent P1 audit PASS; fixes via v2 configs; focused re-check's 3 low wording FAILs fixed.
 - Waiting for Srijeet: P2 approval, EMAIL-001 timing, Kaggle token, optional ADS token.
+
+## 2026-11-15 15:31 IST | Account B | Phase P2 | 7aa9bdd
+- P2 started on Srijeet's instruction (D-019); wide research pass; upstream unchanged, novelty verdict unchanged.
+- All official DeepLense Model I-III links dead; DeepLenseSim code differs from its READMEs (no noise in Models II/III, fixed lens shape and subhalo count, slope, Einstein-radius distances, Model IV source leakage); hypotheses H1-H4 for P4.
+- Added source-check script/results, generated P2 evidence page, `sim` extra, 11-image lenstronomy notebook, maths primer, data cards, D-019..D-023, EMAIL-002/ISSUE-001 drafts.
+- Waiting for Srijeet: D-021 data strategy (own simulator / Kaggle mirror / email), P2 gate amendment.
