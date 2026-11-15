@@ -1,48 +1,53 @@
 # HANDOFF
-Updated: 2026-11-15 12:28 IST | Account: A | Phase: P0 (done, awaiting Srijeet's approval to start P1) | Last commit: 18355d6
+Updated: 2026-11-15 14:59 IST | Account: A | Phase: P1 (done, awaiting Srijeet's approval to start P2) | Last commit: d0d54c3
 
 ## Done this session
-- P0 scaffold: `src/lenser/` (provenance, results_io, hashing, seal, checkpoint), `scripts/` (verify_bib, make_macros, check_language), Makefile, GitHub Actions CI, CLAUDE.md (14 hard rules incl. upstream read-only and commit identity), docs (decisions D-001..D-013, claims, glossary, later, data_cards template, upstream draft templates, brief copies), Kaggle job template (`launch.py` + `job.py` + `kernel-metadata.json`), MIT license.
-- Gate: `make clean-clone-test` passes at `18355d6` (129 passed, 1 network test skipped by design; it passes when enabled). CI on GitHub is green for earlier P0 commits.
-- Verification: three independent review rounds. Round 1 (12 FAIL) and round 2 (3 new defects) are fixed; round 3 PASS with no FAIL rows; its 5 low-severity items fixed afterwards with tests (D-013).
+- P0 approved by Srijeet; P1 (literature and novelty check) completed.
+- Scripted, dated literature evidence: `scripts/lit_search.py` (arXiv API), `scripts/fulltext_scan.py` (PDF keyword counts + SHA-256), `scripts/upstream_scan.py` (DeepLense repo at `0f17e80`, read-only), `scripts/p1_report.py` → `docs/generated/P1_evidence.md`, `scripts/make_bib.py` → `paper/refs.bib` (51 entries at last run; all pass `make verify-bib-online`).
+- Documents: `docs/related_work.md` (closest work, verbatim quotes checked against the cited paper by `tests/test_p1_docs.py`), `docs/novelty_check.md` (verdict, limits, fallback angles, re-check plan), claims C001-C006 (PASS), decisions D-014..D-018, glossary P1 terms, `docs/learning/P1_explained.md`, draft EMAIL-001 to ml4-sci@cern.ch (not sent).
+- **Verdict:** not done as a whole; gap open but narrow. Must cite prasha2025, alexander2021, agarwal2024, swierc2024, filipp2024, tsang2024; no "first" claims.
+- Verification: P1 audit (`docs/audits/P1_audit.md`, PASS, verdict supported, no FAIL rows) → fixes via v2 configs → focused re-check (`docs/audits/P1_recheck.md`, 3 low wording FAILs) → those fixed in `d0d54c3`.
 
 ## In progress (exact files/functions, what is half-finished)
 - Nothing half-finished in code.
-- `docs/decisions.md`: every "Srijeet's explanation" field (D-001..D-013) is still `_to fill_` — Srijeet writes these after reading the code.
+- `docs/decisions.md`: all "Srijeet's explanation" fields (D-001..D-018) still `_to fill_`.
 
 ## Next 3 steps (concrete commands)
-1. Srijeet: read `docs/learning/P0_explained.md` and the code, fill the explanation fields in `docs/decisions.md`, then approve P1 (or not).
-2. On approval, start P1: create `docs/related_work.md` and `docs/novelty_check.md`; add references only via arXiv/Crossref and check with `make verify-bib-online`.
-3. P1 must cover: arXiv:1909.07346, arXiv:2008.12731, arXiv:2203.00690, arXiv:2401.16624, NRE/SNPE robustness to distribution shift in lensing, DeepLense repo's domain-adaptation and self-supervised folders (read-only, record upstream commit), and calibration/selective-prediction references; end with a plain verdict on the gap.
+1. Srijeet: read `docs/novelty_check.md`, skim the off-topic list in `docs/generated/P1_evidence.md` §2, read `docs/learning/P1_explained.md`; approve P2 (or not).
+2. On approval, P2: a notebook generating ~10 lensing images with lenstronomy, one setting at a time (`notebooks/P2_lenstronomy_tour.ipynb`); add lenstronomy/pyHalo as a pinned optional extra with a decision entry (check their supported Python versions against 3.11 first).
+3. P2: locate DeepLense Model I-IV datasets and DeepLenseSim; verify sizes, classes, image shapes, licenses yourself; write `docs/data_cards.md` with SHA-256 checksums (`lenser.hashing.file_sha256`).
 
 ## Open questions for Srijeet
-1. Approve P0 and start P1?
-2. Kaggle access to the private repo: OK to create a fine-grained GitHub token (read-only Contents on bytes06runner/Lenser only) stored as a Kaggle Secret `GITHUB_TOKEN`? Alternative: make the repo public later, or upload the package as a Kaggle dataset.
-3. Install a LaTeX distribution (MacTeX or tectonic) before P7? `make paper` currently skips the PDF.
-4. Should every brief copy in `docs/brief/` stay in the repo? They are lightly edited (AI product names replaced).
+1. Approve P1 and start P2?
+2. Send EMAIL-001 (`docs/upstream/email_drafts.md`) now, or after the P3 baseline (draft suggests after P3)?
+3. Kaggle access to the private repo: create a read-only fine-grained GitHub token as Kaggle Secret `GITHUB_TOKEN`? (carried from P0)
+4. NASA ADS: do you want to create an ADS API token so the novelty re-check and the ML4PS workshop papers can be checked there? (token stays outside the repo)
+5. Install LaTeX before P7? (carried from P0)
 
 ## Kaggle jobs (name, status, where outputs go)
-- None run. Template only (`kaggle/jobs/_template/`). Kaggle CLI not installed on the Mac yet.
+- None run. Template only (`kaggle/jobs/_template/`).
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
-- Last audit: `docs/audits/P0_audit.md` (round 3, commit `aa927e8`): PASS, no FAIL. Earlier rounds: `P0_audit_round1.md`, `P0_audit_round2.md`.
-- UNCLEAR, carried: Kaggle output/input paths, session time limit and git version (≥2.31 needed for `GIT_CONFIG_*`) are unverified until the first smoke job.
-- Not audited yet: the five small round-3 fixes in `18355d6` (tests cover them); the P1 audit should glance at them.
+- P0: `docs/audits/P0_audit.md` (round 3) PASS.
+- P1: `docs/audits/P1_audit.md` PASS; `docs/audits/P1_recheck.md` → its 3 low FAILs fixed in `d0d54c3` (not re-audited; covered by tests where testable). Accepted low items listed in D-018.
+- Last `make clean-clone-test`: 151 passed, 1 skipped (network test).
 
 ## Risks / things the next session must not forget
-- Commit identity: `git config user.name bytes06runner` and `user.email cybrobasics@gmail.com` in this repo; no co-author trailers, no AI product names in commits or files (`tests/test_repo_hygiene.py` fails otherwise; only the file name `CLAUDE.md` is allowed).
-- Upstream DeepLense is read-only; drafts only in `docs/upstream/`; Srijeet sends everything.
-- The links in `docs/brief/overview.md` are unverified (several point to library catalogues and aggregator pages); never cite them without P1 verification.
-- Planned for P4: a script comparing local tags with GitHub's and tag dates with result dates (D-005); tags are pushed at once and never moved.
-- Accepted limitations: D-003 (`.git/info/exclude`-hidden code), D-005 (tag deletion), D-013 (language check vs arbitrary LaTeX macros), results README (fully faked + committed results files are caught only by review).
-- `DATASET_VERSION` in each Kaggle job must include the data's SHA-256.
-- No dependency lock file yet; consider `uv lock` when heavy deps arrive in P2/P3.
-- Kaggle username: `srijeetbanerjee`. Python 3.11 (check Kaggle's image and lenstronomy/pyHalo support in P2).
+- Commit identity: `bytes06runner <cybrobasics@gmail.com>`; no co-author trailers; no AI product names in commits or files (hygiene test).
+- Never edit committed run configs: new search → new dated config (`configs/p1_lit_search_v3.yaml` etc.) and new results file. Re-run the novelty search before any submission (`docs/novelty_check.md`, re-check plan).
+- Never edit `docs/generated/` or `paper/refs.bib` by hand; regenerate (`make p1-report`, `scripts/make_bib.py`). Tests fail if stale.
+- In `docs/related_work.md` / `docs/novelty_check.md`, double quotes = verbatim evidence only; use italics for emphasis.
+- Upstream DeepLense checkout for `upstream_scan.py` lives outside the repo (re-create with the commands in the script's docstring at commit `0f17e80`).
+- PDFs for the full-text scan are cached in `data/cache/p1_pdfs/` (gitignored); a fresh clone re-downloads them.
+- Overview links in `docs/brief/overview.md` other than those listed as verified in `docs/related_work.md` are still unverified.
+- Planned for P4: tag-check script (local vs GitHub tags, tag dates vs result dates).
+- Consider candidate extra rung from `oriordan2023` (lens multipoles) when writing the pre-registration in P4.
 
 ## Resume commands
 ```
 git pull
 git config user.name bytes06runner && git config user.email cybrobasics@gmail.com
-make setup && make test
+make setup && uv pip install --python .venv/bin/python -e ".[dev,lit]"
+make test
 make clean-clone-test
 ```
