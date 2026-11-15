@@ -48,6 +48,26 @@ checks no image appears in two splits (`assert_disjoint` on content hashes), has
 statistics and timing, and writes a results file with provenance. It refuses to write into a non-empty folder,
 so generated data is never silently overwritten.
 
+## Guards added after the P2 audit
+
+- **Split registry** (`configs/split_registry.yaml`, checked by `check_registry` in `p2_generate.py`): every
+  `(base_seed, split_id)` the generator uses must be listed, with its dataset, split and role. A seed pair may
+  appear twice only when a **test** split is declared as *paired with* another test split (same lenses, one factor
+  switched: how shift rungs will be made). A training or validation seed pair can never be reused, because a test
+  image drawn from it would share its lens and subhalos with a training image even though its pixels (and so its
+  hash) differ. The registry is append-only, and a test checks that against git history.
+- **No overwriting:** the P2 scripts refuse to write a results file that already exists. A re-run needs a new
+  config and a new results path.
+- **Golden-value test:** three tiny noiseless images must keep the same pixel sums to 1e-5. If a package update
+  changes the images, the test fails, and the change needs a decision entry.
+
+## A pairing caveat
+
+Pairing holds per ingredient stream. Inside the substructure stream, the *number* of subhalos decides how many
+random numbers come before the positions. So switching `n_sub_poisson` (or changing `n_sub`) changes the subhalo
+masses and positions, not just their count. Switches that leave the substructure stream untouched (noise, PSF,
+pixels, lens-shape spreads, source knots) keep perfect pairing.
+
 ## Honest limits
 
 - It reproduces DeepLenseSim **Model I**. Euclid-like and HST-like presets (Models II/III) are not written yet;

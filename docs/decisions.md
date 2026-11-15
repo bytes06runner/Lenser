@@ -177,3 +177,17 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
   - The "Srijeet's explanation" fields are Srijeet's to fill.
 - **Open for Srijeet (F1, F15):** confirm the gate reading of D-024 (or require the P3 training-set config and checksums before closing P2), and confirm D-019 (P1 approval).
 - **Srijeet's explanation:** _to fill_
+
+### D-027 | 2026-11-15 | P2 | Fixes from the focused P2 re-check
+- **Re-check:** `docs/audits/P2_recheck.md` (commit `03b6354`): 18 of 19 rows PASS. The one FAIL was the stale HANDOFF, fixed by this session's handoff. The three FAIL rows of the first audit are confirmed fixed.
+- **Fixed:**
+  - D1: a registry role must equal its split name (train, val or test), or be `sanity`, which can never anchor a pairing.
+  - D2: append-only is now tested against the file's git history.
+  - D3: every `pairs_with` must point to an existing, unpaired test entry with the same seed pair, and duplicate (dataset, split) entries are refused.
+  - D4: seeds and split ids must be real ints, the check runs inside `generate()` itself, and the registry path no longer depends on the working directory.
+  - D5: no-overwrite tests for all three P2 scripts.
+  - D6: the golden-test docstring says it does not cover noise.
+  - D7: the class mapping on the Kaggle data card is *from folder names only*.
+  - D8: the guards and the `n_sub_poisson` pairing caveat are explained in `docs/learning/P2_simulator_walkthrough.md`.
+- **Not re-audited:** these fixes came after the re-check. Tests cover them, and the P4 audit must cover the registry again before any test set is sealed.
+- **Srijeet's explanation:** _to fill_

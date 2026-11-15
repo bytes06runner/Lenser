@@ -169,7 +169,9 @@ def test_generate_tiny_dataset(tmp_path):
            "overrides": {"num_pix": 24, "pix_scale": 0.2, "n_sub": 3, "vortex_n": 5},
            "splits": {"train": {"split_id": 0, "n_per_class": 3}, "val": {"split_id": 1, "n_per_class": 1}},
            "estimate_for_images": 1000}
-    out = gen.generate(cfg, tmp_path)
+    reg = [{"base_seed": 1, "split_id": 0, "dataset": "t", "split": "train", "role": "train"},
+           {"base_seed": 1, "split_id": 1, "dataset": "t", "split": "val", "role": "val"}]
+    out = gen.generate(cfg, tmp_path, registry=reg)
     assert out["n_images"] == 12 and out["splits_disjoint_by_content_hash"]
     arr = np.concatenate([np.load(tmp_path / "train" / "cdm" / f) for f in ("images_00000.npy", "images_00001.npy")])
     assert arr.shape == (3, 24, 24) and arr.dtype == np.float32
@@ -229,9 +231,10 @@ def test_committed_registry_is_valid_and_covers_committed_configs():
 
 @sim_needed
 def test_golden_values_tripwire():
-    """Fails if a package update changes the images (lenstronomy is pinned; see D-020).
+    """Fails if a package update changes the noiseless images (lenstronomy is pinned; see D-020).
 
-    Noiseless images (no random noise draws), compared to 1e-5 relative, values recorded
+    It does NOT cover the noise step (noise is off here; the noise formulas are covered by the
+    determinism and pairing tests). Compared to 1e-5 relative, values recorded
     on 2026-11-15 with lenstronomy 1.14.3. If this fails after an intended upgrade, record a new
     decision entry and update the numbers; never change them silently.
     """
@@ -244,3 +247,61 @@ def test_golden_values_tripwire():
         img, _ = sim.simulate(label, dl.image_seed(11, 0, c, 0))
         got = (float(img.astype(np.float64).sum()), float(img[16, 8]), float(img.max()))
         assert got == pytest.approx(golden[label], rel=1e-5), label
+
+
+# ---------------------------------------------------------------- re-check fixes (D1-D5)
+
+def test_registry_role_must_match_split_name():
+    with pytest.raises(SystemExit):
+        gen.check_registry(_reg((1, 0, "a", "train", "test")))
+
+
+def test_registry_rejects_duplicate_names_and_stray_pairings():
+    with pytest.raises(SystemExit):
+        gen.check_registry(_reg((1, 0, "a", "test", "test"), (1, 1, "a", "test", "test")))
+    stray = _reg((1, 2, "a", "test", "test"), (1, 3, "b", "test", "test"))
+    stray[1]["pairs_with"] = "a/test"          # different key: the pairing claim would be false
+    with pytest.raises(SystemExit):
+        gen.check_registry(stray)
+
+
+def test_registry_and_config_require_real_ints():
+    with pytest.raises(SystemExit):
+        gen.check_registry(_reg((1.0, 0, "a", "train", "train")))
+    entries = _reg((1, 0, "a", "train", "train"))
+    with pytest.raises(SystemExit):
+        gen.check_config_against_registry({"name": "a", "base_seed": 1.7, "splits": {"train": {"split_id": 0}}}, entries)
+    with pytest.raises(SystemExit):
+        gen.check_config_against_registry({"name": "a", "base_seed": "1", "splits": {"train": {"split_id": 0}}}, entries)
+
+
+def test_registry_is_append_only_in_git_history():
+    import subprocess
+    rel = "configs/split_registry.yaml"
+    current = yaml.safe_load((REPO_ROOT / rel).read_text())["entries"]
+    commits = subprocess.run(["git", "log", "--format=%H", "--", rel], cwd=REPO_ROOT,
+                             capture_output=True, text=True).stdout.split()
+    for c in commits:
+        old = subprocess.run(["git", "show", f"{c}:{rel}"], cwd=REPO_ROOT, capture_output=True, text=True)
+        if old.returncode != 0:
+            continue
+        old_entries = yaml.safe_load(old.stdout)["entries"]
+        assert current[:len(old_entries)] == old_entries, f"registry entries changed or removed since {c[:10]}"
+
+
+def test_generator_refuses_to_overwrite_results(tmp_path):
+    out = tmp_path / "r.json"
+    out.write_text("{}")
+    with pytest.raises(SystemExit, match="never overwritten"):
+        gen.main([str(REPO_ROOT / "configs/p2_generate_timing_v1.yaml"), str(out)])
+    assert out.read_text() == "{}"
+
+
+@pytest.mark.parametrize("script", ["scripts/p2_source_check.py", "scripts/p2_inventory.py"])
+def test_other_p2_scripts_refuse_to_overwrite(tmp_path, script):
+    mod = load_module(script, script.replace("/", "_").replace(".py", "_ow"))
+    out = tmp_path / "r.json"
+    out.write_text("{}")
+    with pytest.raises(SystemExit, match="never overwritten"):
+        mod.main([str(REPO_ROOT / "configs/p2_source_check.yaml"), str(out)])
+    assert out.read_text() == "{}"

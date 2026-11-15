@@ -43,7 +43,7 @@ def settings_from_config(cfg: dict) -> SimSettings:
     return SimSettings.from_dict(cfg.get("overrides") or {}, base=PRESETS[cfg["preset"]])
 
 
-REGISTRY = Path("configs/split_registry.yaml")
+REGISTRY = Path(__file__).resolve().parents[1] / "configs" / "split_registry.yaml"
 ROLES = {"train", "val", "test", "sanity"}
 
 
@@ -53,40 +53,69 @@ def validate_splits(splits: dict) -> None:
         raise SystemExit(f"split_ids must be distinct, got {ids}")
 
 
+def _strict_int(value, what: str) -> int:
+    """Seeds and split ids must be real ints: 1.7 or "1" must not silently match 1."""
+    if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+        raise SystemExit(f"{what} must be a non-negative int, got {value!r}")
+    return value
+
+
 def check_registry(entries: list[dict]) -> None:
-    """Refuse two entries sharing (base_seed, split_id), except declared pairings with a test split."""
+    """Rules (audit P2 F2 and re-check D1-D4):
+    - every entry has int base_seed/split_id, a known role, and a unique (dataset, split);
+    - role must equal the split name when the split is called train, val or test (or be 'sanity',
+      used for throwaway checks; a sanity entry can never anchor a pairing);
+    - an entry with `pairs_with` must be role test, point to an existing role-test entry with the SAME
+      (base_seed, split_id); every other (base_seed, split_id) appears exactly once.
+    """
+    names: dict[tuple[str, str], dict] = {}
     by_key: dict[tuple[int, int], list[dict]] = {}
-    names = {(e["dataset"], e["split"]): e for e in entries}
     for e in entries:
+        key = (_strict_int(e.get("base_seed"), "base_seed"), _strict_int(e.get("split_id"), "split_id"))
         if e.get("role") not in ROLES:
             raise SystemExit(f"registry entry {e} has an unknown role")
-        by_key.setdefault((int(e["base_seed"]), int(e["split_id"])), []).append(e)
-    for key, group in by_key.items():
-        if len(group) == 1:
+        if e["split"] in ("train", "val", "test") and e["role"] not in (e["split"], "sanity"):
+            raise SystemExit(f"registry entry {e}: role must be {e['split']!r} (or 'sanity', which can never anchor a pairing)")
+        name = (e["dataset"], e["split"])
+        if name in names:
+            raise SystemExit(f"{name[0]}/{name[1]} is registered twice")
+        names[name] = e
+        by_key.setdefault(key, []).append(e)
+    for e in entries:
+        if "pairs_with" not in e:
             continue
+        target = names.get(tuple(str(e["pairs_with"]).split("/", 1)))
+        if (e["role"] != "test" or target is None or "pairs_with" in target or target["role"] != "test"
+                or (target["base_seed"], target["split_id"]) != (e["base_seed"], e["split_id"])):
+            raise SystemExit(f"invalid pairing {e}: must be a test split with the same (base_seed, split_id) "
+                             f"as an existing, unpaired test split")
+    for key, group in by_key.items():
         anchors = [e for e in group if "pairs_with" not in e]
-        if len(anchors) != 1 or anchors[0]["role"] != "test":
+        if len(anchors) != 1:
             raise SystemExit(f"(base_seed, split_id) = {key} is reused outside a declared pairing with a test split: {group}")
-        for e in group:
-            if "pairs_with" in e:
-                target = names.get(tuple(e["pairs_with"].split("/", 1)))
-                if target is not anchors[0] or e["role"] != "test":
-                    raise SystemExit(f"invalid pairing {e}: must be a test split paired with the test anchor {anchors[0]}")
 
 
 def check_config_against_registry(cfg: dict, entries: list[dict]) -> None:
     check_registry(entries)
+    seed = _strict_int(cfg.get("base_seed"), "base_seed")
     for split, spec in cfg["splits"].items():
+        sid = _strict_int(spec.get("split_id"), "split_id")
         match = [e for e in entries if e["dataset"] == cfg["name"] and e["split"] == split
-                 and int(e["base_seed"]) == int(cfg["base_seed"]) and int(e["split_id"]) == int(spec["split_id"])]
+                 and e["base_seed"] == seed and e["split_id"] == sid]
         if not match:
-            raise SystemExit(f"{cfg['name']}/{split} (base_seed {cfg['base_seed']}, split_id {spec['split_id']}) is not in "
-                             f"{REGISTRY}; register it first (append-only)")
+            raise SystemExit(f"{cfg['name']}/{split} (base_seed {seed}, split_id {sid}) is not in "
+                             f"{REGISTRY.name}; register it first (append-only)")
 
 
-def generate(cfg: dict, out_dir: Path) -> dict:
+def load_registry() -> list[dict]:
+    return yaml.safe_load(REGISTRY.read_text())["entries"]
+
+
+def generate(cfg: dict, out_dir: Path, registry: list[dict] | None = None) -> dict:
+    """Generate the images. The registry check always runs (pass `registry` to use a test registry)."""
     settings = settings_from_config(cfg)
     validate_splits(cfg["splits"])
+    check_config_against_registry(cfg, load_registry() if registry is None else registry)
     sim = DeepLenseLikeSimulator(settings)
     shard_size = int(cfg.get("shard_size", 1000))
     files, hashes, stats = {}, {}, {}
@@ -148,7 +177,6 @@ def main(argv: list[str] | None = None) -> int:
     cfg = yaml.safe_load(Path(args.config).read_text())
     if Path(args.out).exists():
         raise SystemExit(f"{args.out} exists; results files are never overwritten (use a new name)")
-    check_config_against_registry(cfg, yaml.safe_load(REGISTRY.read_text())["entries"])
     out_dir = Path(cfg.get("out_root", "data/generated")) / cfg["name"]
     if out_dir.exists() and any(out_dir.iterdir()):
         raise SystemExit(f"{out_dir} is not empty; generated data are never overwritten (new name instead)")
