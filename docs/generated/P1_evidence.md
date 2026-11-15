@@ -4,14 +4,14 @@
 
 | Source | Results file | Commit | Data |
 |---|---|---|---|
-| arXiv search | `results/p1/lit_search.json` | `cbe0154102` | arXiv API, queried 2026-11-15 UTC |
-| full-text scan | `results/p1/fulltext_scan.json` | `cbe0154102` | PDFs listed in config; per-file SHA-256 recorded in results |
+| arXiv search | `results/p1/lit_search_v2.json` | `9d7b788484` | arXiv API, queried 2026-11-15 UTC |
+| full-text scan | `results/p1/fulltext_scan_v2.json` | `9d7b788484` | PDFs listed in config; per-file SHA-256 recorded in results |
 | upstream scan | `results/p1/upstream_scan.json` | `cbe0154102` | https://github.com/ML4SCI/DeepLense@0f17e80b4e8e5a720aeeea563573881ccd70adb0 |
 
 ## 1. arXiv search
 
-- Queries run: **30**; papers fetched directly by ID: **24**; unique papers seen: **160**.
-- Query strings are in `configs/p1_lit_search.yaml`. `total` is the hit count arXiv reported; `returned` is how many were retrieved (capped by `max_results`).
+- Queries run: **30**; papers fetched directly by ID: **28**; unique papers seen: **164**.
+- Query strings are in `configs/p1_lit_search_v2.yaml`. `total` is the hit count arXiv reported; `returned` is how many were retrieved (capped by `max_results`).
 
 | Query | total | returned |
 |---|---|---|
@@ -51,7 +51,7 @@
 | Category | Papers |
 |---|---|
 | closest | 6 |
-| related | 27 |
+| related | 31 |
 | foundation | 2 |
 | method | 12 |
 | off-topic on title screen | 113 |
@@ -71,6 +71,7 @@
 
 | arXiv | First author | Date | Title | Why |
 |---|---|---|---|---|
+| [1708.08843](https://arxiv.org/abs/1708.08843) | Levasseur | 2017-08-29 | Uncertainties in Parameters Estimated with Neural Networks: Application to Strong Gravitational Lensing | uncertainties of lens-parameter networks via variational BNNs; early calibrated-uncertainty reference (audit) |
 | [1905.07424](https://arxiv.org/abs/1905.07424) | Walmsley | 2019-05-17 | Galaxy Zoo: Probabilistic Morphology through Bayesian CNNs and Active Learning | calibrated Bayesian CNN posteriors for galaxy morphology (amendment) |
 | [1909.02005](https://arxiv.org/abs/1909.02005) | Brehmer | 2019-09-04 | Mining for Dark Matter Substructure: Inferring subhalo population properties from strong lenses with machine learning | subhalo population inference with calibrated likelihood ratios |
 | [1910.00015](https://arxiv.org/abs/1910.00015) | Rivero | 2019-09-30 | Direct Detection of Dark Matter Substructure in Strong Lens Images with Convolutional Neural Networks | CNN direct detection of substructure in strong-lens images |
@@ -84,9 +85,12 @@
 | [2210.01813](https://arxiv.org/abs/2210.01813) | Huertas-Company | 2022-10-04 | The DAWES review 10: The impact of deep learning for the analysis of galaxy surveys | review of deep learning for galaxy surveys |
 | [2211.00677](https://arxiv.org/abs/2211.00677) | Ćiprijanović | 2022-11-01 | Semi-Supervised Domain Adaptation for Cross-Survey Galaxy Morphology Classification and Anomaly Detection | semi-supervised domain adaptation for cross-survey galaxy morphology |
 | [2212.00044](https://arxiv.org/abs/2212.00044) | Legin | 2022-11-30 | A Framework for Obtaining Accurate Posteriors of Strong Gravitational Lensing Parameters with Flexible Priors and Implicit Likelihoods using Density Estimation | accurate posteriors for lensing macro-parameters with density estimation (amendment) |
+| [2308.09739](https://arxiv.org/abs/2308.09739) | Zhang | 2023-08-18 | Subhalo effective density slope measurements from HST strong lensing data with neural likelihood-ratio estimation | subhalo density slopes from real HST lenses with neural likelihood-ratio estimation (audit) |
+| [2310.10714](https://arxiv.org/abs/2310.10714) | O'Riordan | 2023-10-16 | Angular complexity in strong lens substructure detection | lens multipoles cause false-positive substructure detections: a lens-model shift (audit) |
 | [2311.07455](https://arxiv.org/abs/2311.07455) | Holloway | 2023-11-13 | A Bayesian Approach to Strong Lens Finding in the Era of Wide-area Surveys | lens finding: post-processing classifier scores into calibrated probabilities |
 | [2311.17238](https://arxiv.org/abs/2311.17238) | Swierc | 2023-11-28 | Domain Adaptation for Measurements of Strong Gravitational Lenses | domain adaptation for Einstein-radius regression under DES-like noise |
 | [2403.04349](https://arxiv.org/abs/2403.04349) | Hughes | 2024-03-07 | Impacts of source morphology on the detectability of subhalos in strong lenses | impact of source morphology on subhalo detectability |
+| [2403.13881](https://arxiv.org/abs/2403.13881) | Fagin | 2024-03-20 | Measuring the Substructure Mass Power Spectrum of 23 SLACS Strong Galaxy-Galaxy Lenses with Convolutional Neural Networks | CNN substructure power spectrum applied to 23 real SLACS lenses (audit) |
 | [2405.18351](https://arxiv.org/abs/2405.18351) | Mohan | 2024-05-28 | Evaluating Bayesian deep learning for radio galaxy classification | Bayesian deep learning for radio galaxy classification incl. calibration |
 | [2410.01203](https://arxiv.org/abs/2410.01203) | Parul | 2024-10-02 | Domain adaptation in application to gravitational lens finding | domain adaptation for lens finding (DeepLense) |
 | [2501.08524](https://arxiv.org/abs/2501.08524) | Poh | 2025-01-15 | Deep inference of simulated strong lenses in ground-based surveys | NPE vs BNN posterior reliability for lens parameters in DES-like data (amendment) |
@@ -241,41 +245,45 @@
 
 ## 3. Full-text keyword scan
 
-Counts of case-insensitive matches of each pattern in the extracted PDF text (patterns in `configs/p1_fulltext_scan.yaml`). Zero means the words were not found; it is not proof the topic is absent (figures, tables and equations may not extract).
+Counts of case-insensitive matches of each pattern in the extracted PDF text (patterns in `configs/p1_fulltext_scan_v2.yaml`; each count is the higher of two readings of line-break hyphens). Zero means the words were not found; it is not proof the topic is absent (figures, tables and equations may not extract).
 
 | Paper | pages | abstention | calibration | ece | ensemble | line_of_sight | nll_brier | ood | overconfidence | psf | reliability_diagram | shift | temperature_scaling | uncertainty |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `agarwal2024_2411.03334` | 24 | 0 | 4 | 0 | 5 | 0 | 1 | 0 | 2 | 0 | 0 | 7 | 0 | 33 |
-| `alexander2020_1909.07346` | 10 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 2 |
-| `alexander2021_2008.12731` | 18 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| `alexander2023_2112.12121` | 11 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
-| `campbell2026_2607.02663` | 10 | 0 | 1 | 0 | 0 | 1 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 24 |
-| `coogan2022_2209.09918` | 13 | 0 | 3 | 0 | 0 | 4 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 3 |
-| `dhanasingham2025_2511.17732` | 19 | 0 | 0 | 0 | 0 | 36 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 4 |
-| `diazrivero2020_1910.00015` | 17 | 0 | 0 | 0 | 0 | 4 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 2 |
+| `agarwal2024` | 24 | 0 | 4 | 0 | 5 | 0 | 1 | 0 | 2 | 0 | 0 | 7 | 0 | 33 |
+| `alexander2019` | 10 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 2 |
+| `alexander2020` | 18 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| `alexander2021` | 11 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| `campbell2026` | 10 | 0 | 1 | 0 | 0 | 1 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 24 |
+| `coogan2022` | 13 | 0 | 3 | 0 | 0 | 4 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 3 |
+| `dhanasingham2025` | 19 | 0 | 0 | 0 | 0 | 38 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 4 |
 | `dl2026_lens_lejepa` | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 1 | 0 | 0 |
 | `dl2026_polar_prior` | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
 | `dl2026_vela` | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| `filipp2024_2411.05905` | 20 | 0 | 6 | 0 | 0 | 2 | 0 | 11 | 1 | 9 | 0 | 14 | 0 | 2 |
-| `filipp2026_2604.07438` | 14 | 0 | 12 | 0 | 0 | 13 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 3 |
-| `hughes2024_2403.04349` | 13 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 |
-| `jarugula2026_2608.23534` | 50 | 0 | 355 | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | 0 | 0 | 9 |
+| `fagin2024` | 23 | 0 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 68 |
+| `filipp2024` | 20 | 0 | 6 | 0 | 0 | 2 | 0 | 11 | 1 | 9 | 0 | 14 | 0 | 2 |
+| `filipp2026` | 14 | 0 | 12 | 0 | 0 | 13 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 3 |
+| `hughes2024` | 13 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 0 |
+| `jarugula2026` | 50 | 0 | 355 | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | 0 | 0 | 9 |
+| `levasseur2017` | 6 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 67 |
 | `ml4ps2023_188_equivariant` | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `ml4ps2023_207_ssl` | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | `ml4ps2023_214_lensformer` | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `ml4ps2024_78_lenspinn` | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `ml4ps2025_340_lensjepa` | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| `ntampaka2025_2510.09748` | 22 | 0 | 24 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 18 | 0 | 9 |
-| `parul2024_2410.01203` | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| `prasha2025_2512.06642` | 21 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | 2 | 1 | 3 |
-| `swierc2023_2311.17238` | 9 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 4 | 0 | 1 |
-| `swierc2024_2410.16347` | 20 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 8 | 0 | 4 |
-| `tsang2024_2401.16624` | 8 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
-| `varma2020_2005.05353` | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 1 |
-| `vernardos2020_2010.07314` | 14 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 30 |
-| `wagnercarena2023_2203.00690` | 25 | 0 | 0 | 0 | 0 | 51 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 21 |
+| `ntampaka2025` | 22 | 0 | 24 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 18 | 0 | 9 |
+| `oriordan2023` | 12 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| `parul2024` | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `prasha2025` | 21 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 4 | 2 | 1 | 3 |
+| `rivero2019` | 17 | 0 | 0 | 0 | 0 | 5 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 2 |
+| `swierc2023` | 9 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 4 | 0 | 1 |
+| `swierc2024` | 20 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 8 | 0 | 4 |
+| `tsang2024` | 8 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| `varma2020` | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 1 |
+| `vernardos2020` | 14 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 30 |
+| `wagnercarena2022` | 25 | 0 | 0 | 0 | 0 | 56 | 0 | 0 | 0 | 20 | 0 | 0 | 0 | 21 |
+| `zhang2023` | 12 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 13 |
 
-Snippets for every non-zero count are stored in `results/p1/fulltext_scan.json`.
+Snippets for every non-zero count are stored in `results/p1/fulltext_scan_v2.json`.
 
 ## 4. Upstream DeepLense repository scan
 

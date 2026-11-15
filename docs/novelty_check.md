@@ -2,7 +2,9 @@
 
 Date of search: 2026-11-15. Evidence: [`docs/generated/P1_evidence.md`](generated/P1_evidence.md)
 (all counts), [`docs/related_work.md`](related_work.md) (what each paper does, with quotes).
-This document contains no counts of its own; every number lives in the generated page.
+This document contains no result counts of its own; every count lives in the generated page.
+Evidence files: `results/p1/lit_search_v2.json`, `results/p1/fulltext_scan_v2.json`,
+`results/p1/upstream_scan.json` (v1 files kept as history).
 
 ## The question (from the project brief)
 
@@ -29,8 +31,8 @@ the accuracy fixes also repair confidence there.
 |---|---|---|---|
 | 3-class substructure classifier on DeepLense-style simulations | **Yes**, many times | `alexander2019`, `prasha2025`, upstream classification folders | Nothing; we reproduce a baseline (P3) and cite. |
 | Calibration of such a classifier | **Partly**: in-distribution only | `prasha2025` shows a reliability diagram on clean test data and lists domain shift as not addressed | Calibration (ECE, NLL, Brier) **under shift** for this task. |
-| Accuracy under simulation-to-simulation shift for this task | **Yes** | `alexander2021` and the upstream `Domain_Adaptation_for_DeepLense_Marcos_Tidball` folder (accuracy/AUROC on a harder target set) | Only two domains, not a factor-by-factor ladder; no confidence metrics. |
-| Controlled realism ladder (PSF/noise → real sources → line-of-sight halos → combined) | **Partly**: for other tasks | `filipp2024` (NRE/NPE population inference, shifted nuisance parameters), `tsang2024` (detection with realistic ingredients), `wagnercarena2022`, `hendrycks2019` (graded severities, generic images), `ciprijanovic2021` (perturbed galaxy images) | A rung-by-rung ladder **for substructure classification**, isolating each realism factor. |
+| Accuracy under simulation-to-simulation shift for this task | **Yes** | `alexander2021` and the upstream `Domain_Adaptation_for_DeepLense_Marcos_Tidball` folder (accuracy/AUROC on a harder target set); the Lens-LeJEPA group manuscript (pre-trained on Model I, evaluated on Model II/III) | Pairs of domains, not a factor-by-factor ladder; no confidence metrics. |
+| Controlled realism ladder (PSF/noise → real sources → line-of-sight halos → combined) | **Partly**: for other tasks | `filipp2024` (NRE/NPE population inference, shifted nuisance parameters), `tsang2024` (detection; two single-factor robustness tests: noise and low-mass perturbers), `oriordan2023` (lens multipoles fool detection), `wagnercarena2022`, `hendrycks2019` (graded severities, generic images), `ciprijanovic2021` (perturbed galaxy images) | A rung-by-rung ladder **for substructure classification**, isolating each realism factor. |
 | Abstention / selective prediction / risk-coverage | **Not found in lensing** | Search group N6 returned only an off-topic paper; zero abstention matches in the full-text scan and the upstream scan (evidence §1, §3, §4); methods exist in general ML (`geifman2017`, `pugnana2024`, `heng2025`) | Everything, for this task. |
 | Do accuracy fixes also restore honest confidence? | **Partly**: for regression/posteriors | `agarwal2024`, `swierc2024` (DA repairs calibration/coverage of lens-parameter estimates under a noise shift); `ovadia2019` (generic: calibration degrades under shift, ensembles more robust) | Same question for substructure **classification**, several shift types, with temperature scaling, ensembles, augmentation and one DA method compared. |
 | Pre-registered tests with paired statistics | **Not found** in the papers read | Keyword scan was not designed for this; claim is weak (see limits) | Can be described as our protocol, not as a novelty claim. |
@@ -52,18 +54,23 @@ the accuracy fixes also repair confidence there.
 
 ## Limits of this search (read before trusting the verdict)
 
-1. **Sources:** arXiv API (dated queries), five targeted web searches, the DeepLense
-   publication page, the nine GSoC 2026 DeepLense project pages, and the DeepLense repo at
-   commit `0f17e80`. **NASA ADS was not queried** (needs a personal API token), so
+1. **Sources:** arXiv API (dated queries), the targeted web searches logged below, the
+   DeepLense publication page (deeplense.org/research), the GSoC 2026 DeepLense project pages
+   (ml4sci.org/gsoc/2026/proposal_DEEPLENSE1.html to ..._DEEPLENSE9.html; _DEEPLENSE10 did not
+   exist), and the DeepLense repo at commit `0f17e80`. The web pages and web-search results
+   were **not stored**; they can only be re-checked by visiting them again, and may change.
+   The official GSoC 2026 project list was not checked against these pages. **NASA ADS was not queried** (needs a personal API token), so
    journal-only papers without arXiv versions may be missed.
 2. **arXiv search is keyword-based.** Papers that use other words (e.g. *reliability*,
    *trustworthy*, *confidence*) without our terms in the abstract could be missed.
 3. **Title screening** of the off-topic list was done by the assistant alone. Srijeet should
    skim the off-topic list in the evidence page (it is short) and flag anything wrong.
 4. **Full-text scans count words, not ideas.** Zero matches means the words were not found in
-   extracted text; tables and figures may not extract. Only the closest papers were read
-   beyond their abstracts (`prasha2025` limitations and calibration sections via the stored
-   snippets, `agarwal2024`, `swierc2024` calibration passages).
+   extracted text; tables and figures may not extract. The author read the closest papers
+   beyond their abstracts only through their calibration, shift and limitations passages
+   (stored snippets) plus Tsang et al. section 3.1; the independent P1 audit then read all six
+   closest PDFs in full and judged the characterizations fair (`docs/audits/P1_audit.md`).
+   The upstream scan covers only `.py`, `.md` and `.ipynb` files (not PDFs, images or data).
 5. **The DeepLense ML4PS workshop papers** were only keyword-scanned, not read in full.
    All matches for *temperature scaling* in them and in the upstream repository are the
    contrastive NT-Xent loss, not calibration (checked by reading every match in context).
@@ -71,6 +78,10 @@ the accuracy fixes also repair confidence there.
    (project descriptions read on 2026-11-15), but NeurIPS 2026 ML4PS papers and other groups'
    preprints could appear at any time.
 7. Web search results are not reproducible by script; the queries are logged below.
+8. **Independent cross-check:** the P1 audit ran its own differently worded arXiv queries and
+   web searches. It found no paper on calibration or abstention of substructure classifiers
+   under shift, and four further related papers (now included via
+   `configs/p1_lit_search_v2.yaml`); none changes the verdict.
 
 ### Manual web-search log (2026-11-15)
 

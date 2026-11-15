@@ -1,0 +1,2636 @@
+{
+  "provenance": {
+    "config": {
+      "max_snippets": 3,
+      "patterns": {
+        "abstention": "\\babstain\\w*|\\babstention|reject option|selective (classification|prediction)|risk[- ]coverage",
+        "calibration": "\\bcalibrat\\w*",
+        "ece": "expected calibration error|\\bECE\\b",
+        "ensemble": "deep ensemble\\w*",
+        "line_of_sight": "line[- ]of[- ]sight|interloper\\w*",
+        "nll_brier": "negative log[- ]likelihood|\\bbrier\\b",
+        "ood": "out[- ]of[- ]distribution|\\bOOD\\b",
+        "overconfidence": "over-?confiden\\w*|miscalibrat\\w*",
+        "psf": "\\bPSF\\b|point spread function",
+        "reliability_diagram": "reliability (diagram|curve|plot)",
+        "shift": "(distribution|distributional|domain|dataset|covariate) shift",
+        "temperature_scaling": "temperature scaling|temperature-scal\\w*",
+        "uncertainty": "uncertaint\\w*"
+      },
+      "sources": [
+        {
+          "arxiv": "1909.07346",
+          "key": "alexander2019"
+        },
+        {
+          "arxiv": "2008.12731",
+          "key": "alexander2020"
+        },
+        {
+          "arxiv": "2112.12121",
+          "key": "alexander2021"
+        },
+        {
+          "arxiv": "2203.00690",
+          "key": "wagnercarena2022"
+        },
+        {
+          "arxiv": "2401.16624",
+          "key": "tsang2024"
+        },
+        {
+          "arxiv": "2411.05905",
+          "key": "filipp2024"
+        },
+        {
+          "arxiv": "2411.03334",
+          "key": "agarwal2024"
+        },
+        {
+          "arxiv": "2512.06642",
+          "key": "prasha2025"
+        },
+        {
+          "arxiv": "2607.02663",
+          "key": "campbell2026"
+        },
+        {
+          "arxiv": "2604.07438",
+          "key": "filipp2026"
+        },
+        {
+          "arxiv": "2311.17238",
+          "key": "swierc2023"
+        },
+        {
+          "arxiv": "2410.16347",
+          "key": "swierc2024"
+        },
+        {
+          "arxiv": "2410.01203",
+          "key": "parul2024"
+        },
+        {
+          "arxiv": "2010.07314",
+          "key": "vernardos2020"
+        },
+        {
+          "arxiv": "2005.05353",
+          "key": "varma2020"
+        },
+        {
+          "arxiv": "1910.00015",
+          "key": "rivero2019"
+        },
+        {
+          "arxiv": "2209.09918",
+          "key": "coogan2022"
+        },
+        {
+          "arxiv": "2403.04349",
+          "key": "hughes2024"
+        },
+        {
+          "arxiv": "2511.17732",
+          "key": "dhanasingham2025"
+        },
+        {
+          "arxiv": "2608.23534",
+          "key": "jarugula2026"
+        },
+        {
+          "arxiv": "2510.09748",
+          "key": "ntampaka2025"
+        },
+        {
+          "arxiv": "1708.08843",
+          "key": "levasseur2017"
+        },
+        {
+          "arxiv": "2403.13881",
+          "key": "fagin2024"
+        },
+        {
+          "arxiv": "2308.09739",
+          "key": "zhang2023"
+        },
+        {
+          "arxiv": "2310.10714",
+          "key": "oriordan2023"
+        },
+        {
+          "key": "ml4ps2023_188_equivariant",
+          "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_188.pdf"
+        },
+        {
+          "key": "ml4ps2023_207_ssl",
+          "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_207.pdf"
+        },
+        {
+          "key": "ml4ps2023_214_lensformer",
+          "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_214.pdf"
+        },
+        {
+          "key": "ml4ps2024_78_lenspinn",
+          "url": "https://ml4physicalsciences.github.io/2024/files/NeurIPS_ML4PS_2024_78.pdf"
+        },
+        {
+          "key": "ml4ps2025_340_lensjepa",
+          "url": "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_340.pdf"
+        },
+        {
+          "key": "dl2026_vela",
+          "url": "https://deeplense.org/papers/2026_ml4ps_vela-stationary-latent-targets.pdf"
+        },
+        {
+          "key": "dl2026_polar_prior",
+          "url": "https://deeplense.org/papers/2026_polar-coordinate-prior_strong-lens-representations.pdf"
+        },
+        {
+          "key": "dl2026_lens_lejepa",
+          "url": "https://deeplense.org/papers/54_Lens_LeJEPA_Learning_the_Ri%20(1).pdf"
+        }
+      ]
+    },
+    "config_sha256": "e4ebeaac9f3a9dbf3531e7b299ab7499b33ebcc1a3238ad4b04d7d19354ae705",
+    "created_utc": "2026-11-15T09:12:52+00:00",
+    "dataset_version": "PDFs listed in config; per-file SHA-256 recorded in results",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/fulltext_scan.py",
+      "sha256": "5f1be490b1f492a3319a624e3e813610177c1e34aab6f97c785291a7faaf00be",
+      "tracked": true
+    },
+    "git_commit": "9d7b788484aa06fe5949d4b6f9f620e234b363e2",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": null,
+      "numpy": "2.4.6",
+      "pyHalo": null,
+      "pypdf": "7.1.0",
+      "pyyaml": "6.0.3",
+      "torch": null
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "papers": {
+      "agarwal2024": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 4,
+            "snippets": [
+              "r an MVE model without UDA. Including UDA also permits much more well-calibrated aleatoric uncertainty predictions. Advancements in this approach may ",
+              "a; fifth, right plot)). At the same time, the MVE-UDA model is better calibrated (less underconfident) than the MVE-only model (Fig. 2(b)). For target",
+              "le for MVE-UDA (Fig. 2(b)). We find DA is essential to MVE for better calibrated, consistent, and accurate performance on domain-shifted datasets. 5 S"
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 5,
+            "snippets": [
+              "s; 19, 18, 8, 114, 43], mean-variance estimation [103, 109, 25, 106], Deep Ensembles [17, 40, 106, 63, 28, 37, 2], Deep Evidential Regression [124, 79, 78",
+              " Kelly Buchanan, Geoff Pleiss, Richard Zemel, and John P. Cunningham. Deep Ensembles Work, But Are They Necessary? arXiv e-prints, page arXiv:2202.06985, ",
+              " Montes-Campos, Ralf Wanzenb\u00f6ck, Esther Heid, and Georg K. H. Madsen. Deep ensembles vs committees for uncertainty estimation in neural-network force fiel"
+            ]
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 1,
+            "snippets": [
+              " uncertainty \u03c3al [103, 25, 99]. The MVE loss function is set to the \u03b2-negative log-likelihood: LMVE = L\u03b2\u2212NLL(\u03b2NLL), where \u03b2NLL is a hyperparameter. For the NLL los"
+            ]
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 2,
+            "snippets": [
+              "3\u2032\u2032 (Table 2(b)). Commensurately, the MVE-only model is significantly overconfident, while the MVE-UDA model is only slightly overconfident (Fig. 2(b)) o",
+              "significantly overconfident, while the MVE-UDA model is only slightly overconfident (Fig. 2(b)) on target data. The MVE-UDA model uncertainty is higher a"
+            ]
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 7,
+            "snippets": [
+              "data) and the real observational data (target domain data) constitute domain shifts between data distributions that cause models to favor the source (tr",
+              " class of deep learning techniques that help neural networks adapt to domain shifts so that the feature spaces of the source and target data domains ali",
+              " colors and are independent of the lensing configuration. We induce a domain shift between the source and the target domains in terms of image noise. Th"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 33,
+            "snippets": [
+              "twork prediction of strong lensing systems with domain adaptation and uncertainty quantification Shrihan Agarwal1 shrihan@uchicago.edu Aleksandra \u00b4Cipr",
+              "stimators (MVEs) are a common approach for obtaining aleatoric (data) uncertainties from a neural network prediction. However, neural networks have not b",
+              "t UDA. Including UDA also permits much more well-calibrated aleatoric uncertainty predictions. Advancements in this approach may enable future applicat"
+            ]
+          }
+        },
+        "n_chars": 91369,
+        "n_pages": 24,
+        "pdf_sha256": "7e74e894e035f99a5cc0ba5f7d32985844c80d3cc082e188abad7ad40a0eaa11",
+        "source": {
+          "arxiv": "2411.03334",
+          "key": "agarwal2024"
+        },
+        "url": "https://export.arxiv.org/pdf/2411.03334"
+      },
+      "alexander2019": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 3,
+            "snippets": [
+              ". Given a matter over or under density, the de\ufb02ection angle along the line of sight is given by an integral over the induced gravitational potential [56]",
+              "= 2 c2 \u20d7\u2207\u03b8 \u222b d\u03c7\u03c7s \u2212\u03c7 \u03c7\u03c7s \u03a8(\u20d7r), (1) where \u03c7 is the distance along the line of sight, \u03c7s is the distance to the source, and \u03a8(\u20d7r) is the gravitational pot",
+              "observer to the source, respectively, and z is the distance along the line of sight. From this expression one can straightforwardly compute the lensing d"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 5,
+            "snippets": [
+              "also consider the addition of noise and the modi\ufb01cations induced by a point spread function (PSF) on our observation. Thus, we can vary the level of noise in our",
+              "ion of noise and the modi\ufb01cations induced by a point spread function (PSF) on our observation. Thus, we can vary the level of noise in our imag",
+              "ion. Thus, we can vary the level of noise in our images and include a PSF that is inline with real world instruments like Hubble or the future "
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 2,
+            "snippets": [
+              " matter. Given the vast number of models and considerable theoretical uncertainty on the nature of dark matter, it would then be advantageous to implem",
+              "fy the nature of dark matter. Motivated by the signi\ufb01cant theoretical uncertainty as to the nature of dark matter, in this work we have considered the "
+            ]
+          }
+        },
+        "n_chars": 38307,
+        "n_pages": 10,
+        "pdf_sha256": "01f39073bb88df916136cea8e5e6317a604f91517174f511a2de4a03a0a9f416",
+        "source": {
+          "arxiv": "1909.07346",
+          "key": "alexander2019"
+        },
+        "url": "https://export.arxiv.org/pdf/1909.07346"
+      },
+      "alexander2020": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 7,
+            "snippets": [
+              " magni\ufb01cation of the background source. A \ufb01nal note is the e\ufb00ect that line of sight halos, also known as interlopers, might have on the lensing signa-tur",
+              "rce. A \ufb01nal note is the e\ufb00ect that line of sight halos, also known as interlopers, might have on the lensing signa-ture. It is expected that interloper",
+              "nterlopers, might have on the lensing signa-ture. It is expected that interlopers should have a non-negligible contribution to the distortion of gravit"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 1,
+            "snippets": [
+              ". We further include modi\ufb01cations induced by a point-spread function (PSF) approximated by an Airy disk with a \ufb01rst zero-crossing at \u03c3psf \u2272 1\u2032\u2032"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 1,
+            "snippets": [
+              ".IM]. [66] L. Perreault Levasseur, Y. D. Hezaveh, and R. H. Wechsler, Uncertainties in Parameters Estimated with Neural Networks: Application to Strong G"
+            ]
+          }
+        },
+        "n_chars": 71802,
+        "n_pages": 18,
+        "pdf_sha256": "6b2bb6db646a085149eb8427a180e96d5f4ebae822f1a0860e4348604da19552",
+        "source": {
+          "arxiv": "2008.12731",
+          "key": "alexander2020"
+        },
+        "url": "https://export.arxiv.org/pdf/2008.12731"
+      },
+      "alexander2021": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 4,
+            "snippets": [
+              " consider their impact in this work, it is important to also consider line of sight halos, i.e. interlopers [108\u2013111]. In some cases their in\ufb02uence may d",
+              "this work, it is important to also consider line of sight halos, i.e. interlopers [108\u2013111]. In some cases their in\ufb02uence may dominate the signal of su",
+              "ced near extended lensing arcs. Any over or under densities along the line of sight for an observer yields the lens equation, realized as an integral ove"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 1,
+            "snippets": [
+              "further consider the modi\ufb01cations induced by a point-spread function (PSF), modeled as an Airy disk with \ufb01rst zerocrossing \u03c3psf \u2272 1\u2032\u2032. We ensur"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 1,
+            "snippets": [
+              "vised domain adaptation, which attempts to mitigate the e\ufb00ects of the domain shift between the source and the target domains. It enables a transfer of k"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 0,
+            "snippets": []
+          }
+        },
+        "n_chars": 48872,
+        "n_pages": 11,
+        "pdf_sha256": "35fb449e0809e1aa08fbd737c59917bb72ff1fb23ef45633602a77c7807f2835",
+        "source": {
+          "arxiv": "2112.12121",
+          "key": "alexander2021"
+        },
+        "url": "https://export.arxiv.org/pdf/2112.12121"
+      },
+      "campbell2026": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 1,
+            "snippets": [
+              "nto confident and uncertainregimes.Thisbehaviourisconsistentwithawell-calibrated model that recognizes when the input does or does not constrain the t"
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 1,
+            "snippets": [
+              "g. This phenomenon occurs when twogalaxiesareapproximatelyalignedintheline-of-sightdirection. Lightfromthefarthest(source)galaxyisdeflectedbythecloser(le"
+            ]
+          },
+          "nll_brier": {
+            "count": 2,
+            "snippets": [
+              "n, enabling heteroscedastic uncertainty estimation through a Gaussian negative log-likelihood loss. Typical regression networks use a loss function such as Mean Sq",
+              "eoutputonlythenetworkprediction. We use an alternative loss function, Negative Log-Likelihood (NLL) which naturally includes a variance term. Rather than simply tr"
+            ]
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 1,
+            "snippets": [
+              "IR) F160W filter. This accounts for pixelscaleandpoint-spreadfunction(PSF).Thesignal-to-noiseratio (SNR)intheimageisdeterminedbythesourcemagnit"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 24,
+            "snippets": [
+              "e introduce a machine learning architecture that outputs a prediction uncertainty alongside a mass prediction to enable assessment of network reliabili",
+              "ble of outputting both a mass prediction and a prediction (aleatoric) uncertainty. Aleatoric uncertainty represents theirreducibleuncertaintyinherentin",
+              "a mass prediction and a prediction (aleatoric) uncertainty. Aleatoric uncertainty represents theirreducibleuncertaintyinherentintheobservations,arising"
+            ]
+          }
+        },
+        "n_chars": 55183,
+        "n_pages": 10,
+        "pdf_sha256": "c231cb65894cb40cf327dd03b276f2df3e473d2e424920ced43a89b82f27f42f",
+        "source": {
+          "arxiv": "2607.02663",
+          "key": "campbell2026"
+        },
+        "url": "https://export.arxiv.org/pdf/2607.02663"
+      },
+      "coogan2022": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 3,
+            "snippets": [
+              "coverage checks (Cole et al. 2022 ; Hermans et al. 2021 ) to test the calibration of our ratio estimators for observations generated using parameters f",
+              "ation is explained in detail in Cole et al. ( 2022 ). For a perfectly calibrated ratio estimator, the black curve would lie along the diagonal green d",
+              "l 14 source and main lens parameters, which demonstrate they are well-calibrated. Downloaded from https://academic.oup.com/mnras/article/527/1/66/7283"
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 4,
+            "snippets": [
+              "ional tractability, such as ignoring the numerous other subhaloes and line-of-sight haloes in the system, assuming a particular form for the source model",
+              "ted for analysing complex lensing data, and that the full subhalo and line-of-sight halo population must be included when measuring the properties of ind",
+              "ted into a ring shape by the mass of a lens galaxy lying close to the line of sight (LOS) to the source. This leads to multiple magni\ufb01ed and distorted im"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 2,
+            "snippets": [
+              "xels). In our simulations, we do not include a point-spread function (PSF) for simplicity, but this component cannot be disregarded in real dat",
+              "for the perturbers, the lens galaxy\u2019s light, the (possibly uncertain) PSF, multiband observations, drizzling, and even complex noise with an un"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 3,
+            "snippets": [
+              " populations of hundreds of substructures, as well as lens and source uncertainties. We also \ufb01nd that the multilayer perceptron (MLP) mixer network works",
+              "me a particular form of the noise and source model so that the source uncertainties can be excluded from the sampling and marginalized over analytically ",
+              "000 observations drawn from the \ufb01nal truncated prior. The statistical uncertainty of this estimate is plotted in grey; its deri v ation is explained in"
+            ]
+          }
+        },
+        "n_chars": 67790,
+        "n_pages": 13,
+        "pdf_sha256": "7e82c7cc6443438a2615a14a9de25c42af5145aac1cc7f835e9314d9acfed557",
+        "source": {
+          "arxiv": "2209.09918",
+          "key": "coogan2022"
+        },
+        "url": "https://export.arxiv.org/pdf/2209.09918"
+      },
+      "dhanasingham2025": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 38,
+            "snippets": [
+              "ATEX style openjournal v. 09/06/15 NEURAL POSTERIOR ESTIMATION OF THE LINE-OF-SIGHT AND SUBHALO POPULATIONS IN GALAXY-SCALE STRONG LENSING SYSTEMS Birend",
+              "ns galaxy, largely attributed to dark matter subhalos and intervening line-of-sight halos. Recent studies suggest that, in con-trast to subhalos, line-of",
+              "f-sight halos. Recent studies suggest that, in con-trast to subhalos, line-of-sight halos imprint distinct anisotropic features on the two-point correlat"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 2,
+            "snippets": [
+              "4W filter configuration with an AB zero-point of 25.947. An empirical point spread function (PSF) with a full width at half maximum (FWHM) of 0.09 arcsec is appl",
+              " with an AB zero-point of 25.947. An empirical point spread function (PSF) with a full width at half maximum (FWHM) of 0.09 arcsec is applied t"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 4,
+            "snippets": [
+              "ed \u03b2 exhibit higher predicted standard deviations, reflecting greater uncertainty in these cases. This apparent discrepancy is attributable to the rela",
+              "es with large \u03a3sub and \u03b2 values, as reflected by the larger predicted uncertainties. This highlights how the choice of training distribution can signific",
+              "ction parameters (A0, n0, A2, and n2), albeit with greater associated uncertainties. Notably, the predicted multivariate Gaussian posteriors are not full"
+            ]
+          }
+        },
+        "n_chars": 83961,
+        "n_pages": 19,
+        "pdf_sha256": "69fc4ae3c60c87f46e183c69d7e0abd64d1b21730b73cc04bd4ef4c0cc4edd9b",
+        "source": {
+          "arxiv": "2511.17732",
+          "key": "dhanasingham2025"
+        },
+        "url": "https://export.arxiv.org/pdf/2511.17732"
+      },
+      "dl2026_lens_lejepa": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 4,
+            "snippets": [
+              "3 Method46 (a) Pretraining on Model I, no labels (b) Transfer input x PSF blur + pixel noise g \u2208 D4 then blur + noise f\u03b8 ViT-S/16 shared weight",
+              " base halo to create the three classes. Model I applies a252 Gaussian point spread function with Gaussian and Poisson noise at signal-to-noise \u2248 25 at 150 \u00d7 1502",
+              "tion of a lens on the sky is a matter of261 convention, the simulated point spread function is isotropic, and the lens sits at the centre of the262 frame. Applyi"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 1,
+            "snippets": [
+              "concentrated, and Model III (HST-like) sits between them; this is the domain shift the frozen encoder must survive, since pretraining only ever sees Mod"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 0,
+            "snippets": []
+          }
+        },
+        "n_chars": 53441,
+        "n_pages": 15,
+        "pdf_sha256": "07bb64401eaddaa2191adb0435d25a5ebbc39c97c8bdc8916b7180e2e031d3b5",
+        "source": {
+          "key": "dl2026_lens_lejepa",
+          "url": "https://deeplense.org/papers/54_Lens_LeJEPA_Learning_the_Ri%20(1).pdf"
+        },
+        "url": "https://deeplense.org/papers/54_Lens_LeJEPA_Learning_the_Ri%20(1).pdf"
+      },
+      "dl2026_polar_prior": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 2,
+            "snippets": [
+              "simulation sets. Model I images are 150 \u00d7 150 pixels, with a Gaussian point spread function and Gaussian and Poisson noise at a signal-to-noise ratio of about 25",
+              "s drive our design. The lens sits at the centre of the frame, and the point spread function is isotropic. The centre is therefore the natural origin for a coordi"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 1,
+            "snippets": [
+              " an accurate centre estimate, or training that exposes the network to uncertainty in the centre. Natural next steps are lens \ufb01nding in survey data, whe"
+            ]
+          }
+        },
+        "n_chars": 27435,
+        "n_pages": 8,
+        "pdf_sha256": "94c350af9b6b845df81dfbc28cc90a510eabf79ed92244fb68ca367b5a9dcf4b",
+        "source": {
+          "key": "dl2026_polar_prior",
+          "url": "https://deeplense.org/papers/2026_polar-coordinate-prior_strong-lens-representations.pdf"
+        },
+        "url": "https://deeplense.org/papers/2026_polar-coordinate-prior_strong-lens-representations.pdf"
+      },
+      "dl2026_vela": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 1,
+            "snippets": [
+              "mulation suite, one split, three seeds, and a shallow encoder; its111 uncertainty estimates cover training variation, not new simulators or observing c"
+            ]
+          }
+        },
+        "n_chars": 17004,
+        "n_pages": 5,
+        "pdf_sha256": "152db9e95cc0a10810dcaecfa5bae07fb179e21f6bc63f4ce972166efeea69ae",
+        "source": {
+          "key": "dl2026_vela",
+          "url": "https://deeplense.org/papers/2026_ml4ps_vela-stationary-latent-targets.pdf"
+        },
+        "url": "https://deeplense.org/papers/2026_ml4ps_vela-stationary-latent-targets.pdf"
+      },
+      "fagin2024": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 3,
+            "snippets": [
+              "egularization can be used on the standard deviation of each weight to calibrate the uncertainty in our predictions. We apply an \ud835\udc3f2 regularization of ",
+              "ratecanbeadjustedusing Monte Carlo dropout (Gal & Ghahramani 2016) to calibrate the uncertainty (Perreault Levasseur et al. 2017). We note that the B",
+              " per cent confidence intervals. The ideal case of perfect uncertainty calibration, when the coverage probabilities exactly match the middle confidence "
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 2,
+            "snippets": [
+              "nt source galaxy is deflected by a closer galaxy along the observer\u2019s line of sight forming arcs, rings, and multiple images (an overview onthetheoryandg",
+              "f having simplersourceshapes,nothavingnearbysatellitegalaxiesalongthe line of sight, and not being disc-like (see section 2 of their paper for moredetail"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 6,
+            "snippets": [
+              "lated sources are described in Section 3.3. We also randomly select a point spread function to convolve with our simulated image from the 23 available (see Secti",
+              "ethelenslightshould typically be brighter than the lensed source. 3.5 Point spread function and noise Afterlensingthesourceandaddingthelenslight,wemustconvolve t",
+              "andaddingthelenslight,wemustconvolve theimagewithapointspreadfunction(PSF)andaddnoisetomimic the instrumental effects present in the observed d"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 68,
+            "snippets": [
+              "olutional neural network (CNN)thataccountsforbothepistemicandaleatoricuncertainties.Forthetrainingsets,weusethesmoothlensmasspotentials and reconstructed",
+              "rong lens mass model parameters and introduced a method for obtaining uncertainties on those predictions in Perreault Levasseur et al. (2017). Since then",
+              "et been applied to real observations. A common ML method of obtaining uncertainties on parameter predictions is formulated in Kendall & Gal (2017) and ap"
+            ]
+          }
+        },
+        "n_chars": 89392,
+        "n_pages": 23,
+        "pdf_sha256": "18144856de47a695f83cc8f63d5d53628874b920511071912846a9f15674904d",
+        "source": {
+          "arxiv": "2403.13881",
+          "key": "fagin2024"
+        },
+        "url": "https://export.arxiv.org/pdf/2403.13881"
+      },
+      "filipp2024": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 6,
+            "snippets": [
+              " and accuracy of the NRE at the time of inference, the trained NRE is calibrated. The calibration ensures that the NRE\u2019s outputs \u2014 the predicted likel",
+              " the NRE at the time of inference, the trained NRE is calibrated. The calibration ensures that the NRE\u2019s outputs \u2014 the predicted likelihood-to-evidence",
+              " correctly match the true frequencies of parameters in practice. This calibration process addresses potential biases, overconfidence or underconfidence"
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 2,
+            "snippets": [
+              "galactic distribution of matter in the lensing galaxies and along the line of sight to the background sources due to its purely gravitational nature. Sin",
+              "n the main deflector. In this work we do not account for halos in the line of sight or other 1 https://github.com/smsharma/mining-for-substructure-lens 2"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 11,
+            "snippets": [
+              "from the same distribution as the training data, their performance on out-of-distribution (OOD) data is not guaranteed. These subhalo inference frameworks rely",
+              "ution as the training data, their performance on out-of-distribution (OOD) data is not guaranteed. These subhalo inference frameworks rely on p",
+              "nerable to biased inference. The degrading of network performances on OOD data is a challenge beyond the field of astrophysics (e.g., Szegedy e"
+            ]
+          },
+          "overconfidence": {
+            "count": 1,
+            "snippets": [
+              "ers in practice. This calibration process addresses potential biases, overconfidence or underconfidence, and discrepancies in the uncalibrated outputs pro"
+            ]
+          },
+          "psf": {
+            "count": 9,
+            "snippets": [
+              "e lens parameter configuration \u03b8, taking Poisson fluctuations and the point spread function (PSF) into account (see e.g., Brehmer et al. 2019). Note that the con",
+              "uration \u03b8, taking Poisson fluctuations and the point spread function (PSF) into account (see e.g., Brehmer et al. 2019). Note that the contribu",
+              "image generated with the provided kappa maps and source light without PSF convolution, and finally the observation with PSF convolution and noi"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 14,
+            "snippets": [
+              "e in AASTeX631 Robustness of Neural Ratio and Posterior Estimators to Distributional Shifts for Population-Level Dark Matter Analysis in Strong Gravitational Le",
+              "timators (NREs) and sequential neural posterior estimators (SNPEs) to distributional shifts in the context of measuring the abundance of dark matter subhalos us",
+              "ample of images of strongly lensed galaxies with test data presenting distributional shifts within and beyond the bounds of the training distribution in the nui"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 2,
+            "snippets": [
+              "d on a broad prior and predicts Gaussian posteriors (i.e. a mean with uncertainty) for the parameters of interest as well as for a number of nuisance p",
+              "rameters. Note that even within CDM cosmologies, there is theoretical uncertainty in the expected profiles of low-mass subhalos (e.g., Heinze et al. 20"
+            ]
+          }
+        },
+        "n_chars": 71654,
+        "n_pages": 20,
+        "pdf_sha256": "2de50abfb5250cb105c7984931ffa4fbc13a4a65a4fd225f8457a4c6d82ab5f6",
+        "source": {
+          "arxiv": "2411.05905",
+          "key": "filipp2024"
+        },
+        "url": "https://export.arxiv.org/pdf/2411.05905"
+      },
+      "filipp2026": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 12,
+            "snippets": [
+              ". We train each of the 70 different NRE on 1 million lens images. For calibration, we generate for each single NRE 15 000 strong lenses for the referen",
+              "n of HMF parameter combination. Details of the training procedure and calibration of the NRE (e.g., optimizer, learning rate, loss function, etc.) can ",
+              "). In practice, however, these ideal conditions are unattainable, and calibration is required. Calibration ensures that the NRE outputs are statistical"
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 13,
+            "snippets": [
+              ". Our simulations include both subhalos within the main deflector and line-of-sight (LOS) halos, with halo masses down to \u223c 107M\u2299 under the expected LSST",
+              "t in the populations of both subhalos (halos populating galaxies) and line-of-sight (LOS) halos. On these small scales, the dark matter distribution, qua",
+              "lowabundance halos, and the relative contributions of subhalos versus line-of-sight halos. This paper is organized as follows: Section 2 details the data"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 1,
+            "snippets": [
+              "l LSST data, especially for dark matter substructure detection, where out-of-distribution effects are known to be problematic (Filipp et al. 2024). Our results"
+            ]
+          },
+          "overconfidence": {
+            "count": 2,
+            "snippets": [
+              "stically consistent and corrects for potential issues such as biases, overconfidence, or underconfidence. We follow the calibration procedure described in",
+              "the inference. The inference results are conservative and will not be overconfident, even if the uncalibrated output deviates from the true likelihood ra"
+            ]
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 3,
+            "snippets": [
+              "nalyses must account for both 11 populations to avoid underestimating uncertainties or introducing bias into inferences. Taken together, these findings d",
+              "s. Future work should aim to relax these assumptions by incorporating uncertainties in lens and dark matter halo modeling, imperfect lens light subtracti",
+              "tial will require careful modeling of astrophysical and observational uncertainties, but the prospects for constraining or even excluding classes of dark"
+            ]
+          }
+        },
+        "n_chars": 52602,
+        "n_pages": 14,
+        "pdf_sha256": "f8086b755ee6851814e801a17558f0646e0089551c52733138a61146d10e5e17",
+        "source": {
+          "arxiv": "2604.07438",
+          "key": "filipp2026"
+        },
+        "url": "https://export.arxiv.org/pdf/2604.07438"
+      },
+      "hughes2024": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 3,
+            "snippets": [
+              "account that the perturbation may come from a dark matter halo in the line of sight. This type of halo significantly contributes to the overall effective",
+              "l. (2022) claimed that the first of Vegetti\u2019s detections is in fact a line of sight halo. By setting the redshift of the perturber as a free parameter th",
+              "ed to real lenses. In particular, things like full subhalopopulations,line-of-sighthalos,andanisotropyinthemainlens densityprofileareallfeaturesinrealgal"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 15,
+            "snippets": [
+              "sity profile, the resulting lensed image is convolved with a Gaussian point spread function, then noise is added to produce the final image. An example of the pi",
+              "al. 1.5 1.0 0.5 0.0 0.5 1.0 1.5 y [arcsec] Source Lensed Image Lensed+PSF Noiseless Lensed+PSF+Noise 1.5 1.0 0.5 0.0 0.5 1.0 1.5 y [arcsec] PSN",
+              ".5 1.0 1.5 y [arcsec] Source Lensed Image Lensed+PSF Noiseless Lensed+PSF+Noise 1.5 1.0 0.5 0.0 0.5 1.0 1.5 y [arcsec] PSNR = 50 1.5 1.0 0.5 0."
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 0,
+            "snippets": []
+          }
+        },
+        "n_chars": 53851,
+        "n_pages": 13,
+        "pdf_sha256": "83d220be79f102c71b6318b482e57ff7d3dd005cc3eed673b8ae01c879827f02",
+        "source": {
+          "arxiv": "2403.04349",
+          "key": "hughes2024"
+        },
+        "url": "https://export.arxiv.org/pdf/2403.04349"
+      },
+      "jarugula2026": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 355,
+            "snippets": [
+              "umn style in AASTeX631 Strong Lensing Cosmology with Population-level Calibrated Neural Ratio Estimation Sreevani Jarugula ,1 Brian D. Nord ,1, 2, 3, ",
+              "roscopic information. We also introduce a post hoc posterior coverage calibration procedure that mitigates the model overconfidence that is typically f",
+              "sizes. In particular, for 100 lenses in a standard \u039bCDM Universe, our calibrated NRE model achieves median fractional uncertainty of 22.8% in w and 2."
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 47,
+            "snippets": [
+              "hoc posterior coverage calibration procedure that mitigates the model overconfidence that is typically found in neural density estimation applications. Ou",
+              "ARP (Lemos et al. 2023). Many studies show that SBI models tend to be overconfident, generating posteriors that are too 3 narrow (Hermans et al. 2021). B",
+              "ow (Hermans et al. 2021). Balanced NRE (BNRE) is designed to mitigate overconfidence by increasing uncertainties in parameter regimes (Delaunoy et al. 202"
+            ]
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 9,
+            "snippets": [
+              "rd \u039bCDM Universe, our calibrated NRE model achieves median fractional uncertainty of 22.8% in w and 2.9% in \u2126m. This proof of concept demonstrates a po",
+              "anced NRE (BNRE) is designed to mitigate overconfidence by increasing uncertainties in parameter regimes (Delaunoy et al. 2022); BNRE has not yet been ap",
+              " breaking the w-\u2126m degeneracy. In practice, modeling lens images adds uncertainty to the Einstein radius estimates, which would add a finite width to e"
+            ]
+          }
+        },
+        "n_chars": 116042,
+        "n_pages": 50,
+        "pdf_sha256": "73ac1d82a1a34a300e92323df54d85454682644b8fbb3d91bcac1a78b4db4af7",
+        "source": {
+          "arxiv": "2608.23534",
+          "key": "jarugula2026"
+        },
+        "url": "https://export.arxiv.org/pdf/2608.23534"
+      },
+      "levasseur2017": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 1,
+            "snippets": [
+              " function to minimize for the n\u2019th example in the training set is the negative log-likelihood written as \u2212 L = \u2211 k 1 2||yn,k \u2212 \u02c6yn,k(xn,\u03c9)||2 exp(\u2212sk) + 1 2 sk , ("
+            ]
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 1,
+            "snippets": [
+              "from inherent corruptions to the input data, e.g., detector noise and point spread function blurring. The second type of uncertainty, epistemic uncertainty, stem"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 67,
+            "snippets": [
+              "ST 30, 2017 Preprint typeset using LATEX style emulateapj v. 01/23/15 UNCERTAINTIES IN PARAMETERS ESTIMATED WITH NEURAL NETWORKS: APPLICATION TO STRONG G",
+              "ional lensing systems. Here we demonstrate a method for obtaining the uncertainties of these parameters. We review the framework of variational inference",
+              "r and total \ufb02ux magni\ufb01cation. We show that the method can capture the uncertainties due to different levels of noise in the input data, as well as traini"
+            ]
+          }
+        },
+        "n_chars": 26392,
+        "n_pages": 6,
+        "pdf_sha256": "8b1080eb15b1385f4e03fa0871b215cab074fe942fb652db6cc1c39491ddd34e",
+        "source": {
+          "arxiv": "1708.08843",
+          "key": "levasseur2017"
+        },
+        "url": "https://export.arxiv.org/pdf/1708.08843"
+      },
+      "ml4ps2023_188_equivariant": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 0,
+            "snippets": []
+          }
+        },
+        "n_chars": 19451,
+        "n_pages": 6,
+        "pdf_sha256": "45f7ca32e2e975c88f3a9adedbfa6ee89a5237aa4095b82e9fc25b41c3a32a93",
+        "source": {
+          "key": "ml4ps2023_188_equivariant",
+          "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_188.pdf"
+        },
+        "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_188.pdf"
+      },
+      "ml4ps2023_207_ssl": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 1,
+            "snippets": [
+              ") [20] with 12 transformer blocks and a kernel size of 32. Normalized Temperature-scaled Cross Entropy (NT-Xent) loss[21], designed to minimize the distance b"
+            ]
+          },
+          "uncertainty": {
+            "count": 0,
+            "snippets": []
+          }
+        },
+        "n_chars": 20431,
+        "n_pages": 6,
+        "pdf_sha256": "d4e629ad0e0649dca9d0007e1074ada4ca34a3918a48636e59d254be0ea832f6",
+        "source": {
+          "key": "ml4ps2023_207_ssl",
+          "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_207.pdf"
+        },
+        "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_207.pdf"
+      },
+      "ml4ps2023_214_lensformer": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 0,
+            "snippets": []
+          }
+        },
+        "n_chars": 20880,
+        "n_pages": 6,
+        "pdf_sha256": "9680a1717d564db973648e6144a9c8652ad82cf36209b40e4df78c8e485751cf",
+        "source": {
+          "key": "ml4ps2023_214_lensformer",
+          "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_214.pdf"
+        },
+        "url": "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_214.pdf"
+      },
+      "ml4ps2024_78_lenspinn": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 0,
+            "snippets": []
+          }
+        },
+        "n_chars": 21966,
+        "n_pages": 7,
+        "pdf_sha256": "db7042f7d2da6f8b0e01f4a8a4d4052618c2d563b170d5a47e87a011c9e12832",
+        "source": {
+          "key": "ml4ps2024_78_lenspinn",
+          "url": "https://ml4physicalsciences.github.io/2024/files/NeurIPS_ML4PS_2024_78.pdf"
+        },
+        "url": "https://ml4physicalsciences.github.io/2024/files/NeurIPS_ML4PS_2024_78.pdf"
+      },
+      "ml4ps2025_340_lensjepa": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 1,
+            "snippets": [
+              "s a generic mock data set for an arbitrary instrument with a Gaussian PSF of 0.05 arcsecond resolution. Models B represent mock Euclid instrume"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 1,
+            "snippets": [
+              " Laurence Perreault Levasseur, Yashar D Hezaveh, and Risa H Wechsler. Uncertainties in parameters estimated with neural networks: Application to strong g"
+            ]
+          }
+        },
+        "n_chars": 22551,
+        "n_pages": 7,
+        "pdf_sha256": "0d5df49781ef287b31f94d44e58596bf7bff912abf1df1c541e8f7dee751c755",
+        "source": {
+          "key": "ml4ps2025_340_lensjepa",
+          "url": "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_340.pdf"
+        },
+        "url": "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_340.pdf"
+      },
+      "ntampaka2025": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 24,
+            "snippets": [
+              "2023). Hence, bias mitigation and deeper understanding of the role of calibration must first be addressed in a simpler regime, where methods can be rig",
+              "ues for quantifying and correcting bias are available (in the form of calibration). However, the methods we explore and the limitations we describe in ",
+              " give low-scatter results that are likely to be biased and need to be calibrated. This bias is believed to be primarily caused by non-thermal pressure"
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 1,
+            "snippets": [
+              "he Magneticum Box2 simulation. Each cluster is observed from a single line of sight. We create X-ray mock observations for each cluster using the Magneti"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 1,
+            "snippets": [
+              "our inability to perfectly mimic observational effects such as noise, PSF blurring of the telescope, or potential problems with the detector it"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 18,
+            "snippets": [
+              " systematically different from the Training Data, or \u201cout of domain.\u201d Domain shift poses a significant challenge for simulation-based inference, where m",
+              "ata but applied to real observational data. In this paper, we explore domain shift and test domain adaptation methods for a specific scientific case: si",
+              "on Network (DRRN), a semi-supervised deep model engineered to address domain shift. Though the NN improves results by a factor of 17% in the Training Da"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 9,
+            "snippets": [
+              "imulation, a second Training Set that is scatter-augmented to capture uncertainties in scaling relations, and a Test Set derived from the IllustrisTNG si",
+              "ddressed in a simpler regime, where methods can be rigorously tested, uncertainties are robust and understood, and\u2014critically\u2014the results can be trusted.",
+              "et al. 2025), including bulk motions, turbulence, or magnetic fields. Uncertainties in gas physics make it particularly challenging to model the ICM in a"
+            ]
+          }
+        },
+        "n_chars": 74539,
+        "n_pages": 22,
+        "pdf_sha256": "bbc693dc9e42267b6a181b8245cb6637fe6ca7744073738f887dc30b640e2e6d",
+        "source": {
+          "arxiv": "2510.09748",
+          "key": "ntampaka2025"
+        },
+        "url": "https://export.arxiv.org/pdf/2510.09748"
+      },
+      "oriordan2023": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 2,
+            "snippets": [
+              "stribution of mass in the lensing galaxy\u2019s environment, and along the line of sight between source and observer. It can therefore be used to infer the pr",
+              "objects and whether they exist as subhaloes or field haloes along the line of sight. A followuppaperwilldescribepreciselytherelationshipbetweensensitivit"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 2,
+            "snippets": [
+              " simulate systems for Euclid, here we produce images with resolution, PSF, and noise for the HST Wide Field Camera F606 filter, i.e., with a pi",
+              "ra F606 filter, i.e., with a pixel size of 0.04 arcsec and a Gaussian PSF with FWHM of 0.07 arcsec. The mock observations MNRAS000, 1\u201312 (2024)"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 2,
+            "snippets": [
+              "an analysis, the lens galaxy massmodelisasignificantsourceofsystematicuncertainty.Inthispaperweanalysetheeffectofangularcomplexityinthelens model. We u",
+              ".Inallcases,thelensgalaxymassmodelisasignificant source of systematic uncertainty. In this paper we focussed on angular structure beyond the elliptical"
+            ]
+          }
+        },
+        "n_chars": 56900,
+        "n_pages": 12,
+        "pdf_sha256": "3791a13df018155853e6a3b3c4b57881761f5f7d29001c74b164fa5dfbf4dbde",
+        "source": {
+          "arxiv": "2310.10714",
+          "key": "oriordan2023"
+        },
+        "url": "https://export.arxiv.org/pdf/2310.10714"
+      },
+      "parul2024": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 1,
+            "snippets": [
+              "age and apply the background noise simulated with lenstronomy for the PSF and observing conditions (e.g. seeing and sky brightness) typical for"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 0,
+            "snippets": []
+          }
+        },
+        "n_chars": 51552,
+        "n_pages": 13,
+        "pdf_sha256": "17f0ea788563fda2dd97e5bd11056dd39f13b557f3e0587b13e46e0bbd41237e",
+        "source": {
+          "arxiv": "2410.01203",
+          "key": "parul2024"
+        },
+        "url": "https://export.arxiv.org/pdf/2410.01203"
+      },
+      "prasha2025": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 8,
+            "snippets": [
+              "esholds. The high AUC values indicate that with appropriate threshold calibration, the model could achieve better operating points optimized for specif",
+              "ticular dark matter class of interest. Figure 4: Reliability diagram (calibration curve) for the MAE-pretrained classifier (baseline configuration). A ",
+              "r the MAE-pretrained classifier (baseline configuration). A perfectly calibrated model would have all points along the diagonal dashed line; deviation"
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 2,
+            "snippets": [
+              "ine; deviations above (below) the diagonal indicate under-confidence (over-confidence) in predictions. Figure 4 presents the reliability diagram, also know",
+              "its actual accuracy. Conversely, deviations below the diagonal reveal overconfidence, where the model expresses higher certainty than its performance just"
+            ]
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 4,
+            "snippets": [
+              "gure 3 presents the ROC curves for each class, and Figure 4 shows the reliability diagram for the pretrained classifier. Figure 3: Receiver operating character",
+              "sensitivity for a particular dark matter class of interest. Figure 4: Reliability diagram (calibration curve) for the MAE-pretrained classifier (baseline confi",
+              "er-confidence (over-confidence) in predictions. Figure 4 presents the reliability diagram, also known as a calibration curve, which assesses whether the model\u2019"
+            ]
+          },
+          "shift": {
+            "count": 2,
+            "snippets": [
+              "ownstream classification of dark matter effects while being robust to domain shifts (e.g. differences between simulation and real data). Our work is ali",
+              " performance on real observational data remains to be tested. (2) The domain shift between simulations and real telescope images is not addressed. (3) S"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 1,
+            "snippets": [
+              "on for determining whether additional calibration techniques (such as temperature scaling or isotonic regression) should be applied before using the model in p"
+            ]
+          },
+          "uncertainty": {
+            "count": 3,
+            "snippets": [
+              "m provides important insights into the trustworthiness of the model\u2019s uncertainty estimates. Deviations above the diagonal indicate under-confidence, w",
+              " or integrating with other observational evidence, the reliability of uncertainty quantification directly impacts the validity of final conclusions. Th",
+              "6\u20132760. Perreault-Levasseur, L., Hezaveh, Y.D., Marshall, P.J., 2017. Uncertainties in parameters estimated with neural networks: Application to strong g"
+            ]
+          }
+        },
+        "n_chars": 68509,
+        "n_pages": 21,
+        "pdf_sha256": "d815347ab332621addd1c62ac15aefb1a69820e3b0ab6343bf58dc03f3978a2b",
+        "source": {
+          "arxiv": "2512.06642",
+          "key": "prasha2025"
+        },
+        "url": "https://export.arxiv.org/pdf/2512.06642"
+      },
+      "rivero2019": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 5,
+            "snippets": [
+              "l structure, be it subhalos (smaller halos within the smooth lens) or line-of-sight (LOS) halos. We present results attempting to infer the presence of s",
+              "n the lens plane, \u03c3v is the velocity dispersion of the host along the line-of-sight, f the axis ratio and G the gravitational constant. The SIE pro\ufb01le in",
+              "turbers are placed within the lens itself, as op-posed to considering line-of-sight halos that lie in the vicinity of the lensed arcs in projection. All "
+            ]
+          },
+          "nll_brier": {
+            "count": 1,
+            "snippets": [
+              "then it is assigned to class 0 (1). The loss function we used was the negative log likelihood applied to the outputs of the softmax function, and we trained the CN"
+            ]
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 8,
+            "snippets": [
+              "th column shows what the image looks like once it is convolved with a point spread function (PSF) kernel and noise is added to it. More details about each of the",
+              "e image looks like once it is convolved with a point spread function (PSF) kernel and noise is added to it. More details about each of these st",
+              "l plus subhalos (fourth column), the image after convolving it with a PSF and adding noise (\ufb01fth column). The units of the panels are in arcsec"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 2,
+            "snippets": [
+              "9] applied this deep learning method to determine the parameters (and uncertainties) of the smooth lens model using optical imaging data; and [40] used C",
+              "portant since, if such an approach were to be pursued moving forward, uncertainties derived on, for example, substructure population parameters or likeli"
+            ]
+          }
+        },
+        "n_chars": 72265,
+        "n_pages": 17,
+        "pdf_sha256": "2edf03313bda5c0e9754756ca1ef4b0cffd048255f804a0e72e06f56867dc19a",
+        "source": {
+          "arxiv": "1910.00015",
+          "key": "rivero2019"
+        },
+        "url": "https://export.arxiv.org/pdf/1910.00015"
+      },
+      "swierc2023": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 1,
+            "snippets": [
+              "kes predictions as to which domain those features came from. We use a Negative Log-Likelihood Loss function (NLL) loss as LDA. With DANNs, the goal is to learn dom"
+            ]
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 4,
+            "snippets": [
+              "e domains themselves is not equal: ps(x) \u0338= pt(x). This is known as a covariate shift between domains [18]. Under this assumption, feature-based DA techniq",
+              "may be viable to just simulate noise in training data. However, other domain shifts are likely to exist between real and simulated data, which DANN and ",
+              "ld be employed to mitigate. To this end, a further investigation into domain shifts beyond DES-survey noise emulation is needed to ensure the gap from s"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 1,
+            "snippets": [
+              ", compared to regular training without DA, but has a higher degree of uncertainty due to its increased standard deviation. 6 Discussion These results s"
+            ]
+          }
+        },
+        "n_chars": 26029,
+        "n_pages": 9,
+        "pdf_sha256": "73a391189fee0214b3a2909ee665578ca15ef8d60bd57cc72fb9fd6ff9027aba",
+        "source": {
+          "arxiv": "2311.17238",
+          "key": "swierc2023"
+        },
+        "url": "https://export.arxiv.org/pdf/2311.17238"
+      },
+      "swierc2024": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 2,
+            "snippets": [
+              "nd Table 1(c)). Also, the NPE-UDA model has nearly the same degree of calibration on source data as on target data (Fig. 1(d)). Next, the demonstration",
+              "data, the parameter uncertainties for the NPE-UDA model are very well-calibrated, while those for the NPE-only model are highly overconfident (Fig. 1("
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 2,
+            "snippets": [
+              "e very well-calibrated, while those for the NPE-only model are highly overconfident (Fig. 1(d)). This reflects the NPE-only model\u2019s bias toward the sourc",
+              " data (solid, black). The boundary between underconfident (upper) and overconfident (lower) is marked by a dotted gray line. 4 5 Summary and Outlook We s"
+            ]
+          },
+          "psf": {
+            "count": 0,
+            "snippets": []
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 8,
+            "snippets": [
+              " real observational data used for analysis (target domain) constitute domain shifts between data distributions that can cause models to favor the source",
+              " source domain [90, 99, 67]. Studies of model misspecification due to domain shift [104, 101, 15, 84] have shown this to be a significant limitation of ",
+              " class of deep learning techniques that help neural networks adapt to domain shifts so that the feature spaces of the source and target domains align du"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 4,
+            "snippets": [
+              "or the Einstein radius. This bias is far outside the state-of-the-art uncertainties for traditional modeling techniques, which produce uncertainties at t",
+              "-art uncertainties for traditional modeling techniques, which produce uncertainties at the level of \u223c 0.01\u2032\u2032 [65] or, more generally, at \u223c 1-5% [82, 89].",
+              "ively. Also, in applications to the target domain data, the parameter uncertainties for the NPE-UDA model are very well-calibrated, while those for the N"
+            ]
+          }
+        },
+        "n_chars": 74998,
+        "n_pages": 20,
+        "pdf_sha256": "acdcc7392ab768d211de91d5a2cd7a1eab8c026570c54fb9a69d615a8b73bbf4",
+        "source": {
+          "arxiv": "2410.16347",
+          "key": "swierc2024"
+        },
+        "url": "https://export.arxiv.org/pdf/2410.16347"
+      },
+      "tsang2024": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 6,
+            "snippets": [
+              "nd, which can be explained by small-scale DM perturbers (subhalos and line-of-sight interlopers) locally distorting the lens (Chiba 2002; Yonehara et al.",
+              "be explained by small-scale DM perturbers (subhalos and line-of-sight interlopers) locally distorting the lens (Chiba 2002; Yonehara et al. 2003; Xu et",
+              " adds a degree of redundancy, from which we can measure an integrated line-of-sight shear (Birrer et al. 2017b; Hogg et al. 2023), or as we shall discuss"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 3,
+            "snippets": [
+              "r the Hubble Space Telescope, with the wavelength band WFC3_F160W and point spread function (PSF) type \u201cGAUSSIAN.\u201d We vary the resolution, from 80 mas (the actua",
+              "scope, with the wavelength band WFC3_F160W and point spread function (PSF) type \u201cGAUSSIAN.\u201d We vary the resolution, from 80 mas (the actual (dr",
+              "f Extremely Large Telescopes (ELTs) (Davies et al. 2018). We vary the PSF as a function of the resolution: 80 mas for the lower-resolution imag"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 1,
+            "snippets": [
+              "ould follow up with a more traditional fitting procedure in which the uncertainties are better understood. In particular, this fitting procedure would in"
+            ]
+          }
+        },
+        "n_chars": 44236,
+        "n_pages": 8,
+        "pdf_sha256": "e363e65214773d92be7a777f3c0b9c116f269923264912a73a0bb37b5cccb18b",
+        "source": {
+          "arxiv": "2401.16624",
+          "key": "tsang2024"
+        },
+        "url": "https://export.arxiv.org/pdf/2401.16624"
+      },
+      "varma2020": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 0,
+            "snippets": []
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 1,
+            "snippets": [
+              "he image modelling class. The full width-half maximum of the Gaussian PSF is kept as 0.1\u201d. [13, 72]. We generate 100,000 images per class befor"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 1,
+            "snippets": [
+              "ormalization: Accelerating deep network training by reducing internal covariate shift,\u201d CoRR, vol. abs/1502.03167, 2015. [85] V. Nair and G. E. Hinton, \u201cRe"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 1,
+            "snippets": [
+              "17 \u2013 [65] L. Perreault Levasseur, Y. D. Hezaveh, and R. H. Wechsler, \u201cUncertainties in Parameters Estimated with Neural Networks: Application to Strong G"
+            ]
+          }
+        },
+        "n_chars": 49800,
+        "n_pages": 21,
+        "pdf_sha256": "26c5f57786d1bd0e2563814172c77d04dd020a78b0f23fc5ed5555fdff49184e",
+        "source": {
+          "arxiv": "2005.05353",
+          "key": "varma2020"
+        },
+        "url": "https://export.arxiv.org/pdf/2005.05353"
+      },
+      "vernardos2020": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 1,
+            "snippets": [
+              "ses and can be taken into account. Hence, it is straightforward to re-calibrate our method with a training set created to match the characteristics o"
+            ]
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 1,
+            "snippets": [
+              "n involves a distant galaxy-source and a closer galaxy-lens along the line of sight, which de\ufb02ects the incoming light rays and forms multiple source imag"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 4,
+            "snippets": [
+              "the mock lenses training dataset (Vernardos 2020, submitted). For the Point Spread Function (PSF), we generate one for HST using 1 https://github.com/gvernard/mo",
+              "g dataset (Vernardos 2020, submitted). For the Point Spread Function (PSF), we generate one for HST using 1 https://github.com/gvernard/molet t",
+              "ng dataset. The masks are generated automatically from the noise-free PSF-convolved lensed images of the smooth lens models. First, every pixel"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 30,
+            "snippets": [
+              "uantifying the structure of strong gravitational lens potentials with uncertainty-aware deep neural networks Georgios Vernardos,1\u22c6 Grigorios Tsagkataki",
+              "urce. We employ a novel deep neural network that can handle arbitrary uncertainty intervals associated with the training dataset labels as input, provi",
+              "be measured as well. A major novelty of this work is that we consider uncertainties in the training data labels and propose a novel loss function that es"
+            ]
+          }
+        },
+        "n_chars": 57952,
+        "n_pages": 14,
+        "pdf_sha256": "63ade787aeb092d6582cfbcf869507df3f44821045dced2e540a3e5628093ee1",
+        "source": {
+          "arxiv": "2010.07314",
+          "key": "vernardos2020"
+        },
+        "url": "https://export.arxiv.org/pdf/2010.07314"
+      },
+      "wagnercarena2022": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 56,
+            "snippets": [
+              " and is refocused to produce multiple images. Smaller halos along the line of sight and subhalos within the main de\ufb02ector also de-\ufb02ect the light and can ",
+              " if they have no luminous counterparts (see 5 Throughout, we refer to line-of-sight halos and subhalos collec-tively as \u2018low-mass halos,\u2019 and we use \u2018sub",
+              "ning the SHMF requires sub-stantial assumptions about the subhalo and line-of-sight halo populations. The second approach, often called statistical detec"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 20,
+            "snippets": [
+              "zodiacal light and earth shine conditions. Our point-spread function (PSF) is pulled from the WFC3 PSF Databse (Dauphin et al. 2021)17. These P",
+              "e conditions. Our point-spread function (PSF) is pulled from the WFC3 PSF Databse (Dauphin et al. 2021)17. These PSF models have been empirical",
+              "F) is pulled from the WFC3 PSF Databse (Dauphin et al. 2021)17. These PSF models have been empirically constructed from dithered observations o"
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 0,
+            "snippets": []
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 21,
+            "snippets": [
+              "curately modeling the baryonic physics and therefore introduces large uncertainties. For Milky Way satellites, the most sensitive probe to date, modeling",
+              "on at low halo masses (< 109M\u2299), is one of the dominant observational uncertainties (Nadler et al. 2021a). In order to further constrain small-scale stru",
+              "s from observed galaxies, marginalize over well-motivated theoretical uncertainties when sampling our low-mass halos, and include the e\ufb00ects of the HST i"
+            ]
+          }
+        },
+        "n_chars": 109233,
+        "n_pages": 25,
+        "pdf_sha256": "09415aca490871e0682ff58d6b53756834c40af0f074039d95dc367ed0bd66d7",
+        "source": {
+          "arxiv": "2203.00690",
+          "key": "wagnercarena2022"
+        },
+        "url": "https://export.arxiv.org/pdf/2203.00690"
+      },
+      "zhang2023": {
+        "matches": {
+          "abstention": {
+            "count": 0,
+            "snippets": []
+          },
+          "calibration": {
+            "count": 0,
+            "snippets": []
+          },
+          "ece": {
+            "count": 0,
+            "snippets": []
+          },
+          "ensemble": {
+            "count": 0,
+            "snippets": []
+          },
+          "line_of_sight": {
+            "count": 6,
+            "snippets": [
+              "en our simulated images and the real observations. 2.1.2 Subhalos and line-of-sight halos Aside from the main lens, the observed strong lensing images of",
+              "bhalos, which are small halos residing inside the main host halo, and line-of-sight (LoS) halos, which are located along the line-of-sight between the so",
+              "host halo, and line-of-sight (LoS) halos, which are located along the line-of-sight between the source galaxy and the observer. If these (sub)halos are f"
+            ]
+          },
+          "nll_brier": {
+            "count": 0,
+            "snippets": []
+          },
+          "ood": {
+            "count": 0,
+            "snippets": []
+          },
+          "overconfidence": {
+            "count": 0,
+            "snippets": []
+          },
+          "psf": {
+            "count": 2,
+            "snippets": [
+              "ing the HST ACS/WFC F814W filter configuration and apply an empirical point spread function (PSF), obtained from examining the exposure of point-like stars (Ande",
+              "4W filter configuration and apply an empirical point spread function (PSF), obtained from examining the exposure of point-like stars (Anderson "
+            ]
+          },
+          "reliability_diagram": {
+            "count": 0,
+            "snippets": []
+          },
+          "shift": {
+            "count": 2,
+            "snippets": [
+              "t, as deep learning models are known to struggle in the presence of a distribution shift between training and test sets (Recht et al. 2018, 2019). Most of the",
+              "on details with our training set so as to avoid having an unnecessary distribution shift between training and testing. Our selection process led to a subset o"
+            ]
+          },
+          "temperature_scaling": {
+            "count": 0,
+            "snippets": []
+          },
+          "uncertainty": {
+            "count": 13,
+            "snippets": [
+              "n Sheth et al. (2001): 1) an overall scaling factor that accounts for uncertainties in the normalization of the mass function; 2) a parameter that accoun",
+              " multiple observations with little additional computational cost. 3.2 Uncertainty quantification If our likelihood-ratio estimator is a perfect classif",
+              "viates slightly from a true \u03c72. Therefore, instead of quoting the 68% uncertainty interval using a \u03c72 distribution, we empirically determine the thresh"
+            ]
+          }
+        },
+        "n_chars": 58841,
+        "n_pages": 12,
+        "pdf_sha256": "70c1d08cc5c0a230b2b2e409b420982e6eb347f7e3ce5e3680017f3834d95a5c",
+        "source": {
+          "arxiv": "2308.09739",
+          "key": "zhang2023"
+        },
+        "url": "https://export.arxiv.org/pdf/2308.09739"
+      }
+    },
+    "patterns": {
+      "abstention": "\\babstain\\w*|\\babstention|reject option|selective (classification|prediction)|risk[- ]coverage",
+      "calibration": "\\bcalibrat\\w*",
+      "ece": "expected calibration error|\\bECE\\b",
+      "ensemble": "deep ensemble\\w*",
+      "line_of_sight": "line[- ]of[- ]sight|interloper\\w*",
+      "nll_brier": "negative log[- ]likelihood|\\bbrier\\b",
+      "ood": "out[- ]of[- ]distribution|\\bOOD\\b",
+      "overconfidence": "over-?confiden\\w*|miscalibrat\\w*",
+      "psf": "\\bPSF\\b|point spread function",
+      "reliability_diagram": "reliability (diagram|curve|plot)",
+      "shift": "(distribution|distributional|domain|dataset|covariate) shift",
+      "temperature_scaling": "temperature scaling|temperature-scal\\w*",
+      "uncertainty": "uncertaint\\w*"
+    }
+  },
+  "schema": "lenser.results/v1"
+}

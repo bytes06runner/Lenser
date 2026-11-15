@@ -102,10 +102,18 @@ def offline_problems(entry: dict[str, str]) -> list[str]:
     return problems
 
 
-def _fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+def _fetch(url: str, tries: int = 3) -> str:
+    """GET with retries (arXiv and Crossref occasionally time out)."""
+    for attempt in range(1, tries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except OSError:
+            if attempt == tries:
+                raise
+            time.sleep(5 * attempt)
+    raise AssertionError("unreachable")
 
 
 def _arxiv_title_from_xml(xml: str) -> str | None:
@@ -221,7 +229,10 @@ def verify(path: Path, online: bool, fetch: Callable[[str], str] = _fetch, pause
             if not first_online:
                 time.sleep(pause)
             first_online = False
-            problems += online_problems(e, fetch)
+            try:
+                problems += online_problems(e, fetch)
+            except OSError as exc:  # network failure after retries: report, do not crash
+                problems.append(f"network error, could not check: {exc}")
         report[e["ID"]] = problems
     return report
 

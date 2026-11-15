@@ -17,7 +17,7 @@ see exactly what we saw.
 | `scripts/upstream_scan.py` | Did the same for every code folder in the DeepLense GitHub repository | Reading the lab notebooks of the group we build on |
 | `scripts/make_bib.py` + `verify_bib.py --online` | Built the reference list from arXiv's own records, then asked arXiv and Crossref to confirm each title and first author | Checking each book's ISBN before citing it |
 | `scripts/p1_report.py` | Wrote every count into one auto-generated page | A receipt you cannot edit by hand |
-| `tests/test_p1_docs.py` | Fails if any quote in our documents is not word-for-word in a stored source | A teacher checking every quotation against the book |
+| `tests/test_p1_docs.py` | Fails if a quote in our documents is not word-for-word in the stored text of the paper it is credited to (it can still miss a quote written without double quotes) | A teacher checking every quotation against the book |
 
 **What we found.** Each piece of our idea exists somewhere, but not together:
 - people built the dark-matter classifiers and one group drew a calibration plot, on clean data only;

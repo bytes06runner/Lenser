@@ -101,5 +101,13 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 
 ### D-017 | 2026-11-15 | P1 | Quotes are checked by a test
 - **Decision:** in `docs/related_work.md` and `docs/novelty_check.md`, double quotes are reserved for evidence. `tests/test_p1_docs.py` checks each quote (4+ words) appears verbatim in a stored abstract or full-text snippet, is under 15 words, and that every cited key exists in `refs.bib`. Emphasis uses italics instead.
-- **Why:** rule 5 requires quoted evidence; a test makes misquotation impossible to commit unnoticed. The 15-word limit keeps quotes as short evidence, not reproduction.
+- **Why:** rule 5 requires quoted evidence; the test catches quotes that are not verbatim in a stored source. The 15-word limit keeps quotes as short evidence, not reproduction.
+- **Revised after the P1 audit (D-018):** the first version missed quotes split across lines, quotes under 4 words, and did not check that a quote comes from the paper it is credited to.
+- **Srijeet's explanation:** _to fill_
+
+### D-018 | 2026-11-15 | P1 | Fixes from the P1 audit
+- **Decision:** the P1 audit (`docs/audits/P1_audit.md`, commit `667116a`) passed the gate and supported the verdict, with no FAIL rows. Its medium findings were fixed rather than accepted: (D1, D2) `tests/test_p1_docs.py` now checks quotes of 2+ words, also across line breaks, against the stored text of the paper cited in the same table row or paragraph, and blockquotes against the project brief; (D3) full-text keys now equal the `refs.bib` keys, enforced by a test. Also: `fulltext_scan.py` counts both readings of line-break hyphens; `lit_search.py` fails on arXiv error responses; `verify_bib.py` retries network calls and reports a final network failure instead of crashing; four papers the audit found were added through a v2 search config; the reading depth, unstored web sources and the upstream file-type scope are now stated.
+- **Versioning:** committed configs are never edited, so the fixes created `configs/p1_lit_search_v2.yaml` (same queries + four IDs) and `configs/p1_fulltext_scan_v2.yaml` (renamed keys + four papers); results in `results/p1/*_v2.json`. v1 files stay as history.
+- **Not re-audited in full:** these fixes were made after the audit; see `docs/HANDOFF.md`.
+- **Accepted (low):** bib keys can change if a new paper with the same first author and year is screened in (keys are regenerated and checked by tests, but old references to a key would need updating).
 - **Srijeet's explanation:** _to fill_
