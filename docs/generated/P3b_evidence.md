@@ -15,7 +15,7 @@ Source: `results/p3b/source_licences_v1.json` (checked 2026-11-15T21:11:57Z UTC)
 
 ## COSMOS F814W<23.5 sample: inventory and galaxy pools
 
-Source: `results/p3b/cosmos_inventory_v1.json`. Archive `COSMOS_23.5_training_sample.tar.gz`: 4420324733 bytes, SHA-256 `8e84899c9e696da1790cae54871e69a79c406f2e29d08f2f191fc50a5b2b38d3`. Manifest `data/manifests/cosmos_23.5.sha256` (119 files, 5877474462 bytes). Catalogue galaxies: **56062**. Selection: `{'hlr_max_arcsec': 0.6, 'hlr_min_arcsec': 0.15, 'mag_max': 22.5, 'n_max': 6.0, 'n_min': 0.5}`.
+Source: `results/p3b/cosmos_inventory_v2.json`. Archive `COSMOS_23.5_training_sample.tar.gz`: 4420324733 bytes, SHA-256 `8e84899c9e696da1790cae54871e69a79c406f2e29d08f2f191fc50a5b2b38d3`. Manifest `data/manifests/cosmos_23.5_v2.sha256` (119 files, 5877474462 bytes). Catalogue galaxies: **56062**. Selection: `{'hlr_max_arcsec': 0.6, 'hlr_min_arcsec': 0.15, 'mag_max': 22.5, 'n_max': 6.0, 'n_min': 0.5}`.
 
 | Pool | hash buckets | galaxies after selection |
 |---|---|---|
