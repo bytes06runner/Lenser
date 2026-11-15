@@ -7,13 +7,16 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]   # 3.11 = local .venv; 3.13 = Kaggle image (D-031)
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0   # full history: hygiene tests read the commit log
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Install
         run: python -m pip install -e ".[dev]"
       - name: Test

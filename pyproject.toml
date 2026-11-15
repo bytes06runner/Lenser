@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Srijeet Prasad Banerjee" }]
-requires-python = ">=3.11,<3.13"
+requires-python = ">=3.11,<3.14"
 # P0 keeps the core light: only what the provenance/hashing/seal utilities need.
 # Heavy stacks (torch, lenstronomy, pyHalo) are added as extras in P2/P3,
 # each with a decision-log entry (docs/decisions.md).

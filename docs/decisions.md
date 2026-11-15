@@ -221,3 +221,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
   - Published numbers come from `results/p3/published_baselines.json` (script `scripts/p3_published_baselines.py`).
 - **In P3 the calibration numbers (ECE with 15 equal-width bins, NLL, Brier) are descriptive.** The study's calibration estimator is fixed in the P4 pre-registration.
 - **Srijeet's explanation:** _to fill_
+
+### D-031 | 2026-11-15 | P3 | Python range widened to 3.11-3.13 (Kaggle runs 3.13)
+- **Finding:** the first Kaggle smoke job failed at `pip install` because the Kaggle image runs Python 3.13 and `pyproject.toml` said `<3.13` (D-001 had flagged this as unchecked).
+- **Decision:** `requires-python = ">=3.11,<3.14"`. The local `.venv` stays on 3.11. CI now tests both 3.11 and 3.13. The full suite (with the `sim` and `ml` extras, including the simulator golden-value test) passed under Python 3.13 on this Mac before the change was pushed.
+- **Why it is safe:** lenstronomy 1.14.3 and astropy 8 declare 3.13 support (PyPI metadata), and the tests confirm it.
+- **Srijeet's explanation:** _to fill_
