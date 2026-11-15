@@ -79,6 +79,36 @@ def central_component(img: np.ndarray) -> np.ndarray:
     return np.where(keep, img, 0.0)
 
 
+def stamp_shape(img: np.ndarray, pixel: float) -> dict:
+    """Size and shape of a prepared stamp, measured from its light (audit P3 M2).
+
+    Flux-weighted second moments give the axis ratio q and position angle phi (radians, image x = column,
+    y = row, the convention of the catalogue's SERSICFIT). The half-light radius is the flux-weighted median of
+    the ELLIPTICAL radius sqrt(q x'^2 + y'^2 / q) (x', y' along the major and minor axes), which is how
+    lenstronomy's SERSIC_ELLIPSE defines R_sersic. Returns R_sersic (arcsec), e1, e2 (lenstronomy convention).
+    """
+    img = np.asarray(img, dtype=np.float64)
+    tot = img.sum()
+    if tot <= 0:
+        raise ValueError("stamp has no flux")
+    yy, xx = np.indices(img.shape, dtype=np.float64)
+    xc, yc = (img * xx).sum() / tot, (img * yy).sum() / tot
+    dx, dy = xx - xc, yy - yc
+    mxx, myy, mxy = (img * dx * dx).sum() / tot, (img * dy * dy).sum() / tot, (img * dx * dy).sum() / tot
+    chi_r, chi_i = (mxx - myy) / (mxx + myy), 2.0 * mxy / (mxx + myy)
+    chi = min(math.hypot(chi_r, chi_i), 1.0 - 1e-9)
+    q = math.sqrt((1.0 - chi) / (1.0 + chi))
+    phi = 0.5 * math.atan2(chi_i, chi_r)
+    xp = dx * math.cos(phi) + dy * math.sin(phi)
+    yp = -dx * math.sin(phi) + dy * math.cos(phi)
+    r = np.sqrt(q * xp ** 2 + yp ** 2 / q).ravel()
+    order = np.argsort(r)
+    cum = np.cumsum(img.ravel()[order]) / tot
+    r_half = float(r[order][np.searchsorted(cum, 0.5)])
+    e = (1.0 - q) / (1.0 + q)
+    return {"R_sersic": pixel * r_half, "e1": e * math.cos(2.0 * phi), "e2": e * math.sin(2.0 * phi), "q": q, "phi": phi}
+
+
 def prepare_stamp(stamp: np.ndarray, noise_mean: float, noise_variance: float, denoise_nsigma: float,
                   pad: int = 2, keep_central: bool = True) -> np.ndarray:
     """Background-subtract, threshold, keep the central galaxy only, crop to it (square, centred on its peak),
@@ -147,4 +177,17 @@ class CosmosPool:
         return self._cache[k]
 
     def twin(self, k: int) -> dict:
+        """The smooth twin of galaxy k: size and ellipticity MEASURED on the prepared stamp (so they match the
+        real source by construction; audit P3 M2), Sersic index from the catalogue's single-Sersic fit."""
+        shape = stamp_shape(self.stamp(k), self.pixel_scale(k))
+        fit = sersic_twin(np.asarray(self._fit["SERSICFIT"][self.index[k]], dtype=np.float64))
+        return {"R_sersic": shape["R_sersic"], "n_sersic": fit["n_sersic"], "e1": shape["e1"], "e2": shape["e2"]}
+
+    def twin_from_fit(self, k: int) -> dict:
+        """The catalogue's single-Sersic fit as given (fitted to the PSF-convolved, untrimmed galaxy)."""
         return sersic_twin(np.asarray(self._fit["SERSICFIT"][self.index[k]], dtype=np.float64))
+
+    def pixel_scale(self, k: int) -> float:
+        """Pixel scale of galaxy k's stamp, read from the catalogue (audit P3 L11)."""
+        cols = self._cat.columns.names
+        return float(self._cat["PIXEL_SCALE"][self.index[k]]) if "PIXEL_SCALE" in cols else COSMOS_PIXEL

@@ -90,3 +90,17 @@ def test_information_limit_works_with_pyhalo_populations(pyhalo_sim):
 
     info = I.image_information(pyhalo_sim, "cdm", dl.image_seed(6, 0, 1, 0))
     assert 0.0 <= info["snr_marginalised"] <= info["snr_oracle"]
+
+
+@halo_needed
+def test_host_mass_follows_the_lens_by_default(pyhalo_sim):
+    """Audit P3 H1: pyHalo's host must be this lens, not pyHalo's default 10^13.3 host."""
+    import math
+
+    p = pyhalo_sim.draw("cdm", dl.image_seed(7, 0, 1, 0)).params
+    assert p["pyhalo_log_m_host"] == pytest.approx(math.log10(pyhalo_sim.s.main_halo_mass))
+    spread = dl.DeepLenseLikeSimulator(dataclasses.replace(pyhalo_sim.s, main_halo_log10_mass_sigma=0.2))
+    q = spread.draw("cdm", dl.image_seed(7, 0, 1, 0)).params
+    assert q["pyhalo_log_m_host"] == pytest.approx(math.log10(q["main_halo_mass"]))   # per-image lens mass
+    fixed = dl.DeepLenseLikeSimulator(dataclasses.replace(pyhalo_sim.s, pyhalo_log_m_host=13.3))
+    assert fixed.draw("cdm", dl.image_seed(7, 0, 1, 0)).params["pyhalo_log_m_host"] == 13.3

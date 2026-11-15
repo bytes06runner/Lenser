@@ -173,3 +173,28 @@ def test_neighbour_galaxy_is_removed():
     assert out[20, 20] == 5.0 and out[3, 3] == 0.0
     st = S.prepare_stamp(img, 0.0, 0.01, 2.0)
     assert st.shape[0] < 15          # cropped around the central galaxy only
+
+
+def test_stamp_shape_recovers_size_and_ellipticity_of_a_sersic():
+    """A stamp drawn from a known Sersic: the measured R_sersic and ellipticity match it (audit P3 M2)."""
+    if importlib.util.find_spec("lenstronomy") is None:
+        pytest.skip("needs lenstronomy")
+    from lenstronomy.LightModel.light_model import LightModel
+    import lenstronomy.Util.util as util
+
+    pix, npx = 0.03, 121
+    x, y = util.make_grid(npx, pix)
+    kw = {"amp": 1.0, "R_sersic": 0.4, "n_sersic": 1.0, "e1": 0.15, "e2": -0.05, "center_x": 0.0, "center_y": 0.0}
+    img = LightModel(["SERSIC_ELLIPSE"]).surface_brightness(x, y, [kw]).reshape(npx, npx)
+    shape = S.stamp_shape(img / img.sum(), pix)
+    assert shape["R_sersic"] == pytest.approx(0.4, rel=0.08)
+    assert math.hypot(shape["e1"], shape["e2"]) == pytest.approx(math.hypot(0.15, -0.05), abs=0.03)
+
+
+@astropy_needed
+def test_twin_size_matches_the_prepared_stamp(tmp_path):
+    _fake_sample(tmp_path)
+    pool = S.CosmosPool(tmp_path, buckets=list(range(10)), selection=S.Selection(hlr_min_arcsec=0.0, hlr_max_arcsec=10.0))
+    st = pool.stamp(0)
+    assert pool.twin(0)["R_sersic"] == pytest.approx(S.stamp_shape(st, pool.pixel_scale(0))["R_sersic"])
+    assert pool.twin(0)["n_sersic"] == pool.twin_from_fit(0)["n_sersic"]

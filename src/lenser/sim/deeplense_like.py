@@ -123,6 +123,8 @@ class SimSettings:
     pyhalo_shmf_log_slope: float = -1.9      # subhalo mass function slope (CDM)
     pyhalo_los_normalization: float = 0.0    # line-of-sight haloes; 0 = subhaloes only
     pyhalo_cone_arcsec: float | None = None  # None = 1.2 x the image diagonal
+    pyhalo_log_m_host: float | None = None   # None = log10 of THIS image's main-halo mass (audit P3 H1)
+    pyhalo_c_host: float | None = None       # None = pyHalo derives the host concentration from the host mass
     # axion vortex (DeepLenseSim make_vortex)
     vortex_mass: float = 3.0e10
     vortex_n: int = 100
@@ -295,7 +297,7 @@ class DeepLenseLikeSimulator:
         return ["POINT_MASS"] * n, kw, {"n_sub": n, "sub_masses": masses.tolist(),
                                         "sub_total_mass": float(masses.sum())}
 
-    def _cdm_pyhalo(self, rng: np.random.Generator) -> tuple[list[str], list[dict], dict, list[float]]:
+    def _cdm_pyhalo(self, rng: np.random.Generator, host_mass: float) -> tuple[list[str], list[dict], dict, list[float]]:
         """A pyHalo CDM realization (truncated NFW subhaloes, optional line-of-sight haloes, and the negative
         convergence sheets pyHalo adds so the mean density is unchanged). Seeded from this image's
         substructure stream through numpy's global state (pyHalo has no seed argument)."""
@@ -303,10 +305,14 @@ class DeepLenseLikeSimulator:
 
         s = self.s
         cone = s.pyhalo_cone_arcsec or 1.2 * math.sqrt(2.0) * s.num_pix * s.pix_scale
+        # The host halo IS the lens: its mass sets pyHalo's subhalo infall, tidal truncation and spatial
+        # distribution. pyHalo's own default (10^13.3) would describe a much heavier host than this lens.
+        log_m_host = s.pyhalo_log_m_host if s.pyhalo_log_m_host is not None else math.log10(host_mass)
         with seeded_global_numpy(int(rng.integers(0, 2**32 - 1))):
             real = CDM(s.z_lens, s.z_source, sigma_sub=s.pyhalo_sigma_sub, log_mlow=s.pyhalo_log_mlow,
                        log_mhigh=s.pyhalo_log_mhigh, shmf_log_slope=s.pyhalo_shmf_log_slope,
                        cone_opening_angle_arcsec=cone, LOS_normalization=s.pyhalo_los_normalization,
+                       log_m_host=log_m_host, c_host=s.pyhalo_c_host,
                        kwargs_cosmo={"H0": s.H0, "Om0": s.Om0, "Ob0": s.Ob0})
             names, redshifts, kwargs, numerical = real.lensing_quantities()
         if numerical is not None:
@@ -316,7 +322,7 @@ class DeepLenseLikeSimulator:
         params = {"n_halos": int(len(real.halos)), "n_subhalos": int(subs.sum()),
                   "halo_total_mass": float(masses.sum()),
                   "subhalo_total_mass": float(masses[subs].sum()) if subs.any() else 0.0,
-                  "pyhalo_cone_arcsec": float(cone)}
+                  "pyhalo_cone_arcsec": float(cone), "pyhalo_log_m_host": float(log_m_host)}
         return list(names), [dict(k) for k in kwargs], params, [float(z) for z in redshifts]
 
     def _axion(self, rng: np.random.Generator) -> tuple[list[str], list[dict], dict]:
@@ -356,8 +362,6 @@ class DeepLenseLikeSimulator:
     def _real_source(self, rng: np.random.Generator, cx: float, cy: float) -> tuple[list[str], list[dict], dict]:
         from lenstronomy.LightModel.light_model import LightModel
 
-        from lenser.sim.sources import COSMOS_PIXEL
-
         s = self.s
         pool = self._cosmos_pool()
         k = int(rng.integers(0, len(pool)))
@@ -365,7 +369,7 @@ class DeepLenseLikeSimulator:
         target = self._recipe_source_flux()
         if s.source_model == "cosmos":
             kw = {"image": pool.stamp(k), "amp": 1.0, "center_x": float(cx), "center_y": float(cy),
-                  "phi_G": angle, "scale": COSMOS_PIXEL}
+                  "phi_G": angle, "scale": pool.pixel_scale(k)}
             name = "INTERPOL"
         else:  # cosmos_twin: the same galaxy's single-Sersic fit, rotated by the same angle
             t = pool.twin(k)
@@ -418,7 +422,7 @@ class DeepLenseLikeSimulator:
         sub_rng = component_rng(seed, "substructure")
         redshifts = None
         if label == "cdm" and s.substructure_model == "pyhalo_cdm":
-            names, kws, extra_par, zs = self._cdm_pyhalo(sub_rng)
+            names, kws, extra_par, zs = self._cdm_pyhalo(sub_rng, params["main_halo_mass"])
             extra = (names, kws, extra_par)
             redshifts = [s.z_lens] * len(lens_list) + zs
         elif label == "cdm":
