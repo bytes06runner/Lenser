@@ -101,3 +101,8 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - Used through `substructure_model: pyhalo_cdm` in `lenser.sim.deeplense_like.SimSettings`; settings `pyhalo_sigma_sub`, `pyhalo_log_mlow`, `pyhalo_log_mhigh`, `pyhalo_shmf_log_slope`, `pyhalo_los_normalization`, `pyhalo_cone_arcsec`.
 - How to cite: pyHalo's papers must enter through the scripted search before citing (rule 5).
 - Known issues: pyHalo has no seed argument (handled, D-039); multi-plane rendering with line-of-sight haloes is slower than single-plane.
+
+### Real-galaxy source candidates (U6; licences recorded by `scripts/p3b_source_licences.py` → `results/p3b/source_licences_v1.json`)
+- **GalSim COSMOS real galaxy dataset** (Zenodo, DOI 10.5281/zenodo.3242143): licence as recorded in the results file (CC-BY-4.0 on 2026-11-16); HST ACS F814W postage stamps in two depth cuts (23.5 and 25.2 mag samples, file sizes and checksums in the results file). Preferred U6 source sample: space-based resolution, standard in lensing simulations. Cite the dataset DOI plus the GalSim and COSMOS papers once they enter through the scripted search (rule 5). Not downloaded yet.
+- **Galaxy10 DECaLS** (Zenodo, DOI 10.5281/zenodo.10845026): licence recorded in the same file (CC-BY-4.0 on 2026-11-16); ground-based images, the source sample of DeepLense Model IV. For comparison only. The Legacy Surveys acknowledgement text applies if used.
+- **Split rule for U6 (binding):** sources are split by galaxy ID before any image is made; train, validation and every test set use disjoint galaxies (rule 4). Model IV's shared-galaxy split (P2 finding H4) must not be repeated.
