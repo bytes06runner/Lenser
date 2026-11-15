@@ -35,3 +35,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - P3 started on Srijeet's approval; standing approval for Kaggle GPU jobs (never Kaggle CPU) recorded in D-029.
 - P3 code, configs with pre-stated tolerances, published numbers by script; Python 3.13 support for the Kaggle image (D-031).
 - Kaggle smoke run passed on a T4; full baseline jobs pushed (Kaggle copy RUNNING, simulator QUEUED), pinned to 18ba9ca.
+
+## 2026-11-16 00:45 IST | Account A | Phase P3 | 9042007
+- Kaggle-copy v1 baselines committed: ResNet-18 outside its pre-stated tolerance (D-032); Srijeet chose a methods review then the v2 diagnostic (D-033).
+- Review done (`docs/research/P3_methods_review.md`); recipe options, pretrained ResNet-18, candidate calibration/abstention/statistics library with tests; 15 method papers via the v3 search.
+- v2 diagnostic job ready and pinned (`e98efc9`) but not pushed yet: Kaggle allows 2 GPU sessions; simulator job still running.

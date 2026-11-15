@@ -1,47 +1,53 @@
 # HANDOFF
-Updated: 2026-11-15 19:33 IST | Account: B | Phase: P3 (in progress: full baseline jobs running on Kaggle T4) | Last commit: b5cb51c (handoff commit follows)
+Updated: 2026-11-16 00:45 IST | Account: A | Phase: P3 (in progress: simulator job running, v2 diagnostic waiting for a Kaggle GPU slot) | Last commit: 9042007 (handoff commit follows)
 
 ## Done this session
-- P2 closed (D-028). P3 approved by Srijeet (2026-11-15), with standing approval to run Kaggle jobs: big tasks on a Kaggle **GPU** only, never a Kaggle CPU session (D-029).
-- P3 code: `src/lenser/{data,models,train,metrics,baselines,registry}.py`; Kaggle job folders `kaggle/jobs/p3_smoke`, `p3_baselines_kaggle`, `p3_baselines_sim` (bundle mode, D-029); configs `configs/p3_*.yaml` with comparison tolerances fixed before training (D-030); published numbers extracted by script (`results/p3/published_baselines.json`).
-- Python range widened to 3.11-3.13 because Kaggle runs 3.13 (D-031); CI tests both.
-- Kaggle smoke run PASSED on a T4 (`results/kaggle/p3_smoke/20261115-1930_075f356/`; clean provenance; manifest of the Kaggle copy re-verified on Kaggle).
-- `docs/roadmap.md`: progress overview and when to email / open PRs. `docs/learning/P3_explained.md` (draft).
+- Kaggle-copy baselines v1 pulled and committed (`results/kaggle/p3_baselines_kaggle/20261115-2133_18ba9ca/`). ResNet-18 is OUTSIDE its pre-stated tolerance (about 20 points below the published value); ViT-Tiny has no published counterpart. Weights and logits are in `models/p3/p3_baselines_kaggle_v1/` (gitignored; hashes match results.json).
+- D-032 (diagnosis and options) → Srijeet chose the v2 diagnostic after a methods review → D-033.
+- Methods review `docs/research/P3_methods_review.md`; 15 method papers added via `configs/p1_lit_search_v3.yaml` (66 bib entries, all pass the online check).
+- Code (tests: 248 passed, 2 skipped): recipe options in `lenser.train`; `resnet18_pt` in `lenser.models`; new `lenser.uncertainty` (calibration estimators, risk-coverage areas, temperature scaling, ensembles) and `lenser.stats` (bootstrap, McNemar, Holm); baselines record these as descriptive extras; `scripts/p3_report.py` for the P3 page.
+- v2 diagnostic config and job (`configs/p3_baselines_kaggle_v2.yaml`, `kaggle/jobs/p3_baselines_kaggle_v2`, pinned to `e98efc9`); code bundle on Kaggle refreshed (main at `aaa9abc`).
 
 ## In progress (exact files/functions, what is half-finished)
-- **Kaggle jobs running (pinned to `18ba9ca`):**
-  - `srijeetbanerjee/lenser-p3-baselines-kaggle` (Kaggle copy, ResNet-18 + ViT-Tiny, 3 seeds; estimate 1-1.5 GPU-hours) was RUNNING at 19:33 IST.
-  - `srijeetbanerjee/lenser-p3-baselines-sim` (simulator Model I recipe, 114k images generated on Kaggle, 3 seeds each; estimate 3.5-4 GPU-hours) was QUEUED.
-  - If a job sits in QUEUED for long, re-push it: `uvx --with six kaggle kernels push -p kaggle/jobs/<job> --accelerator NvidiaTeslaT4`. That unstuck the smoke run.
-- After they finish: pull outputs, commit `results.json`, write the P3 comparison and gate verdict.
+- `srijeetbanerjee/lenser-p3-baselines-sim` (version 2 of the kernel, pinned `18ba9ca`): RUNNING since about 21:35 IST on 2026-11-15; estimate 3.5-4 GPU-hours.
+- `srijeetbanerjee/lenser-p3-baselines-kaggle-v2`: **NOT YET PUSHED.** Kaggle refused with *Maximum batch GPU session count of 2 reached* (the running simulator job plus, probably, its stale queued first version). Push it when a slot frees:
+  `uvx --with six kaggle kernels push -p kaggle/jobs/p3_baselines_kaggle_v2 --accelerator NvidiaTeslaT4`
+  Estimate about 2 GPU-hours. If the stale queued session never clears, Srijeet can cancel it on kaggle.com (the "..." menu in the Active Events panel).
+- `scripts/p3_report.py` knows the v1 Kaggle job and the simulator job only; add the v2 job when its results exist.
 
 ## Next 3 steps (concrete commands)
-1. Pull: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p3-baselines-kaggle -p <tmp>`, then copy `<tmp>/p3_baselines_kaggle_v1/results.json` to `results/kaggle/p3_baselines_kaggle/<YYYYMMDD-HHMM>_18ba9ca/p3_baselines_kaggle_v1/`. Keep `models/` and `logits/` locally under `models/p3/...` (gitignored) and record their SHA-256 (already in results.json). Same for the sim job.
-2. If a job ran out of time: add its own output as `kernel_sources` in kernel-metadata.json and re-push; finished chunks are restored (`lenser.baselines._restore`).
-3. Write a P3 report page generated from both results files (comparisons and their pre-stated tolerances), then run the P3 audit.
+1. Simulator job: `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-sim`; when COMPLETE pull with `kaggle kernels output ... -p <scratch>`, copy `p3_baselines_sim_v1/results.json` to `results/kaggle/p3_baselines_sim/<YYYYMMDD-HHMM>_18ba9ca/p3_baselines_sim_v1/`, weights and logits to `models/p3/p3_baselines_sim_v1/`, check hashes, commit.
+2. v2 job: push (command above), wait, pull the same way into `results/kaggle/p3_baselines_kaggle_v2/<run_id>/p3_baselines_kaggle_v2/` and `models/p3/p3_baselines_kaggle_v2/`.
+3. Extend `scripts/p3_report.py` (+ test) with the v2 job, generate `docs/generated/P3_evidence.md`, write the gate verdict (v1 outside tolerance; v2 explains it or not), propose the final simulator training run (recipe, 5 seeds, GPU estimate) for Srijeet's approval, then run the P3 audit.
 
 ## Open questions for Srijeet
-1. D-019: was the 2026-11-15 instruction your approval of P1?
-2. OK to download about 1 MB from the second mirror `dmitriizagorulia/gsoc-deeplense-common` to compare with our manifest?
-3. EMAIL-002 (data links) can be sent any time (see `docs/roadmap.md`); EMAIL-001 after P5 results.
-4. Rotate the Kaggle API token that was pasted in chat (it was not stored or used; `~/.kaggle` credentials were used).
+1. After v2: approve a final 5-seed training run of the study models on the simulator (estimate to follow)?
+2. D-019: was the 2026-11-15 instruction your approval of P1?
+3. OK to download about 1 MB from the second mirror `dmitriizagorulia/gsoc-deeplense-common` to compare with our manifest?
+4. EMAIL-002 (data links) can be sent any time; EMAIL-001 after P5 results (`docs/roadmap.md`).
+5. Rotate the Kaggle API token that was pasted in chat (not stored or used).
 
 ## Kaggle jobs (name, status, where outputs go)
-- `lenser-p3-smoke`: COMPLETE (pass), outputs in `results/kaggle/p3_smoke/20261115-1930_075f356/`.
-- `lenser-p3-baselines-kaggle`: RUNNING; outputs go to `results/kaggle/p3_baselines_kaggle/<run_id>/`.
-- `lenser-p3-baselines-sim`: QUEUED; outputs go to `results/kaggle/p3_baselines_sim/<run_id>/`.
-- Code dataset: `srijeetbanerjee/lenser-src` (private; `lenser.bundle` = git bundle of `main`; refresh before pinning a newer commit).
+- `lenser-p3-smoke`: COMPLETE (pass).
+- `lenser-p3-baselines-kaggle`: COMPLETE; results committed (see above).
+- `lenser-p3-baselines-sim`: RUNNING; outputs go to `results/kaggle/p3_baselines_sim/<run_id>/`.
+- `lenser-p3-baselines-kaggle-v2`: waiting to be pushed; outputs go to `results/kaggle/p3_baselines_kaggle_v2/<run_id>/`.
+- Code dataset `srijeetbanerjee/lenser-src` (private): bundle of `main` at `aaa9abc`. Refresh before pinning a newer commit: `git bundle create <dir>/lenser.bundle main`, a `dataset-metadata.json` with `{"id": "srijeetbanerjee/lenser-src", "title": "lenser-src", "licenses": [{"name": "other"}]}`, then `uvx --with six kaggle datasets version -p <dir> -m "main at <sha>"`.
+- Kaggle limit: 2 GPU batch sessions at once per account.
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
-- P2: `docs/audits/P2_audit.md` and `P2_recheck.md`; closed (D-028).
-- P3: no audit yet (phase not finished). `make test`: 220 passed, 1 skipped (Python 3.11); the suite also passed on Python 3.13 with all extras.
+- P2 closed (D-028). P3: no audit yet (phase not finished).
+- Gate status: v1 comparison on the Kaggle copy is OUTSIDE TOLERANCE; explanation pending the v2 diagnostic (post hoc, labelled as such). Simulator comparison pending.
+- `make test`: 248 passed, 2 skipped. `make verify-bib-online`: 66 entries, 0 failing.
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
-- Never edit a config after its committed run. New sims must be registered in `configs/split_registry.yaml` first (append-only).
-- P3 test sets are NOT the P4 sealed sets: P4 needs new seeds and split ids for its sealed rungs.
-- Kaggle jobs can sit in QUEUED indefinitely; re-push. Kaggle Python is 3.13 (D-031).
-- The Kaggle copy has unverified provenance: comparison use only.
+- v2 is POST HOC: never present it as the pre-stated gate test; v1 stays in the record.
+- The new estimators in `lenser.uncertainty` are candidates; P4 fixes the confirmatory ones. Looking at v1 in-distribution logits is fine; no shifted test set exists yet.
+- The simulator job uses the v1 ResNet recipe, so its ResNet-18 may be under-trained too; read its histories before using it.
+- Literature results now live in `results/p1/lit_search_v3.json`; bib key `hendrycks2019` is now `hendrycks2019b`.
+- Never edit a committed config; new sims must be registered in `configs/split_registry.yaml` first.
+- Do not run two accounts in this folder at once (both would push the same jobs).
 
 ## Resume commands
 ```
@@ -49,6 +55,6 @@ git pull
 git config user.name bytes06runner && git config user.email cybrobasics@gmail.com
 make setup && uv pip install --python .venv/bin/python -e ".[dev,lit,sim,ml]"
 make test
-uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-kaggle
 uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-sim
+uvx --with six kaggle kernels push -p kaggle/jobs/p3_baselines_kaggle_v2 --accelerator NvidiaTeslaT4
 ```
