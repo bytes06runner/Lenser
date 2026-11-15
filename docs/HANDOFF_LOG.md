@@ -62,3 +62,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-16 01:01 IST | Account A | Phase P3 | 1ae7e0f
 - Srijeet put U3, U4, U7, U11 in scope (D-036). Both Kaggle jobs still running.
+
+## 2026-11-16 02:52 IST | Account B | Phase P3/P3b/P4-draft | 28fb1ee
+- Simulator baselines pulled and verified (ViT comparison outside tolerance, above); descriptive join shows the vortex shortcut pattern; predictions P-1..P-5 committed before any shifted evaluation.
+- U3 information limit (linear + refit) done with results; U4 pyHalo, U5 instruments, U6 COSMOS sources built and tested; v4 literature search and positioning (D-037..D-042).
+- P4 sample sizes by script; pre-registration DRAFT for Srijeet (no tag). Kaggle: v2 and pyHalo-information jobs running, design-severities job waiting for a slot.
