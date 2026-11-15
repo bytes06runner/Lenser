@@ -1,0 +1,154 @@
+{
+  "provenance": {
+    "config": {
+      "archive": "data/raw/kaggle_lumijek_deeplense/deeplense.zip",
+      "corner_size": 10,
+      "manifest": "data/manifests/kaggle_lumijek_deeplense.sha256",
+      "name": "kaggle_lumijek_deeplense",
+      "root": "data/raw/kaggle_lumijek_deeplense/extracted/dataset",
+      "source": {
+        "download_command": "uvx --with six kaggle datasets download lumijek/deeplense -p data/raw/kaggle_lumijek_deeplense",
+        "downloaded_on_ist": "2026-11-15",
+        "extract_command": "unzip -q data/raw/kaggle_lumijek_deeplense/deeplense.zip -d data/raw/kaggle_lumijek_deeplense/extracted",
+        "kaggle_licence_field": "unknown",
+        "kaggle_ref": "lumijek/deeplense",
+        "provenance": "unverified third-party upload; not an ML4SCI release (D-021, docs/data_cards.md)"
+      }
+    },
+    "config_sha256": "62d3f633ec884cfee88305d7f57a1456380c02443c3a59a48c982dc5aac22749",
+    "created_utc": "2026-11-15T10:12:04+00:00",
+    "dataset_version": "kaggle_lumijek_deeplense:manifest:a5e9794a31a89d3a",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p2_inventory.py",
+      "sha256": "ee7251d74b1bd54e01dcfb5d6bc83a2952bb0fe907485c64e29d55a01882d81e",
+      "tracked": true
+    },
+    "git_commit": "4020cc32cc03d8bfb83353a7301c1df7b308a6c9",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": null,
+      "pyyaml": "6.0.3",
+      "torch": null
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "archive": {
+      "bytes": 1188729967,
+      "path": "deeplense.zip",
+      "sha256": "c9c7a638287c2035694b82212149b9f1f7199f28973201f3e543b5e929e9e1df"
+    },
+    "corner_std": {
+      "train/no": {
+        "fraction_exactly_zero": 0.0,
+        "max": 0.0052019736738980245,
+        "median": 0.003918778647826864,
+        "min": 0.0030720120552142076,
+        "n": 10000
+      },
+      "train/sphere": {
+        "fraction_exactly_zero": 0.0,
+        "max": 0.005055533588134232,
+        "median": 0.003937659720628758,
+        "min": 0.002970255115376729,
+        "n": 10000
+      },
+      "train/vort": {
+        "fraction_exactly_zero": 0.0,
+        "max": 0.005332839404511423,
+        "median": 0.003944972123613307,
+        "min": 0.0030231786853607704,
+        "n": 10000
+      },
+      "val/no": {
+        "fraction_exactly_zero": 0.0,
+        "max": 0.00498391342639986,
+        "median": 0.003918565423531134,
+        "min": 0.003138783719946672,
+        "n": 2500
+      },
+      "val/sphere": {
+        "fraction_exactly_zero": 0.0,
+        "max": 0.004829767301028328,
+        "median": 0.003940627331307864,
+        "min": 0.0030069361532125464,
+        "n": 2500
+      },
+      "val/vort": {
+        "fraction_exactly_zero": 0.0,
+        "max": 0.004878141029835202,
+        "median": 0.003944365696913105,
+        "min": 0.0030486373039687485,
+        "n": 2500
+      }
+    },
+    "counts": {
+      "train/no": 10000,
+      "train/sphere": 10000,
+      "train/vort": 10000,
+      "val/no": 2500,
+      "val/sphere": 2500,
+      "val/vort": 2500
+    },
+    "dtypes": {
+      "float64": 37500
+    },
+    "duplicates_across_splits": {},
+    "duplicates_within_split": {
+      "train": 0,
+      "val": 0
+    },
+    "manifest": {
+      "n_lines": 37500,
+      "path": "data/manifests/kaggle_lumijek_deeplense.sha256",
+      "sha256": "a5e9794a31a89d3a6f861a7b851523adc89b8299d0461f18cafb556042a3349f"
+    },
+    "n_files": 37500,
+    "n_refused_pickle": 0,
+    "refused": [],
+    "shapes": {
+      "(1, 150, 150)": 37500
+    },
+    "source": {
+      "download_command": "uvx --with six kaggle datasets download lumijek/deeplense -p data/raw/kaggle_lumijek_deeplense",
+      "downloaded_on_ist": "2026-11-15",
+      "extract_command": "unzip -q data/raw/kaggle_lumijek_deeplense/deeplense.zip -d data/raw/kaggle_lumijek_deeplense/extracted",
+      "kaggle_licence_field": "unknown",
+      "kaggle_ref": "lumijek/deeplense",
+      "provenance": "unverified third-party upload; not an ML4SCI release (D-021, docs/data_cards.md)"
+    },
+    "total_bytes": 6754800000,
+    "value_range": {
+      "train/no": {
+        "max": 1.0,
+        "min": 0.0
+      },
+      "train/sphere": {
+        "max": 1.0,
+        "min": 0.0
+      },
+      "train/vort": {
+        "max": 1.0,
+        "min": 0.0
+      },
+      "val/no": {
+        "max": 1.0,
+        "min": 0.0
+      },
+      "val/sphere": {
+        "max": 1.0,
+        "min": 0.0
+      },
+      "val/vort": {
+        "max": 1.0,
+        "min": 0.0
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}

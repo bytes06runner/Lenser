@@ -94,3 +94,22 @@ Source: `results/p2/generate_timing_v1.json` | commit `73f716bfef` | dirty: Fals
 | val/axion | 20 | 0 | 17.3 | 776 |
 | val/cdm | 20 | 0 | 19.2 | 754 |
 | val/no_sub | 20 | 0 | 17.5 | 718 |
+
+## 7. Inventory of the Kaggle mirror (third-party copy, provenance unverified)
+
+Source: `results/p2/inventory_kaggle_lumijek_deeplense.json` | commit `4020cc32cc` | dirty: False | Kaggle `lumijek/deeplense` (licence field: unknown)
+
+- Archive `deeplense.zip`: 1188729967 bytes, SHA-256 `c9c7a638287c2035694b82212149b9f1f7199f28973201f3e543b5e929e9e1df`.
+- Files: **37500** `.npy` (6754800000 bytes); refused because they need pickle: **0**.
+- Per-file SHA-256 list: `data/manifests/kaggle_lumijek_deeplense.sha256` (37500 lines, SHA-256 `a5e9794a31a89d3a6f861a7b851523adc89b8299d0461f18cafb556042a3349f`).
+- Shapes: (1, 150, 150) x37500; dtypes: float64 x37500.
+- Duplicate images within a split: {'train': 0, 'val': 0}; across splits: none.
+
+| Split/class | Images | Min value | Max value | Corner std: median | Corner std: fraction exactly 0 |
+|---|---|---|---|---|---|
+| train/no | 10000 | 0 | 1 | 0.00392 | 0 |
+| train/sphere | 10000 | 0 | 1 | 0.00394 | 0 |
+| train/vort | 10000 | 0 | 1 | 0.00394 | 0 |
+| val/no | 2500 | 0 | 1 | 0.00392 | 0 |
+| val/sphere | 2500 | 0 | 1 | 0.00394 | 0 |
+| val/vort | 2500 | 0 | 1 | 0.00394 | 0 |
