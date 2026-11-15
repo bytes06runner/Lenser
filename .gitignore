@@ -17,8 +17,11 @@ kaggle.json
 data/cache/
 data/raw/*
 !data/raw/.gitkeep
-data/sealed/*
+# Sealed sets: data files ignored, but each set's SEAL.json is committed (it anchors the seal in git)
+data/sealed/**
+!data/sealed/**/
 !data/sealed/.gitkeep
+!data/sealed/*/SEAL.json
 models/*
 !models/FROZEN_MANIFEST.json
 *.pt

@@ -10,7 +10,7 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Provenance** (P0): the record of where a result came from: code version, seed, settings, data version, library versions. *The label on a medicine bottle: batch number, factory, date.*
 - **Git commit hash** (P0): a 40-character fingerprint of one exact version of the code. *A page number in the project's history book.*
 - **Dirty working tree** (P0): code with edits that are not committed yet, so no hash describes it. *A draft no one else can read.*
-- **Git tag** (P0): a permanent name pinned to one commit, e.g. `prereg-v1`. *A bookmark with a title.*
+- **Git tag** (P0): a name pinned to one commit, e.g. `prereg-v1`. It stays fixed unless someone deletes or moves it, so our rule is to push tags to GitHub at once and never move them. *A bookmark with a title.*
 - **Ancestor (commit)** (P0): a commit that came earlier in the same line of history. Used to prove the pre-registration came before the model freeze.
 - **Content hash / SHA-256** (P0): a fingerprint of a file's or array's exact bytes; any change gives a new fingerprint. *A fingerprint for data.*
 - **Data leakage** (P0): test examples (or near copies) sneaking into training, which makes scores look better than they are. *Seeing the exam questions while revising.*
@@ -23,3 +23,5 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **CI (continuous integration)** (P0): GitHub runs the tests automatically on every push. *A spell-checker that runs every time you save.*
 - **Pinned commit** (P0): a Kaggle job runs one exact commit, not "whatever is newest", so the run is reproducible.
 - **Fixture** (P0): a tiny, fake input used only in tests.
+- **Entry point** (P0): the script that produced a result; its path and hash go into provenance so an uncommitted script cannot produce "clean" results.
+- **Stamp (checkpoint)** (P0): the config hash, seed and commit saved with each chunk, so a chunk made under other settings is never reused.

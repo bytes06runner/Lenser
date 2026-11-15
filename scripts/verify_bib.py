@@ -4,8 +4,9 @@
 Each BibTeX entry must carry an arXiv ID (field `eprint`) or a DOI (field `doi`).
 
   offline (default): checks the fields exist and are well formed.
-  --online         : also asks arXiv / Crossref whether the ID resolves and
-                     whether the returned title matches the bib title.
+  --online         : also asks arXiv / Crossref whether the ID resolves, whether
+                     the returned title matches the bib title (normalized, >=95%
+                     similar) and whether the first author's surname matches.
 
 NASA ADS needs a personal API token, so ADS bibcodes are not checked here;
 every entry must still have an arXiv ID or DOI that is checked.
@@ -18,6 +19,7 @@ Exit code 0 = all entries pass, 1 = at least one failure.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import sys
@@ -105,14 +107,17 @@ def _fetch(url: str) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-def arxiv_title(arxiv_id: str, fetch: Callable[[str], str] = _fetch) -> str | None:
-    url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"id_list": arxiv_id})
-    xml = fetch(url)
+def _arxiv_title_from_xml(xml: str) -> str | None:
     # The Atom feed's first <title> is the feed title; the entry title is inside <entry>.
     m = re.search(r"<entry>.*?<title>(.*?)</title>", xml, flags=re.S)
     if not m or "<id>http://arxiv.org/api/errors" in xml:
         return None
     return " ".join(m.group(1).split())
+
+
+def arxiv_title(arxiv_id: str, fetch: Callable[[str], str] = _fetch) -> str | None:
+    url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"id_list": arxiv_id})
+    return _arxiv_title_from_xml(fetch(url))
 
 
 def doi_title(doi: str, fetch: Callable[[str], str] = _fetch) -> str | None:
@@ -125,26 +130,64 @@ def doi_title(doi: str, fetch: Callable[[str], str] = _fetch) -> str | None:
     return titles[0] if titles else None
 
 
-def titles_match(bib_title: str, remote_title: str) -> bool:
+def titles_match(bib_title: str, remote_title: str, min_ratio: float = 0.95) -> bool:
+    """Normalized titles must be equal or nearly equal (tolerates small punctuation/version edits)."""
     a, b = normalize_title(bib_title), normalize_title(remote_title)
-    return bool(a) and (a == b or a in b or b in a)
+    if not a or not b:
+        return False
+    return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= min_ratio
+
+
+def first_author_surname(bib_author: str) -> str | None:
+    """'Alexander, Stephon and others' -> 'alexander'; 'Stephon Alexander and ...' -> 'alexander'."""
+    first = bib_author.split(" and ")[0].strip()
+    if not first:
+        return None
+    surname = first.split(",")[0] if "," in first else first.split()[-1]
+    return normalize_title(surname) or None
+
+
+def arxiv_first_author(xml: str) -> str | None:
+    m = re.search(r"<entry>.*?<author>\s*<name>(.*?)</name>", xml, flags=re.S)
+    return normalize_title(m.group(1).split()[-1]) if m else None
+
+
+def doi_first_author(data: dict) -> str | None:
+    authors = data.get("message", {}).get("author") or []
+    family = authors[0].get("family") if authors else None
+    return normalize_title(family) if family else None
 
 
 def online_problems(entry: dict[str, str], fetch: Callable[[str], str] = _fetch) -> list[str]:
     problems: list[str] = []
     title = entry.get("title", "")
+    surname = first_author_surname(entry.get("author", ""))
     if entry.get("eprint"):
-        remote = arxiv_title(entry["eprint"], fetch)
+        url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"id_list": entry["eprint"]})
+        xml = fetch(url)
+        remote = _arxiv_title_from_xml(xml)
         if remote is None:
             problems.append(f"arXiv:{entry['eprint']} did not resolve")
-        elif not titles_match(title, remote):
-            problems.append(f"arXiv title mismatch: bib={title!r} arXiv={remote!r}")
+        else:
+            if not titles_match(title, remote):
+                problems.append(f"arXiv title mismatch: bib={title!r} arXiv={remote!r}")
+            remote_author = arxiv_first_author(xml)
+            if surname and remote_author and surname != remote_author:
+                problems.append(f"arXiv first author mismatch: bib={surname!r} arXiv={remote_author!r}")
     if entry.get("doi"):
-        remote = doi_title(entry["doi"], fetch)
-        if remote is None:
+        try:
+            data = json.loads(fetch("https://api.crossref.org/works/" + urllib.parse.quote(entry["doi"])))
+        except Exception:
+            data = {}
+        titles = data.get("message", {}).get("title") or []
+        if not titles:
             problems.append(f"doi:{entry['doi']} did not resolve on Crossref")
-        elif not titles_match(title, remote):
-            problems.append(f"DOI title mismatch: bib={title!r} crossref={remote!r}")
+        else:
+            if not titles_match(title, titles[0]):
+                problems.append(f"DOI title mismatch: bib={title!r} crossref={titles[0]!r}")
+            remote_author = doi_first_author(data)
+            if surname and remote_author and surname != remote_author:
+                problems.append(f"DOI first author mismatch: bib={surname!r} crossref={remote_author!r}")
     return problems
 
 

@@ -9,7 +9,7 @@ import pytest
 from lenser import provenance
 from lenser.results_io import read_results, write_results
 
-from conftest import REPO_ROOT, load_module
+from conftest import REPO_ROOT, commit_all, load_module
 
 vb = load_module("scripts/verify_bib.py", "verify_bib")
 mm = load_module("scripts/make_macros.py", "make_macros")
@@ -60,6 +60,24 @@ def test_online_with_fake_network():
     assert vb.online_problems(entry, fake_fetch) == []
     entry_wrong = dict(entry, title="Some Other Paper Entirely")
     assert len(vb.online_problems(entry_wrong, fake_fetch)) == 2
+    entry_short = dict(entry, title="Dark Matter")  # a substring of the real title must not pass
+    assert len(vb.online_problems(entry_short, fake_fetch)) == 2
+
+
+def test_online_first_author_must_match():
+    title = "Deep Learning the Morphology of Dark Matter Substructure"
+    feed = (f"<feed><title>q</title><entry><title>{title}</title>"
+            "<author><name>Stephon Alexander</name></author></entry></feed>")
+    crossref = json.dumps({"message": {"title": [title], "author": [{"family": "Alexander"}]}})
+
+    def fake_fetch(url):
+        return feed if "arxiv" in url else crossref
+
+    entry = vb.parse_bib(BIB)[0]  # author = {Alexander, Stephon and others}
+    assert vb.online_problems(entry, fake_fetch) == []
+    wrong = dict(entry, author="Smith, John")
+    assert len(vb.online_problems(wrong, fake_fetch)) == 2
+    assert vb.first_author_surname("Stephon Alexander and B. C") == "alexander"
 
 
 def test_online_unresolved_arxiv():
@@ -90,49 +108,78 @@ def test_real_arxiv_lookup():
 
 # ---------------- make_macros ----------------
 
-def _write(tmp_repo, path, macros, dirty=False):
-    prov = provenance.collect(seed=0, config={}, dataset_version="v0", repo_root=tmp_repo)
+def _write(repo, entry, rel, macros, dirty=False):
+    prov = provenance.collect(seed=0, config={}, dataset_version="v0", entry_point=entry, repo_root=repo)
     prov["git_dirty"] = dirty
+    path = repo / rel
     write_results(path, results={"r": 1}, provenance=prov, macros=macros, allow_dirty=dirty)
+    return path
 
 
-def test_macros_generated(tmp_repo, tmp_path):
-    res = tmp_path / "results"
-    _write(tmp_repo, res / "a.json", {"AccRZero": {"value": 0.93456, "fmt": ".3f"}, "NTest": 3000})
-    _write(tmp_repo, res / "b.json", {"ModelName": "ResNet_18"})
-    out = tmp_path / "m.tex"
-    assert mm.main(["--results", str(res), "--out", str(out)]) == 0
+def test_macros_generated(tmp_repo, entry):
+    _write(tmp_repo, entry, "results/a.json", {"AccRZero": {"value": 0.93456, "fmt": ".3f"}, "NTest": 3000})
+    _write(tmp_repo, entry, "results/b.json", {"ModelName": "ResNet_18 a{b}^c~"})
+    commit_all(tmp_repo, "results")
+    out = tmp_repo / "m.tex"
+    assert mm.main(["--results", str(tmp_repo / "results"), "--out", str(out), "--repo", str(tmp_repo)]) == 0
     text = out.read_text()
     assert "\\newcommand{\\AccRZero}{0.935}" in text
     assert "\\newcommand{\\NTest}{3000}" in text
-    assert "\\newcommand{\\ModelName}{ResNet\\_18}" in text
+    assert r"\newcommand{\ModelName}{ResNet\_18 a\{b\}\textasciicircum{}c\textasciitilde{}}" in text
     assert text.startswith("% AUTO-GENERATED")
 
 
-def test_macros_refuse_dirty_results(tmp_repo, tmp_path):
-    _write(tmp_repo, tmp_path / "r" / "a.json", {"X": 1}, dirty=True)
+def test_macros_refuse_uncommitted_or_edited_results(tmp_repo, entry):
+    path = _write(tmp_repo, entry, "results/a.json", {"X": 1})
+    with pytest.raises(mm.MacroError, match="not committed"):
+        mm.collect(tmp_repo / "results", tmp_repo)
+    commit_all(tmp_repo, "results")
+    path.write_text(path.read_text().replace('"X": 1', '"X": 2'))
+    with pytest.raises(mm.MacroError, match="uncommitted edits"):
+        mm.collect(tmp_repo / "results", tmp_repo)
+
+
+def test_macros_refuse_unknown_commit(tmp_repo, entry):
+    path = _write(tmp_repo, entry, "results/a.json", {"X": 1})
+    doc = json.loads(path.read_text())
+    doc["provenance"]["git_commit"] = "0" * 40
+    path.write_text(json.dumps(doc))
+    commit_all(tmp_repo, "results with fake commit")
+    with pytest.raises(mm.MacroError, match="does not exist"):
+        mm.collect(tmp_repo / "results", tmp_repo)
+
+
+def test_macros_refuse_dirty_results(tmp_repo, entry):
+    _write(tmp_repo, entry, "results/a.json", {"X": 1}, dirty=True)
+    commit_all(tmp_repo, "dirty results")
     with pytest.raises(mm.MacroError, match="dirty"):
-        mm.collect(tmp_path / "r")
+        mm.collect(tmp_repo / "results", tmp_repo)
 
 
-def test_macros_refuse_bare_float_bad_name_and_duplicates(tmp_repo, tmp_path):
-    _write(tmp_repo, tmp_path / "f" / "a.json", {"X": 0.5})
-    with pytest.raises(mm.MacroError, match="format"):
-        mm.collect(tmp_path / "f")
-    _write(tmp_repo, tmp_path / "n" / "a.json", {"Acc1": 1})
-    with pytest.raises(mm.MacroError, match="letters only"):
-        mm.collect(tmp_path / "n")
-    _write(tmp_repo, tmp_path / "d" / "a.json", {"X": 1})
-    _write(tmp_repo, tmp_path / "d" / "b.json", {"X": 2})
+@pytest.mark.parametrize(
+    "macros,match",
+    [({"X": 0.5}, "format"), ({"Acc1": 1}, "letters only"), ({"X": {"value": None, "fmt": ".3f"}}, "number or string")],
+)
+def test_macros_refuse_bad_specs(tmp_repo, entry, macros, match):
+    _write(tmp_repo, entry, "results/a.json", macros)
+    commit_all(tmp_repo, "results")
+    with pytest.raises(mm.MacroError, match=match):
+        mm.collect(tmp_repo / "results", tmp_repo)
+
+
+def test_macros_refuse_duplicates(tmp_repo, entry):
+    _write(tmp_repo, entry, "results/a.json", {"X": 1})
+    _write(tmp_repo, entry, "results/b.json", {"X": 2})
+    commit_all(tmp_repo, "results")
     with pytest.raises(mm.MacroError, match="both"):
-        mm.collect(tmp_path / "d")
+        mm.collect(tmp_repo / "results", tmp_repo)
 
 
 def test_macros_refuse_hand_written_results(tmp_path):
     (tmp_path / "r").mkdir()
     (tmp_path / "r" / "hand.json").write_text(json.dumps({"macros": {"X": 1}}))
     with pytest.raises(ValueError):
-        mm.collect(tmp_path / "r")
+        mm.collect(tmp_path / "r", tmp_path)
 
 
 # ---------------- check_language ----------------
@@ -140,7 +187,13 @@ def test_macros_refuse_hand_written_results(tmp_path):
 def test_forbidden_phrases_fail():
     problems = cl.scan_text("This method solves lensing perfectly.\nfine line\n", "t.tex", set())
     assert len(problems) == 2
-    assert cl.scan_text("The dissolved gas and resolves aliases.", "t.tex", set()) == []
+    assert cl.scan_text("The dissolved gas and resolves aliases; we solve for theta.", "t.tex", set()) == []
+
+
+def test_phrases_split_across_lines_are_caught():
+    problems = cl.scan_text("This is state of the\nart work.\n", "t.tex", set())
+    assert len(problems) == 1 and problems[0].startswith("t.tex:2:")
+    assert len(cl.scan_text("we definitively\n", "t.tex", set())) == 1
 
 
 def test_gated_phrase_needs_passed_claim():
@@ -159,26 +212,57 @@ def test_passed_claims_parser(tmp_path):
     assert cl.passed_claims(p) == {"C001"}
 
 
-def test_repo_paper_and_readme_are_clean():
-    os.chdir(REPO_ROOT)
+def test_repo_paper_and_readme_are_clean(monkeypatch):
+    monkeypatch.chdir(REPO_ROOT)
     assert cl.main([]) == 0
 
 
 # ---------------- Kaggle template ----------------
 
+job = load_module("kaggle/jobs/_template/job.py", "kaggle_template_job")
+
+
 def test_kaggle_template_runs_locally_and_resumes(tmp_path):
-    job = load_module("kaggle/jobs/_template/run.py", "kaggle_template_run")
     out = tmp_path / "out"
-    assert job.main(["--local", "--out", str(out), "--allow-dirty"]) == 0
-    doc = read_results(out / "template" / "results.json")
+    assert job.main(["--out", str(out), "--allow-dirty"]) == 0
+    doc = read_results(out / "results.json")
     assert doc["results"]["n_total"] == 3000
+    assert doc["provenance"]["entry_point"]["path"] == "kaggle/jobs/_template/job.py"
     first_mean = doc["results"]["mean_total"]
 
     # Simulate a crash after chunk001: delete chunk002 and the results file, re-run.
-    (out / "template" / "checkpoints" / "chunk002.json").unlink()
-    (out / "template" / "results.json").unlink()
-    assert job.main(["--local", "--out", str(out), "--allow-dirty"]) == 0
-    assert read_results(out / "template" / "results.json")["results"]["mean_total"] == first_mean
+    (out / "checkpoints" / "chunk002.json").unlink()
+    (out / "results.json").unlink()
+    assert job.main(["--out", str(out), "--allow-dirty"]) == 0
+    assert read_results(out / "results.json")["results"]["mean_total"] == first_mean
+
+
+def test_kaggle_template_refuses_stale_checkpoints(tmp_path, monkeypatch):
+    from lenser.checkpoint import StaleCheckpointError
+
+    out = tmp_path / "out"
+    assert job.main(["--out", str(out), "--allow-dirty"]) == 0
+    monkeypatch.setitem(job.CONFIG, "n_per_chunk", 10)  # config changed, same output folder
+    with pytest.raises(StaleCheckpointError):
+        job.main(["--out", str(out), "--allow-dirty"])
+
+
+def test_kaggle_restore_copies_only_matching_stamps(tmp_path):
+    from lenser.checkpoint import ChunkCheckpoint, make_stamp
+
+    good = make_stamp(config_sha256="a" * 64, seed=0, git_commit="b" * 40)
+    bad = dict(good, seed=1)
+    ChunkCheckpoint(tmp_path / "input" / "prev1" / "checkpoints", good).save("chunk000", {"n": 1})
+    ChunkCheckpoint(tmp_path / "input" / "prev2" / "checkpoints", bad).save("chunk001", {"n": 1})
+    target = ChunkCheckpoint(tmp_path / "new" / "checkpoints", good)
+    assert job.restore_checkpoints(tmp_path / "input", target.root, good) == (1, 1)
+    assert target.pending(["chunk000", "chunk001"]) == ["chunk001"]
+
+
+def test_kaggle_launcher_keeps_token_out_of_files():
+    text = (REPO_ROOT / "kaggle/jobs/_template/launch.py").read_text()
+    assert 'CLONE_DIR = Path("/tmp/Lenser")' in text  # clone is not saved as kernel output
+    assert "extraheader" in text and "@github.com" not in text  # token in a header, not a URL
 
 
 def test_kaggle_metadata_is_valid():
@@ -187,4 +271,5 @@ def test_kaggle_metadata_is_valid():
         assert key in meta
     assert meta["id"].startswith("srijeetbanerjee/lenser-")
     assert meta["is_private"] is True
+    assert meta["code_file"] == "launch.py"
     assert (REPO_ROOT / "kaggle/jobs/_template" / meta["code_file"]).exists()

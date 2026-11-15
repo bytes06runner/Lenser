@@ -1,4 +1,4 @@
-<!-- Copy of the project brief supplied by Srijeet on 2026-11-15. Only change: the coding-tool name is replaced by 'the AI assistant'. -->
+<!-- Copy of the project brief supplied by Srijeet on 2026-11-15. Only change: AI product names are replaced by "the AI assistant". -->
 
 # Kickoff prompt for the AI assistant: DeepLense stress-test project
 

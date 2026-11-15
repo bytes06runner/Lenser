@@ -1,7 +1,7 @@
 {
   "id": "srijeetbanerjee/lenser-template",
   "title": "lenser-template",
-  "code_file": "run.py",
+  "code_file": "launch.py",
   "language": "python",
   "kernel_type": "script",
   "is_private": true,

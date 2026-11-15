@@ -2,17 +2,24 @@
 
 Idea in plain words: a sealed test set is an exam paper in a sealed envelope.
 The envelope may only be opened when
-  (a) the marking scheme (pre-registration) was committed and git-tagged, and
-  (b) the students (models) were frozen and git-tagged AFTER that, and
-  (c) the models on disk are byte-for-byte the ones recorded at the freeze tag, and
-  (d) the exam paper itself has not been altered since sealing.
+  (a) the marking scheme (pre-registration) was committed and git-tagged `prereg-v1`;
+  (b) the students (models) were frozen and tagged `models-frozen-v1` on a LATER commit;
+  (c) the models on disk are byte-for-byte the ones recorded at the freeze tag;
+  (d) the exam paper has not been altered: its files match SEAL.json, and SEAL.json
+      itself matches the copy committed at the pre-registration tag.
 
-Evaluation code must call `open_sealed_set()` before reading any sealed data.
+Because SEAL.json is committed (the data files are not), re-sealing a tampered set
+does not help: the on-disk SEAL.json would no longer match the tagged one.
+
+Evaluation code must call `open_sealed_set()` before reading sealed data, and load
+models only through `frozen_model_path()`.
 
 Files involved:
-  <set_dir>/SEAL.json            {"set_name": ..., "files": {"relpath": sha256, ...}}
-  models/FROZEN_MANIFEST.json    {"models": {"repo-relative path": sha256, ...}}
-                                 read from the frozen tag, not from the working tree.
+  data/sealed/<set>/SEAL.json    {"set_name": ..., "files": {"relpath": sha256, ...}}  (committed)
+  models/FROZEN_MANIFEST.json    {"models": {"models/<file>": sha256, ...}}             (committed)
+Both are read from the git tag, not from the working tree.
+
+Ignored inside sealed folders: macOS Finder metadata files named `.DS_Store`.
 """
 
 from __future__ import annotations
@@ -20,7 +27,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from lenser.hashing import file_sha256
@@ -29,6 +36,7 @@ DEFAULT_PREREG_TAG = "prereg-v1"
 DEFAULT_FROZEN_TAG = "models-frozen-v1"
 FROZEN_MANIFEST = "models/FROZEN_MANIFEST.json"
 SEAL_FILE = "SEAL.json"
+IGNORED_NAMES = {".DS_Store"}
 
 
 class SealError(PermissionError):
@@ -43,6 +51,10 @@ def tag_exists(tag: str, repo_root: Path) -> bool:
     return _git(["rev-parse", "-q", "--verify", f"refs/tags/{tag}"], repo_root).returncode == 0
 
 
+def _commit_of(ref: str, repo_root: Path) -> str:
+    return _git(["rev-parse", f"{ref}^{{commit}}"], repo_root).stdout.strip()
+
+
 def is_ancestor(older: str, newer: str, repo_root: Path) -> bool:
     """True if commit `older` is `newer` or one of its ancestors."""
     return _git(["merge-base", "--is-ancestor", older, newer], repo_root).returncode == 0
@@ -51,9 +63,23 @@ def is_ancestor(older: str, newer: str, repo_root: Path) -> bool:
 def _hash_dir(set_dir: Path) -> dict[str, str]:
     files: dict[str, str] = {}
     for p in sorted(set_dir.rglob("*")):
-        if p.is_file() and p.name != SEAL_FILE:
-            files[p.relative_to(set_dir).as_posix()] = file_sha256(p)
+        if not p.is_file() or p.name in IGNORED_NAMES:
+            continue
+        rel = p.relative_to(set_dir).as_posix()
+        if rel == SEAL_FILE:  # only the top-level seal is excluded
+            continue
+        files[rel] = file_sha256(p)
     return files
+
+
+def _parse_seal(text: str, where: str) -> dict[str, Any]:
+    try:
+        seal = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise SealError(f"{where}: not valid JSON ({exc})") from None
+    if not isinstance(seal, dict) or not isinstance(seal.get("files"), dict) or not seal["files"]:
+        raise SealError(f"{where}: must be an object with a non-empty 'files' mapping")
+    return seal
 
 
 def write_seal(set_dir: str | os.PathLike[str], set_name: str) -> Path:
@@ -69,11 +95,12 @@ def write_seal(set_dir: str | os.PathLike[str], set_name: str) -> Path:
 
 
 def verify_seal(set_dir: str | os.PathLike[str]) -> dict[str, Any]:
+    """Files on disk match the on-disk SEAL.json (does not consult git)."""
     set_dir = Path(set_dir)
     seal_path = set_dir / SEAL_FILE
     if not seal_path.exists():
         raise SealError(f"no {SEAL_FILE} in {set_dir}")
-    seal = json.loads(seal_path.read_text())
+    seal = _parse_seal(seal_path.read_text(), str(seal_path))
     actual = _hash_dir(set_dir)
     expected = seal["files"]
     if actual != expected:
@@ -82,6 +109,27 @@ def verify_seal(set_dir: str | os.PathLike[str]) -> dict[str, Any]:
         extra = sorted(actual.keys() - expected.keys())
         raise SealError(f"seal broken: changed={changed} missing={missing} extra={extra}")
     return seal
+
+
+def verify_seal_against_tag(set_dir: str | os.PathLike[str], repo_root: str | os.PathLike[str], tag: str) -> None:
+    """The on-disk SEAL.json is identical to the one committed at `tag`."""
+    root = Path(repo_root).resolve()
+    seal_path = (Path(set_dir) / SEAL_FILE).resolve()
+    try:
+        rel = seal_path.relative_to(root).as_posix()
+    except ValueError:
+        raise SealError(f"{seal_path} is outside the repository; sealed sets live in data/sealed/") from None
+    shown = _git(["show", f"{tag}:{rel}"], root)
+    if shown.returncode != 0:
+        raise SealError(f"{rel} was not committed at tag {tag!r}")
+    if _parse_seal(shown.stdout, f"{tag}:{rel}") != _parse_seal(seal_path.read_text(), rel):
+        raise SealError(f"{rel} differs from the copy committed at {tag!r} (re-sealed after the tag?)")
+
+
+def _check_manifest_path(rel: str) -> None:
+    p = PurePosixPath(rel)
+    if p.is_absolute() or ".." in p.parts or not p.parts or p.parts[0] != "models":
+        raise SealError(f"manifest path {rel!r} must be a relative path inside models/")
 
 
 def require_frozen_models(
@@ -95,6 +143,8 @@ def require_frozen_models(
         raise SealError(f"pre-registration tag {prereg_tag!r} does not exist")
     if not tag_exists(frozen_tag, root):
         raise SealError(f"frozen-model tag {frozen_tag!r} does not exist")
+    if _commit_of(prereg_tag, root) == _commit_of(frozen_tag, root):
+        raise SealError(f"{prereg_tag!r} and {frozen_tag!r} are the same commit; the freeze must come after")
     if not is_ancestor(prereg_tag, frozen_tag, root):
         raise SealError(f"{prereg_tag!r} is not an ancestor of {frozen_tag!r}: freeze came before pre-registration")
     if not is_ancestor(frozen_tag, "HEAD", root):
@@ -103,10 +153,14 @@ def require_frozen_models(
     shown = _git(["show", f"{frozen_tag}:{FROZEN_MANIFEST}"], root)
     if shown.returncode != 0:
         raise SealError(f"{FROZEN_MANIFEST} not found at tag {frozen_tag!r}")
-    models: dict[str, str] = json.loads(shown.stdout)["models"]
-    if not models:
+    try:
+        models = json.loads(shown.stdout)["models"]
+    except (json.JSONDecodeError, KeyError, TypeError):
+        raise SealError(f"{FROZEN_MANIFEST} at {frozen_tag!r} is malformed") from None
+    if not isinstance(models, dict) or not models:
         raise SealError("frozen manifest lists no models")
     for rel, expected in models.items():
+        _check_manifest_path(rel)
         path = root / rel
         if not path.is_file():
             raise SealError(f"frozen model missing on disk: {rel}")
@@ -124,4 +178,17 @@ def open_sealed_set(
     """Gatekeeper for evaluation code. Raises SealError unless (a)-(d) all hold."""
     models = require_frozen_models(repo_root, frozen_tag, prereg_tag)
     seal = verify_seal(set_dir)
+    verify_seal_against_tag(set_dir, repo_root, prereg_tag)
     return {"seal": seal, "frozen_models": models, "frozen_tag": frozen_tag, "prereg_tag": prereg_tag}
+
+
+def frozen_model_path(rel: str, opened: dict[str, Any], repo_root: str | os.PathLike[str]) -> Path:
+    """The only way evaluation code should get a model file: listed in the manifest and re-hashed now."""
+    models = opened["frozen_models"]
+    if rel not in models:
+        raise SealError(f"{rel!r} is not in the frozen manifest")
+    _check_manifest_path(rel)
+    path = Path(repo_root) / rel
+    if file_sha256(path) != models[rel]:
+        raise SealError(f"model file differs from frozen manifest: {rel}")
+    return path

@@ -20,20 +20,21 @@ import re
 import sys
 from pathlib import Path
 
+# Word separators are [-\s]+ so a phrase split across two lines is still caught.
 FORBIDDEN = [
-    r"\bsolves?\b",
-    r"\bproves? dark matter is\b",
-    r"\breal[- ]data validated\b",
+    r"\bsolves\b",
+    r"\bproves?\s+dark\s+matter\s+is\b",
+    r"\breal[-\s]+data[-\s]+validated\b",
     r"\bperfectly\b",
     r"\bdefinitively\b",
     r"\bdemocrati[sz]e[sd]?\b",
 ]
 GATED = [
-    r"\bstate[- ]of[- ]the[- ]art\b",
+    r"\bstate[-\s]+of[-\s]+the[-\s]+art\b",
     r"\boutperform(s|ed|ing)?\b",
-    r"\bfirst to\b",
-    r"\bfor the first time\b",
-    r"\bthe first\b",
+    r"\bfirst\s+to\b",
+    r"\bfor\s+the\s+first\s+time\b",
+    r"\bthe\s+first\b",
     r"\bSOTA\b",
 ]
 MARKER = re.compile(r"claim:(C\d{3,})")
@@ -53,20 +54,28 @@ def passed_claims(claims_md: Path) -> set[str]:
 
 
 def scan_text(text: str, source: str, ok_claims: set[str]) -> list[str]:
+    """Search the whole text (so phrases split over lines are found).
+
+    The claim marker must be on the line where the gated phrase ends.
+    """
     problems: list[str] = []
-    for n, line in enumerate(text.splitlines(), 1):
-        low = line.lower()
-        for pat in FORBIDDEN:
-            if re.search(pat, low):
-                problems.append(f"{source}:{n}: forbidden phrase /{pat}/")
-        for pat in GATED:
-            if re.search(pat, line, flags=re.I):
-                ids = MARKER.findall(line)
-                if not ids:
-                    problems.append(f"{source}:{n}: gated phrase /{pat}/ without a claim:Cxxx marker")
-                elif not all(i in ok_claims for i in ids):
-                    problems.append(f"{source}:{n}: gated phrase /{pat}/ cites claim(s) {ids} not PASS in docs/claims.md")
-    return problems
+    lines = text.splitlines()
+
+    def line_no(pos: int) -> int:
+        return text.count("\n", 0, pos) + 1
+
+    for pat in FORBIDDEN:
+        for m in re.finditer(pat, text, flags=re.I):
+            problems.append(f"{source}:{line_no(m.start())}: forbidden phrase /{pat}/")
+    for pat in GATED:
+        for m in re.finditer(pat, text, flags=re.I):
+            n = line_no(m.end())
+            ids = MARKER.findall(lines[n - 1]) if n - 1 < len(lines) else []
+            if not ids:
+                problems.append(f"{source}:{n}: gated phrase /{pat}/ without a claim:Cxxx marker")
+            elif not all(i in ok_claims for i in ids):
+                problems.append(f"{source}:{n}: gated phrase /{pat}/ cites claim(s) {ids} not PASS in docs/claims.md")
+    return sorted(problems, key=lambda s: int(s.split(":")[1]))
 
 
 def iter_files(targets: list[str]) -> list[Path]:

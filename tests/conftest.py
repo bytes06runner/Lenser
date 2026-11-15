@@ -14,7 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_module(relpath: str, name: str):
-    """Import a script (scripts/*.py, kaggle/jobs/*/run.py) that is not part of the package."""
+    """Import a script (scripts/*.py, kaggle/jobs/*/job.py) that is not part of the package."""
     spec = importlib.util.spec_from_file_location(name, REPO_ROOT / relpath)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[name] = mod
@@ -33,14 +33,24 @@ def git(repo: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True, env=env).stdout.strip()
 
 
+def commit_all(repo: Path, msg: str) -> str:
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", msg)
+    return git(repo, "rev-parse", "HEAD")
+
+
 @pytest.fixture
-def tmp_repo(tmp_path: Path, monkeypatch) -> Path:
-    """An empty git repo with one commit, isolated from the real one."""
-    monkeypatch.delenv("LENSER_GIT_COMMIT", raising=False)
+def tmp_repo(tmp_path: Path) -> Path:
+    """A throwaway git repo with one commit holding a tracked entry-point script."""
     repo = tmp_path / "repo"
-    repo.mkdir()
+    (repo / "scripts").mkdir(parents=True)
     git(repo, "init", "-q", "-b", "main")
     (repo / "README").write_text("x\n")
-    git(repo, "add", "README")
-    git(repo, "commit", "-q", "-m", "init")
+    (repo / "scripts" / "run.py").write_text("# entry point used by tests\n")
+    commit_all(repo, "init")
     return repo
+
+
+@pytest.fixture
+def entry(tmp_repo: Path) -> Path:
+    return tmp_repo / "scripts" / "run.py"

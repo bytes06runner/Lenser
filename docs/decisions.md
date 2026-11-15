@@ -10,7 +10,7 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 
 ### D-001 | 2026-11-15 | P0 | Python 3.11, uv, hatchling
 - **Decision:** pin `requires-python = ">=3.11,<3.13"`; local venv built with `uv`; package built with hatchling from `src/lenser/`.
-- **Why:** 3.11 is the safest match for Kaggle's image and for lenstronomy/pyHalo; uv is already installed and makes a venv in seconds; the `src/` layout stops tests from accidentally importing uninstalled code.
+- **Why:** 3.11 is a conservative choice that older scientific packages usually support (not yet checked: the Python version of Kaggle's current image and the versions lenstronomy/pyHalo declare; check both in P2 before installing them); uv is already installed and makes a venv in seconds; the `src/` layout stops tests from accidentally importing uninstalled code.
 - **Alternatives:** 3.12 (newer, more risk a lensing dependency lags); conda (heavier, not installed).
 - **Srijeet's explanation:** _to fill_
 
@@ -22,7 +22,7 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 ### D-003 | 2026-11-15 | P0 | Provenance stamp and the results writer
 - **Decision:** `lenser.provenance.collect()` records commit, dirty flag, seed, full config + its SHA-256, dataset version, Python and package versions, UTC time. `lenser.results_io.write_results()` is the only way to write results; it refuses a dirty git tree unless `allow_dirty=True`, writes atomically, and rejects NaN.
 - **Why:** rules 1 and 7. A result from uncommitted code cannot be reproduced, so it must never reach the paper; `make_macros.py` refuses dirty results a second time.
-- **Detail:** untracked files do not count as dirty (the new results file itself is untracked when written). On Kaggle there is no editable checkout, so the job exports `LENSER_GIT_COMMIT` = the pinned commit.
+- **Detail (revised after the P0 audit, see D-011):** "dirty" = edited tracked files, OR untracked files in code folders (`src/ scripts/ kaggle/ configs/ notebooks/`), OR an untracked/edited entry-point script (recorded with its SHA-256). Untracked files elsewhere, such as the new results file, do not count. There is no environment-variable override: Kaggle jobs run from a real git checkout, so the commit is always read from git.
 - **Srijeet's explanation:** _to fill_
 
 ### D-004 | 2026-11-15 | P0 | Leakage check by content hash (exact duplicates only)
@@ -31,9 +31,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Srijeet's explanation:** _to fill_
 
 ### D-005 | 2026-11-15 | P0 | Seal mechanism: tags + manifest read from the tag
-- **Decision:** sealed sets carry `SEAL.json` (file hashes). `open_sealed_set()` requires tag `prereg-v1`, then tag `models-frozen-v1` that descends from it, then HEAD descends from the freeze tag; model hashes are read from `models/FROZEN_MANIFEST.json` **as stored at the tag** and compared with files on disk.
-- **Why:** rules 2-3. Reading the manifest from the tag (not the working tree) means editing the manifest after the freeze cannot sneak a retrained model past the check (tested).
-- **Limitation:** git tags can be deleted and re-created locally. Defence: tags are pushed to GitHub, and the audit checks tag dates against result commit dates.
+- **Decision (revised after the P0 audit):** sealed sets carry a committed `SEAL.json` (file hashes; data files stay out of git). `open_sealed_set()` requires tag `prereg-v1`, then tag `models-frozen-v1` on a **strictly later** commit that descends from it, then HEAD descending from the freeze tag; model hashes come from `models/FROZEN_MANIFEST.json` **as stored at the freeze tag** (paths must stay inside `models/`); set files must match `SEAL.json`, and `SEAL.json` must match **its copy at `prereg-v1`**. Models are loaded only through `frozen_model_path()`, which re-hashes the file. `.DS_Store` files are ignored inside sealed folders.
+- **Why:** rules 2-3. Reading manifest and seal from tags (not the working tree) means editing them afterwards cannot sneak a retrained model or a re-sealed, tampered test set past the check (both tested).
+- **Limitation:** someone can still delete and re-create a tag (`git tag -f`), or tamper with data, re-seal and commit before the tag. Defence: tags are pushed to GitHub at once and never moved (CLAUDE.md rule 3); a check comparing local tags with GitHub's and tag dates with result dates is planned for P4 (`docs/HANDOFF.md`).
 - **Srijeet's explanation:** _to fill_
 
 ### D-006 | 2026-11-15 | P0 | Bibliography check: arXiv + Crossref, no ADS
@@ -47,9 +47,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Srijeet's explanation:** _to fill_
 
 ### D-008 | 2026-11-15 | P0 | Kaggle job template
-- **Decision:** `kaggle/jobs/_template/` = `kernel-metadata.json` + `run.py`. The job clones the private repo with a read-only `GITHUB_TOKEN` Kaggle Secret, checks out the full pinned commit, installs, restores checkpoints from an attached previous run, runs pending chunks, stops before 11 h, then writes one results JSON. `--local` mode runs the same code on the Mac for tests.
-- **Why:** rule 9: pinned commit = reproducible; chunks = resumable when Kaggle kills a session.
-- **Open:** a private repo needs that token (see HANDOFF open questions).
+- **Decision (revised after the P0 audit):** `kaggle/jobs/_template/` = `kernel-metadata.json` + `launch.py` + `job.py`. `launch.py` (pushed to Kaggle) clones into `/tmp/Lenser` with a read-only `GITHUB_TOKEN` Kaggle Secret sent as an HTTP header, checks out the full pinned commit, installs, and runs `job.py` **from that checkout**. `job.py` restores matching checkpoints from an attached previous run, runs pending chunks, stops before `MAX_SECONDS`, then writes `results.json`. The same `job.py` runs locally for tests.
+- **Why:** rule 9: pinned commit = reproducible (and the job code is guaranteed to be the pinned code); chunks = resumable when Kaggle kills a session; chunks carry a config/seed/commit stamp so stale ones are never mixed in; the token never lands in a saved file.
+- **Open:** a private repo needs that token (HANDOFF open question 2). Kaggle paths and time limit are unverified until the first smoke job (`kaggle/jobs/README.md`).
 - **Srijeet's explanation:** _to fill_
 
 ### D-009 | 2026-11-15 | P0 | Commit identity and attribution guard
@@ -60,4 +60,11 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 ### D-010 | 2026-11-15 | P0 | Paper build without LaTeX
 - **Decision:** `make paper` always runs macros, language check and bib format check; it builds the PDF only if `latexmk` exists (it does not on the Mac today).
 - **Why:** the checks matter from day one; the PDF matters from P7. Install a TeX distribution before P7.
+- **Srijeet's explanation:** _to fill_
+
+### D-011 | 2026-11-15 | P0 | Fixes from the first P0 audit
+- **Decision:** the independent audit (`docs/audits/P0_audit.md`, first run on commit `7e564bc`) found 12 FAIL rows. All were fixed rather than accepted:
+  seal anchored in git (committed `SEAL.json`, compared with the copy at `prereg-v1`); untracked code and uncommitted entry scripts count as dirty; the `LENSER_GIT_COMMIT` override was removed; `make_macros` requires committed, unedited results files whose commit is an ancestor of HEAD, and provenance values are type-checked; Kaggle chunks are stamped and stale ones refused; job code runs from the pinned checkout; the token is no longer saved anywhere; the brief copy's leftover product name was replaced and the hygiene test now checks commit identity and catches it; stale docs were corrected.
+  Also fixed: strict prereg-before-freeze order, manifest paths restricted to `models/`, `.DS_Store` ignored in seals, stricter bibliography title match plus first-author check, line-break-proof language check, LaTeX escaping of `{ } ^ ~`, and the test that changed the working directory.
+- **Why:** rule 8 / verification protocol: FAIL items are fixed and the audit re-run before asking for approval.
 - **Srijeet's explanation:** _to fill_

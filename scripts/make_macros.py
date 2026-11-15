@@ -4,11 +4,14 @@
 The paper never contains a typed number. It writes \\AccRZeroResnet and this
 script defines that command from results/**/*.json, which scripts wrote.
 
-Rules enforced:
-  - every results file must pass lenser.results_io validation;
-  - results written from a dirty git tree (git_dirty=true) are refused;
+Rules enforced for every results file that defines macros:
+  - it passes lenser.results_io validation (schema, provenance keys AND value types,
+    config hash matches config);
+  - it is tracked by git and has no uncommitted edits (a "committed results file");
+  - its provenance commit exists and is an ancestor of HEAD;
+  - it was not written from a dirty tree (git_dirty=false, entry-point script committed);
   - macro names are letters only (LaTeX requirement) and unique across files;
-  - floats must say how to format themselves: {"value": 0.9342, "fmt": ".3f"};
+  - floats say how to format themselves: {"value": 0.9342, "fmt": ".3f"};
     ints and strings may be given bare.
 
 Usage:
@@ -19,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -26,6 +30,18 @@ from typing import Any
 from lenser.results_io import read_results
 
 NAME = re.compile(r"^[A-Za-z]+$")
+LATEX_SPECIAL = {
+    "\\": r"\textbackslash{}",
+    "%": r"\%",
+    "&": r"\&",
+    "#": r"\#",
+    "_": r"\_",
+    "$": r"\$",
+    "{": r"\{",
+    "}": r"\}",
+    "^": r"\textasciicircum{}",
+    "~": r"\textasciitilde{}",
+}
 
 
 class MacroError(ValueError):
@@ -37,7 +53,12 @@ def format_value(name: str, spec: Any) -> str:
         value, fmt = spec.get("value"), spec.get("fmt")
         if fmt is None:
             raise MacroError(f"{name}: dict macro needs 'fmt'")
-        return format(value, fmt)
+        if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+            raise MacroError(f"{name}: value must be a number or string, got {value!r}")
+        try:
+            return format(value, fmt)
+        except (TypeError, ValueError) as exc:
+            raise MacroError(f"{name}: cannot format {value!r} with {fmt!r}: {exc}") from None
     if isinstance(spec, bool):
         raise MacroError(f"{name}: booleans are not allowed as macros")
     if isinstance(spec, float):
@@ -48,12 +69,27 @@ def format_value(name: str, spec: Any) -> str:
 
 
 def latex_escape(text: str) -> str:
-    for a, b in (("\\", r"\textbackslash{}"), ("%", r"\%"), ("&", r"\&"), ("#", r"\#"), ("_", r"\_"), ("$", r"\$")):
-        text = text.replace(a, b)
-    return text
+    return "".join(LATEX_SPECIAL.get(ch, ch) for ch in text)
 
 
-def collect(results_dir: Path) -> list[tuple[str, str, Path, str]]:
+def _git(args: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+
+
+def check_committed(path: Path, repo_root: Path, commit: str) -> None:
+    rel = path.resolve().relative_to(repo_root.resolve()).as_posix()
+    if _git(["ls-files", "--error-unmatch", "--", rel], repo_root).returncode != 0:
+        raise MacroError(f"{rel}: results file is not committed")
+    if _git(["diff", "--quiet", "HEAD", "--", rel], repo_root).returncode != 0:
+        raise MacroError(f"{rel}: results file has uncommitted edits")
+    if _git(["cat-file", "-e", f"{commit}^{{commit}}"], repo_root).returncode != 0:
+        raise MacroError(f"{rel}: provenance commit {commit} does not exist in this repository")
+    if _git(["merge-base", "--is-ancestor", commit, "HEAD"], repo_root).returncode != 0:
+        raise MacroError(f"{rel}: provenance commit {commit} is not an ancestor of HEAD")
+
+
+def collect(results_dir: Path, repo_root: Path | None = None) -> list[tuple[str, str, Path, str]]:
+    repo_root = Path(repo_root) if repo_root else Path.cwd()
     rows: list[tuple[str, str, Path, str]] = []
     owner: dict[str, Path] = {}
     for path in sorted(results_dir.rglob("*.json")):
@@ -66,6 +102,7 @@ def collect(results_dir: Path) -> list[tuple[str, str, Path, str]]:
         prov = doc["provenance"]
         if prov["git_dirty"]:
             raise MacroError(f"{path}: written from a dirty git tree; re-run after committing")
+        check_committed(path, repo_root, prov["git_commit"])
         for name, spec in macros.items():
             if not NAME.match(name):
                 raise MacroError(f"{path}: macro name {name!r} must be letters only")
@@ -94,12 +131,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", default="results")
     ap.add_argument("--out", default="paper/generated_macros.tex")
+    ap.add_argument("--repo", default=".", help="git repository the results belong to")
     args = ap.parse_args(argv)
     results_dir = Path(args.results)
-    rows = collect(results_dir) if results_dir.exists() else []
+    repo = Path(args.repo)
+    rows = collect(results_dir, repo) if results_dir.exists() else []
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(rows, Path.cwd()), encoding="utf-8")
+    out.write_text(render(rows, repo), encoding="utf-8")
     print(f"make_macros: wrote {len(rows)} macros to {out}")
     return 0
 

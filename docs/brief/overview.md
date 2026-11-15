@@ -1,4 +1,4 @@
-<!-- Copy of the project brief supplied by Srijeet on 2026-11-15. Only change: the coding-tool name is replaced by 'the AI assistant'. -->
+<!-- Copy of the project brief supplied by Srijeet on 2026-11-15. Only change: AI product names are replaced by "the AI assistant" / "AI-assistant session". -->
 
 # Dark matter, lensing and DeepLense: the complete overview
 
@@ -256,7 +256,7 @@ We reuse the Exo-Gargantua discipline: a CLAUDE.md of hard rules, phases with ga
 3. the AI assistant writes the code plus tests.
 4. You read every file and write a short explanation of it in `docs/decisions.md`. If you can't explain it, it isn't done.
 5. Small run locally, full run on Kaggle.
-6. A fresh review: a separate Claude session, or a mentor, audits the phase without seeing your reasoning, looking for leaks between train and test data, wrong metrics and overclaims.
+6. A fresh review: a separate AI-assistant session, or a mentor, audits the phase without seeing your reasoning, looking for leaks between train and test data, wrong metrics and overclaims.
 7. Flaws found go into the decision log with the fix. Then the next phase.
 
 **First tasks, in order.**

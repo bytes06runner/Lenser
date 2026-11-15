@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 from typing import Any, Mapping
 
-from lenser.provenance import missing_keys
+from lenser.provenance import missing_keys, type_problems
 
 SCHEMA = "lenser.results/v1"
 
@@ -38,6 +38,11 @@ def _validate(doc: Mapping[str, Any]) -> None:
     missing = missing_keys(prov)
     if missing:
         raise ResultsError(f"provenance is missing keys: {missing}")
+    bad = type_problems(prov)
+    if bad:
+        raise ResultsError(f"provenance values are invalid: {bad}")
+    if prov["git_dirty"] is False and not prov["entry_point"]["clean"]:
+        raise ResultsError("entry_point is not committed but git_dirty is false")
     if not isinstance(doc.get("results"), Mapping):
         raise ResultsError("missing results block")
     macros = doc.get("macros", {})

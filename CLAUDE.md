@@ -23,18 +23,18 @@ session as joining the project for the first time.
 
 1. No number exists unless a committed script printed it from a committed results file. Paper numbers are injected via the auto-generated `paper/generated_macros.tex` (`scripts/make_macros.py`). Never type a result into a paper or doc by hand.
 2. Pre-registration before results: the shift ladder, metrics, thresholds, sample sizes and analysis plan are committed and git-tagged (`prereg-v1`) BEFORE any frozen model is evaluated on any shifted test set.
-3. Test sets are frozen and sealed. Evaluation code must call `lenser.seal.open_sealed_set`, which refuses unless the pre-registration tag and frozen-model tag (`models-frozen-v1`) exist, in that order, and model files match the manifest at the tag.
+3. Test sets are frozen and sealed. Each sealed set's `SEAL.json` is committed at or before the `prereg-v1` tag. Evaluation code must call `lenser.seal.open_sealed_set` and load models only via `lenser.seal.frozen_model_path`; together they refuse unless `prereg-v1` exists, `models-frozen-v1` sits on a strictly later commit, model files match the manifest stored at the freeze tag, and the set's files and `SEAL.json` match the copy stored at the pre-registration tag. Tags are pushed to GitHub as soon as they are made and are never moved (`git tag -f` is forbidden).
 4. No data leakage: train, validation and every test set come from disjoint seeds/source galaxies; `lenser.hashing.assert_disjoint` checks overlap by content hash and by ID.
 5. No invented citations. Every reference comes from arXiv or NASA ADS with an ID or DOI and passes `make verify-bib-online`. If a paper cannot be verified, it is not cited. Every claim about prior work in `docs/related_work.md` has a short quoted piece of evidence.
 6. No "state of the art", "outperforms" or "first" claims unless backed by non-overlapping 95% intervals or a significant paired test (McNemar / paired bootstrap) AND a verified novelty check. In the paper such a line must carry `% claim:Cxxx` pointing at a PASS row in `docs/claims.md` (`scripts/check_language.py` enforces this).
-7. Seeds, configs, dataset version, package versions and git commit hash are stored in every results file (`lenser.provenance.collect` + `lenser.results_io.write_results`).
+7. Seeds, configs, dataset version, package versions, the producing script and the git commit hash are stored in every results file (`lenser.provenance.collect(..., entry_point=__file__)` + `lenser.results_io.write_results`). Results from uncommitted code (edited tracked files, untracked files in `src/ scripts/ kaggle/ configs/ notebooks/`, or an uncommitted entry script) are marked dirty and cannot reach the paper.
 8. Stop and report (do not improvise) when a phase gate fails.
 9. Compute: the local machine is a MacBook Air. Locally: code, unit tests on tiny fixtures, runs under ~5 min. Anything heavier is a Kaggle job (`kaggle/jobs/<name>/`, pinned commit, resumable checkpoints, outputs pulled into `results/kaggle/`). Estimate GPU hours before any full run and wait for Srijeet's approval.
 10. External actions need Srijeet's explicit approval: no pushing to, opening issues/PRs on, or emailing ML4SCI, DeepLense mentors or anyone else. Draft them in `docs/upstream/` instead.
 11. Respect licenses: record the license/terms of every dataset and code reused in `docs/data_cards.md`; attribute DeepLense, DeepLenseSim, lenstronomy, pyHalo properly.
 12. The paper must never say: "solves", "proves dark matter is", "real-data validated" (unless it is), "perfectly", "definitively", "democratizes".
 13. Upstream DeepLense (github.com/ML4SCI/DeepLense) is **read-only**. When reproducing a DeepLense project, log every reproducibility problem in `docs/upstream/issue_drafts.md` in their required format: project path, commit hash, environment, minimal command, complete error. Draft emails and PR descriptions in `docs/upstream/` following the "Contributing and collaboration" section of their README (summarised in `docs/upstream/README.md`): email ml4-sci@cern.ch first, name the exact project directory, tag only that directory's listed contributor, explain what changed, why, and how it was tested. Never open issues or PRs, push, or email. Srijeet reviews and sends everything.
-14. Commit identity: every commit is authored and committed as `bytes06runner <cybrobasics@gmail.com>` (set with `git config user.name bytes06runner` and `git config user.email cybrobasics@gmail.com` in this repo). No `Co-Authored-By` trailers, no "Generated with" lines, no AI-tool names in commit messages, PR text or repo files. The repo's contributor list must show only Srijeet. `tests/test_repo_hygiene.py` checks this.
+14. Commit identity: every commit is authored and committed as `bytes06runner <cybrobasics@gmail.com>` (set with `git config user.name bytes06runner` and `git config user.email cybrobasics@gmail.com` in this repo). No `Co-Authored-By` trailers, no "Generated with" lines, no AI-vendor or AI-product names in commit messages, PR text or repo files (the file name `CLAUDE.md` itself is the one allowed exception, because the assistant loads it by that name). The repo's contributor list must show only Srijeet. `tests/test_repo_hygiene.py` checks author and committer of every commit (except the initial commit made on github.com, and GitHub-made merge commits), commit messages, and every tracked file.
 
 ## Phases and gates (one at a time; Srijeet approves each before the next)
 
@@ -95,10 +95,12 @@ src/lenser/          installable package (P0: provenance, results_io, hashing, s
 scripts/             verify_bib.py, make_macros.py, check_language.py; later: data, runs, figures
 configs/             one YAML per run; never edit a config a committed result used
 tests/               pytest; tiny fixtures only; incl. repo-hygiene and attribution checks
-data/                raw/ cache/ sealed/ (large files gitignored; checksums in docs/data_cards.md)
+data/                raw/ cache/ sealed/ (large files gitignored; checksums in docs/data_cards.md;
+                     sealed/<set>/SEAL.json IS committed)
 models/              model weights (gitignored) + FROZEN_MANIFEST.json (committed at freeze tag)
 results/             results JSON written by scripts; results/kaggle/<job>/<run_id>/
-kaggle/jobs/         one folder per heavy job; _template/ to copy; README.md explains workflow
+kaggle/jobs/         one folder per heavy job (launch.py pushed to Kaggle, job.py runs from the
+                     pinned checkout); _template/ to copy; README.md explains workflow
 paper/               main.tex, refs.bib, generated_macros.tex (generated, gitignored)
 docs/                HANDOFF*, decisions, claims, glossary, later, data_cards, brief/,
                      audits/, learning/, upstream/ (drafts only, never sent by the assistant)
