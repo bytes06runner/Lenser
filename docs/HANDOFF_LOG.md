@@ -48,3 +48,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-16 01:10 IST | Account A | Phase P3 | 61cc4b4
 - High-upside directions examined with Mac trials (exploratory): shortcut audit not supported on the Kaggle copy; oracle signal-to-noise per image looks promising and unprecedented in our search (D-034, proposed).
 - Plan and claims C1-C4 written to HANDOFF; nothing claimed as a result.
+
+## 2026-11-16 01:35 IST | Account A | Phase P3 | a95811f
+- Srijeet accepted D-034 (physical information limit as centrepiece); D-035 records it.
+- Oracle signal-to-noise implemented with tests and a registered pairing; results committed for the simulator test split (supports claim C1). C2-C4 remain.
+- Both Kaggle jobs still running at handoff.
