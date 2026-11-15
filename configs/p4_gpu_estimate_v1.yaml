@@ -1,0 +1,12 @@
+# GPU-hour estimate for the proposed final training run (P4 draft open item 10.1). Never edit after its committed run.
+references:
+  sim: results/kaggle/p3_baselines_sim/20261116-0235_18ba9ca/p3_baselines_sim_v1/results.json
+  kaggle_v2: results/kaggle/p3_baselines_kaggle_v2/20261116-0312_e98efc9/p3_baselines_kaggle_v2/results.json
+plan:
+  train_images: 90000          # same R0 training size as the P3 simulator job
+  seeds: 5
+  overhead_seconds_per_run: 120
+  models:
+    - {name: resnet18_scratch, reference: sim, reference_model: resnet18, epochs: 50}
+    - {name: resnet18_pt, reference: kaggle_v2, reference_model: resnet18_pt, epochs: 50}
+    - {name: vit_tiny, reference: sim, reference_model: vit_tiny, epochs: 50}
