@@ -28,3 +28,12 @@ def test_mcnemar_power_increases_with_effect_and_is_nominal_under_null():
     strong = P.mcnemar_power(3000, 0.1, 0.04, 0.05, 400, rng)
     assert null < 0.08 and weak < strong and strong > 0.9
     assert np.isnan(P.mcnemar_power(100, 0.05, 0.1, 0.05, 10, rng))
+
+
+def test_per_class_unit_is_less_precise_than_pooled():
+    cfg = {"n_per_class": [500], "n_classes": 3, "true_accuracies": [0.8], "confidence_beta": [[5, 1]],
+           "discordance_delta": [[0.1, 0.03]], "alpha": 0.05, "n_sim": 4000, "n_sim_ece": 20, "n_sim_power": 100}
+    per = P.compute(cfg, np.random.default_rng(0), 0.0025, "per_class")
+    pooled = P.compute(cfg, np.random.default_rng(0), 0.0025, "pooled")
+    assert per["accuracy_halfwidth"]["500"]["0.8"] > pooled["accuracy_halfwidth"]["500"]["0.8"]
+    assert per["mcnemar_power"]["500"]["disc_0.1_delta_0.03"]["alpha"] <= pooled["mcnemar_power"]["500"]["disc_0.1_delta_0.03"]["alpha"]

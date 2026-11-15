@@ -65,10 +65,14 @@ def prepare_kaggle(cfg: dict, repo: Path, log=print) -> tuple[dict, dict]:
     tr, va = stratified_split(y, float(kc["val_fraction"]), int(kc["split_seed"]))
     Xte, yte, names_te = load_folder_dataset(root, "val", limit_per_class=lim)  # the copy's "val" folder = our test
     data = {"train": (X[tr], y[tr]), "val": (X[va], y[va]), "test": (Xte, yte)}
+    from lenser.hashing import array_sha256, assert_disjoint
+
+    assert_disjoint({k: [array_sha256(x) for x in v[0]] for k, v in data.items()})   # audit P3 L3 (rule 4)
     info.update({
         "dataset_version": f"kaggle_lumijek_deeplense:manifest:{info.get('manifest_sha256', 'unverified')[:16]}",
         "file_list_digest": {"train+val": digest(names), "test": digest(names_te)},
         "counts": {k: np.bincount(v[1], minlength=3).tolist() for k, v in data.items()},
+        "splits_disjoint_by_content_hash": True,
     })
     return data, info
 

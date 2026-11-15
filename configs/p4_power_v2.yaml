@@ -1,0 +1,16 @@
+# Sample-size calculations, v2 (audit P3 M1): per-class AND pooled units. Never edit after its committed run.
+# Candidate test sizes are images PER CLASS PER RUNG (3 classes). Monte Carlo, seeded.
+seed: 20261116
+n_classes: 3
+n_per_class: [1000, 2500, 5000]
+true_accuracies: [0.6, 0.8, 0.95]
+# confidence distributions of a perfectly calibrated model, Beta(a, b) on [1/3, 1]: (5,1) confident, (2,2) mixed
+confidence_beta: [[5, 1], [2, 2]]
+# (share of images two models answer differently, true accuracy difference) pairs for McNemar power
+discordance_delta: [[0.05, 0.01], [0.10, 0.02], [0.10, 0.03], [0.20, 0.05]]
+alpha: 0.05
+n_comparisons: 20      # planned family size for the Holm correction (to be fixed in the pre-registration)
+n_sim: 20000
+n_sim_ece: 300
+n_sim_power: 1000
+units: [per_class, pooled]

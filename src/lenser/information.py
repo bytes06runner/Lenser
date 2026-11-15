@@ -156,7 +156,12 @@ def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: f
 
 
 def refit_snr(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, max_nfev: int = 60) -> dict:
-    """Non-linear check of the linearised projection (slow; use on a subsample).
+    """Non-linear check of the linearised projection.
+
+    Interpretation (audit P3 M3): the fit starts at the TRUE nuisance values and finds a local optimum, without
+    parameter bounds. A global search could absorb more of the signal, so snr_refit is an UPPER bound on the fully
+    marginalised S/N within this smooth model family (and the family itself is limited: a more flexible source would
+    absorb more, see D-037). The number of evaluations and the largest parameter shift are recorded.
 
     Fits the smooth model (macro lens + source, the nuisance parameters free, starting at their true values)
     to the noise-free image WITH substructure by weighted least squares (scipy.optimize.least_squares,
@@ -221,4 +226,5 @@ def batch_one(args: tuple[str, int]) -> dict:
     ref = refit_snr(b["sim"], label, seed, nuisance=b["nuisance"], max_nfev=b["refit_max_nfev"])
     return {"snr_oracle": lin["snr_oracle"], "snr_linear": lin["snr_marginalised"],
             "fraction_absorbed_linear": lin["fraction_absorbed"], "condition_number": lin["condition_number"],
-            "effective_rank": lin["effective_rank"], "snr_refit": ref["snr_refit"], "refit_status": ref["status"]}
+            "effective_rank": lin["effective_rank"], "snr_refit": ref["snr_refit"], "refit_status": ref["status"],
+            "refit_nfev": ref["nfev"], "refit_shift_steps": ref["parameter_shift_in_steps"]}

@@ -83,9 +83,22 @@ def main(argv: list[str] | None = None) -> int:
     cfg = yaml.safe_load(Path(args.config).read_text())
     rng = np.random.default_rng(int(cfg["seed"]))
     alpha_holm = float(cfg["alpha"]) / int(cfg["n_comparisons"])   # Holm's most demanding step = Bonferroni level
+    units = cfg.get("units", ["pooled"])
+    if units == ["pooled"]:
+        out = compute(cfg, rng, alpha_holm, "pooled")
+    else:  # v2 (audit P3 M1): per-class comparisons use n images, pooled ones n x n_classes
+        out = {"alpha_holm_first_step": alpha_holm, "units": {u: compute(cfg, rng, alpha_holm, u) for u in units}}
+    prov = provenance.collect(seed=int(cfg["seed"]), config=cfg, dataset_version="none (Monte Carlo)", entry_point=__file__)
+    write_results(args.out, results=out, provenance=prov, allow_dirty=args.allow_dirty)
+    print(f"p4_power: wrote {args.out}")
+    return 0
+
+
+def compute(cfg: dict, rng: np.random.Generator, alpha_holm: float, unit: str) -> dict:
+    """unit = "pooled": n_per_class x n_classes images; "per_class": n_per_class images."""
     out = {"accuracy_halfwidth": {}, "ece_noise_floor": {}, "mcnemar_power": {}, "alpha_holm_first_step": alpha_holm}
     for n in cfg["n_per_class"]:
-        n_tot = int(n) * int(cfg["n_classes"])
+        n_tot = int(n) * int(cfg["n_classes"]) if unit == "pooled" else int(n)
         out["accuracy_halfwidth"][str(n)] = {str(p): accuracy_halfwidth(n_tot, float(p), int(cfg["n_sim"]), rng)
                                              for p in cfg["true_accuracies"]}
         out["ece_noise_floor"][str(n)] = {f"beta_{a}_{b}": ece_noise_floor(n_tot, (float(a), float(b)), int(cfg["n_sim_ece"]), rng)
@@ -94,10 +107,7 @@ def main(argv: list[str] | None = None) -> int:
             f"disc_{d}_delta_{dl}": {"alpha": mcnemar_power(n_tot, float(d), float(dl), float(cfg["alpha"]), int(cfg["n_sim_power"]), rng),
                                      "alpha_holm": mcnemar_power(n_tot, float(d), float(dl), alpha_holm, int(cfg["n_sim_power"]), rng)}
             for d, dl in cfg["discordance_delta"]}
-    prov = provenance.collect(seed=int(cfg["seed"]), config=cfg, dataset_version="none (Monte Carlo)", entry_point=__file__)
-    write_results(args.out, results=out, provenance=prov, allow_dirty=args.allow_dirty)
-    print(f"p4_power: wrote {args.out}")
-    return 0
+    return out
 
 
 if __name__ == "__main__":

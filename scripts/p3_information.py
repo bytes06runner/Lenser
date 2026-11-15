@@ -61,7 +61,10 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int) -> dict:
         out[label] = {
             "n": n,
             "per_image": {k2: arr[k2].tolist() for k2 in ("snr_oracle", "snr_linear", "snr_refit",
-                                                          "fraction_absorbed_linear", "condition_number")},
+                                                          "fraction_absorbed_linear", "condition_number")
+                          + tuple(k3 for k3 in ("refit_nfev", "refit_shift_steps") if k3 in arr)},
+            "refit_shift_steps_quantiles": (summarise(arr["refit_shift_steps"])["quantiles"]
+                                            if "refit_shift_steps" in arr else None),
             "summary": {k2: summarise(arr[k2]) for k2 in ("snr_oracle", "snr_linear", "snr_refit")},
             "fraction_absorbed_linear_quantiles": summarise(arr["fraction_absorbed_linear"])["quantiles"],
             "refit_over_linear_quantiles": summarise(ratio[np.isfinite(ratio)])["quantiles"],
