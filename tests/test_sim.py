@@ -305,3 +305,42 @@ def test_other_p2_scripts_refuse_to_overwrite(tmp_path, script):
     with pytest.raises(SystemExit, match="never overwritten"):
         mod.main([str(REPO_ROOT / "configs/p2_source_check.yaml"), str(out)])
     assert out.read_text() == "{}"
+
+
+# ---------------------------------------------------------------- U5: instrument-derived settings
+
+@sim_needed
+@pytest.mark.parametrize("instrument", sorted(dl.INSTRUMENTS))
+def test_instrument_settings_come_from_lenstronomy(instrument):
+    import importlib
+
+    from lenstronomy.SimulationAPI.sim_api import SimAPI
+
+    s, rec = dl.instrument_settings(instrument)
+    spec = dl.INSTRUMENTS[instrument]
+    band = getattr(importlib.import_module(spec["module"]), spec["cls"])(**spec["kwargs"]).kwargs_single_band()
+    data = SimAPI(64, band, {"source_light_model_list": ["SERSIC_ELLIPSE"]}).kwargs_data
+    assert s.pix_scale == band["pixel_scale"] and s.psf_fwhm == band["seeing"]
+    assert s.background_rms == pytest.approx(data["background_rms"])
+    assert 10 ** s.log10_exp_time_range[0] == pytest.approx(data["exposure_time"])
+    assert s.noise and not s.double_poisson and s.num_pix == 64
+    assert rec["derived"]["source_amp"] == s.source_amp > 0
+
+
+@sim_needed
+def test_fainter_source_has_smaller_amplitude_and_images_are_noisy():
+    bright, _ = dl.instrument_settings("euclid_vis", source_magnitude=20.0)
+    faint, _ = dl.instrument_settings("euclid_vis", source_magnitude=22.5)
+    assert faint.source_amp == pytest.approx(bright.source_amp * 10 ** (-0.4 * 2.5), rel=1e-6)
+    sim = dl.DeepLenseLikeSimulator(dataclasses.replace(bright, n_sub=3, vortex_n=5))
+    quiet = dl.DeepLenseLikeSimulator(dataclasses.replace(bright, n_sub=3, vortex_n=5, noise=False))
+    a, _ = sim.simulate("cdm", dl.image_seed(1, 0, 1, 0))
+    b, _ = quiet.simulate("cdm", dl.image_seed(1, 0, 1, 0))
+    assert a.shape == (64, 64) and not np.allclose(a, b)          # noise is really added
+
+
+def test_unknown_instrument():
+    if not all(__import__("importlib").util.find_spec(m) for m in ("lenstronomy", "astropy")):
+        pytest.skip("needs the sim extra")
+    with pytest.raises(ValueError):
+        dl.instrument_settings("jwst")

@@ -353,3 +353,59 @@ class DeepLenseLikeSimulator:
         else:
             counts = exp_time * flux
         return counts.astype(np.float32), dict(parts.params)
+
+
+# ----------------------------------------------------------------------------- instrument-derived settings (U5)
+
+INSTRUMENTS: dict[str, dict] = {
+    # lenstronomy ObservationConfig classes and their arguments. Every number in the resulting settings is
+    # computed by lenstronomy from its published instrument description at run time; none is typed here.
+    "euclid_vis": {"module": "lenstronomy.SimulationAPI.ObservationConfig.Euclid", "cls": "Euclid",
+                   "kwargs": {"band": "VIS", "psf_type": "GAUSSIAN", "coadd_years": 6}},
+    "hst_wfc3_f160w": {"module": "lenstronomy.SimulationAPI.ObservationConfig.HST", "cls": "HST",
+                       "kwargs": {"band": "WFC3_F160W", "psf_type": "GAUSSIAN"}},
+}
+
+
+def instrument_settings(instrument: str, base: SimSettings | None = None, num_pix: int = 64,
+                        source_magnitude: float = 20.0, **instrument_overrides) -> tuple[SimSettings, dict]:
+    """Settings for an image observed with a real instrument's published characteristics (U5).
+
+    From lenstronomy's ObservationConfig for `instrument` (e.g. Euclid VIS with 6 years of co-added exposure,
+    the configuration DeepLenseSim's Model II script asks for) this sets: pixel scale; Gaussian PSF with the
+    instrument's seeing as FWHM; background noise per pixel and exposure time as lenstronomy's SimAPI derives
+    them from sky brightness, read noise, gain, zero point and number of exposures; and the source amplitude
+    corresponding to `source_magnitude` for the base source profile (DeepLenseSim's Model II script uses
+    magnitude 20). Noise is ADDED (unlike DeepLenseSim's Model II/III as coded) and drawn once
+    (double_poisson=False). The exposure time is fixed (no random range).
+
+    Returns (settings, record) where `record` lists every derived value and the lenstronomy inputs, for
+    provenance. Requires the `sim` extra.
+    """
+    import importlib
+
+    from lenstronomy.SimulationAPI.sim_api import SimAPI
+
+    if instrument not in INSTRUMENTS:
+        raise ValueError(f"unknown instrument {instrument!r}; choose from {sorted(INSTRUMENTS)}")
+    spec = INSTRUMENTS[instrument]
+    kwargs = {**spec["kwargs"], **instrument_overrides}
+    obs = getattr(importlib.import_module(spec["module"]), spec["cls"])(**kwargs)
+    band = obs.kwargs_single_band()
+    base = base or PRESETS["model_I_corrected"]
+    sim = SimAPI(num_pix, band, {"source_light_model_list": ["SERSIC_ELLIPSE"]})
+    data = sim.kwargs_data
+    src = [{"magnitude": float(source_magnitude), "R_sersic": base.source_r_sersic, "n_sersic": base.source_n_sersic,
+            "e1": base.source_e1, "e2": base.source_e2, "center_x": 0.0, "center_y": 0.0}]
+    _, src_amp, _ = sim.magnitude2amplitude(None, src)
+    log_t = float(np.log10(data["exposure_time"]))
+    settings = dataclasses.replace(
+        base, num_pix=int(num_pix), pix_scale=float(band["pixel_scale"]), psf_fwhm=float(band["seeing"]),
+        noise=True, background_rms=float(data["background_rms"]), log10_exp_time_range=(log_t, log_t),
+        double_poisson=False, source_amp=float(src_amp[0]["amp"]))
+    record = {"instrument": instrument, "observation_config": {"class": spec["cls"], **kwargs},
+              "kwargs_single_band": {k: (float(v) if isinstance(v, (int, float)) else v) for k, v in band.items()},
+              "derived": {"background_rms": float(data["background_rms"]), "exposure_time": float(data["exposure_time"]),
+                          "pixel_scale": float(band["pixel_scale"]), "psf_fwhm": float(band["seeing"]),
+                          "source_magnitude": float(source_magnitude), "source_amp": float(src_amp[0]["amp"])}}
+    return settings, record
