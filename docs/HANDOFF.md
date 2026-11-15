@@ -14,11 +14,13 @@ Updated: 2026-11-16 00:58 IST | Account: A | Phase: P3 (in progress: simulator j
 - `scripts/p3_report.py` knows the v1 Kaggle job and the simulator job only; add the v2 job when its results exist.
 
 ## Next 3 steps (concrete commands)
+**Read `docs/master_plan.md` first:** what we are building, the twelve upgrades (U1-U12), the order of work, and which items need Srijeet's decision. Srijeet (2026-11-16): no deadline; aim for the strongest honest result.
 1. Simulator job: `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-sim`; when COMPLETE pull with `kaggle kernels output ... -p <scratch>`, copy `p3_baselines_sim_v1/results.json` to `results/kaggle/p3_baselines_sim/<YYYYMMDD-HHMM>_18ba9ca/p3_baselines_sim_v1/`, weights and logits to `models/p3/p3_baselines_sim_v1/`, check hashes, commit.
 2. v2 job: `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3-baselines-kaggle-v2`; when COMPLETE pull the same way into `results/kaggle/p3_baselines_kaggle_v2/<run_id>/p3_baselines_kaggle_v2/` and `models/p3/p3_baselines_kaggle_v2/`.
 3. Extend `scripts/p3_report.py` (+ test) with the v2 job, generate `docs/generated/P3_evidence.md`, write the gate verdict (v1 outside tolerance; v2 explains it or not), propose the final simulator training run (recipe, 5 seeds, GPU estimate) for Srijeet's approval, then run the P3 audit.
 
 ## Open questions for Srijeet
+000. Master plan items marked [decide]: U3 (marginalised information limit), U4 (physical subhalo populations), U7 (dose-response ladders), U11 (label-free look at real lenses). Which are in scope?
 0. Which improvements from the plan below do you want in scope (items 2, 4, 5, 8 change the size of the study)?
 1. After v2: approve a final 5-seed training run of the study models on the simulator (estimate to follow)?
 2. D-019: was the 2026-11-15 instruction your approval of P1?

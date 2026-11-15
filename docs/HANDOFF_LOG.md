@@ -56,3 +56,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-16 00:58 IST | Account A | Phase P3 | 5ceed0d
 - Correction: the three entries above dated 00:55, 01:10 and 01:35 IST were written with estimated times; they were made between about 00:45 and 00:58 IST on 2026-11-16.
+
+## 2026-11-16 01:00 IST | Account A | Phase P3 | 4946fe0
+- Master plan written (`docs/master_plan.md`): upgrades U1-U12, order of work, decisions needed. Srijeet: no deadline, strongest honest result.
