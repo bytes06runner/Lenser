@@ -82,3 +82,18 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **AURC / E-AURC / AUGRC** (P3): areas under risk-coverage curves; one number for how well confidence separates right from wrong answers. E-AURC removes the part due to accuracy alone; AUGRC counts undetected errors averaged over all thresholds.
 - **Paired bootstrap** (P3): re-drawing the same test images for both models many times to get an interval for their difference.
 - **Holm correction** (P3): a stricter bar for each test when several tests are run together.
+
+## P3b/P3c terms (information limit, populations, real sources)
+
+- **Oracle S/N** (P3): signal-to-noise of the substructure for an observer who knows the lens and source exactly; an upper bound.
+- **Marginalised S/N** (P3c): the part of that signal that small changes of the lens and source parameters cannot imitate (linear projection). *The dent that no change of camera angle explains.*
+- **Refit S/N** (P3c): the same after an actual non-linear least-squares refit of the lens and source.
+- **Sensitivity function** (P3): the astronomers' version: the lowest subhalo mass a given lens image could detect at each position.
+- **Nuisance parameters** (P3c): parameters we do not care about (lens and source shape) that can mimic the signal we do care about.
+- **Fisher matrix / SVD projection** (P3c): the mathematics of "which image changes can small parameter changes produce", used to remove them.
+- **pyHalo** (P3b): a Python library that draws physically normalised populations of dark-matter haloes for lensing.
+- **Truncated NFW (TNFW)** (P3b): the standard density profile of a dark-matter halo, cut off at a tidal radius.
+- **Mass sheet (negative convergence)** (P3b): a uniform sheet pyHalo adds so that the average total mass is unchanged by the clumps.
+- **Line-of-sight haloes / multi-plane lensing** (P3b): clumps between us and the source, at other distances; light is bent at several planes in turn.
+- **COSMOS sample / Sérsic twin** (P3b): real Hubble galaxy images used as sources; the twin is the smooth profile fitted to the same galaxy.
+- **Pre-registration draft** (P4): the plan for the confirmatory tests, written before they are run; frozen only by the `prereg-v1` tag.
