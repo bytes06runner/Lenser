@@ -17,3 +17,5 @@ entries:
   - {base_seed: 20261116, split_id: 2, dataset: p3_oracle_snr_v1, split: test, role: test, pairs_with: p3_baselines_sim_v1/test}
   # information limit (U3, D-037): noise-free re-rendering of the P3 simulator test images, two recipe variants
   - {base_seed: 20261116, split_id: 2, dataset: p3_information_v1, split: test, role: test, pairs_with: p3_baselines_sim_v1/test}
+  # information limit with a pyHalo CDM population on the same test lenses (U4, D-041)
+  - {base_seed: 20261116, split_id: 2, dataset: p3b_information_pyhalo_v1, split: test, role: test, pairs_with: p3_baselines_sim_v1/test}

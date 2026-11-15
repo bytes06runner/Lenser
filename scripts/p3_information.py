@@ -3,7 +3,8 @@
 
 For every cdm and axion image of the paired TEST split (same base_seed and split_id as the trained models'
 test set, so image i of class c lines up with the test logits) and for every simulator VARIANT in the config
-(the recipe as coded, and e.g. the subhalo slope from DeepLenseSim's own docstring), it computes:
+(the recipe as coded, and e.g. the subhalo slope from DeepLenseSim's own docstring, or a pyHalo population),
+it computes (optional config key `classes` restricts the classes, default both):
 
   snr_oracle        lens and source known exactly (lenser.oracle definition; cross-checked against
                     results/p3/oracle_snr_v1.json for the as-coded variant)
@@ -44,7 +45,8 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int) -> dict:
     from lenser.oracle import SUBSTRUCTURE_CLASSES
 
     n = int(cfg["n_per_class"])
-    jobs = [(label, i) for label in SUBSTRUCTURE_CLASSES for i in range(n)]
+    classes = [c for c in SUBSTRUCTURE_CLASSES if c in cfg.get("classes", SUBSTRUCTURE_CLASSES)]
+    jobs = [(label, i) for label in classes for i in range(n)]
     from lenser import information as I
 
     init_args = (settings_dict, int(cfg["base_seed"]), int(cfg["split_id"]), _nuisance(cfg), float(cfg["rcond"]),
@@ -52,7 +54,7 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int) -> dict:
     with ProcessPoolExecutor(max_workers=workers, initializer=I.batch_init, initargs=init_args) as ex:
         rows = list(ex.map(I.batch_one, jobs, chunksize=max(1, min(50, len(jobs) // (4 * workers) or 1))))
     out = {}
-    for k, label in enumerate(SUBSTRUCTURE_CLASSES):
+    for k, label in enumerate(classes):
         r = rows[k * n:(k + 1) * n]
         arr = {key: np.array([x[key] for x in r], dtype=np.float64) for key in r[0]}
         ratio = np.divide(arr["snr_refit"], arr["snr_linear"], out=np.full(n, np.nan), where=arr["snr_linear"] > 0)
