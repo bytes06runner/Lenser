@@ -1,0 +1,362 @@
+{
+  "provenance": {
+    "config": {
+      "commit": "0f17e80b4e8e5a720aeeea563573881ccd70adb0",
+      "da_readme": "Domain_Adaptation_for_DeepLense_Marcos_Tidball/README.md",
+      "repo": "ML4SCI/DeepLense",
+      "transformers_readme": "Transformers_Classification_DeepLense_Kartik_Sachdev/README.md"
+    },
+    "config_sha256": "a27bdd023eed9c3b4cd12d00241aca2a9615f924e8a95deddcc21c30d3107a63",
+    "created_utc": "2026-11-15T10:59:50+00:00",
+    "dataset_version": "ML4SCI/DeepLense@0f17e80b4e8e5a720aeeea563573881ccd70adb0",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p3_published_baselines.py",
+      "sha256": "17cd4490aca80319ec2d433da38db987f4277e4e56b719d5da284a58715f04d0",
+      "tracked": true
+    },
+    "git_commit": "d8d3b18ff63550439db59e90b2252ae8de0c16d5",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": null,
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "commit": "0f17e80b4e8e5a720aeeea563573881ccd70adb0",
+    "domain_adaptation": [
+      {
+        "accuracy_percent": 97.09,
+        "auroc": 0.996,
+        "model": "Equivariant Network model",
+        "source_line": "- Supervised training on source inferring on **source**: accuracy = 97.09; AUROC = 0.996.",
+        "tested_on": "source"
+      },
+      {
+        "accuracy_percent": 67.53,
+        "auroc": 0.856,
+        "model": "Equivariant Network model",
+        "source_line": "- Supervised training on source inferring on **target**: accuracy = 67.53; AUROC = 0.856.",
+        "tested_on": "target"
+      },
+      {
+        "accuracy_percent": 96.84,
+        "auroc": 0.996,
+        "model": "ResNet-18",
+        "source_line": "- Supervised training on source inferring on **source**: accuracy = 96.84; AUROC = 0.996.",
+        "tested_on": "source"
+      },
+      {
+        "accuracy_percent": 59.19,
+        "auroc": 0.88,
+        "model": "ResNet-18",
+        "source_line": "- Supervised training on source inferring on **target**: accuracy = 59.19; AUROC = 0.880.",
+        "tested_on": "target"
+      }
+    ],
+    "files": {
+      "Domain_Adaptation_for_DeepLense_Marcos_Tidball/README.md": "f0e6a9b1872a896ecfcb4dacd9316f778e1a919c451790fc87ebc3e2c4972dc7",
+      "Transformers_Classification_DeepLense_Kartik_Sachdev/README.md": "5be5e0864b448406c4763d294120d854d749579abd7b244238b0ed9541ffaaa0"
+    },
+    "repo": "ML4SCI/DeepLense",
+    "transformers_accuracy_summary": {
+      "Model I": {
+        "max": 91.64,
+        "median": 88.91499999999999,
+        "min": 34.16,
+        "n": 10
+      },
+      "Model II": {
+        "max": 99.41,
+        "median": 92.83,
+        "min": 33.6,
+        "n": 10
+      },
+      "Model III": {
+        "max": 99.48,
+        "median": 89.63,
+        "min": 33.56,
+        "n": 10
+      }
+    },
+    "transformers_supervised": [
+      {
+        "accuracy_percent": 91.54,
+        "auc_axion": 0.9714,
+        "auc_cdm": 0.9657,
+        "auc_no_sub": 0.9991,
+        "dataset": "Model I",
+        "model": "CvT",
+        "source_line": "| Model I   |  91.54  | 0.9714  | 0.9657 | 0.9991 |"
+      },
+      {
+        "accuracy_percent": 99.41,
+        "auc_axion": 0.9987,
+        "auc_cdm": 0.999,
+        "auc_no_sub": 1.0,
+        "dataset": "Model II",
+        "model": "CvT",
+        "source_line": "| Model II  | 99.41  | 0.9987  | 0.9990 | 1.0000 |"
+      },
+      {
+        "accuracy_percent": 99.04,
+        "auc_axion": 0.9986,
+        "auc_cdm": 0.9992,
+        "auc_no_sub": 1.0,
+        "dataset": "Model III",
+        "model": "CvT",
+        "source_line": "| Model III |  99.04   | 0.9986  | 0.9992 | 1.0000 |"
+      },
+      {
+        "accuracy_percent": 91.2,
+        "auc_axion": 0.9508,
+        "auc_cdm": 0.9511,
+        "auc_no_sub": 0.9996,
+        "dataset": "Model I",
+        "model": "CrossFormer",
+        "source_line": "| Model I   |  91.20  | 0.9508  | 0.9511 | 0.9996 |"
+      },
+      {
+        "accuracy_percent": 97.42,
+        "auc_axion": 0.9856,
+        "auc_cdm": 0.6041,
+        "auc_no_sub": 0.9998,
+        "dataset": "Model II",
+        "model": "CrossFormer",
+        "source_line": "| Model II  | 97.42  | 0.9856  | 0.6041 | 0.9998 |"
+      },
+      {
+        "accuracy_percent": 98.13,
+        "auc_axion": 0.9782,
+        "auc_cdm": 0.9096,
+        "auc_no_sub": 0.9998,
+        "dataset": "Model III",
+        "model": "CrossFormer",
+        "source_line": "| Model III |  98.13   | 0.9782  | 0.9096 | 0.9998 |"
+      },
+      {
+        "accuracy_percent": 91.64,
+        "auc_axion": 0.972,
+        "auc_cdm": 0.8612,
+        "auc_no_sub": 0.9997,
+        "dataset": "Model I",
+        "model": "LeViT",
+        "source_line": "| Model I   | 91.64   |  0.9720 | 0.8612 | 0.9997 |"
+      },
+      {
+        "accuracy_percent": 97.12,
+        "auc_axion": 0.9936,
+        "auc_cdm": 0.98,
+        "auc_no_sub": 1.0,
+        "dataset": "Model II",
+        "model": "LeViT",
+        "source_line": "| Model II  | 97.12  | 0.9936  | 0.9800 | 1.0000 |"
+      },
+      {
+        "accuracy_percent": 97.97,
+        "auc_axion": 0.9981,
+        "auc_cdm": 0.9973,
+        "auc_no_sub": 1.0,
+        "dataset": "Model III",
+        "model": "LeViT",
+        "source_line": "| Model III | 97.97    | 0.9981  | 0.9973 | 1.0000 |"
+      },
+      {
+        "accuracy_percent": 91.08,
+        "auc_axion": 0.6678,
+        "auc_cdm": 0.9179,
+        "auc_no_sub": 0.9993,
+        "dataset": "Model I",
+        "model": "TwinsSVT",
+        "source_line": "| Model I   |  91.08   | 0.6678  | 0.9179 | 0.9993 |"
+      },
+      {
+        "accuracy_percent": 97.44,
+        "auc_axion": 0.9812,
+        "auc_cdm": 0.6572,
+        "auc_no_sub": 0.9996,
+        "dataset": "Model II",
+        "model": "TwinsSVT",
+        "source_line": "| Model II  |   97.44  | 0.9812  | 0.6572 | 0.9996 |"
+      },
+      {
+        "accuracy_percent": 98.48,
+        "auc_axion": 0.9942,
+        "auc_cdm": 0.5183,
+        "auc_no_sub": 0.9999,
+        "dataset": "Model III",
+        "model": "TwinsSVT",
+        "source_line": "| Model III | 98.48    | 0.9942  | 0.5183 | 0.9999 |"
+      },
+      {
+        "accuracy_percent": 89.71,
+        "auc_axion": 0.9632,
+        "auc_cdm": 0.9462,
+        "auc_no_sub": 0.9988,
+        "dataset": "Model I",
+        "model": "CCT",
+        "source_line": "| Model I   |  89.71  | 0.9632  | 0.9462 | 0.9988 |"
+      },
+      {
+        "accuracy_percent": 69.68,
+        "auc_axion": 0.9566,
+        "auc_cdm": 0.8216,
+        "auc_no_sub": 0.9061,
+        "dataset": "Model II",
+        "model": "CCT",
+        "source_line": "| Model II  |  69.68 | 0.9566  | 0.8216 | 0.9061 |"
+      },
+      {
+        "accuracy_percent": 99.48,
+        "auc_axion": 0.9999,
+        "auc_cdm": 0.9998,
+        "auc_no_sub": 1.0,
+        "dataset": "Model III",
+        "model": "CCT",
+        "source_line": "| Model III | 99.48    | 0.9999  | 0.9998 | 1.0000 |"
+      },
+      {
+        "accuracy_percent": 84.2,
+        "auc_axion": 0.9261,
+        "auc_cdm": 0.8816,
+        "auc_no_sub": 0.9988,
+        "dataset": "Model I",
+        "model": "CrossViT",
+        "source_line": "| Model I   |  84.20   | 0.9261  | 0.8816 | 0.9988 |"
+      },
+      {
+        "accuracy_percent": 91.33,
+        "auc_axion": 0.9816,
+        "auc_cdm": 0.9386,
+        "auc_no_sub": 0.9959,
+        "dataset": "Model II",
+        "model": "CrossViT",
+        "source_line": "| Model II  |  91.33    | 0.9816  | 0.9386 | 0.9959 |"
+      },
+      {
+        "accuracy_percent": 81.29,
+        "auc_axion": 0.5192,
+        "auc_cdm": 0.5106,
+        "auc_no_sub": 0.5419,
+        "dataset": "Model III",
+        "model": "CrossViT",
+        "source_line": "| Model III | 81.29    | 0.5192  | 0.5106 | 0.5419 |"
+      },
+      {
+        "accuracy_percent": 67.93,
+        "auc_axion": 0.6726,
+        "auc_cdm": 0.564,
+        "auc_no_sub": 0.7497,
+        "dataset": "Model I",
+        "model": "CaiT",
+        "source_line": "| Model I   |   67.93  | 0.6726  | 0.5640 | 0.7497 |"
+      },
+      {
+        "accuracy_percent": 62.97,
+        "auc_axion": 0.9318,
+        "auc_cdm": 0.6548,
+        "auc_no_sub": 0.7833,
+        "dataset": "Model II",
+        "model": "CaiT",
+        "source_line": "| Model II  |  62.97   | 0.9318  | 0.6548 | 0.7833 |"
+      },
+      {
+        "accuracy_percent": 69.38,
+        "auc_axion": 0.516,
+        "auc_cdm": 0.4986,
+        "auc_no_sub": 0.5195,
+        "dataset": "Model III",
+        "model": "CaiT",
+        "source_line": "| Model III | 69.38    | 0.5160  | 0.4986 | 0.5195 |"
+      },
+      {
+        "accuracy_percent": 88.12,
+        "auc_axion": 0.9706,
+        "auc_cdm": 0.6502,
+        "auc_no_sub": 0.9902,
+        "dataset": "Model I",
+        "model": "T2TViT",
+        "source_line": "| Model I   |   88.12 | 0.9706  | 0.6502 | 0.9902 |"
+      },
+      {
+        "accuracy_percent": 94.33,
+        "auc_axion": 0.9883,
+        "auc_cdm": 0.9095,
+        "auc_no_sub": 0.9983,
+        "dataset": "Model II",
+        "model": "T2TViT",
+        "source_line": "| Model II  |  94.33  | 0.9883  | 0.9095 | 0.9983 |"
+      },
+      {
+        "accuracy_percent": 77.29,
+        "auc_axion": 0.6515,
+        "auc_cdm": 0.9737,
+        "auc_no_sub": 0.898,
+        "dataset": "Model III",
+        "model": "T2TViT",
+        "source_line": "| Model III |  77.29   | 0.6515  | 0.9737 | 0.8980 |"
+      },
+      {
+        "accuracy_percent": 40.63,
+        "auc_axion": 0.5981,
+        "auc_cdm": 0.5584,
+        "auc_no_sub": 0.658,
+        "dataset": "Model I",
+        "model": "PiT",
+        "source_line": "| Model I   |  40.63   | 0.5981  | 0.5584 | 0.6580|"
+      },
+      {
+        "accuracy_percent": 33.6,
+        "auc_axion": 0.5351,
+        "auc_cdm": 0.5022,
+        "auc_no_sub": 0.5378,
+        "dataset": "Model II",
+        "model": "PiT",
+        "source_line": "| Model II  |   33.60  | 0.5351 | 0.5022 | 0.5378 |"
+      },
+      {
+        "accuracy_percent": 34.18,
+        "auc_axion": 0.5176,
+        "auc_cdm": 0.5153,
+        "auc_no_sub": 0.5294,
+        "dataset": "Model III",
+        "model": "PiT",
+        "source_line": "| Model III | 34.18    | 0.5176  | 0.5153 | 0.5294 |"
+      },
+      {
+        "accuracy_percent": 34.16,
+        "auc_axion": 0.5066,
+        "auc_cdm": 0.4886,
+        "auc_no_sub": 0.4945,
+        "dataset": "Model I",
+        "model": "Swin",
+        "source_line": "| Model I   |  34.16   | 0.5066  | 0.4886 | 0.4945 |"
+      },
+      {
+        "accuracy_percent": 33.72,
+        "auc_axion": 0.5056,
+        "auc_cdm": 0.4922,
+        "auc_no_sub": 0.5022,
+        "dataset": "Model II",
+        "model": "Swin",
+        "source_line": "| Model II  |   33.72  | 0.5056 | 0.4922 | 0.5022 |"
+      },
+      {
+        "accuracy_percent": 33.56,
+        "auc_axion": 0.4357,
+        "auc_cdm": 0.6116,
+        "auc_no_sub": 0.5909,
+        "dataset": "Model III",
+        "model": "Swin",
+        "source_line": "| Model III | 33.56    | 0.4357  | 0.6116 | 0.5909 |"
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
