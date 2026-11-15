@@ -158,3 +158,22 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Decision:** downloaded archives live in `data/raw/<name>/` (gitignored) and are extracted into their own `extracted/` folder; `scripts/p2_inventory.py` runs with `python -I` and loads arrays with `allow_pickle=False` (a pickled `.npy` can execute code when loaded; such files are refused and listed). The per-file SHA-256 list is committed under `data/manifests/` so any later copy can be compared file by file.
 - **Why:** rule 11 (record what we use) and basic safety for files whose origin we cannot verify.
 - **Srijeet's explanation:** _to fill_
+
+### D-026 | 2026-11-15 | P2 | Fixes from the P2 audit
+- **Audit:** `docs/audits/P2_audit.md` (commit `4243140`): 45 PASS, 3 FAIL, 10 UNCLEAR rows; no high-severity defect; gate as written not met (official Model I-IV cards INCOMPLETE; gate reading pending Srijeet).
+- **Fixed:**
+  - FAIL 1 / F3: the notebook's noise now uses its own seeded generator (lenstronomy's noise helpers use numpy's global state); two consecutive runs give identical printed output.
+  - FAIL 2 / F4: H5 rewritten as *not supported so far*.
+  - FAIL 3 / F5: the stale timing sentence now points to E6.
+  - F2: `configs/split_registry.yaml` (append-only) plus `check_registry` and `check_config_against_registry` in `scripts/p2_generate.py`. A config must be registered, and a `(base_seed, split_id)` may be reused only by a declared pairing with a **test** split, never train or val. Tested.
+  - F10: `p2_source_check.py`, `p2_generate.py` and `p2_inventory.py` refuse to overwrite an existing results file.
+  - F11: a golden-value tripwire test for the simulator (noiseless tiny images, relative 1e-5).
+  - F13: the defaults test now covers every DeepLenseSim constant the simulator copies.
+  - F6, F7, F14: wording. Double-Poisson size is *not measured*; the Kaggle card lists how the copy differs from Model I and that the class mapping is inferred; H1 is softened; ring size is *expected, not measured*; the primer's vortex paragraph separates the physical picture from DeepLenseSim's point-mass stand-in.
+  - F12: P2 rows C007-C010 in `docs/claims.md`; HANDOFF updated.
+- **Accepted (low), with reasons:**
+  - F8: the Kaggle search and metadata are a manual log, like P1's web searches. The archive SHA-256 and per-file manifest identify what we used.
+  - F9: the source-check patterns are presence-only. The audit confirmed each claim by reading the code; a `_v2` config with negative patterns can be added if the check is ever re-run.
+  - The "Srijeet's explanation" fields are Srijeet's to fill.
+- **Open for Srijeet (F1, F15):** confirm the gate reading of D-024 (or require the P3 training-set config and checksums before closing P2), and confirm D-019 (P1 approval).
+- **Srijeet's explanation:** _to fill_

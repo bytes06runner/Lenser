@@ -43,10 +43,45 @@ def settings_from_config(cfg: dict) -> SimSettings:
     return SimSettings.from_dict(cfg.get("overrides") or {}, base=PRESETS[cfg["preset"]])
 
 
+REGISTRY = Path("configs/split_registry.yaml")
+ROLES = {"train", "val", "test", "sanity"}
+
+
 def validate_splits(splits: dict) -> None:
     ids = [s["split_id"] for s in splits.values()]
     if len(set(ids)) != len(ids):
         raise SystemExit(f"split_ids must be distinct, got {ids}")
+
+
+def check_registry(entries: list[dict]) -> None:
+    """Refuse two entries sharing (base_seed, split_id), except declared pairings with a test split."""
+    by_key: dict[tuple[int, int], list[dict]] = {}
+    names = {(e["dataset"], e["split"]): e for e in entries}
+    for e in entries:
+        if e.get("role") not in ROLES:
+            raise SystemExit(f"registry entry {e} has an unknown role")
+        by_key.setdefault((int(e["base_seed"]), int(e["split_id"])), []).append(e)
+    for key, group in by_key.items():
+        if len(group) == 1:
+            continue
+        anchors = [e for e in group if "pairs_with" not in e]
+        if len(anchors) != 1 or anchors[0]["role"] != "test":
+            raise SystemExit(f"(base_seed, split_id) = {key} is reused outside a declared pairing with a test split: {group}")
+        for e in group:
+            if "pairs_with" in e:
+                target = names.get(tuple(e["pairs_with"].split("/", 1)))
+                if target is not anchors[0] or e["role"] != "test":
+                    raise SystemExit(f"invalid pairing {e}: must be a test split paired with the test anchor {anchors[0]}")
+
+
+def check_config_against_registry(cfg: dict, entries: list[dict]) -> None:
+    check_registry(entries)
+    for split, spec in cfg["splits"].items():
+        match = [e for e in entries if e["dataset"] == cfg["name"] and e["split"] == split
+                 and int(e["base_seed"]) == int(cfg["base_seed"]) and int(e["split_id"]) == int(spec["split_id"])]
+        if not match:
+            raise SystemExit(f"{cfg['name']}/{split} (base_seed {cfg['base_seed']}, split_id {spec['split_id']}) is not in "
+                             f"{REGISTRY}; register it first (append-only)")
 
 
 def generate(cfg: dict, out_dir: Path) -> dict:
@@ -111,6 +146,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text())
+    if Path(args.out).exists():
+        raise SystemExit(f"{args.out} exists; results files are never overwritten (use a new name)")
+    check_config_against_registry(cfg, yaml.safe_load(REGISTRY.read_text())["entries"])
     out_dir = Path(cfg.get("out_root", "data/generated")) / cfg["name"]
     if out_dir.exists() and any(out_dir.iterdir()):
         raise SystemExit(f"{out_dir} is not empty; generated data are never overwritten (new name instead)")

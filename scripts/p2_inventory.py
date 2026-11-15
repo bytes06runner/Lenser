@@ -105,6 +105,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("out")
     ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args(argv)
+    if Path(args.out).exists():
+        raise SystemExit(f"{args.out} exists; results files are never overwritten (new dated config + new results file)")
     cfg = yaml.safe_load(Path(args.config).read_text())
     root = Path(cfg["root"])
     res = inventory(root, int(cfg.get("corner_size", 10)))

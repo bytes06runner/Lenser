@@ -45,7 +45,7 @@ The table lists each check by its name in *E2*, where the exact file and line ar
 | `mass_function_slope_in_code` vs `..._in_docstring` | The sampler is called with slope −0.9; the docstring says the mass function has slope −1.9 (the usual CDM value). | With −0.9, heavy subhalos dominate (*E5*: compare the median drawn mass for the two slopes). Heavier clumps are much easier to see. This may make the CDM class **easier than physical CDM** would be. |
 | `einstein_radius_uses_luminosity_distance` | The main-halo Einstein radius is computed with *luminosity* distances and D_LS = D_S − D_L. The physical formula needs *angular-diameter* distances (primer §1.3). | The rings are smaller than a 10¹² M☉ halo would make (*E4*). This does not break classification, but our own simulator should use the correct formula and say so. |
 | `fixed_macro_ellipticity_and_shear` | The main-lens ellipticity and the external shear are the same in every image. Only the source position and (Model I) exposure time vary. | Every training image has the same lens shape. A lens with another shape is an untested shift. This is a **candidate ladder rung** (macro-model diversity). |
-| `model_I_double_poisson` | Model I adds Poisson noise and then Poisson-samples the image again. | Model I noise is larger than its settings suggest. Small, but it should be documented when we reproduce Model I. |
+| `model_I_double_poisson` | Model I adds Poisson noise and then Poisson-samples the image again. | Model I noise is larger than its settings suggest; by how much was not measured. It must be documented when we reproduce Model I (our preset keeps it as the `double_poisson` switch). |
 | `no_random_seed_set` (found = no) | No random seed is set; files are named by random 128-bit numbers. | Data cannot be regenerated exactly. Train/test disjointness can only be checked by content hash (`lenser.hashing`), not by seed. |
 | `model_IV_*` | Model IV takes source galaxies from a hand-picked list of Galaxy10-DECaLS spirals (count in *E2*). The train/val split is made by loop index, so the **same galaxies appear in train and val**. A velocity dispersion is drawn but not used (the Einstein radius is hard-coded). Images have 3 channels although the README says *single channel*. The CDM and axion classes use real pyHalo realisations (CDM and ULDM), unlike the point masses of Models I-III. | Model IV's validation accuracy can be optimistic (source **leakage**, which our rule 4 forbids). Model IV is also a different physical model from I-III, not only *I-III with real sources*. Any Model IV use in our ladder must split by galaxy ID. |
 
@@ -56,13 +56,14 @@ simulator does not run as committed on current packages.
 
 ## 3. Hypotheses this suggests (to test, never to state as results)
 
-- **H1, noiseless Models II-III.** If the public Model II/III files are noiseless, that would explain why upstream
-  READMEs report *higher* accuracy on Models II and III than on Model I (e.g.
+- **H1, noiseless Models II-III.** If the public Model II/III files are noiseless, that could explain why *some*
+  upstream results tables report higher accuracy on Models II and III than on Model I (e.g. one table in
   `Transformers_Classification_DeepLense_Kartik_Sachdev/README.md` at `0f17e80`), even though they mimic real
-  telescopes. Test: once any copy of the data is available, measure the empty-sky pixel statistics. A noiseless
+  telescopes. Other tables in the same README do not show this pattern, so the upstream numbers are at most a weak hint. Test: once any copy of the data is available, measure the empty-sky pixel statistics. A noiseless
   image has smooth, exactly-reproducible background values.
 - **H2, a ring-size shortcut.** In Models I-III the main-halo mass is fixed, and only the CDM and vortex classes
-  add extra mass (subhalos or the vortex line) near the ring. A classifier could tell *no substructure* apart
+  add extra mass (subhalos or the vortex line) near the ring, so their rings are expected to be slightly larger
+  (expected from the physics; not measured yet). A classifier could tell *no substructure* apart
   from the other two by **ring size alone** (see notebook image 7). This could explain why the no-substructure
   AUC is reported near-perfect while axion vs CDM is harder. Test: a rung where the main-halo mass varies so
   that ring sizes overlap across classes (mass-matched); a saliency or *ring-radius-only* baseline classifier.
@@ -94,9 +95,8 @@ From the GitHub API (*E3*) and PyPI metadata (checked 2026-11-15):
 - `lenstronomy==1.14.3`, `astropy`, `scipy`, `matplotlib` install cleanly into `.venv` through the new `sim`
   extra (D-020). The P2 notebook (`notebooks/P2_lenstronomy_tour.ipynb`) runs end to end on this Mac in seconds.
 - pyHalo is not installed yet: it is needed only for line-of-sight halos (rung R3, P4+).
-- No GPU is needed for P2. Simulation runs on CPU. A quick uncommitted probe suggested tens of milliseconds per
-  150×150 image on this Mac, so regenerating a Model I-sized dataset is CPU-minutes to CPU-hours, not GPU work.
-  A committed timing run comes with the generator, before any Kaggle estimate.
+- No GPU is needed for P2. Simulation runs on CPU. The committed timing run (*E6*) gives the time per 150×150
+  image and the extrapolated CPU cost of a Model-I-sized set; it is CPU work, not GPU work.
 
 ## 6. Recommended data strategy (needs Srijeet's choice; see D-021)
 
@@ -156,7 +156,8 @@ These refine the planned metrics. None is cited yet: each paper must first enter
   train/val splits (*E7*). It looks like a Model-I-style set, but who made it and with which code is unverified.
 - **Our simulator** (`lenser.sim.deeplense_like`) reproduces the Model I recipe with seeds, switches and
   paired draws. Timing and the extrapolated cost of a Model-I-sized set are in *E6*.
-- **H5 (new hint, weak):** in the small timing run the mean pixel value differs slightly by class (*E6* table).
-  Extra mass near the ring (subhalos or vortex) magnifies the source more, so total brightness could be one more
-  easy cue, like ring size (H2). With so few images this is only a hint. Test it in P3 with a
-  *brightness-only* baseline, and remove it in the ladder by per-image normalisation as the GSoC copy already does.
+- **H5, total brightness as a cue: not supported by the evidence so far.** The class means in the small timing run
+  (*E6* table) differ by amounts that are not significant for so few images, and their order is not the same in train
+  and val. Physics still suggests extra mass near the ring could brighten the image slightly, so a cheap
+  *brightness-only* baseline is worth running in P3. Until then this is an idea to check, not a finding.
+  (Corrected after the P2 audit, `docs/audits/P2_audit.md`.)

@@ -1,0 +1,9 @@
+# Registry of every (base_seed, split_id) used by scripts/p2_generate.py (audit P2 F2, decision D-026).
+# Append-only. scripts/p2_generate.py refuses a config whose (base_seed, split_id, dataset, split) is not
+# listed here, and the registry check refuses two entries with the same (base_seed, split_id), unless an
+# entry declares `pairs_with` another entry whose role is "test": paired shift rungs may share draws with
+# a TEST split (same lenses, one factor switched), never with a train or val split.
+# role: train | val | test | sanity
+entries:
+  - {base_seed: 20261115, split_id: 0, dataset: timing_v1, split: train, role: sanity}
+  - {base_seed: 20261115, split_id: 1, dataset: timing_v1, split: val, role: sanity}

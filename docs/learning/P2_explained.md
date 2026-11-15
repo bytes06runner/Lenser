@@ -25,7 +25,7 @@ part is complete.*
 - **Every realism factor shrinks the signal or fakes it.** Blur and big pixels smear it; noise drowns it; knots in
   the source galaxy imitate it. Each is a rung of our planned shift ladder.
 - **Easy hidden cues are dangerous.** In DeepLenseSim the "no substructure" class is the only one without extra
-  mass, so its rings are slightly smaller. A network could learn *ring size* instead of *clump shape* and look
+  mass, so its rings should be slightly smaller (expected from the physics, not yet measured). A network could learn *ring size* instead of *clump shape* and look
   brilliant, then fail confidently on real lenses whose masses vary. This is a **hypothesis** to test, not a finding.
   *Like a student who passes because every correct answer in the practice test was option C.*
 

@@ -176,3 +176,71 @@ def test_generate_tiny_dataset(tmp_path):
     lines = (tmp_path / "train" / "cdm" / "params.jsonl").read_text().splitlines()
     assert len(lines) == 3 and '"n_sub": 3' in lines[0]
     assert "estimate" in out and out["files"]
+
+
+# ---------------------------------------------------------------- audit P2 fixes (F2, F11, F13)
+
+def test_defaults_cover_every_deeplensesim_constant():
+    s = dl.SimSettings()
+    expected = {
+        "psf_truncation": 3.0, "supersampling": 1, "log10_exp_time_range": (3.0, 3.5), "double_poisson": True,
+        "H0": 70.0, "Om0": 0.3, "Ob0": 0.05, "z_lens": 0.5, "z_source": 1.0,
+        "einstein_radius_convention": "deeplensesim", "lens_e2": 0.0, "shear_gamma2": 0.0,
+        "source_amp": 20.0, "source_r_sersic": 0.25, "source_n_sersic": 1.0, "source_e1": -0.1, "source_e2": 0.1,
+        "source_offset_max": 0.35, "source_knots": 0, "n_sub_poisson": False, "sub_r_min": 0.25, "sub_r_max": 2.0,
+        "main_halo_log10_mass_sigma": 0.0, "lens_e_sigma": 0.0, "shear_sigma": 0.0,
+    }
+    assert {k: getattr(s, k) for k in expected} == expected
+
+
+def _reg(*entries):
+    return [dict(zip(("base_seed", "split_id", "dataset", "split", "role"), e)) for e in entries]
+
+
+def test_registry_refuses_reusing_a_training_seed():
+    entries = _reg((1, 0, "a", "train", "train"), (1, 0, "b", "test", "test"))
+    with pytest.raises(SystemExit):
+        gen.check_registry(entries)
+
+
+def test_registry_allows_declared_pairing_with_a_test_split_only():
+    ok = _reg((1, 2, "a", "test", "test"), (1, 2, "b", "test", "test"))
+    ok[1]["pairs_with"] = "a/test"
+    gen.check_registry(ok)
+    bad = _reg((1, 0, "a", "train", "train"), (1, 0, "b", "test", "test"))
+    bad[1]["pairs_with"] = "a/train"
+    with pytest.raises(SystemExit):
+        gen.check_registry(bad)
+
+
+def test_config_must_be_registered():
+    entries = _reg((1, 0, "a", "train", "train"))
+    gen.check_config_against_registry({"name": "a", "base_seed": 1, "splits": {"train": {"split_id": 0}}}, entries)
+    with pytest.raises(SystemExit):
+        gen.check_config_against_registry({"name": "a", "base_seed": 1, "splits": {"train": {"split_id": 5}}}, entries)
+
+
+def test_committed_registry_is_valid_and_covers_committed_configs():
+    reg = yaml.safe_load((REPO_ROOT / "configs/split_registry.yaml").read_text())["entries"]
+    gen.check_registry(reg)
+    for path in sorted((REPO_ROOT / "configs").glob("p2_generate_*.yaml")):
+        gen.check_config_against_registry(yaml.safe_load(path.read_text()), reg)
+
+
+@sim_needed
+def test_golden_values_tripwire():
+    """Fails if a package update changes the images (lenstronomy is pinned; see D-020).
+
+    Noiseless images (no random noise draws), compared to 1e-5 relative, values recorded
+    on 2026-11-15 with lenstronomy 1.14.3. If this fails after an intended upgrade, record a new
+    decision entry and update the numbers; never change them silently.
+    """
+    s = dataclasses.replace(dl.SimSettings(), num_pix=32, pix_scale=0.15, n_sub=5, vortex_n=10, noise=False)
+    sim = dl.DeepLenseLikeSimulator(s)
+    golden = {"no_sub": (289556.7909424054, 2339.402587890625, 3188.92138671875),
+              "cdm": (301791.95028978534, 408.6905822753906, 3607.388427734375),
+              "axion": (297249.0812819938, 536.2633056640625, 2625.433837890625)}
+    for c, label in enumerate(dl.CLASSES):
+        img, _ = sim.simulate(label, dl.image_seed(11, 0, c, 0))
+        got = (float(img.astype(np.float64).sum()), float(img[16, 8]), float(img.max()))
+        assert got == pytest.approx(golden[label], rel=1e-5), label

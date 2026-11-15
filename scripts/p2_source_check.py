@@ -203,6 +203,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("out")
     ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args(argv)
+    if Path(args.out).exists():
+        raise SystemExit(f"{args.out} exists; results files are never overwritten (new dated config + new results file)")
     config = yaml.safe_load(Path(args.config).read_text())
 
     results = {

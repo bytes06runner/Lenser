@@ -148,9 +148,10 @@ are therefore an optimistic model of detectability.
 If dark matter is an ultra-light particle of mass m_a, quantum effects appear on the scale of its
 **de Broglie wavelength** λ_dB = h / (m_a · v), with h = Planck's constant and v = typical speed in the halo.
 For ultra-light masses (around 10⁻²² eV) this wavelength is of galactic size, so dark matter behaves like a wave:
-it makes interference *granules* and, if it is a superfluid and rotating, **vortices** (thin lines of
-missing density, like whirlpools). DeepLenseSim Models I-III draw a vortex as a line of point masses whose
-length scales as 1/m_a. Model IV uses pyHalo's ULDM (ultra-light dark matter) model instead.
+it makes interference *granules* and, if it is a superfluid and rotating, **vortices** (in the physical picture,
+thin lines where the density drops, like the core of a whirlpool). DeepLenseSim Models I-III do *not* model that
+profile: they draw a vortex as a line of extra positive point masses whose length scales as 1/m_a. It is a
+convenient stand-in that gives a line-shaped perturbation, not a physical vortex profile. Model IV uses pyHalo's ULDM (ultra-light dark matter) model instead.
 
 ### 3.4 Line-of-sight halos (interlopers)
 
