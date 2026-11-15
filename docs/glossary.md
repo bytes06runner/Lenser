@@ -25,3 +25,22 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Fixture** (P0): a tiny, fake input used only in tests.
 - **Entry point** (P0): the script that produced a result; its path and hash go into provenance so an uncommitted script cannot produce "clean" results.
 - **Stamp (checkpoint)** (P0): the config hash, seed, commit, uncommitted-edits fingerprint and dataset version saved with each chunk, so a chunk made under other settings or with uncommitted code is never reused.
+
+## P1 terms (literature and novelty check)
+
+- **arXiv** (P1): a free online server where most physics and ML papers are posted before or alongside journal publication; each paper has an ID like 1909.07346. *A public library's newest-arrivals shelf.*
+- **DOI** (P1): a permanent identifier for a published article (e.g. 10.3847/1538-4357/ab7925); Crossref resolves it to the article. *An ISBN for papers.*
+- **NASA ADS** (P1): the astronomy literature database; not used yet because it needs a personal API token.
+- **Novelty check** (P1): a recorded search showing whether the research question was already answered. *Checking the patent office before building.*
+- **Screening** (P1): sorting search hits into relevant and off-topic, with a reason recorded for each relevant one.
+- **Full-text keyword scan** (P1): counting words in a paper's PDF text; zero matches is a hint, not proof.
+- **NRE / NPE** (P1): neural ratio estimation / neural posterior estimation: networks that learn how likely parameter values are given an image (simulation-based inference). Used for numbers like subhalo abundance, not for class labels.
+- **Posterior coverage** (P1): for an uncertainty range, how often the truth falls inside it; the regression version of calibration.
+- **Aleatoric uncertainty** (P1): uncertainty from noise in the data itself (cannot be reduced by more training). *Fog you cannot see through, however good your eyes.*
+- **Mean-variance estimator (MVE)** (P1): a network that predicts a value and its variance, used for aleatoric uncertainty.
+- **Unsupervised domain adaptation (UDA)** (P1): domain adaptation that uses unlabelled target images (no answers needed for them).
+- **Reliability diagram** (P1): a plot of stated confidence vs actual accuracy; a perfectly calibrated model lies on the diagonal.
+- **Risk-coverage curve** (P1): error rate on the images the model chooses to answer (risk) vs the fraction it answers (coverage), as the "I don't know" threshold moves.
+- **Lens finding vs substructure classification** (P1): "is this a lens at all?" vs "which kind of dark matter is in this lens?". Calibration is common for the first, not found for the second.
+- **NT-Xent** (P1): a contrastive self-supervised loss whose name contains "temperature-scaled"; unrelated to calibration's temperature scaling.
+- **ML4PS** (P1): the NeurIPS workshop "Machine Learning and the Physical Sciences"; our first target venue.

@@ -23,6 +23,7 @@ import difflib
 import json
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -135,7 +136,21 @@ def titles_match(bib_title: str, remote_title: str, min_ratio: float = 0.95) -> 
     a, b = normalize_title(bib_title), normalize_title(remote_title)
     if not a or not b:
         return False
-    return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= min_ratio
+    if a == b or difflib.SequenceMatcher(None, a, b).ratio() >= min_ratio:
+        return True
+    # Journals sometimes drop a lead-in before a colon ("One never walks alone: The effect ...").
+    # Accept only when the remainder after the colon matches exactly.
+    def after_colon(t: str) -> str:
+        return normalize_title(t.split(":", 1)[1]) if ":" in t else ""
+    bib_rest, remote_rest = after_colon(bib_title), after_colon(remote_title)
+    return (bool(bib_rest) and bib_rest == b) or (bool(remote_rest) and remote_rest == a)
+
+
+def surnames_match(bib_surname: str, remote_surname: str) -> bool:
+    """Equal, or one is the last whole word(s) of the other (compound surnames such as
+    'Diaz Rivero' vs 'Rivero'); 'smith' never matches 'goldsmith'."""
+    a, b = bib_surname.strip(), remote_surname.strip()
+    return a == b or a.endswith(" " + b) or b.endswith(" " + a)
 
 
 def first_author_surname(bib_author: str) -> str | None:
@@ -172,7 +187,7 @@ def online_problems(entry: dict[str, str], fetch: Callable[[str], str] = _fetch)
             if not titles_match(title, remote):
                 problems.append(f"arXiv title mismatch: bib={title!r} arXiv={remote!r}")
             remote_author = arxiv_first_author(xml)
-            if surname and remote_author and surname != remote_author:
+            if surname and remote_author and not surnames_match(surname, remote_author):
                 problems.append(f"arXiv first author mismatch: bib={surname!r} arXiv={remote_author!r}")
     if entry.get("doi"):
         try:
@@ -186,21 +201,26 @@ def online_problems(entry: dict[str, str], fetch: Callable[[str], str] = _fetch)
             if not titles_match(title, titles[0]):
                 problems.append(f"DOI title mismatch: bib={title!r} crossref={titles[0]!r}")
             remote_author = doi_first_author(data)
-            if surname and remote_author and surname != remote_author:
+            if surname and remote_author and not surnames_match(surname, remote_author):
                 problems.append(f"DOI first author mismatch: bib={surname!r} crossref={remote_author!r}")
     return problems
 
 
-def verify(path: Path, online: bool, fetch: Callable[[str], str] = _fetch) -> dict[str, list[str]]:
+def verify(path: Path, online: bool, fetch: Callable[[str], str] = _fetch, pause: float = 3.0) -> dict[str, list[str]]:
+    """pause: seconds between online entries (arXiv asks clients to wait 3 s between calls)."""
     entries = parse_bib(path.read_text(encoding="utf-8")) if path.exists() else []
     report: dict[str, list[str]] = {}
     seen: set[str] = set()
+    first_online = True
     for e in entries:
         problems = offline_problems(e)
         if e["ID"] in seen:
             problems.append("duplicate key")
         seen.add(e["ID"])
         if online and not problems:
+            if not first_online:
+                time.sleep(pause)
+            first_online = False
             problems += online_problems(e, fetch)
         report[e["ID"]] = problems
     return report

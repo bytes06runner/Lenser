@@ -80,3 +80,26 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Not audited yet:** these five small changes were made after round 3. The next phase's audit covers them.
 - **Still accepted:** the language check cannot see through arbitrary LaTeX macros (e.g. `\emph{out}performs`) or comment-split lines; human review of the paper remains necessary.
 - **Srijeet's explanation:** _to fill_
+
+### D-014 | 2026-11-15 | P1 | Literature search as scripts with dated results
+- **Decision:** the search is `scripts/lit_search.py` (arXiv API, queries in `configs/p1_lit_search.yaml`, 3 s pause per request), `scripts/fulltext_scan.py` (PDF keyword counts with per-file SHA-256; PDFs cached in gitignored `data/cache/p1_pdfs/`) and `scripts/upstream_scan.py` (DeepLense repo at a pinned commit, checkout kept outside this repo). `scripts/p1_report.py` writes every count to `docs/generated/P1_evidence.md`; a test fails if that page is stale.
+- **Why:** rule 1 (counts in docs come from scripts) and reproducibility of a novelty claim. Web searches cannot be scripted reproducibly, so their queries are logged in `docs/novelty_check.md` and any papers they surfaced were added by ID to the scripted search.
+- **Not done:** NASA ADS (needs a token); see the limits section of `docs/novelty_check.md`.
+- **New dependency:** `pypdf` as optional extra `[lit]`, only for `fulltext_scan.py`; CI does not need it.
+- **Srijeet's explanation:** _to fill_
+
+### D-015 | 2026-11-15 | P1 | Screening and its one amendment
+- **Decision:** screening categories are recorded in `configs/p1_screening.yaml`; unlisted hits are "off-topic on title screen" and listed by title in the evidence page. After the final run, the off-topic list was re-read in full and four papers were moved to "related" after reading their abstracts; the amendment is written in the config header.
+- **Why:** screening is judgement; recording it (and its change) lets a reviewer disagree with specific decisions.
+- **Srijeet's explanation:** _to fill_
+
+### D-016 | 2026-11-15 | P1 | Bibliography generated from arXiv metadata
+- **Decision:** `scripts/make_bib.py` builds `paper/refs.bib` from the committed arXiv metadata of screened papers (keys `surnameYEAR[a|b]`); a test fails if it is stale. `verify_bib.py --online` now also accepts compound surnames (whole-word suffix, e.g. "Diaz Rivero" vs "Rivero") and journal titles that drop a lead-in before a colon; bare substrings still fail. The online check pauses 3 s between entries.
+- **Why:** rule 5 with no hand-typed entries. The two relaxations were driven by three real mismatches between arXiv and Crossref records (all genuinely the same papers), and are covered by tests that also keep the round-2 "Dark Matter"-substring attack failing.
+- **Limit:** workshop papers without arXiv ID or DOI (DeepLense ML4PS papers) cannot be cited until found on ADS.
+- **Srijeet's explanation:** _to fill_
+
+### D-017 | 2026-11-15 | P1 | Quotes are checked by a test
+- **Decision:** in `docs/related_work.md` and `docs/novelty_check.md`, double quotes are reserved for evidence. `tests/test_p1_docs.py` checks each quote (4+ words) appears verbatim in a stored abstract or full-text snippet, is under 15 words, and that every cited key exists in `refs.bib`. Emphasis uses italics instead.
+- **Why:** rule 5 requires quoted evidence; a test makes misquotation impossible to commit unnoticed. The 15-word limit keeps quotes as short evidence, not reproduction.
+- **Srijeet's explanation:** _to fill_

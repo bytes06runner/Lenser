@@ -157,3 +157,28 @@ def test_render_rejects_unknown_screening_ids_and_categories():
 def test_committed_evidence_page_is_up_to_date(monkeypatch):
     monkeypatch.chdir(REPO_ROOT)
     assert rp.main(["--check"]) == 0
+
+
+mb = load_module("scripts/make_bib.py", "make_bib")
+
+
+def test_make_bib_keys_and_fields():
+    lit = {"results": {"papers": {
+        "2001.00001": {"arxiv_id": "2001.00001", "title": "T & one", "authors": ["Aleksandra Ćiprijanović", "B"],
+                       "published": "2020-01-01", "primary_category": "astro-ph.CO", "doi": "10.1/x", "journal_ref": ""},
+        "2002.00002": {"arxiv_id": "2002.00002", "title": "T two", "authors": ["Zed Ćiprijanović"],
+                       "published": "2020-02-01", "primary_category": "cs.LG", "doi": "", "journal_ref": "ApJ 1"},
+        "2003.00003": {"arxiv_id": "2003.00003", "title": "skip", "authors": ["X Y"],
+                       "published": "2020-03-01", "primary_category": "cs.LG", "doi": "", "journal_ref": ""},
+    }}}
+    screening = {"papers": {"2001.00001": {"category": "closest"}, "2002.00002": {"category": "method"}}}
+    text = mb.render(lit, screening)
+    assert "@article{ciprijanovic2020a," in text and "@article{ciprijanovic2020b," in text
+    assert "2003.00003" not in text  # not screened in, not cited
+    assert r"T \& one" in text and "doi = {10.1/x}" in text and "note = {ApJ 1}" in text
+
+
+@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search.json").exists(), reason="P1 results not committed yet")
+def test_committed_bib_is_up_to_date(monkeypatch):
+    monkeypatch.chdir(REPO_ROOT)
+    assert mb.main(["--check"]) == 0

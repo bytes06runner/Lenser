@@ -306,3 +306,17 @@ def test_kaggle_metadata_is_valid():
     assert meta["is_private"] is True
     assert meta["code_file"] == "launch.py"
     assert (REPO_ROOT / "kaggle/jobs/_template" / meta["code_file"]).exists()
+
+
+def test_title_match_allows_dropped_lead_in_but_not_fragments():
+    arxiv = "One never walks alone: the effect of the perturber population on subhalo measurements"
+    journal = "The effect of the perturber population on subhalo measurements"
+    assert vb.titles_match(arxiv, journal)
+    assert not vb.titles_match("Dark Matter", "Deep Learning the Morphology of Dark Matter Substructure")
+    assert not vb.titles_match("Prefix: Dark Matter", "Deep Learning the Morphology of Dark Matter Substructure")
+
+
+def test_compound_surnames():
+    assert vb.surnames_match("rivero", "diaz rivero")
+    assert vb.surnames_match("anau montel", "montel")
+    assert not vb.surnames_match("smith", "goldsmith")

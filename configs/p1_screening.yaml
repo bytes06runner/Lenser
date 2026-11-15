@@ -10,6 +10,11 @@
 #   foundation  DeepLense founding work and required background
 #   method      general ML calibration / selective prediction / shift references
 #
+# AMENDMENT 2026-11-15 (after the final search run, before any doc was written): the
+# off-topic list was re-read in full; four papers were moved to "related" after reading
+# their abstracts (2611.10228, 2501.08524, 2212.00044, 1905.07424). 2611.04419 and
+# 2604.03691 were read and kept off-topic (galaxy-halo clustering; LLM lens-modelling agent).
+#
 # Non-arXiv sources (ML4PS PDFs, deeplense.org manuscripts, upstream repo) are covered by
 # configs/p1_fulltext_scan.yaml and configs/p1_upstream_scan.yaml.
 
@@ -45,6 +50,10 @@ papers:
   "2405.18351": {category: related, why: "Bayesian deep learning for radio galaxy classification incl. calibration"}
   "2008.11577": {category: related, why: "deep learning astrometric signature of substructure (different observable)"}
   "2205.09126": {category: related, why: "warm dark matter mass from lensing images with NRE"}
+  "2611.10228": {category: related, why: "NeurIPS 2025 weak-lensing ML uncertainty challenge with simulator imperfections and systematics (amendment)"}
+  "2501.08524": {category: related, why: "NPE vs BNN posterior reliability for lens parameters in DES-like data (amendment)"}
+  "2212.00044": {category: related, why: "accurate posteriors for lensing macro-parameters with density estimation (amendment)"}
+  "1905.07424": {category: related, why: "calibrated Bayesian CNN posteriors for galaxy morphology (amendment)"}
   # --- foundation -------------------------------------------------------------------
   "1909.07346": {category: foundation, why: "DeepLense founding paper: CNN classification of substructure types"}
   "2008.12731": {category: foundation, why: "unsupervised DeepLense"}

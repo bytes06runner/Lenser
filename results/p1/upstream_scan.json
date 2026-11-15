@@ -1,0 +1,262 @@
+{
+  "provenance": {
+    "config": {
+      "patterns": {
+        "abstention": "\\babstain\\w*|\\babstention|reject option|selective (classification|prediction)|risk[ _-]?coverage",
+        "calibration_metric": "expected calibration error|\\bECE\\b|reliability (diagram|curve)|calibration (curve|error|plot)",
+        "domain_adaptation": "domain[ _-]adaptation|\\bADDA\\b|\\bDANN\\b|self[ _-]ensembl\\w*",
+        "ensemble": "deep[ _-]ensemble\\w*|\\bensembl\\w*",
+        "nll_brier": "negative[ _-]log[ _-]likelihood|\\bbrier\\b|nll_?loss",
+        "ood": "out[ _-]of[ _-]distribution|\\bOOD\\b",
+        "shift": "(distribution|distributional|domain|dataset|covariate) shift",
+        "temperature_scaling": "temperature[ _-]?scal\\w*",
+        "uncertainty": "uncertaint\\w*|monte[ _-]carlo dropout|mc[ _-]dropout"
+      },
+      "upstream_commit": "0f17e80b4e8e5a720aeeea563573881ccd70adb0",
+      "upstream_repo": "https://github.com/ML4SCI/DeepLense"
+    },
+    "config_sha256": "c6277ccba2ffd96526c4718228043396a578cac3126c9ba66f63377ed1a414a2",
+    "created_utc": "2026-11-15T07:25:18+00:00",
+    "dataset_version": "https://github.com/ML4SCI/DeepLense@0f17e80b4e8e5a720aeeea563573881ccd70adb0",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/upstream_scan.py",
+      "sha256": "0bc7d156e36b3fcd2c6f7c0f8e8967c06dd6db35d78ab8dc24d78c22a3725d4a",
+      "tracked": true
+    },
+    "git_commit": "cbe01541022d7b3c58b7295aa4c700591390c05e",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": null,
+      "numpy": "2.4.6",
+      "pyHalo": null,
+      "pyyaml": "6.0.3",
+      "torch": null
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "folders": {
+      "DeepLense_AI_Scientist_Aatmaj_Amol_Salunke": {
+        "counts": {},
+        "files": {},
+        "n_files": 1
+      },
+      "DeepLense_Classification_Transformers_Archil_Srivastava": {
+        "counts": {},
+        "files": {},
+        "n_files": 25
+      },
+      "DeepLense_Data_Processing_Pipeline_for_the_LSST": {
+        "counts": {},
+        "files": {},
+        "n_files": 51
+      },
+      "DeepLense_Diffusion_Hamees": {
+        "counts": {},
+        "files": {},
+        "n_files": 7
+      },
+      "DeepLense_Diffusion_Rishi": {
+        "counts": {
+          "domain_adaptation": 1
+        },
+        "files": {
+          "domain_adaptation": [
+            "DeepLense_Diffusion_Rishi/README.md"
+          ]
+        },
+        "n_files": 51
+      },
+      "DeepLense_Gravitational_FM_Arnesh_Batra": {
+        "counts": {},
+        "files": {},
+        "n_files": 42
+      },
+      "DeepLense_Gravitational_Lens_Classification_Transformers_Dhruv_Srivastava": {
+        "counts": {},
+        "files": {},
+        "n_files": 9
+      },
+      "DeepLense_Gravitational_Lensing_Mriganka_Nath": {
+        "counts": {
+          "domain_adaptation": 20,
+          "ensemble": 6
+        },
+        "files": {
+          "domain_adaptation": [
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/Lensing_DomainAdaptation/algorithms/README.md",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/Lensing_DomainAdaptation/algorithms/pretraining.py",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/Lensing_DomainAdaptation/dataset.py",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/Lensing_DomainAdaptation/models.py",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/README.md",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/notebooks/README.md",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/notebooks/adda-ecnn.ipynb",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/notebooks/self-ensembling-effnet.ipynb"
+          ],
+          "ensemble": [
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/Lensing_DomainAdaptation/algorithms/README.md",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/Lensing_DomainAdaptation/dataset.py",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/README.md",
+            "DeepLense_Gravitational_Lensing_Mriganka_Nath/notebooks/README.md"
+          ]
+        },
+        "n_files": 16
+      },
+      "DeepLense_Physics_Informed_Neural_Network_for_Dark_Matter_Morphology_Ashutosh_Ojha": {
+        "counts": {},
+        "files": {},
+        "n_files": 22
+      },
+      "DeepLense_Physics_Informed_SSL_Susmit_Neogi": {
+        "counts": {
+          "shift": 1
+        },
+        "files": {
+          "shift": [
+            "DeepLense_Physics_Informed_SSL_Susmit_Neogi/README.md"
+          ]
+        },
+        "n_files": 15
+      },
+      "DeepLense_Physics_Informed_Super_Resolution_Anirudh_Shankar": {
+        "counts": {},
+        "files": {},
+        "n_files": 48
+      },
+      "DeepLense_Regression_Yurii_Halychanskyi": {
+        "counts": {},
+        "files": {},
+        "n_files": 10
+      },
+      "DeepLense_Regression_Zhongchao_Guan": {
+        "counts": {},
+        "files": {},
+        "n_files": 6
+      },
+      "DeepLense_SSL_from_real_dataset_Sreehari_Iyer": {
+        "counts": {},
+        "files": {},
+        "n_files": 37
+      },
+      "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh": {
+        "counts": {
+          "temperature_scaling": 59
+        },
+        "files": {
+          "temperature_scaling": [
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/7.rotation_pretraining.py",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/9.gaussian_pretraining.py",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/notebooks/contrastive_learning_model_3_vit.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/notebooks/model1_contrastive.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/notebooks/model1_contrastive_vit.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/notebooks/model2_contrastive.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/notebooks/model2_contrastive_vit.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/notebooks/model3_contrastive.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/notebooks/model3_contrastive_vit.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/contrastive_learning/notebooks/model4_contrastive.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/real_data/contrastive_real_data/ssl_realdataset.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/regression_notebooks/resnet50_regression_model2.ipynb",
+            "Deeplens_Self_Supervised_Learning_Yashwardhan_Deshmukh/regression_notebooks/resnet50_regression_model3.ipynb"
+          ]
+        },
+        "n_files": 47
+      },
+      "Difflense_Aleksandr_Duplinskii": {
+        "counts": {},
+        "files": {},
+        "n_files": 16
+      },
+      "Domain_Adaptation_for_DeepLense_Marcos_Tidball": {
+        "counts": {
+          "domain_adaptation": 87,
+          "ensemble": 6
+        },
+        "files": {
+          "domain_adaptation": [
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/README.md",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/algorithms/adamatch.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/algorithms/adda.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/algorithms/self_ensemble.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/data/augmentations.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/data/dataset.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/data/hyperparams.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/setup.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/tutorial.ipynb"
+          ],
+          "ensemble": [
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/README.md",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/algorithms/self_ensemble.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/data/augmentations.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/data/dataset.py",
+            "Domain_Adaptation_for_DeepLense_Marcos_Tidball/deeplense_domain_adaptation/data/hyperparams.py"
+          ]
+        },
+        "n_files": 17
+      },
+      "Equivariant_Neural_Networks_for_DeepLense_Apoorva_Singh": {
+        "counts": {},
+        "files": {},
+        "n_files": 10
+      },
+      "Equivariant_Neural_Networks_for_DeepLense_GEO": {
+        "counts": {},
+        "files": {},
+        "n_files": 80
+      },
+      "Grid_based_strong_lensing_for_unsupervised_super_resolution_Anirudh_Shankar": {
+        "counts": {},
+        "files": {},
+        "n_files": 15
+      },
+      "Neural_operators_for_lensing_and_pde_benchmarks": {
+        "counts": {},
+        "files": {},
+        "n_files": 7
+      },
+      "Physics_Informed_Transformers_For_Dark-Matter_Morphology_Lucas_Jose": {
+        "counts": {},
+        "files": {},
+        "n_files": 19
+      },
+      "Super_Resolution_Atal_Gupta": {
+        "counts": {},
+        "files": {},
+        "n_files": 8
+      },
+      "Super_Resolution_Pranath_Reddy": {
+        "counts": {},
+        "files": {},
+        "n_files": 28
+      },
+      "Transformers_Classification_DeepLense_Kartik_Sachdev": {
+        "counts": {},
+        "files": {},
+        "n_files": 84
+      },
+      "Updating_the_DeepLense_Pipeline__Saranga_K_Mahanta": {
+        "counts": {},
+        "files": {},
+        "n_files": 108
+      }
+    },
+    "n_files": 779,
+    "n_folders": 26,
+    "totals": {
+      "abstention": 0,
+      "calibration_metric": 0,
+      "domain_adaptation": 108,
+      "ensemble": 12,
+      "nll_brier": 0,
+      "ood": 0,
+      "shift": 1,
+      "temperature_scaling": 59,
+      "uncertainty": 0
+    },
+    "upstream_commit": "0f17e80b4e8e5a720aeeea563573881ccd70adb0",
+    "upstream_repo": "https://github.com/ML4SCI/DeepLense"
+  },
+  "schema": "lenser.results/v1"
+}
