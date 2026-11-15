@@ -1,0 +1,14 @@
+# P2 inventory of a third-party Kaggle mirror of the GSoC DeepLense Common Test I data
+# (scripts/p2_inventory.py). Never edit after its committed run.
+name: kaggle_lumijek_deeplense
+source:
+  kaggle_ref: lumijek/deeplense
+  kaggle_licence_field: unknown          # as shown by `kaggle datasets metadata`, 2026-11-15
+  provenance: unverified third-party upload; not an ML4SCI release (D-021, docs/data_cards.md)
+  download_command: "uvx --with six kaggle datasets download lumijek/deeplense -p data/raw/kaggle_lumijek_deeplense"
+  extract_command: "unzip -q data/raw/kaggle_lumijek_deeplense/deeplense.zip -d data/raw/kaggle_lumijek_deeplense/extracted"
+  downloaded_on_ist: "2026-11-15"
+archive: data/raw/kaggle_lumijek_deeplense/deeplense.zip
+root: data/raw/kaggle_lumijek_deeplense/extracted/dataset
+manifest: data/manifests/kaggle_lumijek_deeplense.sha256
+corner_size: 10

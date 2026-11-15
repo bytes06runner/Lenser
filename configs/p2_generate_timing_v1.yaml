@@ -1,0 +1,13 @@
+# P2 timing and sanity run of the simulator (scripts/p2_generate.py). Never edit after its committed run.
+# Small on purpose (runs in seconds on the Mac): measures ms/image and estimates the CPU cost of a
+# Model-I-sized set (30,000 train + 5,000 test per class = 105,000 images) before any Kaggle request.
+name: timing_v1
+out_root: data/generated
+preset: deeplensesim_model_I
+overrides: {}
+base_seed: 20261115
+splits:
+  train: {split_id: 0, n_per_class: 40}
+  val:   {split_id: 1, n_per_class: 20}
+shard_size: 1000
+estimate_for_images: 105000

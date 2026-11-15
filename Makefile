@@ -68,3 +68,7 @@ p2-source-check:
 	$(PY) scripts/p2_source_check.py configs/p2_source_check.yaml results/p2/source_check.json
 p2-report:
 	$(PY) scripts/p2_report.py
+p2-timing:
+	$(PY) scripts/p2_generate.py configs/p2_generate_timing_v1.yaml results/p2/generate_timing_v1.json
+p2-inventory-kaggle:
+	$(PY) -I scripts/p2_inventory.py configs/p2_inventory_kaggle_lumijek.yaml results/p2/inventory_kaggle_lumijek_deeplense.json

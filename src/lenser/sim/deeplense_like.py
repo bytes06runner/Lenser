@@ -1,0 +1,329 @@
+"""DeepLense-style lensing images with explicit seeds and switches (P2, decision D-024).
+
+What this reproduces
+--------------------
+DeepLenseSim (github.com/mwt5345/DeepLenseSim @ a0c0191, MIT licence) Model I: a 150x150 image,
+0.05 arcsec pixels, Gaussian PSF (FWHM 0.087"), one smooth Sersic source, a main lens (SIE + external
+shear) and one of three substructure classes:
+
+  no_sub : no substructure
+  cdm    : point-mass subhalos with masses from a power law (DeepLenseSim's "old CDM")
+  axion  : a "vortex": a straight line of point masses whose length is set by the axion mass
+
+Every number DeepLenseSim hard-codes is a field of `SimSettings`, with DeepLenseSim's value as the
+default. The differences between its code and its READMEs (docs/research/P2_findings.md section 2)
+are switches, so they can be reproduced (for comparability) or removed (for the shift ladder):
+
+  einstein_radius_convention  "deeplensesim" (luminosity distances, D_LS = D_S - D_L) or
+                              "angular_diameter" (textbook)
+  double_poisson              Model I Poisson-samples an already noisy image a second time
+  sub_slope                   -0.9 in DeepLenseSim's code; -1.9 is the usual CDM slope
+  n_sub_poisson               DeepLenseSim draws a Poisson count but then uses a fixed count
+  *_sigma fields              DeepLenseSim fixes lens mass, ellipticity and shear; a sigma > 0
+                              lets them vary (macro-model diversity, a candidate ladder rung)
+
+What is different on purpose
+----------------------------
+- Randomness: every image has its own seed,
+  SeedSequence(entropy=base_seed, spawn_key=(split_id, class_id, index)). Different split_ids can
+  never share a random stream, so train/val/test are disjoint by construction (rule 4), and any image
+  can be re-made exactly from its four numbers (rule 7). DeepLenseSim sets no seed at all.
+  Inside one image, each ingredient (source, exposure, lens, substructure, knots, noise) draws from
+  its own child stream (spawn_key + (component id,)). Turning one switch on or off therefore never
+  changes the other ingredients: the same seed under two settings gives a *paired* image, identical
+  except for the factor that was switched. This is what lets a shift-ladder rung isolate one factor.
+- Noise: lenstronomy's add_poisson/add_background draw from numpy's *global* random state; here the
+  same formulas (Gaussian approximation of photon noise, Gaussian background) use the image's own
+  Generator.
+- Package versions: DeepLenseSim pins lenstronomy 1.9.2; we use the version pinned in the `sim`
+  extra. Pixel values can therefore differ slightly even with identical settings.
+
+Units: angles in arcsec, masses in solar masses, images in counts (flux x exposure time).
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import math
+from dataclasses import dataclass, field
+from typing import Any, Mapping
+
+import numpy as np
+
+CLASSES: tuple[str, ...] = ("no_sub", "cdm", "axion")
+ARCSEC_PER_RAD = 180.0 / math.pi * 3600.0
+
+
+# ----------------------------------------------------------------------------- settings
+
+@dataclass(frozen=True)
+class SimSettings:
+    # image and instrument (DeepLenseSim lens.py simple_sim)
+    num_pix: int = 150
+    pix_scale: float = 0.05
+    psf_fwhm: float | None = 0.087           # None = no blur
+    psf_truncation: float = 3.0
+    supersampling: int = 1
+    # noise
+    noise: bool = True
+    background_rms: float = 0.01
+    log10_exp_time_range: tuple[float, float] = (3.0, 3.5)
+    double_poisson: bool = True              # DeepLenseSim Model I quirk
+    # cosmology and distances
+    H0: float = 70.0
+    Om0: float = 0.3
+    Ob0: float = 0.05
+    z_lens: float = 0.5
+    z_source: float = 1.0
+    einstein_radius_convention: str = "deeplensesim"   # or "angular_diameter"
+    # main lens (SIE + external shear)
+    main_halo_mass: float = 1.0e12
+    main_halo_log10_mass_sigma: float = 0.0  # 0 = fixed mass, as in DeepLenseSim
+    lens_e1: float = 0.1
+    lens_e2: float = 0.0
+    lens_e_sigma: float = 0.0
+    shear_gamma1: float = 0.05
+    shear_gamma2: float = 0.0
+    shear_sigma: float = 0.0
+    # source (SERSIC_ELLIPSE, DeepLenseSim make_source_light)
+    source_amp: float = 20.0
+    source_r_sersic: float = 0.25
+    source_n_sersic: float = 1.0
+    source_e1: float = -0.1
+    source_e2: float = 0.1
+    source_offset_max: float = 0.35          # centre drawn uniformly in [-max, max]^2
+    source_knots: int = 0                    # extra compact Sersic knots (toy "lumpy" source)
+    source_knot_amp: float = 40.0
+    source_knot_r_sersic: float = 0.03
+    source_knot_spread: float = 0.15
+    # CDM subhalos (DeepLenseSim make_old_cdm / draw_old_cdm_sub_masses)
+    n_sub: int = 25
+    n_sub_poisson: bool = False              # DeepLenseSim computes a Poisson count but does not use it
+    sub_m_min: float = 1.0e6
+    sub_m_max: float = 1.0e10
+    sub_slope: float = -0.9                  # code value; its docstring says -1.9
+    sub_r_min: float = 0.25
+    sub_r_max: float = 2.0
+    # axion vortex (DeepLenseSim make_vortex)
+    vortex_mass: float = 3.0e10
+    vortex_n: int = 100
+    log10_axion_mass_range: tuple[float, float] = (-24.0, -22.0)
+
+    def __post_init__(self) -> None:
+        if self.einstein_radius_convention not in ("deeplensesim", "angular_diameter"):
+            raise ValueError(f"unknown einstein_radius_convention {self.einstein_radius_convention!r}")
+        if self.sub_slope == -1.0:
+            raise ValueError("sub_slope = -1 needs a logarithmic sampler; not supported")
+        if self.num_pix <= 0 or self.pix_scale <= 0:
+            raise ValueError("num_pix and pix_scale must be positive")
+        lo, hi = self.log10_exp_time_range
+        if lo > hi:
+            raise ValueError("log10_exp_time_range must be (low, high)")
+
+    @classmethod
+    def from_dict(cls, d: Mapping[str, Any], base: "SimSettings | None" = None) -> "SimSettings":
+        """Settings from a config mapping; unknown keys are an error (no silent typos)."""
+        names = {f.name for f in dataclasses.fields(cls)}
+        unknown = set(d) - names
+        if unknown:
+            raise ValueError(f"unknown simulation settings: {sorted(unknown)}")
+        clean = {}
+        for k, v in d.items():
+            ftype = {f.name: f.type for f in dataclasses.fields(cls)}[k]
+            if isinstance(v, list):
+                v = tuple(float(x) for x in v)
+            elif isinstance(v, str) and "float" in str(ftype):
+                v = float(v)  # YAML 1.1 reads "1.0e12" as a string
+            clean[k] = v
+        return dataclasses.replace(base or cls(), **clean)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {k: (list(v) if isinstance(v, tuple) else v) for k, v in dataclasses.asdict(self).items()}
+
+
+PRESETS: dict[str, SimSettings] = {
+    # DeepLenseSim Model I as coded at a0c0191 (quirks included)
+    "deeplensesim_model_I": SimSettings(),
+    # Same recipe with the code issues corrected: textbook Einstein radius, single noise draw,
+    # Poisson subhalo count. Mass-function slope left at the code value (a separate switch).
+    "model_I_corrected": SimSettings(einstein_radius_convention="angular_diameter",
+                                     double_poisson=False, n_sub_poisson=True),
+}
+
+
+# ----------------------------------------------------------------------------- seeding and sampling
+
+def image_seed(base_seed: int, split_id: int, class_id: int, index: int) -> np.random.SeedSequence:
+    """The random stream of one image. Distinct (split_id, class_id, index) never share a stream."""
+    for name, v in (("base_seed", base_seed), ("split_id", split_id), ("class_id", class_id), ("index", index)):
+        if not isinstance(v, (int, np.integer)) or isinstance(v, bool) or v < 0:
+            raise ValueError(f"{name} must be a non-negative int, got {v!r}")
+    return np.random.SeedSequence(entropy=int(base_seed), spawn_key=(int(split_id), int(class_id), int(index)))
+
+
+def sample_power_law(rng: np.random.Generator, n: int, m_min: float, m_max: float, slope: float) -> np.ndarray:
+    """Inverse-CDF draw of n masses with dN/dm ~ m**slope on [m_min, m_max] (primer section 3.1)."""
+    u = rng.uniform(0.0, 1.0, size=n)
+    k = slope + 1.0
+    lo, hi = m_min**k, m_max**k
+    return (lo + (hi - lo) * u) ** (1.0 / k)
+
+
+def deeplensesim_vortex_half_length(axion_mass_ev: float) -> float:
+    """DeepLenseSim's de Broglie length (arcsec) for the vortex: 0.06 / (2 m) x 1e-22.
+
+    DeepLenseSim notes it is valid only for a halo at z = 0.5 (its own TODO); kept as is.
+    """
+    return 0.06 / (2.0 * axion_mass_ev) * 1e-22
+
+
+COMPONENTS: dict[str, int] = {"source": 0, "exposure": 1, "macro": 2, "substructure": 3, "knots": 4, "noise": 5}
+
+
+def component_rng(seed: np.random.SeedSequence, component: str) -> np.random.Generator:
+    """Child stream of one ingredient of one image (see module docstring, Randomness)."""
+    key = tuple(seed.spawn_key) + (COMPONENTS[component],)
+    return np.random.default_rng(np.random.SeedSequence(entropy=seed.entropy, spawn_key=key))
+
+
+# ----------------------------------------------------------------------------- simulator
+
+class DeepLenseLikeSimulator:
+    """Draws one image at a time. Construct once per settings object (it pre-computes distances)."""
+
+    def __init__(self, settings: SimSettings):
+        from astropy import constants as const
+        from astropy import units as u
+        from astropy.cosmology import FlatLambdaCDM
+
+        self.s = settings
+        cosmo = FlatLambdaCDM(H0=settings.H0, Om0=settings.Om0, Ob0=settings.Ob0)
+        zl, zs = settings.z_lens, settings.z_source
+        if settings.einstein_radius_convention == "deeplensesim":
+            d_l = cosmo.luminosity_distance(zl).to(u.m).value
+            d_s = cosmo.luminosity_distance(zs).to(u.m).value
+            d_ls = d_s - d_l
+        else:
+            d_l = cosmo.angular_diameter_distance(zl).to(u.m).value
+            d_s = cosmo.angular_diameter_distance(zs).to(u.m).value
+            d_ls = cosmo.angular_diameter_distance(zl, zs).to(u.m).value
+        g_over_c2 = (const.G / const.c**2).to(u.m / u.kg).value
+        msun = const.M_sun.to(u.kg).value
+        # theta_E(M) = sqrt(4 G M / c^2 * D_LS / (D_L D_S)) = _theta_coeff * sqrt(M / M_sun)
+        self._theta_coeff = math.sqrt(4.0 * g_over_c2 * msun * d_ls / (d_l * d_s)) * ARCSEC_PER_RAD
+        self._build_instrument()
+
+    def theta_e(self, mass_msun):
+        """Einstein radius (arcsec) of a point mass, in the configured distance convention."""
+        return self._theta_coeff * np.sqrt(np.asarray(mass_msun, dtype=float))
+
+    def _build_instrument(self) -> None:
+        import lenstronomy.Util.util as util
+        from lenstronomy.Data.imaging_data import ImageData
+        from lenstronomy.Data.psf import PSF
+
+        s = self.s
+        _, _, ra0, dec0, _, _, pix2coord, _ = util.make_grid_with_coordtransform(
+            num_pix=s.num_pix, delta_pix=s.pix_scale, center_ra=0, center_dec=0, subgrid_res=1, inverse=False)
+        self._data = ImageData(image_data=np.zeros((s.num_pix, s.num_pix)), ra_at_xy_0=ra0, dec_at_xy_0=dec0,
+                               transform_pix2angle=pix2coord)
+        if s.psf_fwhm:
+            self._psf = PSF(psf_type="GAUSSIAN", fwhm=s.psf_fwhm, pixel_size=s.pix_scale, truncation=s.psf_truncation)
+        else:
+            self._psf = PSF(psf_type="NONE")
+
+    # --- the physical ingredients -------------------------------------------------------
+
+    def _macro(self, rng: np.random.Generator) -> tuple[list[str], list[dict], dict]:
+        s = self.s
+        z = rng.standard_normal(5)  # always drawn, so a sigma of 0 or not leaves the stream unchanged
+        mass = s.main_halo_mass * 10 ** (s.main_halo_log10_mass_sigma * z[0])
+        e1 = s.lens_e1 + s.lens_e_sigma * z[1]
+        e2 = s.lens_e2 + s.lens_e_sigma * z[2]
+        g1 = s.shear_gamma1 + s.shear_sigma * z[3]
+        g2 = s.shear_gamma2 + s.shear_sigma * z[4]
+        theta = float(self.theta_e(mass))
+        kw = [{"theta_E": theta, "e1": e1, "e2": e2, "center_x": 0.0, "center_y": 0.0},
+              {"gamma1": g1, "gamma2": g2}]
+        return ["SIE", "SHEAR"], kw, {"main_halo_mass": mass, "theta_E": theta, "lens_e1": e1, "lens_e2": e2,
+                                      "shear_gamma1": g1, "shear_gamma2": g2}
+
+    def _cdm(self, rng: np.random.Generator) -> tuple[list[str], list[dict], dict]:
+        s = self.s
+        n_poisson = int(rng.poisson(s.n_sub))  # always drawn (DeepLenseSim draws it too, then ignores it)
+        n = n_poisson if s.n_sub_poisson else s.n_sub
+        masses = sample_power_law(rng, n, s.sub_m_min, s.sub_m_max, s.sub_slope)
+        r = rng.uniform(s.sub_r_min, s.sub_r_max, n)
+        th = rng.uniform(0.0, 2.0 * np.pi, n)
+        x, y = r * np.sin(th), r * np.cos(th)  # DeepLenseSim's (sin, cos) order
+        te = self.theta_e(masses)
+        kw = [{"theta_E": float(t), "center_x": float(a), "center_y": float(b)} for t, a, b in zip(te, x, y)]
+        return ["POINT_MASS"] * n, kw, {"n_sub": n, "sub_masses": masses.tolist(),
+                                        "sub_total_mass": float(masses.sum())}
+
+    def _axion(self, rng: np.random.Generator) -> tuple[list[str], list[dict], dict]:
+        s = self.s
+        lo, hi = s.log10_axion_mass_range
+        m_a = 10 ** rng.uniform(lo, hi)
+        half = deeplensesim_vortex_half_length(m_a)
+        ang = 2.0 * np.pi * rng.random()
+        coords = np.linspace(-half, half, s.vortex_n)
+        te = float(self.theta_e(s.vortex_mass / s.vortex_n))
+        kw = [{"theta_E": te, "center_x": float(c * np.cos(ang)), "center_y": float(c * np.sin(ang))} for c in coords]
+        return ["POINT_MASS"] * s.vortex_n, kw, {"axion_mass_ev": m_a, "vortex_half_length": half,
+                                                "vortex_angle": ang}
+
+    def _source(self, rng: np.random.Generator, knot_rng: np.random.Generator) -> tuple[list[str], list[dict], dict]:
+        s = self.s
+        cx, cy = rng.uniform(-s.source_offset_max, s.source_offset_max, 2)
+        kw = [{"amp": s.source_amp, "R_sersic": s.source_r_sersic, "n_sersic": s.source_n_sersic,
+               "e1": s.source_e1, "e2": s.source_e2, "center_x": float(cx), "center_y": float(cy)}]
+        knots = knot_rng.uniform(-s.source_knot_spread, s.source_knot_spread, (s.source_knots, 2))
+        for dx, dy in knots:
+            kw.append({"amp": s.source_knot_amp, "R_sersic": s.source_knot_r_sersic, "n_sersic": 1.0,
+                       "e1": 0.0, "e2": 0.0, "center_x": float(cx + dx), "center_y": float(cy + dy)})
+        return ["SERSIC_ELLIPSE"] * len(kw), kw, {"source_x": float(cx), "source_y": float(cy),
+                                                   "source_knots": int(s.source_knots)}
+
+    # --- one image ---------------------------------------------------------------------
+
+    def simulate(self, label: str, seed: np.random.SeedSequence) -> tuple[np.ndarray, dict]:
+        """Return (image as float32 counts, the drawn parameters)."""
+        from lenstronomy.ImSim.image_model import ImageModel
+        from lenstronomy.LensModel.lens_model import LensModel
+        from lenstronomy.LightModel.light_model import LightModel
+
+        if label not in CLASSES:
+            raise ValueError(f"label must be one of {CLASSES}, got {label!r}")
+        s = self.s
+        src_list, src_kw, src_par = self._source(component_rng(seed, "source"), component_rng(seed, "knots"))
+        exp_time = 10 ** component_rng(seed, "exposure").uniform(*s.log10_exp_time_range)
+        lens_list, lens_kw, params = self._macro(component_rng(seed, "macro"))
+        sub_rng = component_rng(seed, "substructure")
+        if label == "cdm":
+            extra = self._cdm(sub_rng)
+        elif label == "axion":
+            extra = self._axion(sub_rng)
+        else:
+            extra = ([], [], {})
+        lens_list = lens_list + extra[0]
+        lens_kw = lens_kw + extra[1]
+        params.update(extra[2])
+        params.update(src_par)
+        model = ImageModel(self._data, self._psf, lens_model_class=LensModel(lens_list),
+                           source_model_class=LightModel(src_list),
+                           kwargs_numerics={"supersampling_factor": s.supersampling, "supersampling_convolution": False})
+        flux = model.image(lens_kw, src_kw)
+        if s.noise:
+            rng = component_rng(seed, "noise")
+            shape = flux.shape
+            photon = rng.standard_normal(shape) * np.sqrt(np.abs(flux) / exp_time)  # = lenstronomy add_poisson
+            background = rng.standard_normal(shape) * s.background_rms               # = lenstronomy add_background
+            counts = exp_time * (flux + photon + background)
+            if s.double_poisson:
+                counts = rng.poisson(np.clip(counts, 0.0, None)).astype(np.float64)
+        else:
+            counts = exp_time * flux
+        params.update({"label": label, "exp_time": exp_time,
+                       "seed_entropy": int(seed.entropy), "seed_spawn_key": list(seed.spawn_key)})
+        return counts.astype(np.float32), params
