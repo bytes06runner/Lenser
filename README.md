@@ -3,7 +3,7 @@
 **Do dark-matter substructure classifiers know when they are wrong?**
 A pre-registered, calibrated stress test of DeepLense-style classifiers under realistic observing shifts.
 
-Status: **P1 (literature and novelty check) done**, awaiting approval for P2. No models or data yet. See `docs/HANDOFF.md` for the current state and `docs/novelty_check.md` for the novelty verdict.
+Status (2026-11-16): **P0-P2 closed; P3 baselines trained and audited** (gate verdict awaiting Srijeet, D-043); simulator upgrades (pyHalo populations, instrument settings, real COSMOS sources) and the information-limit tools built; pre-registration in DRAFT (`docs/preregistration.md`, not frozen). No model has been evaluated on any shifted test set. See `docs/HANDOFF.md` for the current state and `docs/master_plan.md` for the plan.
 
 ## What this project does
 
