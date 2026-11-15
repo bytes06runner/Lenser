@@ -197,3 +197,27 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Still open:** D-019 (whether the earlier instruction was P1 approval); the "Srijeet's explanation" fields.
 - **Consequence:** P3 must commit and register its training/validation generation config (`configs/split_registry.yaml`) before training, and its results carry the generator checksums.
 - **Srijeet's explanation:** _to fill_
+
+### D-029 | 2026-11-15 | P3 | Kaggle jobs get the code from a git bundle (no GitHub token)
+- **Decision:** P3 job launchers (`kaggle/jobs/p3_*/launch.py`) clone the repository from `lenser.bundle`, a git bundle (the history of `main` in one file) stored in the **private** Kaggle dataset `srijeetbanerjee/lenser-src`. Each launcher checks out its `PINNED_COMMIT`, verifies it, installs from that checkout and runs `job.py` from it, as in D-008. Before pushing a job, refresh the bundle so it contains the pinned commit: `git bundle create <dir>/lenser.bundle main`, then `kaggle datasets version -p <dir> -m "<commit>"`.
+- **Why:** a Kaggle Secret (needed for the token route of D-008) can only be created in the Kaggle web editor. The bundle keeps everything else: a real git checkout, exact commit, provenance read from git, and no credentials anywhere.
+- **Credentials:** the Kaggle API credentials stay in `~/.kaggle` on the Mac and are never written into the repo. A token pasted in chat on 2026-11-15 was not stored or used; rotating it is recommended.
+- **Compute rule (Srijeet, 2026-11-15):** big tasks run on a Kaggle **GPU** (T4: `kaggle kernels push --accelerator NvidiaTeslaT4`), never on a Kaggle CPU session; small tasks and downloads may run on the Mac. Srijeet gave standing approval to run Kaggle jobs; GPU-hour estimates are still written down before each full run (rule 9) and recorded here and in HANDOFF.
+- **Srijeet's explanation:** _to fill_
+
+### D-030 | 2026-11-15 | P3 | Baseline design (fixed before any training)
+- **Data:** two sources.
+  - (a) The Kaggle copy (`configs/p3_baselines_kaggle_v1.yaml`): its train folder is split 90/10 into train/val (stratified, seed 0), and its val folder serves as our test set. The manifest is re-verified on Kaggle before use.
+  - (b) Our simulator, DeepLenseSim Model I recipe as coded (`configs/p3_baselines_sim_v1.yaml`): train, val and test sizes per class as in the config, seeds registered in `configs/split_registry.yaml`.
+  - Both are scaled per image to [0, 1] (as the copy already is), which also removes absolute brightness as a cue (H5).
+- **Models (`lenser.models`):**
+  - ResNet-18 trained from scratch with one input channel.
+  - ViT-Tiny (timm `vit_tiny_patch16_224`, ImageNet-pretrained, one input channel, images resized to 224 inside the model). Pretrained because transformers trained from scratch on tens of thousands of images do poorly, and upstream DeepLense transformer projects start from timm pretrained models.
+- **Training (`lenser.train`):** AdamW, warm-up then cosine schedule, cross-entropy, the 8 rotation/reflection symmetries as augmentation, AMP on GPU. The epoch with the lowest **validation** NLL is kept. Three seeds per model. Validation and test logits plus weights are saved for P4 (freezing) and P5/P6 (temperature scaling uses validation logits only).
+- **Comparison with published numbers (gate):**
+  - Kaggle copy, ResNet-18 vs the upstream domain-adaptation ResNet-18 trained and tested on its source set (same class sizes as our copy): within 2 percentage points of accuracy and 0.01 AUC. Our AUC is the macro one-vs-rest AUC; the upstream definition is not stated, a caveat.
+  - Simulator, ViT-Tiny vs the **median** of the published Model I accuracies of the upstream transformer project, excluding runs below 50% as failed training: within 3 percentage points. This rule was changed from a min-max range before any training, because a near-chance published run made the range uninformative.
+  - Kaggle-copy ViT and simulator ResNet-18 have no published counterpart; they are reported only.
+  - Published numbers come from `results/p3/published_baselines.json` (script `scripts/p3_published_baselines.py`).
+- **In P3 the calibration numbers (ECE with 15 equal-width bins, NLL, Brier) are descriptive.** The study's calibration estimator is fixed in the P4 pre-registration.
+- **Srijeet's explanation:** _to fill_
