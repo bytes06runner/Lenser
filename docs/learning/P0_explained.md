@@ -1,0 +1,45 @@
+# P0 explained: setting up the workshop before building anything
+
+## What we did and why
+
+P0 built no science. It built the **guard rails** that make every later number trustworthy,
+the way a lab sets up calibrated scales and a logbook before running an experiment.
+
+| Piece | What it does | Everyday analogy |
+|---|---|---|
+| `lenser/provenance.py` | Stamps every result with commit, seed, config, data version, library versions | Batch number and expiry date on a medicine bottle |
+| `lenser/results_io.py` | The only way to save results; refuses uncommitted code and NaN | A notary who will not stamp an unsigned document |
+| `scripts/make_macros.py` | Turns results files into LaTeX commands so the paper never has typed numbers | Mail merge: the letter says `<name>`, the database fills it |
+| `lenser/hashing.py` | Fingerprints images and fails if train and test share one | Checking two class lists for the same student |
+| `lenser/seal.py` | Test sets stay locked until the plan is tagged and models are frozen and tagged after it | Exam paper in a sealed envelope, opened only after answer sheets are collected |
+| `lenser/checkpoint.py` + Kaggle template | Long jobs save each finished chunk and resume after a crash | Bookmark in a long book |
+| `scripts/verify_bib.py` | Every reference must resolve on arXiv or Crossref with a matching title | Phoning the library to confirm a book exists before citing it |
+| `scripts/check_language.py` | Forbidden words fail; strong words need an audited claim ID | An editor with a red pen and a rule book |
+| `tests/test_repo_hygiene.py` | Required files exist, handoff template intact, no AI-tool attribution in files or commits | A checklist taped to the door |
+| `docs/HANDOFF*.md` | Shared memory between the two accounts | A shift-change logbook in a hospital |
+
+Why so much ceremony before any physics? Because the paper's whole claim is about
+**honesty** of models. If our own pipeline could leak test data or let a hand-typed number
+slip in, a reviewer could dismiss everything. The guard rails are cheap now and expensive
+to add later.
+
+## 5 questions you should be able to answer
+
+1. Why does `write_results` refuse to run when the git tree is dirty, and why do untracked files not count?
+2. Why does the seal read `FROZEN_MANIFEST.json` from the git tag and not from the working folder?
+3. What kind of leakage does a content hash catch, and what kind does it miss? What protects us against the second kind?
+4. A Kaggle session dies after 7 of 10 chunks. What happens on the next run, and what do you have to attach for it to work?
+5. You want to write "our ensemble outperforms the baseline" in the paper. What has to be true, and what must the line contain?
+
+---
+
+<details>
+<summary>Answers (try first)</summary>
+
+1. A result from uncommitted code has no commit hash that describes the code, so no one can reproduce it. Untracked files are ignored because the results file being written is itself new and untracked, and new files do not change the code that ran.
+2. Anyone can edit a file in the working folder. If the check used that copy, you could retrain a model, update the manifest and pass. The tagged copy is fixed in history; changing it needs a new tag, which the audit would see.
+3. It catches exact duplicates (same bytes). It misses near-duplicates (same lens, slightly different noise). Those are prevented by generating each split from disjoint random seeds and disjoint source galaxies, and the ID lists are also checked with `assert_disjoint`.
+4. `run.py` copies the 7 finished chunk files from the previous run's output and only computes the 3 missing ones. You must attach the previous run's output as an input (`kernel_sources` in `kernel-metadata.json`), because each Kaggle run starts with an empty working folder.
+5. The comparison must be pre-registered and show non-overlapping 95% intervals or a significant paired test (McNemar / paired bootstrap), plus a verified novelty check. The audit must mark it PASS in `docs/claims.md`, and the line must carry `% claim:Cxxx` with that ID, or `check_language.py` fails the build.
+
+</details>
