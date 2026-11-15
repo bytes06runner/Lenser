@@ -89,3 +89,9 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - Split used here and seeds: each split has its own `split_id`; image seed = `SeedSequence(base_seed, (split_id, class_id, index))`. Disjointness is guaranteed by construction and checked by content hash in every run.
 - Runs so far: `timing_v1` (E6): a small sanity and timing run, not a training set.
 - Known issues: point-mass subhalos only; Model II/III (Euclid/HST-like) presets not written yet; pixel values do not match DeepLenseSim's files bit for bit (different lenstronomy version, different random numbers).
+
+### lenser.sim instrument-derived settings (U5, D-038; not yet used for any dataset)
+- Source: `lenser.sim.deeplense_like.instrument_settings(instrument, ...)`, instruments `euclid_vis` (lenstronomy `Euclid(band="VIS", psf_type="GAUSSIAN", coadd_years=6)`) and `hst_wfc3_f160w` (lenstronomy `HST(band="WFC3_F160W", psf_type="GAUSSIAN")`).
+- Every derived value (pixel scale, PSF FWHM, background noise, exposure time, source amplitude for the chosen magnitude) is computed by lenstronomy 1.14.3 at run time and returned in a provenance record; generation configs that use it must store that record in their results file.
+- License: lenstronomy BSD-3-Clause (its instrument descriptions are part of the package).
+- Known simplifications: Gaussian PSF (not the instruments' real PSF shapes); no lens-galaxy light; smooth Sérsic source; single band.
