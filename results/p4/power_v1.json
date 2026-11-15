@@ -1,0 +1,181 @@
+{
+  "provenance": {
+    "config": {
+      "alpha": 0.05,
+      "confidence_beta": [
+        [
+          5,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "discordance_delta": [
+        [
+          0.05,
+          0.01
+        ],
+        [
+          0.1,
+          0.02
+        ],
+        [
+          0.1,
+          0.03
+        ],
+        [
+          0.2,
+          0.05
+        ]
+      ],
+      "n_classes": 3,
+      "n_comparisons": 20,
+      "n_per_class": [
+        1000,
+        2500,
+        5000
+      ],
+      "n_sim": 20000,
+      "n_sim_ece": 300,
+      "n_sim_power": 1000,
+      "seed": 20261116,
+      "true_accuracies": [
+        0.6,
+        0.8,
+        0.95
+      ]
+    },
+    "config_sha256": "f36407c76c1a4300d63c2ba8244491b6f917b040ba87f9632fb19438ce6c91a7",
+    "created_utc": "2026-11-15T21:20:00+00:00",
+    "dataset_version": "none (Monte Carlo)",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_power.py",
+      "sha256": "176ef948b4fba9306939e76129d7b7d35b50e6b92630a4f7ed780859898566c3",
+      "tracked": true
+    },
+    "git_commit": "562f2c7b60d414b6425e8ae8df59d0fe23dfe8a9",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.3",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261116
+  },
+  "results": {
+    "accuracy_halfwidth": {
+      "1000": {
+        "0.6": 0.01749999999999996,
+        "0.8": 0.01416666666666666,
+        "0.95": 0.007833333333333359
+      },
+      "2500": {
+        "0.6": 0.011199999999999988,
+        "0.8": 0.009066666666666667,
+        "0.95": 0.004933333333333345
+      },
+      "5000": {
+        "0.6": 0.007800000000000029,
+        "0.8": 0.0064333333333333464,
+        "0.95": 0.003500000000000003
+      }
+    },
+    "alpha_holm_first_step": 0.0025,
+    "ece_noise_floor": {
+      "1000": {
+        "beta_2_2": {
+          "median": 0.026095899819373825,
+          "q95": 0.032546840418207344
+        },
+        "beta_5_1": {
+          "median": 0.015095673439578797,
+          "q95": 0.021128869334852966
+        }
+      },
+      "2500": {
+        "beta_2_2": {
+          "median": 0.015730783920271663,
+          "q95": 0.020743473553027688
+        },
+        "beta_5_1": {
+          "median": 0.009971055327735354,
+          "q95": 0.013406621835552216
+        }
+      },
+      "5000": {
+        "beta_2_2": {
+          "median": 0.011273659628331809,
+          "q95": 0.015236545591607364
+        },
+        "beta_5_1": {
+          "median": 0.0068674339933360515,
+          "q95": 0.00951828875829301
+        }
+      }
+    },
+    "mcnemar_power": {
+      "1000": {
+        "disc_0.05_delta_0.01": {
+          "alpha": 0.625,
+          "alpha_holm": 0.258
+        },
+        "disc_0.1_delta_0.02": {
+          "alpha": 0.929,
+          "alpha_holm": 0.629
+        },
+        "disc_0.1_delta_0.03": {
+          "alpha": 0.999,
+          "alpha_holm": 0.983
+        },
+        "disc_0.2_delta_0.05": {
+          "alpha": 1.0,
+          "alpha_holm": 0.998
+        }
+      },
+      "2500": {
+        "disc_0.05_delta_0.01": {
+          "alpha": 0.97,
+          "alpha_holm": 0.79
+        },
+        "disc_0.1_delta_0.02": {
+          "alpha": 0.999,
+          "alpha_holm": 0.995
+        },
+        "disc_0.1_delta_0.03": {
+          "alpha": 1.0,
+          "alpha_holm": 1.0
+        },
+        "disc_0.2_delta_0.05": {
+          "alpha": 1.0,
+          "alpha_holm": 1.0
+        }
+      },
+      "5000": {
+        "disc_0.05_delta_0.01": {
+          "alpha": 1.0,
+          "alpha_holm": 0.995
+        },
+        "disc_0.1_delta_0.02": {
+          "alpha": 1.0,
+          "alpha_holm": 1.0
+        },
+        "disc_0.1_delta_0.03": {
+          "alpha": 1.0,
+          "alpha_holm": 1.0
+        },
+        "disc_0.2_delta_0.05": {
+          "alpha": 1.0,
+          "alpha_holm": 1.0
+        }
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
