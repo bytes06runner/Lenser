@@ -135,7 +135,8 @@ def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: f
         raise ValueError(f"label must be one of {SUBSTRUCTURE_CLASSES}")
     parts = sim.draw(label, seed)
     smooth = sim.render(parts.lens_list[:2], parts.lens_kw[:2], parts.src_list, parts.src_kw, parts.exp_time)
-    full = sim.render(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw, parts.exp_time)
+    full = sim.render(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw, parts.exp_time,
+                      parts.lens_redshifts)
     var = noise_variance(smooth, parts.exp_time, sim.s.background_rms, sim.s.double_poisson)
     J, names = smooth_jacobian(sim, parts, nuisance)
     proj = project_out(full - smooth, var, J, rcond=rcond)
@@ -170,7 +171,7 @@ def refit_snr(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, max_nfev: int = 
     base_lens = [dict(k) for k in parts.lens_kw[:2]]
     base_src = [dict(k) for k in parts.src_kw]
     smooth = sim.render(lens_list, base_lens, src_list, base_src, parts.exp_time)
-    full = sim.render(parts.lens_list, parts.lens_kw, src_list, base_src, parts.exp_time)
+    full = sim.render(parts.lens_list, parts.lens_kw, src_list, base_src, parts.exp_time, parts.lens_redshifts)
     w = 1.0 / np.sqrt(noise_variance(smooth, parts.exp_time, sim.s.background_rms, sim.s.double_poisson))
     x0 = np.array([(base_lens if b == "lens" else base_src)[i][n] for b, i, n, _, _ in nuisance], dtype=np.float64)
     scale = np.array([_param_step(v, st, k) for v, (_, _, _, st, k) in zip(x0, nuisance)]) * 1e3

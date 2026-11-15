@@ -43,6 +43,7 @@ Units: angles in arcsec, masses in solar masses, images in counts (flux x exposu
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import math
 from dataclasses import dataclass, field
@@ -51,6 +52,7 @@ from typing import Any, Mapping
 import numpy as np
 
 CLASSES: tuple[str, ...] = ("no_sub", "cdm", "axion")
+SUBSTRUCTURE_MODELS: tuple[str, ...] = ("deeplensesim_point_masses", "pyhalo_cdm")
 ARCSEC_PER_RAD = 180.0 / math.pi * 3600.0
 
 
@@ -104,6 +106,14 @@ class SimSettings:
     sub_slope: float = -0.9                  # code value; its docstring says -1.9
     sub_r_min: float = 0.25
     sub_r_max: float = 2.0
+    # physically normalised CDM population (U4, docs/research/P3b_physical_populations.md)
+    substructure_model: str = "deeplensesim_point_masses"   # or "pyhalo_cdm"
+    pyhalo_sigma_sub: float = 0.025          # pyHalo's subhalo normalisation (its default)
+    pyhalo_log_mlow: float = 7.0             # log10 lowest halo mass rendered
+    pyhalo_log_mhigh: float = 10.0
+    pyhalo_shmf_log_slope: float = -1.9      # subhalo mass function slope (CDM)
+    pyhalo_los_normalization: float = 0.0    # line-of-sight haloes; 0 = subhaloes only
+    pyhalo_cone_arcsec: float | None = None  # None = 1.2 x the image diagonal
     # axion vortex (DeepLenseSim make_vortex)
     vortex_mass: float = 3.0e10
     vortex_n: int = 100
@@ -112,6 +122,8 @@ class SimSettings:
     def __post_init__(self) -> None:
         if self.einstein_radius_convention not in ("deeplensesim", "angular_diameter"):
             raise ValueError(f"unknown einstein_radius_convention {self.einstein_radius_convention!r}")
+        if self.substructure_model not in SUBSTRUCTURE_MODELS:
+            raise ValueError(f"unknown substructure_model {self.substructure_model!r}; choose from {SUBSTRUCTURE_MODELS}")
         if self.sub_slope == -1.0:
             raise ValueError("sub_slope = -1 needs a logarithmic sampler; not supported")
         if self.num_pix <= 0 or self.pix_scale <= 0:
@@ -175,6 +187,17 @@ def deeplensesim_vortex_half_length(axion_mass_ev: float) -> float:
     DeepLenseSim notes it is valid only for a halo at z = 0.5 (its own TODO); kept as is.
     """
     return 0.06 / (2.0 * axion_mass_ev) * 1e-22
+
+
+@contextlib.contextmanager
+def seeded_global_numpy(seed_int: int):
+    """Seed numpy's GLOBAL random state for code that offers no seed argument (pyHalo), then restore it."""
+    state = np.random.get_state()
+    np.random.seed(int(seed_int) % (2**32))
+    try:
+        yield
+    finally:
+        np.random.set_state(state)
 
 
 COMPONENTS: dict[str, int] = {"source": 0, "exposure": 1, "macro": 2, "substructure": 3, "knots": 4, "noise": 5}
@@ -261,6 +284,30 @@ class DeepLenseLikeSimulator:
         return ["POINT_MASS"] * n, kw, {"n_sub": n, "sub_masses": masses.tolist(),
                                         "sub_total_mass": float(masses.sum())}
 
+    def _cdm_pyhalo(self, rng: np.random.Generator) -> tuple[list[str], list[dict], dict, list[float]]:
+        """A pyHalo CDM realization (truncated NFW subhaloes, optional line-of-sight haloes, and the negative
+        convergence sheets pyHalo adds so the mean density is unchanged). Seeded from this image's
+        substructure stream through numpy's global state (pyHalo has no seed argument)."""
+        from pyHalo.PresetModels.cdm import CDM
+
+        s = self.s
+        cone = s.pyhalo_cone_arcsec or 1.2 * math.sqrt(2.0) * s.num_pix * s.pix_scale
+        with seeded_global_numpy(int(rng.integers(0, 2**32 - 1))):
+            real = CDM(s.z_lens, s.z_source, sigma_sub=s.pyhalo_sigma_sub, log_mlow=s.pyhalo_log_mlow,
+                       log_mhigh=s.pyhalo_log_mhigh, shmf_log_slope=s.pyhalo_shmf_log_slope,
+                       cone_opening_angle_arcsec=cone, LOS_normalization=s.pyhalo_los_normalization,
+                       kwargs_cosmo={"H0": s.H0, "Om0": s.Om0, "Ob0": s.Ob0})
+            names, redshifts, kwargs, numerical = real.lensing_quantities()
+        if numerical is not None:
+            raise NotImplementedError("pyHalo returned a numerical deflection class; not supported")
+        masses = np.array([h.mass for h in real.halos], dtype=np.float64)
+        subs = np.array([h.is_subhalo for h in real.halos], dtype=bool) if real.halos else np.zeros(0, bool)
+        params = {"n_halos": int(len(real.halos)), "n_subhalos": int(subs.sum()),
+                  "halo_total_mass": float(masses.sum()),
+                  "subhalo_total_mass": float(masses[subs].sum()) if subs.any() else 0.0,
+                  "pyhalo_cone_arcsec": float(cone)}
+        return list(names), [dict(k) for k in kwargs], params, [float(z) for z in redshifts]
+
     def _axion(self, rng: np.random.Generator) -> tuple[list[str], list[dict], dict]:
         s = self.s
         lo, hi = s.log10_axion_mass_range
@@ -298,6 +345,7 @@ class DeepLenseLikeSimulator:
         src_kw: list
         exp_time: float
         params: dict
+        lens_redshifts: list | None = None   # None = every deflector at the lens redshift (single plane)
 
     def draw(self, label: str, seed: np.random.SeedSequence) -> "DeepLenseLikeSimulator.Parts":
         """Draw all ingredients of one image from its seed (no rendering, no noise)."""
@@ -308,7 +356,12 @@ class DeepLenseLikeSimulator:
         exp_time = 10 ** component_rng(seed, "exposure").uniform(*s.log10_exp_time_range)
         lens_list, lens_kw, params = self._macro(component_rng(seed, "macro"))
         sub_rng = component_rng(seed, "substructure")
-        if label == "cdm":
+        redshifts = None
+        if label == "cdm" and s.substructure_model == "pyhalo_cdm":
+            names, kws, extra_par, zs = self._cdm_pyhalo(sub_rng)
+            extra = (names, kws, extra_par)
+            redshifts = [s.z_lens] * len(lens_list) + zs
+        elif label == "cdm":
             extra = self._cdm(sub_rng)
         elif label == "axion":
             extra = self._axion(sub_rng)
@@ -318,30 +371,44 @@ class DeepLenseLikeSimulator:
         params.update(src_par)
         params.update({"label": label, "exp_time": exp_time,
                        "seed_entropy": int(seed.entropy), "seed_spawn_key": list(seed.spawn_key)})
-        return self.Parts(lens_list + extra[0], lens_kw + extra[1], src_list, src_kw, float(exp_time), params)
+        return self.Parts(lens_list + extra[0], lens_kw + extra[1], src_list, src_kw, float(exp_time), params,
+                          redshifts)
 
-    def render_flux(self, lens_list: list, lens_kw: list, src_list: list, src_kw: list) -> np.ndarray:
+    def _lens_model(self, lens_list: list, lens_redshifts: list | None):
+        from lenstronomy.LensModel.lens_model import LensModel
+
+        if lens_redshifts is None or all(z == self.s.z_lens for z in lens_redshifts):
+            return LensModel(lens_list)
+        from astropy.cosmology import FlatLambdaCDM
+
+        cosmo = FlatLambdaCDM(H0=self.s.H0, Om0=self.s.Om0, Ob0=self.s.Ob0)
+        return LensModel(lens_list, z_source=self.s.z_source, lens_redshift_list=list(lens_redshifts),
+                         multi_plane=True, cosmo=cosmo)
+
+    def render_flux(self, lens_list: list, lens_kw: list, src_list: list, src_kw: list,
+                    lens_redshifts: list | None = None) -> np.ndarray:
         """Noise-free image in flux units (per unit exposure time) for explicit lens and source parameters."""
         from lenstronomy.ImSim.image_model import ImageModel
-        from lenstronomy.LensModel.lens_model import LensModel
         from lenstronomy.LightModel.light_model import LightModel
 
-        model = ImageModel(self._data, self._psf, lens_model_class=LensModel(lens_list),
+        model = ImageModel(self._data, self._psf, lens_model_class=self._lens_model(lens_list, lens_redshifts),
                            source_model_class=LightModel(src_list),
                            kwargs_numerics={"supersampling_factor": self.s.supersampling,
                                             "supersampling_convolution": False})
         return model.image(lens_kw, src_kw)
 
-    def render(self, lens_list: list, lens_kw: list, src_list: list, src_kw: list, exp_time: float) -> np.ndarray:
+    def render(self, lens_list: list, lens_kw: list, src_list: list, src_kw: list, exp_time: float,
+               lens_redshifts: list | None = None) -> np.ndarray:
         """Noise-free image in counts (float64) for explicit lens and source parameters."""
-        return exp_time * np.asarray(self.render_flux(lens_list, lens_kw, src_list, src_kw), dtype=np.float64)
+        return exp_time * np.asarray(self.render_flux(lens_list, lens_kw, src_list, src_kw, lens_redshifts),
+                                     dtype=np.float64)
 
     def simulate(self, label: str, seed: np.random.SeedSequence) -> tuple[np.ndarray, dict]:
         """Return (image as float32 counts, the drawn parameters)."""
         s = self.s
         parts = self.draw(label, seed)
         exp_time = parts.exp_time
-        flux = self.render_flux(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw)
+        flux = self.render_flux(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw, parts.lens_redshifts)
         if s.noise:
             rng = component_rng(seed, "noise")
             shape = flux.shape

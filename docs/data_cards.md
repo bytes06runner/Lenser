@@ -95,3 +95,9 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - Every derived value (pixel scale, PSF FWHM, background noise, exposure time, source amplitude for the chosen magnitude) is computed by lenstronomy 1.14.3 at run time and returned in a provenance record; generation configs that use it must store that record in their results file.
 - License: lenstronomy BSD-3-Clause (its instrument descriptions are part of the package).
 - Known simplifications: Gaussian PSF (not the instruments' real PSF shapes); no lens-galaxy light; smooth Sérsic source; single band.
+
+### pyHalo CDM populations (U4, D-039; not yet used for any dataset)
+- Source: pyHalo 1.4.6 (`pip install pyHalo==1.4.6`, extra `halo`), https://github.com/dangilman/pyHalo; License: MIT. Dependencies colossus (MIT) and mcfit.
+- Used through `substructure_model: pyhalo_cdm` in `lenser.sim.deeplense_like.SimSettings`; settings `pyhalo_sigma_sub`, `pyhalo_log_mlow`, `pyhalo_log_mhigh`, `pyhalo_shmf_log_slope`, `pyhalo_los_normalization`, `pyhalo_cone_arcsec`.
+- How to cite: pyHalo's papers must enter through the scripted search before citing (rule 5).
+- Known issues: pyHalo has no seed argument (handled, D-039); multi-plane rendering with line-of-sight haloes is slower than single-plane.

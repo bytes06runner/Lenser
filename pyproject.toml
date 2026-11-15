@@ -38,6 +38,13 @@ sim = [
   "nbclient>=0.10",
   "ipykernel>=6.29",
 ]
+# P3b physically normalised dark-matter populations (U4, D-039). pyHalo 1.4.6 is the newest release that works
+# with lenstronomy 1.14.3 (later releases import lenstronomy profiles that 1.14.3 does not have).
+halo = [
+  "pyHalo==1.4.6",
+  "colossus>=1.3",
+  "mcfit>=0.0.22",
+]
 # P3 models and training (decision D-030). On Kaggle the image's preinstalled torch/torchvision/timm
 # are used and their versions are recorded in every results file.
 ml = [
