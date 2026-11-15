@@ -1,0 +1,15 @@
+{
+  "id": "srijeetbanerjee/lenser-p4-design-severities-v3",
+  "title": "lenser-p4-design-severities-v3",
+  "code_file": "launch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["srijeetbanerjee/lenser-src"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -341,3 +341,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **L11 fixed:** COSMOS pixel scale read from the catalogue; failed Sersic fits excluded explicitly.
 - **L7:** README, master plan and HANDOFF are updated at the end of this session.
 - **Srijeet's explanation:** _to fill_
+
+### D-045 | 2026-11-16 | P3b | Kaggle pyHalo run crashed on a colossus cache race; fixed; design jobs consolidated
+- **What happened:** `lenser-p3b-information-pyhalo` (v1, already superseded by H1) ended in ERROR: several worker processes started pyHalo at once, and colossus (a pyHalo dependency) creates its cache folders with `os.makedirs` without `exist_ok`, so all but one worker raised `FileExistsError`. No result was produced; nothing was committed from it.
+- **Fix:** `lenser.parallel.prewarm_caches()` creates every colossus cache folder in the parent process before a process pool starts (names discovered from the installed colossus source, not typed). Called by `scripts/p3_information.py` and `lenser.data.generate_sim_split`. A test reproduces the crash condition (fresh home folder, several workers drawing pyHalo realizations at once) and now passes.
+- **Jobs:** the pyHalo information v2 job (H1 fix) is re-pinned to the fixed code. The design jobs are consolidated: `configs/p4_design_severities_v3.yaml` holds every candidate variant (R0, F1, F2, F3 and the corrected F5) on a new design split; v1 (still running at the time of writing, expected to crash at its pyHalo variants) and v2 (never run) are abandoned. If v1 does finish, its R0/F1/F2/F3 results may be committed for the record, labelled as superseded by v3.
+- **Srijeet's explanation:** _to fill_

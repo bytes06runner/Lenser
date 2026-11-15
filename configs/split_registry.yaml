@@ -24,3 +24,4 @@ entries:
   # v2 of the pyHalo information run (audit P3 H1: host mass tied to the lens)
   - {base_seed: 20261116, split_id: 2, dataset: p3b_information_pyhalo_v2, split: test, role: test, pairs_with: p3_baselines_sim_v1/test}
   - {base_seed: 20261118, split_id: 1, dataset: p4_design_severities_v2, split: design, role: sanity}
+  - {base_seed: 20261118, split_id: 2, dataset: p4_design_severities_v3, split: design, role: sanity}

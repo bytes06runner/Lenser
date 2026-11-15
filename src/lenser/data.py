@@ -108,6 +108,9 @@ def generate_sim_split(settings_dict: dict, base_seed: int, split_id: int, n_per
         _init_worker(settings_dict)
         results = [_make_block(j) for j in jobs]
     else:
+        from lenser.parallel import prewarm_caches
+
+        prewarm_caches()   # colossus cache folders must exist before parallel workers start (D-045)
         with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(settings_dict,)) as ex:
             results = list(ex.map(_make_block, jobs))
     results.sort(key=lambda r: (r[0], r[1]))

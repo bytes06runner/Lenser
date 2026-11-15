@@ -51,6 +51,9 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int) -> dict:
 
     init_args = (settings_dict, int(cfg["base_seed"]), int(cfg["split_id"]), _nuisance(cfg), float(cfg["rcond"]),
                  int(cfg["refit_max_nfev"]))
+    from lenser.parallel import prewarm_caches
+
+    prewarm_caches()   # create colossus cache folders before the workers race to (D-045)
     with ProcessPoolExecutor(max_workers=workers, initializer=I.batch_init, initargs=init_args) as ex:
         rows = list(ex.map(I.batch_one, jobs, chunksize=max(1, min(50, len(jobs) // (4 * workers) or 1))))
     out = {}
