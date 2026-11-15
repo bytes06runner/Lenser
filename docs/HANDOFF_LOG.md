@@ -30,3 +30,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-15 16:18 IST | Account B | Phase P2 | 1e457bc
 - Srijeet closed P2 under the amended gate reading (D-028): simulator checksums + Kaggle-copy manifest + official Model I-IV documented unavailable.
 - Waiting for Srijeet: P3 approval, D-019, Kaggle `GITHUB_TOKEN` secret, second-mirror sample download.
+
+## 2026-11-15 19:33 IST | Account B | Phase P3 | b5cb51c
+- P3 started on Srijeet's approval; standing approval for Kaggle GPU jobs (never Kaggle CPU) recorded in D-029.
+- P3 code, configs with pre-stated tolerances, published numbers by script; Python 3.13 support for the Kaggle image (D-031).
+- Kaggle smoke run passed on a T4; full baseline jobs pushed (Kaggle copy RUNNING, simulator QUEUED), pinned to 18ba9ca.
