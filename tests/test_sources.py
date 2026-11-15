@@ -140,3 +140,26 @@ def test_unknown_source_model_and_information_guard(tmp_path):
     with pytest.raises(ValueError, match="R_sersic"):
         I.image_information(sims["cosmos"], "cdm", dl.image_seed(1, 0, 1, 0))
     assert I.image_information(sims["cosmos_twin"], "cdm", dl.image_seed(1, 0, 1, 0))["snr_oracle"] > 0
+
+
+@astropy_needed
+def test_cosmos_inventory_script_on_fake_sample(tmp_path):
+    import json
+
+    import yaml
+
+    from conftest import load_module
+
+    inv = load_module("scripts/p3b_cosmos_inventory.py", "p3b_cosmos_inventory")
+    root = tmp_path / "sample"
+    root.mkdir()
+    _fake_sample(root)
+    (tmp_path / "a.tar.gz").write_bytes(b"x")
+    cfg = {"source": {}, "archive": str(tmp_path / "a.tar.gz"), "root": str(root), "manifest": str(tmp_path / "m.sha256"),
+           "selection": {"mag_max": 22.5, "hlr_min_arcsec": 0.0, "hlr_max_arcsec": 10.0, "n_min": 0.5, "n_max": 6.0},
+           "denoise_nsigma": 2.0, "pools": {"train": list(range(8)), "val": [8], "test": [9]}, "n_check": 2}
+    (tmp_path / "c.yaml").write_text(yaml.safe_dump(cfg))
+    assert inv.main([str(tmp_path / "c.yaml"), str(tmp_path / "r.json"), "--allow-dirty"]) == 0
+    r = json.loads((tmp_path / "r.json").read_text())["results"]
+    assert r["catalogue_galaxies"] == 60 and sum(p["n_galaxies"] for p in r["pools"].values()) == 60
+    assert r["manifest"]["n_files"] == 3

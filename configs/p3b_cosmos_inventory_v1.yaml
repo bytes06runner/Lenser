@@ -1,0 +1,16 @@
+# Inventory of the GalSim COSMOS F814W<23.5 sample (scripts/p3b_cosmos_inventory.py). Never edit after its committed run.
+source:
+  zenodo_record: "3242143"
+  doi: 10.5281/zenodo.3242143
+  file: COSMOS_23.5_training_sample.tar.gz
+  download_command: "curl -L -o data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample.tar.gz https://zenodo.org/records/3242143/files/COSMOS_23.5_training_sample.tar.gz?download=1"
+  extract_command: "tar -xzf data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample.tar.gz -C data/raw/cosmos_real_galaxy"
+archive: data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample.tar.gz
+root: data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample
+manifest: data/manifests/cosmos_23.5.sha256
+# default selection of lenser.sim.sources.Selection (U6, D-042)
+selection: {mag_max: 22.5, hlr_min_arcsec: 0.15, hlr_max_arcsec: 0.6, n_min: 0.5, n_max: 6.0}
+denoise_nsigma: 2.0
+# hash-bucket pools: training sources, validation sources, test sources (disjoint by construction)
+pools: {train: [0, 1, 2, 3, 4, 5, 6, 7], val: [8], test: [9]}
+n_check: 5
