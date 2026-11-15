@@ -9,7 +9,8 @@ field SERSICFIT; see the sample's readme). This module:
   test sources are disjoint by construction (rule 4; P2 finding H4: DeepLense Model IV shared galaxies);
 - prepares a stamp: subtract the catalogued background mean, zero pixels below `denoise_nsigma` x the
   catalogued noise sigma (removes most HST sky noise, which lensing magnification would otherwise turn into fake
-  structure), crop to the galaxy, normalise to unit total flux;
+  structure), keep only the connected patch containing the central galaxy (stamps can include neighbours),
+  crop to the galaxy, normalise to unit total flux;
 - gives, for the same galaxy, its smooth Sersic "twin" (lenstronomy SERSIC_ELLIPSE parameters from SERSICFIT), so
   a source-complexity rung can compare a real galaxy with its own smooth version.
 
@@ -57,14 +58,38 @@ def sersic_twin(sersicfit: np.ndarray) -> dict:
             "e1": e * math.cos(2.0 * phi), "e2": e * math.sin(2.0 * phi)}
 
 
+def central_component(img: np.ndarray) -> np.ndarray:
+    """Keep only the connected patch of positive pixels that contains the stamp's centre region peak.
+
+    COSMOS stamps can contain neighbouring galaxies; without this they would be lensed as part of the source.
+    The target galaxy is the one at the stamp centre: the brightest pixel within the central quarter.
+    """
+    from scipy import ndimage
+
+    labels, n = ndimage.label(img > 0)
+    if n <= 1:
+        return img
+    h, w = img.shape
+    cy0, cy1, cx0, cx1 = h // 4, h - h // 4, w // 4, w - w // 4
+    centre = img[cy0:cy1, cx0:cx1]
+    if centre.max() <= 0:
+        return img
+    py, px = np.unravel_index(np.argmax(centre), centre.shape)
+    keep = labels == labels[cy0 + py, cx0 + px]
+    return np.where(keep, img, 0.0)
+
+
 def prepare_stamp(stamp: np.ndarray, noise_mean: float, noise_variance: float, denoise_nsigma: float,
-                  pad: int = 2) -> np.ndarray:
-    """Background-subtract, threshold, crop to the galaxy (square, centred on the flux peak), normalise to sum 1."""
+                  pad: int = 2, keep_central: bool = True) -> np.ndarray:
+    """Background-subtract, threshold, keep the central galaxy only, crop to it (square, centred on its peak),
+    normalise to sum 1."""
     img = np.asarray(stamp, dtype=np.float64) - float(noise_mean)
     sigma = math.sqrt(max(float(noise_variance), 0.0))
     if denoise_nsigma > 0 and sigma > 0:
         img = np.where(img > denoise_nsigma * sigma, img, 0.0)
     img = np.clip(img, 0.0, None)
+    if keep_central:
+        img = central_component(img)
     if img.sum() <= 0:
         raise ValueError("stamp has no flux above the threshold")
     ys, xs = np.nonzero(img)

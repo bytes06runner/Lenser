@@ -163,3 +163,13 @@ def test_cosmos_inventory_script_on_fake_sample(tmp_path):
     r = json.loads((tmp_path / "r.json").read_text())["results"]
     assert r["catalogue_galaxies"] == 60 and sum(p["n_galaxies"] for p in r["pools"].values()) == 60
     assert r["manifest"]["n_files"] == 3
+
+
+def test_neighbour_galaxy_is_removed():
+    img = np.zeros((40, 40))
+    img[18:23, 18:23] = 5.0          # central galaxy
+    img[2:6, 2:6] = 9.0              # brighter neighbour in a corner, not connected
+    out = S.central_component(img)
+    assert out[20, 20] == 5.0 and out[3, 3] == 0.0
+    st = S.prepare_stamp(img, 0.0, 0.01, 2.0)
+    assert st.shape[0] < 15          # cropped around the central galaxy only
