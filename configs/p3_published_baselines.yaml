@@ -1,0 +1,5 @@
+# P3 published comparison numbers (scripts/p3_published_baselines.py). Never edit after its committed run.
+repo: ML4SCI/DeepLense
+commit: 0f17e80b4e8e5a720aeeea563573881ccd70adb0
+da_readme: Domain_Adaptation_for_DeepLense_Marcos_Tidball/README.md
+transformers_readme: Transformers_Classification_DeepLense_Kartik_Sachdev/README.md
