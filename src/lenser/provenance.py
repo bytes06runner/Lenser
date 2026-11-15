@@ -99,9 +99,12 @@ def worktree_fingerprint(repo_root: Path | None = None) -> str:
     h.update(diff.stdout)
     dirs = [d for d in CODE_DIRS if (top / d).exists()]
     if dirs:
-        for rel in sorted(_git_out(["ls-files", "--others", "--exclude-standard", "--", *dirs], top).splitlines()):
+        listed = _git(["ls-files", "-z", "--others", "--exclude-standard", "--", *dirs], top).stdout
+        for rel in sorted(f for f in listed.split("\0") if f):
+            path = top / rel
             h.update(rel.encode())
-            h.update(_sha256_file(top / rel).encode())
+            # A dangling symlink has no content to hash; record that it exists.
+            h.update(_sha256_file(path).encode() if path.is_file() else b"<not a regular file>")
     return "dirty:" + h.hexdigest()
 
 

@@ -207,3 +207,22 @@ def test_shadow_ref_with_same_name_is_ignored(repo):
     git(repo, "update-ref", "refs/prereg-v1", shadow)
     with pytest.raises(SealError, match="differs from the copy committed"):
         open_sealed_set(d, repo)
+
+
+def test_branch_named_like_a_tag_does_not_count(repo):
+    """With no real tag, a branch called refs/tags/prereg-v1 must not pass as the tag."""
+    d = _sealed_set(repo)
+    commit_all(repo, "seals")
+    git(repo, "branch", "refs/tags/prereg-v1")  # creates refs/heads/refs/tags/prereg-v1
+    with pytest.raises(SealError, match="pre-registration tag"):
+        open_sealed_set(d, repo)
+
+
+def test_annotated_tags_work(repo):
+    d = _sealed_set(repo)
+    (repo / "docs").mkdir()
+    (repo / "docs" / "preregistration.md").write_text("plan\n")
+    commit_all(repo, "prereg")
+    git(repo, "tag", "-a", "prereg-v1", "-m", "pre-registration")  # annotated tag
+    _freeze(repo)  # lightweight freeze tag
+    assert open_sealed_set(d, repo)["prereg_tag"] == "prereg-v1"

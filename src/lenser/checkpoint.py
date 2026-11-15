@@ -24,7 +24,7 @@ _CHUNK_ID = re.compile(r"^[A-Za-z0-9_.-]+$")
 
 
 class StaleCheckpointError(RuntimeError):
-    """A saved chunk was produced with a different config, seed or commit."""
+    """A saved chunk was produced with a different config, seed, commit, code state or dataset version."""
 
 
 def make_stamp(
@@ -66,7 +66,7 @@ class ChunkCheckpoint:
             return False
         if read_stamp(path) != self.stamp:
             raise StaleCheckpointError(
-                f"{path} was saved with a different config/seed/commit; use a new output folder"
+                f"{path} was saved with a different config/seed/commit/code state/dataset version; use a new output folder"
             )
         return True
 

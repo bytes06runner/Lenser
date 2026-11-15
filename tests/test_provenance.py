@@ -84,3 +84,13 @@ def test_missing_package_is_none():
     assert provenance.package_versions(["definitely-not-a-real-package-xyz"]) == {
         "definitely-not-a-real-package-xyz": None
     }
+
+
+def test_fingerprint_handles_odd_names_and_dangling_symlinks(tmp_repo):
+    assert provenance.worktree_fingerprint(tmp_repo) == "clean"
+    (tmp_repo / "scripts" / "café.py").write_text("x = 1\n")
+    (tmp_repo / "scripts" / "dangling.py").symlink_to(tmp_repo / "does-not-exist.py")
+    first = provenance.worktree_fingerprint(tmp_repo)
+    assert first.startswith("dirty:")
+    (tmp_repo / "scripts" / "café.py").write_text("x = 2\n")
+    assert provenance.worktree_fingerprint(tmp_repo) != first

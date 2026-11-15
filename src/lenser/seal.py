@@ -53,14 +53,22 @@ def _ref(tag: str) -> str:
     return f"refs/tags/{tag}"
 
 
-def tag_exists(tag: str, repo_root: Path) -> bool:
-    return _git(["rev-parse", "-q", "--verify", f"{_ref(tag)}^{{commit}}"], repo_root).returncode == 0
-
-
 def _commit_of(ref: str, repo_root: Path) -> str:
-    """Commit hash a ref points at, or "" if it does not resolve."""
-    out = _git(["rev-parse", "-q", "--verify", f"{ref}^{{commit}}"], repo_root)
+    """Commit a FULL ref name points at, or "" if that exact ref does not exist.
+
+    `git show-ref --verify` looks up the exact name only (no guessing), so a branch
+    such as refs/heads/refs/tags/prereg-v1 cannot stand in for the real tag.
+    """
+    shown = _git(["show-ref", "--verify", "--hash", ref], repo_root)
+    if shown.returncode != 0 or not shown.stdout.strip():
+        return ""
+    obj = shown.stdout.strip().splitlines()[0]
+    out = _git(["rev-parse", "-q", "--verify", f"{obj}^{{commit}}"], repo_root)  # peels annotated tags
     return out.stdout.strip() if out.returncode == 0 else ""
+
+
+def tag_exists(tag: str, repo_root: Path) -> bool:
+    return bool(_commit_of(_ref(tag), repo_root))
 
 
 def is_ancestor(older: str, newer: str, repo_root: Path) -> bool:

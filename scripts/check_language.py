@@ -31,7 +31,7 @@ FORBIDDEN = [
 ]
 GATED = [
     r"\bstate[-\s]+of[-\s]+the[-\s]+art\b",
-    r"\boutperform(s|ed|ing)?\b",
+    r"\bout-?perform(s|ed|ing)?\b",
     r"\bfirst\s+to\b",
     r"\bfor\s+the\s+first\s+time\b",
     r"\bthe\s+first\b",
@@ -62,7 +62,7 @@ def scan_text(text: str, source: str, ok_claims: set[str]) -> list[str]:
     lines = text.splitlines()
     # LaTeX tricks that would hide a phrase: ties (state~of~the~art) and soft hyphens
     # (out\-performs). Newlines are untouched, so line numbers stay correct.
-    text = text.replace("~", " ").replace("\\-", "")
+    text = text.replace("~", " ").replace("\\ ", " ").replace("\\-", "").replace("{}", "")
 
     def line_no(pos: int) -> int:
         return text.count("\n", 0, pos) + 1

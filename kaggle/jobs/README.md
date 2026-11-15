@@ -20,7 +20,8 @@ changes nothing until you pin a new commit.
 1. `cp -r kaggle/jobs/_template kaggle/jobs/<job_name>`
 2. `kernel-metadata.json`: `id` = `srijeetbanerjee/lenser-<job_name>`, `title` = `lenser-<job_name>`.
    `enable_gpu: true` only if the job needs a GPU.
-3. `job.py`: set `CONFIG`, `SEED`, `DATASET_VERSION`; replace `do_chunk()` / `combine()`.
+3. `job.py`: set `CONFIG`, `SEED`, `DATASET_VERSION` (name + version + SHA-256 from `docs/data_cards.md`;
+   if the data changes and this string does not, old chunks would be reused); replace `do_chunk()` / `combine()`.
 4. `launch.py`: set `JOB_DIR = "kaggle/jobs/<job_name>"`.
 5. Test locally: `.venv/bin/python kaggle/jobs/<job_name>/job.py --out /tmp/<job_name> --allow-dirty`.
 6. Commit and push `job.py`. Put that full commit hash in `launch.py` as `PINNED_COMMIT`, commit and push again.

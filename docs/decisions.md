@@ -71,6 +71,12 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Srijeet's explanation:** _to fill_
 
 ### D-012 | 2026-11-15 | P0 | Fixes from the second P0 audit
-- **Decision:** round 2 (`docs/audits/P0_audit_round2.md`, commit `bf23c0b`) confirmed the round-1 FAILs fixed and found three new defects, all fixed: (1) checkpoint stamps now include a fingerprint of uncommitted edits and the dataset version, so chunks from dirty code are not reused after reverting; (2) the Kaggle launcher passes the token via `GIT_CONFIG_*` environment variables and never prints the clone command, so a failed clone cannot leak it into the run log; (3) the seal resolves tags only as `refs/tags/<name>`, so a same-named branch or ref cannot shadow them. Also: the language check sees through LaTeX `~` and `\-`; doc slips corrected.
+- **Decision:** round 2 (`docs/audits/P0_audit_round2.md`, commit `bf23c0b`) confirmed the round-1 FAILs fixed and found three new defects, all fixed: (1) checkpoint stamps now include a fingerprint of uncommitted edits and the dataset version, so chunks from dirty code are not reused after reverting; (2) the Kaggle launcher passes the token via `GIT_CONFIG_*` environment variables and never prints the clone command, so a failed clone cannot leak it into the run log; (3) the seal addresses tags by their full name `refs/tags/<name>` (after round 3: looked up exactly with `git show-ref --verify`), so a same-named branch or ref cannot shadow them. Also: the language check sees through LaTeX `~` and `\-`; doc slips corrected.
 - **Accepted (documented, not fixed):** see the limitations in D-003 and D-005; the Kaggle paths and time limit stay unverified until the first smoke job.
+- **Srijeet's explanation:** _to fill_
+
+### D-013 | 2026-11-15 | P0 | Low-severity fixes after the round-3 audit
+- **Decision:** round 3 (`docs/audits/P0_audit.md`, commit `aa927e8`) passed with no FAIL rows and listed five low defects. Fixed after that audit, each with a test: exact tag lookup via `git show-ref --verify`; `worktree_fingerprint` handles odd file names and dangling symlinks; language check also catches `out-performs`, `state\ of\ the\ art`, `out{}performs`; stale stamp wording; `DATASET_VERSION` must carry the data checksum (documented in `job.py` and `kaggle/jobs/README.md`).
+- **Not audited yet:** these five small changes were made after round 3. The next phase's audit covers them.
+- **Still accepted:** the language check cannot see through arbitrary LaTeX macros (e.g. `\emph{out}performs`) or comment-split lines; human review of the paper remains necessary.
 - **Srijeet's explanation:** _to fill_

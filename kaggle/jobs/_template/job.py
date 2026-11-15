@@ -29,6 +29,9 @@ from pathlib import Path
 # ---- edit these per job -------------------------------------------------------
 CONFIG = {"job": "template", "n_chunks": 3, "n_per_chunk": 1000}
 SEED = 0
+# DATASET_VERSION goes into every chunk stamp and results file. It must change whenever the
+# input data changes: include the dataset name, version AND its SHA-256 from docs/data_cards.md
+# (e.g. "deeplense-model-II v1 sha256:ab12..."). The stamp cannot see data it is not told about.
 DATASET_VERSION = "none (template demo)"
 # Kaggle ends sessions after a time limit (12 h when last checked; re-check the
 # current limit on Kaggle before the first real job). Stop with margin.

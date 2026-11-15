@@ -215,6 +215,9 @@ def test_passed_claims_parser(tmp_path):
 def test_latex_ties_and_soft_hyphens_do_not_hide_phrases():
     assert len(cl.scan_text("a state~of~the~art result", "t.tex", set())) == 1
     assert len(cl.scan_text("it out\\-performs the rest", "t.tex", set())) == 1
+    assert len(cl.scan_text("it out-performs the rest", "t.tex", set())) == 1
+    assert len(cl.scan_text("it out{}performs the rest", "t.tex", set())) == 1
+    assert len(cl.scan_text("a state\\ of\\ the\\ art result", "t.tex", set())) == 1
 
 
 def test_repo_paper_and_readme_are_clean(monkeypatch):
