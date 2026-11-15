@@ -1,0 +1,201 @@
+{
+  "provenance": {
+    "config": {
+      "base_seed": 20261115,
+      "estimate_for_images": 105000,
+      "name": "timing_v1",
+      "out_root": "data/generated",
+      "overrides": {},
+      "preset": "deeplensesim_model_I",
+      "shard_size": 1000,
+      "splits": {
+        "train": {
+          "n_per_class": 40,
+          "split_id": 0
+        },
+        "val": {
+          "n_per_class": 20,
+          "split_id": 1
+        }
+      }
+    },
+    "config_sha256": "42b80084b93f1a062a8b780b0576a5d23982b42e9f9b16e7975c6b00fd2336e8",
+    "created_utc": "2026-11-15T10:09:25+00:00",
+    "dataset_version": "lenser.sim:deeplensesim_model_I:timing_v1:06d361bc624170f5",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p2_generate.py",
+      "sha256": "8679cf6fa8f2dac0cbe43cad3c1ef5b8f1945bca64c4a3610341531008f3c72d",
+      "tracked": true
+    },
+    "git_commit": "73f716bfef400d7b25c23eebd815bcb704e7064e",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": null,
+      "pyyaml": "6.0.3",
+      "torch": null
+    },
+    "python_version": "3.11.16",
+    "seed": 20261115
+  },
+  "results": {
+    "dtype": "float32",
+    "estimate": {
+      "cpu_hours_single_core": 0.23835274118061567,
+      "n_images": 105000
+    },
+    "files": {
+      "train/axion/images_00000.npy": {
+        "bytes": 3600128,
+        "sha256": "4498616cd50f708e609fea4e9128ebf3ab08d996e964927d9762402fadd15165"
+      },
+      "train/axion/params.jsonl": {
+        "bytes": 18539,
+        "sha256": "8bb37a2d1f4898a4e68f73547985f8996965e87ae29d85ab026ed7c69cea7f38"
+      },
+      "train/cdm/images_00000.npy": {
+        "bytes": 3600128,
+        "sha256": "3f8dd60cad8b4c80ec80b1278cb7766e0f57a74ad7801541c3e760eb17b3fb84"
+      },
+      "train/cdm/params.jsonl": {
+        "bytes": 35721,
+        "sha256": "6b7af6579c2f2ec4969f97e9ea1c4190ee6eef986505d64939cd4c2960edf9aa"
+      },
+      "train/no_sub/images_00000.npy": {
+        "bytes": 3600128,
+        "sha256": "6f9cbfb7daa48e2b936d2aa20655d0223bac624e706eba80d1afea55a0024e56"
+      },
+      "train/no_sub/params.jsonl": {
+        "bytes": 13862,
+        "sha256": "d5684b54119d4ba9b546a94999a89f65087663ac8bd0ac5a5267abfe68fa2149"
+      },
+      "val/axion/images_00000.npy": {
+        "bytes": 1800128,
+        "sha256": "99579e671118119e5368f6dd0f884038b7818528989cef57727b6ef6ca305cad"
+      },
+      "val/axion/params.jsonl": {
+        "bytes": 9260,
+        "sha256": "1245f92c4fdb14c46f5155fd7664757f6dae8c7369a29abee66e78bbf694d56e"
+      },
+      "val/cdm/images_00000.npy": {
+        "bytes": 1800128,
+        "sha256": "fc29bd14901602b8b7ac5368fc5b208828b04f395e899ea834d555c1ba01168d"
+      },
+      "val/cdm/params.jsonl": {
+        "bytes": 17873,
+        "sha256": "8651d89e9b91342214257716c2c35192edfca57776fdf8e843860d9c149f2a55"
+      },
+      "val/no_sub/images_00000.npy": {
+        "bytes": 1800128,
+        "sha256": "e9dbb029a2c4cb410b1d5bb3a9d99e8494d224c14908b897f3cb13ed0ca8cb22"
+      },
+      "val/no_sub/params.jsonl": {
+        "bytes": 6924,
+        "sha256": "e6bcfb8ef484fff24d0c18b67ea6f59622c8b22ddf23dcbdb5e004206cee0cf0"
+      }
+    },
+    "image_hash_digest": "06d361bc624170f56d22863c53e4e966f4714bcc11214584731425448cdcbcb8",
+    "image_shape": [
+      150,
+      150
+    ],
+    "n_images": 180,
+    "pixel_stats": {
+      "train/axion": {
+        "max": 750.0,
+        "mean": 19.489815555555555,
+        "min": 0.0,
+        "n": 40
+      },
+      "train/cdm": {
+        "max": 760.0,
+        "mean": 20.644581111111112,
+        "min": 0.0,
+        "n": 40
+      },
+      "train/no_sub": {
+        "max": 741.0,
+        "mean": 18.01860111111111,
+        "min": 0.0,
+        "n": 40
+      },
+      "val/axion": {
+        "max": 776.0,
+        "mean": 17.319037777777776,
+        "min": 0.0,
+        "n": 20
+      },
+      "val/cdm": {
+        "max": 754.0,
+        "mean": 19.193093333333334,
+        "min": 0.0,
+        "n": 20
+      },
+      "val/no_sub": {
+        "max": 718.0,
+        "mean": 17.45446,
+        "min": 0.0,
+        "n": 20
+      }
+    },
+    "seconds_per_image": 0.008172093983335394,
+    "seconds_total": 1.470976917000371,
+    "settings": {
+      "H0": 70.0,
+      "Ob0": 0.05,
+      "Om0": 0.3,
+      "background_rms": 0.01,
+      "double_poisson": true,
+      "einstein_radius_convention": "deeplensesim",
+      "lens_e1": 0.1,
+      "lens_e2": 0.0,
+      "lens_e_sigma": 0.0,
+      "log10_axion_mass_range": [
+        -24.0,
+        -22.0
+      ],
+      "log10_exp_time_range": [
+        3.0,
+        3.5
+      ],
+      "main_halo_log10_mass_sigma": 0.0,
+      "main_halo_mass": 1000000000000.0,
+      "n_sub": 25,
+      "n_sub_poisson": false,
+      "noise": true,
+      "num_pix": 150,
+      "pix_scale": 0.05,
+      "psf_fwhm": 0.087,
+      "psf_truncation": 3.0,
+      "shear_gamma1": 0.05,
+      "shear_gamma2": 0.0,
+      "shear_sigma": 0.0,
+      "source_amp": 20.0,
+      "source_e1": -0.1,
+      "source_e2": 0.1,
+      "source_knot_amp": 40.0,
+      "source_knot_r_sersic": 0.03,
+      "source_knot_spread": 0.15,
+      "source_knots": 0,
+      "source_n_sersic": 1.0,
+      "source_offset_max": 0.35,
+      "source_r_sersic": 0.25,
+      "sub_m_max": 10000000000.0,
+      "sub_m_min": 1000000.0,
+      "sub_r_max": 2.0,
+      "sub_r_min": 0.25,
+      "sub_slope": -0.9,
+      "supersampling": 1,
+      "vortex_mass": 30000000000.0,
+      "vortex_n": 100,
+      "z_lens": 0.5,
+      "z_source": 1.0
+    },
+    "splits_disjoint_by_content_hash": true
+  },
+  "schema": "lenser.results/v1"
+}
