@@ -1,0 +1,103 @@
+{
+  "provenance": {
+    "config": {
+      "records": {
+        "cosmos_real_galaxy": {
+          "role": "GalSim COSMOS real galaxy dataset (HST ACS F814W postage stamps); preferred U6 source sample",
+          "zenodo_record": "3242143"
+        },
+        "galaxy10_decals": {
+          "role": "Galaxy10 DECaLS (ground-based; the source sample of DeepLense Model IV); comparison only",
+          "zenodo_record": "10845026"
+        }
+      }
+    },
+    "config_sha256": "b1b39ae8afa69af09f80156d60478ccb8f1c4633be37349561af227904a96e70",
+    "created_utc": "2026-11-15T21:11:57+00:00",
+    "dataset_version": "zenodo-metadata",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p3b_source_licences.py",
+      "sha256": "4786e8c89ce34bd0d8be6eb1bd10dd0b68274a0dfb48051b83f6230d4de272cb",
+      "tracked": true
+    },
+    "git_commit": "fa9211eeb539b740142c67a0f547715c12ca80b5",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.3",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "checked_utc": "2026-11-15T21:11:57Z",
+    "records": {
+      "cosmos_real_galaxy": {
+        "creators": [
+          "Mandelbaum, Rachel",
+          "Lackner, Claire",
+          "Leauthaud, Alexie",
+          "Rowe, Barnaby"
+        ],
+        "doi": "10.5281/zenodo.3242143",
+        "files": [
+          {
+            "checksum": "md5:e05cfe60c037c645d61ac70545cc2a99",
+            "key": "COSMOS_25.2_training_sample.tar.gz",
+            "size": 4370425117
+          },
+          {
+            "checksum": "md5:51cedb8930fed747b5df212d51f050e8",
+            "key": "COSMOS_23.5_training_sample_readme.txt",
+            "size": 7902
+          },
+          {
+            "checksum": "md5:b9da57149f21238e4544125dad27933b",
+            "key": "COSMOS_23.5_training_sample.tar.gz",
+            "size": 4420324733
+          },
+          {
+            "checksum": "md5:d5259883cee3d77e15bab3f9b6d3faae",
+            "key": "COSMOS_25.2_training_sample_readme.txt",
+            "size": 7883
+          }
+        ],
+        "license": "cc-by-4.0",
+        "publication_date": "2012-01-01",
+        "role": "GalSim COSMOS real galaxy dataset (HST ACS F814W postage stamps); preferred U6 source sample",
+        "title": "COSMOS real galaxy dataset",
+        "zenodo_record": "3242143"
+      },
+      "galaxy10_decals": {
+        "creators": [
+          "Leung, W. Henry",
+          "Bovy, Jo"
+        ],
+        "doi": "10.5281/zenodo.10845026",
+        "files": [
+          {
+            "checksum": "md5:c6b7b4db82b3a5d63d6a7e3e5249b51c",
+            "key": "Galaxy10_DECals.h5",
+            "size": 2735267419
+          },
+          {
+            "checksum": "md5:a920094d5e470e3705f4691c0d6dff54",
+            "key": "Galaxy10_DECals_NoDuplicated.h5",
+            "size": 2726423918
+          }
+        ],
+        "license": "cc-by-4.0",
+        "publication_date": "2024-07-04",
+        "role": "Galaxy10 DECaLS (ground-based; the source sample of DeepLense Model IV); comparison only",
+        "title": "Galaxy10 DECaLS",
+        "zenodo_record": "10845026"
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
