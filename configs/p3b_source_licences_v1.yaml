@@ -1,0 +1,9 @@
+# Licence check of candidate real-galaxy source datasets for U6 (scripts/p3b_source_licences.py).
+# Never edit after its committed run. Record ids found on zenodo.org on 2026-11-16.
+records:
+  cosmos_real_galaxy:
+    zenodo_record: "3242143"
+    role: "GalSim COSMOS real galaxy dataset (HST ACS F814W postage stamps); preferred U6 source sample"
+  galaxy10_decals:
+    zenodo_record: "10845026"
+    role: "Galaxy10 DECaLS (ground-based; the source sample of DeepLense Model IV); comparison only"
