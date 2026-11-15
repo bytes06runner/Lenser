@@ -26,6 +26,16 @@
 # configs/p1_lit_search_v3.yaml (known_ids) and screened as "method". Results now come from
 # results/p1/lit_search_v3.json (same queries as v1/v2).
 #
+# AMENDMENT 4 2026-11-16 (information-limit centrepiece, D-034/D-035; U3): v4 search
+# (configs/p1_lit_search_v4.yaml = v3 + queries S1-S5 + 8 known_ids) adds the subhalo-sensitivity and
+# Fisher/information-geometry literature. New hits were screened on title and abstract; papers listed below
+# as "related" bear on the information limit (sensitivity functions, detection limits, Fisher analyses,
+# ML sensitivity estimates, PSF requirements). Everything else new stays off-topic and is listed in the
+# evidence page. Results now come from results/p1/lit_search_v4.json.
+# astro-ph/0501324 (gravitational imaging, Koopmans 2005) was screened as related but is NOT listed: its
+# Crossref title ('cold dark matter substructures') differs from the arXiv title ('CDM Substructure'), so it
+# fails verify_bib --online; rule 5 says unverifiable papers are not cited (vegetti2009 covers the method).
+#
 # Non-arXiv sources (ML4PS PDFs, deeplense.org manuscripts, upstream repo) are covered by
 # configs/p1_fulltext_scan.yaml and configs/p1_upstream_scan.yaml.
 
@@ -100,3 +110,22 @@ papers:
   "2007.01434": {category: method, why: "model selection must not use target-domain data (P3 review)"}
   "1512.03385": {category: method, why: "ResNet architecture (P3 review)"}
   "2010.11929": {category: method, why: "Vision Transformer architecture (P3 review)"}
+  "2211.15679": {category: related, why: "CNN estimate of per-lens subhalo sensitivity vs the likelihood sensitivity function, Euclid-like data (v4, information limit)"}
+  "2509.02660": {category: related, why: "sensitivity maps used to predict detectable subhalo counts; hidden low-mass population (v4)"}
+  "2111.08718": {category: related, why: "lowest detectable halo mass vs data quality and lensing configuration; sensitivity maps (v4)"}
+  "2608.18224": {category: related, why: "Fisher information geometry of an unresolved dark-matter population with a differentiable simulator; macro-model and source degeneracies (v4, closest to U3)"}
+  "1210.4562": {category: related, why: "Fisher-matrix detectability of a subhalo with lens and source parameters marginalised (v4, U3 precedent)"}
+  "2209.10566": {category: related, why: "Bayesian-evidence subhalo scan of 54 HST lenses; detectability depends on the lens mass model (v4)"}
+  "2010.07032": {category: related, why: "targeted likelihood-free inference of substructure marginalising lens and source (v4)"}
+  "2009.06639": {category: related, why: "image segmentation network for the subhalo mass function (v4)"}
+  "0910.0760": {category: related, why: "detection of a dark substructure through gravitational imaging (v4, sensitivity background)"}
+  "1811.03627": {category: related, why: "low-mass halo perturbations at z~0.5 with sensitivity calculations (v4)"}
+  "2010.12960": {category: related, why: "neural networks for subhalo detection in strong lenses (v4)"}
+  "2110.04512": {category: related, why: "line-of-sight haloes versus lens subhaloes as perturbers (v4; overview link verified)"}
+  "1512.06507": {category: related, why: "constraints on the identity of dark matter from strong lenses (v4; overview link verified)"}
+  "2510.07382": {category: related, why: "million-solar-mass object detected with gravitational imaging (v4, detection limit context)"}
+  "2605.21212": {category: related, why: "detection of a dark matter subhalo in PJ011646 (v4, detection context)"}
+  "2608.20454": {category: related, why: "on which scales strong lensing constrains low-mass perturbers (v4)"}
+  "2610.02315": {category: related, why: "PSF requirements for subhalo detection (v4; relevant to the PSF rung)"}
+  "1612.05250": {category: related, why: "robust mass estimator for subhalo perturbations (v4)"}
+  "2510.17956": {category: related, why: "detectability of subhalos with steep inner density profiles (v4)"}

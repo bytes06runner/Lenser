@@ -4,7 +4,7 @@ For docs/related_work.md and docs/novelty_check.md:
   - every double-quoted phrase, straight or curly (also across line breaks), is evidence and must
     appear verbatim in the source of THE PAPER IT IS ATTRIBUTED TO: the bib keys cited in
     the same table row (tables) or the same paragraph (prose). Source = that paper's arXiv
-    abstract/title (results/p1/lit_search_v3.json) or its stored full-text snippets
+    abstract/title (results/p1/lit_search_v4.json) or its stored full-text snippets
     (results/p1/fulltext_scan_v2.json, keyed by the same bib key);
   - quotes inside a Markdown blockquote (> ...) must come from the project brief;
   - every quote is under 15 words; every cited bib key exists in paper/refs.bib.
@@ -19,7 +19,7 @@ import pytest
 from conftest import REPO_ROOT
 
 DOCS = ["docs/related_work.md", "docs/novelty_check.md"]
-LIT = REPO_ROOT / "results/p1/lit_search_v3.json"
+LIT = REPO_ROOT / "results/p1/lit_search_v4.json"
 SCAN = REPO_ROOT / "results/p1/fulltext_scan_v2.json"
 BRIEF = REPO_ROOT / "docs/brief/kickoff.md"
 KEY = re.compile(r"`([a-z]+\d{4}[a-z]?)`")

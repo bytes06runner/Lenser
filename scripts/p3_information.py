@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Oracle, linearised-marginalised and refit-marginalised substructure S/N for a registered test split (U3).
+
+For every cdm and axion image of the paired TEST split (same base_seed and split_id as the trained models'
+test set, so image i of class c lines up with the test logits) and for every simulator VARIANT in the config
+(the recipe as coded, and e.g. the subhalo slope from DeepLenseSim's own docstring), it computes:
+
+  snr_oracle        lens and source known exactly (lenser.oracle definition; cross-checked against
+                    results/p3/oracle_snr_v1.json for the as-coded variant)
+  snr_linear        after projecting out small changes of the nuisance parameters (lenser.information)
+  snr_refit         after a non-linear least-squares refit of the nuisance parameters (lenser.information)
+
+Runs in parallel worker processes. Descriptive in P3; the confirmatory use is fixed in the P4 pre-registration.
+
+Usage: python scripts/p3_information.py configs/p3_information_v1.yaml results/p3/information_v1.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+THRESHOLDS = (1.0, 3.0, 5.0)
+
+
+def _nuisance(cfg: dict):
+    return tuple((n["block"], int(n["index"]), n["param"], float(n["step"]), n["kind"]) for n in cfg["nuisance"])
+
+
+def summarise(values: np.ndarray) -> dict:
+    from lenser.oracle import quantiles
+
+    return {"quantiles": quantiles(values),
+            "share_below": {f"{t}": float(np.mean(values < t)) for t in THRESHOLDS}}
+
+
+def run_variant(cfg: dict, settings_dict: dict, workers: int) -> dict:
+    from lenser.oracle import SUBSTRUCTURE_CLASSES
+
+    n = int(cfg["n_per_class"])
+    jobs = [(label, i) for label in SUBSTRUCTURE_CLASSES for i in range(n)]
+    from lenser import information as I
+
+    init_args = (settings_dict, int(cfg["base_seed"]), int(cfg["split_id"]), _nuisance(cfg), float(cfg["rcond"]),
+                 int(cfg["refit_max_nfev"]))
+    with ProcessPoolExecutor(max_workers=workers, initializer=I.batch_init, initargs=init_args) as ex:
+        rows = list(ex.map(I.batch_one, jobs, chunksize=max(1, min(50, len(jobs) // (4 * workers) or 1))))
+    out = {}
+    for k, label in enumerate(SUBSTRUCTURE_CLASSES):
+        r = rows[k * n:(k + 1) * n]
+        arr = {key: np.array([x[key] for x in r], dtype=np.float64) for key in r[0]}
+        ratio = np.divide(arr["snr_refit"], arr["snr_linear"], out=np.full(n, np.nan), where=arr["snr_linear"] > 0)
+        out[label] = {
+            "n": n,
+            "per_image": {k2: arr[k2].tolist() for k2 in ("snr_oracle", "snr_linear", "snr_refit",
+                                                          "fraction_absorbed_linear", "condition_number")},
+            "summary": {k2: summarise(arr[k2]) for k2 in ("snr_oracle", "snr_linear", "snr_refit")},
+            "fraction_absorbed_linear_quantiles": summarise(arr["fraction_absorbed_linear"])["quantiles"],
+            "refit_over_linear_quantiles": summarise(ratio[np.isfinite(ratio)])["quantiles"],
+            "condition_number_max": float(arr["condition_number"].max()),
+            "effective_rank_min": int(arr["effective_rank"].min()),
+            "refit_status_counts": {str(int(s)): int(np.sum(arr["refit_status"] == s))
+                                    for s in np.unique(arr["refit_status"])},
+        }
+    return out
+
+
+def cross_check_oracle(variant_out: dict, oracle_path: Path) -> dict:
+    """Max relative difference between this run's oracle S/N and the committed oracle results (same images)."""
+    from lenser.results_io import read_results
+
+    ref = read_results(oracle_path)["results"]["classes"]
+    diffs = {}
+    for label, v in variant_out.items():
+        a = np.asarray(v["per_image"]["snr_oracle"])
+        b = np.asarray(ref[label]["snr"][: len(a)])
+        diffs[label] = float(np.max(np.abs(a - b) / np.maximum(np.abs(b), 1e-12)))
+    return diffs
+
+
+def main(argv: list[str] | None = None) -> int:
+    from lenser import provenance
+    from lenser.registry import check_config_against_registry, load_registry
+    from lenser.results_io import write_results
+    from lenser.sim.deeplense_like import PRESETS, SimSettings
+
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("config")
+    ap.add_argument("out")
+    ap.add_argument("--allow-dirty", action="store_true")
+    args = ap.parse_args(argv)
+    if Path(args.out).exists():
+        raise SystemExit(f"{args.out} exists; results files are never overwritten")
+    cfg = yaml.safe_load(Path(args.config).read_text())
+    check_config_against_registry({"name": cfg["name"], "base_seed": cfg["base_seed"],
+                                   "splits": {cfg["split"]: {"split_id": cfg["split_id"]}}}, load_registry())
+    results, t0 = {"pairs_with": cfg["pairs_with"], "variants": {}}, time.time()
+    for name, overrides in cfg["variants"].items():
+        merged = {**(cfg.get("overrides") or {}), **(overrides or {})}
+        settings = SimSettings.from_dict(merged, base=PRESETS[cfg["preset"]])
+        v = run_variant(cfg, settings.to_dict(), int(cfg["workers"]))
+        results["variants"][name] = {"overrides": merged, "classes": v}
+        print(f"variant {name}: done ({time.time() - t0:.0f} s)", flush=True)
+    if cfg.get("cross_check_oracle"):
+        cc = cfg["cross_check_oracle"]
+        results["oracle_cross_check_max_rel_diff"] = cross_check_oracle(
+            results["variants"][cc["variant"]]["classes"], Path(cc["path"]))
+    results["seconds"] = time.time() - t0
+    prov = provenance.collect(seed=int(cfg["base_seed"]), config=cfg,
+                              dataset_version=f"lenser.sim:{cfg['preset']}:{cfg['pairs_with']}",
+                              entry_point=__file__, packages=(*provenance.DEFAULT_PACKAGES, "astropy", "scipy"))
+    write_results(args.out, results=results, provenance=prov, allow_dirty=args.allow_dirty)
+    print(f"p3_information: wrote {args.out} in {results['seconds']:.0f} s; "
+          f"oracle cross-check {results.get('oracle_cross_check_max_rel_diff')}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -287,12 +287,20 @@ class DeepLenseLikeSimulator:
 
     # --- one image ---------------------------------------------------------------------
 
-    def simulate(self, label: str, seed: np.random.SeedSequence) -> tuple[np.ndarray, dict]:
-        """Return (image as float32 counts, the drawn parameters)."""
-        from lenstronomy.ImSim.image_model import ImageModel
-        from lenstronomy.LensModel.lens_model import LensModel
-        from lenstronomy.LightModel.light_model import LightModel
+    @dataclass(frozen=True)
+    class Parts:
+        """Everything that defines one noise-free image (used by simulate, and by lenser.information
+        to differentiate the image with respect to explicit lens and source parameters)."""
 
+        lens_list: list
+        lens_kw: list
+        src_list: list
+        src_kw: list
+        exp_time: float
+        params: dict
+
+    def draw(self, label: str, seed: np.random.SeedSequence) -> "DeepLenseLikeSimulator.Parts":
+        """Draw all ingredients of one image from its seed (no rendering, no noise)."""
         if label not in CLASSES:
             raise ValueError(f"label must be one of {CLASSES}, got {label!r}")
         s = self.s
@@ -306,14 +314,34 @@ class DeepLenseLikeSimulator:
             extra = self._axion(sub_rng)
         else:
             extra = ([], [], {})
-        lens_list = lens_list + extra[0]
-        lens_kw = lens_kw + extra[1]
         params.update(extra[2])
         params.update(src_par)
+        params.update({"label": label, "exp_time": exp_time,
+                       "seed_entropy": int(seed.entropy), "seed_spawn_key": list(seed.spawn_key)})
+        return self.Parts(lens_list + extra[0], lens_kw + extra[1], src_list, src_kw, float(exp_time), params)
+
+    def render_flux(self, lens_list: list, lens_kw: list, src_list: list, src_kw: list) -> np.ndarray:
+        """Noise-free image in flux units (per unit exposure time) for explicit lens and source parameters."""
+        from lenstronomy.ImSim.image_model import ImageModel
+        from lenstronomy.LensModel.lens_model import LensModel
+        from lenstronomy.LightModel.light_model import LightModel
+
         model = ImageModel(self._data, self._psf, lens_model_class=LensModel(lens_list),
                            source_model_class=LightModel(src_list),
-                           kwargs_numerics={"supersampling_factor": s.supersampling, "supersampling_convolution": False})
-        flux = model.image(lens_kw, src_kw)
+                           kwargs_numerics={"supersampling_factor": self.s.supersampling,
+                                            "supersampling_convolution": False})
+        return model.image(lens_kw, src_kw)
+
+    def render(self, lens_list: list, lens_kw: list, src_list: list, src_kw: list, exp_time: float) -> np.ndarray:
+        """Noise-free image in counts (float64) for explicit lens and source parameters."""
+        return exp_time * np.asarray(self.render_flux(lens_list, lens_kw, src_list, src_kw), dtype=np.float64)
+
+    def simulate(self, label: str, seed: np.random.SeedSequence) -> tuple[np.ndarray, dict]:
+        """Return (image as float32 counts, the drawn parameters)."""
+        s = self.s
+        parts = self.draw(label, seed)
+        exp_time = parts.exp_time
+        flux = self.render_flux(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw)
         if s.noise:
             rng = component_rng(seed, "noise")
             shape = flux.shape
@@ -324,6 +352,4 @@ class DeepLenseLikeSimulator:
                 counts = rng.poisson(np.clip(counts, 0.0, None)).astype(np.float64)
         else:
             counts = exp_time * flux
-        params.update({"label": label, "exp_time": exp_time,
-                       "seed_entropy": int(seed.entropy), "seed_spawn_key": list(seed.spawn_key)})
-        return counts.astype(np.float32), params
+        return counts.astype(np.float32), dict(parts.params)

@@ -2,7 +2,7 @@
 """Build the P1 evidence page from committed results (hard rule 1).
 
 Inputs (all committed):
-  results/p1/lit_search_v3.json   scripts/lit_search.py (configs/p1_lit_search_v3.yaml)
+  results/p1/lit_search_v4.json   scripts/lit_search.py (configs/p1_lit_search_v4.yaml)
   results/p1/fulltext_scan_v2.json scripts/fulltext_scan.py (configs/p1_fulltext_scan_v2.yaml)
   results/p1/upstream_scan.json   scripts/upstream_scan.py
   configs/p1_screening.yaml       human screening decisions
@@ -25,7 +25,7 @@ import yaml
 
 from lenser.results_io import read_results
 
-LIT = Path("results/p1/lit_search_v3.json")
+LIT = Path("results/p1/lit_search_v4.json")
 SCAN = Path("results/p1/fulltext_scan_v2.json")
 UPSTREAM = Path("results/p1/upstream_scan.json")
 SCREENING = Path("configs/p1_screening.yaml")
@@ -76,7 +76,7 @@ def render(lit: dict, scan: dict, upstream: dict, screening: dict) -> str:
     w("")
     w(f"- Queries run: **{L['n_queries']}**; papers fetched directly by ID: **{len(L['known_ids'])}**; "
       f"unique papers seen: **{L['n_unique_papers']}**.")
-    w("- Query strings are in `configs/p1_lit_search_v3.yaml`. `total` is the hit count arXiv reported; "
+    w("- Query strings are in `configs/p1_lit_search_v4.yaml`. `total` is the hit count arXiv reported; "
       "`returned` is how many were retrieved (capped by `max_results`).")
     w("")
     w("| Query | total | returned |")

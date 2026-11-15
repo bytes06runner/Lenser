@@ -4,14 +4,14 @@
 
 | Source | Results file | Commit | Data |
 |---|---|---|---|
-| arXiv search | `results/p1/lit_search_v3.json` | `218b312675` | arXiv API, queried 2026-11-15 UTC |
+| arXiv search | `results/p1/lit_search_v4.json` | `3bf68e4338` | arXiv API, queried 2026-11-15 UTC |
 | full-text scan | `results/p1/fulltext_scan_v2.json` | `9d7b788484` | PDFs listed in config; per-file SHA-256 recorded in results |
 | upstream scan | `results/p1/upstream_scan.json` | `cbe0154102` | https://github.com/ML4SCI/DeepLense@0f17e80b4e8e5a720aeeea563573881ccd70adb0 |
 
 ## 1. arXiv search
 
-- Queries run: **30**; papers fetched directly by ID: **43**; unique papers seen: **179**.
-- Query strings are in `configs/p1_lit_search_v3.yaml`. `total` is the hit count arXiv reported; `returned` is how many were retrieved (capped by `max_results`).
+- Queries run: **35**; papers fetched directly by ID: **51**; unique papers seen: **250**.
+- Query strings are in `configs/p1_lit_search_v4.yaml`. `total` is the hit count arXiv reported; `returned` is how many were retrieved (capped by `max_results`).
 
 | Query | total | returned |
 |---|---|---|
@@ -45,16 +45,21 @@
 | `R3_lensing_realistic_sources_nn` | 1 | 1 |
 | `A1_astro_robustness_shift` | 3 | 3 |
 | `A2_astro_calibration_classifier` | 4 | 4 |
+| `S1_lensing_sensitivity_function` | 5 | 5 |
+| `S2_subhalo_lensing_detectability` | 264 | 50 |
+| `S3_subhalo_lensing_fisher` | 10 | 10 |
+| `S4_gravitational_imaging_sensitivity` | 13 | 13 |
+| `S5_lowmass_halo_detection_limit` | 3 | 3 |
 
 ## 2. Screening
 
 | Category | Papers |
 |---|---|
 | closest | 6 |
-| related | 31 |
+| related | 50 |
 | foundation | 2 |
 | method | 27 |
-| off-topic on title screen | 113 |
+| off-topic on title screen | 165 |
 
 ### closest
 
@@ -71,19 +76,31 @@
 
 | arXiv | First author | Date | Title | Why |
 |---|---|---|---|---|
+| [0910.0760](https://arxiv.org/abs/0910.0760) | Vegetti | 2009-10-05 | Detection of a Dark Substructure through Gravitational Imaging | detection of a dark substructure through gravitational imaging (v4, sensitivity background) |
+| [1210.4562](https://arxiv.org/abs/1210.4562) | Hezaveh | 2012-10-16 | Dark Matter Substructure Detection Using Spatially Resolved Spectroscopy of Lensed Dusty Galaxies | Fisher-matrix detectability of a subhalo with lens and source parameters marginalised (v4, U3 precedent) |
+| [1512.06507](https://arxiv.org/abs/1512.06507) | Li | 2015-12-21 | Constraints on the identity of the dark matter from strong gravitational lenses | constraints on the identity of dark matter from strong lenses (v4; overview link verified) |
+| [1612.05250](https://arxiv.org/abs/1612.05250) | Minor | 2016-12-15 | A robust mass estimator for dark matter subhalo perturbations in strong gravitational lenses | robust mass estimator for subhalo perturbations (v4) |
 | [1708.08843](https://arxiv.org/abs/1708.08843) | Levasseur | 2017-08-29 | Uncertainties in Parameters Estimated with Neural Networks: Application to Strong Gravitational Lensing | uncertainties of lens-parameter networks via variational BNNs; early calibrated-uncertainty reference (audit) |
+| [1811.03627](https://arxiv.org/abs/1811.03627) | Ritondale | 2018-11-08 | Low-mass halo perturbations in strong gravitational lenses at redshift z$\sim$0.5 are consistent with CDM | low-mass halo perturbations at z~0.5 with sensitivity calculations (v4) |
 | [1905.07424](https://arxiv.org/abs/1905.07424) | Walmsley | 2019-05-17 | Galaxy Zoo: Probabilistic Morphology through Bayesian CNNs and Active Learning | calibrated Bayesian CNN posteriors for galaxy morphology (amendment) |
 | [1909.02005](https://arxiv.org/abs/1909.02005) | Brehmer | 2019-09-04 | Mining for Dark Matter Substructure: Inferring subhalo population properties from strong lenses with machine learning | subhalo population inference with calibrated likelihood ratios |
 | [1910.00015](https://arxiv.org/abs/1910.00015) | Rivero | 2019-09-30 | Direct Detection of Dark Matter Substructure in Strong Lens Images with Convolutional Neural Networks | CNN direct detection of substructure in strong-lens images |
 | [2005.05353](https://arxiv.org/abs/2005.05353) | Varma | 2020-05-11 | Dark Matter Subhalos, Strong Lensing and Machine Learning | CNN subhalo detection in strong lenses |
 | [2008.11577](https://arxiv.org/abs/2008.11577) | Vattis | 2020-08-26 | Deep learning the astrometric signature of dark matter substructure | deep learning astrometric signature of substructure (different observable) |
+| [2009.06639](https://arxiv.org/abs/2009.06639) | Ostdiek | 2020-09-14 | Extracting the Subhalo Mass Function from Strong Lens Images with Image Segmentation | image segmentation network for the subhalo mass function (v4) |
+| [2010.07032](https://arxiv.org/abs/2010.07032) | Coogan | 2020-10-14 | Targeted Likelihood-Free Inference of Dark Matter Substructure in Strongly-Lensed Galaxies | targeted likelihood-free inference of substructure marginalising lens and source (v4) |
 | [2010.07314](https://arxiv.org/abs/2010.07314) | Vernardos | 2020-10-14 | Quantifying the structure of strong gravitational lens potentials with uncertainty-aware deep neural networks | uncertainty-aware networks for lens potential perturbations with real galaxy sources |
+| [2010.12960](https://arxiv.org/abs/2010.12960) | Lin | 2020-10-24 | Hunting for Dark Matter Subhalos in Strong Gravitational Lensing with Neural Networks | neural networks for subhalo detection in strong lenses (v4) |
+| [2110.04512](https://arxiv.org/abs/2110.04512) | He | 2021-10-09 | Galaxy-galaxy strong lens perturbations: line-of-sight haloes versus lens subhaloes | line-of-sight haloes versus lens subhaloes as perturbers (v4; overview link verified) |
+| [2111.08718](https://arxiv.org/abs/2111.08718) | Despali | 2021-11-16 | Detecting low-mass haloes with strong gravitational lensing I: the effect of data quality and lensing configuration | lowest detectable halo mass vs data quality and lensing configuration; sensitivity maps (v4) |
 | [2112.14299](https://arxiv.org/abs/2112.14299) | Ćiprijanović | 2021-12-28 | DeepAdversaries: Examining the Robustness of Deep Learning Models for Galaxy Morphology Classification | robustness of galaxy-morphology CNNs to observational perturbations |
 | [2203.00690](https://arxiv.org/abs/2203.00690) | Wagner-Carena | 2022-03-01 | From Images to Dark Matter: End-To-End Inference of Substructure From Hundreds of Strong Gravitational Lenses | end-to-end SHMF inference with HST effects and real COSMOS sources; checks shifts in population |
 | [2205.09126](https://arxiv.org/abs/2205.09126) | Montel | 2022-05-18 | Estimating the warm dark matter mass from strong lensing images with truncated marginal neural ratio estimation | warm dark matter mass from lensing images with NRE |
 | [2209.09918](https://arxiv.org/abs/2209.09918) | Coogan | 2022-09-20 | One never walks alone: the effect of the perturber population on subhalo measurements in strong gravitational lenses | perturber (line-of-sight) population effect on subhalo measurements |
+| [2209.10566](https://arxiv.org/abs/2209.10566) | Nightingale | 2022-09-21 | Scanning For Dark Matter Subhalos in Hubble Space Telescope Imaging of 54 Strong Lenses | Bayesian-evidence subhalo scan of 54 HST lenses; detectability depends on the lens mass model (v4) |
 | [2210.01813](https://arxiv.org/abs/2210.01813) | Huertas-Company | 2022-10-04 | The DAWES review 10: The impact of deep learning for the analysis of galaxy surveys | review of deep learning for galaxy surveys |
 | [2211.00677](https://arxiv.org/abs/2211.00677) | Ćiprijanović | 2022-11-01 | Semi-Supervised Domain Adaptation for Cross-Survey Galaxy Morphology Classification and Anomaly Detection | semi-supervised domain adaptation for cross-survey galaxy morphology |
+| [2211.15679](https://arxiv.org/abs/2211.15679) | O'Riordan | 2022-11-28 | Sensitivity of strong lensing observations to dark matter substructure: a case study with Euclid | CNN estimate of per-lens subhalo sensitivity vs the likelihood sensitivity function, Euclid-like data (v4, information limit) |
 | [2212.00044](https://arxiv.org/abs/2212.00044) | Legin | 2022-11-30 | A Framework for Obtaining Accurate Posteriors of Strong Gravitational Lensing Parameters with Flexible Priors and Implicit Likelihoods using Density Estimation | accurate posteriors for lensing macro-parameters with density estimation (amendment) |
 | [2308.09739](https://arxiv.org/abs/2308.09739) | Zhang | 2023-08-18 | Subhalo effective density slope measurements from HST strong lensing data with neural likelihood-ratio estimation | subhalo density slopes from real HST lenses with neural likelihood-ratio estimation (audit) |
 | [2310.10714](https://arxiv.org/abs/2310.10714) | O'Riordan | 2023-10-16 | Angular complexity in strong lens substructure detection | lens multipoles cause false-positive substructure detections: a lens-model shift (audit) |
@@ -96,11 +113,18 @@
 | [2501.08524](https://arxiv.org/abs/2501.08524) | Poh | 2025-01-15 | Deep inference of simulated strong lenses in ground-based surveys | NPE vs BNN posterior reliability for lens parameters in DES-like data (amendment) |
 | [2501.17362](https://arxiv.org/abs/2501.17362) | Gannon | 2025-01-29 | Dark Matter Substructure: A Lensing Perspective | review of dark-matter substructure from lensing |
 | [2503.15328](https://arxiv.org/abs/2503.15328) | Collaboration | 2025-03-19 | Euclid Quick Data Release (Q1). The Strong Lensing Discovery Engine E -- Ensemble classification of strong gravitational lenses: lessons for Data Release 1 | Euclid Q1 lens-finder ensemble with score calibration |
+| [2509.02660](https://arxiv.org/abs/2509.02660) | O'Riordan | 2025-09-02 | Detecting the hidden population of low-mass haloes in strong lenses | sensitivity maps used to predict detectable subhalo counts; hidden low-mass population (v4) |
+| [2510.07382](https://arxiv.org/abs/2510.07382) | Powell | 2025-10-08 | A million-solar-mass object detected at cosmological distance using gravitational imaging | million-solar-mass object detected with gravitational imaging (v4, detection limit context) |
 | [2510.09748](https://arxiv.org/abs/2510.09748) | Ntampaka | 2025-10-10 | The Importance of Being Adaptable: An Exploration of the Power and Limitations of Domain Adaptation for Simulation-Based Inference with Galaxy Clusters | power and limits of domain adaptation for SBI (galaxy clusters) |
+| [2510.17956](https://arxiv.org/abs/2510.17956) | Kollmann | 2025-10-20 | Using Strong Lensing to Detect Subhalos with Steep Inner Density Profiles | detectability of subhalos with steep inner density profiles (v4) |
 | [2511.17732](https://arxiv.org/abs/2511.17732) | Dhanasingham | 2025-11-21 | Neural posterior estimation of the line-of-sight and subhalo populations in galaxy-scale strong lensing systems | NPE of line-of-sight and subhalo populations |
 | [2604.07438](https://arxiv.org/abs/2604.07438) | Filipp | 2026-04-08 | LSST Strong Lensing Systems Dark Matter Sensitivity Analysis with Neural Ratio Estimators | LSST NRE forecast incl. line-of-sight halos; calibration of NRE |
+| [2605.21212](https://arxiv.org/abs/2605.21212) | Amvrosiadis | 2026-05-20 | Detection of a dark matter subhalo in the strongly lensed system PJ011646 | detection of a dark matter subhalo in PJ011646 (v4, detection context) |
 | [2607.02663](https://arxiv.org/abs/2607.02663) | Campbell | 2026-07-02 | Polar coordinate transformations for machine learning based dark matter subhalo detection in strong gravitational lenses | subhalo mass inference with prediction uncertainty, several noise levels |
+| [2608.18224](https://arxiv.org/abs/2608.18224) | Adam | 2026-08-18 | Mapping the Information Geometry of an Unresolved Dark Matter Population using a Differentiable Strong Lensing Simulator | Fisher information geometry of an unresolved dark-matter population with a differentiable simulator; macro-model and source degeneracies (v4, closest to U3) |
+| [2608.20454](https://arxiv.org/abs/2608.20454) | Tajalli | 2026-08-20 | On what scales does strong lensing robustly constrain the mass profile of low-mass perturbers? | on which scales strong lensing constrains low-mass perturbers (v4) |
 | [2608.23534](https://arxiv.org/abs/2608.23534) | Jarugula | 2026-08-24 | Strong Lensing Cosmology with Population-level Calibrated Neural Ratio Estimation | population-level calibrated NRE; post hoc coverage calibration (cosmology, not substructure) |
+| [2610.02315](https://arxiv.org/abs/2610.02315) | Vassilakis | 2026-10-01 | Point spread function requirements for dark matter subhalo detection with the Habitable Worlds Observatory | PSF requirements for subhalo detection (v4; relevant to the PSF rung) |
 | [2611.10228](https://arxiv.org/abs/2611.10228) | Dai | 2026-11-06 | FAIR Universe Weak Lensing ML Uncertainty Challenge: Dataset and Cosmological Inference Competition | NeurIPS 2025 weak-lensing ML uncertainty challenge with simulator imperfections and systematics (amendment) |
 
 ### foundation
@@ -144,34 +168,64 @@
 
 ### Off-topic on title screen (challenge any of these)
 
+- [0711.4587](https://arxiv.org/abs/0711.4587) The survival of dark matter halos in the cluster Cl0024+16
+- [0802.1163](https://arxiv.org/abs/0802.1163) Dark matter millilensing and VSOP-2
 - [0805.0201](https://arxiv.org/abs/0805.0201) Bayesian Strong Gravitational-Lens Modeling on Adaptive Grids: Objective Detection of Mass Substructure in Galaxies
+- [0806.3096](https://arxiv.org/abs/0806.3096) CMB Beam Systematics: Impact on Lensing Parameter Estimation
+- [0905.4075](https://arxiv.org/abs/0905.4075) Gravitational lensing as a probe of cold dark matter subhalos
+- [0905.4738](https://arxiv.org/abs/0905.4738) Strong Lensing by Subhalos in the Dwarf-Galaxy Mass Range II: Detection Probabilities
 - [0908.3201](https://arxiv.org/abs/0908.3201) The relationship between substructure in 2D X-ray surface brightness images and weak lensing mass maps of galaxy clusters: A simulation study
+- [0909.4403](https://arxiv.org/abs/0909.4403) Constraints on the inner density profile of dark-matter haloes from weak gravitational lensing
 - [1003.4740](https://arxiv.org/abs/1003.4740) Halo model description of the non-linear dark matter power spectrum at $k \gg 1$ Mpc$^{-1}$
+- [1007.4228](https://arxiv.org/abs/1007.4228) Astrometric Microlensing by Local Dark Matter Subhalos
 - [1104.2596](https://arxiv.org/abs/1104.2596) Optimizing weak lensing mass estimates for cluster profile uncertainty
 - [1210.3689](https://arxiv.org/abs/1210.3689) Joint Analysis of Cluster Observations: II. Chandra/XMM-Newton X-ray and Weak Lensing Scaling Relations for a Sample of 50 Rich Clusters of Galaxies
+- [1304.2399](https://arxiv.org/abs/1304.2399) Subaru Weak-Lensing Survey of Dark Matter Subhalos in the Coma Cluster : Subhalo Mass Function and Statistical Properties
 - [1309.5707](https://arxiv.org/abs/1309.5707) Dark Energy and Dark Matter in a Superfluid Universe
 - [1311.5560](https://arxiv.org/abs/1311.5560) Scaling relations and mass bias in hydrodynamical f(R) gravity simulations of galaxy clusters
+- [1402.1496](https://arxiv.org/abs/1402.1496) Detection of substructure with adaptive optics integral field spectroscopy of the gravitational lens B1422+231
 - [1402.3267](https://arxiv.org/abs/1402.3267) The 400d Galaxy Cluster Survey weak lensing programme: III: Evidence for consistent WL and X-ray masses at $z\approx 0.5$
+- [1403.2720](https://arxiv.org/abs/1403.2720) Measuring the power spectrum of dark matter substructure using strong gravitational lensing
 - [1404.6660](https://arxiv.org/abs/1404.6660) Detecting chiral gravity with the pure pseudospectrum reconstruction of the cosmic microwave background polarized anisotropies
+- [1406.1170](https://arxiv.org/abs/1406.1170) On the density profile of dark matter substructure in gravitational lens galaxies
+- [1407.5350](https://arxiv.org/abs/1407.5350) Weak gravitational lensing as a probe of physical properties of substructures in dark matter halos
 - [1410.8769](https://arxiv.org/abs/1410.8769) CFHTLenS: Weak lensing calibrated scaling relations for low mass clusters of galaxies
 - [1502.01024](https://arxiv.org/abs/1502.01024) Weak lensing calibration of mass bias in the REFLEX+BCS X-ray galaxy cluster catalogue
+- [1506.01724](https://arxiv.org/abs/1506.01724) A Dark Census: Statistically Detecting the Satellite Populations of Distant Galaxies
 - [1508.00662](https://arxiv.org/abs/1508.00662) Trans-Dimensional Bayesian Inference for Gravitational Lens Substructures
+- [1601.01388](https://arxiv.org/abs/1601.01388) Detection of lensing substructure using ALMA observations of the dusty galaxy SDP.81
 - [1603.04696](https://arxiv.org/abs/1603.04696) Weak lensing study of 16 DAFT/FADA clusters: substructures and filaments
+- [1604.01314](https://arxiv.org/abs/1604.01314) On the faint-end of the high-$z$ galaxy luminosity function
+- [1608.06938](https://arxiv.org/abs/1608.06938) The impact of baryonic physics on the subhalo mass function and implications for gravitational lensing
+- [1609.01718](https://arxiv.org/abs/1609.01718) Shaken and Stirred: The Milky Way's Dark Substructures
 - [1611.03866](https://arxiv.org/abs/1611.03866) Cluster Mass Calibration at High Redshift: HST Weak Lensing Analysis of 13 Distant Galaxy Clusters from the South Pole Telescope Sunyaev-Zel'dovich Survey
+- [1612.06227](https://arxiv.org/abs/1612.06227) Projection effects in the strong lensing study of subhaloes
+- [1706.06111](https://arxiv.org/abs/1706.06111) Probing the small-scale structure in strongly lensed systems via transdimensional inference
+- [1706.07106](https://arxiv.org/abs/1706.07106) The new semianalytic code GalICS 2.0 - Reproducing the galaxy stellar mass function and the Tully-Fisher relation simultaneously
+- [1707.04590](https://arxiv.org/abs/1707.04590) On the Power Spectrum of Dark Matter Substructure in Strong Gravitational Lenses
+- [1708.01400](https://arxiv.org/abs/1708.01400) Resolution of the apparent discrepancy between the number of massive subhaloes in Abell 2744 and ΛCDM
 - [1708.06393](https://arxiv.org/abs/1708.06393) A citizen-science approach to muon events in imaging atmospheric Cherenkov telescope data: the Muon Hunter
+- [1709.00729](https://arxiv.org/abs/1709.00729) Probing cold dark matter subhalos with simulated ALMA observations of macrolensed sub-mm galaxies
+- [1710.11148](https://arxiv.org/abs/1710.11148) Through a Smoother Lens: An expected absence of LCDM substructure detections from hydrodynamic and dark matter only simulations
 - [1711.05748](https://arxiv.org/abs/1711.05748) Phenomenological consequences of superfluid dark matter with baryon-phonon coupling
 - [1802.08907](https://arxiv.org/abs/1802.08907) Muon Hunter: a Zooniverse project
 - [1806.11117](https://arxiv.org/abs/1806.11117) Physical Bayesian modelling of the non-linear matter distribution: new insights into the Nearby Universe
 - [1807.04649](https://arxiv.org/abs/1807.04649) Parametrizing modified gravities with vector degrees of freedom: anisotropic growth and lensing
+- [1808.03501](https://arxiv.org/abs/1808.03501) Quantifying the power spectrum of small-scale structure in semi-analytic galaxies
 - [1809.00840](https://arxiv.org/abs/1809.00840) Strong lensing with superfluid dark matter
+- [1809.07079](https://arxiv.org/abs/1809.07079) Anomalies in Time Delays of Lensed Gravitational Waves and Dark Matter Substructures
 - [1901.03694](https://arxiv.org/abs/1901.03694) Dark Disk Substructure and Superfluid Dark Matter
+- [1907.06649](https://arxiv.org/abs/1907.06649) The lensing properties of subhaloes in massive elliptical galaxies in sterile neutrino cosmologies
 - [1907.07681](https://arxiv.org/abs/1907.07681) Chasing Accreted Structures within Gaia DR2 using Deep Learning
 - [1908.06983](https://arxiv.org/abs/1908.06983) Warm dark matter chills out: constraints on the halo mass function and the free-streaming length of dark matter with 8 quadruple-image strong gravitational lenses
 - [1910.06617](https://arxiv.org/abs/1910.06617) Differentiable probabilistic programming for strong gravitational lensing
+- [2003.02264](https://arxiv.org/abs/2003.02264) The Power of Halometry
 - [2004.01188](https://arxiv.org/abs/2004.01188) Vortices and waves in light dark matter
 - [2005.05432](https://arxiv.org/abs/2005.05432) Target-Independent Domain Adaptation for WBC Classification using Generative Latent Search
+- [2009.06663](https://arxiv.org/abs/2009.06663) Image segmentation for analyzing galaxy-galaxy strong lensing systems
 - [2011.08271](https://arxiv.org/abs/2011.08271) Probabilistic Mapping of Dark Matter by Neural Score Matching
 - [2011.10574](https://arxiv.org/abs/2011.10574) S2D2: Small-scale Significant substructure DBSCAN Detection I. NESTs detection in 2D star-forming regions
+- [2011.10627](https://arxiv.org/abs/2011.10627) An unexpected high concentration for the dark substructure in the gravitational lens SDSSJ0946+1006
 - [2101.11735](https://arxiv.org/abs/2101.11735) Wave Dark Matter
 - [2103.14039](https://arxiv.org/abs/2103.14039) Machine Learning the 6th Dimension: Stellar Radial Velocities from 5D Phase-Space Correlations
 - [2105.03367](https://arxiv.org/abs/2105.03367) CMB Mode Coupling with Isotropic Polarization Rotation
@@ -179,17 +233,22 @@
 - [2110.01620](https://arxiv.org/abs/2110.01620) Inferring dark matter substructure with astrometric lensing beyond the power spectrum
 - [2201.05561](https://arxiv.org/abs/2201.05561) Probabilistic Mass Mapping with Neural Score Estimation
 - [2201.07282](https://arxiv.org/abs/2201.07282) Galactic Mass-to-Light Ratios With Superfluid Dark Matter
+- [2204.10415](https://arxiv.org/abs/2204.10415) Testing Velocity-Field Lensing on IllustrisTNG Galaxies
 - [2207.01630](https://arxiv.org/abs/2207.01630) Generalised model-independent characterisation of strong gravitational lenses VIII. automated multi-band feature detection to constrain local lens properties
 - [2207.05763](https://arxiv.org/abs/2207.05763) Using wavelets to capture deviations from smoothness in galaxy-scale strong lenses
 - [2210.04143](https://arxiv.org/abs/2210.04143) Strong Gravitational Lensing Parameter Estimation with Vision Transformer
 - [2210.09169](https://arxiv.org/abs/2210.09169) Modeling lens potentials with continuous neural fields in galaxy-scale strong lenses
+- [2211.09355](https://arxiv.org/abs/2211.09355) PKS1413+135: OH and HI at z = 0.247 with MeerKAT
 - [2212.04521](https://arxiv.org/abs/2212.04521) A simulation-based inference pipeline for cosmic shear with the Kilo-Degree Survey
 - [2303.08560](https://arxiv.org/abs/2303.08560) Superfluid dark matter in tension with weak gravitational lensing data
+- [2303.14786](https://arxiv.org/abs/2303.14786) Detecting Low-Mass Perturbers in Cluster Lenses using Curved Arc Bases
+- [2304.06064](https://arxiv.org/abs/2304.06064) Flashlights: Properties of Highly Magnified Images Near Cluster Critical Curves in the Presence of Dark Matter Subhalos
 - [2305.15027](https://arxiv.org/abs/2305.15027) A Rigorous Link between Deep Ensembles and (Variational) Bayesian Methods
 - [2307.01090](https://arxiv.org/abs/2307.01090) Streamlined Lensed Quasar Identification in Multiband Images via Ensemble Networks
 - [2307.14456](https://arxiv.org/abs/2307.14456) AutoSourceID-Classifier. Star-Galaxy Classification using a Convolutional Neural Network with Spatial Information
 - [2308.12330](https://arxiv.org/abs/2308.12330) Astrometric Weak Lensing with Gaia DR3 and Future Catalogs: Searches for Dark Matter Substructure
 - [2309.11810](https://arxiv.org/abs/2309.11810) Extragalactic Test of General Relativity from Strong Gravitational Lensing by using Artificial Neural Networks
+- [2310.09910](https://arxiv.org/abs/2310.09910) Till the core collapses: the evolution and properties of self-interacting dark matter subhalos
 - [2312.08934](https://arxiv.org/abs/2312.08934) Accurate field-level weak lensing inference for precision cosmology
 - [2402.00107](https://arxiv.org/abs/2402.00107) Microlensing signatures of extended dark objects using machine learning
 - [2403.01368](https://arxiv.org/abs/2403.01368) Improving Convolutional Neural Networks for Cosmological Fields with Random Permutation
@@ -197,6 +256,7 @@
 - [2404.17124](https://arxiv.org/abs/2404.17124) Joint Semi-Analytic Multipole Priors from Galaxy Isophotes and Constraints from Lensed Arcs
 - [2407.17292](https://arxiv.org/abs/2407.17292) Population-level Dark Energy Constraints from Strong Gravitational Lensing using Simulation-Based Inference
 - [2407.18909](https://arxiv.org/abs/2407.18909) Hybrid summary statistics: neural weak lensing inference beyond the power spectrum
+- [2408.11090](https://arxiv.org/abs/2408.11090) High detection significance of the dark substructure in gravitational lens SDSSJ0946+1006 by image pixel supersampling
 - [2408.17322](https://arxiv.org/abs/2408.17322) Investigating Neuron Ablation in Attention Heads: The Case for Peak Activation Centering
 - [2409.05809](https://arxiv.org/abs/2409.05809) OmniLens: Towards Universal Lens Aberration Correction via LensLib-to-Specific Domain Adaptation
 - [2409.07528](https://arxiv.org/abs/2409.07528) Euclid preparation. LXVII. Deep learning true galaxy morphologies for weak lensing shear bias calibration
@@ -206,12 +266,14 @@
 - [2501.15679](https://arxiv.org/abs/2501.15679) Discovering Strong Gravitational Lenses in the Dark Energy Survey with Interactive Machine Learning and Crowd-sourced Inspection with Space Warps
 - [2502.04823](https://arxiv.org/abs/2502.04823) Radio emission from a massive node of the cosmic web. A discovery powered by machine learning
 - [2503.07277](https://arxiv.org/abs/2503.07277) Emulating the Non-Linear Matter Power-Spectrum in Mixed Axion Dark Matter Models
+- [2504.05616](https://arxiv.org/abs/2504.05616) A Redshift Survey of the Coma Cluster (A1656): Understanding the Nature of Subhalos in the Weak-lensing Map
 - [2506.03390](https://arxiv.org/abs/2506.03390) The Roman View of Strong Gravitational Lenses
 - [2506.13439](https://arxiv.org/abs/2506.13439) Dark Energy Survey Year 3 results: $w$CDM cosmology from simulation-based inference with persistent homology on the sphere
 - [2508.08705](https://arxiv.org/abs/2508.08705) Adaptive Confidence-Wise Loss for Improved Lens Structure Segmentation in AS-OCT
 - [2508.19311](https://arxiv.org/abs/2508.19311) Identification of Strongly Lensed Gravitational Wave Events Using Squeeze-and-Excitation Multilayer Perceptron Data-efficient Image Transformer
 - [2509.00226](https://arxiv.org/abs/2509.00226) GraViT: Transfer Learning with Vision Transformers and MLP-Mixer for Strong Gravitational Lens Discovery
 - [2509.05187](https://arxiv.org/abs/2509.05187) Efficient evaluation of the dark-matter two-loop power spectrum in the EFT of LSS
+- [2510.01491](https://arxiv.org/abs/2510.01491) Strong-lensing Perturber Signatures in Self-interacting Dark Matter Simulations
 - [2510.16574](https://arxiv.org/abs/2510.16574) The Manticore-Local Cluster Catalogue: A Posterior Map of Massive Structures in the Nearby Universe
 - [2511.04681](https://arxiv.org/abs/2511.04681) Dark Energy Survey Year 3 results: Simulation-based $w$CDM inference from weak lensing and galaxy clustering maps with deep learning: Analysis design
 - [2511.07186](https://arxiv.org/abs/2511.07186) Identification and characterization of distorted gravitational waves by lensing using deep learning
@@ -223,22 +285,27 @@
 - [2512.10344](https://arxiv.org/abs/2512.10344) Improved Identification of Strongly Lensed Gravitational Waves with Host Galaxy Locations
 - [2512.23691](https://arxiv.org/abs/2512.23691) Galaxy Zoo Evo: 1 million human-annotated images of galaxies
 - [2601.14235](https://arxiv.org/abs/2601.14235) Opportunities in AI/ML for the Rubin LSST Dark Energy Science Collaboration
+- [2601.16260](https://arxiv.org/abs/2601.16260) A shot in the dark: searching for dark substructures in the RX J0437+00 galaxy cluster
 - [2602.00169](https://arxiv.org/abs/2602.00169) Towards Agentic Intelligence for Materials Science
 - [2602.09230](https://arxiv.org/abs/2602.09230) Modeling Redshift Uncertainties in Roman Weak Lensing Cosmology
 - [2602.12019](https://arxiv.org/abs/2602.12019) Is cosmic birefringence due to dark energy or dark matter? Simulation-based inference
+- [2603.04267](https://arxiv.org/abs/2603.04267) Wave-Optics Imprints of Dark Matter Subhalos on Strongly Lensed Gravitational Waves
 - [2603.22006](https://arxiv.org/abs/2603.22006) A plug-and-play approach with fast uncertainty quantification for weak lensing mass mapping
 - [2604.03691](https://arxiv.org/abs/2604.03691) LensAgent: A Self Evolving Agent for Autonomous Physical Inference of Sub-galactic Structure
 - [2604.12787](https://arxiv.org/abs/2604.12787) Dark matter heating of Planet 9, and its observational implications
 - [2604.21977](https://arxiv.org/abs/2604.21977) Euclid Quick Data Release (Q1). AstroVink: A vision transformer approach to find strong gravitational lens systems
 - [2604.26072](https://arxiv.org/abs/2604.26072) Cosmic-web Environmental Impacts on the Halo Substructure Boosts to Dark Matter Annihilation Signals
+- [2604.27461](https://arxiv.org/abs/2604.27461) Indication of gamma-Ray Quasi-periodicity in GB6 J1037+5711 from Multi-technique Timing Analysis
 - [2605.00105](https://arxiv.org/abs/2605.00105) Deep Learning galaxy cluster's structural parameters from Weak Lensing observations
 - [2605.07720](https://arxiv.org/abs/2605.07720) TopoFisher: Learning Topological Summary Statistics by Maximizing Fisher Information
 - [2605.13219](https://arxiv.org/abs/2605.13219) Comparative analysis of missing data imputation methods for CSST survey: Impact on photometric redshift estimation performance
 - [2605.14930](https://arxiv.org/abs/2605.14930) Identifying group galaxies merging with massive clusters using machine learning
+- [2605.24174](https://arxiv.org/abs/2605.24174) The Sensitivity of Substructure Lensing to SIDM Core-collapse Model Variation
 - [2605.29510](https://arxiv.org/abs/2605.29510) Time-Domain Deep Learning for Pairwise Identification of Strongly Lensed Gravitational-Wave Candidates
 - [2606.11309](https://arxiv.org/abs/2606.11309) Dark Energy Survey Year 3 results: optimized $w$CDM simulation-based inference with weak lensing map-level hybrid statistics
 - [2606.18329](https://arxiv.org/abs/2606.18329) Projecting the ultimate pulsar timing sensitivity to dark matter substructure in a stochastic gravitational wave background
 - [2606.20845](https://arxiv.org/abs/2606.20845) LEGGOS I: The JWST LEGGOS Survey -- LEnsing and Galaxy Growth: Observing Substructures -- Unpacks the Nature of Clumpy Star Formation and Quenching in Gravitationally Lensed Galaxies beyond Cosmic Noon
+- [2606.21519](https://arxiv.org/abs/2606.21519) Wave-optics imprints of dark matter subhalos on strongly lensed gravitational waves. II. Saddle images and detectability
 - [2607.03885](https://arxiv.org/abs/2607.03885) Identifying lensed gravitational waves with physics-informed posterior learning
 - [2607.09867](https://arxiv.org/abs/2607.09867) Neural Posterior Estimation for Inferring Weak Lensing Shear
 - [2607.17500](https://arxiv.org/abs/2607.17500) Simultaneous inference of isotropic and anisotropic polarization rotation angles for next-generation cosmic microwave background experiments
@@ -247,14 +314,23 @@
 - [2608.02505](https://arxiv.org/abs/2608.02505) Abduction Without a Body? Representational Grounding and the Abduction Loop for Scientific Hypothesis Generation
 - [2609.07851](https://arxiv.org/abs/2609.07851) LEGGOS: Direct abundances of N, O, Ne, S, and Ar in five lensed galaxies at Cosmic Noon
 - [2609.21699](https://arxiv.org/abs/2609.21699) Lens Modeling and Cosmological Inference from an Impure Sample of Galaxy-Galaxy Strong Lenses
+- [2609.23428](https://arxiv.org/abs/2609.23428) Impact on time delays due to milli-lensing by subhalos on lensed gravitational waves
 - [2610.17857](https://arxiv.org/abs/2610.17857) Mapping Dark Matter in Merging Clusters with Weak Lensing for CSST: Morphology and Filament Recovery
 - [2610.27009](https://arxiv.org/abs/2610.27009) Gamma-ray Bursts as Cosmological Probes Calibrated with Strongly Lensed Quasars and Neural Networks
+- [2610.31881](https://arxiv.org/abs/2610.31881) Semi-Analytic Predictions for Strong-Lensing Perturbers in Cold and Self-Interacting Dark Matter
 - [2611.04419](https://arxiv.org/abs/2611.04419) Stress-Testing Small-Scale Cosmological Inference With Empirical Galaxy--Halo Connection Models
+- [astro-ph/0007354](https://arxiv.org/abs/astro-ph/0007354) Gravitational Lens Statistics for Generalized NFW Profiles: Parameter Degeneracy and Implications for Self-Interacting Cold Dark Matter
+- [astro-ph/0108224](https://arxiv.org/abs/astro-ph/0108224) Compound gravitational lensing as a probe of dark matter substructure within galaxy halos
 - [astro-ph/0110248](https://arxiv.org/abs/astro-ph/0110248) Turbulence, turbulent mixing, and gravitational structure formation in the early Universe
 - [astro-ph/0401138](https://arxiv.org/abs/astro-ph/0401138) Improved Cosmological Constraints from Gravitational Lens Statistics
+- [astro-ph/0501324](https://arxiv.org/abs/astro-ph/0501324) Gravitational Imaging of CDM Substructure
 - [astro-ph/0509598](https://arxiv.org/abs/astro-ph/0509598) The effect of low mass substructures on the Cusp lensing relation
 - [astro-ph/0510641](https://arxiv.org/abs/astro-ph/0510641) COSMOGRAIL: the COSmological MOnitoring of GRAvItational Lenses II. SDSS J0924+0219: the redshift of the lensing galaxy, the quasar spectral variability and the Einstein rings
+- [astro-ph/0703226](https://arxiv.org/abs/astro-ph/0703226) A search for the third lensed image in JVAS B1030+074
+- [astro-ph/9507005](https://arxiv.org/abs/astro-ph/9507005) Velocity correlation tensor and substructure's statistics around density peaks
 - [astro-ph/9611012](https://arxiv.org/abs/astro-ph/9611012) Weak Lensing Detection in CMB Maps
+- [astro-ph/9702078](https://arxiv.org/abs/astro-ph/9702078) Caustics, Critical Curves and Cross Sections for Gravitational Lensing by Disk Galaxies
+- [astro-ph/9709229](https://arxiv.org/abs/astro-ph/9709229) On Arcs and Omega
 - [astro-ph/9903085](https://arxiv.org/abs/astro-ph/9903085) On-Line Selection and Quasi-On-Line Analysis of Data using the Pixel Lensing Technique
 - [physics/0407133](https://arxiv.org/abs/physics/0407133) The Dynamical Velocity Superposition Effect in the Quantum-Foam In-Flow Theory of Gravity
 

@@ -1,0 +1,37 @@
+# Information limit (U3) for the P3 simulator TEST split: oracle, linearised and refit-marginalised S/N.
+# Never edit after its committed run. Same preset, base_seed and split_id as configs/p3_baselines_sim_v1.yaml
+# (test split): image i of class c lines up with the test logits. Registered as a pairing with
+# p3_baselines_sim_v1/test. Descriptive in P3 (D-037); the confirmatory use is fixed in the P4 pre-registration.
+# Variants: the recipe as coded, and the subhalo slope from DeepLenseSim's own docstring (P2 finding H3),
+# rendered from the SAME seeds (paired lenses; only the subhalo masses differ).
+name: p3_information_v1
+preset: deeplensesim_model_I
+overrides: {}
+base_seed: 20261116
+split: test
+split_id: 2
+n_per_class: 5000
+pairs_with: p3_baselines_sim_v1/test
+variants:
+  as_coded: {}
+  docstring_slope: {sub_slope: -1.9}
+# nuisance parameters marginalised (smooth Sersic source: an upper bound for real-galaxy sources, D-037)
+nuisance:
+  - {block: lens, index: 0, param: theta_E, step: 0.001, kind: rel}
+  - {block: lens, index: 0, param: e1, step: 0.001, kind: abs}
+  - {block: lens, index: 0, param: e2, step: 0.001, kind: abs}
+  - {block: lens, index: 0, param: center_x, step: 0.001, kind: abs}
+  - {block: lens, index: 0, param: center_y, step: 0.001, kind: abs}
+  - {block: lens, index: 1, param: gamma1, step: 0.001, kind: abs}
+  - {block: lens, index: 1, param: gamma2, step: 0.001, kind: abs}
+  - {block: source, index: 0, param: amp, step: 0.001, kind: rel}
+  - {block: source, index: 0, param: R_sersic, step: 0.001, kind: rel}
+  - {block: source, index: 0, param: n_sersic, step: 0.001, kind: rel}
+  - {block: source, index: 0, param: e1, step: 0.001, kind: abs}
+  - {block: source, index: 0, param: e2, step: 0.001, kind: abs}
+  - {block: source, index: 0, param: center_x, step: 0.001, kind: abs}
+  - {block: source, index: 0, param: center_y, step: 0.001, kind: abs}
+rcond: 1.0e-8
+refit_max_nfev: 100
+workers: 8
+cross_check_oracle: {variant: as_coded, path: results/p3/oracle_snr_v1.json}
