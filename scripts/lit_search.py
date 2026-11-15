@@ -14,7 +14,7 @@ Searches are dated: arXiv changes daily, so the file records when it was run.
 The script waits 3 s between requests, as the arXiv API terms ask.
 
 Usage:
-  python scripts/lit_search.py configs/p1_lit_search.yaml results/p1/lit_search.json
+  python scripts/lit_search.py configs/p1_lit_search_v2.yaml results/p1/lit_search_v2.json
   python scripts/lit_search.py CONFIG OUT --allow-dirty     # trial run, cannot reach docs
 """
 
@@ -57,12 +57,15 @@ def _text(el, tag: str) -> str:
 def parse_feed(xml: str) -> tuple[int, list[dict]]:
     """Total hit count and paper records from an arXiv Atom feed."""
     root = ET.fromstring(xml)
-    total = int(_text(root, f"{OPENSEARCH}totalResults") or 0)
+    total_text = _text(root, f"{OPENSEARCH}totalResults")
+    if not total_text:
+        raise ValueError("arXiv response has no totalResults (not a search feed?)")
+    total = int(total_text)
     papers = []
     for entry in root.findall(f"{ATOM}entry"):
         raw_id = _text(entry, f"{ATOM}id")
         if "api/errors" in raw_id:
-            continue
+            raise ValueError(f"arXiv API error: {_text(entry, f'{ATOM}summary')}")
         arxiv_id = re.sub(r"v\d+$", "", raw_id.rsplit("/abs/", 1)[-1])
         primary = entry.find(f"{ARXIV}primary_category")
         papers.append(

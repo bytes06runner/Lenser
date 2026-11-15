@@ -1,0 +1,62 @@
+# P1 full-text keyword scan, version 2 (scripts/fulltext_scan.py). Never edit after the committed run.
+# v2 = v1 with (a) keys renamed to the paper/refs.bib keys of the same arXiv IDs (audit D3),
+# (b) run with the fixed line-break-hyphen handling in fulltext_scan.py, and
+# (c) the four audit-found papers added.
+# Sources: (a) closest-threat arXiv papers found by configs/p1_lit_search.yaml,
+#          (b) DeepLense group papers listed on deeplense.org/research that are not on arXiv
+#              (NeurIPS ML4PS workshop PDFs and group-hosted manuscripts).
+max_snippets: 3
+
+patterns:
+  calibration: '\bcalibrat\w*'
+  ece: 'expected calibration error|\bECE\b'
+  reliability_diagram: 'reliability (diagram|curve|plot)'
+  temperature_scaling: 'temperature scaling|temperature-scal\w*'
+  abstention: '\babstain\w*|\babstention|reject option|selective (classification|prediction)|risk[- ]coverage'
+  ood: 'out[- ]of[- ]distribution|\bOOD\b'
+  shift: '(distribution|distributional|domain|dataset|covariate) shift'
+  overconfidence: 'over-?confiden\w*|miscalibrat\w*'
+  nll_brier: 'negative log[- ]likelihood|\bbrier\b'
+  ensemble: 'deep ensemble\w*'
+  psf: '\bPSF\b|point spread function'
+  line_of_sight: 'line[- ]of[- ]sight|interloper\w*'
+  uncertainty: 'uncertaint\w*'
+
+sources:
+  # --- required / DeepLense line on arXiv ----------------------------------------
+  - {key: alexander2019, arxiv: "1909.07346"}
+  - {key: alexander2020, arxiv: "2008.12731"}
+  - {key: alexander2021, arxiv: "2112.12121"}
+  - {key: wagnercarena2022, arxiv: "2203.00690"}
+  - {key: tsang2024, arxiv: "2401.16624"}
+  - {key: filipp2024, arxiv: "2411.05905"}
+  # --- closest threats from the arXiv search ---------------------------------------
+  - {key: agarwal2024, arxiv: "2411.03334"}
+  - {key: prasha2025, arxiv: "2512.06642"}
+  - {key: campbell2026, arxiv: "2607.02663"}
+  - {key: filipp2026, arxiv: "2604.07438"}
+  - {key: swierc2023, arxiv: "2311.17238"}
+  - {key: swierc2024, arxiv: "2410.16347"}
+  - {key: parul2024, arxiv: "2410.01203"}
+  - {key: vernardos2020, arxiv: "2010.07314"}
+  - {key: varma2020, arxiv: "2005.05353"}
+  - {key: rivero2019, arxiv: "1910.00015"}
+  - {key: coogan2022, arxiv: "2209.09918"}
+  - {key: hughes2024, arxiv: "2403.04349"}
+  - {key: dhanasingham2025, arxiv: "2511.17732"}
+  - {key: jarugula2026, arxiv: "2608.23534"}
+  - {key: ntampaka2025, arxiv: "2510.09748"}
+  # --- found by the independent P1 audit -------------------------------------------
+  - {key: levasseur2017, arxiv: "1708.08843"}
+  - {key: fagin2024, arxiv: "2403.13881"}
+  - {key: zhang2023, arxiv: "2308.09739"}
+  - {key: oriordan2023, arxiv: "2310.10714"}
+  # --- DeepLense group papers not on arXiv (from deeplense.org/research) ----------------
+  - {key: ml4ps2023_188_equivariant, url: "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_188.pdf"}
+  - {key: ml4ps2023_207_ssl, url: "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_207.pdf"}
+  - {key: ml4ps2023_214_lensformer, url: "https://ml4physicalsciences.github.io/2023/files/NeurIPS_ML4PS_2023_214.pdf"}
+  - {key: ml4ps2024_78_lenspinn, url: "https://ml4physicalsciences.github.io/2024/files/NeurIPS_ML4PS_2024_78.pdf"}
+  - {key: ml4ps2025_340_lensjepa, url: "https://ml4physicalsciences.github.io/2025/files/NeurIPS_ML4PS_2025_340.pdf"}
+  - {key: dl2026_vela, url: "https://deeplense.org/papers/2026_ml4ps_vela-stationary-latent-targets.pdf"}
+  - {key: dl2026_polar_prior, url: "https://deeplense.org/papers/2026_polar-coordinate-prior_strong-lens-representations.pdf"}
+  - {key: dl2026_lens_lejepa, url: "https://deeplense.org/papers/54_Lens_LeJEPA_Learning_the_Ri%20(1).pdf"}

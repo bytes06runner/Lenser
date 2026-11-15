@@ -5,7 +5,9 @@
 #
 # Categories:
 #   closest     overlaps at least one element of our angle (substructure/DeepLense task,
-#               calibration or uncertainty, distribution shift, or fixes) -> read in full
+#               calibration or uncertainty, distribution shift, or fixes) -> abstract plus the
+#               calibration / shift / limitations passages read (stored full-text snippets);
+#               all six were also read in full by the independent P1 audit
 #   related     lensing ML on shift, robustness, uncertainty or line-of-sight halos
 #   foundation  DeepLense founding work and required background
 #   method      general ML calibration / selective prediction / shift references
@@ -14,6 +16,11 @@
 # off-topic list was re-read in full; four papers were moved to "related" after reading
 # their abstracts (2611.10228, 2501.08524, 2212.00044, 1905.07424). 2611.04419 and
 # 2604.03691 were read and kept off-topic (galaxy-halo clustering; LLM lens-modelling agent).
+#
+# AMENDMENT 2 2026-11-15 (after the P1 audit): four papers the audit found were added to
+# configs/p1_lit_search_v2.yaml (known_ids) and screened here as "related":
+# 1708.08843, 2403.13881, 2308.09739, 2310.10714. Search results now come from
+# results/p1/lit_search_v2.json (same queries as v1).
 #
 # Non-arXiv sources (ML4PS PDFs, deeplense.org manuscripts, upstream repo) are covered by
 # configs/p1_fulltext_scan.yaml and configs/p1_upstream_scan.yaml.
@@ -54,6 +61,10 @@ papers:
   "2501.08524": {category: related, why: "NPE vs BNN posterior reliability for lens parameters in DES-like data (amendment)"}
   "2212.00044": {category: related, why: "accurate posteriors for lensing macro-parameters with density estimation (amendment)"}
   "1905.07424": {category: related, why: "calibrated Bayesian CNN posteriors for galaxy morphology (amendment)"}
+  "1708.08843": {category: related, why: "uncertainties of lens-parameter networks via variational BNNs; early calibrated-uncertainty reference (audit)"}
+  "2403.13881": {category: related, why: "CNN substructure power spectrum applied to 23 real SLACS lenses (audit)"}
+  "2308.09739": {category: related, why: "subhalo density slopes from real HST lenses with neural likelihood-ratio estimation (audit)"}
+  "2310.10714": {category: related, why: "lens multipoles cause false-positive substructure detections: a lens-model shift (audit)"}
   # --- foundation -------------------------------------------------------------------
   "1909.07346": {category: foundation, why: "DeepLense founding paper: CNN classification of substructure types"}
   "2008.12731": {category: foundation, why: "unsupervised DeepLense"}

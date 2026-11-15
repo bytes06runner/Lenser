@@ -54,6 +54,16 @@ def test_run_dedupes_and_reports_missing_known_ids():
     assert out["missing_known_ids"] == ["9999.99999"]
 
 
+def test_parse_feed_raises_on_api_error_and_non_feed():
+    err = ('<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">'
+           "<opensearch:totalResults>1</opensearch:totalResults><entry><id>http://arxiv.org/api/errors#bad</id>"
+           "<summary>malformed query</summary></entry></feed>")
+    with pytest.raises(ValueError, match="malformed query"):
+        ls.parse_feed(err)
+    with pytest.raises(ValueError, match="totalResults"):
+        ls.parse_feed('<feed xmlns="http://www.w3.org/2005/Atom"></feed>')
+
+
 # ---------------- fulltext_scan ----------------
 
 def test_scan_counts_and_snippets():
@@ -62,6 +72,12 @@ def test_scan_counts_and_snippets():
     assert res["ece"]["count"] == 3 and len(res["ece"]["snippets"]) == 2
     assert res["abst"]["count"] == 1
     assert res["none"] == {"count": 0, "snippets": []}
+
+
+def test_scan_handles_line_break_hyphens_both_ways():
+    text = "is calibra- tion fine on out-of- distribution data and risk- coverage curves"
+    res = fs.scan(text, {"cal": r"\bcalibrat\w*", "ood": r"out-of-distribution", "rc": r"risk-coverage"}, 1)
+    assert res["cal"]["count"] == 1 and res["ood"]["count"] == 1 and res["rc"]["count"] == 1
 
 
 def test_pdf_url():
@@ -153,7 +169,7 @@ def test_render_rejects_unknown_screening_ids_and_categories():
         rp.render(lit, scan, up, {"papers": {"2001.00001": {"category": "maybe", "why": ""}}})
 
 
-@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search.json").exists(), reason="P1 results not committed yet")
+@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search_v2.json").exists(), reason="P1 results not committed yet")
 def test_committed_evidence_page_is_up_to_date(monkeypatch):
     monkeypatch.chdir(REPO_ROOT)
     assert rp.main(["--check"]) == 0
@@ -178,7 +194,7 @@ def test_make_bib_keys_and_fields():
     assert r"T \& one" in text and "doi = {10.1/x}" in text and "note = {ApJ 1}" in text
 
 
-@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search.json").exists(), reason="P1 results not committed yet")
+@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search_v2.json").exists(), reason="P1 results not committed yet")
 def test_committed_bib_is_up_to_date(monkeypatch):
     monkeypatch.chdir(REPO_ROOT)
     assert mb.main(["--check"]) == 0

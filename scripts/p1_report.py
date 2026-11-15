@@ -2,8 +2,8 @@
 """Build the P1 evidence page from committed results (hard rule 1).
 
 Inputs (all committed):
-  results/p1/lit_search.json      scripts/lit_search.py
-  results/p1/fulltext_scan.json   scripts/fulltext_scan.py
+  results/p1/lit_search_v2.json   scripts/lit_search.py (configs/p1_lit_search_v2.yaml)
+  results/p1/fulltext_scan_v2.json scripts/fulltext_scan.py (configs/p1_fulltext_scan_v2.yaml)
   results/p1/upstream_scan.json   scripts/upstream_scan.py
   configs/p1_screening.yaml       human screening decisions
 Outputs:
@@ -25,8 +25,8 @@ import yaml
 
 from lenser.results_io import read_results
 
-LIT = Path("results/p1/lit_search.json")
-SCAN = Path("results/p1/fulltext_scan.json")
+LIT = Path("results/p1/lit_search_v2.json")
+SCAN = Path("results/p1/fulltext_scan_v2.json")
 UPSTREAM = Path("results/p1/upstream_scan.json")
 SCREENING = Path("configs/p1_screening.yaml")
 OUT = Path("docs/generated/P1_evidence.md")
@@ -76,7 +76,7 @@ def render(lit: dict, scan: dict, upstream: dict, screening: dict) -> str:
     w("")
     w(f"- Queries run: **{L['n_queries']}**; papers fetched directly by ID: **{len(L['known_ids'])}**; "
       f"unique papers seen: **{L['n_unique_papers']}**.")
-    w("- Query strings are in `configs/p1_lit_search.yaml`. `total` is the hit count arXiv reported; "
+    w("- Query strings are in `configs/p1_lit_search_v2.yaml`. `total` is the hit count arXiv reported; "
       "`returned` is how many were retrieved (capped by `max_results`).")
     w("")
     w("| Query | total | returned |")
@@ -115,7 +115,7 @@ def render(lit: dict, scan: dict, upstream: dict, screening: dict) -> str:
     w("")
     pats = list(S["patterns"])
     w("Counts of case-insensitive matches of each pattern in the extracted PDF text "
-      "(patterns in `configs/p1_fulltext_scan.yaml`). Zero means the words were not found; "
+      "(patterns in `configs/p1_fulltext_scan_v2.yaml`; each count is the higher of two readings of line-break hyphens). Zero means the words were not found; "
       "it is not proof the topic is absent (figures, tables and equations may not extract).")
     w("")
     w("| Paper | pages | " + " | ".join(pats) + " |")
@@ -124,7 +124,7 @@ def render(lit: dict, scan: dict, upstream: dict, screening: dict) -> str:
         cells = [str(p["matches"][k]["count"]) for k in pats]
         w(f"| `{key}` | {p['n_pages']} | " + " | ".join(cells) + " |")
     w("")
-    w("Snippets for every non-zero count are stored in `results/p1/fulltext_scan.json`.")
+    w("Snippets for every non-zero count are stored in `results/p1/fulltext_scan_v2.json`.")
     w("")
 
     w("## 4. Upstream DeepLense repository scan")

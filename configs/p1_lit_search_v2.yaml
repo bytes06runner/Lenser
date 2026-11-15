@@ -1,0 +1,113 @@
+# P1 literature search, version 2 (scripts/lit_search.py). Never edit after the committed run.
+# v2 = v1 (configs/p1_lit_search.yaml, results/p1/lit_search.json) with identical queries,
+# plus four papers the P1 audit found (docs/audits/P1_audit.md) added to known_ids.
+#
+# Query groups:
+#   N*  novelty threats: lensing substructure + calibration / uncertainty / shift / abstention
+#   D*  DeepLense-specific work
+#   R*  robustness / misspecification of lensing ML and simulation-based inference
+#   A*  robustness of ML in astronomy more broadly
+max_results: 50
+
+queries:
+  # --- novelty threats -------------------------------------------------------
+  - id: N1_substructure_calibration
+    q: 'abs:substructure AND abs:lensing AND abs:calibration'
+  - id: N2_substructure_uncertainty_classif
+    q: 'abs:substructure AND abs:lensing AND abs:uncertainty AND (abs:classification OR abs:classifier)'
+  - id: N3_substructure_distribution_shift
+    q: 'abs:substructure AND abs:lensing AND (abs:"distribution shift" OR abs:"distributional shift" OR abs:"domain shift" OR abs:"dataset shift")'
+  - id: N4_substructure_ood
+    q: 'abs:substructure AND abs:lensing AND (abs:"out-of-distribution" OR abs:"out of distribution")'
+  - id: N5_substructure_robustness
+    q: 'abs:substructure AND abs:lensing AND (abs:robustness OR abs:robust) AND abs:neural'
+  - id: N6_lensing_abstention
+    q: 'abs:lensing AND (abs:abstention OR abs:"selective prediction" OR abs:"selective classification" OR abs:"reject option" OR abs:"risk-coverage")'
+  - id: N7_strong_lensing_calibration_nn
+    q: 'abs:"strong lensing" AND abs:calibration AND (abs:"neural network" OR abs:"deep learning")'
+  - id: N8_lensing_overconfident
+    q: 'abs:lensing AND (abs:overconfident OR abs:overconfidence OR abs:miscalibrated OR abs:"expected calibration error")'
+  - id: N9_subhalo_misspecification
+    q: '(abs:subhalo OR abs:substructure) AND (abs:misspecification OR abs:misspecified)'
+  - id: N10_strong_lensing_substructure_deep
+    q: 'abs:"strong lensing" AND abs:substructure AND (abs:"deep learning" OR abs:convolutional OR abs:"neural network")'
+  - id: N11_lensing_temperature_scaling
+    q: 'abs:lensing AND (abs:"temperature scaling" OR abs:"deep ensemble" OR abs:"deep ensembles")'
+  - id: N12_dm_lensing_uq_neural
+    q: 'abs:"dark matter" AND abs:lensing AND abs:"uncertainty quantification" AND (abs:neural OR abs:"deep learning")'
+  - id: N13_substructure_detection_realistic
+    q: 'ti:substructure AND ti:detection AND abs:realistic'
+  # --- DeepLense ---------------------------------------------------------------
+  - id: D1_deeplense
+    q: 'abs:DeepLense'
+  - id: D2_dm_morphology_classification
+    q: 'abs:"dark matter" AND abs:lensing AND abs:substructure AND (abs:classification OR abs:classify)'
+  - id: D3_axion_lensing_ml
+    q: 'abs:axion AND abs:lensing AND (abs:"neural network" OR abs:"deep learning" OR abs:"machine learning")'
+  - id: D4_vortex_superfluid_lensing
+    q: 'abs:lensing AND (abs:vortices OR abs:superfluid) AND abs:"dark matter"'
+  - id: D5_lensing_domain_adaptation
+    q: 'abs:lensing AND abs:"domain adaptation"'
+  - id: D6_vit_lensing_dm
+    q: 'abs:lensing AND (abs:"vision transformer" OR abs:"vision transformers")'
+  - id: D7_equivariant_lensing_dm
+    q: 'abs:lensing AND abs:"dark matter" AND abs:equivariant'
+  - id: D8_ssl_lensing_dm
+    q: 'abs:lensing AND abs:substructure AND (abs:"self-supervised" OR abs:"unsupervised")'
+  - id: D9_physics_informed_lensing_dm
+    q: 'abs:lensing AND abs:"dark matter" AND abs:"physics-informed"'
+  - id: D11_lensing_dm_morphology
+    q: 'abs:lensing AND abs:"dark matter morphology"'
+  - id: D12_lensing_subhalo_cnn_classification
+    q: 'abs:lensing AND (abs:subhalo OR abs:subhalos) AND (abs:CNN OR abs:"convolutional neural network") AND (abs:classification OR abs:classify OR abs:detect)'
+  - id: D10_lensing_anomaly_substructure
+    q: 'abs:lensing AND abs:"anomaly detection" AND (abs:substructure OR abs:"dark matter")'
+  # --- robustness of lensing ML / SBI --------------------------------------------
+  - id: R1_lensing_sbi_shift
+    q: 'abs:lensing AND (abs:"neural ratio" OR abs:"posterior estimation" OR abs:"simulation-based inference") AND (abs:shift OR abs:robustness OR abs:misspecification)'
+  - id: R2_line_of_sight_neural
+    q: 'abs:"line-of-sight" AND (abs:subhalo OR abs:substructure) AND (abs:neural OR abs:"deep learning" OR abs:"machine learning")'
+  - id: R3_lensing_realistic_sources_nn
+    q: 'abs:lensing AND abs:substructure AND (abs:"real galaxy" OR abs:"realistic source" OR abs:"galaxy morphology") AND abs:neural'
+  # --- robustness of ML in astronomy -----------------------------------------------
+  - id: A1_astro_robustness_shift
+    q: '(abs:galaxy OR abs:astronomical) AND abs:"deep learning" AND (abs:"distribution shift" OR abs:"domain shift") AND (abs:robustness OR abs:calibration)'
+  - id: A2_astro_calibration_classifier
+    q: 'cat:astro-ph* AND abs:"calibration" AND abs:"neural network" AND abs:classifier AND (abs:"reliability" OR abs:"expected calibration error")'
+
+# Papers fetched directly by ID (existence + metadata). Candidate IDs; each is checked
+# against its returned title before use in docs (verify_bib + manual reading).
+known_ids:
+  # required by the project brief
+  - "1909.07346"   # DeepLense founding paper
+  - "2008.12731"   # unsupervised DeepLense
+  - "2203.00690"   # Wagner-Carena et al.
+  - "2401.16624"   # substructure detection in realistic lenses
+  - "2411.05905"   # NRE/SNPE robustness to distributional shifts
+  - "2112.12121"   # domain adaptation for DeepLense dark-matter searches
+  # general calibration, selective prediction, shift-robustness references
+  - "1706.04599"   # calibration of modern neural networks
+  - "1705.08500"   # selective classification for deep networks
+  - "1906.02530"   # uncertainty under dataset shift
+  - "1612.01474"   # deep ensembles
+  - "1610.02136"   # baseline for misclassified / OOD detection
+  - "1903.12261"   # corruption robustness benchmark with severity levels
+  - "2106.07998"   # revisiting calibration of modern networks
+  - "1904.01685"   # measuring calibration in deep learning
+  - "1909.10155"   # verified uncertainty calibration
+  - "2012.07421"   # WILDS distribution-shift benchmark
+  - "2112.14299"   # robustness of galaxy-morphology networks
+  - "2401.12708"   # benchmarks for selective classification
+  - "2505.15008"   # selective classification with likelihood ratios, incl. covariate shift
+  # lensing papers found by web search (outside the arXiv queries above)
+  - "1909.02005"   # mining for dark matter substructure (calibrated likelihood ratios)
+  - "2311.07455"   # Bayesian lens finding: calibrated probabilities
+  - "2503.15328"   # Euclid Q1 ensemble lens classification with calibration
+  - "2501.17362"   # review: dark matter substructure, a lensing perspective
+  - "2210.01813"   # review: deep learning for galaxy surveys
+  # found by the independent P1 audit
+  - "1708.08843"   # uncertainties of lens-parameter networks (variational BNN)
+  - "2403.13881"   # CNN substructure power spectrum on 23 SLACS lenses
+  - "2308.09739"   # subhalo density slopes from HST lenses with likelihood-ratio estimation
+  - "2310.10714"   # multipoles cause false-positive substructure detections
+

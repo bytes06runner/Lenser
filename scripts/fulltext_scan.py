@@ -13,7 +13,7 @@ A zero count is evidence that a paper does not discuss a topic in words we searc
 for; it is not proof (text extraction can miss figures, tables and equations).
 
 Usage:
-  python scripts/fulltext_scan.py configs/p1_fulltext_scan.yaml results/p1/fulltext_scan.json
+  python scripts/fulltext_scan.py configs/p1_fulltext_scan_v2.yaml results/p1/fulltext_scan_v2.json
 Requires the optional dependency: uv pip install -e ".[lit]"
 """
 
@@ -68,18 +68,28 @@ def extract_text(data: bytes) -> tuple[str, int]:
     reader = PdfReader(io.BytesIO(data))
     pages = [(page.extract_text() or "") for page in reader.pages]
     text = " ".join(" ".join(pages).split())  # collapse whitespace and line breaks
-    text = re.sub(r"(\w)- (\w)", r"\1\2", text)  # re-join words hyphenated across lines
     return text, len(reader.pages)
 
 
+def text_versions(text: str) -> tuple[str, str]:
+    """A line-break hyphen becomes "- " after collapsing whitespace. It may split one word
+    ("calibra- tion") or end a real hyphenated word ("out-of- distribution"). We cannot
+    tell which, so we keep both readings: hyphen removed and hyphen kept."""
+    return re.sub(r"(\w)- (\w)", r"\1\2", text), re.sub(r"(\w)- (\w)", r"\1-\2", text)
+
+
 def scan(text: str, patterns: dict[str, str], max_snippets: int, width: int = 70) -> dict:
+    """Per pattern: the count on whichever text version (see text_versions) matches more."""
+    versions = text_versions(text)
     out = {}
     for name, pat in patterns.items():
-        matches = list(re.finditer(pat, text, flags=re.I))
+        found = [list(re.finditer(pat, v, flags=re.I)) for v in versions]
+        best = max(range(len(versions)), key=lambda i: len(found[i]))
+        text_used, matches = versions[best], found[best]
         snippets = []
         for m in matches[:max_snippets]:
-            a, b = max(0, m.start() - width), min(len(text), m.end() + width)
-            snippets.append(text[a:b])
+            a, b = max(0, m.start() - width), min(len(text_used), m.end() + width)
+            snippets.append(text_used[a:b])
         out[name] = {"count": len(matches), "snippets": snippets}
     return out
 
