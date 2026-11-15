@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 01:35 IST | Account: A | Phase: P3 (in progress: simulator job and v2 diagnostic both RUNNING on Kaggle) | Last commit: a95811f (handoff commit follows)
+Updated: 2026-11-16 00:58 IST | Account: A | Phase: P3 (in progress: simulator job and v2 diagnostic both RUNNING on Kaggle) | Last commit: a95811f (handoff commit follows)
 
 ## Done this session
 - Kaggle-copy baselines v1 pulled and committed (`results/kaggle/p3_baselines_kaggle/20261115-2133_18ba9ca/`). ResNet-18 is OUTSIDE its pre-stated tolerance (about 20 points below the published value); ViT-Tiny has no published counterpart. Weights and logits are in `models/p3/p3_baselines_kaggle_v1/` (gitignored; hashes match results.json).

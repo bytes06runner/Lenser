@@ -53,3 +53,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Srijeet accepted D-034 (physical information limit as centrepiece); D-035 records it.
 - Oracle signal-to-noise implemented with tests and a registered pairing; results committed for the simulator test split (supports claim C1). C2-C4 remain.
 - Both Kaggle jobs still running at handoff.
+
+## 2026-11-16 00:58 IST | Account A | Phase P3 | 5ceed0d
+- Correction: the three entries above dated 00:55, 01:10 and 01:35 IST were written with estimated times; they were made between about 00:45 and 00:58 IST on 2026-11-16.
