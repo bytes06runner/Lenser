@@ -87,6 +87,24 @@ def git_is_dirty(repo_root: Path | None = None) -> bool:
     return False
 
 
+def worktree_fingerprint(repo_root: Path | None = None) -> str:
+    """'clean', or a SHA-256 of the uncommitted changes (diff of tracked files plus
+    the contents of untracked code files). Two different uncommitted edits give
+    different fingerprints, so work done under one is never mistaken for the other."""
+    if not git_is_dirty(repo_root):
+        return "clean"
+    top = repo_toplevel(repo_root)
+    h = hashlib.sha256()
+    diff = subprocess.run(["git", "diff", "HEAD", "--binary"], cwd=top, capture_output=True, check=True)
+    h.update(diff.stdout)
+    dirs = [d for d in CODE_DIRS if (top / d).exists()]
+    if dirs:
+        for rel in sorted(_git_out(["ls-files", "--others", "--exclude-standard", "--", *dirs], top).splitlines()):
+            h.update(rel.encode())
+            h.update(_sha256_file(top / rel).encode())
+    return "dirty:" + h.hexdigest()
+
+
 def entry_point_info(script: str | os.PathLike[str], repo_root: Path | None = None) -> dict[str, Any]:
     """Repo-relative path, SHA-256 and git status of the script that produced a result."""
     top = repo_toplevel(repo_root)

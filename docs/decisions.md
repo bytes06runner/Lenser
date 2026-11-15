@@ -23,6 +23,7 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Decision:** `lenser.provenance.collect()` records commit, dirty flag, seed, full config + its SHA-256, dataset version, Python and package versions, UTC time. `lenser.results_io.write_results()` is the only way to write results; it refuses a dirty git tree unless `allow_dirty=True`, writes atomically, and rejects NaN.
 - **Why:** rules 1 and 7. A result from uncommitted code cannot be reproduced, so it must never reach the paper; `make_macros.py` refuses dirty results a second time.
 - **Detail (revised after the P0 audit, see D-011):** "dirty" = edited tracked files, OR untracked files in code folders (`src/ scripts/ kaggle/ configs/ notebooks/`), OR an untracked/edited entry-point script (recorded with its SHA-256). Untracked files elsewhere, such as the new results file, do not count. There is no environment-variable override: Kaggle jobs run from a real git checkout, so the commit is always read from git.
+- **Known limitations (accepted):** untracked code hidden by `.git/info/exclude` or by a `.gitignore` pattern (e.g. `build/`) is not counted as dirty; an untracked script could name a committed script as its `entry_point`. Both need deliberate misuse; the audit re-runs scripts from a clean clone, which would expose them.
 - **Srijeet's explanation:** _to fill_
 
 ### D-004 | 2026-11-15 | P0 | Leakage check by content hash (exact duplicates only)
@@ -48,7 +49,7 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 
 ### D-008 | 2026-11-15 | P0 | Kaggle job template
 - **Decision (revised after the P0 audit):** `kaggle/jobs/_template/` = `kernel-metadata.json` + `launch.py` + `job.py`. `launch.py` (pushed to Kaggle) clones into `/tmp/Lenser` with a read-only `GITHUB_TOKEN` Kaggle Secret sent as an HTTP header, checks out the full pinned commit, installs, and runs `job.py` **from that checkout**. `job.py` restores matching checkpoints from an attached previous run, runs pending chunks, stops before `MAX_SECONDS`, then writes `results.json`. The same `job.py` runs locally for tests.
-- **Why:** rule 9: pinned commit = reproducible (and the job code is guaranteed to be the pinned code); chunks = resumable when Kaggle kills a session; chunks carry a config/seed/commit stamp so stale ones are never mixed in; the token never lands in a saved file.
+- **Why:** rule 9: pinned commit = reproducible (and the job code is guaranteed to be the pinned code); chunks = resumable when Kaggle kills a session; chunks carry a stamp (config hash, seed, commit, uncommitted-edits fingerprint, dataset version) so stale or dirty-code chunks are never mixed into a clean result; the token is passed through git's `GIT_CONFIG_*` environment variables, so it is not in any saved file, URL, command line or error message, and `results/kaggle/**/*.log` is gitignored as a second guard.
 - **Open:** a private repo needs that token (HANDOFF open question 2). Kaggle paths and time limit are unverified until the first smoke job (`kaggle/jobs/README.md`).
 - **Srijeet's explanation:** _to fill_
 
@@ -63,8 +64,13 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Srijeet's explanation:** _to fill_
 
 ### D-011 | 2026-11-15 | P0 | Fixes from the first P0 audit
-- **Decision:** the independent audit (`docs/audits/P0_audit.md`, first run on commit `7e564bc`) found 12 FAIL rows. All were fixed rather than accepted:
+- **Decision:** the independent audit (`docs/audits/P0_audit_round1.md`, run on commit `7e564bc`) found 12 FAIL rows. All were fixed rather than accepted:
   seal anchored in git (committed `SEAL.json`, compared with the copy at `prereg-v1`); untracked code and uncommitted entry scripts count as dirty; the `LENSER_GIT_COMMIT` override was removed; `make_macros` requires committed, unedited results files whose commit is an ancestor of HEAD, and provenance values are type-checked; Kaggle chunks are stamped and stale ones refused; job code runs from the pinned checkout; the token is no longer saved anywhere; the brief copy's leftover product name was replaced and the hygiene test now checks commit identity and catches it; stale docs were corrected.
   Also fixed: strict prereg-before-freeze order, manifest paths restricted to `models/`, `.DS_Store` ignored in seals, stricter bibliography title match plus first-author check, line-break-proof language check, LaTeX escaping of `{ } ^ ~`, and the test that changed the working directory.
 - **Why:** rule 8 / verification protocol: FAIL items are fixed and the audit re-run before asking for approval.
+- **Srijeet's explanation:** _to fill_
+
+### D-012 | 2026-11-15 | P0 | Fixes from the second P0 audit
+- **Decision:** round 2 (`docs/audits/P0_audit_round2.md`, commit `bf23c0b`) confirmed the round-1 FAILs fixed and found three new defects, all fixed: (1) checkpoint stamps now include a fingerprint of uncommitted edits and the dataset version, so chunks from dirty code are not reused after reverting; (2) the Kaggle launcher passes the token via `GIT_CONFIG_*` environment variables and never prints the clone command, so a failed clone cannot leak it into the run log; (3) the seal resolves tags only as `refs/tags/<name>`, so a same-named branch or ref cannot shadow them. Also: the language check sees through LaTeX `~` and `\-`; doc slips corrected.
+- **Accepted (documented, not fixed):** see the limitations in D-003 and D-005; the Kaggle paths and time limit stay unverified until the first smoke job.
 - **Srijeet's explanation:** _to fill_

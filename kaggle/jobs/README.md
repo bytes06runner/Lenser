@@ -48,8 +48,9 @@ kaggle kernels output srijeetbanerjee/lenser-<job_name> -p results/kaggle/<job_n
 - **Resume:** each Kaggle run starts with an empty `/kaggle/working`. Add the previous run's
   output as an input (`kernel_sources: ["srijeetbanerjee/lenser-<job_name>"]`) and push again;
   `job.py` copies finished chunks from `/kaggle/input/*/checkpoints/` **only if** they were
-  made with the same config, seed and commit, and computes the rest.
-- Commit `results/kaggle/<job_name>/<run_id>/results.json` (checkpoints are gitignored).
+  made with the same config, seed, commit, code state and dataset version, and computes the rest.
+- Commit `results/kaggle/<job_name>/<run_id>/results.json` (checkpoints and `*.log` run logs are gitignored;
+  read a log before ever committing it).
 
 **Not yet verified on Kaggle** (check on the first smoke job and update this file): the exact
 folder layout `kaggle kernels output` produces, where Kaggle mounts an attached kernel's output

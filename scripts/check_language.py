@@ -60,6 +60,9 @@ def scan_text(text: str, source: str, ok_claims: set[str]) -> list[str]:
     """
     problems: list[str] = []
     lines = text.splitlines()
+    # LaTeX tricks that would hide a phrase: ties (state~of~the~art) and soft hyphens
+    # (out\-performs). Newlines are untouched, so line numbers stay correct.
+    text = text.replace("~", " ").replace("\\-", "")
 
     def line_no(pos: int) -> int:
         return text.count("\n", 0, pos) + 1

@@ -195,3 +195,15 @@ def test_refuses_if_freeze_predates_prereg(repo):
     git(repo, "tag", "prereg-v1")
     with pytest.raises(SealError, match="not an ancestor"):
         open_sealed_set(d, repo)
+
+
+def test_shadow_ref_with_same_name_is_ignored(repo):
+    """refs/prereg-v1 (not a tag) pointing at a later, tampered commit must not be used."""
+    d, _ = _ready(repo)
+    (d / "labels.csv").write_text("0\n0\n")
+    (d / "SEAL.json").unlink()
+    write_seal(d, "R1")
+    shadow = commit_all(repo, "tampered and re-sealed")
+    git(repo, "update-ref", "refs/prereg-v1", shadow)
+    with pytest.raises(SealError, match="differs from the copy committed"):
+        open_sealed_set(d, repo)

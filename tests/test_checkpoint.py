@@ -2,7 +2,7 @@ import pytest
 
 from lenser.checkpoint import ChunkCheckpoint, StaleCheckpointError, make_stamp
 
-STAMP = make_stamp(config_sha256="a" * 64, seed=0, git_commit="b" * 40)
+STAMP = make_stamp(config_sha256="a" * 64, seed=0, git_commit="b" * 40, worktree="clean", dataset_version="v0")
 
 
 def test_save_load_and_pending(tmp_path):
@@ -20,7 +20,7 @@ def test_survives_new_instance(tmp_path):
     assert ChunkCheckpoint(tmp_path, STAMP).pending(["a", "b"]) == ["b"]
 
 
-@pytest.mark.parametrize("field,value", [("config_sha256", "c" * 64), ("seed", 1), ("git_commit", "d" * 40)])
+@pytest.mark.parametrize("field,value", [("config_sha256", "c" * 64), ("seed", 1), ("git_commit", "d" * 40), ("worktree", "dirty:x"), ("dataset_version", "v1")])
 def test_stale_chunk_is_refused(tmp_path, field, value):
     ChunkCheckpoint(tmp_path, STAMP).save("a", 1)
     other = ChunkCheckpoint(tmp_path, dict(STAMP, **{field: value}))

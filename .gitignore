@@ -53,3 +53,6 @@ paper/*.pdf
 .DS_Store
 .vscode/
 .idea/
+
+# Kaggle run logs can contain environment details; review before committing
+results/kaggle/**/*.log

@@ -9,7 +9,7 @@ import pytest
 from lenser import provenance
 from lenser.results_io import read_results, write_results
 
-from conftest import REPO_ROOT, commit_all, load_module
+from conftest import REPO_ROOT, commit_all, load_module, load_module_from
 
 vb = load_module("scripts/verify_bib.py", "verify_bib")
 mm = load_module("scripts/make_macros.py", "make_macros")
@@ -212,6 +212,11 @@ def test_passed_claims_parser(tmp_path):
     assert cl.passed_claims(p) == {"C001"}
 
 
+def test_latex_ties_and_soft_hyphens_do_not_hide_phrases():
+    assert len(cl.scan_text("a state~of~the~art result", "t.tex", set())) == 1
+    assert len(cl.scan_text("it out\\-performs the rest", "t.tex", set())) == 1
+
+
 def test_repo_paper_and_readme_are_clean(monkeypatch):
     monkeypatch.chdir(REPO_ROOT)
     assert cl.main([]) == 0
@@ -250,7 +255,7 @@ def test_kaggle_template_refuses_stale_checkpoints(tmp_path, monkeypatch):
 def test_kaggle_restore_copies_only_matching_stamps(tmp_path):
     from lenser.checkpoint import ChunkCheckpoint, make_stamp
 
-    good = make_stamp(config_sha256="a" * 64, seed=0, git_commit="b" * 40)
+    good = make_stamp(config_sha256="a" * 64, seed=0, git_commit="b" * 40, worktree="clean", dataset_version="v0")
     bad = dict(good, seed=1)
     ChunkCheckpoint(tmp_path / "input" / "prev1" / "checkpoints", good).save("chunk000", {"n": 1})
     ChunkCheckpoint(tmp_path / "input" / "prev2" / "checkpoints", bad).save("chunk001", {"n": 1})
@@ -259,10 +264,35 @@ def test_kaggle_restore_copies_only_matching_stamps(tmp_path):
     assert target.pending(["chunk000", "chunk001"]) == ["chunk001"]
 
 
-def test_kaggle_launcher_keeps_token_out_of_files():
+def test_kaggle_launcher_keeps_token_out_of_files_and_logs():
     text = (REPO_ROOT / "kaggle/jobs/_template/launch.py").read_text()
     assert 'CLONE_DIR = Path("/tmp/Lenser")' in text  # clone is not saved as kernel output
-    assert "extraheader" in text and "@github.com" not in text  # token in a header, not a URL
+    assert "@github.com" not in text  # token not in a URL
+    assert '"GIT_CONFIG_VALUE_0"' in text  # token passed via environment, not argv
+    assert '"-c"' not in text  # no `git -c <secret>` on the command line
+    assert "check=True" not in text.split("def main")[1].split("checkout")[0]  # clone errors never echo the command
+
+
+def test_kaggle_template_does_not_reuse_dirty_chunks(tmp_path, tmp_repo):
+    """Chunks computed with uncommitted edits must not be reused after the edit is reverted."""
+    import shutil
+    from conftest import commit_all
+
+    (tmp_repo / "kaggle" / "jobs" / "_template").mkdir(parents=True)
+    shutil.copytree(REPO_ROOT / "src", tmp_repo / "src")
+    job_file = tmp_repo / "kaggle" / "jobs" / "_template" / "job.py"
+    shutil.copy(REPO_ROOT / "kaggle/jobs/_template/job.py", job_file)
+    commit_all(tmp_repo, "job")
+    local = load_module_from(job_file, "tmp_job_clean")
+    out = tmp_path / "out"
+
+    original = job_file.read_text()
+    job_file.write_text(original + "\n# uncommitted edit\n")
+    assert local.main(["--repo", str(tmp_repo), "--out", str(out), "--allow-dirty"]) == 0
+    job_file.write_text(original)  # revert: tree is clean again
+    from lenser.checkpoint import StaleCheckpointError
+    with pytest.raises(StaleCheckpointError):
+        local.main(["--repo", str(tmp_repo), "--out", str(out)])
 
 
 def test_kaggle_metadata_is_valid():

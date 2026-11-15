@@ -2,11 +2,11 @@
 
 A long Kaggle job is split into named chunks (for example "train_seed0",
 "eval_R1_part3"). After each chunk finishes, its result is saved as
-<root>/<chunk_id>.json together with a *stamp*: the config hash, seed and commit
-that produced it. If the session dies, the next run sees which chunks are done
+<root>/<chunk_id>.json together with a *stamp*: the config hash, seed, commit,
+uncommitted-edits fingerprint and dataset version that produced it. If the session dies, the next run sees which chunks are done
 and only computes the rest, like a bookmark in a long book.
 
-A chunk saved under a different stamp (config, seed or code changed) is never
+A chunk saved under a different stamp (config, seed, code or data changed) is never
 reused: `is_done` raises StaleCheckpointError, so old pieces cannot silently mix
 with new settings. Use a fresh output folder after changing anything.
 """
@@ -27,8 +27,21 @@ class StaleCheckpointError(RuntimeError):
     """A saved chunk was produced with a different config, seed or commit."""
 
 
-def make_stamp(*, config_sha256: str, seed: int, git_commit: str) -> dict[str, Any]:
-    return {"config_sha256": config_sha256, "seed": seed, "git_commit": git_commit}
+def make_stamp(
+    *, config_sha256: str, seed: int, git_commit: str, worktree: str, dataset_version: str
+) -> dict[str, Any]:
+    """Everything that, if changed, makes an old chunk invalid.
+
+    worktree: provenance.worktree_fingerprint() ("clean" or a hash of uncommitted edits),
+    so chunks computed with uncommitted code are never reused by a clean run.
+    """
+    return {
+        "config_sha256": config_sha256,
+        "seed": seed,
+        "git_commit": git_commit,
+        "worktree": worktree,
+        "dataset_version": dataset_version,
+    }
 
 
 def read_stamp(path: str | os.PathLike[str]) -> Any:

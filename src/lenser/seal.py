@@ -47,12 +47,20 @@ def _git(args: list[str], repo_root: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", *args], cwd=repo_root, capture_output=True, text=True)
 
 
+def _ref(tag: str) -> str:
+    """Full ref name. A bare name like "prereg-v1" could be shadowed by refs/prereg-v1
+    or a branch of the same name, so tags are always addressed as refs/tags/<tag>."""
+    return f"refs/tags/{tag}"
+
+
 def tag_exists(tag: str, repo_root: Path) -> bool:
-    return _git(["rev-parse", "-q", "--verify", f"refs/tags/{tag}"], repo_root).returncode == 0
+    return _git(["rev-parse", "-q", "--verify", f"{_ref(tag)}^{{commit}}"], repo_root).returncode == 0
 
 
 def _commit_of(ref: str, repo_root: Path) -> str:
-    return _git(["rev-parse", f"{ref}^{{commit}}"], repo_root).stdout.strip()
+    """Commit hash a ref points at, or "" if it does not resolve."""
+    out = _git(["rev-parse", "-q", "--verify", f"{ref}^{{commit}}"], repo_root)
+    return out.stdout.strip() if out.returncode == 0 else ""
 
 
 def is_ancestor(older: str, newer: str, repo_root: Path) -> bool:
@@ -119,8 +127,9 @@ def verify_seal_against_tag(set_dir: str | os.PathLike[str], repo_root: str | os
         rel = seal_path.relative_to(root).as_posix()
     except ValueError:
         raise SealError(f"{seal_path} is outside the repository; sealed sets live in data/sealed/") from None
-    shown = _git(["show", f"{tag}:{rel}"], root)
-    if shown.returncode != 0:
+    commit = _commit_of(_ref(tag), root)
+    shown = _git(["show", f"{commit}:{rel}"], root) if commit else None
+    if shown is None or shown.returncode != 0:
         raise SealError(f"{rel} was not committed at tag {tag!r}")
     if _parse_seal(shown.stdout, f"{tag}:{rel}") != _parse_seal(seal_path.read_text(), rel):
         raise SealError(f"{rel} differs from the copy committed at {tag!r} (re-sealed after the tag?)")
@@ -143,14 +152,15 @@ def require_frozen_models(
         raise SealError(f"pre-registration tag {prereg_tag!r} does not exist")
     if not tag_exists(frozen_tag, root):
         raise SealError(f"frozen-model tag {frozen_tag!r} does not exist")
-    if _commit_of(prereg_tag, root) == _commit_of(frozen_tag, root):
+    prereg, frozen = _commit_of(_ref(prereg_tag), root), _commit_of(_ref(frozen_tag), root)
+    if prereg == frozen:
         raise SealError(f"{prereg_tag!r} and {frozen_tag!r} are the same commit; the freeze must come after")
-    if not is_ancestor(prereg_tag, frozen_tag, root):
+    if not is_ancestor(prereg, frozen, root):
         raise SealError(f"{prereg_tag!r} is not an ancestor of {frozen_tag!r}: freeze came before pre-registration")
-    if not is_ancestor(frozen_tag, "HEAD", root):
+    if not is_ancestor(frozen, "HEAD", root):
         raise SealError(f"{frozen_tag!r} is not an ancestor of HEAD")
 
-    shown = _git(["show", f"{frozen_tag}:{FROZEN_MANIFEST}"], root)
+    shown = _git(["show", f"{frozen}:{FROZEN_MANIFEST}"], root)
     if shown.returncode != 0:
         raise SealError(f"{FROZEN_MANIFEST} not found at tag {frozen_tag!r}")
     try:

@@ -15,7 +15,11 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 def load_module(relpath: str, name: str):
     """Import a script (scripts/*.py, kaggle/jobs/*/job.py) that is not part of the package."""
-    spec = importlib.util.spec_from_file_location(name, REPO_ROOT / relpath)
+    return load_module_from(REPO_ROOT / relpath, name)
+
+
+def load_module_from(path: Path, name: str):
+    spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[name] = mod
     spec.loader.exec_module(mod)

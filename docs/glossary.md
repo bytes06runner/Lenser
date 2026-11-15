@@ -24,4 +24,4 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Pinned commit** (P0): a Kaggle job runs one exact commit, not "whatever is newest", so the run is reproducible.
 - **Fixture** (P0): a tiny, fake input used only in tests.
 - **Entry point** (P0): the script that produced a result; its path and hash go into provenance so an uncommitted script cannot produce "clean" results.
-- **Stamp (checkpoint)** (P0): the config hash, seed and commit saved with each chunk, so a chunk made under other settings is never reused.
+- **Stamp (checkpoint)** (P0): the config hash, seed, commit, uncommitted-edits fingerprint and dataset version saved with each chunk, so a chunk made under other settings or with uncommitted code is never reused.

@@ -4,7 +4,8 @@ Copy the folder, then edit CONFIG, SEED, DATASET_VERSION, do_chunk() and combine
 
 What it does:
   1. restores finished chunks from a previous run (only chunks with the SAME
-     config, seed and commit; anything else is skipped);
+     config, seed, commit, uncommitted-edits fingerprint and dataset version;
+     anything else is skipped);
   2. runs every chunk that is not done yet, saving each one as it finishes;
   3. stops cleanly when the time budget is used up (re-run to resume);
   4. when all chunks are done, writes <out>/results.json with full provenance.
@@ -92,6 +93,8 @@ def main(argv: list[str] | None = None) -> int:
         config_sha256=provenance.config_sha256(CONFIG),
         seed=SEED,
         git_commit=provenance.git_commit(repo),
+        worktree=provenance.worktree_fingerprint(repo),
+        dataset_version=DATASET_VERSION,
     )
     ckpt = ChunkCheckpoint(out / "checkpoints", stamp)
     if args.restore_from:
