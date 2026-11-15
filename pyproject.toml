@@ -23,6 +23,10 @@ dependencies = [
 dev = [
   "pytest>=8.0",
 ]
+# P1 literature tools (PDF text extraction for scripts/fulltext_scan.py)
+lit = [
+  "pypdf>=4.0",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lenser"]

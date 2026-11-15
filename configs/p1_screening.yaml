@@ -1,0 +1,63 @@
+# P1 screening decisions (human judgement, recorded before the final search run).
+# Every paper returned by results/p1/lit_search.json that is NOT listed here is treated
+# as "off-topic on title screen"; scripts/p1_report.py prints all of those titles in
+# docs/generated/P1_evidence.md so a reviewer can challenge any of them.
+#
+# Categories:
+#   closest     overlaps at least one element of our angle (substructure/DeepLense task,
+#               calibration or uncertainty, distribution shift, or fixes) -> read in full
+#   related     lensing ML on shift, robustness, uncertainty or line-of-sight halos
+#   foundation  DeepLense founding work and required background
+#   method      general ML calibration / selective prediction / shift references
+#
+# Non-arXiv sources (ML4PS PDFs, deeplense.org manuscripts, upstream repo) are covered by
+# configs/p1_fulltext_scan.yaml and configs/p1_upstream_scan.yaml.
+
+papers:
+  # --- closest ------------------------------------------------------------------
+  "2512.06642": {category: closest, why: "DeepLense 3-class classifier; reliability diagram in-distribution only; names domain shift as not addressed"}
+  "2411.03334": {category: closest, why: "calibration of aleatoric uncertainty + UDA under a noise shift, but regression of lens parameters, not substructure classes"}
+  "2410.16347": {category: closest, why: "NPE + UDA under a noise shift, posterior coverage; lens-parameter regression"}
+  "2411.05905": {category: closest, why: "NRE/NPE subhalo-population inference under nuisance-parameter shifts; bias, not classifier calibration/abstention"}
+  "2112.12121": {category: closest, why: "DeepLense substructure classification with domain adaptation between simulated datasets; accuracy-focused"}
+  "2401.16624": {category: closest, why: "substructure detection with realistic sources and noise; robustness tests; no calibration/abstention"}
+  # --- related --------------------------------------------------------------------
+  "2203.00690": {category: related, why: "end-to-end SHMF inference with HST effects and real COSMOS sources; checks shifts in population"}
+  "2604.07438": {category: related, why: "LSST NRE forecast incl. line-of-sight halos; calibration of NRE"}
+  "2311.17238": {category: related, why: "domain adaptation for Einstein-radius regression under DES-like noise"}
+  "2410.01203": {category: related, why: "domain adaptation for lens finding (DeepLense)"}
+  "2010.07314": {category: related, why: "uncertainty-aware networks for lens potential perturbations with real galaxy sources"}
+  "2607.02663": {category: related, why: "subhalo mass inference with prediction uncertainty, several noise levels"}
+  "2209.09918": {category: related, why: "perturber (line-of-sight) population effect on subhalo measurements"}
+  "2511.17732": {category: related, why: "NPE of line-of-sight and subhalo populations"}
+  "2403.04349": {category: related, why: "impact of source morphology on subhalo detectability"}
+  "2608.23534": {category: related, why: "population-level calibrated NRE; post hoc coverage calibration (cosmology, not substructure)"}
+  "2510.09748": {category: related, why: "power and limits of domain adaptation for SBI (galaxy clusters)"}
+  "2005.05353": {category: related, why: "CNN subhalo detection in strong lenses"}
+  "1910.00015": {category: related, why: "CNN direct detection of substructure in strong-lens images"}
+  "1909.02005": {category: related, why: "subhalo population inference with calibrated likelihood ratios"}
+  "2311.07455": {category: related, why: "lens finding: post-processing classifier scores into calibrated probabilities"}
+  "2503.15328": {category: related, why: "Euclid Q1 lens-finder ensemble with score calibration"}
+  "2501.17362": {category: related, why: "review of dark-matter substructure from lensing"}
+  "2210.01813": {category: related, why: "review of deep learning for galaxy surveys"}
+  "2112.14299": {category: related, why: "robustness of galaxy-morphology CNNs to observational perturbations"}
+  "2211.00677": {category: related, why: "semi-supervised domain adaptation for cross-survey galaxy morphology"}
+  "2405.18351": {category: related, why: "Bayesian deep learning for radio galaxy classification incl. calibration"}
+  "2008.11577": {category: related, why: "deep learning astrometric signature of substructure (different observable)"}
+  "2205.09126": {category: related, why: "warm dark matter mass from lensing images with NRE"}
+  # --- foundation -------------------------------------------------------------------
+  "1909.07346": {category: foundation, why: "DeepLense founding paper: CNN classification of substructure types"}
+  "2008.12731": {category: foundation, why: "unsupervised DeepLense"}
+  # --- method -------------------------------------------------------------------------
+  "1706.04599": {category: method, why: "calibration of modern networks; ECE; temperature scaling"}
+  "1705.08500": {category: method, why: "selective classification, risk-coverage"}
+  "1906.02530": {category: method, why: "uncertainty under dataset shift; calibration degrades with shift"}
+  "1612.01474": {category: method, why: "deep ensembles"}
+  "1610.02136": {category: method, why: "max-softmax baseline for misclassification/OOD detection"}
+  "1903.12261": {category: method, why: "corruption benchmark with graded severity levels (ladder precedent)"}
+  "2106.07998": {category: method, why: "revisiting calibration; calibration under shift"}
+  "1904.01685": {category: method, why: "measuring calibration; ECE binning issues"}
+  "1909.10155": {category: method, why: "verified uncertainty calibration; ECE estimation bias"}
+  "2012.07421": {category: method, why: "WILDS distribution-shift benchmark"}
+  "2401.12708": {category: method, why: "benchmarks for selective classification"}
+  "2505.15008": {category: method, why: "selective classification incl. covariate shift"}

@@ -54,3 +54,11 @@ clean-clone-test:
 clean:
 	rm -rf .pytest_cache .clean_clone paper/generated_macros.tex
 	rm -f paper/*.aux paper/*.log paper/*.fls paper/*.fdb_latexmk paper/*.out paper/*.bbl paper/*.blg
+
+# ---- P1 literature evidence (network; run only when re-doing the search) ----
+p1-search:
+	$(PY) scripts/lit_search.py configs/p1_lit_search.yaml results/p1/lit_search.json
+p1-fulltext:
+	$(PY) scripts/fulltext_scan.py configs/p1_fulltext_scan.yaml results/p1/fulltext_scan.json
+p1-report:
+	$(PY) scripts/p1_report.py

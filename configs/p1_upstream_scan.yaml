@@ -1,0 +1,14 @@
+# P1 keyword scan of the read-only DeepLense repo (scripts/upstream_scan.py).
+# Never edit after the committed run.
+upstream_repo: https://github.com/ML4SCI/DeepLense
+upstream_commit: 0f17e80b4e8e5a720aeeea563573881ccd70adb0
+patterns:
+  calibration_metric: 'expected calibration error|\bECE\b|reliability (diagram|curve)|calibration (curve|error|plot)'
+  temperature_scaling: 'temperature[ _-]?scal\w*'
+  abstention: '\babstain\w*|\babstention|reject option|selective (classification|prediction)|risk[ _-]?coverage'
+  ood: 'out[ _-]of[ _-]distribution|\bOOD\b'
+  shift: '(distribution|distributional|domain|dataset|covariate) shift'
+  ensemble: 'deep[ _-]ensemble\w*|\bensembl\w*'
+  nll_brier: 'negative[ _-]log[ _-]likelihood|\bbrier\b|nll_?loss'
+  domain_adaptation: 'domain[ _-]adaptation|\bADDA\b|\bDANN\b|self[ _-]ensembl\w*'
+  uncertainty: 'uncertaint\w*|monte[ _-]carlo dropout|mc[ _-]dropout'
