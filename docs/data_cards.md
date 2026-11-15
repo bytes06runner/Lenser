@@ -20,11 +20,54 @@ One card per dataset, simulator or reused code. Filled in **P2**, verified by ha
 - Known issues:
 ```
 
-## Planned entries (P2)
+## Status (2026-11-15, P2 in progress)
 
-- DeepLense Model I, II, III, IV datasets
-- DeepLenseSim
-- lenstronomy
-- pyHalo
-- Colossus
-- DeepLense project code reused for baselines (exact folder and commit)
+Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), generated from
+`results/p2/source_check.json`. Cards marked **INCOMPLETE** block the P2 gate.
+
+### DeepLense Model I, II, III datasets — INCOMPLETE (official files unavailable)
+- Source URL / DOI: Google Drive links in DeepLenseSim `Model_I/README.md`, `Model_II/README.md`, `Model_III/README.md` (commit `a0c0191`). **All return HTTP 404** (E1, checked 2026-11-15). Already reported upstream (DeepLenseSim issue #5).
+- Version or commit: unknown. The generating code for Model III is not in the repository (E2 `hst_branch_missing_in_set_instrument`).
+- License / terms of use: none stated for the data. The DeepLenseSim repository is MIT (E3); whether that covers the data files is not stated. Asked in EMAIL-002 (draft).
+- How to cite: the DeepLenseSim README links three papers (`alexander2019`, `alexander2020`, `alexander2021`) but does not say which one describes Models I-III; cite the repository URL + commit, and ask in EMAIL-002.
+- Downloaded on / by script: not downloaded.
+- Files / checksums: none.
+- Classes and counts: README claims only (not verifiable without files): three classes (no substructure, axion vortex, CDM point-mass subhalos), per-class train and test counts as stated in the READMEs.
+- Image shape, dtype, value range: README claims only: 150×150 (Model I), 64×64 (Models II, III); dtype and range unknown.
+- Simulation settings that matter: see `docs/research/P2_findings.md` §2 (noise not added in Models II/III as coded; fixed lens shape; fixed subhalo count; mass-function slope; Einstein-radius formula; no seed).
+- Split used here: none yet (D-021).
+- Known issues: the above; no seeds, so disjointness is checkable only by content hash.
+
+### DeepLense Model IV dataset — INCOMPLETE (no links published)
+- Source URL: `Model_IV/README.md` has empty links.
+- Simulation settings: real Galaxy10-DECaLS spiral galaxies as sources from a hand-picked list (count in E2), Euclid-VIS settings in three identical bands, pyHalo CDM and ULDM realisations, train/val split by loop index (same galaxies in both; E2 `model_IV_train_val_split_by_index`).
+- License: source images come from Galaxy10 DECaLS; **its terms are not checked yet**.
+- Known issues: README says *single channel*, code saves 3 channels (E2).
+
+### GSoC Common Test I data (third-party Kaggle mirrors) — CANDIDATE, not downloaded
+- Source: several Kaggle uploads by GSoC applicants (search `kaggle datasets list -s deeplense`, 2026-11-15, not stored). Folders `dataset/train|val/{no,sphere,vort}/*.npy`.
+- Provenance: **unverified**. No uploader states the original source or a licence.
+- Planned use (if Srijeet approves, D-021): download one copy once, checksum every file, check that two independent mirrors are byte-identical, and use it only to compare our P3 baseline with published numbers.
+
+### DeepLenseSim (code)
+- Source: https://github.com/mwt5345/DeepLenseSim, commit `a0c01910820a1c30593c56e728c7fdb3ac3701b4` (latest on 2026-11-15).
+- License: MIT (E3). Reuse with the copyright notice; attribute in the paper.
+- Files we inspected, with SHA-256: E2 table.
+- How we use it: read-only reference. Our simulator re-implements its Model I recipe and documents every difference.
+
+### lenstronomy
+- Source: https://github.com/lenstronomy/lenstronomy; PyPI `lenstronomy==1.14.3` (pinned in the `sim` extra, D-020).
+- License: BSD-3-Clause (E3).
+- How to cite: lenstronomy papers (Birrer & Amara 2018; Birrer et al. 2021, JOSS) — **enter via scripted search before citing** (rule 5).
+
+### pyHalo
+- Source: https://github.com/dangilman/pyHalo; PyPI release current on 2026-11-15 (not installed yet).
+- License: MIT (E3).
+- How to cite: to find via scripted search when rung R3 is built.
+
+### Colossus
+- License: MIT (PyPI metadata, 2026-11-15). DeepLenseSim lists it as a dependency; we do not use it yet.
+
+### ML4SCI/DeepLense (code)
+- Source: https://github.com/ML4SCI/DeepLense at `0f17e80` (latest on 2026-11-15).
+- License: **none detected** (E3). Default copyright applies: read, run and cite only; **no code copied into this repository**.

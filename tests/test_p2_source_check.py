@@ -90,3 +90,22 @@ def test_mass_function_section_accepts_string_numbers():
            "slope_code": -0.9, "slope_docstring": -1.9, "thresholds_msun": ["1.0e8"]}
     out = sc.check_mass_function(cfg)
     assert out["slope_code"]["median_msun"] > out["slope_docstring"]["median_msun"]
+
+
+# ---------------- p2_report ----------------
+
+rp2 = load_module("scripts/p2_report.py", "p2_report")
+
+
+def test_committed_p2_evidence_page_is_up_to_date(monkeypatch):
+    monkeypatch.chdir(REPO_ROOT)
+    assert rp2.main(["--check"]) == 0
+
+
+def test_p2_report_rejects_unexplained_patterns(monkeypatch):
+    monkeypatch.chdir(REPO_ROOT)
+    from lenser.results_io import read_results
+    doc = read_results(rp2.SOURCE)
+    doc["results"]["deeplensesim"]["patterns"]["new_unexplained"] = {"file": "x", "regex": "y", "found": False, "lines": []}
+    with pytest.raises(rp2.ReportError):
+        rp2.render(doc)

@@ -10,3 +10,6 @@ they do not creep into the code. Revisit after P7.
 - Real-data validation (Euclid DR1 expected around mid-2027; needs verification in P1).
 - NASA ADS API check in `verify_bib.py` (needs a personal token).
 - Near-duplicate (perceptual hash) leakage check, if P2 data needs it.
+- Conformal prediction sets (APS/RAPS) as an alternative abstention rule, and weighted conformal under shift (P2 research §7); only if not pre-registered in P4.
+- Predicting accuracy under shift from unlabelled data (thresholded-confidence or agreement-based estimators) as a survey-facing diagnostic (P2 research §7).
+- Offer upstream a short data note on DeepLenseSim (sizes, noise statistics, checksums), only after ML4SCI agrees (EMAIL-002).

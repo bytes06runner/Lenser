@@ -66,3 +66,5 @@ p1-report:
 # ---- P2 (network; needs the sim extra: uv pip install -e ".[dev,sim]") ----
 p2-source-check:
 	$(PY) scripts/p2_source_check.py configs/p2_source_check.yaml results/p2/source_check.json
+p2-report:
+	$(PY) scripts/p2_report.py

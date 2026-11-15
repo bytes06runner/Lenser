@@ -113,3 +113,35 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Accepted (low):** in a row citing several keys, a quote passes if it is in any of them (rows are kept to one quoted paper where possible); `fulltext_scan.py` can undercount by one when a single paper needs both hyphen readings (never a false zero); audit D6 (PDF cache is reused without re-checking, and arXiv PDFs are fetched without a version, so a re-run after a new arXiv version can give a different SHA-256 with no warning: the stored SHA-256 is what identifies the text we scanned); audit D8 (the colon rule in `verify_bib.py` could let a short generic bib title such as *A review* match a different paper; titles come from arXiv metadata, so the risk is low).
 - **Accepted (low):** bib keys can change if a new paper with the same first author and year is screened in (keys are regenerated and checked by tests, but old references to a key would need updating).
 - **Srijeet's explanation:** _to fill_
+
+### D-019 | 2026-11-15 | P2 | P2 started (Account B); research first
+- **Decision:** P2 started on Srijeet's instruction in the Account B session of 2026-11-15, after a wide research pass. The instruction was given in chat, not as a separate "P1 approved" message; quoted: *"try to improve our work, improve the scientific knowledge, the mathematical intuition, and everything. And yeah, work."* If that was not meant as P1 approval, nothing done here is irreversible: it is research notes, a learning notebook and a source-check script.
+- **What the research changed:** the official Model I-III links are dead, and the simulator's code differs from its READMEs in ways that matter for our study (`docs/research/P2_findings.md`).
+- **Srijeet's explanation:** _to fill_
+
+### D-020 | 2026-11-15 | P2 | `sim` extra: lenstronomy pinned exactly
+- **Decision:** new optional extra `sim` = `lenstronomy==1.14.3`, astropy, scipy, matplotlib, and nbformat/nbclient/ipykernel (to execute the notebook headless). CI still installs only `[dev]`; tests that need astropy use `pytest.importorskip`.
+- **Why:** image pixels depend on lenstronomy's numerics, so its version is part of the data's identity (rule 7); an exact pin means a version bump is a deliberate decision. 1.14.3 is the current release and lists Python 3.11-3.13 (PyPI metadata, checked 2026-11-15). DeepLenseSim pins 1.9.2, which predates renamed arguments its code uses, so its pin cannot simply be copied.
+- **Alternatives:** lenstronomy 1.9.2 (matches DeepLenseSim, but old and needs old dependencies); deeplenstronomy (another simulation wrapper; extra layer to explain).
+- **Not yet:** pyHalo (needed for line-of-sight halos, rung R3) is added when that rung is built, with its own entry.
+- **Srijeet's explanation:** _to fill_
+
+### D-021 | 2026-11-15 | P2 | Data strategy (PROPOSED; needs Srijeet's choice)
+- **Situation:** every documented Model I-III download link returns 404 (`docs/generated/P2_evidence.md` E1). Copies exist only as third-party Kaggle uploads with no licence or provenance. The code that made Models II and III, as committed, adds no noise (H1), and the Model III data was made with code that is not in the repository.
+- **Proposal:** (1) primary data from our own seeded simulator that reproduces DeepLenseSim Model I by default and exposes each realism factor and each documented quirk as a switch; (2) optionally, one Kaggle mirror of the GSoC Common Test I data, downloaded once with Srijeet's OK, checksummed, used only for the P3 comparison with published numbers; (3) EMAIL-002 to ML4SCI asking for current links and the generating code version.
+- **Proposed P2 gate amendment:** for Model I-III, *availability documented (links dead) + the chosen substitute checksummed* replaces *official files checksummed*. Srijeet decides; until then the original gate stands.
+- **Why:** rules 4 and 7 need seeds and disjoint splits, which the official data cannot provide (no seed is set anywhere in DeepLenseSim). A factor-by-factor ladder needs a simulator we control anyway.
+- **Cost:** CPU simulation (no GPU). A committed timing run will precede any Kaggle estimate (rule 9).
+- **Srijeet's explanation:** _to fill_
+
+### D-022 | 2026-11-15 | P2 | Source check as a script, plus a generated evidence page
+- **Decision:** `scripts/p2_source_check.py` (config `configs/p2_source_check.yaml`) records link status, DeepLenseSim file hashes and code patterns at a pinned commit, repository licences, the Einstein-radius comparison and a seeded mass-function draw. `scripts/p2_report.py` renders `docs/generated/P2_evidence.md`; a test fails if that page is stale.
+- **Why:** rule 1. The findings in `docs/research/P2_findings.md` point to evidence sections instead of typing numbers, and anyone can re-run the check (links may change).
+- **Bug caught while writing it:** PyYAML (YAML 1.1) reads `1.0e12` as a *string*. The config uses `1.0e+12`; the script casts to float anyway, and a test guards both.
+- **Limits:** the pattern checks are static code reading (the simulator was not run); a pattern's line number can move if upstream changes, which is why the commit is pinned.
+- **Srijeet's explanation:** _to fill_
+
+### D-023 | 2026-11-15 | P2 | Learning notebook is not evidence
+- **Decision:** `notebooks/P2_lenstronomy_tour.ipynb` is committed *with outputs* so it can be read without running it. Its printed numbers are illustrations, not results: none may be copied into docs or the paper (rule 1). It is seeded and re-executable (`nbclient`).
+- **Why:** the brief asks for a notebook of about 10 images changing one setting at a time. Saved outputs make the GitHub view useful.
+- **Srijeet's explanation:** _to fill_

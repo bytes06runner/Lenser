@@ -44,3 +44,22 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Lens finding vs substructure classification** (P1): "is this a lens at all?" vs "which kind of dark matter is in this lens?". Calibration is common for the first, not found for the second.
 - **NT-Xent** (P1): a contrastive self-supervised loss whose name contains "temperature-scaled"; unrelated to calibration's temperature scaling.
 - **ML4PS** (P1): the NeurIPS workshop "Machine Learning and the Physical Sciences"; our first target venue.
+
+## P2 terms (data, simulator, first images)
+
+- **Ray tracing** (P2): for each pixel, follow the light ray back through the lens with the lens equation β = θ − α(θ) to find which point of the source it shows. *Tracing which part of a room each spot on a funhouse mirror shows.*
+- **Angular-diameter distance** (P2): the distance that makes *size = angle × distance* true in an expanding universe; the one lensing formulas need. **Luminosity distance** (defined from brightness) is larger by (1+z)².
+- **Convergence κ / shear γ** (P2): how much the lens magnifies a small patch evenly (κ) and how much it stretches it in one direction (γ).
+- **Critical curve** (P2): where magnification blows up; close to the Einstein ring. Arcs form here, so small perturbations show most here.
+- **SIE** (P2): singular isothermal ellipsoid, the standard simple model of a lens galaxy's mass.
+- **Point mass / NFW subhalo** (P2): two ways to model a dark clump: all mass in a point (DeepLense Models I-III; easier to detect) or spread out like a real halo (NFW profile; harder to detect).
+- **Subhalo mass function** (P2): how many clumps there are per unit mass, dN/dm ∝ m^β; CDM has β ≈ −1.9.
+- **Inverse-CDF sampling** (P2): drawing random numbers from a distribution by pushing uniform random numbers through the inverse of its cumulative distribution.
+- **de Broglie wavelength** (P2): the size over which a particle behaves like a wave, h/(m·v); for ultra-light (axion-like) dark matter it is of galactic size.
+- **ULDM** (P2): ultra-light dark matter, pyHalo's name for wave-like (axion-like) dark matter.
+- **Residual image** (P2): image with an effect minus image without it; how we see the tiny substructure signal.
+- **Shortcut** (P2): an easy cue that separates classes in training but is not the real signal (candidate here: ring size). *Passing because the answer was always option C.*
+- **Proper scoring rule** (P2): a score (NLL, Brier) that you cannot improve by misreporting your probabilities.
+- **AUGRC** (P2): area under the generalised risk-coverage curve: the average rate of answered-and-wrong predictions; proposed as a fix for AURC's flaws.
+- **Covariate / label / concept shift** (P2): the images change / the class frequencies change / the rule linking images to classes changes.
+- **Provenance (of a dataset)** (P2): where a file really came from and who made it; unknown for the Kaggle mirrors.

@@ -39,3 +39,28 @@ Dear ML4SCI DeepLense team,
 
 Best regards,
 Srijeet Prasad Banerjee
+
+### EMAIL-002: Current download links for DeepLense Model I-IV and the code version that made them
+Status: DRAFT - not sent (Srijeet decides whether and when; it can be merged into EMAIL-001)
+To: ml4-sci@cern.ch
+Subject: [DeepLense] DeepLenseSim Model I-IV datasets: current links and generating code version
+
+Dear ML4SCI DeepLense team,
+
+1. Scientific question / idea: I am reproducing a DeepLense substructure classifier as the in-distribution
+   baseline for a study of calibration under realistic observing shifts. The Google Drive links for the Model I-III
+   train and test sets in the DeepLenseSim READMEs return "not found" (checked 2026-11-15), as also reported in
+   DeepLenseSim issue #5, and the Model IV README has no links.
+2. Project directory or research area: DeepLenseSim (github.com/mwt5345/DeepLenseSim, Model_I to Model_IV) and the
+   classification folders of ML4SCI/DeepLense that use these datasets.
+3. Questions:
+   a. Is there a current official location for the Model I-IV train/test files (or the GSoC Common Test data)?
+   b. Which code version generated the published Model II and III files? At the latest DeepLenseSim commit the
+      `simple_sim_2` function does not add the computed noise (DeepLenseSim PR #9 proposes a fix) and
+      `set_instrument` has no HST branch, so I would like to describe the data accurately rather than guess.
+   c. Under which terms may the datasets be redistributed or used in a publication (with citation)?
+4. Contribution I would like to make: once I can match the files, a short data note (sizes, shapes, checksums,
+   noise statistics) that the project could link from the READMEs, if useful. No changes without your agreement.
+
+Best regards,
+Srijeet Prasad Banerjee
