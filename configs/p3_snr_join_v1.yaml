@@ -1,0 +1,13 @@
+# Descriptive P3 join of information measures and test predictions (scripts/p3_snr_join.py).
+# Never edit after its committed run. Fits nothing; the confirmatory analysis is fixed in P4.
+name: p3_snr_join_v1
+sim_results_dir: results/kaggle/p3_baselines_sim
+models_dir: models/p3/p3_baselines_sim_v1
+information: results/p3/information_v1.json
+pairs_with: p3_baselines_sim_v1/test
+variant: as_coded
+measures: [snr_oracle, snr_linear, snr_refit]
+n_bins: 10
+n_boot: 1000
+boot_seed: 0
+figure_dir: docs/generated/figures
