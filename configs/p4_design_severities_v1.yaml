@@ -1,0 +1,45 @@
+# P4 design: candidate ladder severities scored by the information limit (scripts/p3_information.py).
+# Never edit after its committed run. A dedicated DESIGN split (role sanity in configs/split_registry.yaml),
+# disjoint from every training, validation and future sealed test lens; no model is involved. Purpose: choose
+# severities so that the median refit S/N spans from far above to below 3 across each factor (pre-registration
+# draft, open item 10.2). Severity values are candidates, multiples of the R0 preset values where relevant.
+name: p4_design_severities_v1
+preset: deeplensesim_model_I
+overrides: {}
+base_seed: 20261118
+split: design
+split_id: 0
+n_per_class: 200
+pairs_with: none (design split, role sanity)
+variants:
+  R0: {}
+  F1_psf_0.12: {psf_fwhm: 0.12}
+  F1_psf_0.16: {psf_fwhm: 0.16}
+  F1_psf_0.2: {psf_fwhm: 0.2}
+  F2_noise_x2: {background_rms: 0.02}
+  F2_noise_x4: {background_rms: 0.04}
+  F2_noise_x8: {background_rms: 0.08}
+  F3_lens_small: {main_halo_log10_mass_sigma: 0.05, lens_e_sigma: 0.05, shear_sigma: 0.02}
+  F3_lens_medium: {main_halo_log10_mass_sigma: 0.1, lens_e_sigma: 0.1, shear_sigma: 0.04}
+  F3_lens_large: {main_halo_log10_mass_sigma: 0.2, lens_e_sigma: 0.2, shear_sigma: 0.08}
+  F5_pyhalo_sigma_0.025: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.025}
+  F5_pyhalo_sigma_0.05: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.05}
+  F5_pyhalo_sigma_0.1: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.1}
+nuisance:
+- {block: lens, index: 0, param: theta_E, step: 0.001, kind: rel}
+- {block: lens, index: 0, param: e1, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: e2, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: center_x, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: center_y, step: 0.001, kind: abs}
+- {block: lens, index: 1, param: gamma1, step: 0.001, kind: abs}
+- {block: lens, index: 1, param: gamma2, step: 0.001, kind: abs}
+- {block: source, index: 0, param: amp, step: 0.001, kind: rel}
+- {block: source, index: 0, param: R_sersic, step: 0.001, kind: rel}
+- {block: source, index: 0, param: n_sersic, step: 0.001, kind: rel}
+- {block: source, index: 0, param: e1, step: 0.001, kind: abs}
+- {block: source, index: 0, param: e2, step: 0.001, kind: abs}
+- {block: source, index: 0, param: center_x, step: 0.001, kind: abs}
+- {block: source, index: 0, param: center_y, step: 0.001, kind: abs}
+rcond: 1.0e-08
+refit_max_nfev: 100
+workers: 4

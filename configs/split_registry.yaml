@@ -19,3 +19,5 @@ entries:
   - {base_seed: 20261116, split_id: 2, dataset: p3_information_v1, split: test, role: test, pairs_with: p3_baselines_sim_v1/test}
   # information limit with a pyHalo CDM population on the same test lenses (U4, D-041)
   - {base_seed: 20261116, split_id: 2, dataset: p3b_information_pyhalo_v1, split: test, role: test, pairs_with: p3_baselines_sim_v1/test}
+  # P4 design split for choosing ladder severities (no model involved; sanity role, never a pairing anchor)
+  - {base_seed: 20261118, split_id: 0, dataset: p4_design_severities_v1, split: design, role: sanity}
