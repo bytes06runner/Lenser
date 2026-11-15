@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 00:55 IST | Account: A | Phase: P3 (in progress: simulator job and v2 diagnostic both RUNNING on Kaggle) | Last commit: a927a3b (handoff commit follows)
+Updated: 2026-11-16 01:10 IST | Account: A | Phase: P3 (in progress: simulator job and v2 diagnostic both RUNNING on Kaggle) | Last commit: a927a3b (handoff commit follows)
 
 ## Done this session
 - Kaggle-copy baselines v1 pulled and committed (`results/kaggle/p3_baselines_kaggle/20261115-2133_18ba9ca/`). ResNet-18 is OUTSIDE its pre-stated tolerance (about 20 points below the published value); ViT-Tiny has no published counterpart. Weights and logits are in `models/p3/p3_baselines_kaggle_v1/` (gitignored; hashes match results.json).
@@ -19,6 +19,7 @@ Updated: 2026-11-16 00:55 IST | Account: A | Phase: P3 (in progress: simulator j
 3. Extend `scripts/p3_report.py` (+ test) with the v2 job, generate `docs/generated/P3_evidence.md`, write the gate verdict (v1 outside tolerance; v2 explains it or not), propose the final simulator training run (recipe, 5 seeds, GPU estimate) for Srijeet's approval, then run the P3 audit.
 
 ## Open questions for Srijeet
+00. **D-034:** adopt the *physical information limit* (oracle signal-to-noise per image) as the study's centrepiece? See the section below and `docs/research/P3_breakthrough_candidates.md`.
 0. Which improvements from the plan below do you want in scope (items 2, 4, 5, 8 change the size of the study)?
 1. After v2: approve a final 5-seed training run of the study models on the simulator (estimate to follow)?
 2. D-019: was the 2026-11-15 instruction your approval of P1?
@@ -55,6 +56,17 @@ Updated: 2026-11-16 00:55 IST | Account: A | Phase: P3 (in progress: simulator j
 - **DeepLense has:** many classifiers, domain adaptation judged by accuracy/AUROC, simulators. **It lacks:** any calibration, abstention or out-of-distribution evaluation in code; working dataset links, seeds, checksums; noise in Models II/III as coded; realistic-image tests of the classification task.
 - **Improvement plan, in order:** (1) sound baselines: read v2, then one final 5-seed simulator run, CNN and transformer both pretrained; (2) dose-response curves: several severities per realism factor; (3) physically grounded rungs (instrument settings with real noise, licensed real sources, pyHalo line-of-sight halos, lens multipoles); (4) shortcut audit: does the classifier use physics or simulator quirks (P2 findings H1-H5); (5) extended (NFW-type) subhalos as an extra factor; (6) evaluation fixed in P4: proper scores first, debiased calibration error, risk-coverage areas, paired statistics; (7) abstention framed as follow-up triage; (8) label-free look at real lens images (later list unless approved); (9) upstream drafts: evaluation utility, data note, reproducibility findings.
 - **For the next session:** do not start any of (2)-(5), (8) without Srijeet's choice; they belong in the P4 pre-registration discussion.
+
+### High-upside direction to verify (D-034, proposed 2026-11-16; full text: `docs/research/P3_breakthrough_candidates.md`)
+- **Idea:** for each simulated image compute the *oracle signal-to-noise* of the substructure (same seed rendered with and without substructure, noise off, divided by the noise model) and score every classifier's confidence and abstention against it. It gives "does the model know when it is wrong?" a physical ground truth.
+- **Mac trials (exploratory, NOT results; scripts in `docs/research/exploratory/`):** (a) lensing-blind statistics do not separate the Kaggle-copy classes (shortcut idea not supported there); (b) in the DeepLenseSim recipe as coded the oracle signal is very large for both classes; with the subhalo slope from DeepLenseSim's own docstring the cold-dark-matter signal falls below detection for most images.
+- **Claims to verify (each may fail):** C1 the task is hard because of unknown lens and source, not noise; C2 the benchmark's cold-dark-matter class is easy only because of its heavy subhalos; C3 confidence should fall and abstention rise as the oracle signal falls; C4 report every rung as a function of oracle signal.
+- **Steps for the next session (after Srijeet accepts D-034; nothing before):**
+  1. `scripts/p3_oracle_snr.py` + config + tests + seeds registered in `configs/split_registry.yaml`; results in `results/p3/`. Reuse the logic of `docs/research/exploratory/oracle_snr_trial.py` (variance = photon + background + the recipe's second Poisson draw; review it).
+  2. Scripted literature search (new versioned config) for lensing sensitivity functions and machine-learning sensitivity maps; position the claim; no "first" wording.
+  3. C2 needs a properly normalised subhalo population (pyHalo), not the recipe's fixed count; do not state C2 before that.
+  4. Join the oracle signal to the test logits of the finished baselines (same seeds) and plot accuracy, confidence and abstention against it, as a descriptive P3 figure; the confirmatory version goes into the P4 pre-registration.
+- **Wording:** a simulation study; the oracle is an upper bound; rules 6 and 12 apply.
 
 ## Resume commands
 ```

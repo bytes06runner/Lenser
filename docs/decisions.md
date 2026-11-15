@@ -253,3 +253,10 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Launch:** Kaggle allows 2 GPU batch sessions per account; the push is retried until a slot frees (see HANDOFF).
 - **Still to decide after v2 and the simulator job:** the final recipe and a 5-seed training run of the study models on the simulator (proposal in the review, needs a GPU estimate and approval).
 - **Srijeet's explanation:** _to fill_
+
+### D-034 | 2026-11-16 | P3 | Proposed centrepiece: score classifiers against a physical information limit (PROPOSED; needs Srijeet's choice)
+- **Context:** Srijeet asked for the highest-impact direction available. Three were examined (`docs/research/P3_breakthrough_candidates.md`): a shortcut audit (not supported on the Kaggle copy in a Mac trial), calibration conditioned on observing conditions (close ML precedents), and an oracle signal-to-noise per image as a physical ground truth for confidence and abstention (no direct precedent found; feasible with our simulator).
+- **Proposal:** make the oracle signal the organising axis of the study: claims C1-C4 in that document, each to be verified with committed scripts and fixed in the P4 pre-registration before any model is scored. Keep the shortcut audit as a control and the condition-aware calibration as an extra P6 arm.
+- **Not done:** nothing here is a result. The trials are exploratory (`docs/research/exploratory/`), used unregistered seeds, and the subhalo-population claim (C2) needs a properly normalised population before it can be stated.
+- **Cost:** the oracle computation is cheap (seconds per hundred images on the Mac); the extra cost is design care, a pyHalo-based population for C2, and one more axis in the P5 analysis.
+- **Srijeet's explanation:** _to fill_

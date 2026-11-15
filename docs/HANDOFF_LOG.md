@@ -44,3 +44,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-16 00:55 IST | Account A | Phase P3 | a927a3b
 - v2 diagnostic launched after Srijeet cancelled a duplicate simulator session; both Kaggle jobs RUNNING.
 - Position and improvement plan written (`docs/research/P3_position_and_improvements.md`) and summarised in HANDOFF; upstream repos unchanged; no new overlapping paper found.
+
+## 2026-11-16 01:10 IST | Account A | Phase P3 | 61cc4b4
+- High-upside directions examined with Mac trials (exploratory): shortcut audit not supported on the Kaggle copy; oracle signal-to-noise per image looks promising and unprecedented in our search (D-034, proposed).
+- Plan and claims C1-C4 written to HANDOFF; nothing claimed as a result.
