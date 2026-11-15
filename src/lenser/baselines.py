@@ -180,6 +180,17 @@ def compare(comparisons: list[dict], agg: dict, published: dict) -> list[dict]:
             ok = abs(d_acc) <= c["tolerance"]["accuracy_pp"] and abs(d_auc) <= c["tolerance"]["auc"]
             row.update({"published_accuracy_percent": ref["accuracy_percent"], "published_auroc": ref["auroc"],
                         "published_source_line": ref["source_line"], "delta_accuracy_pp": d_acc, "delta_auc": d_auc})
+        elif p["kind"] == "accuracy_median":
+            accs = sorted(r["accuracy_percent"] for r in published["transformers_supervised"]
+                          if r["dataset"] == p["dataset"] and r["accuracy_percent"] >= p["exclude_below_percent"])
+            if not accs:
+                raise ValueError(f"{c['id']}: no published rows left after exclusion")
+            mid = len(accs) // 2
+            med = accs[mid] if len(accs) % 2 else (accs[mid - 1] + accs[mid]) / 2
+            d_acc = acc_pp - med
+            ok = abs(d_acc) <= c["tolerance"]["accuracy_pp"]
+            row.update({"published_median_percent": med, "published_n_models_used": len(accs),
+                        "published_excluded_below_percent": p["exclude_below_percent"], "delta_accuracy_pp": d_acc})
         elif p["kind"] == "accuracy_range":
             s = published["transformers_accuracy_summary"][p["dataset"]]
             lo, hi = s["min"] - c["tolerance"]["accuracy_pp_outside_range"], s["max"] + c["tolerance"]["accuracy_pp_outside_range"]

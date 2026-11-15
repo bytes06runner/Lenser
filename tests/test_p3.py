@@ -181,3 +181,14 @@ def test_lr_schedule():
     assert lr_at(0, 100, 10, 1.0) == pytest.approx(0.1)
     assert lr_at(10, 100, 10, 1.0) == pytest.approx(1.0)
     assert lr_at(99, 100, 10, 1.0) < 0.01
+
+
+def test_compare_accuracy_median_excludes_failed_runs():
+    pub = {"transformers_supervised": [{"dataset": "Model I", "accuracy_percent": a} for a in (91.0, 89.0, 35.0, 90.0)]}
+    agg = B.aggregate([_chunk("vit_tiny", 0, 0.88, 0.97)])
+    comp = [{"id": "m", "ours_model": "vit_tiny",
+             "published": {"kind": "accuracy_median", "dataset": "Model I", "exclude_below_percent": 50.0},
+             "tolerance": {"accuracy_pp": 3.0}}]
+    r = B.compare(comp, agg, pub)[0]
+    assert r["published_median_percent"] == 90.0 and r["published_n_models_used"] == 3
+    assert r["status"] == "WITHIN TOLERANCE" and r["delta_accuracy_pp"] == pytest.approx(-2.0)

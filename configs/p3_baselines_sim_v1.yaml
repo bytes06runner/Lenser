@@ -18,11 +18,13 @@ train:
   resnet18: {epochs: 30, batch_size: 128, lr: 1.0e-3, weight_decay: 0.05, warmup_epochs: 1, augment: true, amp: true}
   vit_tiny: {epochs: 20, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, augment: true, amp: true}
 comparisons:
-  # Published Model I numbers exist for vision transformers only (upstream transformer project, about ten
-  # architectures). Tolerance: within 2 percentage points of the range they span. ResNet-18 on Model I has no
-  # published number: reported, not compared.
+  # Published Model I numbers exist for vision transformers only (upstream transformer project, ten
+  # architectures). Runs below 50% accuracy are treated as failed training (chance is 33%) and excluded;
+  # tolerance: within 3 percentage points of the MEDIAN of the rest. (Set before any P3 training; the first
+  # draft used the full min-max range, which a near-chance published run made uninformative.)
+  # ResNet-18 on Model I has no published number: reported, not compared.
   - id: sim_vit_tiny_vs_upstream_transformers_model_I
     ours_model: vit_tiny
-    published: {kind: accuracy_range, dataset: "Model I"}
-    tolerance: {accuracy_pp_outside_range: 2.0}
+    published: {kind: accuracy_median, dataset: "Model I", exclude_below_percent: 50.0}
+    tolerance: {accuracy_pp: 3.0}
 max_seconds: 39600
