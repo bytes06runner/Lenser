@@ -1,7 +1,7 @@
 """P1 documents vs evidence (hard rule 5).
 
 For docs/related_work.md and docs/novelty_check.md:
-  - every double-quoted phrase of 2+ words (also across line breaks) is evidence and must
+  - every double-quoted phrase, straight or curly (also across line breaks), is evidence and must
     appear verbatim in the source of THE PAPER IT IS ATTRIBUTED TO: the bib keys cited in
     the same table row (tables) or the same paragraph (prose). Source = that paper's arXiv
     abstract/title (results/p1/lit_search_v2.json) or its stored full-text snippets
@@ -78,7 +78,9 @@ def _records(text: str) -> list[str]:
 
 
 def _quotes(record: str) -> list[str]:
-    return [q for q in re.findall(r'"([^"]{3,300}?)"', record) if len(q.split()) >= 2]
+    """Every straight or curly double-quoted phrase, any length."""
+    record = record.replace("\u201c", '"').replace("\u201d", '"')
+    return [q for q in re.findall(r'"([^"]+?)"', record) if q.strip()]
 
 
 def _check_text(text: str) -> tuple[list[str], int]:
@@ -138,3 +140,6 @@ def test_checker_catches_misattribution_and_unattributed_quotes():
     assert ok == [] and split == []
     assert wrong and "guo2017" in wrong[0]
     assert orphan and "no bib key" in orphan[0]
+    curly, _ = _check_text("| `filipp2024` | \u201cbiases when confronted with large deviations\u201d |")
+    long_quote, _ = _check_text("| `filipp2024` | \"" + " ".join(["word"] * 80) + "\" |")
+    assert curly and long_quote  # curly misquote and an 80-word quote are both caught

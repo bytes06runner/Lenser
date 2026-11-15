@@ -16,6 +16,6 @@ Claim IDs are `C` + three digits, never reused.
 | C006 | No calibration-metric, abstention or out-of-distribution terms appear in the `.py`, `.md` and `.ipynb` files of the DeepLense repository at commit 0f17e80 (keyword scan; temperature-scaling matches are the NT-Xent loss). | `results/p1/upstream_scan.json`, `docs/generated/P1_evidence.md` §4 | PASS |
 
 Claims C001-C006 are prior-work claims from P1. Audit: `docs/audits/P1_audit.md` (no FAIL
-rows; C006's file-type scope and the D1-D3 test/key fixes were made after it, see D-018).
-Claims C001-C006 are prior-work claims. C001 must be re-checked (search re-run)
+rows; C006's file-type scope and the D1-D3 test/key fixes were made after it, see D-018);
+focused re-check: `docs/audits/P1_recheck.md`. C001 must be re-checked (search re-run)
 before any submission; its wording in the paper must follow `docs/novelty_check.md`.

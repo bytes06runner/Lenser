@@ -3,7 +3,7 @@
 **Do dark-matter substructure classifiers know when they are wrong?**
 A pre-registered, calibrated stress test of DeepLense-style classifiers under realistic observing shifts.
 
-Status: **P0 (setup)**. No models, data or results yet. See `docs/HANDOFF.md` for the current state.
+Status: **P1 (literature and novelty check) done**, awaiting approval for P2. No models or data yet. See `docs/HANDOFF.md` for the current state and `docs/novelty_check.md` for the novelty verdict.
 
 ## What this project does
 
