@@ -3,7 +3,7 @@
 Date of search: 2026-11-15. Evidence: [`docs/generated/P1_evidence.md`](generated/P1_evidence.md)
 (all counts), [`docs/related_work.md`](related_work.md) (what each paper does, with quotes).
 This document contains no result counts of its own; every count lives in the generated page.
-Evidence files: `results/p1/lit_search_v2.json`, `results/p1/fulltext_scan_v2.json`,
+Evidence files: `results/p1/lit_search_v3.json`, `results/p1/fulltext_scan_v2.json`,
 `results/p1/upstream_scan.json` (v1 files kept as history).
 
 ## The question (from the project brief)
@@ -32,7 +32,7 @@ the accuracy fixes also repair confidence there.
 | 3-class substructure classifier on DeepLense-style simulations | **Yes**, many times | `alexander2019`, `prasha2025`, upstream classification folders | Nothing; we reproduce a baseline (P3) and cite. |
 | Calibration of such a classifier | **Partly**: in-distribution only | `prasha2025` shows a reliability diagram on clean test data and lists domain shift as not addressed | Calibration (ECE, NLL, Brier) **under shift** for this task. |
 | Accuracy under simulation-to-simulation shift for this task | **Yes** | `alexander2021` and the upstream `Domain_Adaptation_for_DeepLense_Marcos_Tidball` folder (accuracy/AUROC on a harder target set); related representation-transfer settings (Lens-LeJEPA and the upstream physics-informed SSL folder pre-train on Model I and train/evaluate downstream on other models) | Pairs of domains, not a factor-by-factor ladder; no confidence metrics. |
-| Controlled realism ladder (PSF/noise → real sources → line-of-sight halos → combined) | **Partly**: for other tasks | `filipp2024` (NRE/NPE population inference, shifted nuisance parameters), `tsang2024` (detection; two single-factor robustness tests: noise and low-mass perturbers), `oriordan2023` (lens multipoles fool detection), `wagnercarena2022`, `hendrycks2019` (graded severities, generic images), `ciprijanovic2021` (perturbed galaxy images) | A rung-by-rung ladder **for substructure classification**, isolating each realism factor. |
+| Controlled realism ladder (PSF/noise → real sources → line-of-sight halos → combined) | **Partly**: for other tasks | `filipp2024` (NRE/NPE population inference, shifted nuisance parameters), `tsang2024` (detection; two single-factor robustness tests: noise and low-mass perturbers), `oriordan2023` (lens multipoles fool detection), `wagnercarena2022`, `hendrycks2019b` (graded severities, generic images), `ciprijanovic2021` (perturbed galaxy images) | A rung-by-rung ladder **for substructure classification**, isolating each realism factor. |
 | Abstention / selective prediction / risk-coverage | **Not found in lensing** | Search group N6 returned only an off-topic paper; zero abstention matches in the full-text scan and the upstream scan (evidence §1, §3, §4); methods exist in general ML (`geifman2017`, `pugnana2024`, `heng2025`) | Everything, for this task. |
 | Do accuracy fixes also restore honest confidence? | **Partly**: for regression/posteriors | `agarwal2024`, `swierc2024` (DA repairs calibration/coverage of lens-parameter estimates under a noise shift); `ovadia2019` (generic: calibration degrades under shift, ensembles more robust) | Same question for substructure **classification**, several shift types, with temperature scaling, ensembles, augmentation and one DA method compared. |
 | Pre-registered tests with paired statistics | **Not found** in the papers read | Keyword scan was not designed for this; claim is weak (see limits) | Can be described as our protocol, not as a novelty claim. |
@@ -41,7 +41,7 @@ the accuracy fixes also repair confidence there.
 
 - **Must cite**, as the closest work: `prasha2025`, `alexander2021`, `agarwal2024`,
   `swierc2024`, `filipp2024`, `tsang2024`; for methods `guo2017`, `ovadia2019`,
-  `hendrycks2019`, `geifman2017`, `minderer2021`, `nixon2019`.
+  `hendrycks2019b`, `geifman2017`, `minderer2021`, `nixon2019`.
 - **May say**, after re-running the search before submission: *we are not aware of prior
   work that measures calibration and selective prediction of dark-matter substructure
   classifiers across a controlled realism ladder*, with the search date.
@@ -81,7 +81,7 @@ the accuracy fixes also repair confidence there.
 8. **Independent cross-check:** the P1 audit ran its own differently worded arXiv queries and
    web searches. It found no paper on calibration or abstention of substructure classifiers
    under shift, and four further related papers (now included via
-   `configs/p1_lit_search_v2.yaml`); none changes the verdict.
+   `configs/p1_lit_search_v3.yaml`); none changes the verdict.
 
 ### Manual web-search log (2026-11-15)
 

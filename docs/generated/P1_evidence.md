@@ -4,14 +4,14 @@
 
 | Source | Results file | Commit | Data |
 |---|---|---|---|
-| arXiv search | `results/p1/lit_search_v2.json` | `9d7b788484` | arXiv API, queried 2026-11-15 UTC |
+| arXiv search | `results/p1/lit_search_v3.json` | `218b312675` | arXiv API, queried 2026-11-15 UTC |
 | full-text scan | `results/p1/fulltext_scan_v2.json` | `9d7b788484` | PDFs listed in config; per-file SHA-256 recorded in results |
 | upstream scan | `results/p1/upstream_scan.json` | `cbe0154102` | https://github.com/ML4SCI/DeepLense@0f17e80b4e8e5a720aeeea563573881ccd70adb0 |
 
 ## 1. arXiv search
 
-- Queries run: **30**; papers fetched directly by ID: **28**; unique papers seen: **164**.
-- Query strings are in `configs/p1_lit_search_v2.yaml`. `total` is the hit count arXiv reported; `returned` is how many were retrieved (capped by `max_results`).
+- Queries run: **30**; papers fetched directly by ID: **43**; unique papers seen: **179**.
+- Query strings are in `configs/p1_lit_search_v3.yaml`. `total` is the hit count arXiv reported; `returned` is how many were retrieved (capped by `max_results`).
 
 | Query | total | returned |
 |---|---|---|
@@ -53,7 +53,7 @@
 | closest | 6 |
 | related | 31 |
 | foundation | 2 |
-| method | 12 |
+| method | 27 |
 | off-topic on title screen | 113 |
 
 ### closest
@@ -114,17 +114,32 @@
 
 | arXiv | First author | Date | Title | Why |
 |---|---|---|---|---|
+| [1512.03385](https://arxiv.org/abs/1512.03385) | He | 2015-12-10 | Deep Residual Learning for Image Recognition | ResNet architecture (P3 review) |
 | [1610.02136](https://arxiv.org/abs/1610.02136) | Hendrycks | 2016-10-07 | A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks | max-softmax baseline for misclassification/OOD detection |
 | [1612.01474](https://arxiv.org/abs/1612.01474) | Lakshminarayanan | 2016-12-05 | Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles | deep ensembles |
 | [1705.08500](https://arxiv.org/abs/1705.08500) | Geifman | 2017-05-23 | Selective Classification for Deep Neural Networks | selective classification, risk-coverage |
 | [1706.04599](https://arxiv.org/abs/1706.04599) | Guo | 2017-06-14 | On Calibration of Modern Neural Networks | calibration of modern networks; ECE; temperature scaling |
+| [1708.07120](https://arxiv.org/abs/1708.07120) | Smith | 2017-08-23 | Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates | one-cycle learning-rate schedule (P3 review) |
+| [1711.05101](https://arxiv.org/abs/1711.05101) | Loshchilov | 2017-11-14 | Decoupled Weight Decay Regularization | AdamW, decoupled weight decay (P3 review) |
+| [1805.08206](https://arxiv.org/abs/1805.08206) | Geifman | 2018-05-21 | Bias-Reduced Uncertainty Estimation for Deep Neural Classifiers | AURC and excess AURC for selective prediction (P3 review) |
+| [1901.09960](https://arxiv.org/abs/1901.09960) | Hendrycks | 2019-01-28 | Using Pre-Training Can Improve Model Robustness and Uncertainty | pre-training improves robustness and calibration (P3 review) |
 | [1903.12261](https://arxiv.org/abs/1903.12261) | Hendrycks | 2019-03-28 | Benchmarking Neural Network Robustness to Common Corruptions and Perturbations | corruption benchmark with graded severity levels (ladder precedent) |
 | [1904.01685](https://arxiv.org/abs/1904.01685) | Nixon | 2019-04-02 | Measuring Calibration in Deep Learning | measuring calibration; ECE binning issues |
 | [1906.02530](https://arxiv.org/abs/1906.02530) | Ovadia | 2019-06-06 | Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift | uncertainty under dataset shift; calibration degrades with shift |
 | [1909.10155](https://arxiv.org/abs/1909.10155) | Kumar | 2019-09-23 | Verified Uncertainty Calibration | verified uncertainty calibration; ECE estimation bias |
+| [1910.12656](https://arxiv.org/abs/1910.12656) | Kull | 2019-10-28 | Beyond temperature scaling: Obtaining well-calibrated multiclass probabilities with Dirichlet calibration | class-wise ECE; Dirichlet calibration (P3 review) |
+| [2002.06470](https://arxiv.org/abs/2002.06470) | Ashukha | 2020-02-15 | Pitfalls of In-Domain Uncertainty Estimation and Ensembling in Deep Learning | compare uncertainty after temperature scaling; pitfalls (P3 review) |
+| [2007.01434](https://arxiv.org/abs/2007.01434) | Gulrajani | 2020-07-02 | In Search of Lost Domain Generalization | model selection must not use target-domain data (P3 review) |
+| [2007.08792](https://arxiv.org/abs/2007.08792) | Rahaman | 2020-07-17 | Uncertainty Quantification and Deep Ensembles | ensembles of calibrated members are under-confident; scale after pooling (P3 review) |
+| [2010.11929](https://arxiv.org/abs/2010.11929) | Dosovitskiy | 2020-10-22 | An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale | Vision Transformer architecture (P3 review) |
 | [2012.07421](https://arxiv.org/abs/2012.07421) | Koh | 2020-12-14 | WILDS: A Benchmark of in-the-Wild Distribution Shifts | WILDS distribution-shift benchmark |
+| [2012.08668](https://arxiv.org/abs/2012.08668) | Roelofs | 2020-12-15 | Mitigating Bias in Calibration Error Estimation | bias of binned calibration estimators; equal-mass bins (P3 review) |
+| [2103.03098](https://arxiv.org/abs/2103.03098) | Bouthillier | 2021-03-01 | Accounting for Variance in Machine Learning Benchmarks | sources of variance in benchmarks: seeds and data sampling (P3 review) |
 | [2106.07998](https://arxiv.org/abs/2106.07998) | Minderer | 2021-06-15 | Revisiting the Calibration of Modern Neural Networks | revisiting calibration; calibration under shift |
+| [2211.15259](https://arxiv.org/abs/2211.15259) | Jaeger | 2022-11-28 | A Call to Reflect on Evaluation Practices for Failure Detection in Image Classification | failure-detection evaluation practice (P3 review) |
+| [2309.12236](https://arxiv.org/abs/2309.12236) | Błasiok | 2023-09-21 | Smooth ECE: Principled Reliability Diagrams via Kernel Smoothing | smooth ECE: binning-free calibration error (P3 review) |
 | [2401.12708](https://arxiv.org/abs/2401.12708) | Pugnana | 2024-01-23 | Deep Neural Network Benchmarks for Selective Classification | benchmarks for selective classification |
+| [2407.01032](https://arxiv.org/abs/2407.01032) | Traub | 2024-07-01 | Overcoming Common Flaws in the Evaluation of Selective Classification Systems | AUGRC; shows AURC over-weights high-confidence failures (P3 review) |
 | [2505.15008](https://arxiv.org/abs/2505.15008) | Heng | 2025-05-21 | Know When to Abstain: Optimal Selective Classification with Likelihood Ratios | selective classification incl. covariate shift |
 
 ### Off-topic on title screen (challenge any of these)

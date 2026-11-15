@@ -68,3 +68,17 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Min-max normalisation** (P2): rescaling each image so its smallest pixel is 0 and its largest is 1 (as in the GSoC copy).
 - **Manifest** (P2): a list of every file with its size and SHA-256 fingerprint, so a copy can be checked file by file.
 - **Pickle (in .npy files)** (P2): Python's object serialisation; loading a pickled file can run code, so we refuse such files from unverified sources.
+
+## P3 terms (methods review, D-033)
+
+- **Plateau (training)** (P3): a stretch of epochs where the loss does not move (here: stuck at chance level) before learning starts. *Pushing a heavy cupboard: nothing, nothing, then it slides.*
+- **Pretraining / ImageNet weights** (P3): starting from a network already trained on everyday photos instead of random numbers. *Hiring someone who already knows how to see edges and shapes.*
+- **One-cycle schedule** (P3): the learning rate rises for the first part of training, then falls. *Warm up, sprint, cool down.*
+- **Weight decay (L2 vs decoupled)** (P3): a pull of all weights towards zero; Adam adds it to the gradient (L2), AdamW applies it directly (decoupled).
+- **Proper scoring rule** (P3): a score (NLL, Brier) that is best only when the stated probabilities are the true ones, so it cannot be gamed.
+- **Plug-in vs debiased estimator** (P3): the plug-in ECE is too large on finite data because random scatter in each bin counts as error; the debiased version subtracts the expected scatter. *Weighing yourself with shoes on, then subtracting the shoes.*
+- **Equal-mass bins** (P3): bins holding the same number of images instead of the same width of confidence.
+- **Class-wise ECE** (P3): calibration checked for every class's probability, not only the winning class.
+- **AURC / E-AURC / AUGRC** (P3): areas under risk-coverage curves; one number for how well confidence separates right from wrong answers. E-AURC removes the part due to accuracy alone; AUGRC counts undetected errors averaged over all thresholds.
+- **Paired bootstrap** (P3): re-drawing the same test images for both models many times to get an interval for their difference.
+- **Holm correction** (P3): a stricter bar for each test when several tests are run together.

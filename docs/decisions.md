@@ -238,3 +238,18 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
   2. Accept the gap as explained by the listed differences without a new run (weaker: the explanation stays untested, and an under-trained ResNet-18 would be frozen as a study baseline).
   3. Drop the Kaggle-copy comparison as uninformative (copy provenance unverified) and rely on the simulator comparison only.
 - **Srijeet's explanation:** _to fill_
+
+### D-033 | 2026-11-16 | P3 | D-032 resolved: methods review, then the v2 diagnostic (Srijeet chose option 1)
+- **Srijeet's instruction (2026-11-15):** before v2, review what exists and fix the training and evaluation logic for this and later phases, trying things on the Mac first; then run the v2 diagnostic as recommended.
+- **Review:** `docs/research/P3_methods_review.md` (findings, sources, proposals). Method papers entered through `configs/p1_lit_search_v3.yaml` (screening amendment 3); the bib key `hendrycks2019` became `hendrycks2019b` because a second Hendrycks 2019 paper was added (docs updated).
+- **Code changes (all with tests; v1 behaviour unchanged by default):**
+  - `lenser.train`: `optimizer` (adamw | adam), `schedule` (warmup_cosine | onecycle), `decay_norm_and_bias`, `patience`; a non-finite training loss now stops the run.
+  - `lenser.models`: `resnet18_pt` (ImageNet weights; RGB filters summed into one channel).
+  - `lenser.uncertainty` (new): equal-mass and debiased calibration error, class-wise ECE, risk-coverage curve, AURC, excess AURC, AUGRC, selective accuracy, temperature scaling, ensemble mean. Formulas were checked in the source PDFs. A first version of equal-mass binning split tied confidences across bins depending on data order; a test caught it and ties now share a bin.
+  - `lenser.stats` (new): bootstrap interval (optionally stratified), exact McNemar, Holm.
+  - `lenser.baselines`: every run also records these candidate estimators, a validation-fitted temperature and after-scaling metrics. They are descriptive until P4 fixes the confirmatory set.
+- **Mac trials (exploratory, not results):** a three-recipe trial on a small subset of the Kaggle copy; the v2 job code end to end on a tiny subset; the new estimators on the saved v1 logits.
+- **v2 diagnostic (`configs/p3_baselines_kaggle_v2.yaml`, job `p3_baselines_kaggle_v2`, pinned to `e98efc9`), POST HOC:** ResNet-18 from scratch with the upstream recipe, and `resnet18_pt` with the AdamW recipe; same data, split and seeds as v1; 3 seeds each. Scope is one arm larger than the option described in D-032 (the pretrained arm was added after the Mac trial). **Estimate: about 2 GPU-hours on a T4** (v1 epoch times: about 25 s per ResNet epoch, plus data checks). Covered by the standing approval in D-029.
+- **Launch:** Kaggle allows 2 GPU batch sessions per account; the push is retried until a slot frees (see HANDOFF).
+- **Still to decide after v2 and the simulator job:** the final recipe and a 5-seed training run of the study models on the simulator (proposal in the review, needs a GPU estimate and approval).
+- **Srijeet's explanation:** _to fill_
