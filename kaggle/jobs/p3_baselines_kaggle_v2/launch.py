@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 JOB_DIR = "kaggle/jobs/p3_baselines_kaggle_v2"
-PINNED_COMMIT = "18ba9ca9f8867dc6266020ee89f4ed0724ce3dac"
+PINNED_COMMIT = "e98efc958c5ec7e085e7b6ac4fabe21599abf902"
 EXTRAS = ""
 CLONE_DIR = Path("/tmp/Lenser")
 OUT_DIR = Path("/kaggle/working")
