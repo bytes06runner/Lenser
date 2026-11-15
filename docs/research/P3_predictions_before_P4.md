@@ -21,8 +21,9 @@ Sources: `results/p3/information_v1.json` (information limit per test image), `r
    so a slightly larger ring means "vortex". This is hypothesis H2 (ring-size shortcut), now with a physical
    measure behind it.
 3. **CDM class (recipe as coded): accuracy and confidence rise together with the refit S/N**, and confidence
-   follows accuracy closely across S/N bins. For this class the models' confidence tracks the physically
-   available signal.
+   follows accuracy across most S/N bins, but the lowest-S/N bins are overconfident (confidence above accuracy;
+   size in `docs/generated/P3_evidence.md`). For this class the models' confidence mostly tracks the physically
+   available signal (audit P3 L6).
 4. **With the subhalo mass-function slope that DeepLenseSim's own docstring states (the standard CDM value),
    the CDM signal is below detection for almost every image even for an oracle observer** (claim C2's premise;
    still to be checked with a properly normalised population, U4).

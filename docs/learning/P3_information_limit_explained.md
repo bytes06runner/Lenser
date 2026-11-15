@@ -34,7 +34,8 @@ to grade classifiers.
   refit: it mostly acts like *a slightly heavier lens* (bigger ring). Because every lens in the recipe has
   exactly the same mass, "bigger ring = vortex" is an easy shortcut.
 - The trained classifiers are near-perfect and very confident on vortex images *with the least real evidence*:
-  they use the shortcut. For the cold-dark-matter class, their confidence follows the real evidence.
+  they use the shortcut. For the cold-dark-matter class, their confidence mostly follows the real evidence,
+  though they are somewhat overconfident on the images with the least evidence.
 - With the subhalo mass slope that DeepLenseSim's own docstring states, the cold-dark-matter clumps carry almost
   no evidence even for the oracle.
 - We wrote predictions (P-1 to P-5) **before** any test on harder images, so they cannot be adjusted afterwards.
@@ -47,8 +48,9 @@ to grade classifiers.
   "seed" button, so we temporarily set numpy's global seed from the image's own seed and restore it afterwards.
 - **Real galaxies** (`source_model: cosmos`): real Hubble images of galaxies as the background source, with every
   galaxy assigned to train, validation or test by a fingerprint of its ID (never shared). Each also has a smooth
-  *twin* (`cosmos_twin`) with the same size, shape and brightness: comparing the two isolates "real galaxies are
-  lumpy" as one factor.
+  *twin* (`cosmos_twin`) whose size and ellipticity are measured on the same prepared galaxy image and whose
+  brightness is the same: comparing the two isolates *real galaxies are lumpy* as one factor (audit P3 M2 fixed
+  this; the first version took the size from a catalogue fit and was not a clean match).
 - **Instrument settings** (`instrument_settings`): blur and noise taken from lenstronomy's published descriptions
   of Euclid and Hubble, not typed by us.
 

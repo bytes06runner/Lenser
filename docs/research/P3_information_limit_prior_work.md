@@ -41,7 +41,7 @@ No paper in the v1-v4 searches scores a **classifier's stated confidence, calibr
 a per-image physical signal-to-noise (oracle or marginalised) across a realism ladder. This is the specific
 gap the centrepiece addresses. Allowed wording (rule 6): *we are not aware of prior work that evaluates the
 calibration and abstention of substructure classifiers against a per-image sensitivity measure*, with the
-search date. Not allowed: "first", "novel metric", "new sensitivity measure".
+search date. Not allowed: *first*, *novel metric*, *new sensitivity measure*.
 
 ## Consequences for the design of U3 (marginalised limit)
 

@@ -60,8 +60,11 @@ def _fake_sample(root, n=60):
     ])
     cat.writeto(root / S.CATALOG)
     sf = np.tile([1.0, 10.0, 1.5, 0.8, 0.0, 15.0, 15.0, 0.2], (n, 1))
+    status = np.tile([1, 1, 1, 1, 1], (n, 1))
+    status[0, -1] = 0                                     # galaxy 0: failed Sersic fit -> must be excluded
     fits.BinTableHDU.from_columns([fits.Column(name="IDENT", format="K", array=idents),
-                                   fits.Column(name="SERSICFIT", format="8D", array=sf)]).writeto(root / S.FITS_CATALOG)
+                                   fits.Column(name="SERSICFIT", format="8D", array=sf),
+                                   fits.Column(name="FIT_STATUS", format="5J", array=status)]).writeto(root / S.FITS_CATALOG)
     return idents
 
 
@@ -73,7 +76,7 @@ def test_pools_are_disjoint_by_galaxy_and_stamps_load(tmp_path):
     train = S.CosmosPool(tmp_path, buckets=list(range(8)))
     val = S.CosmosPool(tmp_path, buckets=[8])
     test = S.CosmosPool(tmp_path, buckets=[9])
-    assert len(train) + len(val) + len(test) == 60
+    assert len(train) + len(val) + len(test) == 59        # galaxy 0 has a failed fit
     assert_disjoint({"train": [str(i) for i in train.ident], "val": [str(i) for i in val.ident],
                      "test": [str(i) for i in test.ident]})
     st = train.stamp(0)
@@ -161,7 +164,7 @@ def test_cosmos_inventory_script_on_fake_sample(tmp_path):
     (tmp_path / "c.yaml").write_text(yaml.safe_dump(cfg))
     assert inv.main([str(tmp_path / "c.yaml"), str(tmp_path / "r.json"), "--allow-dirty"]) == 0
     r = json.loads((tmp_path / "r.json").read_text())["results"]
-    assert r["catalogue_galaxies"] == 60 and sum(p["n_galaxies"] for p in r["pools"].values()) == 60
+    assert r["catalogue_galaxies"] == 60 and sum(p["n_galaxies"] for p in r["pools"].values()) == 59
     assert r["manifest"]["n_files"] == 3
 
 

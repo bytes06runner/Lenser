@@ -147,9 +147,14 @@ class CosmosPool:
         if len(cat) != len(fit) or not np.array_equal(np.asarray(cat["IDENT"]), np.asarray(fit["IDENT"])):
             raise ValueError("catalog and fits catalog are not aligned")
         keep = []
+        names = [n.upper() for n in fit.columns.names]
+        status = np.asarray(fit["FIT_STATUS"]) if "FIT_STATUS" in names else None
         for i in range(len(cat)):
             sf = np.asarray(fit["SERSICFIT"][i], dtype=np.float64)
             if not np.all(np.isfinite(sf)) or sf[1] <= 0 or not (0 < sf[3] <= 1):
+                continue
+            # readme: the LAST of the 5 FIT_STATUS numbers is SERSICFIT's; 0 or 5 means the fit failed (audit L11)
+            if status is not None and int(np.ravel(status[i])[-1]) in (0, 5):
                 continue
             twin = sersic_twin(sf)
             hlr = twin["R_sersic"]

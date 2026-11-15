@@ -22,7 +22,7 @@ from pathlib import Path
 from lenser.results_io import read_results
 
 LICENCES = Path("results/p3b/source_licences_v1.json")
-COSMOS = Path("results/p3b/cosmos_inventory_v1.json")
+COSMOS = Path("results/p3b/cosmos_inventory_v2.json") if Path("results/p3b/cosmos_inventory_v2.json").exists() else Path("results/p3b/cosmos_inventory_v1.json")
 PYHALO = Path("results/p3b/p3b_information_pyhalo_v1.json")
 DESIGN = Path("results/p4/p4_design_severities_v1.json")
 POWER = Path("results/p4/power_v1.json")

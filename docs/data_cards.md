@@ -68,12 +68,12 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - How to cite: lenstronomy papers (Birrer & Amara 2018; Birrer et al. 2021, JOSS) — **enter via scripted search before citing** (rule 5).
 
 ### pyHalo
-- Source: https://github.com/dangilman/pyHalo; PyPI release current on 2026-11-15 (not installed yet).
+- Source: https://github.com/dangilman/pyHalo. Superseded by the entry *pyHalo CDM populations* below: pyHalo 1.4.6 is installed through the `halo` extra (D-039).
 - License: MIT (E3).
 - How to cite: to find via scripted search when rung R3 is built.
 
 ### Colossus
-- License: MIT (PyPI metadata, 2026-11-15). DeepLenseSim lists it as a dependency; we do not use it yet.
+- License: MIT (PyPI metadata, 2026-11-15). Installed as a pyHalo dependency through the `halo` extra (D-039).
 
 ### ML4SCI/DeepLense (code)
 - Source: https://github.com/ML4SCI/DeepLense at `0f17e80` (latest on 2026-11-15).
@@ -87,7 +87,7 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - Classes: `no_sub`, `cdm`, `axion` (DeepLenseSim's three Model I classes).
 - Image shape, dtype: `num_pix` × `num_pix` float32 counts (150 × 150 for the Model I presets).
 - Split used here and seeds: each split has its own `split_id`; image seed = `SeedSequence(base_seed, (split_id, class_id, index))`. Disjointness is guaranteed by construction and checked by content hash in every run.
-- Runs so far: `timing_v1` (E6): a small sanity and timing run, not a training set.
+- Runs so far: `timing_v1` (E6): a small sanity and timing run, not a training set. `p3_baselines_sim_v1` (P3 training data, generated inside the Kaggle job, recipe `deeplensesim_model_I`, base seed 20261116, split ids 0/1/2; image-hash digest and disjointness in `results/kaggle/p3_baselines_sim/20261116-0235_18ba9ca/p3_baselines_sim_v1/results.json`; the images themselves are not stored, they are re-made from the seeds).
 - Known issues: point-mass subhalos only; Model II/III (Euclid/HST-like) presets not written yet; pixel values do not match DeepLenseSim's files bit for bit (different lenstronomy version, different random numbers).
 
 ### lenser.sim instrument-derived settings (U5, D-038; not yet used for any dataset)
@@ -96,13 +96,13 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - License: lenstronomy BSD-3-Clause (its instrument descriptions are part of the package).
 - Known simplifications: Gaussian PSF (not the instruments' real PSF shapes); no lens-galaxy light; smooth Sérsic source; single band.
 
-### pyHalo CDM populations (U4, D-039; not yet used for any dataset)
+### pyHalo CDM populations (U4, D-039, host mass fixed in D-044; used only for descriptive information-limit runs so far)
 - Source: pyHalo 1.4.6 (`pip install pyHalo==1.4.6`, extra `halo`), https://github.com/dangilman/pyHalo; License: MIT. Dependencies colossus (MIT) and mcfit.
 - Used through `substructure_model: pyhalo_cdm` in `lenser.sim.deeplense_like.SimSettings`; settings `pyhalo_sigma_sub`, `pyhalo_log_mlow`, `pyhalo_log_mhigh`, `pyhalo_shmf_log_slope`, `pyhalo_los_normalization`, `pyhalo_cone_arcsec`.
 - How to cite: pyHalo's papers must enter through the scripted search before citing (rule 5).
 - Known issues: pyHalo has no seed argument (handled, D-039); multi-plane rendering with line-of-sight haloes is slower than single-plane.
 
 ### Real-galaxy source candidates (U6; licences recorded by `scripts/p3b_source_licences.py` → `results/p3b/source_licences_v1.json`)
-- **GalSim COSMOS real galaxy dataset** (Zenodo, DOI 10.5281/zenodo.3242143): licence as recorded in the results file (CC-BY-4.0 on 2026-11-16); HST ACS F814W postage stamps in two depth cuts (23.5 and 25.2 mag samples, file sizes and checksums in the results file). Preferred U6 source sample: space-based resolution, standard in lensing simulations. Cite the dataset DOI plus the GalSim and COSMOS papers once they enter through the scripted search (rule 5). Not downloaded yet.
+- **GalSim COSMOS real galaxy dataset** (Zenodo, DOI 10.5281/zenodo.3242143): licence as recorded in the results file (CC-BY-4.0 on 2026-11-16); HST ACS F814W postage stamps in two depth cuts (23.5 and 25.2 mag samples, file sizes and checksums in the results file). Preferred U6 source sample: space-based resolution, standard in lensing simulations. Cite the dataset DOI plus the GalSim and COSMOS papers once they enter through the scripted search (rule 5). **Downloaded 2026-11-16** into `data/raw/cosmos_real_galaxy/` (gitignored); the archive's MD5 equals the one Zenodo records; archive SHA-256, per-file manifest (`data/manifests/cosmos_23.5.sha256`) and galaxy-pool counts in `results/p3b/cosmos_inventory_v1.json` and `docs/generated/P3b_evidence.md`. The v1 inventory's stamp sizes predate the neighbour-removal fix (audit L1); the v2 inventory supersedes them.
 - **Galaxy10 DECaLS** (Zenodo, DOI 10.5281/zenodo.10845026): licence recorded in the same file (CC-BY-4.0 on 2026-11-16); ground-based images, the source sample of DeepLense Model IV. For comparison only. The Legacy Surveys acknowledgement text applies if used.
 - **Split rule for U6 (binding):** sources are split by galaxy ID before any image is made; train, validation and every test set use disjoint galaxies (rule 4). Model IV's shared-galaxy split (P2 finding H4) must not be repeated.

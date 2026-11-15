@@ -36,18 +36,18 @@ R0's (150 × 150 pixels of 0.05″) unless stated.
 | F4 source complexity | `source_model`: `cosmos_twin` → `cosmos` (test-pool galaxies) | twin (control) and real galaxy | real sources (U6); twin isolates complexity |
 | F5 physical subhaloes | `substructure_model: pyhalo_cdm` (cdm class only) with `pyhalo_sigma_sub` levels | 2-3 normalisations | claim C2 (U4) |
 | F6 line-of-sight haloes | `pyhalo_los_normalization` | 0, 0.5, 1 | interlopers (R3 of the brief) |
-| F7 instrument | full `instrument_settings` (Euclid VIS, HST F160W), resampled to the R0 grid | 2 instruments | realism as an astronomer means it |
+| F7 instrument | full `instrument_settings` (Euclid VIS, HST F160W), resampled to the R0 grid (resampling NOT implemented yet) | 2 instruments | realism as an astronomer means it |
 | R4 combined | F1-F4, F6 at their medium severity | 1 | the realistic case |
 
-**Test size:** 2,500 images per class per rung (OPEN §10.3; chosen from `results/p4/power_v1.json`: accuracy
-interval half-width, the calibration-error noise floor of a perfectly calibrated model, and McNemar power with
-Holm correction).
+**Test size:** 2,500 images per class per rung (OPEN §10.3; chosen from `results/p4/power_v2.json`, which gives
+per-class AND pooled precision: per-class numbers apply to the class-level predictions P-1, P-2 and class-wise
+calibration; audit P3 M1).
 
 ## 4. Metrics (U9; estimators fixed here, computed by `lenser.metrics` / `lenser.uncertainty`)
 
 - **Primary (proper scores):** NLL and Brier score on every rung.
 - **Calibration:** class-wise ECE and top-label ECE with **15 equal-mass bins**, reported together with the noise
-  floor from `results/p4/power_v1.json`; a miscalibration is claimed only above that floor.
+  floor from `results/p4/power_v2.json` (per-class unit for class-wise ECE); a miscalibration is claimed only above that floor.
 - **Abstention:** risk-coverage curve, AUGRC (primary), AURC and selective accuracy at coverage 0.8 (secondary).
 - **Accuracy and macro AUC:** reported, not primary.
 - **Information limit:** per image oracle, linearised and refit-marginalised S/N (`lenser.information`,
@@ -59,7 +59,8 @@ Holm correction).
 From `docs/research/P3_predictions_before_P4.md` (committed before any shifted evaluation):
 
 - **C1:** in the recipe as coded the substructure is far above the noise for an oracle (supported in P3,
-  descriptive); the task is hard because of lens/source ignorance, not noise.
+  descriptive: `results/p3/oracle_snr_v1.json`). The second half, that the task is hard because of lens/source
+  ignorance rather than noise, is NOT yet established: it is what the marginalised limit and the ladder test.
 - **C2:** with a physically normalised CDM population (F5) the cdm-vs-no-substructure signal falls below the
   marginalised limit for most images. *Against:* the marginalised S/N stays above 3 for most F5 images.
 - **C3 / P-3:** per-image refit S/N predicts correctness better than oracle S/N (compared by the AUC of each S/N as
@@ -106,7 +107,8 @@ are reported in a separate, labelled section and cannot support claims in the ab
 
 1. Final training recipe and epochs for U1 (after the v2 diagnostic).
 2. Exact severities for F1-F7 (proposal: chosen so that the median refit S/N spans from far above to below 3
-   across each factor's severities, computed on the R0 test lenses before freezing).
+   across each factor's severities, computed on a separate registered DESIGN split, never on test lenses:
+   `configs/p4_design_severities_v1.yaml` and `_v2`; no model involved).
 3. Test size per rung (proposal: 2,500 per class) and total Kaggle cost (estimate to write before generation).
 4. Nuisance set for the marginalised limit with real-galaxy sources.
 5. The final family of confirmatory comparisons (for Holm).
