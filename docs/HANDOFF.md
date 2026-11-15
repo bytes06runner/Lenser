@@ -34,7 +34,7 @@ Updated: 2026-11-15 19:33 IST | Account: B | Phase: P3 (in progress: full baseli
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
 - P2: `docs/audits/P2_audit.md` and `P2_recheck.md`; closed (D-028).
-- P3: no audit yet (phase not finished). `make test`: 221 passed, 1 skipped (Python 3.11); the suite also passed on Python 3.13 with all extras.
+- P3: no audit yet (phase not finished). `make test`: 220 passed, 1 skipped (Python 3.11); the suite also passed on Python 3.13 with all extras.
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
