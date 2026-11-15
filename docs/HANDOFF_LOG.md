@@ -67,3 +67,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Simulator baselines pulled and verified (ViT comparison outside tolerance, above); descriptive join shows the vortex shortcut pattern; predictions P-1..P-5 committed before any shifted evaluation.
 - U3 information limit (linear + refit) done with results; U4 pyHalo, U5 instruments, U6 COSMOS sources built and tested; v4 literature search and positioning (D-037..D-042).
 - P4 sample sizes by script; pre-registration DRAFT for Srijeet (no tag). Kaggle: v2 and pyHalo-information jobs running, design-severities job waiting for a slot.
+
+## 2026-11-16 03:41 IST | Account B | Phase P3 (audited) / P3b / P4-draft | 8b01da5
+- P3 complete: v2 diagnostic and simulator baselines verified; evidence page generated; gate verdict D-043 for Srijeet.
+- Independent P3 audit (41/8/6); all defects fixed or recorded in D-044, incl. the pyHalo host-mass error (affected runs superseded, v2 re-queued).
+- Added: COSMOS download and inventory, resampling to the R0 grid, per-class sample sizes, GPU estimate for the final run (about one week of quota).
