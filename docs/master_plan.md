@@ -1,7 +1,7 @@
 # Master plan (2026-11-16, Account A; Srijeet: no deadline, aim for the strongest honest result)
 
 This is the long-form plan behind `docs/HANDOFF.md`. It supersedes the order of work in
-`docs/roadmap.md` where they differ. Nothing here is a result. Items marked **[decide]** change the
+`docs/roadmap.md` where they differ. Nothing here is a result. Items marked **[in scope, D-036]** change the
 size of the study and need Srijeet's yes before work starts; everything confirmatory is fixed in the
 P4 pre-registration before any model sees a shifted test set (rules 2, 3).
 
@@ -21,15 +21,15 @@ claim to.
 |---|---|---|---|---|
 | U1 | Sound baselines | Train the CNN and the transformer properly (both pretrained, plus a from-scratch CNN), 5 seeds each | Conclusions about honesty are worthless if the models are under-trained; 5 seeds give ensembles and a seed spread | v2 diagnostic and simulator job running; final run to propose |
 | U2 | Information limit, oracle version | Signal-to-noise of the dark-matter effect for an observer who knows everything else | A physical ground truth for "should the model be sure here?" | Done for the P3 test split (`results/p3/oracle_snr_v1.json`) |
-| U3 | Information limit, marginalised version **[decide]** | The same, after removing the part of the signal that a slightly different lens or source could imitate (a Fisher-matrix projection using small changes of every lens and source parameter) | The oracle is too generous; this is the honest limit for an observer who does not know the lens. The gap between oracle and marginalised limit measures the lens-source degeneracy itself | Not started; needs a design note and tests on toy cases first |
-| U4 | Physical dark-matter populations **[decide]** | Replace the recipe's 25 heavy point masses by a properly normalised population of extended subhalos (pyHalo), and line-of-sight halos | Tests claim C2: is the benchmark's cold-dark-matter class easy only because of unphysical clumps? Without this, C2 cannot be stated | Exploratory trial only |
+| U3 | Information limit, marginalised version **[in scope, D-036]** | The same, after removing the part of the signal that a slightly different lens or source could imitate (a Fisher-matrix projection using small changes of every lens and source parameter) | The oracle is too generous; this is the honest limit for an observer who does not know the lens. The gap between oracle and marginalised limit measures the lens-source degeneracy itself | Not started; needs a design note and tests on toy cases first |
+| U4 | Physical dark-matter populations **[in scope, D-036]** | Replace the recipe's 25 heavy point masses by a properly normalised population of extended subhalos (pyHalo), and line-of-sight halos | Tests claim C2: is the benchmark's cold-dark-matter class easy only because of unphysical clumps? Without this, C2 cannot be stated | Exploratory trial only |
 | U5 | Realistic observing conditions | Euclid-like and HST-like blur and noise from published instrument settings, with noise actually added | The rungs must mean something to an astronomer | Not started (simulator presets to write) |
 | U6 | Real galaxy shapes as sources | Licensed real galaxy images instead of smooth blobs, split by galaxy so none is shared between training and testing | The most cited weakness of simulations | Licence check pending |
-| U7 | Dose-response ladders **[decide]** | Several strengths of every realism factor, not one step | Shows where honesty breaks and lets each curve be read against the information limit | Design in P4 |
+| U7 | Dose-response ladders **[in scope, D-036]** | Several strengths of every realism factor, not one step | Shows where honesty breaks and lets each curve be read against the information limit | Design in P4 |
 | U8 | Shortcut controls | Classes matched in trivial statistics; a lensing-blind classifier as a floor | Shows the networks use lensing, not quirks | Kaggle-copy trial found no strong shortcut; to formalise on the simulator |
 | U9 | Evaluation that cannot be gamed | Proper scores first, debiased calibration error, risk-coverage areas, paired statistics, multiple-test correction | Reviewers cannot dismiss the numbers as estimator artefacts | Library written and tested (`lenser.uncertainty`, `lenser.stats`); choices fixed in P4 |
 | U10 | Repairs, including one of our own | Temperature scaling, ensembles, augmentation, one domain-adaptation method, plus calibration that uses the recorded observing conditions | Answers "do fixes restore honesty or only accuracy?", measured against the information limit | P6 |
-| U11 | Label-free look at real lenses **[decide]** | Run frozen models on real lens cutouts and report only confidence and abstention | Shows whether real images look in-distribution; cannot validate anything | Later list |
+| U11 | Label-free look at real lenses **[in scope, D-036]** | Run frozen models on real lens cutouts and report only confidence and abstention | Shows whether real images look in-distribution; cannot validate anything | Later list |
 | U12 | Independent replication | The other account re-derives every headline number from raw files in a clean clone; a human expert reads the physics | Catches our own mistakes before a referee does | Every phase audit; expert via EMAIL-001 after P5 |
 
 ## 3. Order of work

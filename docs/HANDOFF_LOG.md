@@ -59,3 +59,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-16 01:00 IST | Account A | Phase P3 | 4946fe0
 - Master plan written (`docs/master_plan.md`): upgrades U1-U12, order of work, decisions needed. Srijeet: no deadline, strongest honest result.
+
+## 2026-11-16 01:01 IST | Account A | Phase P3 | 1ae7e0f
+- Srijeet put U3, U4, U7, U11 in scope (D-036). Both Kaggle jobs still running.

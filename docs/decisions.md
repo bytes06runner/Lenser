@@ -267,3 +267,8 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Seeds:** the config re-renders the P3 simulator TEST images (same base seed and split id) without noise; it is registered in `configs/split_registry.yaml` as a pairing with `p3_baselines_sim_v1/test`, which the registry allows for test splits only. Nothing new is drawn, so image i of class c lines up with the test logits.
 - **Status of claims:** this run supports C1 only (signal size in the recipe as coded). C2 (physical subhalo population) still needs a properly normalised population; C3/C4 need the trained models' logits and belong in the P4 pre-registration for the confirmatory version.
 - **Srijeet's explanation:** _to fill_
+
+### D-036 | 2026-11-16 | P3 | Scope: upgrades U3, U4, U7 and U11 are in (Srijeet's decision)
+- **Decision (Srijeet, in chat, 2026-11-16):** all four optional upgrades of `docs/master_plan.md` are in scope: U3 marginalised information limit, U4 physically normalised subhalo populations, U7 dose-response ladders, U11 label-free look at real lens images. No deadline; aim for the strongest honest result.
+- **Guard rails that stay:** each upgrade is designed and tested before any model is scored on it; the confirmatory analyses, severities and claims are fixed in the P4 pre-registration; U11 can only report label-free quantities and validates nothing; GPU estimates before every full run (rule 9); U3's fall-back is the oracle limit stated as an upper bound.
+- **Srijeet's explanation:** _to fill_
