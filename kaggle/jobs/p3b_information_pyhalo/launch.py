@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 JOB_DIR = "kaggle/jobs/p3b_information_pyhalo"
-PINNED_COMMIT = "REPLACE_WITH_FULL_40_CHARACTER_COMMIT_SHA"
+PINNED_COMMIT = "9731527054457a8f24e189fd845cad1bd9b7044f"
 EXTRAS = "[sim,halo]"
 CLONE_DIR = Path("/tmp/Lenser")
 OUT_DIR = Path("/kaggle/working")
