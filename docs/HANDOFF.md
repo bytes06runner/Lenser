@@ -24,7 +24,7 @@ Updated: 2026-11-16 08:01 IST | Account: B | Phase: P3 done and audited (gate ve
 ## Open questions for Srijeet
 1. P3 gate (D-043): accept the explanation for the simulator ViT comparison, require a further check, or amend the comparison?
 2. Pre-registration draft §10 (six items) and the GPU budget for the final models (about one week of quota).
-3. Carried: D-019 (P1 approval), second-mirror check, EMAIL-001/002 timing, rotate the pasted Kaggle token.
+3. Carried: D-019 (P1 approval), second-mirror check, rotate the pasted Kaggle token. EMAIL-002 SENT 2026-11-16 (await a reply; follow up politely after 1-2 weeks if none). EMAIL-001 after P5 results.
 
 ## Kaggle jobs (name, status, where outputs go)
 - `lenser-p3-baselines-sim`, `lenser-p3-baselines-kaggle-v2`: COMPLETE, committed.

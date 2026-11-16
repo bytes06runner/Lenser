@@ -66,7 +66,9 @@ Best regards,
 Srijeet Prasad Banerjee
 
 ### EMAIL-002 v2 (final draft): dataset links, generating code version, terms of use
-Status: FINAL DRAFT - not sent (Srijeet sends it himself from his own address; facts re-checked 2026-11-16: the
+Status: SENT 2026-11-16 (about 08:06 IST) by Srijeet to ml4-sci@cern.ch. The list returned one delivery failure for a
+single list member whose mailbox is inactive (not the list itself); no resend needed. No reply yet. Facts re-checked
+2026-11-16 before sending: the
 Model I-III Drive links still return 404; ML4SCI/DeepLense unchanged since `0f17e80`; DeepLenseSim issue #5 and PR #9 still open)
 To: ml4-sci@cern.ch
 Subject: [DeepLense] DeepLenseSim Model I-IV datasets: current download links and generating code version
