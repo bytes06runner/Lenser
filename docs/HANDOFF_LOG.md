@@ -93,3 +93,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-16 13:45 IST | Account B | Phase P4 | e6d64ac
 - Pre-registration open items closed under Srijeet's delegation (D-052): fixed training budget, final severities, R4a/R4b, 16-test Holm family, controls; new prior-aware information limit specified.
 - `docs/preregistration.md` rewritten as draft v2; `docs/P4_build_plan.md` (WP1-WP5) written for the coding session. No code in this step.
+
+## 2026-11-16 14:40 IST | Account B | Phase P4 (coding) | 4a6d9bb
+- WP1 (prior-aware information limit, linearity diagnostic) and WP4 (confirmatory statistics, lensing-blind floor) built with tests.
+- Tests corrected the gap definition (predicted class, D-053); independent check found the P-3 bootstrap ignoring lens pairing across rungs, fixed with the other findings (D-054). 380 tests pass.
