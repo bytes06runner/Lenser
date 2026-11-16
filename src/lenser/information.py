@@ -94,11 +94,22 @@ def project_out(signal: np.ndarray, variance: np.ndarray, jacobian: np.ndarray, 
     return Projection(float(np.sqrt(oracle2)), float(np.sqrt(marg2)), frac, rank, cond)
 
 
-def _augmented_residual2(b: np.ndarray, A: np.ndarray, rcond: float) -> tuple[float, int, float]:
+def _augmented_residual2(b: np.ndarray, A: np.ndarray, rcond: float,
+                         normalise_columns: bool = False) -> tuple[float, int, float]:
     """min over x of ||b - A x||^2 for a whitened signal b and design A, by SVD with a relative cutoff `rcond`.
-    Returns (squared residual, effective rank, condition number). Shared by the flat and prior-aware limits."""
+    Returns (squared residual, effective rank, condition number). Shared by the flat and prior-aware limits.
+
+    normalise_columns: scale every column to unit length first. The residual does not depend on column scaling
+    (same span), but the cutoff does: without it, one very large column (e.g. a prior row with a tiny variance)
+    raises the largest singular value and can silently drop real data directions (QA of WP1). Used by the
+    prior-aware limit; the flat projection keeps its original behaviour so committed results stay reproducible."""
     if A.shape[1] == 0 or not np.any(A):
         return float(b @ b), 0, float("nan")
+    if normalise_columns:
+        norms = np.linalg.norm(A, axis=0)
+        A = A[:, norms > 0] / norms[norms > 0]
+        if A.shape[1] == 0:
+            return float(b @ b), 0, float("nan")
     U, sv, _ = np.linalg.svd(A, full_matrices=False)
     keep = sv > rcond * sv[0]
     Uk = U[:, keep]
@@ -123,7 +134,8 @@ def prior_aware_snr(signal: np.ndarray, variance: np.ndarray, jacobian: np.ndarr
       None or inf : no usable population information (flat prior; zero precision).
     Limits: all 0 gives the oracle S/N; all flat gives the flat-prior projection of `project_out`.
     Assumes a linear model and a Gaussian population; for a non-Gaussian population (e.g. uniform) only its
-    variance is used, which is the stated approximation.
+    variance is used, which is the stated approximation. How linear the image really is over one population
+    standard deviation is measured by `prior_linearity` and must be reported next to this limit.
     """
     s = np.asarray(signal, dtype=np.float64).ravel()
     v = np.asarray(variance, dtype=np.float64).ravel()
@@ -150,7 +162,7 @@ def prior_aware_snr(signal: np.ndarray, variance: np.ndarray, jacobian: np.ndarr
     A_aug = np.vstack([A, np.diag(root_prec)]) if A.shape[1] else A
     b_aug = np.concatenate([b, np.zeros(A.shape[1])])
     oracle2 = float(b @ b)
-    r2, rank, cond = _augmented_residual2(b_aug, A_aug, rcond)
+    r2, rank, cond = _augmented_residual2(b_aug, A_aug, rcond, normalise_columns=True)
     return {"snr_oracle": float(np.sqrt(oracle2)), "snr_prior": float(np.sqrt(r2)),
             "fraction_absorbed_prior": 0.0 if oracle2 == 0 else max(0.0, 1.0 - r2 / oracle2),
             "n_known": int((~free).sum()), "n_flat": int(np.sum(precision == 0)),
@@ -175,6 +187,9 @@ def nuisance_prior_from_settings(sim, nuisance=DEFAULT_NUISANCE) -> list:
                       limit for real galaxies conservative in these three parameters.
     """
     s = sim.s
+    if s.source_model == "sersic" and s.source_knots > 0:
+        raise ValueError("source knots are drawn at random but are not nuisance parameters; the prior-aware limit "
+                         "is not defined for settings with source_knots > 0")
     theta0 = float(sim.theta_e(s.main_halo_mass))
     a = np.log(10.0) * s.main_halo_log10_mass_sigma / 2.0
     real_source = s.source_model != "sersic"
@@ -252,6 +267,36 @@ def smooth_jacobian(sim, parts, nuisance=DEFAULT_NUISANCE, step_scale: float = 1
     return np.stack(cols, axis=1), names
 
 
+def prior_linearity(sim, parts, nuisance, prior_variance, variance: np.ndarray, jacobian: np.ndarray) -> dict:
+    """How linear is the smooth image over ONE population standard deviation of each Gaussian-spread nuisance
+    parameter? For parameter k with spread sigma_k: render the smooth image shifted by +sigma_k and by -sigma_k,
+    and compare with the linear prediction +-J_k sigma_k (all whitened by the noise):
+
+        nonlinearity_k = max over the two signs of ||(shifted - smooth) - (+-J_k sigma_k)|| / ||J_k sigma_k||
+
+    0 = perfectly linear; values near or above 1 mean the Gaussian-linear prior-aware limit is only a rough
+    approximation for that parameter (QA of WP1). Known (0) and flat (None/inf) parameters are skipped."""
+    w = 1.0 / np.sqrt(np.asarray(variance, dtype=np.float64).ravel())
+    lens_list, src_list = parts.lens_list[:2], parts.src_list
+    base_lens = [dict(k) for k in parts.lens_kw[:2]]
+    base_src = [dict(k) for k in parts.src_kw]
+    smooth = sim.render(lens_list, base_lens, src_list, base_src, parts.exp_time).ravel()
+    out = {}
+    for col, ((block, idx, name, _, _), pv) in enumerate(zip(nuisance, prior_variance)):
+        if pv is None or not np.isfinite(pv) or pv <= 0:
+            continue
+        sd = float(np.sqrt(pv))
+        lin = jacobian[:, col] * sd * w
+        worst = 0.0
+        for sign in (1.0, -1.0):
+            lk, sk = [dict(k) for k in base_lens], [dict(k) for k in base_src]
+            (lk if block == "lens" else sk)[idx][name] += sign * sd
+            shifted = sim.render(lens_list, lk, src_list, sk, parts.exp_time).ravel()
+            worst = max(worst, float(np.linalg.norm((shifted - smooth) * w - sign * lin) / np.linalg.norm(lin)))
+        out[f"{block}{idx}.{name}"] = worst
+    return {"per_parameter": out, "max": max(out.values()) if out else 0.0}
+
+
 def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: float = 1e-8,
                       step_check: bool = False, prior_variance=None) -> dict:
     """Oracle and marginalised S/N of one image. `sim` must have noise switched off. With `prior_variance` (one entry
@@ -273,6 +318,7 @@ def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: f
     if prior_variance is not None:
         pri = prior_aware_snr(full - smooth, var, J, prior_variance, rcond=rcond)
         out.update({k: pri[k] for k in ("snr_prior", "fraction_absorbed_prior", "n_known", "n_flat")})
+        out["prior_nonlinearity_max"] = prior_linearity(sim, parts, nuisance, prior_variance, var, J)["max"]
     if step_check:  # finite-difference convergence: halve the steps and compare
         J2, _ = smooth_jacobian(sim, parts, nuisance, step_scale=0.5)
         rel = np.linalg.norm(J2 - J, axis=0) / np.maximum(np.linalg.norm(J, axis=0), 1e-300)
@@ -358,4 +404,5 @@ def batch_one(args: tuple[str, int]) -> dict:
             "fraction_absorbed_linear": lin["fraction_absorbed"], "condition_number": lin["condition_number"],
             "effective_rank": lin["effective_rank"], "snr_refit": ref["snr_refit"], "refit_status": ref["status"],
             "refit_nfev": ref["nfev"], "refit_shift_steps": ref["parameter_shift_in_steps"],
-            **({"snr_prior": lin["snr_prior"]} if "snr_prior" in lin else {})}
+            **({"snr_prior": lin["snr_prior"], "prior_nonlinearity_max": lin["prior_nonlinearity_max"]}
+               if "snr_prior" in lin else {})}

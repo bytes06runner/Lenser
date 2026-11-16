@@ -6,7 +6,7 @@ are PAIRED: row i of both belongs to the same sealed lens (rung re-renders share
 rungs are resampled image by image. Every resampling seed is derived from names (`derive_seed`), never typed.
 
 Hypotheses are one-sided ("the effect is larger than zero"). A bootstrap p-value here is
-(1 + #{resampled estimate <= 0}) / (B + 1): the share of resamples that do not show the effect. Its smallest
+(1 + #{resampled estimate <= 0 or undefined}) / (B + 1): the share of resamples that do not show the effect. Its smallest
 possible value is 1 / (B + 1), so B must be large enough for the smallest Holm level in use (checked by the
 family script, WP5).
 
@@ -19,10 +19,12 @@ Contents
 - accuracy_drop_test                P-1 (accuracy part): exact one-sided McNemar on the paired images
 - intersection_union                P-1: both parts must hold; p = the larger p-value
 - auc, auc_difference_test          P-3: does one per-image score predict correctness better than another?
+                                    (resamples whole lenses across rungs: cluster bootstrap)
+- two_class_accuracy                model accuracy on "a or b?", beside the ideal-observer ceiling
 - share_below_test                  C2: is the share of values below a threshold larger than a given share?
 - coverage_threshold, selective_at_threshold   abstention threshold frozen on R0 validation
 - group_table, quantile_groups, paired_flip_share    shortcut controls (worst group, flips)
-- image_statistics, fit_logistic, predict_logistic   the lensing-blind floor
+- image_statistics, logistic_loss, fit_logistic, predict_logistic   the lensing-blind floor
 """
 
 from __future__ import annotations
@@ -46,25 +48,32 @@ def derive_seed(*names) -> int:
 
 
 def _bootstrap(stat: Callable[[np.ndarray], float], groups: list[np.ndarray], n_boot: int, seed: int,
-               level: float = 0.95) -> dict:
-    """Bootstrap of `stat(idx)`, resampling within each group of row indices; one-sided p-value for stat > 0."""
+               level: float = 0.95, members: list[np.ndarray] | None = None) -> dict:
+    """Percentile bootstrap of `stat(idx)` with a one-sided p-value for stat > 0.
+
+    `groups` are strata; inside each, UNITS are resampled with replacement. Without `members` a unit is one row.
+    With `members`, unit u stands for the rows members[u] (e.g. every rung of one sealed lens), so rows that share
+    a lens are resampled together and their dependence is kept (cluster bootstrap; QA of WP4).
+
+    p-value = (1 + #{resamples not showing the effect}) / (B + 1), where a resample whose statistic is undefined
+    (NaN) counts as not showing the effect (conservative; QA of WP4). The interval uses the defined resamples."""
     if n_boot < 1:
         raise ValueError("n_boot must be at least 1")
     if any(len(g) == 0 for g in groups):
-        raise ValueError("every resampling group needs at least one image")
+        raise ValueError("every resampling group needs at least one unit")
+    rows = (lambda units: units) if members is None else (lambda units: np.concatenate([members[u] for u in units]))
     rng = np.random.default_rng(seed)
-    full = np.concatenate(groups)
-    estimate = float(stat(full))
+    estimate = float(stat(rows(np.concatenate(groups))))
     values = np.empty(n_boot)
     for b in range(n_boot):
-        idx = np.concatenate([g[rng.integers(0, len(g), len(g))] for g in groups])
-        values[b] = stat(idx)
+        values[b] = stat(rows(np.concatenate([g[rng.integers(0, len(g), len(g))] for g in groups])))
     finite = values[np.isfinite(values)]
     if len(finite) == 0:
         raise ValueError("the statistic is undefined in every resample")
     alpha = (1.0 - level) / 2.0
+    not_shown = int(np.sum(finite <= 0)) + (n_boot - len(finite))
     return {"estimate": estimate, "lo": float(np.quantile(finite, alpha)), "hi": float(np.quantile(finite, 1 - alpha)),
-            "p_value": float((1 + np.sum(finite <= 0)) / (len(finite) + 1)), "n_boot": int(n_boot),
+            "p_value": float((1 + not_shown) / (n_boot + 1)), "n_boot": int(n_boot),
             "n_undefined": int(n_boot - len(finite)), "seed": int(seed), "level": level}
 
 
@@ -185,6 +194,8 @@ def auc(score, positive) -> float:
     pos = np.asarray(positive, dtype=bool)
     if s.shape != pos.shape or s.ndim != 1:
         raise ValueError("score and positive must be 1-D arrays of the same length")
+    if not np.all(np.isfinite(s)):
+        raise ValueError("scores must be finite")
     n1, n0 = int(pos.sum()), int((~pos).sum())
     if n1 == 0 or n0 == 0:
         return float("nan")
@@ -198,16 +209,28 @@ def auc(score, positive) -> float:
     return float((ranks[pos].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
 
 
-def auc_difference_test(score_a, score_b, correct, strata, n_boot: int, seed: int) -> dict:
-    """H1: AUC(score_a predicts correctness) - AUC(score_b predicts correctness) > 0 (P-3), on the same images,
-    bootstrap stratified by `strata` (e.g. class x rung). Resamples in which every image is right (or wrong) leave
-    the AUC undefined; they are dropped and counted (`n_undefined`)."""
+def auc_difference_test(score_a, score_b, correct, strata, clusters, n_boot: int, seed: int) -> dict:
+    """H1: AUC(score_a predicts correctness) - AUC(score_b predicts correctness) > 0 (P-3), on the same rows.
+
+    Rows are (lens, rung) pairs pooled over several rungs. The same sealed lens appears on every rung, so rows are
+    NOT independent: `clusters` gives each row its lens id and whole lenses (all their rungs) are resampled together,
+    within `strata` (the lens's true class, constant across rungs). Resampling rows independently would make the
+    interval too narrow (QA of WP4). Undefined resamples (all right or all wrong) count as no effect."""
     a, b = np.asarray(score_a, float), np.asarray(score_b, float)
-    c, st = np.asarray(correct, bool), np.asarray(strata)
-    if not (a.shape == b.shape == c.shape == st.shape):
+    c, st, cl = np.asarray(correct, bool), np.asarray(strata), np.asarray(clusters)
+    if not (a.shape == b.shape == c.shape == st.shape == cl.shape):
         raise ValueError("all inputs must have the same shape")
-    groups = [np.flatnonzero(st == g) for g in np.unique(st)]
-    return _bootstrap(lambda i: auc(a[i], c[i]) - auc(b[i], c[i]), groups, n_boot, seed)
+    ids, inverse = np.unique(cl, return_inverse=True)
+    members = [np.flatnonzero(inverse == u) for u in range(len(ids))]
+    unit_stratum = []
+    for m in members:
+        s = np.unique(st[m])
+        if len(s) != 1:
+            raise ValueError("every cluster (lens) must lie in exactly one stratum (its true class)")
+        unit_stratum.append(s[0])
+    unit_stratum = np.asarray(unit_stratum)
+    groups = [np.flatnonzero(unit_stratum == g) for g in np.unique(unit_stratum)]
+    return _bootstrap(lambda i: auc(a[i], c[i]) - auc(b[i], c[i]), groups, n_boot, seed, members=members)
 
 
 # ------------------------------------------------------------------ abstention at a frozen threshold
@@ -216,12 +239,14 @@ def auc_difference_test(score_a, score_b, correct, strata, n_boot: int, seed: in
 def coverage_threshold(confidence, coverage: float) -> float:
     """Confidence threshold that keeps `coverage` of the images: the smallest confidence among the
     ceil(coverage * n) most confident ones. Fitted on R0 VALIDATION and frozen with the models."""
-    c = np.sort(np.asarray(confidence, dtype=np.float64))[::-1]
-    if c.ndim != 1 or len(c) == 0:
-        raise ValueError("confidence must be a non-empty 1-D array")
+    c = np.asarray(confidence, dtype=np.float64)
+    if c.ndim != 1 or len(c) == 0 or not np.all(np.isfinite(c)):
+        raise ValueError("confidence must be a non-empty 1-D array of finite numbers")
     if not 0.0 < coverage <= 1.0:
         raise ValueError("coverage must be in (0, 1]")
-    return float(c[int(np.ceil(coverage * len(c))) - 1])
+    c = np.sort(c)[::-1]
+    k = int(np.ceil(round(coverage * len(c), 9)))          # round first: 0.07 * 100 is 7.000000000000001
+    return float(c[k - 1])
 
 
 def selective_at_threshold(probs, labels, threshold: float) -> dict:
@@ -237,12 +262,17 @@ def selective_at_threshold(probs, labels, threshold: float) -> dict:
 
 
 def quantile_groups(values, n_groups: int) -> np.ndarray:
-    """Group index 0..n_groups-1 by the values' own quantiles (e.g. Einstein-radius terciles of the rung)."""
+    """Group index 0..n_groups-1 by the values' own ranks (e.g. Einstein-radius terciles of the rung). Equal values
+    always share a group (average ranks, as the equal-mass calibration bins), so heavy ties give unequal groups;
+    the counts are reported by group_table."""
+    from lenser.uncertainty import _bins_equal_mass
+
     v = np.asarray(values, dtype=np.float64)
     if n_groups < 1:
         raise ValueError("n_groups must be at least 1")
-    edges = np.quantile(v, np.linspace(0, 1, n_groups + 1)[1:-1])
-    return np.searchsorted(edges, v, side="right")
+    if v.ndim != 1 or len(v) == 0 or not np.all(np.isfinite(v)):
+        raise ValueError("values must be a non-empty 1-D array of finite numbers")
+    return _bins_equal_mass(v, n_groups)
 
 
 def group_table(probs, labels, groups) -> list[dict]:
@@ -264,6 +294,18 @@ def group_table(probs, labels, groups) -> list[dict]:
                              "n_predicted": int(np.sum(in_group & (pred == c))),
                              "gap": confidence_gap(p[in_group], y[in_group], int(c))})
     return rows
+
+
+def two_class_accuracy(probs, labels, cls_a: int, cls_b: int) -> float:
+    """Accuracy on the two-class question 'a or b?' over images whose true class is a or b, choosing the larger of
+    the two predicted probabilities (the model's three-class output renormalised over the two classes). Compared
+    with the ideal-observer ceiling lenser.information.ideal_observer_accuracy (pre-registration §4)."""
+    p, y = _check(probs, labels)
+    m = (y == cls_a) | (y == cls_b)
+    if not m.any():
+        raise ValueError("no images of either class")
+    pick = np.where(p[m, cls_a] >= p[m, cls_b], cls_a, cls_b)
+    return float(np.mean(pick == y[m]))
 
 
 def paired_flip_share(probs_a, probs_b) -> float:
@@ -325,6 +367,21 @@ def image_statistics(images, spec: dict) -> np.ndarray:
     return np.array([[v for name, opt in spec.items() for v in _feature(im, name, opt or {})] for im in imgs])
 
 
+def logistic_loss(theta: np.ndarray, Z: np.ndarray, Y: np.ndarray, l2: float) -> tuple[float, np.ndarray]:
+    """Mean multinomial negative log-likelihood + (l2 / 2) ||W||^2 and its gradient. theta = [W (d x k) flat, c (k)];
+    Z standardised features (n, d); Y one-hot labels (n, k)."""
+    n, d = Z.shape
+    k = Y.shape[1]
+    W, c = theta[: d * k].reshape(d, k), theta[d * k:]
+    logits = Z @ W + c
+    logits -= logits.max(axis=1, keepdims=True)
+    P = np.exp(logits)
+    P /= P.sum(axis=1, keepdims=True)
+    val = -np.mean(np.log(np.clip((P * Y).sum(axis=1), 1e-300, None))) + 0.5 * l2 * np.sum(W ** 2)
+    G = (P - Y) / n
+    return float(val), np.concatenate([(Z.T @ G + l2 * W).ravel(), G.sum(axis=0)])
+
+
 def fit_logistic(X, y, l2: float, n_classes: int | None = None) -> dict:
     """Multinomial logistic regression with an L2 penalty `l2` on the weights (not the intercepts), on
     standardised features, by L-BFGS. Returns a model dict usable by predict_logistic."""
@@ -336,24 +393,15 @@ def fit_logistic(X, y, l2: float, n_classes: int | None = None) -> dict:
         raise ValueError("X must be (n, d) and y (n,)")
     if l2 < 0:
         raise ValueError("l2 must be >= 0")
+    if not np.all(np.isfinite(X)):
+        raise ValueError("features must be finite")
     k = int(n_classes or y.max() + 1)
     mu, sd = X.mean(axis=0), X.std(axis=0)
     sd = np.where(sd > 0, sd, 1.0)
     Z = (X - mu) / sd
-    n, d = Z.shape
+    d = Z.shape[1]
     Y = np.eye(k)[y]
-
-    def loss(theta):
-        W, c = theta[: d * k].reshape(d, k), theta[d * k:]
-        logits = Z @ W + c
-        logits -= logits.max(axis=1, keepdims=True)
-        P = np.exp(logits)
-        P /= P.sum(axis=1, keepdims=True)
-        val = -np.mean(np.log(np.clip((P * Y).sum(axis=1), 1e-300, None))) + 0.5 * l2 * np.sum(W ** 2)
-        G = (P - Y) / n
-        return val, np.concatenate([(Z.T @ G + l2 * W).ravel(), G.sum(axis=0)])
-
-    res = minimize(loss, np.zeros(d * k + k), jac=True, method="L-BFGS-B")
+    res = minimize(logistic_loss, np.zeros(d * k + k), args=(Z, Y, l2), jac=True, method="L-BFGS-B")
     return {"W": res.x[: d * k].reshape(d, k), "c": res.x[d * k:], "mu": mu, "sd": sd,
             "converged": bool(res.success), "n_iter": int(res.nit)}
 

@@ -122,10 +122,38 @@ def test_auc_difference_detects_the_informative_score():
     informative = strength + rng.normal(0, 0.5, n)
     noisy = strength + rng.normal(0, 5.0, n)
     strata = rng.integers(0, 4, n)
+    lens = np.arange(n)                                                     # one row per lens
     B = 499
-    r = C.auc_difference_test(informative, noisy, correct, strata, B, C.derive_seed("p3"))
+    r = C.auc_difference_test(informative, noisy, correct, strata, lens, B, C.derive_seed("p3"))
     assert r["estimate"] > 0 and r["p_value"] < 0.01
-    assert C.auc_difference_test(noisy, informative, correct, strata, B, C.derive_seed("p3"))["p_value"] > 0.5
+    assert C.auc_difference_test(noisy, informative, correct, strata, lens, B, C.derive_seed("p3"))["p_value"] > 0.5
+
+
+def test_auc_difference_resamples_whole_lenses_across_rungs():
+    """QA of WP4: the same lens on K rungs is one unit. Copying one data set onto K rungs must NOT narrow the
+    interval (row-wise resampling would narrow it by about sqrt(K))."""
+    rng = np.random.default_rng(12)
+    n, K, B = 400, 4, 999
+    strength = rng.gamma(2.0, 2.0, n)
+    correct = rng.random(n) < 1 / (1 + np.exp(-(strength - 3)))
+    a, b = strength + rng.normal(0, 1.0, n), strength + rng.normal(0, 2.0, n)
+    cls = rng.integers(0, 2, n)
+    one = C.auc_difference_test(a, b, correct, cls, np.arange(n), B, C.derive_seed("k1"))
+    rep = C.auc_difference_test(np.tile(a, K), np.tile(b, K), np.tile(correct, K), np.tile(cls, K),
+                                np.tile(np.arange(n), K), B, C.derive_seed("k1"))
+    w1, wk = one["hi"] - one["lo"], rep["hi"] - rep["lo"]
+    assert wk > 0.8 * w1                                                    # sqrt(1/4) = 0.5 would be the bug
+    with pytest.raises(ValueError):                                         # a lens cannot change class
+        C.auc_difference_test(a[:4], b[:4], correct[:4], np.array([0, 1, 0, 0]), np.array([0, 0, 1, 2]), 9, 1)
+
+
+def test_undefined_resamples_count_as_no_effect():
+    """A statistic that is undefined in about half of the resamples must not get a smaller p-value for it."""
+    groups = [np.arange(50)]
+    stat = lambda i: float("nan") if i.sum() % 2 else 1.0                    # noqa: E731  defined: always positive
+    r = C._bootstrap(stat, groups, 999, 3)
+    assert r["n_undefined"] > 300
+    assert r["p_value"] >= r["n_undefined"] / (999 + 1)
 
 
 def test_coverage_threshold_and_selective_accuracy():
@@ -136,6 +164,27 @@ def test_coverage_threshold_and_selective_accuracy():
     assert r["selective_accuracy"] >= np.mean(p.argmax(axis=1) == y)        # answering the confident ones helps
     with pytest.raises(ValueError):
         C.coverage_threshold(p.max(axis=1), 0.0)
+    assert C.coverage_threshold(np.arange(100.0), 0.07) == 93.0              # 7 kept, despite 0.07*100 round-off
+    with pytest.raises(ValueError):
+        C.coverage_threshold(np.array([0.9, np.nan, 0.5]), 0.5)
+
+
+def test_input_checks_and_ties():
+    with pytest.raises(ValueError):
+        C.auc(np.array([0.1, np.nan, 0.3]), np.array([True, False, True]))
+    with pytest.raises(ValueError):
+        C.quantile_groups(np.array([1.0, np.nan, 2.0]), 2)
+    g = C.quantile_groups(np.array([1.0, 1.0, 1.0, 2.0, 3.0, 4.0]), 3)
+    assert len(set(g[:3])) == 1                                             # equal values share a group
+
+
+def test_two_class_accuracy_hand_example():
+    p = np.array([[0.5, 0.3, 0.2], [0.2, 0.3, 0.5], [0.1, 0.6, 0.3], [0.3, 0.3, 0.4]])
+    y = np.array([0, 1, 1, 2])
+    # images of class 0 or 1: rows 0-2; renormalised over {0, 1}: picks 0, 1, 1 -> all right
+    assert C.two_class_accuracy(p, y, 0, 1) == 1.0
+    # images of class 1 or 2: rows 1-3; picks 2, 1, 2 -> row 1 wrong
+    assert C.two_class_accuracy(p, y, 1, 2) == pytest.approx(2 / 3)
 
 
 def test_quantile_groups_group_table_and_flips():
@@ -187,6 +236,12 @@ def test_logistic_floor_learns_signal_and_stays_at_chance_without_it():
     assert abs(acc0 - 1 / k) < 5 * np.sqrt((1 / k) * (1 - 1 / k) / 500)
     P = C.predict_logistic(m, X_sig)
     assert np.allclose(P.sum(axis=1), 1.0)
+    # gradient of the loss, checked numerically (would catch e.g. a missing penalty term)
+    Z = (X_sig[:200] - X_sig[:200].mean(0)) / X_sig[:200].std(0)
+    Y = np.eye(k)[y[:200]]
+    theta = rng.normal(size=d * k + k)
+    err = check_grad(lambda t: C.logistic_loss(t, Z, Y, 0.3)[0], lambda t: C.logistic_loss(t, Z, Y, 0.3)[1], theta)
+    assert err < 1e-5 * max(1.0, np.linalg.norm(C.logistic_loss(theta, Z, Y, 0.3)[1]))
 
 
 def test_bootstrap_rejects_bad_settings():

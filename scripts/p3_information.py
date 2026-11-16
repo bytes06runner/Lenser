@@ -114,6 +114,7 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
         out[label] = {
             "n": n,
             "per_image": {k2: arr[k2].tolist() for k2 in measures + ("fraction_absorbed_linear", "condition_number")
+                          + (("prior_nonlinearity_max",) if "prior_nonlinearity_max" in arr else ())
                           + tuple(k3 for k3 in ("refit_nfev", "refit_shift_steps") if k3 in arr)},
             "refit_shift_steps_quantiles": (summarise(arr["refit_shift_steps"])["quantiles"]
                                             if "refit_shift_steps" in arr else None),
@@ -121,6 +122,8 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
             "fraction_absorbed_linear_quantiles": summarise(arr["fraction_absorbed_linear"])["quantiles"],
             "refit_over_linear_quantiles": summarise(ratio[np.isfinite(ratio)])["quantiles"],
             "condition_number_max": float(arr["condition_number"].max()),
+            **({"prior_nonlinearity_quantiles": summarise(arr["prior_nonlinearity_max"])["quantiles"]}
+               if "prior_nonlinearity_max" in arr else {}),
             "effective_rank_min": int(arr["effective_rank"].min()),
             "refit_status_counts": {str(int(s)): int(np.sum(arr["refit_status"] == s))
                                     for s in np.unique(arr["refit_status"])},

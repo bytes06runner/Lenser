@@ -76,6 +76,16 @@ def test_mixed_known_gaussian_and_flat_parameters():
     assert (out["n_known"], out["n_flat"]) == (1, 1)
 
 
+def test_tiny_variance_behaves_like_known_and_does_not_drop_data_directions():
+    """QA of WP1: a tiny but non-zero variance makes a huge prior row; it must not push real data directions under
+    the singular-value cutoff."""
+    s, var, J, _ = _toy(seed=5)
+    k = J.shape[1]
+    tiny = I.prior_aware_snr(s, var, J, [1e-20] + [None] * (k - 1))["snr_prior"]
+    known = I.prior_aware_snr(s, var, J, [0.0] + [None] * (k - 1))["snr_prior"]
+    assert tiny == pytest.approx(known, rel=1e-6)
+
+
 def test_bad_inputs_are_refused():
     s, var, J, _ = _toy(seed=4)
     with pytest.raises(ValueError):
@@ -131,19 +141,14 @@ def test_population_variances_match_the_simulators_own_draws():
     pv = dict(zip([f"{b}{i}.{p}" for b, i, p, _, _ in I.DEFAULT_NUISANCE], I.nuisance_prior_from_settings(sim)))
     n = 4000
     draws = [sim.draw("no_sub", image_seed(5, 0, 0, i)) for i in range(n)]
-    emp = {
-        "lens0.theta_E": [d.lens_kw[0]["theta_E"] for d in draws],
-        "lens0.e1": [d.lens_kw[0]["e1"] for d in draws],
-        "lens1.gamma2": [d.lens_kw[1]["gamma2"] for d in draws],
-        "source0.center_x": [d.src_kw[0]["center_x"] for d in draws],
-        "lens0.center_y": [d.lens_kw[0]["center_y"] for d in draws],
-        "source0.R_sersic": [d.src_kw[0]["R_sersic"] for d in draws],
-    }
+    emp = {f"{b}{i}.{p}": [(d.lens_kw if b == "lens" else d.src_kw)[i][p] for d in draws]
+           for b, i, p, _, _ in I.DEFAULT_NUISANCE}                           # every one of the 14 parameters
+    assert set(emp) == set(pv)
     for key, vals in emp.items():
         v = np.asarray(vals)
         ev = v.var(ddof=1)
         if pv[key] == 0.0:
-            assert ev == 0.0, key
+            assert np.ptp(v) == 0.0, key                                     # the same value in every image
         else:
             # standard error of a sample variance, from the sample's own fourth moment
             se = np.sqrt((np.mean((v - v.mean()) ** 4) - ev ** 2) / n)
@@ -166,6 +171,28 @@ def test_recipe_as_coded_knows_the_lens_and_real_galaxies_have_flat_source_param
     assert pr["source0.amp"] is None and pr["source0.phi_G"] is None and pr["source0.scale"] is None
     with pytest.raises(ValueError):
         I.nuisance_prior_from_settings(r0, I.IMAGE_SOURCE_NUISANCE)      # Sersic source has no phi_G rule
+    knots = DeepLenseLikeSimulator(dataclasses.replace(PRESETS["deeplensesim_model_I"], num_pix=20, source_knots=3))
+    with pytest.raises(ValueError):
+        I.nuisance_prior_from_settings(knots)                             # random knots are not modelled
+
+
+@sim_needed
+def test_linearity_diagnostic_shrinks_with_the_spread():
+    """Nonlinearity over one standard deviation must fall when the spread shrinks (to first order linearly)."""
+    from lenser.oracle import clean_simulator, noise_variance
+    from lenser.sim.deeplense_like import SimSettings, image_seed
+
+    sim = clean_simulator(SimSettings(num_pix=40, pix_scale=0.15, n_sub=5, vortex_n=10, lens_e_sigma=0.1))
+    parts = sim.draw("cdm", image_seed(13, 0, 1, 0))
+    smooth = sim.render(parts.lens_list[:2], parts.lens_kw[:2], parts.src_list, parts.src_kw, parts.exp_time)
+    var = noise_variance(smooth, parts.exp_time, sim.s.background_rms, sim.s.double_poisson)
+    J, _ = I.smooth_jacobian(sim, parts)
+    pv = I.nuisance_prior_from_settings(sim)
+    wide = I.prior_linearity(sim, parts, I.DEFAULT_NUISANCE, pv, var, J)
+    narrow = I.prior_linearity(sim, parts, I.DEFAULT_NUISANCE, [None if v is None else v / 100 for v in pv], var, J)
+    assert set(wide["per_parameter"]) == {"lens0.e1", "lens0.e2", "source0.center_x", "source0.center_y"}
+    for key in wide["per_parameter"]:
+        assert narrow["per_parameter"][key] < wide["per_parameter"][key]
 
 
 @sim_needed

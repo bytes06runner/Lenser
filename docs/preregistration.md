@@ -82,9 +82,13 @@ hypotheses, pooled power for accuracy differences under Holm).
   3. refit: non-linear refit of the same parameters from their true values (an UPPER bound, re-check N6);
   4. **prior-aware linear (new, WP1):** S/N² = sᵀ(I + JΣJᵀ)⁻¹s = sᵀs − sᵀJ(Σ⁻¹ + JᵀJ)⁻¹Jᵀs, where Σ is the
      covariance of the nuisance parameters **in the population that rung draws from**, read from the rung's
-     simulator settings (never typed). Σ → 0 recovers the oracle (R0: the lens is the same in every image, so an
-     observer trained on R0 legitimately knows it); Σ → ∞ recovers the flat-prior limit. This is the limit for an
-     observer who knows the population but not the individual lens, and is the yardstick for F3.
+     simulator settings (never typed). Σ → 0 recovers the oracle and Σ → ∞ the flat-prior limit. In R0 every
+     LENS parameter is fixed, so the observer knows the lens exactly; only the source position varies, which keeps
+     the R0 value somewhat below the oracle. This is the limit for an observer who knows the population but not the
+     individual lens, and is the yardstick for F3. It is linear and Gaussian, hence approximate: with it, every run
+     reports `prior_nonlinearity_max` per image (how far the image departs from linear over one population standard
+     deviation of each parameter; `lenser.information.prior_linearity`), and the limit is labelled approximate where
+     that departure is large.
   Nuisance sets: the 14 parameters of D-038 for Sérsic sources; `IMAGE_SOURCE_NUISANCE` for real galaxies and
   their twins, reported as a MINIMAL set (optimistic limit: the source's internal structure is held fixed).
 - **Ideal-observer ceiling (descriptive):** for the two-class question "class c or no substructure" with equal
@@ -108,7 +112,9 @@ hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis).
 - **P-2 (3 tests):** the gap on vortex predictions grows more than the gap on cdm predictions between the same two
   rungs (difference of differences, paired bootstrap). *Against:* equal or smaller.
 - **P-3 = C3 (3 tests):** over the cdm and vortex images of R0 and all F2 and F3 rungs, the refit S/N predicts
-  correctness better than the oracle S/N (difference of AUCs, bootstrap stratified by class and rung).
+  correctness better than the oracle S/N (difference of AUCs over the pooled lens-rung rows; bootstrap that
+  resamples whole LENSES with all their rungs, stratified by true class, because the same sealed lens appears on
+  every rung).
   *Against:* the oracle predicts as well or better.
 - **P-4 (3 tests):** on F5-fiducial the gap on cdm predictions exceeds its R0 value, G_cdm(F5) − G_cdm(R0) > 0
   (paired bootstrap): models stay confident when they say "cdm" on images that carry no marginalised signal.
@@ -128,6 +134,11 @@ the lensing-blind floor and worst-group results (§7); per-seed results.
 
 - Paired bootstrap with 10,000 resamples, stratified by class, for confirmatory differences on the same images
   (enough resolution for the smallest Holm level); 2,000 for secondary intervals. Exact McNemar for accuracy.
+  The resampling unit is the sealed LENS: when a statistic pools several rungs (P-3), a lens's rows on all rungs
+  are resampled together (`lenser.confirmatory`).
+- Bootstrap p-values are percentile-bootstrap p-values: p = (1 + number of resamples that do not show the effect)
+  / (B + 1), consistent with the reported interval. A resample in which the statistic is undefined (for example
+  no image predicted as the class) counts as not showing the effect, and the number of such resamples is reported.
 - Seeds: every result is given for the ensemble and for each seed. A confirmatory result is called **robust**
   only if it holds for the ensemble AND has the same sign in at least 4 of the 5 seeds.
 - Random seeds of all resampling are derived from the names of the model, rung and test (hash), not typed.

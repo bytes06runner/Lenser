@@ -1,0 +1,96 @@
+# P4 explained: the pre-registration and its tools (D-052, D-053)
+
+For Srijeet, written 2026-11-16. Code: `src/lenser/information.py` (prior-aware limit), `src/lenser/confirmatory.py`
+(statistics). Plan: `docs/preregistration.md` (draft v2) and `docs/P4_build_plan.md`. No numbers here.
+
+## 1. Pre-registration in one paragraph
+
+Before any trained model sees a shifted test image, we write down exactly what we will measure, how, on how many
+images, and what result would count AGAINST each prediction. Then we lock it with a git tag. Anything we think of
+later is labelled "post hoc". This stops us (even unconsciously) choosing the analysis that gives the nicest story.
+
+## 2. A fourth yardstick: the prior-aware information limit
+
+*Analogy (the dented car again, see `P3_information_limit_explained.md`).* The oracle knows the exact undented car;
+the flat-prior limit knows nothing about the car. A real mechanic is in between: they know **what cars of this
+model usually look like**. If every car in the showroom is the same model and colour, the mechanic effectively knows
+the undented car. If the showroom has many models, they know less.
+
+In our simulator the "showroom" is the population of lenses and sources a rung draws from. In R0 every lens has the
+same mass and shape, so an observer trained on R0 legitimately knows the lens: using the ring size there is not
+cheating. On the lens-diversity rung (F3) lenses vary, and the same habit becomes an error. The prior-aware limit
+measures exactly that.
+
+**Formula.** b = the dark-matter signal divided by the noise (per pixel), A = how the image changes when each lens or
+source parameter changes (divided by the noise), Sigma = how much each parameter varies in the population:
+
+    S/N^2 = b^T (I + A Sigma A^T)^-1 b
+
+Read it as: the signal measured against the noise PLUS the extra variation that the population of lenses adds.
+Equivalent form (what the code computes): the smallest value of ||b - A x||^2 + x^T Sigma^-1 x over parameter shifts x,
+i.e. "how well can a plausible shift of the lens and source imitate the signal, with a penalty for implausible
+shifts". Sigma = 0 gives the oracle; Sigma very large gives the flat-prior limit.
+
+**Where Sigma comes from.** `nuisance_prior_from_settings` reads it from the simulator settings, following the
+simulator's own drawing rules (for example the Einstein radius is lognormal because the lens mass is drawn on a log
+scale; the source position is uniform in a box, variance = width^2 / 12). Nothing is typed in. A test draws thousands
+of lenses from the simulator and checks each variance against the formula.
+
+**Best possible accuracy.** If two classes differ by a signal of S/N d, no classifier can beat accuracy Phi(d/2)
+(Phi = the normal distribution's cumulative function) in this simplified Gaussian picture. A Monte Carlo test checks
+both this and the formula above.
+
+## 3. The confidence gap, and a mistake the tests caught
+
+**Gap for class c** = (how sure the model is, on average, when it says "c") minus (how often it is right when it
+says "c"). Positive = overconfident.
+
+The first version (D-052) averaged over images whose TRUE class is c. A test with a perfectly honest toy model
+(labels drawn from its own probabilities) showed that version is not zero when classes differ in difficulty: looking
+only at images that really are "c" quietly favours the cases the model got right. Conditioning on what the model SAID
+removes that bias. We fixed it before any evaluation (D-053). This is why tests come before results.
+
+## 4. The statistics, in plain words
+
+- **Paired bootstrap:** the same lens appears on every rung, so we resample lenses (with replacement) thousands of
+  times and recompute the difference each time. The share of resamples that do not show the effect is the p-value.
+  When rows from several rungs are pooled (P-3), a lens and all its rungs are drawn together: treating four copies
+  of one lens as four independent images would make us four times too sure (the reviewer caught this).
+- **Linearity check:** the prior-aware limit assumes the image changes linearly when a lens or source parameter
+  changes by its typical spread. We render the image at plus and minus one spread and measure how far it departs
+  from the straight-line prediction; that number is reported next to the limit.
+- **Exact McNemar (one-sided):** among lenses where the answer changed between two rungs, did it change from right to
+  wrong more often than from wrong to right? Under "no effect" each change is a coin flip.
+- **Intersection-union test (P-1):** P-1 needs two things at once (accuracy falls AND the gap grows), so its p-value
+  is the larger of the two.
+- **AUC difference (P-3):** does the refit S/N rank right-versus-wrong answers better than the oracle S/N?
+- **Holm correction:** 16 confirmatory tests at once would produce false alarms by chance; Holm raises the bar
+  step by step so the chance of even one false alarm stays at 5%.
+- **Lensing-blind floor:** a simple classifier that only sees brightness, ring size, shape and a radial profile,
+  without any lensing model. If it does well, the classes differ in trivial ways and the deep models must be judged
+  against it.
+
+## 5. Questions (answers at the bottom)
+
+1. Why can a model that is near-perfect on vortex images in R0 still be honest there?
+2. What happens to the prior-aware limit when the population of lenses gets wider?
+3. Why condition the gap on the predicted class rather than the true class?
+4. Why is P-1's p-value the larger of two p-values and not their product?
+5. What is the smallest p-value a bootstrap with B resamples can give, and why does it matter for Holm?
+
+---
+
+<details><summary>Answers</summary>
+
+1. In R0 every lens is identical, so the ring size really does reveal the class; an observer who knows the
+   population knows that. The prior-aware limit treats the lens as known there (only the source position still
+   varies, so it sits a little below the oracle).
+2. It falls towards the flat-prior limit, because more of the signal can be imitated by a plausible lens.
+3. For a perfectly calibrated model, the share of correct answers among "c" predictions equals the average
+   confidence of those predictions, so the gap is zero; grouping by the true class selects on the outcome and is
+   biased when classes differ in difficulty.
+4. Both effects must hold; rejecting "not both" needs each one rejected, and the test is valid at the level of its
+   weakest part. A product would be far too optimistic.
+5. 1 / (B + 1). If that is above the smallest Holm level, the test can never pass, whatever the data.
+
+</details>

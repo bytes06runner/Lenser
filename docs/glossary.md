@@ -97,3 +97,8 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Line-of-sight haloes / multi-plane lensing** (P3b): clumps between us and the source, at other distances; light is bent at several planes in turn.
 - **COSMOS sample / Sérsic twin** (P3b): real Hubble galaxy images used as sources; the twin is the smooth profile fitted to the same galaxy.
 - **Pre-registration draft** (P4): the plan for the confirmatory tests, written before they are run; frozen only by the `prereg-v1` tag.
+- **Prior-aware information limit** (P4, D-052): the substructure S/N for an observer who knows the population the lens and source are drawn from but not this image's values; S/N^2 = b^T (I + A Sigma A^T)^-1 b. Equals the oracle when the population is fixed, the flat-prior limit when it is very wide.
+- **Ideal-observer accuracy** (P4): the best accuracy any classifier can reach for two classes separated by S/N d in Gaussian noise, Phi(d/2).
+- **Confidence gap** (P4, D-053): mean confidence minus accuracy over the images a model PREDICTS as a class; zero for a perfectly calibrated model.
+- **Intersection-union test** (P4): a test that two effects hold together; its p-value is the larger of the two p-values.
+- **Lensing-blind floor** (P4): a simple classifier on brightness, ring size, shape and radial profile only; the level any lensing-aware model must beat.
