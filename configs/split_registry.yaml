@@ -36,3 +36,31 @@ entries:
   # D-057: line-of-sight design re-run with the corrected estimator, on Kaggle CPU
   - {base_seed: 20261118, split_id: 7, dataset: p4_design_los_v2_half, split: design, role: sanity}
   - {base_seed: 20261118, split_id: 8, dataset: p4_design_los_v2_full, split: design, role: sanity}
+  # P4 final models and the sealed shift ladder (D-059). New base seed; distinct split ids, so no image seed is shared
+  # between training, validation and test streams. Every ladder rung is a test pairing of the sealed R0 set.
+  - {base_seed: 20261201, split_id: 0, dataset: p4_final_v1, split: train, role: train}
+  - {base_seed: 20261201, split_id: 1, dataset: p4_final_v1, split: val, role: val}
+  - {base_seed: 20261201, split_id: 2, dataset: p4_final_v1, split: dann_target, role: train}
+  - {base_seed: 20261201, split_id: 3, dataset: p4_final_v1, split: val_shift, role: val}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_R0, split: test, role: test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F1_psf_0.2, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F1_psf_0.45, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F1_psf_0.6, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F2_noise_x2, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F2_noise_x4, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F2_noise_x8, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F3_lens_small, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F3_lens_medium, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F3_lens_large, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F4_cosmos_twin, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F4_cosmos, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F5_pyhalo_0.025, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F5_pyhalo_0.05, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F5_pyhalo_0.1, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F6_los_0.5, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F6_los_1, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F7_euclid_vis, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_F7_hst_f160w, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_R4a, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_R4b, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 5, dataset: p4_ladder_v1_timing, split: design, role: sanity}
