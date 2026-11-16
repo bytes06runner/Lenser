@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 13:15 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b built + P4 DRAFT (open items proposed) | Last commit: 123bc15 (handoff commit follows)
+Updated: 2026-11-16 13:20 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b built + P4 DRAFT (open items proposed) | Last commit: d6e1f8f (handoff commit follows)
 
 ## Done this session (overnight, Srijeet asleep; standing approval for Kaggle GPU jobs and downloads)
 - **pyHalo CDM information on the full P3 test split** (`results/p3b/p3b_information_pyhalo_v3.json`, host = SIS M200, D-046): run on the Mac (Kaggle GPU quota ran out, D-048), 5,000 CDM images. On `docs/generated/P3b_evidence.md`: oracle S/N well above detection, but after the nuisance refit almost every image is below 3 (descriptive; supports the premise of claim C2 and prediction P-4). Provenance checked: start `e54f0cf`, end `daaf422`, only an unimported addition in between (D-050).
@@ -10,11 +10,11 @@ Updated: 2026-11-16 13:15 IST | Account: B | Phase: P3 done and audited (gate ve
 - EMAIL-002 sent by Srijeet (marked SENT). `make test`: 350 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- **Mac run, started 13:13 IST:** `.venv/bin/python scripts/p3_information.py configs/p4_design_severities_v5.yaml results/p4/p4_design_severities_v5.json` (wider blur, D-051, committed at `123bc15` before running). Expected 35-60 min. Resumable: if interrupted, re-run the same command (chunks in `results/p4/p4_design_severities_v5.json.chunks/`, gitignored). Do NOT edit files under src/ scripts/ configs/ kaggle/ notebooks/ while it runs (the result would be marked dirty, D-050); docs edits are fine.
-- Kaggle `lenser-p3b-information-pyhalo` (kernel version 4, same config as the Mac result) was still RUNNING at 13:10 despite the quota. If it completes, its output is a reproducibility cross-check (same seeds, so per-image numbers should be identical); do not commit it as a second result file without a decision entry.
+- Nothing running on the Mac. Wider-blur design v5 finished and is committed (`results/p4/p4_design_severities_v5.json`, D-051); F1 widths proposed in `docs/research/P4_open_items_proposal.md` (R0, 0.2, 0.45, 0.6 arcsec).
+- Kaggle `lenser-p3b-information-pyhalo` (kernel version 4, same config as the committed Mac result) was still RUNNING at 13:10 despite the quota. If it completes, its output is a reproducibility cross-check (same seeds, so per-image numbers should be identical); do not commit it as a second result file without a decision entry.
 
 ## Next 3 steps (concrete commands)
-1. When the v5 run finishes: check `git_dirty` is false in `results/p4/p4_design_severities_v5.json`, `.venv/bin/python scripts/p3b_report.py`, `make test`, commit, push. Then fill the F1 line of `docs/research/P4_open_items_proposal.md` (three widths spanning "barely changes" to "information mostly gone").
+1. Srijeet reviews `docs/research/P4_open_items_proposal.md` (all six items now have a concrete proposal, F1 included).
 2. Close the pre-registration's §10 items with Srijeet (proposal file above; GPU budget about one week of quota), then: generate sealed test sets (CPU, Mac, resumable) → commit SEAL.json → tag `prereg-v1` (only with Srijeet's explicit approval) → train final models on Kaggle GPU → `models-frozen-v1`.
 3. Enter the U8/U11/N5 references through `scripts/lit_search.py` (new dated config) before citing any of them; then a last focused audit of D-046 to D-051 before the tag.
 
@@ -48,7 +48,5 @@ git pull
 git config user.name bytes06runner && git config user.email cybrobasics@gmail.com
 make setup && uv pip install --python .venv/bin/python -e ".[dev,lit,sim,ml,halo]"
 make test
-ls results/p4/p4_design_severities_v5.json.chunks/ | wc -l
-.venv/bin/python scripts/p3_information.py configs/p4_design_severities_v5.yaml results/p4/p4_design_severities_v5.json
 uvx --with six kaggle kernels status srijeetbanerjee/lenser-p3b-information-pyhalo
 ```

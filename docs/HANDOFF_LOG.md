@@ -86,3 +86,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - pyHalo CDM information on the full test split committed (Mac run, host = SIS M200): refit S/N below 3 for almost every image.
 - Code review F1-F16 fixed and independently re-checked (one new bug found and fixed, D-050); calibration noise floor (D-049).
 - Wider-blur design run (D-051) started on the Mac at 13:13; Kaggle GPU quota reserved for training.
+
+## 2026-11-16 13:20 IST | Account B | Phase P4-design | d6e1f8f
+- Wider-blur design v5 committed: smooth dose-response with PSF width; F1 rungs proposed as 0.2 / 0.45 / 0.6 arcsec. Nothing running locally.
