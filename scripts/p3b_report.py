@@ -4,8 +4,8 @@
 Inputs (each optional; a section appears when its committed file exists):
   results/p3b/source_licences_v1.json         scripts/p3b_source_licences.py
   results/p3b/cosmos_inventory_v1.json        scripts/p3b_cosmos_inventory.py
-  results/p3b/p3b_information_pyhalo_v1.json  scripts/p3_information.py (pyHalo CDM population, Kaggle job)
-  results/p4/p4_design_severities_v1.json     scripts/p3_information.py (candidate ladder severities, Kaggle job)
+  results/p3b/p3b_information_pyhalo_v2.json  scripts/p3_information.py (pyHalo CDM population, Kaggle job)
+  results/p4/p4_design_severities_v3.json     scripts/p3_information.py (candidate ladder severities, Kaggle job)
   results/p4/power_v1.json, power_v2.json     scripts/p4_power.py (v2 replaces v1 on the page)
 Output: docs/generated/P3b_evidence.md (do not edit by hand)
 
@@ -23,8 +23,8 @@ from lenser.results_io import read_results
 
 LICENCES = Path("results/p3b/source_licences_v1.json")
 COSMOS = Path("results/p3b/cosmos_inventory_v2.json") if Path("results/p3b/cosmos_inventory_v2.json").exists() else Path("results/p3b/cosmos_inventory_v1.json")
-PYHALO = Path("results/p3b/p3b_information_pyhalo_v1.json")
-DESIGN = Path("results/p4/p4_design_severities_v1.json")
+PYHALO = Path("results/p3b/p3b_information_pyhalo_v2.json")   # v1 crashed (D-045), superseded (D-044 H1)
+DESIGN = Path("results/p4/p4_design_severities_v3.json")   # v1 crashed, v2 never ran (D-045)
 POWER = Path("results/p4/power_v1.json")
 POWER_V2 = Path("results/p4/power_v2.json")
 GPU = Path("results/p4/gpu_estimate_v1.json")

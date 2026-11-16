@@ -16,7 +16,7 @@ Updated: 2026-11-16 06:05 IST | Account: B | Phase: P3 done and audited (gate ve
 - Focused re-check of the D-044/D-045 fixes running (will write `docs/audits/P3_recheck.md`).
 
 ## Next 3 steps (concrete commands)
-1. Pull results when COMPLETE (`uvx --with six kaggle kernels output srijeetbanerjee/<kernel> -p <scratch>`): copy `p3b_information_pyhalo_v2.json` to `results/p3b/` and `p4_design_severities_v3.json` to `results/p4/`; check provenance is clean; commit. `scripts/p3b_report.py` still points at the v1 file names (`PYHALO`, `DESIGN`): switch them to the v2/v3 files, regenerate `docs/generated/P3b_evidence.md`, commit.
+1. Pull results when COMPLETE (`uvx --with six kaggle kernels output srijeetbanerjee/<kernel> -p <scratch>`): copy `p3b_information_pyhalo_v2.json` to `results/p3b/` and `p4_design_severities_v3.json` to `results/p4/`; check provenance is clean; commit. `scripts/p3b_report.py` already points at the v2/v3 file names; regenerate `docs/generated/P3b_evidence.md`, commit.
 2. Close the pre-registration's §10 items with Srijeet (recipe, severities from the design results, test size, real-galaxy nuisance set, Holm family, U11, GPU budget), then: generate sealed test sets → commit SEAL.json → tag `prereg-v1` → train final models → `models-frozen-v1` (rules 2, 3).
 3. Short focused re-check of the D-044 fixes (H1, M1-M3) by an independent reviewer before the tag.
 
