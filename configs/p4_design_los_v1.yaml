@@ -1,7 +1,8 @@
 # P4 design: line of sight (F6), D-055. F5-fiducial (pyHalo subhaloes, no line of sight), then line-of-sight haloes
 # at normalisation 0.5 and 1 added to EVERY class from their own random stream (subhaloes unchanged). The prior-aware
-# limit treats the line of sight as unknown clutter (los_samples other realisations per lens); F6_los_1_M64 repeats
-# F6_los_1 with twice the samples on the same images to check convergence. Descriptive, no model involved.
+# limit treats the line of sight as unknown clutter (los_samples other realisations per lens); nested sample sizes
+# (16, 32, 64) from the same draws check convergence against the rule stated in D-056 before this run (median relative
+# change between 32 and 64 below 0.05). Descriptive, no model involved.
 # Never edit after its committed run. Runs on the Mac (D-048).
 name: p4_design_los_v1
 preset: deeplensesim_model_I
@@ -12,12 +13,11 @@ split_id: 5
 n_per_class: 100
 pairs_with: none (design split, role sanity)
 prior_aware: true
-los_samples: 32
+los_samples: 64
 variants:
   F5_fiducial: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.025}
   F6_los_0.5: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.025, pyhalo_los_normalization: 0.5}
   F6_los_1: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.025, pyhalo_los_normalization: 1.0}
-  F6_los_1_M64: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.025, pyhalo_los_normalization: 1.0, los_samples: 64}
 nuisance:
 - {block: lens, index: 0, param: theta_E, step: 0.001, kind: rel}
 - {block: lens, index: 0, param: e1, step: 0.001, kind: abs}

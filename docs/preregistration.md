@@ -91,6 +91,16 @@ hypotheses, pooled power for accuracy differences under Holm).
      that departure is large.
   Nuisance sets: the 14 parameters of D-038 for Sérsic sources; `IMAGE_SOURCE_NUISANCE` for real galaxies and
   their twins, reported as a MINIMAL set (optimistic limit: the source's internal structure is held fixed).
+  **Line of sight (F6, R4b):** measures 1-3 and `snr_prior` hold the image's own line-of-sight haloes fixed (known).
+  `snr_prior_los` treats them as unknown clutter: their image covariance is estimated from M other line-of-sight
+  realizations of the same lens and added to the noise, S/N² = sᵀ(N + JΣJᵀ + C_LOS)⁻¹s (D-055, D-056). It is the
+  yardstick on rungs with a line of sight. Convergence rule, fixed before any run: nested M = 16, 32, 64 from the
+  same draws; converged if the median relative change between 32 and 64 is below 0.05; otherwise the value at 64 is
+  reported as optimistic (an upper bound) and the sealed-set runs use a larger M. The excess kurtosis of the clutter
+  along the signal direction is reported (0 = Gaussian).
+  **Instrument rungs (F7, R4):** the limit is computed on the instrument's own pixel grid before resampling to the
+  R0 grid; resampling cannot add information, so this is an upper bound on the information in the images the
+  classifiers see.
 - **Ideal-observer ceiling (descriptive):** for the two-class question "class c or no substructure" with equal
   priors and a known-template Gaussian model, an S/N of d allows at most accuracy Φ(d/2). Reported per rung
   beside each model's accuracy on the same two-class question (probabilities renormalised over the two classes).

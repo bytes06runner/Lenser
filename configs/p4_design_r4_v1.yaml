@@ -1,7 +1,8 @@
 # P4 design: the combined rungs (pre-registration §3, D-052, D-055). R4a = Euclid VIS observation (rendered on the
 # instrument grid over the R0 field of view, lenser.sim.deeplense_like.instrument_rung_settings) + lens diversity
 # (F3 medium) + real COSMOS galaxies; R4b = R4a + pyHalo subhaloes (F5 fiducial) + line of sight (normalisation 1,
-# treated as unknown with los_samples realisations). Galaxies from the VALIDATION pool (bucket 8): no test-pool galaxy
+# treated as unknown with los_samples realisations,
+# nested 16/32/64 for the convergence rule of D-056). Galaxies from the VALIDATION pool (bucket 8): no test-pool galaxy
 # is used before sealing. Nuisance set: lenser.information.IMAGE_SOURCE_NUISANCE (minimal, optimistic).
 # Descriptive, no model involved. Never edit after its committed run. Runs on the Mac (D-048).
 name: p4_design_r4_v1
@@ -13,7 +14,7 @@ split_id: 6
 n_per_class: 100
 pairs_with: none (design split, role sanity)
 prior_aware: true
-los_samples: 32
+los_samples: 64
 variants:
   R4a: {instrument: euclid_vis, source_model: cosmos, cosmos_buckets: [8.0], main_halo_log10_mass_sigma: 0.1, lens_e_sigma: 0.1, shear_sigma: 0.04}
   R4b: {instrument: euclid_vis, source_model: cosmos, cosmos_buckets: [8.0], main_halo_log10_mass_sigma: 0.1, lens_e_sigma: 0.1, shear_sigma: 0.04, substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.025, pyhalo_los_normalization: 1.0}

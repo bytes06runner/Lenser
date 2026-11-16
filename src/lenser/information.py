@@ -298,12 +298,9 @@ def prior_linearity(sim, parts, nuisance, prior_variance, variance: np.ndarray, 
     return {"per_parameter": out, "max": max(out.values()) if out else 0.0}
 
 
-def line_of_sight_columns(sim, parts, seed, n_samples: int) -> np.ndarray:
-    """Centred image changes from `n_samples` OTHER line-of-sight realizations of the same lens (counts; one column
-    each). With prior variance 1 / (n_samples - 1) per column in prior_aware_snr they add the Monte Carlo estimate of
-    the interlopers' image covariance C_LOS, so the prior-aware limit becomes s^T (N + A Sigma A^T + C_LOS)^-1 s: the
-    line of sight is treated as unknown clutter, as it is for a real observer (D-055). A finite sample under-estimates
-    C_LOS, so the limit is optimistic for small n_samples; compare with a doubled n_samples to check convergence."""
+def line_of_sight_renders(sim, parts, seed, n_samples: int) -> np.ndarray:
+    """Smooth images (macro lens + source, counts; one column each) under `n_samples` OTHER line-of-sight
+    realizations of the same lens, samples 1..n (sample m is always the same draw, so smaller sets are nested)."""
     if n_samples < 2:
         raise ValueError("n_samples must be at least 2")
     if parts.n_line_of_sight == 0:
@@ -315,8 +312,39 @@ def line_of_sight_columns(sim, parts, seed, n_samples: int) -> np.ndarray:
         names, kws, zs = sim.line_of_sight_sample(seed, m, parts.params["theta_E"])
         renders.append(sim.render(macro_l + list(names), macro_k + [dict(k) for k in kws], parts.src_list,
                                   parts.src_kw, parts.exp_time, [z_l, z_l] + list(zs)).ravel())
-    R = np.stack(renders, axis=1)
+    return np.stack(renders, axis=1)
+
+
+def line_of_sight_columns(sim, parts, seed, n_samples: int) -> np.ndarray:
+    """Centred image changes from `n_samples` OTHER line-of-sight realizations of the same lens (counts; one column
+    each). With prior variance 1 / (n_samples - 1) per column in prior_aware_snr they add the Monte Carlo estimate of
+    the interlopers' image covariance C_LOS = D D^T / (M - 1), so the prior-aware limit becomes
+    s^T (N + A Sigma A^T + C_LOS)^-1 s: the line of sight is treated as unknown clutter, as it is for a real observer
+    (D-055). The reference keeps the image's OWN line of sight (the signal is the difference of class means at fixed
+    line of sight; QA of WP2). A finite sample has rank M - 1 and a noisy inverse, so the limit is optimistic for
+    small M; image_information reports nested M to check convergence (D-056)."""
+    R = line_of_sight_renders(sim, parts, seed, n_samples)
     return R - R.mean(axis=1, keepdims=True)
+
+
+def _los_prior(signal, var, J, pv, R: np.ndarray, m: int, rcond: float) -> float:
+    """Prior-aware S/N with the first m line-of-sight renders as the covariance sample (re-centred on themselves)."""
+    D = R[:, :m] - R[:, :m].mean(axis=1, keepdims=True)
+    return prior_aware_snr(signal, var, np.column_stack([J, D]), list(pv) + [1.0 / (m - 1)] * m,
+                           rcond=rcond)["snr_prior"]
+
+
+def los_projection_kurtosis(signal, variance, R: np.ndarray) -> float:
+    """Excess kurtosis of the line-of-sight image changes projected on the whitened signal direction: 0 for Gaussian
+    clutter. Large values mean the Gaussian treatment of the line of sight is a rough approximation (QA of WP2)."""
+    w = 1.0 / np.sqrt(np.asarray(variance, dtype=np.float64).ravel())
+    b = np.asarray(signal, dtype=np.float64).ravel() * w
+    nb = np.linalg.norm(b)
+    if nb == 0:
+        return float("nan")
+    t = ((R - R.mean(axis=1, keepdims=True)) * w[:, None]).T @ (b / nb)
+    sd = t.std()
+    return float(np.mean(((t - t.mean()) / sd) ** 4) - 3.0) if sd > 0 else float("nan")
 
 
 def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: float = 1e-8,
@@ -339,13 +367,17 @@ def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: f
     proj = project_out(full - smooth, var, J, rcond=rcond)
     out = {**proj.to_dict(), "parameters": names}
     if prior_variance is not None:
-        J_pri, pv = J, list(prior_variance)
-        if los_samples and parts.n_line_of_sight:
-            D = line_of_sight_columns(sim, parts, seed, los_samples)
-            J_pri, pv = np.column_stack([J, D]), pv + [1.0 / (los_samples - 1)] * los_samples
-            out["los_samples"] = int(los_samples)
-        pri = prior_aware_snr(full - smooth, var, J_pri, pv, rcond=rcond)
+        # snr_prior: line of sight (if any) KNOWN, like the oracle; snr_prior_los: line of sight UNKNOWN (D-056)
+        pri = prior_aware_snr(full - smooth, var, J, prior_variance, rcond=rcond)
         out.update({k: pri[k] for k in ("snr_prior", "fraction_absorbed_prior", "n_known", "n_flat")})
+        if los_samples and parts.n_line_of_sight:
+            R = line_of_sight_renders(sim, parts, seed, los_samples)
+            nested = sorted({m for m in (los_samples // 4, los_samples // 2, los_samples) if m >= 2})
+            by_m = {m: _los_prior(full - smooth, var, J, prior_variance, R, m, rcond) for m in nested}
+            out["snr_prior_los"] = by_m[los_samples]
+            out["snr_prior_los_nested"] = {str(m): v for m, v in by_m.items()}
+            out["los_samples"] = int(los_samples)
+            out["los_projection_kurtosis"] = los_projection_kurtosis(full - smooth, var, R)
         out["prior_nonlinearity_max"] = prior_linearity(sim, parts, nuisance, prior_variance, var, J)["max"]
     if step_check:  # finite-difference convergence: halve the steps and compare
         J2, _ = smooth_jacobian(sim, parts, nuisance, step_scale=0.5)
@@ -435,4 +467,7 @@ def batch_one(args: tuple[str, int]) -> dict:
             "effective_rank": lin["effective_rank"], "snr_refit": ref["snr_refit"], "refit_status": ref["status"],
             "refit_nfev": ref["nfev"], "refit_shift_steps": ref["parameter_shift_in_steps"],
             **({"snr_prior": lin["snr_prior"], "prior_nonlinearity_max": lin["prior_nonlinearity_max"]}
-               if "snr_prior" in lin else {})}
+               if "snr_prior" in lin else {}),
+            **({"snr_prior_los": lin["snr_prior_los"], "los_projection_kurtosis": lin["los_projection_kurtosis"],
+                **{f"snr_prior_los_m{m}": v for m, v in lin["snr_prior_los_nested"].items()}}
+               if "snr_prior_los" in lin else {})}

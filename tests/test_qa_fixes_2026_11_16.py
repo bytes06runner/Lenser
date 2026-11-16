@@ -56,7 +56,7 @@ def test_information_config_validation_fails_early():
     from conftest import load_module
 
     script = load_module("scripts/p3_information.py", "p3_information_validate")
-    good = {"n_per_class": 2, "classes": ["cdm"], "variants": {"a_1.b-c": {}}}
+    good = {"preset": "deeplensesim_model_I", "n_per_class": 2, "classes": ["cdm"], "variants": {"a_1.b-c": {}}}
     script.validate_config(good)
     for bad in ({**good, "n_per_class": 0}, {**good, "classes": ["sphere"]},
                 {**good, "variants": {"bad name/x": {}}}):

@@ -359,8 +359,9 @@ class DeepLenseLikeSimulator:
         return self._pyhalo_realization(rng, theta_e, sigma_sub=self.s.pyhalo_sigma_sub, los_normalization=0.0)
 
     def _line_of_sight(self, rng: np.random.Generator, theta_e: float) -> tuple[list[str], list[dict], dict, list[float]]:
-        """pyHalo line-of-sight haloes (field haloes between observer and source, with pyHalo's two-halo term and
-        negative convergence sheets on every plane), WITHOUT subhaloes, from this image's line_of_sight stream.
+        """pyHalo line-of-sight haloes (field haloes between observer and source, with negative convergence sheets on
+        their planes, plus pyHalo's two-halo term near the lens, which gets no sheet), WITHOUT subhaloes, from this
+        image's line_of_sight stream.
         Added to every class when pyhalo_los_normalization > 0: interlopers do not depend on what the lens contains."""
         names, kws, params, zs = self._pyhalo_realization(rng, theta_e, sigma_sub=0.0,
                                                           los_normalization=self.s.pyhalo_los_normalization)
@@ -395,7 +396,10 @@ class DeepLenseLikeSimulator:
                        cone_opening_angle_arcsec=cone, LOS_normalization=los_normalization,
                        log_m_host=log_m_host, c_host=s.pyhalo_c_host,
                        kwargs_cosmo={"H0": s.H0, "Om0": s.Om0, "Ob0": s.Ob0})
-            names, redshifts, kwargs, numerical = real.lensing_quantities()
+            # negative convergence sheets for the SAME mass range as the rendered haloes (pyHalo's default sheet range
+            # is 10^7-10^10 whatever log_mlow/log_mhigh are; identical for the 7/10 used so far; QA of WP2, D-056)
+            names, redshifts, kwargs, numerical = real.lensing_quantities(
+                kwargs_mass_sheet={"log_mlow_sheets": s.pyhalo_log_mlow, "log_mhigh_sheets": s.pyhalo_log_mhigh})
         if numerical is not None:
             raise NotImplementedError("pyHalo returned a numerical deflection class; not supported")
         masses = np.array([h.mass for h in real.halos], dtype=np.float64)

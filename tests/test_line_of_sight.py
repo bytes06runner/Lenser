@@ -149,9 +149,16 @@ def test_unknown_line_of_sight_lowers_the_prior_aware_limit(sims):
     assert D.shape == (on.s.num_pix ** 2, 4) and np.allclose(D.mean(axis=1), 0.0, atol=1e-9 * np.abs(D).max())
     pv = I.nuisance_prior_from_settings(on)
     known = I.image_information(on, "axion", seed, prior_variance=pv)
-    unknown = I.image_information(on, "axion", seed, prior_variance=pv, los_samples=4)
-    assert unknown["los_samples"] == 4 and unknown["snr_prior"] <= known["snr_prior"] + 1e-9
+    unknown = I.image_information(on, "axion", seed, prior_variance=pv, los_samples=8)
+    assert unknown["los_samples"] == 8 and unknown["snr_prior_los"] <= known["snr_prior"] + 1e-9
+    assert unknown["snr_prior"] == known["snr_prior"]                      # known-LOS value kept under its own key
     assert unknown["snr_oracle"] == known["snr_oracle"]                    # the oracle still knows everything
+    assert set(unknown["snr_prior_los_nested"]) == {"2", "4", "8"}
+    assert unknown["snr_prior_los_nested"]["8"] == unknown["snr_prior_los"]
+    # nested samples: the M=4 value equals a fresh computation with 4 samples (samples 1..4 are the same draws)
+    four = I.image_information(on, "axion", seed, prior_variance=pv, los_samples=4)
+    assert four["snr_prior_los"] == pytest.approx(unknown["snr_prior_los_nested"]["4"], rel=1e-12)
+    assert np.isfinite(unknown["los_projection_kurtosis"])
     with pytest.raises(ValueError):
         I.line_of_sight_columns(on, parts, seed, 1)
     with pytest.raises(ValueError):
@@ -159,7 +166,64 @@ def test_unknown_line_of_sight_lowers_the_prior_aware_limit(sims):
     # without a line of sight the option is a no-op
     a = I.image_information(off, "axion", seed, prior_variance=I.nuisance_prior_from_settings(off), los_samples=4)
     b = I.image_information(off, "axion", seed, prior_variance=I.nuisance_prior_from_settings(off))
-    assert a["snr_prior"] == b["snr_prior"] and "los_samples" not in a
+    assert a["snr_prior"] == b["snr_prior"] and "los_samples" not in a and "snr_prior_los" not in a
+
+
+def test_line_of_sight_covariance_enters_as_the_sample_covariance():
+    """Dense check of the formula with the 1/(M-1) scaling: s^T (N + D D^T / (M-1))^-1 s (no other nuisance)."""
+    from lenser import information as I
+
+    rng = np.random.default_rng(21)
+    n, M = 80, 6
+    var = rng.uniform(0.5, 2.0, n)
+    s = rng.normal(size=n)
+    R = rng.normal(size=(n, M)) * 2.0 + rng.normal(size=(n, 1))
+    J = np.zeros((n, 0))
+    got = I._los_prior(s, var, J, [], R, M, 1e-12)
+    D = R - R.mean(axis=1, keepdims=True)
+    C = np.diag(var) + D @ D.T / (M - 1)
+    assert got == pytest.approx(float(np.sqrt(s @ np.linalg.solve(C, s))), rel=1e-8)
+    # Gaussian clutter has excess kurtosis near 0 in the signal direction
+    big = rng.normal(size=(n, 4000))
+    assert abs(I.los_projection_kurtosis(s, var, big)) < 5 * np.sqrt(24 / 4000)
+
+
+def test_los_convergence_rule():
+    from conftest import load_module
+
+    script = load_module("scripts/p3_information.py", "p3_information_conv")
+    stable = {"snr_prior_los_m16": np.array([4.0, 5.0]), "snr_prior_los_m32": np.array([4.02, 5.03])}
+    moving = {"snr_prior_los_m16": np.array([5.0, 6.0]), "snr_prior_los_m32": np.array([4.0, 5.0])}
+    assert script.los_convergence(stable)["converged"] is True
+    r = script.los_convergence(moving)
+    assert r["converged"] is False and r["m"] == 32 and r["m_half"] == 16
+    assert script.los_convergence({})["checked"] is False
+
+
+@halo_needed
+def test_mass_sheets_cover_the_rendered_mass_range(sims):
+    """QA of WP2: pyHalo's sheets must use the realization's own mass range, not its 10^7-10^10 default."""
+    _, on = sims
+    parts = on.draw("no_sub", dl.image_seed(3, 0, 0, 9))
+    n = parts.n_line_of_sight
+    sheets = [k["kappa"] for name, k in zip(parts.lens_list[-n:], parts.lens_kw[-n:]) if name == "CONVERGENCE"]
+    assert sheets and all(k < 0 for k in sheets)
+    from pyHalo.PresetModels.cdm import CDM
+
+    # reference: the same realization, sheets computed with pyHalo's use_class_mass_ranges=True
+    s = on.s
+    seed = dl.image_seed(3, 0, 0, 9)
+    key = tuple(seed.spawn_key) + (dl.COMPONENTS["line_of_sight"],)
+    rng = np.random.default_rng(np.random.SeedSequence(entropy=seed.entropy, spawn_key=key))
+    host = dl.sis_host_log_m200(parts.params["theta_E"], s.z_lens, s.z_source, s.H0, s.Om0, s.Ob0)
+    with dl.seeded_global_numpy(int(rng.integers(0, 2**32 - 1))):
+        real = CDM(s.z_lens, s.z_source, sigma_sub=0.0, log_mlow=s.pyhalo_log_mlow, log_mhigh=s.pyhalo_log_mhigh,
+                   shmf_log_slope=s.pyhalo_shmf_log_slope, cone_opening_angle_arcsec=dl.pyhalo_cone_arcsec(s),
+                   LOS_normalization=s.pyhalo_los_normalization, log_m_host=host["log_m200"], c_host=None,
+                   kwargs_cosmo={"H0": s.H0, "Om0": s.Om0, "Ob0": s.Ob0})
+        names, _, kws, _ = real.lensing_quantities(use_class_mass_ranges=True)
+    ref = [k["kappa"] for name, k in zip(names, kws) if name == "CONVERGENCE"]
+    assert sum(sheets) == pytest.approx(sum(ref), rel=1e-9)
 
 
 # ---------------------------------------------------------------- instrument rungs keep the lenses paired
@@ -187,12 +251,28 @@ def test_special_variant_keys_are_validated():
     from conftest import load_module
 
     script = load_module("scripts/p3_information.py", "p3_information_wp2")
-    good = {"n_per_class": 2, "classes": ["cdm"], "prior_aware": True, "variants": {"a": {"los_samples": 8}}}
+    good = {"preset": "deeplensesim_model_I", "n_per_class": 2, "classes": ["cdm"], "prior_aware": True,
+            "variants": {"a": {"los_samples": 8}}}
     script.validate_config(good)
-    for bad in ({**good, "variants": {"a": {"los_samples": 1}}}, {**good, "prior_aware": False}):
+    for bad in ({**good, "variants": {"a": {"los_samples": 1}}}, {**good, "prior_aware": False},
+                {**good, "overrides": {"los_samples": 1}, "variants": {"a": {}}},
+                {**good, "variants": {"a": {"instrument": "jwst_magic"}}},
+                {**good, "variants": {"a": {"psf_fwhmm": 0.2}}}):
         with pytest.raises(SystemExit):
             script.validate_config(bad)
     cfg = {"preset": "deeplensesim_model_I", "overrides": {}, "los_samples": 0}
     settings, vcfg, rec, recorded = script.variant_settings(cfg, {"psf_fwhm": 0.2, "los_samples": 16})
     assert settings.psf_fwhm == 0.2 and vcfg["los_samples"] == 16 and rec is None
     assert recorded == {"psf_fwhm": 0.2, "los_samples": 16}
+
+
+@halo_needed
+def test_instrument_variant_key_builds_the_instrument_rung():
+    from conftest import load_module
+
+    script = load_module("scripts/p3_information.py", "p3_information_inst")
+    cfg = {"preset": "deeplensesim_model_I", "overrides": {}}
+    settings, vcfg, rec, recorded = script.variant_settings(cfg, {"instrument": "euclid_vis", "lens_e_sigma": 0.1})
+    ref, ref_rec = dl.instrument_rung_settings("euclid_vis", dl.SimSettings.from_dict(
+        {"lens_e_sigma": 0.1}, base=dl.PRESETS["deeplensesim_model_I"]))
+    assert settings == ref and rec == ref_rec and recorded == {"lens_e_sigma": 0.1, "instrument": "euclid_vis"}

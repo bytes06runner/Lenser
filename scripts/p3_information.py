@@ -70,11 +70,17 @@ def validate_config(cfg: dict) -> None:
     if bad:
         raise SystemExit(f"variant names must use letters, digits, _ . - only: {bad}")
     for name, ov in cfg["variants"].items():
-        m = int({**cfg, **(ov or {})}.get("los_samples", 0))
+        try:
+            settings, vcfg, _, _ = variant_settings(cfg, ov)   # catches bad settings and instrument names now
+        except (ValueError, KeyError, TypeError) as e:
+            raise SystemExit(f"variant {name}: {e}") from e
+        m = int(vcfg.get("los_samples", 0))
         if m == 1 or m < 0:
             raise SystemExit(f"variant {name}: los_samples must be 0 (off) or at least 2")
         if m and not cfg.get("prior_aware", False):
             raise SystemExit(f"variant {name}: los_samples needs prior_aware: true")
+        if m and settings.pyhalo_los_normalization == 0:
+            print(f"note: variant {name}: los_samples has no effect without a line of sight", flush=True)
 
 
 # Variant keys that are not simulator settings (D-055): `instrument` renders the rung on that instrument's grid
@@ -87,7 +93,7 @@ def variant_settings(cfg: dict, overrides: dict | None):
     """(SimSettings, run config for this variant, instrument record or None, recorded overrides)."""
     from lenser.sim.deeplense_like import PRESETS, SimSettings, instrument_rung_settings
 
-    merged = {**(cfg.get("overrides") or {}), **(overrides or {})}
+    merged = {**(cfg.get("overrides") or {}), **(overrides or {})}   # config-level overrides may hold them too
     special = {k: merged.pop(k) for k in SPECIAL_VARIANT_KEYS if k in merged}
     settings = SimSettings.from_dict(merged, base=PRESETS[cfg["preset"]])
     record = None
@@ -95,6 +101,24 @@ def variant_settings(cfg: dict, overrides: dict | None):
         settings, record = instrument_rung_settings(str(special["instrument"]), settings)
     vcfg = {**cfg, **({"los_samples": int(special["los_samples"])} if "los_samples" in special else {})}
     return settings, vcfg, record, {**merged, **special}
+
+
+LOS_CONVERGENCE_TOLERANCE = 0.05   # pre-stated rule (D-056): median |S(M) - S(M/2)| / S(M) below this = converged
+
+
+def los_convergence(arr: dict) -> dict:
+    """Convergence of the unknown-line-of-sight limit in the number of samples: median relative change between the
+    largest nested sample size M and M/2 (same images, nested samples). Converged if below the tolerance; otherwise
+    the value at M is reported as optimistic (an upper bound) and later runs use more samples (D-056)."""
+    ms = sorted(int(k[len("snr_prior_los_m"):]) for k in arr if k.startswith("snr_prior_los_m"))
+    if len(ms) < 2:
+        return {"checked": False}
+    big, half = arr[f"snr_prior_los_m{ms[-1]}"], arr[f"snr_prior_los_m{ms[-2]}"]
+    ok = np.isfinite(big) & np.isfinite(half) & (big > 0)
+    rel = np.abs(big[ok] - half[ok]) / big[ok]
+    med = float(np.median(rel)) if len(rel) else float("nan")
+    return {"checked": True, "m": ms[-1], "m_half": ms[-2], "median_rel_change": med,
+            "tolerance": LOS_CONVERGENCE_TOLERANCE, "converged": bool(med < LOS_CONVERGENCE_TOLERANCE)}
 
 
 def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant: str = "v") -> dict:
@@ -135,12 +159,15 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
     for k, label in enumerate(classes):
         r = rows[k * n:(k + 1) * n]
         arr = {key: np.array([np.nan if x[key] is None else x[key] for x in r], dtype=np.float64) for key in r[0]}
-        measures = ("snr_oracle", "snr_linear", "snr_refit") + (("snr_prior",) if "snr_prior" in arr else ())
+        measures = ("snr_oracle", "snr_linear", "snr_refit") + tuple(m for m in ("snr_prior", "snr_prior_los")
+                                                                      if m in arr)
+        los_extra = tuple(sorted(k for k in arr if k.startswith("snr_prior_los_m"))) + \
+            (("los_projection_kurtosis",) if "los_projection_kurtosis" in arr else ())
         ratio = np.divide(arr["snr_refit"], arr["snr_linear"], out=np.full(n, np.nan), where=arr["snr_linear"] > 0)
         out[label] = {
             "n": n,
             "per_image": {k2: arr[k2].tolist() for k2 in measures + ("fraction_absorbed_linear", "condition_number")
-                          + (("prior_nonlinearity_max",) if "prior_nonlinearity_max" in arr else ())
+                          + (("prior_nonlinearity_max",) if "prior_nonlinearity_max" in arr else ()) + los_extra
                           + tuple(k3 for k3 in ("refit_nfev", "refit_shift_steps") if k3 in arr)},
             "refit_shift_steps_quantiles": (summarise(arr["refit_shift_steps"])["quantiles"]
                                             if "refit_shift_steps" in arr else None),
@@ -150,6 +177,9 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
             "condition_number_max": float(arr["condition_number"].max()),
             **({"prior_nonlinearity_quantiles": summarise(arr["prior_nonlinearity_max"])["quantiles"]}
                if "prior_nonlinearity_max" in arr else {}),
+            **({"los_convergence": los_convergence(arr), "los_kurtosis_quantiles":
+                summarise(arr["los_projection_kurtosis"][np.isfinite(arr["los_projection_kurtosis"])])["quantiles"]}
+               if "snr_prior_los" in arr else {}),
             "effective_rank_min": int(arr["effective_rank"].min()),
             "refit_status_counts": {str(int(s)): int(np.sum(arr["refit_status"] == s))
                                     for s in np.unique(arr["refit_status"])},
@@ -208,7 +238,9 @@ def main(argv: list[str] | None = None) -> int:
     for name, overrides in cfg["variants"].items():
         settings, vcfg, record, recorded = variant_settings(cfg, overrides)
         v = run_variant(vcfg, settings.to_dict(), int(cfg["workers"]), ckpt=ckpt, variant=name)
-        results["variants"][name] = {"overrides": recorded, "classes": v, **({"instrument": record} if record else {})}
+        results["variants"][name] = {"overrides": recorded, "classes": v, "los_samples": int(vcfg.get("los_samples", 0)),
+                                     "grid": {"num_pix": settings.num_pix, "pix_scale": settings.pix_scale},
+                                     **({"instrument": record} if record else {})}
         print(f"variant {name}: done ({time.time() - t0:.0f} s)", flush=True)
     if cfg.get("cross_check_oracle"):
         cc = cfg["cross_check_oracle"]
