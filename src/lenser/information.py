@@ -334,6 +334,104 @@ def _los_prior(signal, var, J, pv, R: np.ndarray, m: int, rcond: float) -> float
                            rcond=rcond)["snr_prior"]
 
 
+def _inflation_factor(lam: np.ndarray, n: int) -> float:
+    """t* solving t (1 - theta(t)) = 1 with theta(t) = (1/n) sum_k t lam_k / (1 + t lam_k) (D-057).
+
+    lam: eigenvalues of the whitened sample covariance Y^T Y / n (n = number of samples - 1). Random-matrix theory
+    gives E[(I + t C_hat)^-1] ~ (I + t (1 - theta(t)) C)^-1 for a sample covariance C_hat of Gaussian samples, so
+    choosing t (1 - theta) = 1 makes the inflated sample covariance t* C_hat behave, inside the inverse, like the true C.
+    h(t) = t (1 - theta(t)) increases from 0; if it never reaches 1 the samples are too few: returns inf."""
+    lam = np.asarray(lam, dtype=np.float64)
+    lam = lam[lam > 1e-12 * max(float(lam.max(initial=0.0)), 1e-300)]
+
+    def h(t):
+        return t * (1.0 - np.sum(t * lam / (1.0 + t * lam)) / n) - 1.0
+
+    hi = 1.0
+    while h(hi) < 0:
+        hi *= 2.0
+        if hi > 1e12:
+            return float("inf")
+    lo = 0.0
+    for _ in range(200):                                   # bisection: h is increasing in t
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if h(mid) < 0 else (lo, mid)
+    return 0.5 * (lo + hi)
+
+
+def los_estimates(signal, variance, jacobian, prior_variance, R: np.ndarray, m: int, folds: int = 4,
+                  rcond: float = 1e-8) -> dict:
+    """Three estimates of the prior-aware S/N with the line of sight UNKNOWN, from the first m line-of-sight renders
+    R[:, :m] (D-057). With b, A the noise-whitened signal and Jacobian, K = I + A Sigma A^T (flat parameters projected
+    out, known ones dropped) and C_hat the sample covariance of the centred whitened renders:
+
+      plug-in   b^T (K + C_hat)^-1 b            biased UP (Jensen: the quadratic form is convex in C); = snr_prior_los
+      inflated  b^T (K + t* C_hat)^-1 b         t* from _inflation_factor; about unbiased for Gaussian clutter,
+                                                NaN (flagged) when t* is infinite, i.e. too few samples
+      cross-fit mean over folds of (w^T b) / sqrt(w^T K w + w^T C_held-out w), w = (K + C_hat_rest)^-1 b: what a
+                                                detector built from the other samples achieves; at most the truth
+                                                (a conservative estimate)
+
+    For Gaussian clutter: cross-fit <= truth ~ inflated <= plug-in. Returns the three S/N values and t*."""
+    s = np.asarray(signal, dtype=np.float64).ravel()
+    w = 1.0 / np.sqrt(np.asarray(variance, dtype=np.float64).ravel())
+    A = np.asarray(jacobian, dtype=np.float64).reshape(s.size, -1) * w[:, None]
+    b = s * w
+    if m < 2 or m > R.shape[1]:
+        raise ValueError("need 2 <= m <= number of renders")
+    D = (R[:, :m] - R[:, :m].mean(axis=1, keepdims=True)) * w[:, None]
+    pv = list(prior_variance)
+    if len(pv) != A.shape[1]:
+        raise ValueError("prior_variance must have one entry per Jacobian column")
+    flat = np.array([p is None or (isinstance(p, float) and np.isinf(p)) for p in pv])
+    gauss = np.array([(not f) and float(p) > 0 for p, f in zip(pv, flat)])
+    # flat parameters: project their span out of everything (marginalising a flat parameter exactly)
+    if flat.any():
+        U, sv, _ = np.linalg.svd(A[:, flat], full_matrices=False)
+        Q = U[:, sv > rcond * sv[0]] if sv.size and sv[0] > 0 else U[:, :0]
+        proj = lambda X: X - Q @ (Q.T @ X)                                    # noqa: E731
+    else:
+        proj = lambda X: X                                                    # noqa: E731
+    b, D = proj(b), proj(D)
+    G = proj(A[:, gauss] * np.sqrt(np.array([float(p) for p, g in zip(pv, gauss) if g]))) if gauss.any() \
+        else np.zeros((s.size, 0))
+
+    def solve(H, x):                       # (I + H H^T)^-1 x by Woodbury
+        if H.shape[1] == 0:
+            return x
+        return x - H @ np.linalg.solve(np.eye(H.shape[1]) + H.T @ H, H.T @ x)
+
+    def snr(t, Dm, n):
+        H = np.column_stack([G, np.sqrt(t / n) * Dm])
+        return float(np.sqrt(max(b @ solve(H, b), 0.0)))
+
+    n = m - 1
+    plug = snr(1.0, D, n)
+    # whiten the samples by K: K^-1/2 x = x + U ((1 + S^2)^-1/2 - 1) U^T x, with G = U S V^T
+    if G.shape[1]:
+        Ug, Sg, _ = np.linalg.svd(G, full_matrices=False)
+        Y = D + Ug @ (((1.0 + Sg ** 2) ** -0.5 - 1.0)[:, None] * (Ug.T @ D))
+    else:
+        Y = D
+    tstar = _inflation_factor(np.linalg.eigvalsh(Y.T @ Y / n), n)
+    infl = snr(tstar, D, n) if np.isfinite(tstar) else float("nan")
+    # cross-fit: filter from the other folds, its variance from the held-out fold
+    idx = np.array_split(np.arange(m), folds)
+    cf = []
+    for k in range(folds):
+        te, tr = idx[k], np.concatenate([idx[j] for j in range(folds) if j != k])
+        if len(te) < 2 or len(tr) < 2:
+            continue
+        Dtr = proj((R[:, tr] - R[:, tr].mean(axis=1, keepdims=True)) * w[:, None])
+        Dte = proj((R[:, te] - R[:, te].mean(axis=1, keepdims=True)) * w[:, None])
+        Htr = np.column_stack([G, Dtr / np.sqrt(len(tr) - 1)])
+        f = solve(Htr, b)
+        var_f = f @ f + float(np.sum((G.T @ f) ** 2)) + float(np.sum((Dte.T @ f) ** 2)) / (len(te) - 1)
+        cf.append(float(f @ b) / np.sqrt(var_f))
+    return {"snr_plugin": plug, "snr_inflated": infl, "t_star": float(tstar),
+            "snr_crossfit": float(np.mean(cf)) if cf else float("nan")}
+
+
 def los_projection_kurtosis(signal, variance, R: np.ndarray) -> float:
     """Excess kurtosis of the line-of-sight image changes projected on the whitened signal direction: 0 for Gaussian
     clutter. Large values mean the Gaussian treatment of the line of sight is a rough approximation (QA of WP2)."""
@@ -378,6 +476,13 @@ def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: f
             out["snr_prior_los_nested"] = {str(m): v for m, v in by_m.items()}
             out["los_samples"] = int(los_samples)
             out["los_projection_kurtosis"] = los_projection_kurtosis(full - smooth, var, R)
+            # D-057: inflated (headline) and cross-fit (conservative) estimates, at M and at M/2 for convergence
+            for mm, tag in ((los_samples, ""), (los_samples // 2, f"_m{los_samples // 2}")):
+                if mm >= 4:
+                    e = los_estimates(full - smooth, var, J, prior_variance, R, mm, rcond=rcond)
+                    out[f"snr_prior_los_infl{tag}"] = e["snr_inflated"]
+                    out[f"los_t_star{tag}"] = e["t_star"]
+                    out[f"snr_prior_los_cf{tag}"] = e["snr_crossfit"]
         out["prior_nonlinearity_max"] = prior_linearity(sim, parts, nuisance, prior_variance, var, J)["max"]
     if step_check:  # finite-difference convergence: halve the steps and compare
         J2, _ = smooth_jacobian(sim, parts, nuisance, step_scale=0.5)
@@ -469,5 +574,7 @@ def batch_one(args: tuple[str, int]) -> dict:
             **({"snr_prior": lin["snr_prior"], "prior_nonlinearity_max": lin["prior_nonlinearity_max"]}
                if "snr_prior" in lin else {}),
             **({"snr_prior_los": lin["snr_prior_los"], "los_projection_kurtosis": lin["los_projection_kurtosis"],
-                **{f"snr_prior_los_m{m}": v for m, v in lin["snr_prior_los_nested"].items()}}
+                **{f"snr_prior_los_m{m}": v for m, v in lin["snr_prior_los_nested"].items()},
+                **{k: v for k, v in lin.items() if k.startswith(("snr_prior_los_infl", "snr_prior_los_cf",
+                                                                  "los_t_star"))}}
                if "snr_prior_los" in lin else {})}

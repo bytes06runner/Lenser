@@ -276,3 +276,17 @@ def test_instrument_variant_key_builds_the_instrument_rung():
     ref, ref_rec = dl.instrument_rung_settings("euclid_vis", dl.SimSettings.from_dict(
         {"lens_e_sigma": 0.1}, base=dl.PRESETS["deeplensesim_model_I"]))
     assert settings == ref and rec == ref_rec and recorded == {"lens_e_sigma": 0.1, "instrument": "euclid_vis"}
+
+
+@halo_needed
+def test_image_information_reports_the_corrected_line_of_sight_estimates(sims):
+    """D-057: inflated and cross-fit estimates at M and M/2 come with the plug-in; plug-in is the upper end."""
+    from lenser import information as I
+
+    _, on = sims
+    seed = dl.image_seed(3, 0, 2, 11)
+    out = I.image_information(on, "axion", seed, prior_variance=I.nuisance_prior_from_settings(on), los_samples=8)
+    for key in ("snr_prior_los_infl", "los_t_star", "snr_prior_los_cf", "snr_prior_los_infl_m4", "los_t_star_m4"):
+        assert key in out
+    if np.isfinite(out["los_t_star"]):
+        assert out["los_t_star"] >= 1.0 and out["snr_prior_los_infl"] <= out["snr_prior_los"] + 1e-9
