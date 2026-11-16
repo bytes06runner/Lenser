@@ -77,3 +77,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Two Kaggle runs crashed on a colossus cache race (fixed, D-045); design jobs consolidated.
 - Focused re-check (24/2/3): D-044's pyHalo host fix was wrong (host is now the SIS M200 of each lens); resample margin, truncated matched twins, superseded-result labels, draft wording fixed (D-046).
 - Kaggle: superseded pyHalo v2 and design v3 running; corrected pyHalo v3 and design v4 queued by a Mac loop.
+
+## 2026-11-16 08:01 IST | Account B | Phase P3b / P4-design | 188a79c
+- Corrected pyHalo run failed on Kaggle (astropy 7 vs 8); fixed by requiring astropy 8 and a version-safe helper, tested in a Kaggle-like environment (D-047). pyHalo v3 and design v4 now running.
+- Design v3 committed: noise moves the information limit across 3, blur up to 0.2 arcsec barely does; lens diversity leaves the information unchanged.

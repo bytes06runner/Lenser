@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 07:52 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b/P3c built + P4 DRAFT | Last commit: 7b6cdc9 (handoff commit follows)
+Updated: 2026-11-16 08:01 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b/P3c built + P4 DRAFT | Last commit: 188a79c (handoff commit follows)
 
 ## Done this session (overnight, Srijeet asleep; standing approval for Kaggle GPU jobs and downloads)
 - **P3 complete:** simulator baselines and the v2 diagnostic pulled and verified; `docs/generated/P3_evidence.md` generated from all committed results. Gate (D-043): Kaggle-copy v1 ResNet-18 outside tolerance, explained post hoc by v2 (within tolerance); simulator ViT-Tiny outside tolerance on the HIGH side, not explained by a test. **Srijeet decides** whether to accept.
@@ -10,12 +10,14 @@ Updated: 2026-11-16 07:52 IST | Account: B | Phase: P3 done and audited (gate ve
 - Docs: decisions D-037 to D-044, learning note `docs/learning/P3_information_limit_explained.md`, glossary, claims C011-C014, data cards, README and master-plan statuses. Tests: 314 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- **Focused re-check** `docs/audits/P3_recheck.md` (24/2/3) → fixes in **D-046**. Most important: D-044's pyHalo host-mass fix was itself wrong; the host is now the SIS M200 of each lens (`sis_host_log_m200`). Every pyHalo result made before commit `0a6b553` is superseded.
-- Kaggle `lenser-p3b-information-pyhalo` **version 3** (config `p3b_information_pyhalo_v3`, the corrected run, pinned `0a6b553`): RUNNING since 07:49 IST. Version 2 took about 3.2 hours of computing; v3 has more subhaloes per lens, so expect roughly 4-6 hours (no checkpointing: the result is written at the end; the Kaggle session limit is 12 hours). Superseded v2 result committed for the record (labelled).
-- Kaggle `lenser-p4-design-severities-v3` (R0/F1/F2/F3 valid, F5 superseded): RUNNING since 06:02 IST. When it ends, its output must be saved and `kaggle/jobs/p4_design_severities_v4` pushed (kernel `lenser-p4-design-severities-v4`, pinned `0a6b553`). A Mac loop in Account B's session does this automatically while that session is open; if the session is closed, do it by hand: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p4-design-severities-v3 -p <scratch>` then `uvx --with six kaggle kernels push -p kaggle/jobs/p4_design_severities_v4 --accelerator NvidiaTeslaT4`.
+- Kaggle `lenser-p3b-information-pyhalo` **version 4** = config `p3b_information_pyhalo_v3` (host = SIS M200, D-046; astropy fix, D-047; pinned `618c10a`): RUNNING since about 07:55 IST; expect roughly 4-6 hours (version 2 took 3.2 h; v3 lenses have more subhaloes). Version 3 of the kernel failed in a minute on the astropy mismatch (D-047); nothing committed from it.
+- Kaggle `lenser-p4-design-severities-v4` (R0 + corrected F5; pinned `618c10a`): RUNNING since about 08:00 IST; expect about 1-2 hours.
+- Design v3 results committed (`results/p4/p4_design_severities_v3.json`; R0/F1/F2/F3 valid, F5 superseded and labelled on `docs/generated/P3b_evidence.md`). Descriptive reading for the severity choice (P4 draft 10.2): noise is the axis that moves the refit S/N across 3; blur up to 0.2 arcsec barely does (wider blur needed); lens diversity barely changes the information (it targets the shortcut, not the signal).
+- One unexplained `make test` failure at about 07:54 IST (output not captured); two full runs and five repeats of the likeliest tests passed since. Watch for flakiness.
+- No background loop is running now: when the two jobs finish, pull and commit their results by hand.
 
 ## Next 3 steps (concrete commands)
-1. Pull results when COMPLETE (`uvx --with six kaggle kernels output srijeetbanerjee/<kernel> -p <scratch>`) and commit with clean provenance: design v3 → `results/p4/p4_design_severities_v3.json` (labelled partly superseded by the report), pyHalo v3 → `results/p3b/p3b_information_pyhalo_v3.json`, design v4 → `results/p4/p4_design_severities_v4.json`. The v2 pyHalo output may be committed for the record (the report labels it superseded). Then `.venv/bin/python scripts/p3b_report.py` and commit.
+1. When COMPLETE: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p3b-information-pyhalo -p <scratch>` → copy `p3b_information_pyhalo_v3.json` to `results/p3b/`; `... output srijeetbanerjee/lenser-p4-design-severities-v4 -p <scratch>` → copy `p4_design_severities_v4.json` to `results/p4/`; check clean provenance; `.venv/bin/python scripts/p3b_report.py`; commit and push.
 2. Close the pre-registration's §10 items with Srijeet (recipe, severities from the design results, test size, real-galaxy nuisance set, Holm family, U11, GPU budget), then: generate sealed test sets → commit SEAL.json → tag `prereg-v1` → train final models → `models-frozen-v1` (rules 2, 3).
 3. Short focused re-check of the D-044 fixes (H1, M1-M3) by an independent reviewer before the tag.
 
@@ -32,7 +34,7 @@ Updated: 2026-11-16 07:52 IST | Account: B | Phase: P3 done and audited (gate ve
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
 - P3: `docs/audits/P3_audit.md` (commit `80f1654`); fixes in D-044, not yet re-audited.
-- `make test`: 327 passed, 1 skipped. Re-check: `docs/audits/P3_recheck.md`; its fixes (D-046) not yet re-audited.
+- `make test`: 328 passed, 1 skipped. Re-check: `docs/audits/P3_recheck.md`; its fixes (D-046) not yet re-audited.
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
