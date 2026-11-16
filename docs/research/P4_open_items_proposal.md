@@ -1,5 +1,7 @@
 # Proposal to close the pre-registration's open items (P4 draft §10) — for Srijeet's approval
 
+> **Closed by D-052 (2026-11-16).** The binding text is `docs/preregistration.md` (draft v2); this note is kept as the record of the proposal. Where they differ, the pre-registration wins.
+
 Date: 2026-11-16 (Account B). Nothing here is frozen; it becomes binding only when copied into
 `docs/preregistration.md` and the `prereg-v1` tag is created with Srijeet's explicit approval.
 Evidence lives in `docs/generated/P3_evidence.md` and `docs/generated/P3b_evidence.md`; this note types no numbers.

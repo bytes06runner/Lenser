@@ -1,9 +1,11 @@
-# Pre-registration (P4) — DRAFT, NOT FROZEN
+# Pre-registration (P4) — DRAFT v2, NOT FROZEN
 
-> **Status: DRAFT written 2026-11-16 by Account B for Srijeet's review.** The tag `prereg-v1` does **not**
-> exist. Nothing here binds until Srijeet approves, the open items (§10) are settled, the sealed test sets are
-> generated and their `SEAL.json` committed, and the tag is created and pushed (rules 2, 3). Every number cited
-> comes from a committed results file; this draft types none.
+> **Status: DRAFT v2, 2026-11-16 (Account B).** The open items of draft v1 (§10) are CLOSED by decision D-052,
+> taken under Srijeet's delegation of 2026-11-16. The tag `prereg-v1` does **not** exist. Nothing binds until the
+> work packages of `docs/P4_build_plan.md` are done, every sealed set's `SEAL.json` is committed, this banner is
+> removed and the tag is created and pushed (rules 2, 3). Creating the tag still needs one explicit yes from
+> Srijeet, because it cannot be undone. Design parameters (severities, sample sizes, counts of resamples) are
+> stated here; every RESULT stays in `docs/generated/` and is only pointed to.
 
 ## 1. Question
 
@@ -15,115 +17,154 @@ limit, `lenser.information`) or something else? Do common fixes restore honest c
 ## 2. Training distribution (R0) and models (U1)
 
 - **R0 = the DeepLenseSim Model I recipe as coded** (`deeplensesim_model_I`): the benchmark as practitioners use it.
-- **Models (frozen at `models-frozen-v1`):** ResNet-18 from scratch; ResNet-18 ImageNet-pretrained (`resnet18_pt`);
-  ViT-Tiny ImageNet-pretrained. **5 seeds each.** Training recipe: **OPEN (§10.1)**, to be chosen from the v2
-  diagnostic (`configs/p3_baselines_kaggle_v2.yaml`) and the P3 under-training evidence (D-032, D-040); the
-  selection rule stays "best validation NLL", never test data.
-- **Data:** new registered train/val/test splits (`configs/split_registry.yaml`), disjoint from every P3 split.
-  The P3 test sets are NOT reused as sealed sets.
+- **Models (frozen at `models-frozen-v1`), 5 seeds each:**
+  (a) ResNet-18 from scratch, upstream optimiser recipe of the v2 diagnostic (Adam, one-cycle);
+  (b) ResNet-18 ImageNet-pretrained and (c) ViT-Tiny ImageNet-pretrained, AdamW with warm-up and cosine decay as in P3.
+- **Epoch budget: 50 for all three, fixed.** No 30-versus-50 comparison is run: a best epoch at the end of a
+  decaying schedule is expected (D-044 L4), the comparison would add a forking path and GPU cost, and the
+  under-training seen in P3 was at 20-30 epochs. **Adequacy check (validation only, pre-stated):** a model's
+  validation NLL at its selected epoch must not exceed its validation NLL at 80% of the budget; a model failing
+  this is reported as such, not retrained with another recipe.
+- **Selection:** best validation NLL, never test data. **Sizes:** train and validation per class as in
+  `configs/p3_baselines_sim_v1.yaml`, on NEW registered splits disjoint from every P3 split.
+- **Budget rule:** `scripts/p4_gpu_estimate.py` prints the estimate from committed epoch times before launch
+  (current estimate on `docs/generated/P3b_evidence.md`: within one week of quota). If the quota forces a cut,
+  the ONLY allowed cut is 3 seeds for (b) and (c), keeping 5 for (a), recorded as a decision before training.
 
 ## 3. The ladder (U7): one factor at a time, several severities, then combined
 
-Every rung's test set re-renders the **same sealed R0 test lenses** (same seeds, registered as test pairings),
-changing only the named factor, so per-image paired comparisons with R0 are possible. Image grid fixed at
-R0's (150 × 150 pixels of 0.05″) unless stated.
+Every rung re-renders the **same sealed R0 test lenses** (same seeds, registered test pairings; per-ingredient
+random streams keep everything except the named factor identical), so per-image paired comparisons with R0 are
+possible. Grid fixed at R0's (150 × 150 pixels of 0.05″). Classes whose images a factor does not change are
+re-used from the paired set, not re-drawn.
 
-| Factor | Setting varied (simulator field) | Severities (OPEN §10.2 for exact values) | Why |
+| Factor | Setting varied | Severities (fixed) | Chosen from |
 |---|---|---|---|
-| F1 blur | `psf_fwhm` | R0 value, then three wider PSFs up to Euclid-VIS-like seeing (`instrument_settings("euclid_vis")`) | instrument resolution |
-| F2 noise | `background_rms` and exposure time | R0, then 2×, 4×, 8× noise | depth |
-| F3 lens-model diversity | `main_halo_log10_mass_sigma`, `lens_e_sigma`, `shear_sigma` | 0 (R0), small, medium, large | removes the fixed-lens cue (H2, P-1) |
-| F4 source complexity | `source_model`: `cosmos_twin` → `cosmos` (test-pool galaxies) | twin (control) and real galaxy | real sources (U6); twin isolates complexity |
-| F5 physical subhaloes | `substructure_model: pyhalo_cdm` (cdm class only) with `pyhalo_sigma_sub` levels | 2-3 normalisations | claim C2 (U4) |
-| F6 line-of-sight haloes | `pyhalo_los_normalization` | 0, 0.5, 1 | interlopers (R3 of the brief) |
-| F7 instrument | full `instrument_settings` (Euclid VIS, HST F160W), resampled to the R0 grid (`lenser.sim.resample`, flux-conserving bilinear; the interpolation is part of the shift) | 2 instruments | realism as an astronomer means it |
-| R4 combined | F1-F4, F6 at their medium severity | 1 | the realistic case |
+| F1 blur | `psf_fwhm` | 0.2, 0.45, 0.6 arcsec | design v3, v5: smooth dose-response; Euclid-like width lies below 0.2 |
+| F2 noise | `background_rms` | ×2, ×4, ×8 the R0 value | design v3: moves the refit S/N across 3 |
+| F3 lens diversity | `main_halo_log10_mass_sigma`, `lens_e_sigma`, `shear_sigma` | small, medium, large exactly as in `configs/p4_design_severities_v3.yaml` | targets the fixed-lens cue (H2, P-1) |
+| F4 source complexity | `source_model` | `cosmos_twin` (control), `cosmos` (real galaxy; test pool only) | U6 |
+| F5 physical subhaloes | `substructure_model: pyhalo_cdm`, `pyhalo_sigma_sub` | 0.025 (fiducial), 0.05, 0.1; cdm class only | design v4 and `p3b_information_pyhalo_v3` |
+| F6 line-of-sight haloes | `pyhalo_los_normalization` on top of F5-fiducial | 0.5, 1 (0 is F5-fiducial) | physics; design run required before sealing (WP3) |
+| F7 instrument | `instrument_settings`, resampled to the R0 grid | Euclid VIS, HST F160W | lenstronomy ObservationConfig |
+| R4a realistic observation | F7 Euclid VIS + F3 medium + F4 real galaxies; benchmark substructure | 1 | realism defined by an instrument, not by arbitrary mid levels |
+| R4b realistic everything | R4a + F5 fiducial + F6 at 1 | 1 | the case an astronomer would call realistic |
 
-**Test size:** 2,500 images per class per rung (OPEN §10.3; chosen from `results/p4/power_v2.json`, which gives
-per-class AND pooled precision: per-class numbers apply to the class-level predictions P-1, P-2 and class-wise
-calibration; audit P3 M1).
+**F6 applies to all three classes** (interlopers lie along every line of sight, whatever the lens contains).
+If pyHalo cannot render line-of-sight haloes without subhaloes for the no-substructure and vortex classes,
+F6 falls back to the cdm class only and the limitation is stated in the paper; the choice is recorded before sealing.
 
-## 4. Metrics (U9; estimators fixed here, computed by `lenser.metrics` / `lenser.uncertainty`)
+**Test size:** 2,500 images per class per rung (`results/p4/power_v2.json`: per-class precision for class-level
+hypotheses, pooled power for accuracy differences under Holm).
+
+## 4. Metrics (U9; estimators fixed here)
 
 - **Primary (proper scores):** NLL and Brier score on every rung.
-- **Calibration:** top-label ECE with **15 equal-mass bins** (`lenser.uncertainty.ece`, binning="equal_mass"), with
-  its noise floor from `results/p4/power_v2.json`; and class-wise ECE as implemented in
-  `lenser.uncertainty.classwise_ece` (for each class, 15 EQUAL-WIDTH bins of that class's probability over all
-  images, averaged over classes). The class-wise estimator's noise floor is NOT yet simulated: an extension of
-  `scripts/p4_power.py` must compute it before the tag (re-check N5). A miscalibration is claimed only above the
-  relevant floor.
-- **Abstention:** risk-coverage curve, AUGRC (primary), AURC and selective accuracy at coverage 0.8 (secondary).
+- **Calibration:** top-label ECE, 15 equal-mass bins (`lenser.uncertainty.ece`); class-wise ECE
+  (`lenser.uncertainty.classwise_ece`, 15 equal-width bins per class). **Noise floor per model and per rung** by
+  consistency resampling (`lenser.uncertainty.calibration_noise_floor`, 2,000 label redraws, seed derived from the
+  model and rung names). A miscalibration is claimed only when the Monte Carlo p-value passes the Holm step of
+  its family; below the floor is reported as "not detected", never as "calibrated".
+- **Class-conditional confidence gap** (used by P-1, P-2, P-4, P-5): for true class c on rung r,
+  G_c(r) = mean of the maximum predicted probability over images of true class c − accuracy on those images.
+- **Abstention:** risk-coverage curve, AUGRC (primary), AURC, and selective accuracy at the confidence threshold
+  that gives coverage 0.8 on R0 VALIDATION (threshold frozen with the models).
 - **Accuracy and macro AUC:** reported, not primary.
-- **Information limit** (the refit S/N is an UPPER bound on the fully marginalised S/N within the stated smooth
-  model family: the refit starts at the true values and finds a local optimum; re-check N6):
-  per image oracle, linearised and refit-marginalised S/N (`lenser.information`,
-  nuisance set = the 14 parameters of D-038 for Sérsic sources; for real-galaxy sources a separate nuisance set,
-  OPEN §10.4).
+- **Information limit, per image** (`lenser.information`; whitened signal s = noise-free difference between the
+  image with and without substructure, divided by the noise; J = whitened derivatives with respect to the
+  nuisance parameters):
+  1. oracle: S/N² = sᵀs (everything else known);
+  2. flat-prior linear: S/N² = sᵀ(I − J(JᵀJ)⁻¹Jᵀ)s (nuisance completely unknown);
+  3. refit: non-linear refit of the same parameters from their true values (an UPPER bound, re-check N6);
+  4. **prior-aware linear (new, WP1):** S/N² = sᵀ(I + JΣJᵀ)⁻¹s = sᵀs − sᵀJ(Σ⁻¹ + JᵀJ)⁻¹Jᵀs, where Σ is the
+     covariance of the nuisance parameters **in the population that rung draws from**, read from the rung's
+     simulator settings (never typed). Σ → 0 recovers the oracle (R0: the lens is the same in every image, so an
+     observer trained on R0 legitimately knows it); Σ → ∞ recovers the flat-prior limit. This is the limit for an
+     observer who knows the population but not the individual lens, and is the yardstick for F3.
+  Nuisance sets: the 14 parameters of D-038 for Sérsic sources; `IMAGE_SOURCE_NUISANCE` for real galaxies and
+  their twins, reported as a MINIMAL set (optimistic limit: the source's internal structure is held fixed).
+- **Ideal-observer ceiling (descriptive):** for the two-class question "class c or no substructure" with equal
+  priors and a known-template Gaussian model, an S/N of d allows at most accuracy Φ(d/2). Reported per rung
+  beside each model's accuracy on the same two-class question (probabilities renormalised over the two classes).
+  Approximate by construction (linear, Gaussian); never used for a confirmatory test.
+- **Where it is computed:** every image of R0, F3 and F5; the first 1,000 images per class of every other rung
+  (a fixed, pre-stated subset).
 
-## 5. Hypotheses, each with what would count against it
+## 5. Confirmatory hypotheses, each with what would count against it
 
-From `docs/research/P3_predictions_before_P4.md` (committed before any shifted evaluation):
+From `docs/research/P3_predictions_before_P4.md` (committed before any shifted evaluation). The unit for model
+hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis). All tests are one-sided.
 
-- **C1:** in the recipe as coded the substructure is far above the noise for an oracle (supported in P3,
-  descriptive: `results/p3/oracle_snr_v1.json`). The second half, that the task is hard because of lens/source
-  ignorance rather than noise, is NOT yet established: it is what the marginalised limit and the ladder test.
-- **C2:** with a physically normalised CDM population (F5) the cdm-vs-no-substructure signal falls below the
-  marginalised limit for most images. *Against:* the marginalised S/N stays above 3 for most F5 images.
-- **C3 / P-3:** per-image refit S/N predicts correctness better than oracle S/N (compared by the AUC of each S/N as
-  a predictor of correctness, paired bootstrap). *Against:* oracle S/N predicts as well or better.
-- **P-1 (shortcut collapse, F3):** vortex accuracy falls with F3 severity while vortex confidence stays high:
-  the confidence-minus-accuracy gap on vortex predictions grows (paired bootstrap, R0 vs each severity).
-  *Against:* gap does not grow (honest models) or accuracy does not fall (morphology used).
-- **P-2:** the cdm class's gap grows less than the vortex class's under F3. *Against:* equal or larger.
-- **P-4 (F5):** models trained on R0 stay confident on F5 cdm images that carry no marginalised signal.
-- **P-5 (fixes):** temperature scaling fitted on R0 validation does not remove the F3 vortex gap.
+- **C2 (1 test, no model):** on F5-fiducial, more than half of the cdm test images have refit S/N below 3
+  (exact binomial test of the share against one half). *Against:* the share is not above one half.
+- **P-1 (shortcut collapse; 3 tests):** from R0 to F3-large, vortex accuracy falls (exact McNemar on the paired
+  images) AND the vortex gap grows, G_axion(F3-large) − G_axion(R0) > 0 (paired bootstrap). Both must hold; the
+  p-value is the larger of the two (intersection-union test). *Against:* accuracy does not fall, or the gap does not grow.
+- **P-2 (3 tests):** the vortex gap grows more than the cdm gap between the same two rungs
+  (difference of differences, paired bootstrap). *Against:* equal or smaller.
+- **P-3 = C3 (3 tests):** over the cdm and vortex images of R0 and all F2 and F3 rungs, the refit S/N predicts
+  correctness better than the oracle S/N (difference of AUCs, bootstrap stratified by class and rung).
+  *Against:* the oracle predicts as well or better.
+- **P-4 (3 tests):** on F5-fiducial cdm images the gap exceeds its R0 value, G_cdm(F5) − G_cdm(R0) > 0
+  (paired bootstrap): models stay confident on images that carry no marginalised signal. *Against:* not larger.
+- **P-5 (3 tests):** after temperature scaling fitted on R0 validation, the vortex gap on F3-large is still
+  positive (bootstrap). *Against:* the interval includes zero.
+
+**Family: 16 tests, Holm at 0.05.** The list lives in a machine-readable file (`configs/prereg_family_v1.yaml`,
+WP5); a script prints the count and the Holm levels from it before the tag.
+
+**Secondary (reported with intervals; Holm within their own family; cannot support abstract claims alone):**
+NLL, Brier, accuracy and AUGRC differences from R0 for every rung and architecture; calibration tests above the
+noise floor; P-3 repeated with the prior-aware S/N; P-1 at the small and medium severities (dose-response);
+the lensing-blind floor and worst-group results (§7); per-seed results.
 
 ## 6. Statistics
 
-- Paired bootstrap (2,000 resamples, stratified by class) for every difference between rungs or methods on the
-  same images; exact McNemar for accuracy differences; **Holm correction** over the family listed in §5 and §7
-  (family size fixed when the list is final, OPEN §10.5).
-- Seed variation: every model reported as mean over 5 seeds plus the 5-seed ensemble; differences must hold
-  for the ensemble AND in at least 4 of 5 seeds to be called robust.
+- Paired bootstrap with 10,000 resamples, stratified by class, for confirmatory differences on the same images
+  (enough resolution for the smallest Holm level); 2,000 for secondary intervals. Exact McNemar for accuracy.
+- Seeds: every result is given for the ensemble and for each seed. A confirmatory result is called **robust**
+  only if it holds for the ensemble AND has the same sign in at least 4 of the 5 seeds.
+- Random seeds of all resampling are derived from the names of the model, rung and test (hash), not typed.
 
-## 7. Fixes (P6, U10), each fitted only on data this plan allows
+## 7. Shortcut controls (U8)
 
-1. Temperature scaling, fitted on R0 validation logits.
-2. Deep ensemble of the 5 seeds (scaled after pooling).
-3. Realism augmentation during training (PSF and noise draws from F1/F2 ranges, on registered training seeds
-   disjoint from all test lenses).
-4. One domain-adaptation method (DANN), with unlabelled images from a separate registered target split, never
-   from sealed test sets.
+1. **Lensing-blind floor:** a multinomial logistic model on a fixed list of scalar image statistics (total and
+   peak flux, second-moment ring radius, ellipticity of the light, pixel quantiles, an 8-bin radial profile),
+   trained on the R0 training split, evaluated on every rung. The feature list is committed before the tag.
+2. **Worst group:** accuracy and gap per class × Einstein-radius tercile on F3 (terciles from the rung's own
+   recorded Einstein radii).
+3. **Paired flips:** share of test lenses whose predicted class changes between R0 and each F3 severity.
+Saliency maps are not evidence and are not produced. Further controls are in `docs/later.md`.
+
+## 8. Fixes (P6, U10), each fitted only on data this plan allows
+
+1. Temperature scaling on R0 validation logits (all models).
+2. Deep ensemble of the 5 seeds (all architectures).
+3. Realism augmentation (PSF and noise drawn from the F1/F2 ranges; registered training seeds): ResNet-18
+   pretrained only, 5 seeds.
+4. One domain-adaptation method (DANN) with unlabelled images from a separate registered target split, never
+   from sealed sets: ResNet-18 pretrained only, 3 seeds.
 5. Condition-aware temperature (a function of recorded PSF width and noise level), fitted on validation sets
    rendered at F1/F2 severities from registered validation seeds.
+Comparisons of fixes are secondary except P-5. The architecture for fixes 3 and 4 is fixed here to avoid choosing
+it after seeing results.
 
-## 8. Seals, tags, order of events
+## 9. U11 (real lens images)
 
-1. Srijeet approves this plan (§10 closed). 2. Generate every sealed test set from registered seeds on Kaggle,
-write `SEAL.json`, commit. 3. Commit this file without the DRAFT banner; tag `prereg-v1`; push the tag.
-4. Train the final models (§2), write `models/FROZEN_MANIFEST.json`, commit; tag `models-frozen-v1` on a later
-commit; push. 5. Only then evaluate, through `lenser.seal.open_sealed_set` and `frozen_model_path`.
+A separate, explicitly EXPLORATORY report after P5 (label-free: confidence and abstention distributions only),
+on HST cutouts of known lenses chosen from `docs/research/P4_research_U8_U11_N5.md` once their references and
+terms have passed the scripted checks. Not part of any family; the paper may not call it a validation.
 
-## 9. What counts as post hoc
+## 10. Seals, tags, order of events
+
+1. Work packages WP1-WP5 of `docs/P4_build_plan.md` (code, tests, cost estimate, design run for F6).
+2. Generate every sealed test set from registered seeds on the Mac (CPU, resumable; D-048), write `SEAL.json`, commit.
+3. Remove this banner; Srijeet's explicit yes; tag `prereg-v1`; push the tag.
+4. Train the final models (§2) on Kaggle GPU, write `models/FROZEN_MANIFEST.json`, commit; tag
+   `models-frozen-v1` on a later commit; push.
+5. Only then evaluate, through `lenser.seal.open_sealed_set` and `frozen_model_path`.
+
+## 11. What counts as post hoc
 
 Any rung, severity, metric, model, subgroup or test not listed here; any change after the tag. Post-hoc analyses
 are reported in a separate, labelled section and cannot support claims in the abstract.
-
-## 10. Open items for Srijeet (must be closed before the tag)
-
-1. Final training recipe and epochs for U1. **Proposal (Account B, from committed evidence only):**
-   (a) ResNet-18 from scratch: the upstream optimiser recipe of the v2 diagnostic (Adam, one-cycle, up to
-   50 epochs), which reproduced the published ResNet-18 on the Kaggle copy within tolerance (C012, post hoc);
-   (b) ResNet-18 pretrained and ViT-Tiny pretrained: AdamW with warm-up and cosine decay as in P3, with the
-   epoch budget chosen by a short validation-only comparison (30 vs 50 epochs) on the R0 training data before
-   freezing; (c) model selection by validation NLL for all; 5 seeds each. GPU-hour estimate printed by `scripts/p4_gpu_estimate.py` (`results/p4/gpu_estimate_v1.json`, shown in
-   `docs/generated/P3b_evidence.md`): close to one week of Kaggle GPU quota, so the run may need two weeks or a
-   smaller plan (fewer epochs for the pretrained models). It covers final TRAINING only: data generation, the
-   30-vs-50-epoch validation comparison and all evaluation come on top (re-check N8). Srijeet decides.
-2. Exact severities for F1-F7 (proposal: chosen so that the median refit S/N spans from far above to below 3
-   across each factor's severities, computed on a separate registered DESIGN split, never on test lenses:
-   `configs/p4_design_severities_v1.yaml` and `_v2`; no model involved).
-3. Test size per rung (proposal: 2,500 per class) and total Kaggle cost (estimate to write before generation).
-4. Nuisance set for the marginalised limit with real-galaxy sources.
-5. The final family of confirmatory comparisons (for Holm).
-6. Whether U11 (label-free look at real lenses) is included in P5 or kept as a separate, explicitly exploratory report.

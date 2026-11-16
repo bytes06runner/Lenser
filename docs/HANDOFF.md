@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 13:20 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b built + P4 DRAFT (open items proposed) | Last commit: d6e1f8f (handoff commit follows)
+Updated: 2026-11-16 13:45 IST | Account: B | Phase: P4: decisions closed (D-052), build plan written; coding next | Last commit: e6d64ac (handoff commit follows)
 
 ## Done this session (overnight, Srijeet asleep; standing approval for Kaggle GPU jobs and downloads)
 - **pyHalo CDM information on the full P3 test split** (`results/p3b/p3b_information_pyhalo_v3.json`, host = SIS M200, D-046): run on the Mac (Kaggle GPU quota ran out, D-048), 5,000 CDM images. On `docs/generated/P3b_evidence.md`: oracle S/N well above detection, but after the nuisance refit almost every image is below 3 (descriptive; supports the premise of claim C2 and prediction P-4). Provenance checked: start `e54f0cf`, end `daaf422`, only an unimported addition in between (D-050).
@@ -10,19 +10,19 @@ Updated: 2026-11-16 13:20 IST | Account: B | Phase: P3 done and audited (gate ve
 - EMAIL-002 sent by Srijeet (marked SENT). `make test`: 350 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- Nothing running on the Mac. Wider-blur design v5 finished and is committed (`results/p4/p4_design_severities_v5.json`, D-051); F1 widths proposed in `docs/research/P4_open_items_proposal.md` (R0, 0.2, 0.45, 0.6 arcsec).
-- Kaggle `lenser-p3b-information-pyhalo` (kernel version 4, same config as the committed Mac result) was still RUNNING at 13:10 despite the quota. If it completes, its output is a reproducibility cross-check (same seeds, so per-image numbers should be identical); do not commit it as a second result file without a decision entry.
+- Nothing running on the Mac. No code is half-finished.
+- **Pre-registration open items are CLOSED (D-052, under Srijeet's delegation of 2026-11-16).** Binding text: `docs/preregistration.md` (draft v2, still not frozen). Work to do: `docs/P4_build_plan.md` (WP1-WP5). This step made decisions only; no code was written for them.
+- Kaggle `lenser-p3b-information-pyhalo` (kernel version 4, duplicate of the committed Mac result) was still RUNNING at 13:10; cross-check only, do not commit a second result file without a decision entry.
 
 ## Next 3 steps (concrete commands)
-1. Srijeet reviews `docs/research/P4_open_items_proposal.md` (all six items now have a concrete proposal, F1 included).
-2. Close the pre-registration's §10 items with Srijeet (proposal file above; GPU budget about one week of quota), then: generate sealed test sets (CPU, Mac, resumable) → commit SEAL.json → tag `prereg-v1` (only with Srijeet's explicit approval) → train final models on Kaggle GPU → `models-frozen-v1`.
-3. Enter the U8/U11/N5 references through `scripts/lit_search.py` (new dated config) before citing any of them; then a last focused audit of D-046 to D-051 before the tag.
+1. Read `docs/preregistration.md` and `docs/P4_build_plan.md`, then build **WP1** (prior-aware information limit in `src/lenser/information.py`: `nuisance_prior_from_settings`, `snr_prior`, ideal-observer ceiling; tests listed in the plan) and **WP4** (gap statistic, intersection-union test, AUC-difference bootstrap, lensing-blind floor). These two are independent of everything else. Cycle per package: research check → code with tests → independent code check.
+2. **WP2** (line of sight for all classes, R4a/R4b) and **WP3** (sealed-set generator + cost estimate script; stop and report if the projected Mac time is more than a few nights), then the design run for F6 and R4.
+3. **WP5** (family config, printed Holm levels, power for the gap statistic, full dry run on a fixture ladder). Then generate the real sealed sets on the Mac, commit `SEAL.json`, audit D-046 to D-052, and ask Srijeet for the one yes needed for `prereg-v1`.
 
 ## Open questions for Srijeet
-1. P3 gate (D-043): accept the explanation for the simulator ViT comparison, require a further check, or amend the comparison?
-2. Pre-registration §10 (six items, `docs/research/P4_open_items_proposal.md`) and the GPU budget for the final models.
-3. Kaggle CPU sessions for sealed-set generation (D-048), or Mac only?
-4. Carried: D-019 (P1 approval), second-mirror check, rotate the pasted Kaggle token. EMAIL-002 SENT 2026-11-16 (follow up politely after 1-2 weeks if no reply).
+1. None blocking. D-052 closed the six pre-registration items and accepted the P3 gate as reported (D-043); Srijeet can overturn any of it before the tag.
+2. The `prereg-v1` tag will need one explicit yes when the sealed sets exist.
+3. Carried: D-019 (P1 approval), second-mirror check, rotate the pasted Kaggle token. EMAIL-002 SENT 2026-11-16 (follow up politely after 1-2 weeks if no reply).
 
 ## Kaggle jobs (name, status, where outputs go)
 - `lenser-p3-baselines-sim`, `lenser-p3-baselines-kaggle-v2`: COMPLETE, committed.

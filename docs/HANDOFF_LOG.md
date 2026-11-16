@@ -89,3 +89,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-16 13:20 IST | Account B | Phase P4-design | d6e1f8f
 - Wider-blur design v5 committed: smooth dose-response with PSF width; F1 rungs proposed as 0.2 / 0.45 / 0.6 arcsec. Nothing running locally.
+
+## 2026-11-16 13:45 IST | Account B | Phase P4 | e6d64ac
+- Pre-registration open items closed under Srijeet's delegation (D-052): fixed training budget, final severities, R4a/R4b, 16-test Holm family, controls; new prior-aware information limit specified.
+- `docs/preregistration.md` rewritten as draft v2; `docs/P4_build_plan.md` (WP1-WP5) written for the coding session. No code in this step.
