@@ -81,3 +81,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-16 08:01 IST | Account B | Phase P3b / P4-design | 188a79c
 - Corrected pyHalo run failed on Kaggle (astropy 7 vs 8); fixed by requiring astropy 8 and a version-safe helper, tested in a Kaggle-like environment (D-047). pyHalo v3 and design v4 now running.
 - Design v3 committed: noise moves the information limit across 3, blur up to 0.2 arcsec barely does; lens diversity leaves the information unchanged.
+
+## 2026-11-16 13:15 IST | Account B | Phase P3b / P4-design | 123bc15
+- pyHalo CDM information on the full test split committed (Mac run, host = SIS M200): refit S/N below 3 for almost every image.
+- Code review F1-F16 fixed and independently re-checked (one new bug found and fixed, D-050); calibration noise floor (D-049).
+- Wider-blur design run (D-051) started on the Mac at 13:13; Kaggle GPU quota reserved for training.
