@@ -55,6 +55,37 @@ and the lensed galaxy, at many distances) are there whatever the car looks like,
   same draws and require the answer to settle (median change below 5% from 32 to 64), a rule written down before the
   run.
 
+## 2c. The corrected line-of-sight estimate (D-057, D-058)
+
+*Analogy:* judging how much a window's smudges blur a view from only 64 photos of other windows. With few photos you
+underestimate how varied smudges can be, so you think you see more clearly than you really would. The plug-in
+estimate is exactly that: always a bit too optimistic, and comparing 32 photos with 64 cannot reveal by how much.
+
+The fix comes from random-matrix theory: stretch the measured variability by a computed factor t* (from the photos
+themselves) so that, on average, it behaves like the true variability. A toy with a known answer shows the stretched
+value is right within 1% while the plain one was up to 19% too optimistic. When the photos are too few for any
+stretch to work, the image is flagged instead of reported. Two other numbers bracket it: the plain value (too
+optimistic) and a "cross-fit" (build the detector from some photos, test it on the others: a conservative value).
+
+## 2d. The sealed ladder (WP3, D-059, D-060)
+
+*Analogy:* exam papers printed in advance and put in sealed envelopes, one envelope per difficulty level, all asking
+about the same set of lenses. `scripts/p4_ladder.py generate` prints a level block by block (a power cut only loses
+the block being printed); `seal` closes the envelope only if every page is there, nothing extra is inside, the pages
+were printed from committed code with the current settings, and the print log matches; `SEAL.json` (the list of page
+fingerprints) is committed to git before the pre-registration tag, so nobody, including us, can swap a page later.
+`disjoint` checks that no exam page is also in the study material (training images). `estimate` times a few pages
+of every level on separate practice lenses to project the cost before printing anything.
+
+## 2e. Running the 16 tests (WP5, D-060)
+
+The 16 confirmatory tests are written in a file (`configs/prereg_family_v1.yaml`), not just in prose, and
+`lenser.evaluate` computes them from the models' answers. `scripts/p4_family.py` checks the file against the
+pre-registration (same count, same hypotheses) and that 10,000 bootstrap resamples are enough to reach the strictest
+Holm level (0.05 / 16). A "dry run" test does the whole thing on a toy ladder with toy models inside a throw-away git
+repository, including the seals and tags, and then proves that changing one bit of an exam page is still caught.
+That dry run found one gap: one undefined test used to stop all others; now it simply counts as "not supported".
+
 ## 3. The confidence gap, and a mistake the tests caught
 
 **Gap for class c** = (how sure the model is, on average, when it says "c") minus (how often it is right when it
