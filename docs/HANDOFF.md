@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 03:41 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b/P3c built + P4 DRAFT | Last commit: 8b01da5 (handoff commit follows)
+Updated: 2026-11-16 06:05 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b/P3c built + P4 DRAFT | Last commit: 8b01da5 (handoff commit follows)
 
 ## Done this session (overnight, Srijeet asleep; standing approval for Kaggle GPU jobs and downloads)
 - **P3 complete:** simulator baselines and the v2 diagnostic pulled and verified; `docs/generated/P3_evidence.md` generated from all committed results. Gate (D-043): Kaggle-copy v1 ResNet-18 outside tolerance, explained post hoc by v2 (within tolerance); simulator ViT-Tiny outside tolerance on the HIGH side, not explained by a test. **Srijeet decides** whether to accept.
@@ -10,8 +10,10 @@ Updated: 2026-11-16 03:41 IST | Account: B | Phase: P3 done and audited (gate ve
 - Docs: decisions D-037 to D-044, learning note `docs/learning/P3_information_limit_explained.md`, glossary, claims C011-C014, data cards, README and master-plan statuses. Tests: 314 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- Kaggle `lenser-p3b-information-pyhalo` (v1, SUPERSEDED by H1) and `lenser-p4-design-severities` (v1; its pyHalo variants superseded, its R0/F1/F2/F3 variants valid) are RUNNING.
-- A background loop on the Mac waits for each to finish, downloads its output to the scratchpad, then pushes the v2 job: `kaggle/jobs/p3b_information_pyhalo_v2` (same kernel id `lenser-p3b-information-pyhalo`) and `kaggle/jobs/p4_design_severities_v2` (kernel `lenser-p4-design-severities-v2`), both pinned to `61dbba3`. If the loop is gone, push them by hand when a slot is free: `uvx --with six kaggle kernels push -p kaggle/jobs/<job> --accelerator NvidiaTeslaT4` (2-session limit; a third push is rejected).
+- Kaggle `lenser-p3b-information-pyhalo` **version 2** (config `p3b_information_pyhalo_v2`, H1 + D-045 fixes, pinned `64af798`): RUNNING since about 03:45 IST; estimate about 3 session hours (Kaggle workers proved about 3x slower than the Mac). Output `p3b_information_pyhalo_v2.json` → `results/p3b/`.
+- Kaggle `lenser-p4-design-severities-v3` (config `p4_design_severities_v3`, all candidate severities, pinned `64af798`): RUNNING since 06:02 IST; estimate about 1.5 session hours. Output → `results/p4/p4_design_severities_v3.json`.
+- `lenser-p3b-information-pyhalo` v1 and `lenser-p4-design-severities` (v1) ended in ERROR (colossus cache race, D-045); nothing committed from them. Design v2 never ran (superseded by v3).
+- Focused re-check of the D-044/D-045 fixes running (will write `docs/audits/P3_recheck.md`).
 
 ## Next 3 steps (concrete commands)
 1. Pull results when COMPLETE: design v1 → `results/p4/p4_design_severities_v1.json` (commit; label its F5 variants superseded); pyHalo v2 → `results/p3b/p3b_information_pyhalo_v2.json`; design v2 → `results/p4/p4_design_severities_v2.json`. Add `p3b_information_pyhalo_v2` and the design files to `scripts/p3b_report.py` (it reads fixed paths; extend), regenerate, commit.
