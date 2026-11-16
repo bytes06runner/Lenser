@@ -41,7 +41,7 @@ Best regards,
 Srijeet Prasad Banerjee
 
 ### EMAIL-002: Current download links for DeepLense Model I-IV and the code version that made them
-Status: DRAFT - not sent (Srijeet decides whether and when; it can be merged into EMAIL-001)
+Status: SUPERSEDED by EMAIL-002 v2 below (kept for the record)
 To: ml4-sci@cern.ch
 Subject: [DeepLense] DeepLenseSim Model I-IV datasets: current links and generating code version
 
@@ -64,3 +64,52 @@ Dear ML4SCI DeepLense team,
 
 Best regards,
 Srijeet Prasad Banerjee
+
+### EMAIL-002 v2 (final draft): dataset links, generating code version, terms of use
+Status: FINAL DRAFT - not sent (Srijeet sends it himself from his own address; facts re-checked 2026-11-16: the
+Model I-III Drive links still return 404; ML4SCI/DeepLense unchanged since `0f17e80`; DeepLenseSim issue #5 and PR #9 still open)
+To: ml4-sci@cern.ch
+Subject: [DeepLense] DeepLenseSim Model I-IV datasets: current download links and generating code version
+
+Dear ML4SCI DeepLense team,
+
+I hope you are well. I am Srijeet Prasad Banerjee, a third-year B.Tech (Information Technology) student at
+Guru Nanak Institute of Technology, Kolkata, working on machine learning for astrophysics. Following the
+contribution guidelines in the DeepLense README, I am writing before opening any issue or pull request.
+
+1. Research area: I am studying how DeepLense-style dark-matter substructure classifiers hold up under more
+   realistic observing conditions (instrument blur and noise, realistic sources and substructure populations),
+   including how reliable their predicted confidence remains. As a first step I am reproducing the standard
+   three-class baseline (no substructure, CDM subhalos, axion vortices).
+
+2. Project directory: DeepLenseSim (github.com/mwt5345/DeepLenseSim, folders Model_I to Model_IV) and the
+   ML4SCI/DeepLense classification projects that use these datasets, e.g.
+   Transformers_Classification_DeepLense_Kartik_Sachdev, DeepLense_Classification_Transformers_Archil_Srivastava
+   and Domain_Adaptation_for_DeepLense_Marcos_Tidball.
+
+3. Questions:
+   a. The Google Drive links for the Model I-III train and test sets in the DeepLenseSim READMEs currently return
+      "not found" (also reported in DeepLenseSim issue #5), and the Model IV README has no links. Is there a
+      current official location for these files, or for the GSoC Common Test data?
+   b. Which code version generated the published Model II and Model III files? At the latest DeepLenseSim commit,
+      `simple_sim_2` computes the noise but does not add it (DeepLenseSim PR #9 proposes a fix), and
+      `set_instrument` has no HST branch, which the Model III script requests. I would like to describe the data
+      accurately in my work rather than guess.
+   c. Under which terms may the datasets be used and cited in a publication?
+
+4. Background: I am first author of a calibrated period-alias resolver for TESS light curves, currently submitted
+   to the Astronomical Journal (code: github.com/bytes06runner/exo_gargantua). In the meantime I am regenerating
+   Model-I-like data with a seeded re-implementation of the DeepLenseSim recipe, so that my results are
+   reproducible.
+
+5. Contribution I can offer: once I can match the official files, a short data note (file counts, image shapes,
+   checksums and noise statistics) that the project could link from the READMEs, if that would be useful. I will
+   not propose any change without your agreement.
+
+Thank you very much for your time and for maintaining DeepLense.
+
+Best regards,
+Srijeet Prasad Banerjee
+B.Tech (Information Technology), Guru Nanak Institute of Technology, Kolkata
+GitHub: github.com/bytes06runner
+
