@@ -41,12 +41,14 @@ def summarise(values: np.ndarray) -> dict:
             "share_below": {f"{t}": float(np.mean(values < t)) for t in THRESHOLDS}}
 
 
-def run_variant(cfg: dict, settings_dict: dict, workers: int) -> dict:
+def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant: str = "v") -> dict:
+    """All images of one variant. With `ckpt` (a lenser.checkpoint.ChunkCheckpoint) the work is done in blocks of
+    `checkpoint_block` images (config, default 250), each saved when finished and skipped on a restart (D-048):
+    a stopped run resumes instead of starting over. The result is identical either way (same order)."""
     from lenser.oracle import SUBSTRUCTURE_CLASSES
 
     n = int(cfg["n_per_class"])
     classes = [c for c in SUBSTRUCTURE_CLASSES if c in cfg.get("classes", SUBSTRUCTURE_CLASSES)]
-    jobs = [(label, i) for label in classes for i in range(n)]
     from lenser import information as I
 
     init_args = (settings_dict, int(cfg["base_seed"]), int(cfg["split_id"]), _nuisance(cfg), float(cfg["rcond"]),
@@ -54,8 +56,21 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int) -> dict:
     from lenser.parallel import prewarm_caches
 
     prewarm_caches()   # create colossus cache folders before the workers race to (D-045)
+    block = int(cfg.get("checkpoint_block", 250))
+    blocks = [(label, start, min(start + block, n)) for label in classes for start in range(0, n, block)]
+    rows = []
     with ProcessPoolExecutor(max_workers=workers, initializer=I.batch_init, initargs=init_args) as ex:
-        rows = list(ex.map(I.batch_one, jobs, chunksize=max(1, min(50, len(jobs) // (4 * workers) or 1))))
+        for label, start, stop in blocks:
+            cid = f"{variant}__{label}__{start:06d}"
+            if ckpt is not None and ckpt.is_done(cid):
+                rows += ckpt.load(cid)
+                continue
+            jobs = [(label, i) for i in range(start, stop)]
+            part = list(ex.map(I.batch_one, jobs, chunksize=max(1, len(jobs) // (4 * workers) or 1)))
+            if ckpt is not None:
+                ckpt.save(cid, part)
+            rows += part
+            print(f"  {cid}: {stop - start} images", flush=True)
     out = {}
     for k, label in enumerate(classes):
         r = rows[k * n:(k + 1) * n]
@@ -102,6 +117,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("config")
     ap.add_argument("out")
     ap.add_argument("--allow-dirty", action="store_true")
+    ap.add_argument("--checkpoint-dir", default=None,
+                    help="save finished blocks here and resume from them (default: <out>.chunks)")
     args = ap.parse_args(argv)
     if Path(args.out).exists():
         raise SystemExit(f"{args.out} exists; results files are never overwritten")
@@ -109,10 +126,16 @@ def main(argv: list[str] | None = None) -> int:
     check_config_against_registry({"name": cfg["name"], "base_seed": cfg["base_seed"],
                                    "splits": {cfg["split"]: {"split_id": cfg["split_id"]}}}, load_registry())
     results, t0 = {"pairs_with": cfg["pairs_with"], "variants": {}}, time.time()
+    from lenser.checkpoint import ChunkCheckpoint, make_stamp
+
+    stamp = make_stamp(config_sha256=provenance.config_sha256(cfg), seed=int(cfg["base_seed"]),
+                       git_commit=provenance.git_commit(), worktree=provenance.worktree_fingerprint(),
+                       dataset_version=f"lenser.sim:{cfg['preset']}:{cfg['pairs_with']}")
+    ckpt = ChunkCheckpoint(Path(args.checkpoint_dir or (str(args.out) + ".chunks")), stamp)
     for name, overrides in cfg["variants"].items():
         merged = {**(cfg.get("overrides") or {}), **(overrides or {})}
         settings = SimSettings.from_dict(merged, base=PRESETS[cfg["preset"]])
-        v = run_variant(cfg, settings.to_dict(), int(cfg["workers"]))
+        v = run_variant(cfg, settings.to_dict(), int(cfg["workers"]), ckpt=ckpt, variant=name)
         results["variants"][name] = {"overrides": merged, "classes": v}
         print(f"variant {name}: done ({time.time() - t0:.0f} s)", flush=True)
     if cfg.get("cross_check_oracle"):

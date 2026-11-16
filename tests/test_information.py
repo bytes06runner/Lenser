@@ -199,3 +199,27 @@ def test_information_script_tiny_run_and_cross_check(tmp_path):
     with mock.patch("lenser.results_io.read_results", lambda p: json.loads(open(p).read())):
         diffs = script.cross_check_oracle(out, tmp_path / "o.json")
     assert max(diffs.values()) == 0.0
+
+
+@sim_needed
+def test_information_run_resumes_from_checkpoints_with_identical_results(tmp_path):
+    """D-048: blocks are saved as they finish; a restarted run reuses them and gives the same numbers."""
+    from conftest import load_module
+    from lenser.checkpoint import ChunkCheckpoint, make_stamp
+    from lenser.sim.deeplense_like import SimSettings
+
+    script = load_module("scripts/p3_information.py", "p3_information_ckpt")
+    cfg = {"base_seed": 3, "split_id": 0, "n_per_class": 3, "rcond": 1e-8, "refit_max_nfev": 20, "checkpoint_block": 2,
+           "classes": ["cdm"],
+           "nuisance": [{"block": b, "index": i, "param": p, "step": s, "kind": k} for b, i, p, s, k in I.DEFAULT_NUISANCE]}
+    settings = SimSettings(num_pix=40, pix_scale=0.15, n_sub=5, vortex_n=10).to_dict()
+    stamp = make_stamp(config_sha256="x", seed=3, git_commit="c", worktree="clean", dataset_version="d")
+    ck = ChunkCheckpoint(tmp_path / "chunks", stamp)
+    full = script.run_variant(cfg, settings, workers=2, ckpt=ck, variant="v")
+    assert sorted(p.name for p in (tmp_path / "chunks").glob("*.json")) == ["v__cdm__000000.json", "v__cdm__000002.json"]
+    # simulate an interruption: drop the second block, run again, only it is recomputed
+    (tmp_path / "chunks" / "v__cdm__000002.json").unlink()
+    again = script.run_variant(cfg, settings, workers=2, ckpt=ChunkCheckpoint(tmp_path / "chunks", stamp), variant="v")
+    assert again["cdm"]["per_image"] == full["cdm"]["per_image"]
+    plain = script.run_variant(cfg, settings, workers=2)
+    assert plain["cdm"]["per_image"] == full["cdm"]["per_image"]

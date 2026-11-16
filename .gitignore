@@ -57,3 +57,6 @@ paper/*.pdf
 
 # Kaggle run logs can contain environment details; review before committing
 results/kaggle/**/*.log
+
+# resumable-run checkpoints next to a results file (D-048)
+results/**/*.chunks/
