@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 06:05 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b/P3c built + P4 DRAFT | Last commit: 8b01da5 (handoff commit follows)
+Updated: 2026-11-16 06:40 IST | Account: B | Phase: P3 done and audited (gate verdict for Srijeet, D-043) + P3b/P3c built + P4 DRAFT | Last commit: 8b01da5 (handoff commit follows)
 
 ## Done this session (overnight, Srijeet asleep; standing approval for Kaggle GPU jobs and downloads)
 - **P3 complete:** simulator baselines and the v2 diagnostic pulled and verified; `docs/generated/P3_evidence.md` generated from all committed results. Gate (D-043): Kaggle-copy v1 ResNet-18 outside tolerance, explained post hoc by v2 (within tolerance); simulator ViT-Tiny outside tolerance on the HIGH side, not explained by a test. **Srijeet decides** whether to accept.
@@ -10,13 +10,12 @@ Updated: 2026-11-16 06:05 IST | Account: B | Phase: P3 done and audited (gate ve
 - Docs: decisions D-037 to D-044, learning note `docs/learning/P3_information_limit_explained.md`, glossary, claims C011-C014, data cards, README and master-plan statuses. Tests: 314 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- Kaggle `lenser-p3b-information-pyhalo` **version 2** (config `p3b_information_pyhalo_v2`, H1 + D-045 fixes, pinned `64af798`): RUNNING since about 03:45 IST; estimate about 3 session hours (Kaggle workers proved about 3x slower than the Mac). Output `p3b_information_pyhalo_v2.json` → `results/p3b/`.
-- Kaggle `lenser-p4-design-severities-v3` (config `p4_design_severities_v3`, all candidate severities, pinned `64af798`): RUNNING since 06:02 IST; estimate about 1.5 session hours. Output → `results/p4/p4_design_severities_v3.json`.
-- `lenser-p3b-information-pyhalo` v1 and `lenser-p4-design-severities` (v1) ended in ERROR (colossus cache race, D-045); nothing committed from them. Design v2 never ran (superseded by v3).
-- Focused re-check of the D-044/D-045 fixes running (will write `docs/audits/P3_recheck.md`).
+- **Focused re-check** `docs/audits/P3_recheck.md` (24/2/3) → fixes in **D-046**. Most important: D-044's pyHalo host-mass fix was itself wrong; the host is now the SIS M200 of each lens (`sis_host_log_m200`). Every pyHalo result made before commit `0a6b553` is superseded.
+- Kaggle `lenser-p3b-information-pyhalo` version 2 (config v2, SUPERSEDED by D-046) and `lenser-p4-design-severities-v3` (R0/F1/F2/F3 valid; F5 superseded) are RUNNING.
+- A Mac background loop waits for each to finish, saves its output to the scratchpad (`pyhalo_v2_out/`, `design_v3_out/`), then pushes `kaggle/jobs/p3b_information_pyhalo_v3` (same kernel id) and `kaggle/jobs/p4_design_severities_v4` (kernel `lenser-p4-design-severities-v4`), both pinned to `0a6b553`. If the loop is gone, push by hand when a slot is free (2-session limit).
 
 ## Next 3 steps (concrete commands)
-1. Pull results when COMPLETE (`uvx --with six kaggle kernels output srijeetbanerjee/<kernel> -p <scratch>`): copy `p3b_information_pyhalo_v2.json` to `results/p3b/` and `p4_design_severities_v3.json` to `results/p4/`; check provenance is clean; commit. `scripts/p3b_report.py` already points at the v2/v3 file names; regenerate `docs/generated/P3b_evidence.md`, commit.
+1. Pull results when COMPLETE (`uvx --with six kaggle kernels output srijeetbanerjee/<kernel> -p <scratch>`) and commit with clean provenance: design v3 → `results/p4/p4_design_severities_v3.json` (labelled partly superseded by the report), pyHalo v3 → `results/p3b/p3b_information_pyhalo_v3.json`, design v4 → `results/p4/p4_design_severities_v4.json`. The v2 pyHalo output may be committed for the record (the report labels it superseded). Then `.venv/bin/python scripts/p3b_report.py` and commit.
 2. Close the pre-registration's §10 items with Srijeet (recipe, severities from the design results, test size, real-galaxy nuisance set, Holm family, U11, GPU budget), then: generate sealed test sets → commit SEAL.json → tag `prereg-v1` → train final models → `models-frozen-v1` (rules 2, 3).
 3. Short focused re-check of the D-044 fixes (H1, M1-M3) by an independent reviewer before the tag.
 
@@ -33,7 +32,7 @@ Updated: 2026-11-16 06:05 IST | Account: B | Phase: P3 done and audited (gate ve
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
 - P3: `docs/audits/P3_audit.md` (commit `80f1654`); fixes in D-044, not yet re-audited.
-- `make test`: 314 passed, 1 skipped.
+- `make test`: 327 passed, 1 skipped. Re-check: `docs/audits/P3_recheck.md`; its fixes (D-046) not yet re-audited.
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).

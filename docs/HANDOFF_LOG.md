@@ -72,3 +72,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - P3 complete: v2 diagnostic and simulator baselines verified; evidence page generated; gate verdict D-043 for Srijeet.
 - Independent P3 audit (41/8/6); all defects fixed or recorded in D-044, incl. the pyHalo host-mass error (affected runs superseded, v2 re-queued).
 - Added: COSMOS download and inventory, resampling to the R0 grid, per-class sample sizes, GPU estimate for the final run (about one week of quota).
+
+## 2026-11-16 06:40 IST | Account B | Phase P3 (re-checked) / P3b | 0a6b553
+- Two Kaggle runs crashed on a colossus cache race (fixed, D-045); design jobs consolidated.
+- Focused re-check (24/2/3): D-044's pyHalo host fix was wrong (host is now the SIS M200 of each lens); resample margin, truncated matched twins, superseded-result labels, draft wording fixed (D-046).
+- Kaggle: superseded pyHalo v2 and design v3 running; corrected pyHalo v3 and design v4 queued by a Mac loop.
