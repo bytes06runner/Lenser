@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-16 14:40 IST | Account: B | Phase: P4: WP1 and WP4 built and checked (D-053, D-054); WP2, WP3, WP5 next | Last commit: 4a6d9bb (handoff commit follows)
+Updated: 2026-11-16 13:55 IST | Account: B | Phase: P4: WP1 and WP4 built and checked (D-053, D-054); WP2, WP3, WP5 next | Last commit: 4a6d9bb (handoff commit follows)
 
 ## Done this session (overnight, Srijeet asleep; standing approval for Kaggle GPU jobs and downloads)
 - **pyHalo CDM information on the full P3 test split** (`results/p3b/p3b_information_pyhalo_v3.json`, host = SIS M200, D-046): run on the Mac (Kaggle GPU quota ran out, D-048), 5,000 CDM images. On `docs/generated/P3b_evidence.md`: oracle S/N well above detection, but after the nuisance refit almost every image is below 3 (descriptive; supports the premise of claim C2 and prediction P-4). Provenance checked: start `e54f0cf`, end `daaf422`, only an unimported addition in between (D-050).

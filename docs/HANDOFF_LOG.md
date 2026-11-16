@@ -97,3 +97,4 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-16 14:40 IST | Account B | Phase P4 (coding) | 4a6d9bb
 - WP1 (prior-aware information limit, linearity diagnostic) and WP4 (confirmatory statistics, lensing-blind floor) built with tests.
 - Tests corrected the gap definition (predicted class, D-053); independent check found the P-3 bootstrap ignoring lens pairing across rungs, fixed with the other findings (D-054). 380 tests pass.
+- Correction: the entry above is stamped 14:40 IST by mistake; it was written at 13:55 IST.
