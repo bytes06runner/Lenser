@@ -252,9 +252,10 @@ def test_special_variant_keys_are_validated():
 
     script = load_module("scripts/p3_information.py", "p3_information_wp2")
     good = {"preset": "deeplensesim_model_I", "n_per_class": 2, "classes": ["cdm"], "prior_aware": True,
-            "variants": {"a": {"los_samples": 8}}}
+            "variants": {"a": {"los_samples": 16}}}
     script.validate_config(good)
-    for bad in ({**good, "variants": {"a": {"los_samples": 1}}}, {**good, "prior_aware": False},
+    for bad in ({**good, "variants": {"a": {"los_samples": 1}}}, {**good, "variants": {"a": {"los_samples": 8}}},
+                {**good, "prior_aware": False},
                 {**good, "overrides": {"los_samples": 1}, "variants": {"a": {}}},
                 {**good, "variants": {"a": {"instrument": "jwst_magic"}}},
                 {**good, "variants": {"a": {"psf_fwhmm": 0.2}}}):

@@ -100,11 +100,92 @@ def test_corrected_convergence_rule_and_strict_json_helpers():
     arr = {"snr_prior_los_infl": infl, "snr_prior_los_infl_m32": infl * (1 + rng.normal(0, 0.003, n)),
            "snr_prior_los": infl * 1.05, "snr_prior_los_cf": infl * 0.95}
     ok = script.los_convergence_corrected(arr, 64)
-    assert ok["converged"] and ok["share_t_star_finite"] == 1.0
+    assert ok["converged"] and ok["share_t_star_finite"] == 1.0 and ok["medians_ordered"]
+    # D-058: criterion (iii) uses class medians, so per-image cross-fit noise alone does not fail the rule
+    noisy_cf = dict(arr, snr_prior_los_cf=infl * (0.95 + rng.normal(0, 0.08, n)))
+    assert script.los_convergence_corrected(noisy_cf, 64)["converged"]
+    swapped = dict(arr, snr_prior_los_cf=infl * 1.2)
+    assert not script.los_convergence_corrected(swapped, 64)["converged"]
     drift = dict(arr, snr_prior_los_infl_m32=infl * 1.05)
     assert not script.los_convergence_corrected(drift, 64)["converged"]
     flagged = dict(arr, snr_prior_los_infl=np.where(np.arange(n) < 5, np.nan, infl))
     assert not script.los_convergence_corrected(flagged, 64)["converged"]       # 10% flagged > 5% allowed
     assert script.los_convergence_corrected({}, 64)["checked"] is False
+    # every image flagged: no crash, strict JSON (QA of D-057, finding 1)
+    import json
+    allnan = dict(arr, snr_prior_los_infl=np.full(n, np.nan), snr_prior_los_infl_m32=np.full(n, np.nan))
+    r = script.los_convergence_corrected(allnan, 64)
+    json.dumps(r, allow_nan=False)
+    assert r["converged"] is False
+    assert script.summarise(np.array([]))["quantiles"] is None
     assert script.finite_list(np.array([1.0, np.nan, np.inf])) == [1.0, None, None]
     assert script.nan_to_none([{"a": float("inf"), "b": 2.0}]) == [{"a": None, "b": 2.0}]
+
+
+def test_k_whitening_matters_and_is_done_right():
+    """QA of D-057 (finding 4): with a large K overlapping the clutter, skipping the K-whitening or mis-scaling t*
+    biases the result; the implemented estimator stays within 1% (many repetitions)."""
+    rng = np.random.default_rng(31)
+    p, k, rank, M = 300, 4, 25, 32
+    var = np.ones(p)
+    U = np.linalg.qr(rng.normal(size=(p, rank)))[0]
+    ev = 2.0 * rng.gamma(2.0, 1.0, rank)
+    J = U[:, :k] * 30.0 + 0.1 * rng.normal(size=(p, k))       # the nuisance overlaps the clutter strongly
+    pv = [1.0] * k
+    s = U @ rng.normal(size=rank) * 0.5 + 0.3 * rng.normal(size=p)
+    truth = _truth(s, var, J, pv, U, ev)
+    vals = [I.los_estimates(s, var, J, pv, _renders(rng, U, ev, var, M), M)["snr_inflated"] / truth for _ in range(80)]
+    assert abs(np.mean(vals) - 1.0) < max(3 * np.std(vals) / np.sqrt(len(vals)), 0.01)
+
+
+def test_crossfit_tracks_the_detector_it_builds_and_needs_enough_held_out_samples():
+    """The pooled cross-fit should be close to (and on average not above) the S/N its detector really achieves
+    under the true clutter covariance (QA of D-057, finding 2)."""
+    rng, var, J, U, ev, s = _problem(p=300, rank=40, scale=1.0, seed=41)
+    pv = [0.2, 0.0, 0.7]
+    truth = _truth(s, var, J, pv, U, ev)
+    cf = [I.los_estimates(s, var, J, pv, _renders(rng, U, ev, var, 32), 32)["snr_crossfit"] / truth
+          for _ in range(40)]
+    assert np.mean(cf) <= 1.0 + 3 * np.std(cf) / np.sqrt(len(cf))
+    assert np.mean(cf) > 0.5                                     # informative, not degenerate
+    assert np.isnan(I.los_estimates(s, var, J, pv, _renders(rng, U, ev, var, 16), 16)["snr_crossfit"])  # folds of 4
+
+
+def test_bad_prior_variances_are_refused_and_flat_columns_of_any_scale_agree():
+    rng, var, J, U, ev, s = _problem(seed=9)
+    R = _renders(rng, U, ev, var, 16)
+    with pytest.raises(ValueError):
+        I.los_estimates(s, var, J, [-1.0, 0.0, 1.0], R, 16)
+    with pytest.raises(ValueError):
+        I.los_estimates(s, var, J, [float("nan"), 0.0, 1.0], R, 16)
+    J2 = J.copy()
+    J2[:, 0] *= 1e9                                              # flat columns of very different scales
+    J2[:, 1] *= 1e-3
+    a = I.los_estimates(s, var, J2, [None, None, 1.0], R, 16)["snr_plugin"]
+    b = I._los_prior(s, var, J2, [None, None, 1.0], R, 16, 1e-8)
+    assert a == pytest.approx(b, rel=1e-6)
+
+
+def test_t_star_comes_from_k_whitened_samples_and_is_used_exactly():
+    """Exact algebraic check (catches skipping the K-whitening or mis-scaling t*, which a Monte Carlo test with a
+    tolerance cannot see when the effect is small): K^-1/2 by a dense eigen-decomposition, t* from those whitened
+    samples, and the inflated S/N equal to the dense formula with that t*."""
+    rng, var, J, U, ev, s = _problem(p=120, k=3, rank=15, scale=2.0, seed=12)
+    J = J * 5.0                                                   # a K far from the identity
+    pv = [0.5, 0.0, 2.0]
+    M = 24
+    R = _renders(rng, U, ev, var, M)
+    e = I.los_estimates(s, var, J, pv, R, M)
+    w = 1 / np.sqrt(var)
+    A, b = J * w[:, None], s * w
+    D = (R - R.mean(axis=1, keepdims=True)) * w[:, None]
+    K = np.eye(len(b)) + A[:, [0, 2]] @ np.diag([0.5, 2.0]) @ A[:, [0, 2]].T
+    vals, vecs = np.linalg.eigh(K)
+    Kmh = (vecs / np.sqrt(vals)) @ vecs.T
+    Y = Kmh @ D
+    t_ref = I._inflation_factor(np.linalg.eigvalsh(Y.T @ Y / (M - 1)), M - 1)
+    assert e["t_star"] == pytest.approx(t_ref, rel=1e-9)
+    t_unwhitened = I._inflation_factor(np.linalg.eigvalsh(D.T @ D / (M - 1)), M - 1)
+    assert abs(t_unwhitened - t_ref) > 1e-3 * t_ref               # the whitening matters in this setting
+    dense = float(np.sqrt(b @ np.linalg.solve(K + e["t_star"] * D @ D.T / (M - 1), b)))
+    assert e["snr_inflated"] == pytest.approx(dense, rel=1e-9)

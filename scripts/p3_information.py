@@ -37,8 +37,12 @@ def _nuisance(cfg: dict):
 
 
 def summarise(values: np.ndarray) -> dict:
+    """Quantiles and shares below the thresholds; None for an empty array (e.g. every image flagged; QA of D-057)."""
     from lenser.oracle import quantiles
 
+    values = np.asarray(values, dtype=np.float64)
+    if values.size == 0:
+        return {"quantiles": None, "share_below": None, "n": 0}
     return {"quantiles": quantiles(values),
             "share_below": {f"{t}": float(np.mean(values < t)) for t in THRESHOLDS}}
 
@@ -81,12 +85,16 @@ def validate_config(cfg: dict) -> None:
         except (ValueError, KeyError, TypeError) as e:
             raise SystemExit(f"variant {name}: {e}") from e
         m = int(vcfg.get("los_samples", 0))
-        if m == 1 or m < 0:
-            raise SystemExit(f"variant {name}: los_samples must be 0 (off) or at least 2")
+        if 0 < m < LOS_SAMPLES_MIN or m < 0:
+            raise SystemExit(f"variant {name}: los_samples must be 0 (off) or at least {LOS_SAMPLES_MIN} "
+                             "(the convergence check uses M/2, and the cross-fit needs 8 held-out samples per fold)")
         if m and not cfg.get("prior_aware", False):
             raise SystemExit(f"variant {name}: los_samples needs prior_aware: true")
         if m and settings.pyhalo_los_normalization == 0:
             print(f"note: variant {name}: los_samples has no effect without a line of sight", flush=True)
+
+
+LOS_SAMPLES_MIN = 16
 
 
 # Variant keys that are not simulator settings (D-055): `instrument` renders the rung on that instrument's grid
@@ -130,7 +138,8 @@ def los_convergence(arr: dict) -> dict:
 # D-057 rule (replaces D-056's for the corrected estimator; D-056's metric is still reported): on images with a finite
 # t*, the inflated estimate is converged if (i) t* is finite for at least LOS_TSTAR_FINITE_MIN of the images, (ii) the
 # SIGNED median relative change of the inflated estimate from M/2 to M is below LOS_INFL_TOLERANCE in size, and (iii)
-# cross-fit <= inflated <= plug-in holds for at least LOS_ORDER_MIN of the images. Fixed before the re-run.
+# cross-fit <= inflated <= plug-in holds for the CLASS MEDIANS (D-058: replaced the per-image share, which a correct
+# estimator can fail through cross-fit noise; changed before the re-run). LOS_ORDER_MIN: share still reported.
 LOS_TSTAR_FINITE_MIN = 0.95
 LOS_INFL_TOLERANCE = 0.02
 LOS_ORDER_MIN = 0.90
@@ -148,10 +157,16 @@ def los_convergence_corrected(arr: dict, m: int) -> dict:
     order = float(np.mean((cf[finite] <= infl[finite] + 1e-12) & (infl[finite] <= plug[finite] + 1e-12))) \
         if finite.any() else float("nan")
     share_finite = float(np.mean(finite))
-    ok = (share_finite >= LOS_TSTAR_FINITE_MIN and abs(signed) < LOS_INFL_TOLERANCE and order >= LOS_ORDER_MIN)
-    return {"checked": True, "m": m, "share_t_star_finite": share_finite, "signed_median_rel_change": signed,
-            "share_ordered_cf_infl_plugin": order, "rule": {"t_star_finite_min": LOS_TSTAR_FINITE_MIN,
-            "tolerance": LOS_INFL_TOLERANCE, "order_min": LOS_ORDER_MIN}, "converged": bool(ok)}
+    meds = [float(np.nanmedian(x[finite])) if finite.any() else float("nan") for x in (cf, infl, plug)]
+    ordered = bool(meds[0] <= meds[1] + 1e-12 and meds[1] <= meds[2] + 1e-12) if finite.any() else False
+    ok = (share_finite >= LOS_TSTAR_FINITE_MIN and np.isfinite(signed) and abs(signed) < LOS_INFL_TOLERANCE
+          and ordered)
+    clean = lambda v: v if (v is None or np.isfinite(v)) else None              # noqa: E731  strict JSON
+    return {"checked": True, "m": m, "share_t_star_finite": share_finite, "signed_median_rel_change": clean(signed),
+            "share_ordered_cf_infl_plugin": clean(order), "medians_cf_infl_plugin": [clean(v) for v in meds],
+            "medians_ordered": ordered, "rule": {"t_star_finite_min": LOS_TSTAR_FINITE_MIN,
+            "tolerance": LOS_INFL_TOLERANCE, "criterion_iii": "class medians: cross-fit <= inflated <= plug-in"},
+            "converged": bool(ok)}
 
 
 def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant: str = "v") -> dict:
@@ -210,7 +225,8 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
                if "snr_prior_los_infl" in arr else {}),
             "fraction_absorbed_linear_quantiles": summarise(arr["fraction_absorbed_linear"])["quantiles"],
             "refit_over_linear_quantiles": summarise(ratio[np.isfinite(ratio)])["quantiles"],
-            "condition_number_max": float(arr["condition_number"].max()),
+            "condition_number_max": (float(np.nanmax(arr["condition_number"]))
+                                     if np.isfinite(arr["condition_number"]).any() else None),
             **({"prior_nonlinearity_quantiles": summarise(arr["prior_nonlinearity_max"])["quantiles"]}
                if "prior_nonlinearity_max" in arr else {}),
             **({"los_convergence_corrected": los_convergence_corrected(arr, int(cfg.get("los_samples", 0)))}

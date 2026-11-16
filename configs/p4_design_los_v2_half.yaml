@@ -1,0 +1,35 @@
+# P4 design: line of sight (F6) at normalisation 0.5, re-run with the corrected unknown-line-of-sight estimator
+# (D-057: inflation t*, cross-fit bracket, convergence rule fixed before this run). Same settings as
+# p4_design_los_v1 (D-055) on NEW design lenses. Runs as a Kaggle CPU job (Srijeet's permission of 2026-11-16);
+# small checkpoint blocks so a session can resume. Descriptive, no model involved. Never edit after its committed run.
+name: p4_design_los_v2_half
+preset: deeplensesim_model_I
+overrides: {}
+base_seed: 20261118
+split: design
+split_id: 7
+n_per_class: 100
+pairs_with: none (design split, role sanity)
+prior_aware: true
+los_samples: 64
+variants:
+  F6_los_0.5: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.025, pyhalo_los_normalization: 0.5}
+nuisance:
+- {block: lens, index: 0, param: theta_E, step: 0.001, kind: rel}
+- {block: lens, index: 0, param: e1, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: e2, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: center_x, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: center_y, step: 0.001, kind: abs}
+- {block: lens, index: 1, param: gamma1, step: 0.001, kind: abs}
+- {block: lens, index: 1, param: gamma2, step: 0.001, kind: abs}
+- {block: source, index: 0, param: amp, step: 0.001, kind: rel}
+- {block: source, index: 0, param: R_sersic, step: 0.001, kind: rel}
+- {block: source, index: 0, param: n_sersic, step: 0.001, kind: rel}
+- {block: source, index: 0, param: e1, step: 0.001, kind: abs}
+- {block: source, index: 0, param: e2, step: 0.001, kind: abs}
+- {block: source, index: 0, param: center_x, step: 0.001, kind: abs}
+- {block: source, index: 0, param: center_y, step: 0.001, kind: abs}
+rcond: 1.0e-08
+refit_max_nfev: 100
+workers: 4
+checkpoint_block: 25

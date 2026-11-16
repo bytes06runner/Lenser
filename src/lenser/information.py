@@ -353,14 +353,14 @@ def _inflation_factor(lam: np.ndarray, n: int) -> float:
         if hi > 1e12:
             return float("inf")
     lo = 0.0
-    for _ in range(200):                                   # bisection: h is increasing in t
+    for _ in range(80):                                    # bisection: h is increasing in t
         mid = 0.5 * (lo + hi)
         lo, hi = (mid, hi) if h(mid) < 0 else (lo, mid)
     return 0.5 * (lo + hi)
 
 
 def los_estimates(signal, variance, jacobian, prior_variance, R: np.ndarray, m: int, folds: int = 4,
-                  rcond: float = 1e-8) -> dict:
+                  rcond: float = 1e-8, min_heldout: int = 8) -> dict:
     """Three estimates of the prior-aware S/N with the line of sight UNKNOWN, from the first m line-of-sight renders
     R[:, :m] (D-057). With b, A the noise-whitened signal and Jacobian, K = I + A Sigma A^T (flat parameters projected
     out, known ones dropped) and C_hat the sample covariance of the centred whitened renders:
@@ -383,11 +383,17 @@ def los_estimates(signal, variance, jacobian, prior_variance, R: np.ndarray, m: 
     pv = list(prior_variance)
     if len(pv) != A.shape[1]:
         raise ValueError("prior_variance must have one entry per Jacobian column")
+    for p in pv:   # same rule as prior_aware_snr (QA of D-057)
+        if p is not None and not (isinstance(p, float) and np.isinf(p)) and (not np.isfinite(p) or p < 0):
+            raise ValueError("prior variances must be >= 0, inf or None")
     flat = np.array([p is None or (isinstance(p, float) and np.isinf(p)) for p in pv])
     gauss = np.array([(not f) and float(p) > 0 for p, f in zip(pv, flat)])
     # flat parameters: project their span out of everything (marginalising a flat parameter exactly)
     if flat.any():
-        U, sv, _ = np.linalg.svd(A[:, flat], full_matrices=False)
+        F = A[:, flat]
+        norms = np.linalg.norm(F, axis=0)
+        F = F[:, norms > 0] / norms[norms > 0]      # unit columns before the cutoff, as in prior_aware_snr
+        U, sv, _ = np.linalg.svd(F, full_matrices=False)
         Q = U[:, sv > rcond * sv[0]] if sv.size and sv[0] > 0 else U[:, :0]
         proj = lambda X: X - Q @ (Q.T @ X)                                    # noqa: E731
     else:
@@ -415,21 +421,23 @@ def los_estimates(signal, variance, jacobian, prior_variance, R: np.ndarray, m: 
         Y = D
     tstar = _inflation_factor(np.linalg.eigvalsh(Y.T @ Y / n), n)
     infl = snr(tstar, D, n) if np.isfinite(tstar) else float("nan")
-    # cross-fit: filter from the other folds, its variance from the held-out fold
+    # cross-fit: filter from the other folds, its variance from the held-out fold; pooled over folds as
+    # mean(f^T b) / sqrt(mean variance), because a per-fold ratio with a few held-out samples is biased upwards
+    # (E[1/sqrt(X)] > 1/sqrt(E[X]); QA of D-057). Needs at least min_heldout samples per fold.
     idx = np.array_split(np.arange(m), folds)
-    cf = []
+    num, den = [], []
     for k in range(folds):
         te, tr = idx[k], np.concatenate([idx[j] for j in range(folds) if j != k])
-        if len(te) < 2 or len(tr) < 2:
+        if len(te) < min_heldout or len(tr) < 2:
             continue
         Dtr = proj((R[:, tr] - R[:, tr].mean(axis=1, keepdims=True)) * w[:, None])
         Dte = proj((R[:, te] - R[:, te].mean(axis=1, keepdims=True)) * w[:, None])
         Htr = np.column_stack([G, Dtr / np.sqrt(len(tr) - 1)])
         f = solve(Htr, b)
-        var_f = f @ f + float(np.sum((G.T @ f) ** 2)) + float(np.sum((Dte.T @ f) ** 2)) / (len(te) - 1)
-        cf.append(float(f @ b) / np.sqrt(var_f))
-    return {"snr_plugin": plug, "snr_inflated": infl, "t_star": float(tstar),
-            "snr_crossfit": float(np.mean(cf)) if cf else float("nan")}
+        num.append(float(f @ b))
+        den.append(f @ f + float(np.sum((G.T @ f) ** 2)) + float(np.sum((Dte.T @ f) ** 2)) / (len(te) - 1))
+    cf = float(np.mean(num) / np.sqrt(np.mean(den))) if num else float("nan")
+    return {"snr_plugin": plug, "snr_inflated": infl, "t_star": float(tstar), "snr_crossfit": cf}
 
 
 def los_projection_kurtosis(signal, variance, R: np.ndarray) -> float:

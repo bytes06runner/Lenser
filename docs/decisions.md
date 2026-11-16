@@ -443,3 +443,12 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **New convergence rule (fixed before the re-run):** t* finite for at least 95% of images, signed median change of the inflated value from M/2 to M below 0.02 in size, and cross-fit <= inflated <= plug-in for at least 90% of images. D-056's metric is still reported.
 - **Next:** re-run the line-of-sight design with the corrected estimator on Kaggle CPU (Srijeet allowed Kaggle CPU on 2026-11-16 and asked to keep the Mac load moderate), new versioned config.
 - **Srijeet's explanation:** _to fill_
+
+### D-058 | 2026-11-16 | P4 | Independent check of the D-057 estimator: fixes before the Kaggle re-run
+- **Verdict of the check:** the random-matrix inflation (t (1 - theta(t)) = 1), the K-whitening, the flat-parameter projection and the root finding are correct; toys with exact truth show the inflated value unbiased within Monte Carlo error.
+- **High, fixed:** a run would have crashed at the very end if every image of a class was flagged or the samples were few (empty summary; NaN in strict JSON). Summaries of empty sets are now null, convergence dictionaries hold no NaN, `condition_number_max` uses `nanmax`, and `los_samples` must be 0 or at least 16 (checked before any work).
+- **Medium, fixed:** the cross-fit averaged per-fold ratios whose denominators come from few held-out samples, which biases it upwards (E[1/sqrt(X)] > 1/sqrt(E[X])). It is now pooled over folds, mean(f^T b) / sqrt(mean variance), with at least 8 held-out samples per fold (otherwise reported as missing).
+- **Medium, rule changed BEFORE the re-run (no result of it exists):** criterion (iii) of D-057 asked for cross-fit <= inflated <= plug-in in at least 90% of IMAGES. The check showed a correct estimator can fail that through cross-fit noise alone (80-82% in a Gaussian toy). It now compares the CLASS MEDIANS; the per-image share is still reported. Criteria (i) and (ii) unchanged.
+- **Medium, fixed:** the tests could not see a missing K-whitening or a mis-scaled t* (their effect on the S/N is small unless samples are scarce). A new exact algebraic test (dense K^-1/2, t* from those samples, dense formula with that t*) fails for both deliberate bugs and passes for the code (mutation check run).
+- **Low, fixed:** flat-parameter columns are normalised before their cutoff (as in prior_aware_snr); negative or NaN prior variances raise; bisection steps reduced (cost negligible, about 50 ms per image).
+- **Srijeet's explanation:** _to fill_

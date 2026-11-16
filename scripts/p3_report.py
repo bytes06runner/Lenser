@@ -147,6 +147,9 @@ def render_information(path: Path, doc: dict) -> list[str]:
             for meas in [m for m in ("snr_oracle", "snr_linear", "snr_refit", "snr_prior", "snr_prior_los",
                                      "snr_prior_los_infl", "snr_prior_los_cf") if m in c["summary"]]:
                 sm = c["summary"][meas]
+                if sm.get("quantiles") is None:            # every image flagged (D-057)
+                    L.append(f"| {cls} | {meas} | no finite value (all images flagged) | - |")
+                    continue
                 sb = " / ".join(format(sm["share_below"][k], ".4f") for k in sorted(sm["share_below"], key=float))
                 L.append(f"| {cls} | {meas} | {_q(sm['quantiles'])} | {sb} |")
         L += ["", "| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |",
@@ -165,9 +168,12 @@ def render_information(path: Path, doc: dict) -> list[str]:
                          f"excess kurtosis along the signal, quantiles {_q(c['los_kurtosis_quantiles'], '.2f')}.")
             if c.get("los_convergence_corrected", {}).get("checked"):
                 k = c["los_convergence_corrected"]
-                L.append(f"Corrected estimate (D-057), {cls}: t* finite for {k['share_t_star_finite']:.2f} of images; "
-                         f"signed median change {k['signed_median_rel_change']:.3f}; cross-fit <= inflated <= plug-in "
-                         f"for {k['share_ordered_cf_infl_plugin']:.2f}: "
+                fmt = lambda v, f: "n/a" if v is None else format(v, f)              # noqa: E731
+                L.append(f"Corrected estimate (D-057, D-058), {cls}: t* finite for {k['share_t_star_finite']:.2f} of "
+                         f"images ({c.get('n_los_flagged', 0)} flagged); signed median change from {k['m'] // 2} to "
+                         f"{k['m']} samples {fmt(k['signed_median_rel_change'], '.3f')}; class medians cross-fit / "
+                         f"inflated / plug-in {' / '.join(fmt(v, '.3g') for v in k['medians_cf_infl_plugin'])} "
+                         f"({'ordered' if k['medians_ordered'] else 'NOT ordered'}): "
                          f"{'converged' if k['converged'] else 'NOT converged'}.")
         L.append("")
     return L
