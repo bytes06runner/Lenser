@@ -40,6 +40,21 @@ of lenses from the simulator and checks each variance against the formula.
 (Phi = the normal distribution's cumulative function) in this simplified Gaussian picture. A Monte Carlo test checks
 both this and the formula above.
 
+## 2b. Line-of-sight haloes (WP2, D-055, D-056)
+
+*Analogy:* looking at a dented car through a window with smudges on it. The smudges (dark-matter haloes between us
+and the lensed galaxy, at many distances) are there whatever the car looks like, so every class gets them.
+
+- They come from pyHalo, drawn from their OWN random stream, so switching them on changes nothing else about an image
+  (the same subhaloes, lens and galaxy: the rungs stay paired).
+- If an observer knew exactly where every smudge was, they would not matter, and our first version of the yardstick
+  silently assumed that. A real observer does not know them. So we draw dozens of OTHER possible sets of smudges for
+  the same lens, measure how much they make the image wobble, and count that wobble as extra noise:
+  S/N^2 = s^T (N + J Sigma J^T + C_LOS)^-1 s. This drops the available signal a lot.
+- With only a few dozen samples the wobble is under-estimated, so we compute it with 16, 32 and 64 samples from the
+  same draws and require the answer to settle (median change below 5% from 32 to 64), a rule written down before the
+  run.
+
 ## 3. The confidence gap, and a mistake the tests caught
 
 **Gap for class c** = (how sure the model is, on average, when it says "c") minus (how often it is right when it

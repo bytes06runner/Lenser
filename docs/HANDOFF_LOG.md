@@ -98,3 +98,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - WP1 (prior-aware information limit, linearity diagnostic) and WP4 (confirmatory statistics, lensing-blind floor) built with tests.
 - Tests corrected the gap definition (predicted class, D-053); independent check found the P-3 bootstrap ignoring lens pairing across rungs, fixed with the other findings (D-054). 380 tests pass.
 - Correction: the entry above is stamped 14:40 IST by mistake; it was written at 13:55 IST.
+
+## 2026-11-16 16:15 IST | Account B | Phase P4 (coding) | 9bae9bb
+- WP2 built: line-of-sight haloes for every class from their own stream; unknown line of sight counted in the prior-aware limit (a probe showed treating it as known made F6 look harmless); instrument rungs paired with R0.
+- Independent check: no high finding; convergence rule for the line-of-sight samples fixed before running (D-056). pyHalo results reproduce to about 1e-8 relative (recorded).
+- Design runs for F6 and R4 started on the Mac at 16:10 IST.
