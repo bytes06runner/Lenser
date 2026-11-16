@@ -5,7 +5,7 @@ Inputs (each optional; a section appears when its committed file exists):
   results/p3b/source_licences_v1.json         scripts/p3b_source_licences.py
   results/p3b/cosmos_inventory_v{2,1}.json    scripts/p3b_cosmos_inventory.py (newest shown)
   results/p3b/p3b_information_pyhalo_v{3,2}.json  scripts/p3_information.py (pyHalo CDM population; newest shown)
-  results/p4/p4_design_severities_v{3,4}.json scripts/p3_information.py (candidate ladder severities; all shown)
+  results/p4/p4_design_severities_v{3,4,5}.json scripts/p3_information.py (candidate ladder severities; all shown)
 Every candidate file must have an entry in STATUS (current, superseded, or partly superseded by variant).
   results/p4/power_v1.json, power_v2.json     scripts/p4_power.py (v2 replaces v1 on the page)
 Output: docs/generated/P3b_evidence.md (do not edit by hand)
@@ -27,7 +27,7 @@ LICENCES = Path("results/p3b/source_licences_v1.json")
 COSMOS_CANDIDATES = [Path("results/p3b/cosmos_inventory_v2.json"), Path("results/p3b/cosmos_inventory_v1.json")]
 PYHALO_CANDIDATES = [Path("results/p3b/p3b_information_pyhalo_v3.json"), Path("results/p3b/p3b_information_pyhalo_v2.json")]
 # Every existing design file is shown (v3 holds R0/F1/F2/F3, v4 the corrected F5), oldest first, with labels.
-DESIGN_CANDIDATES = [Path("results/p4/p4_design_severities_v4.json"), Path("results/p4/p4_design_severities_v3.json")]
+DESIGN_CANDIDATES = [Path("results/p4/p4_design_severities_v5.json"), Path("results/p4/p4_design_severities_v4.json"), Path("results/p4/p4_design_severities_v3.json")]
 # Status of EVERY candidate file (QA F16: fail closed). None = current. Otherwise (label, variants): variants is None
 # when the whole file is superseded, or a tuple of variant-name prefixes whose sections are superseded (QA F14).
 STATUS: dict[str, tuple[str, tuple[str, ...] | None] | None] = {
@@ -37,6 +37,7 @@ STATUS: dict[str, tuple[str, tuple[str, ...] | None] | None] = {
     "results/p3b/p3b_information_pyhalo_v2.json": (
         "SUPERSEDED (D-046): pyHalo host mass set to the lens's point-mass 'main halo mass' instead of its M200; do not use.",
         None),
+    "results/p4/p4_design_severities_v5.json": None,
     "results/p4/p4_design_severities_v4.json": None,
     "results/p4/p4_design_severities_v3.json": (
         "PARTLY SUPERSEDED (D-046): the F5_* (pyHalo) variants used the wrong host mass; R0, F1, F2 and F3 are valid.",

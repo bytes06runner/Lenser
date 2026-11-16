@@ -384,3 +384,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Evidence page (F14-F16):** every section heading names its file (unique anchors); in a partly superseded file each superseded variant heading carries the label; the COSMOS file is chosen relative to the report root; every candidate result file must have an explicit status entry or the report stops.
 - **Not changed:** F13 (two unused colossus cache folders created; harmless) is left as documented in the review. No committed number moves. The pyHalo v3 run on the Mac started before these fixes at `e54f0cf` and recorded its end commit `daaf422`. Between the two, the only code change was a pure addition to `lenser/uncertainty.py` (D-049), a module the run never imports (checked), so the result is valid and committed as `results/p3b/p3b_information_pyhalo_v3.json`. Under the new F1 rule such a run would have been marked dirty, which is the conservative choice.
 - **Srijeet's explanation:** _to fill_
+
+### D-051 | 2026-11-16 | P4 prep | Wider-blur design run (F1 severities), on the Mac
+- **Why:** design v3 showed blur up to 0.2 arcsec FWHM barely moves the information, and the Euclid VIS setting (0.16 arcsec, from lenstronomy's ObservationConfig) lies inside that range, so the three F1 rungs cannot yet be chosen to span a real dose-response (P4 open-items proposal 10.2).
+- **What:** `configs/p4_design_severities_v5.yaml`: R0 and PSF FWHM 0.2, 0.3, 0.45, 0.6 arcsec (0.6 is good ground-based seeing), all on one new design split (split_id 4, sanity role) so the widths are paired on the same lenses. Descriptive only; no model involved. CPU-only, so it runs on the Mac (D-048).
+- **How it will be used:** pick three F1 widths for the pre-registration that span "barely changes" to "information mostly gone", decided before any model is evaluated on them.
+- **Srijeet's explanation:** _to fill_
