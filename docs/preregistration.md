@@ -65,8 +65,12 @@ hypotheses, pooled power for accuracy differences under Holm).
   consistency resampling (`lenser.uncertainty.calibration_noise_floor`, 2,000 label redraws, seed derived from the
   model and rung names). A miscalibration is claimed only when the Monte Carlo p-value passes the Holm step of
   its family; below the floor is reported as "not detected", never as "calibrated".
-- **Class-conditional confidence gap** (used by P-1, P-2, P-4, P-5): for true class c on rung r,
-  G_c(r) = mean of the maximum predicted probability over images of true class c − accuracy on those images.
+- **Class-conditional confidence gap** (used by P-1, P-2, P-4, P-5; `lenser.confirmatory.confidence_gap`): for
+  class c on rung r, G_c(r) = mean of the maximum predicted probability over the images PREDICTED as c − the share
+  of those images whose true class is c. For a perfectly calibrated model G_c = 0 on every rung. (Draft v2 first
+  conditioned on the TRUE class; that version is non-zero even for a perfectly calibrated model when classes
+  differ in difficulty, so it was replaced before any evaluation, D-053.)
+  Accuracy statements (P-1) stay per TRUE class (recall).
 - **Abstention:** risk-coverage curve, AUGRC (primary), AURC, and selective accuracy at the confidence threshold
   that gives coverage 0.8 on R0 VALIDATION (threshold frozen with the models).
 - **Accuracy and macro AUC:** reported, not primary.
@@ -97,18 +101,20 @@ hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis).
 
 - **C2 (1 test, no model):** on F5-fiducial, more than half of the cdm test images have refit S/N below 3
   (exact binomial test of the share against one half). *Against:* the share is not above one half.
-- **P-1 (shortcut collapse; 3 tests):** from R0 to F3-large, vortex accuracy falls (exact McNemar on the paired
-  images) AND the vortex gap grows, G_axion(F3-large) − G_axion(R0) > 0 (paired bootstrap). Both must hold; the
-  p-value is the larger of the two (intersection-union test). *Against:* accuracy does not fall, or the gap does not grow.
-- **P-2 (3 tests):** the vortex gap grows more than the cdm gap between the same two rungs
-  (difference of differences, paired bootstrap). *Against:* equal or smaller.
+- **P-1 (shortcut collapse; 3 tests):** from R0 to F3-large, accuracy on true-vortex images falls (exact one-sided
+  McNemar on the paired images) AND the gap on vortex PREDICTIONS grows, G_axion(F3-large) − G_axion(R0) > 0
+  (paired bootstrap). Both must hold; the p-value is the larger of the two (intersection-union test).
+  *Against:* accuracy does not fall, or the gap does not grow.
+- **P-2 (3 tests):** the gap on vortex predictions grows more than the gap on cdm predictions between the same two
+  rungs (difference of differences, paired bootstrap). *Against:* equal or smaller.
 - **P-3 = C3 (3 tests):** over the cdm and vortex images of R0 and all F2 and F3 rungs, the refit S/N predicts
   correctness better than the oracle S/N (difference of AUCs, bootstrap stratified by class and rung).
   *Against:* the oracle predicts as well or better.
-- **P-4 (3 tests):** on F5-fiducial cdm images the gap exceeds its R0 value, G_cdm(F5) − G_cdm(R0) > 0
-  (paired bootstrap): models stay confident on images that carry no marginalised signal. *Against:* not larger.
-- **P-5 (3 tests):** after temperature scaling fitted on R0 validation, the vortex gap on F3-large is still
-  positive (bootstrap). *Against:* the interval includes zero.
+- **P-4 (3 tests):** on F5-fiducial the gap on cdm predictions exceeds its R0 value, G_cdm(F5) − G_cdm(R0) > 0
+  (paired bootstrap): models stay confident when they say "cdm" on images that carry no marginalised signal.
+  *Against:* not larger.
+- **P-5 (3 tests):** after temperature scaling fitted on R0 validation, the gap on vortex predictions on F3-large
+  is still positive (bootstrap). *Against:* not positive.
 
 **Family: 16 tests, Holm at 0.05.** The list lives in a machine-readable file (`configs/prereg_family_v1.yaml`,
 WP5); a script prints the count and the Holm levels from it before the tag.
@@ -131,8 +137,8 @@ the lensing-blind floor and worst-group results (§7); per-seed results.
 1. **Lensing-blind floor:** a multinomial logistic model on a fixed list of scalar image statistics (total and
    peak flux, second-moment ring radius, ellipticity of the light, pixel quantiles, an 8-bin radial profile),
    trained on the R0 training split, evaluated on every rung. The feature list is committed before the tag.
-2. **Worst group:** accuracy and gap per class × Einstein-radius tercile on F3 (terciles from the rung's own
-   recorded Einstein radii).
+2. **Worst group:** per class × Einstein-radius tercile on F3 (terciles from the rung's own recorded Einstein
+   radii): accuracy over images of the true class, gap over images predicted as the class (`group_table`).
 3. **Paired flips:** share of test lenses whose predicted class changes between R0 and each F3 severity.
 Saliency maps are not evidence and are not produced. Further controls are in `docs/later.md`.
 

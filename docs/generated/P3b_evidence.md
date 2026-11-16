@@ -25,7 +25,7 @@ Source: `results/p3b/cosmos_inventory_v2.json`. Archive `COSMOS_23.5_training_sa
 
 ## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p3b_information_pyhalo_v3.json`
 
-Source: `results/p3b/p3b_information_pyhalo_v3.json` (commit `daaf422bad`; paired with `p3_baselines_sim_v1/test`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.
+Source: `results/p3b/p3b_information_pyhalo_v3.json` (commit `daaf422bad`; paired with `p3_baselines_sim_v1/test`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
 
 ### Variant `pyhalo_cdm_mlow7` (overrides: `{'pyhalo_log_mlow': 7.0, 'substructure_model': 'pyhalo_cdm'}`)
 
@@ -43,7 +43,7 @@ Source: `results/p3b/p3b_information_pyhalo_v3.json` (commit `daaf422bad`; paire
 
 > **PARTLY SUPERSEDED (D-046): the F5_* (pyHalo) variants used the wrong host mass; R0, F1, F2 and F3 are valid.**
 
-Source: `results/p4/p4_design_severities_v3.json` (commit `64af798011`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.
+Source: `results/p4/p4_design_severities_v3.json` (commit `64af798011`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
 
 ### Variant `F1_psf_0.12` (overrides: `{'psf_fwhm': 0.12}`)
 
@@ -255,7 +255,7 @@ Source: `results/p4/p4_design_severities_v3.json` (commit `64af798011`; paired w
 
 ## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_severities_v4.json`
 
-Source: `results/p4/p4_design_severities_v4.json` (commit `618c10a6ee`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.
+Source: `results/p4/p4_design_severities_v4.json` (commit `618c10a6ee`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
 
 ### Variant `F5_pyhalo_sigma_0.025` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_sigma_sub': 0.025, 'substructure_model': 'pyhalo_cdm'}`)
 
@@ -323,7 +323,7 @@ Source: `results/p4/p4_design_severities_v4.json` (commit `618c10a6ee`; paired w
 
 ## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_severities_v5.json`
 
-Source: `results/p4/p4_design_severities_v5.json` (commit `123bc158f0`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.
+Source: `results/p4/p4_design_severities_v5.json` (commit `123bc158f0`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
 
 ### Variant `F1_psf_0.2` (overrides: `{'psf_fwhm': 0.2}`)
 

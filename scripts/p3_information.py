@@ -10,6 +10,8 @@ it computes (optional config key `classes` restricts the classes, default both):
                     results/p3/oracle_snr_v1.json for the as-coded variant)
   snr_linear        after projecting out small changes of the nuisance parameters (lenser.information)
   snr_refit         after a non-linear least-squares refit of the nuisance parameters (lenser.information)
+  snr_prior         only with config key `prior_aware: true`: for an observer who knows the population of the
+                    nuisance parameters (variances read from the settings; D-052, pre-registration §4)
 
 Runs in parallel worker processes. Descriptive in P3; the confirmatory use is fixed in the P4 pre-registration.
 
@@ -80,7 +82,7 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
     from lenser import information as I
 
     init_args = (settings_dict, int(cfg["base_seed"]), int(cfg["split_id"]), _nuisance(cfg), float(cfg["rcond"]),
-                 int(cfg["refit_max_nfev"]))
+                 int(cfg["refit_max_nfev"]), bool(cfg.get("prior_aware", False)))
     from lenser.parallel import prewarm_caches
 
     prewarm_caches()   # create colossus cache folders before the workers race to (D-045)
@@ -107,15 +109,15 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
     for k, label in enumerate(classes):
         r = rows[k * n:(k + 1) * n]
         arr = {key: np.array([np.nan if x[key] is None else x[key] for x in r], dtype=np.float64) for key in r[0]}
+        measures = ("snr_oracle", "snr_linear", "snr_refit") + (("snr_prior",) if "snr_prior" in arr else ())
         ratio = np.divide(arr["snr_refit"], arr["snr_linear"], out=np.full(n, np.nan), where=arr["snr_linear"] > 0)
         out[label] = {
             "n": n,
-            "per_image": {k2: arr[k2].tolist() for k2 in ("snr_oracle", "snr_linear", "snr_refit",
-                                                          "fraction_absorbed_linear", "condition_number")
+            "per_image": {k2: arr[k2].tolist() for k2 in measures + ("fraction_absorbed_linear", "condition_number")
                           + tuple(k3 for k3 in ("refit_nfev", "refit_shift_steps") if k3 in arr)},
             "refit_shift_steps_quantiles": (summarise(arr["refit_shift_steps"])["quantiles"]
                                             if "refit_shift_steps" in arr else None),
-            "summary": {k2: summarise(arr[k2]) for k2 in ("snr_oracle", "snr_linear", "snr_refit")},
+            "summary": {k2: summarise(arr[k2]) for k2 in measures},
             "fraction_absorbed_linear_quantiles": summarise(arr["fraction_absorbed_linear"])["quantiles"],
             "refit_over_linear_quantiles": summarise(ratio[np.isfinite(ratio)])["quantiles"],
             "condition_number_max": float(arr["condition_number"].max()),

@@ -89,16 +89,128 @@ def project_out(signal: np.ndarray, variance: np.ndarray, jacobian: np.ndarray, 
     b = s * w
     A = J * w[:, None]
     oracle2 = float(b @ b)
+    marg2, rank, cond = _augmented_residual2(b, A, rcond)
+    frac = 0.0 if oracle2 == 0 else max(0.0, 1.0 - marg2 / oracle2)
+    return Projection(float(np.sqrt(oracle2)), float(np.sqrt(marg2)), frac, rank, cond)
+
+
+def _augmented_residual2(b: np.ndarray, A: np.ndarray, rcond: float) -> tuple[float, int, float]:
+    """min over x of ||b - A x||^2 for a whitened signal b and design A, by SVD with a relative cutoff `rcond`.
+    Returns (squared residual, effective rank, condition number). Shared by the flat and prior-aware limits."""
     if A.shape[1] == 0 or not np.any(A):
-        return Projection(float(np.sqrt(oracle2)), float(np.sqrt(oracle2)), 0.0, 0, float("nan"))
+        return float(b @ b), 0, float("nan")
     U, sv, _ = np.linalg.svd(A, full_matrices=False)
     keep = sv > rcond * sv[0]
     Uk = U[:, keep]
     resid = b - Uk @ (Uk.T @ b)
-    marg2 = float(resid @ resid)
-    frac = 0.0 if oracle2 == 0 else max(0.0, 1.0 - marg2 / oracle2)
-    cond = float(sv[0] / sv[keep][-1])
-    return Projection(float(np.sqrt(oracle2)), float(np.sqrt(marg2)), frac, int(keep.sum()), cond)
+    return float(resid @ resid), int(keep.sum()), float(sv[0] / sv[keep][-1])
+
+
+def prior_aware_snr(signal: np.ndarray, variance: np.ndarray, jacobian: np.ndarray, prior_variance,
+                    rcond: float = 1e-8) -> dict:
+    """S/N of the substructure for an observer who knows the POPULATION the nuisance parameters come from, but not
+    this image's values (pre-registration draft v2 §4, decision D-052).
+
+    With whitened signal b, whitened Jacobian A and nuisance covariance Sigma = diag(prior_variance):
+
+        S/N^2 = b^T (I + A Sigma A^T)^-1 b = min_x ||b - A x||^2 + x^T Sigma^-1 x       (Woodbury)
+
+    i.e. the signal's distance from the smooth-model family, measured with the noise PLUS the spread that the
+    population of lenses and sources adds. It is computed as an augmented least-squares problem
+    [b; 0] ~ [A; Sigma^-1/2] x, so no large matrix is formed. Per parameter, `prior_variance` is
+      0      : the parameter is the same in every image (known; its column is dropped),
+      > 0    : Gaussian spread with this variance (in the parameter's own units, as the Jacobian),
+      None or inf : no usable population information (flat prior; zero precision).
+    Limits: all 0 gives the oracle S/N; all flat gives the flat-prior projection of `project_out`.
+    Assumes a linear model and a Gaussian population; for a non-Gaussian population (e.g. uniform) only its
+    variance is used, which is the stated approximation.
+    """
+    s = np.asarray(signal, dtype=np.float64).ravel()
+    v = np.asarray(variance, dtype=np.float64).ravel()
+    J = np.asarray(jacobian, dtype=np.float64).reshape(s.size, -1)
+    pv = list(prior_variance)
+    if len(pv) != J.shape[1]:
+        raise ValueError(f"prior_variance has {len(pv)} entries for {J.shape[1]} nuisance parameters")
+    if np.any(v <= 0) or not np.all(np.isfinite(v)):
+        raise ValueError("variance must be positive and finite")
+    precision = []
+    for p in pv:
+        if p is None or (isinstance(p, float) and np.isinf(p)):
+            precision.append(0.0)
+        elif not np.isfinite(p) or p < 0:
+            raise ValueError("prior variances must be >= 0, inf or None")
+        else:
+            precision.append(np.inf if p == 0 else 1.0 / float(p))
+    precision = np.asarray(precision, dtype=np.float64)
+    w = 1.0 / np.sqrt(v)
+    b = s * w
+    free = ~np.isinf(precision)                        # known parameters (variance 0) cannot absorb anything
+    A = (J * w[:, None])[:, free]
+    root_prec = np.sqrt(precision[free])
+    A_aug = np.vstack([A, np.diag(root_prec)]) if A.shape[1] else A
+    b_aug = np.concatenate([b, np.zeros(A.shape[1])])
+    oracle2 = float(b @ b)
+    r2, rank, cond = _augmented_residual2(b_aug, A_aug, rcond)
+    return {"snr_oracle": float(np.sqrt(oracle2)), "snr_prior": float(np.sqrt(r2)),
+            "fraction_absorbed_prior": 0.0 if oracle2 == 0 else max(0.0, 1.0 - r2 / oracle2),
+            "n_known": int((~free).sum()), "n_flat": int(np.sum(precision == 0)),
+            "effective_rank_prior": rank, "condition_number_prior": cond}
+
+
+def nuisance_prior_from_settings(sim, nuisance=DEFAULT_NUISANCE) -> list:
+    """Population variance of each nuisance parameter, READ from the simulator settings that generate it
+    (lenser.sim.deeplense_like: _macro, _source, _real_source). Nothing is typed here; a parameter whose
+    generating rule is not mapped raises an error rather than getting a silent default.
+
+    Rules (each follows the simulator's own draw):
+      lens theta_E    theta_E = theta_e(M0) * 10^(sigma_m z / 2), z ~ N(0,1): lognormal variance
+                      theta0^2 exp(a^2) (exp(a^2) - 1), a = ln(10) sigma_m / 2
+      lens e1, e2     N(mean, lens_e_sigma^2)
+      lens centres    fixed at 0 in every image: variance 0
+      shear g1, g2    N(mean, shear_sigma^2)
+      source centres  uniform on [-source_offset_max, +source_offset_max]: variance max^2 / 3
+      Sersic source amp, R_sersic, n_sersic, e1, e2: fixed by the settings: variance 0
+      real-galaxy source (INTERPOL) amp, phi_G, scale: set per galaxy (flux matching, uniform rotation over the
+                      circle, catalogue pixel scale): no usable Gaussian population, flat (None). This makes the
+                      limit for real galaxies conservative in these three parameters.
+    """
+    s = sim.s
+    theta0 = float(sim.theta_e(s.main_halo_mass))
+    a = np.log(10.0) * s.main_halo_log10_mass_sigma / 2.0
+    real_source = s.source_model != "sersic"
+    out = []
+    for block, idx, name, _, _ in nuisance:
+        key = (block, idx, name)
+        if key == ("lens", 0, "theta_E"):
+            out.append(float(theta0 ** 2 * np.exp(a ** 2) * np.expm1(a ** 2)))
+        elif key in (("lens", 0, "e1"), ("lens", 0, "e2")):
+            out.append(float(s.lens_e_sigma) ** 2)
+        elif key in (("lens", 0, "center_x"), ("lens", 0, "center_y")):
+            out.append(0.0)
+        elif key in (("lens", 1, "gamma1"), ("lens", 1, "gamma2")):
+            out.append(float(s.shear_sigma) ** 2)
+        elif key in (("source", 0, "center_x"), ("source", 0, "center_y")):
+            out.append(float(s.source_offset_max) ** 2 / 3.0)
+        elif not real_source and block == "source" and idx == 0 and name in ("amp", "R_sersic", "n_sersic", "e1", "e2"):
+            out.append(0.0)
+        elif real_source and block == "source" and idx == 0 and name in ("amp", "phi_G", "scale"):
+            out.append(None)
+        else:
+            raise ValueError(f"no population rule for nuisance parameter {block}{idx}.{name} with source model "
+                             f"{s.source_model!r}; add one to nuisance_prior_from_settings")
+    return out
+
+
+def ideal_observer_accuracy(snr) -> np.ndarray:
+    """Best possible accuracy for telling apart two equally likely, exactly known signal patterns in Gaussian noise
+    whose separation (Mahalanobis distance) is `snr`: Phi(snr / 2). A ceiling for the two-class question under the
+    linear, Gaussian approximation of the information limit; descriptive only (pre-registration §4)."""
+    from scipy.stats import norm
+
+    d = np.asarray(snr, dtype=np.float64)
+    if np.any(d < 0):
+        raise ValueError("snr must be >= 0")
+    return norm.cdf(d / 2.0)
 
 
 def _param_step(value: float, step: float, kind: str) -> float:
@@ -141,8 +253,9 @@ def smooth_jacobian(sim, parts, nuisance=DEFAULT_NUISANCE, step_scale: float = 1
 
 
 def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: float = 1e-8,
-                      step_check: bool = False) -> dict:
-    """Oracle and marginalised S/N of one image. `sim` must have noise switched off."""
+                      step_check: bool = False, prior_variance=None) -> dict:
+    """Oracle and marginalised S/N of one image. `sim` must have noise switched off. With `prior_variance` (one entry
+    per nuisance parameter, e.g. from nuisance_prior_from_settings) the prior-aware S/N is added (same Jacobian)."""
     from lenser.oracle import SUBSTRUCTURE_CLASSES, noise_variance
 
     if sim.s.noise:
@@ -157,6 +270,9 @@ def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: f
     J, names = smooth_jacobian(sim, parts, nuisance)
     proj = project_out(full - smooth, var, J, rcond=rcond)
     out = {**proj.to_dict(), "parameters": names}
+    if prior_variance is not None:
+        pri = prior_aware_snr(full - smooth, var, J, prior_variance, rcond=rcond)
+        out.update({k: pri[k] for k in ("snr_prior", "fraction_absorbed_prior", "n_known", "n_flat")})
     if step_check:  # finite-difference convergence: halve the steps and compare
         J2, _ = smooth_jacobian(sim, parts, nuisance, step_scale=0.5)
         rel = np.linalg.norm(J2 - J, axis=0) / np.maximum(np.linalg.norm(J, axis=0), 1e-300)
@@ -215,14 +331,17 @@ def refit_snr(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, max_nfev: int = 
 _BATCH: dict = {}
 
 
-def batch_init(settings_dict: dict, base_seed: int, split_id: int, nuisance, rcond: float, refit_max_nfev: int) -> None:
-    """Per-worker set-up: a noise-free simulator for `settings_dict` and the run parameters."""
+def batch_init(settings_dict: dict, base_seed: int, split_id: int, nuisance, rcond: float, refit_max_nfev: int,
+               prior_aware: bool = False) -> None:
+    """Per-worker set-up: a noise-free simulator for `settings_dict` and the run parameters. With `prior_aware`, the
+    nuisance population variances are read once from the settings (nuisance_prior_from_settings)."""
     from lenser.oracle import clean_simulator
     from lenser.sim.deeplense_like import SimSettings
 
     _BATCH.update(sim=clean_simulator(SimSettings.from_dict(settings_dict)), base_seed=int(base_seed),
                   split_id=int(split_id), nuisance=tuple(tuple(n) for n in nuisance), rcond=float(rcond),
                   refit_max_nfev=int(refit_max_nfev))
+    _BATCH["prior"] = nuisance_prior_from_settings(_BATCH["sim"], _BATCH["nuisance"]) if prior_aware else None
 
 
 def batch_one(args: tuple[str, int]) -> dict:
@@ -232,9 +351,11 @@ def batch_one(args: tuple[str, int]) -> dict:
     label, index = args
     b = _BATCH
     seed = image_seed(b["base_seed"], b["split_id"], CLASSES.index(label), int(index))
-    lin = image_information(b["sim"], label, seed, nuisance=b["nuisance"], rcond=b["rcond"])
+    lin = image_information(b["sim"], label, seed, nuisance=b["nuisance"], rcond=b["rcond"],
+                            prior_variance=b.get("prior"))
     ref = refit_snr(b["sim"], label, seed, nuisance=b["nuisance"], max_nfev=b["refit_max_nfev"])
     return {"snr_oracle": lin["snr_oracle"], "snr_linear": lin["snr_marginalised"],
             "fraction_absorbed_linear": lin["fraction_absorbed"], "condition_number": lin["condition_number"],
             "effective_rank": lin["effective_rank"], "snr_refit": ref["snr_refit"], "refit_status": ref["status"],
-            "refit_nfev": ref["nfev"], "refit_shift_steps": ref["parameter_shift_in_steps"]}
+            "refit_nfev": ref["nfev"], "refit_shift_steps": ref["parameter_shift_in_steps"],
+            **({"snr_prior": lin["snr_prior"]} if "snr_prior" in lin else {})}

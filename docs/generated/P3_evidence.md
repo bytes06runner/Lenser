@@ -72,7 +72,7 @@ Source: `results/p3/oracle_snr_v1.json` (commit `397d9e15da`; paired with `p3_ba
 
 ## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038)
 
-Source: `results/p3/information_v1.json` (commit `f58ad62f6b`; paired with `p3_baselines_sim_v1/test`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.
+Source: `results/p3/information_v1.json` (commit `f58ad62f6b`; paired with `p3_baselines_sim_v1/test`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
 
 Oracle values cross-checked against `results/p3/oracle_snr_v1.json`: max relative difference axion 3.82e-08, cdm 5.35e-08.
 

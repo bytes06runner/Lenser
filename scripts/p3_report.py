@@ -133,7 +133,9 @@ def render_information(path: Path, doc: dict) -> list[str]:
     L = ["## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038)", "",
          f"Source: `{path.as_posix()}` (commit `{pr['git_commit'][:10]}`; paired with `{r['pairs_with']}`). "
          "Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source "
-         "parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.", ""]
+         "parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer "
+         "who knows the population the lens and source parameters are drawn from (D-052). "
+         "Quantiles 5 / 25 / 50 / 75 / 95 %.", ""]
     if "oracle_cross_check_max_rel_diff" in r:
         cc = ", ".join(f"{k} {v:.2e}" for k, v in r["oracle_cross_check_max_rel_diff"].items())
         L += [f"Oracle values cross-checked against `{ORACLE.as_posix()}`: max relative difference {cc}.", ""]
@@ -141,7 +143,8 @@ def render_information(path: Path, doc: dict) -> list[str]:
         L += [f"### Variant `{name}` (overrides: `{v['overrides']}`)", "",
               "| Class | measure | S/N quantiles | share below 1 / 3 / 5 |", "|---|---|---|---|"]
         for cls, c in v["classes"].items():
-            for meas in ("snr_oracle", "snr_linear", "snr_refit"):
+            # snr_prior (prior-aware limit, D-052) appears only in files made with `prior_aware: true`
+            for meas in [m for m in ("snr_oracle", "snr_linear", "snr_refit", "snr_prior") if m in c["summary"]]:
                 sm = c["summary"][meas]
                 sb = " / ".join(format(sm["share_below"][k], ".4f") for k in sorted(sm["share_below"], key=float))
                 L.append(f"| {cls} | {meas} | {_q(sm['quantiles'])} | {sb} |")
