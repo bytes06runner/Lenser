@@ -25,6 +25,7 @@ LICENCES = Path("results/p3b/source_licences_v1.json")
 COSMOS = Path("results/p3b/cosmos_inventory_v2.json") if Path("results/p3b/cosmos_inventory_v2.json").exists() else Path("results/p3b/cosmos_inventory_v1.json")
 # Newest first. A file listed in SUPERSEDED is shown only with its label (re-check N4).
 PYHALO_CANDIDATES = [Path("results/p3b/p3b_information_pyhalo_v3.json"), Path("results/p3b/p3b_information_pyhalo_v2.json")]
+# Every existing design file is shown (v3 holds R0/F1/F2/F3, v4 the corrected F5), oldest first, with labels.
 DESIGN_CANDIDATES = [Path("results/p4/p4_design_severities_v4.json"), Path("results/p4/p4_design_severities_v3.json")]
 SUPERSEDED = {
     "results/p3b/p3b_information_pyhalo_v2.json":
@@ -128,7 +129,7 @@ def render(root: Path) -> str:
            "Descriptive only: no model is evaluated on any of these settings before the P4 pre-registration tags.", ""]
     sections = ((LICENCES, render_licences), (COSMOS, render_cosmos),
                 (first_existing(root, PYHALO_CANDIDATES), p3.render_information),
-                (first_existing(root, DESIGN_CANDIDATES), p3.render_information),
+                *[(d, p3.render_information) for d in reversed(DESIGN_CANDIDATES) if (root / d).exists()],
                 (POWER_V2 if (root / POWER_V2).exists() else POWER, render_power), (GPU, render_gpu))
     for path, fn in sections:
         if path is not None and (root / path).exists():
