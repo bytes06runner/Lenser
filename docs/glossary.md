@@ -87,7 +87,7 @@ Format: **term** (phase added): meaning. *Analogy.*
 
 - **Oracle S/N** (P3): signal-to-noise of the substructure for an observer who knows the lens and source exactly; an upper bound.
 - **Marginalised S/N** (P3c): the part of that signal that small changes of the lens and source parameters cannot imitate (linear projection). *The dent that no change of camera angle explains.*
-- **Refit S/N** (P3c): the same after an actual non-linear least-squares refit of the lens and source.
+- **Refit S/N** (P3c): the same after an actual non-linear least-squares refit of the lens and source. It is an *upper bound*: the fit starts at the true values and may miss a better (more absorbing) smooth fit.
 - **Sensitivity function** (P3): the astronomers' version: the lowest subhalo mass a given lens image could detect at each position.
 - **Nuisance parameters** (P3c): parameters we do not care about (lens and source shape) that can mimic the signal we do care about.
 - **Fisher matrix / SVD projection** (P3c): the mathematics of "which image changes can small parameter changes produce", used to remove them.

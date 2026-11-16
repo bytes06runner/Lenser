@@ -18,8 +18,13 @@ import numpy as np
 
 
 def fov_num_pix(target_num_pix: int, target_scale: float, source_scale: float) -> int:
-    """Number of source pixels (odd or even like the target) covering at least the target field of view."""
-    n = int(np.ceil(target_num_pix * target_scale / source_scale))
+    """Number of source pixels (same parity as the target) whose pixel CENTRES span all target pixel centres.
+
+    Interpolation needs a source centre on both sides of every target centre:
+    (n - 1) / 2 * source_scale >= (target_num_pix - 1) / 2 * target_scale (re-check N2: covering only the pixel
+    EDGES left a one-pixel border of fill values for the HST preset).
+    """
+    n = int(np.ceil((target_num_pix - 1) * target_scale / source_scale - 1e-9)) + 1
     if n % 2 != target_num_pix % 2:
         n += 1
     return n

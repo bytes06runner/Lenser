@@ -93,14 +93,37 @@ def test_information_limit_works_with_pyhalo_populations(pyhalo_sim):
 
 
 @halo_needed
-def test_host_mass_follows_the_lens_by_default(pyhalo_sim):
-    """Audit P3 H1: pyHalo's host must be this lens, not pyHalo's default 10^13.3 host."""
+def test_host_mass_is_the_sis_m200_of_this_lens(pyhalo_sim):
+    """D-046 (re-check N1): pyHalo's host is the SIS M200 implied by the image's Einstein radius."""
+    p = pyhalo_sim.draw("cdm", dl.image_seed(7, 0, 1, 0)).params
+    s = pyhalo_sim.s
+    expected = dl.sis_host_log_m200(p["theta_E"], s.z_lens, s.z_source, s.H0, s.Om0, s.Ob0)["log_m200"]
+    assert p["pyhalo_log_m_host"] == pytest.approx(expected)
+    spread = dl.DeepLenseLikeSimulator(dataclasses.replace(s, main_halo_log10_mass_sigma=0.2))
+    q = spread.draw("cdm", dl.image_seed(7, 0, 1, 0)).params
+    assert (q["pyhalo_log_m_host"] > p["pyhalo_log_m_host"]) == (q["theta_E"] > p["theta_E"])   # follows the lens
+    fixed = dl.DeepLenseLikeSimulator(dataclasses.replace(s, pyhalo_log_m_host=13.3))
+    assert fixed.draw("cdm", dl.image_seed(7, 0, 1, 0)).params["pyhalo_log_m_host"] == 13.3
+
+
+def test_sis_m200_is_self_consistent():
+    """Independent check: the mean density inside r200 is 200 rho_crit, and sigma reproduces theta_E."""
     import math
 
-    p = pyhalo_sim.draw("cdm", dl.image_seed(7, 0, 1, 0)).params
-    assert p["pyhalo_log_m_host"] == pytest.approx(math.log10(pyhalo_sim.s.main_halo_mass))
-    spread = dl.DeepLenseLikeSimulator(dataclasses.replace(pyhalo_sim.s, main_halo_log10_mass_sigma=0.2))
-    q = spread.draw("cdm", dl.image_seed(7, 0, 1, 0)).params
-    assert q["pyhalo_log_m_host"] == pytest.approx(math.log10(q["main_halo_mass"]))   # per-image lens mass
-    fixed = dl.DeepLenseLikeSimulator(dataclasses.replace(pyhalo_sim.s, pyhalo_log_m_host=13.3))
-    assert fixed.draw("cdm", dl.image_seed(7, 0, 1, 0)).params["pyhalo_log_m_host"] == 13.3
+    if importlib.util.find_spec("astropy") is None:
+        pytest.skip("needs astropy")
+    from astropy import constants as const
+    from astropy import units as u
+    from astropy.cosmology import FlatLambdaCDM
+
+    out = dl.sis_host_log_m200(1.3, 0.5, 1.0, 70.0, 0.3, 0.05)
+    cosmo = FlatLambdaCDM(H0=70.0, Om0=0.3, Ob0=0.05)
+    m = 10 ** out["log_m200"] * u.M_sun
+    r = out["r200_kpc"] * u.kpc
+    mean_density = (m / (4.0 / 3.0 * math.pi * r ** 3)).to(u.kg / u.m ** 3)
+    assert (mean_density / cosmo.critical_density(0.5).to(u.kg / u.m ** 3)).value == pytest.approx(200.0, rel=1e-6)
+    sigma = out["sigma_v_km_s"] * u.km / u.s
+    theta = (4 * math.pi * (sigma / const.c) ** 2 * cosmo.angular_diameter_distance(0.5, 1.0)
+             / cosmo.angular_diameter_distance(1.0)).decompose().value
+    assert (theta * u.rad).to(u.arcsec).value == pytest.approx(1.3, rel=1e-6)
+    assert dl.sis_host_log_m200(2.0, 0.5, 1.0, 70.0, 0.3, 0.05)["log_m200"] > out["log_m200"]

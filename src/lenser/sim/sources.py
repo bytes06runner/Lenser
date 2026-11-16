@@ -11,8 +11,10 @@ field SERSICFIT; see the sample's readme). This module:
   catalogued noise sigma (removes most HST sky noise, which lensing magnification would otherwise turn into fake
   structure), keep only the connected patch containing the central galaxy (stamps can include neighbours),
   crop to the galaxy, normalise to unit total flux;
-- gives, for the same galaxy, its smooth Sersic "twin" (lenstronomy SERSIC_ELLIPSE parameters from SERSICFIT), so
-  a source-complexity rung can compare a real galaxy with its own smooth version.
+- gives, for the same galaxy, its smooth "twin": a Sersic with the half-light radius and ellipticity MEASURED on the
+  prepared stamp and the catalogue's Sersic index, rendered on the same grid and cut at the same level as the real
+  stamp (D-044 M2, D-046 N3), so a source-complexity rung compares a real galaxy with its own smooth version and
+  the two differ in internal structure only.
 
 Sizes are kept in arcsec as observed (no redshift rescaling): a stated simplification.
 """
@@ -95,6 +97,8 @@ def stamp_shape(img: np.ndarray, pixel: float) -> dict:
     xc, yc = (img * xx).sum() / tot, (img * yy).sum() / tot
     dx, dy = xx - xc, yy - yc
     mxx, myy, mxy = (img * dx * dx).sum() / tot, (img * dy * dy).sum() / tot, (img * dx * dy).sum() / tot
+    if mxx + myy <= 0:   # a single bright pixel: round, half-light radius ~ half a pixel
+        return {"R_sersic": 0.5 * pixel, "e1": 0.0, "e2": 0.0, "q": 1.0, "phi": 0.0}
     chi_r, chi_i = (mxx - myy) / (mxx + myy), 2.0 * mxy / (mxx + myy)
     chi = min(math.hypot(chi_r, chi_i), 1.0 - 1e-9)
     q = math.sqrt((1.0 - chi) / (1.0 + chi))
@@ -110,7 +114,7 @@ def stamp_shape(img: np.ndarray, pixel: float) -> dict:
 
 
 def prepare_stamp(stamp: np.ndarray, noise_mean: float, noise_variance: float, denoise_nsigma: float,
-                  pad: int = 2, keep_central: bool = True) -> np.ndarray:
+                  pad: int = 2, keep_central: bool = True, return_level: bool = False):
     """Background-subtract, threshold, keep the central galaxy only, crop to it (square, centred on its peak),
     normalise to sum 1."""
     img = np.asarray(stamp, dtype=np.float64) - float(noise_mean)
@@ -130,7 +134,81 @@ def prepare_stamp(stamp: np.ndarray, noise_mean: float, noise_variance: float, d
     sy0, sx0 = max(y0, 0), max(x0, 0)
     sy1, sx1 = min(y1, img.shape[0]), min(x1, img.shape[1])
     out[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0] = img[sy0:sy1, sx0:sx1]
+    total = out.sum()
+    if return_level:  # the cut level in the same (unit-total-flux) units as the returned stamp
+        return out / total, (denoise_nsigma * sigma / total if denoise_nsigma > 0 and sigma > 0 else 0.0)
+    return out / total
+
+
+def truncated_twin_stamp(shape: tuple[int, int], pixel: float, twin: dict, level: float) -> np.ndarray:
+    """The smooth twin as an image on the real stamp's grid, cut at the real stamp's level (re-check N3).
+
+    A Sersic with the twin's parameters is rendered (centred) on a grid of the stamp's shape and pixel scale,
+    normalised to unit total flux, pixels below `level` set to zero (the same rule that removed the sky noise
+    from the real stamp), and renormalised. Real and twin then differ in internal structure only, not in
+    truncation, and both are image (INTERPOL) sources.
+    """
+    import lenstronomy.Util.util as util
+    from lenstronomy.LightModel.light_model import LightModel
+
+    n = shape[0]
+    x, y = util.make_grid(n, pixel)
+    kw = {"amp": 1.0, "R_sersic": twin["R_sersic"], "n_sersic": twin["n_sersic"], "e1": twin["e1"],
+          "e2": twin["e2"], "center_x": 0.0, "center_y": 0.0}
+    img = np.asarray(LightModel(["SERSIC_ELLIPSE"]).surface_brightness(x, y, [kw]), dtype=np.float64).reshape(n, n)
+    img = img / img.sum()
+    # `level` is in units of the FINAL (after-cut, unit-total) stamp, as for the real galaxy. Find the scale a with
+    # sum(a * img where a * img >= level) = 1 (fixed point; converges in a few steps because the kept flux changes
+    # little), then cut and renormalise.
+    a = 1.0
+    for _ in range(50):
+        kept = img[a * img >= level].sum()
+        if kept <= 0:
+            raise ValueError("twin has no flux above the cut level")
+        a_new = 1.0 / kept
+        if abs(a_new - a) < 1e-12 * a:
+            break
+        a = a_new
+    out = np.where(a * img >= level, img, 0.0)
     return out / out.sum()
+
+
+def matched_twin_stamp(real: np.ndarray, pixel: float, n_sersic: float, level: float, iters: int = 40,
+                       n_step: float = 0.5, n_min: float = 0.5, return_params: bool = False):
+    """Truncated smooth twin of a prepared stamp, matched in TRUNCATED half-light radius and ellipticity.
+
+    Measuring a half-light radius on truncated light underestimates the profile's radius, so the Sersic radius is
+    found by bisection such that the twin, after the same cut, has the real stamp's measured half-light radius
+    (re-check N3). Ellipticity comes from the real stamp's light moments. The catalogue Sersic index is used when
+    possible; if no radius can match (e.g. a poorly fitted, very concentrated n near the fit's upper limit), the
+    index is lowered in steps of `n_step` until one can, and the index used is reported.
+    """
+    target = stamp_shape(real, pixel)
+
+    def size(r: float, n: float) -> float:
+        tw = {"R_sersic": r, "n_sersic": n, "e1": target["e1"], "e2": target["e2"]}
+        try:
+            return stamp_shape(truncated_twin_stamp(real.shape, pixel, tw, level), pixel)["R_sersic"]
+        except ValueError:          # nothing left above the cut: counts as size zero
+            return 0.0
+
+    lo0, hi0 = 0.2 * target["R_sersic"], 5.0 * target["R_sersic"]
+    n = float(n_sersic)
+    while n >= n_min - 1e-9:
+        if size(lo0, n) <= target["R_sersic"] <= size(hi0, n):
+            lo, hi = lo0, hi0
+            for _ in range(iters):
+                mid = 0.5 * (lo + hi)
+                if size(mid, n) < target["R_sersic"]:
+                    lo = mid
+                else:
+                    hi = mid
+            params = {"R_sersic": 0.5 * (lo + hi), "n_sersic": n, "e1": target["e1"], "e2": target["e2"],
+                      "n_catalogue": float(n_sersic)}
+            img = truncated_twin_stamp(real.shape, pixel, params, level)
+            return (img, params) if return_params else img
+        n -= n_step
+    raise ValueError("no Sersic index between the catalogue value and n_min can match the stamp's size")
 
 
 class CosmosPool:
@@ -165,7 +243,8 @@ class CosmosPool:
         self.index = np.asarray(keep, dtype=int)
         self.ident = np.asarray(cat["IDENT"])[self.index].astype(np.int64)
         self._cat, self._fit = cat, fit
-        self._cache: dict[int, np.ndarray] = {}
+        self._cache: dict[int, tuple[np.ndarray, float]] = {}
+        self._twin_cache: dict[int, np.ndarray | None] = {}
 
     def __len__(self) -> int:
         return len(self.index)
@@ -178,8 +257,29 @@ class CosmosPool:
             i = self.index[k]
             row = self._cat[i]
             data = fits.getdata(self.root / str(row["GAL_FILENAME"]).strip(), int(row["GAL_HDU"]))
-            self._cache[k] = prepare_stamp(data, row["NOISE_MEAN"], row["NOISE_VARIANCE"], self.denoise_nsigma)
-        return self._cache[k]
+            self._cache[k] = prepare_stamp(data, row["NOISE_MEAN"], row["NOISE_VARIANCE"], self.denoise_nsigma,
+                                           return_level=True)
+        return self._cache[k][0]
+
+    def cut_level(self, k: int) -> float:
+        """Noise cut applied to galaxy k's stamp, in unit-total-flux units."""
+        self.stamp(k)
+        return self._cache[k][1]
+
+    def twin_stamp(self, k: int) -> np.ndarray:
+        """Galaxy k's smooth twin as a truncated image on the same grid (what `cosmos_twin` sources use), with its
+        Sersic radius chosen so that its TRUNCATED half-light radius equals the real stamp's. Raises ValueError if no
+        twin can be matched (the simulator then draws another galaxy in BOTH source modes, keeping them paired)."""
+        if k not in self._twin_cache:
+            st = self.stamp(k)
+            try:
+                self._twin_cache[k] = matched_twin_stamp(st, self.pixel_scale(k), self.twin(k)["n_sersic"],
+                                                         self.cut_level(k))
+            except ValueError:
+                self._twin_cache[k] = None
+        if self._twin_cache[k] is None:
+            raise ValueError(f"galaxy {k} has no matchable smooth twin")
+        return self._twin_cache[k]
 
     def twin(self, k: int) -> dict:
         """The smooth twin of galaxy k: size and ellipticity MEASURED on the prepared stamp (so they match the

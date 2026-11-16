@@ -140,9 +140,44 @@ def test_unknown_source_model_and_information_guard(tmp_path):
     with pytest.raises(ValueError):
         dl.SimSettings(source_model="hubble_deep_field")
     sims = _sims(tmp_path)
-    with pytest.raises(ValueError, match="R_sersic"):
-        I.image_information(sims["cosmos"], "cdm", dl.image_seed(1, 0, 1, 0))
-    assert I.image_information(sims["cosmos_twin"], "cdm", dl.image_seed(1, 0, 1, 0))["snr_oracle"] > 0
+    for m in ("cosmos", "cosmos_twin"):   # both are image sources: the Sersic nuisance set does not apply
+        with pytest.raises(ValueError, match="R_sersic"):
+            I.image_information(sims[m], "cdm", dl.image_seed(1, 0, 1, 0))
+        info = I.image_information(sims[m], "cdm", dl.image_seed(1, 0, 1, 0), nuisance=I.IMAGE_SOURCE_NUISANCE)
+        assert 0.0 <= info["snr_marginalised"] <= info["snr_oracle"]
+
+
+@sim_needed
+def test_twin_is_truncated_like_the_real_stamp(tmp_path):
+    _fake_sample(tmp_path)
+    pool = S.CosmosPool(tmp_path, buckets=list(range(10)), selection=S.Selection(hlr_min_arcsec=0.0, hlr_max_arcsec=10.0))
+    real, twin = pool.stamp(0), pool.twin_stamp(0)
+    assert twin.shape == real.shape and twin.sum() == pytest.approx(1.0)
+    level = pool.cut_level(0)
+    assert level > 0 and twin[twin > 0].min() >= level * 0.999       # same cut rule
+
+
+@sim_needed
+@pytest.mark.parametrize("n_sersic", [1.0, 4.0])
+def test_twin_of_a_truncated_sersic_reproduces_it(n_sersic):
+    """If the 'real' galaxy is itself a Sersic cut at a noise level, its truncated twin matches it (re-check N3)."""
+    from lenstronomy.LightModel.light_model import LightModel
+    import lenstronomy.Util.util as util
+
+    pix, n = 0.03, 81
+    x, y = util.make_grid(n, pix)
+    kw = {"amp": 1.0, "R_sersic": 0.3, "n_sersic": n_sersic, "e1": 0.1, "e2": 0.05, "center_x": 0.0, "center_y": 0.0}
+    img = LightModel(["SERSIC_ELLIPSE"]).surface_brightness(x, y, [kw]).reshape(n, n)
+    img = img / img.sum()
+    srt = np.sort(img.ravel())
+    raw_level = srt[np.searchsorted(np.cumsum(srt), 0.1)]   # cut keeping about 90% of the light (like a noise cut)
+    kept = np.where(img >= raw_level, img, 0.0)
+    real = kept / kept.sum()
+    level = raw_level / kept.sum()                     # the same cut in units of the final stamp (as prepare_stamp)
+    twin = S.matched_twin_stamp(real, pix, n_sersic, level)
+    r_real, r_twin = S.stamp_shape(real, pix)["R_sersic"], S.stamp_shape(twin, pix)["R_sersic"]
+    assert r_twin == pytest.approx(r_real, rel=0.01)
+    assert np.abs(real - twin).sum() < 0.1           # a Sersic's twin is (nearly) the Sersic itself
 
 
 @astropy_needed

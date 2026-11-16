@@ -19,3 +19,11 @@ def test_power_section_renders():
     text = "\n".join(R.render_power(Path("results/p4/power_v1.json"), doc))
     assert "| 1000 | 0.0175 / 0.0142 | beta_5_1: 0.0150, 0.0210 |" in text
     assert "disc_0.1_delta_0.02: 0.93 / 0.63" in text
+
+
+def test_superseded_files_are_labelled():
+    from pathlib import Path
+    out = R.labelled(lambda p, d: ["## title", "body"], Path("results/p3b/p3b_information_pyhalo_v2.json"), {})
+    assert out[0] == "## title" and "SUPERSEDED" in out[2]
+    clean = R.labelled(lambda p, d: ["## title", "body"], Path("results/p3b/other.json"), {})
+    assert clean == ["## title", "body"]

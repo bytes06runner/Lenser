@@ -50,6 +50,16 @@ DEFAULT_NUISANCE: tuple[tuple[str, int, str, float, str], ...] = (
     ("source", 0, "center_x", 1e-3, "abs"),
     ("source", 0, "center_y", 1e-3, "abs"),
 )
+# For image (INTERPOL) sources: real COSMOS galaxies and their truncated twins (D-046). A MINIMAL set: the source's
+# internal structure is held fixed (only brightness, position, rotation and size via the pixel scale may change),
+# so the resulting limit is optimistic (an upper bound); more flexible source models absorb more (adam2026, D-037).
+IMAGE_SOURCE_NUISANCE: tuple[tuple[str, int, str, float, str], ...] = DEFAULT_NUISANCE[:7] + (
+    ("source", 0, "amp", 1e-3, "rel"),
+    ("source", 0, "center_x", 1e-3, "abs"),
+    ("source", 0, "center_y", 1e-3, "abs"),
+    ("source", 0, "phi_G", 1e-3, "abs"),
+    ("source", 0, "scale", 1e-3, "rel"),
+)
 ABS_FLOOR = 1e-6
 
 

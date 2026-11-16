@@ -36,3 +36,25 @@ def test_outside_field_is_filled_and_bad_input_refused():
     assert out[0, 0] == -1.0 and out[20, 20] == 1.0
     with pytest.raises(ValueError):
         R.resample_to_grid(np.ones((3, 4)), 0.1, 10, 0.05)
+
+
+@pytest.mark.parametrize("source_scale", [0.101, 0.08, 0.13, 0.03])
+def test_fov_num_pix_leaves_no_fill_border(source_scale):
+    """Re-check N2: with the computed size, every output pixel is interpolated (no fill border)."""
+    n = R.fov_num_pix(150, 0.05, source_scale)
+    out = R.resample_to_grid(np.ones((n, n)), source_scale, 150, 0.05, fill=-1.0, conserve_flux=False)
+    assert (out > 0).all()
+
+
+def test_fov_num_pix_for_the_instrument_presets():
+    import importlib.util
+
+    if not all(importlib.util.find_spec(m) for m in ("lenstronomy", "astropy")):
+        pytest.skip("needs the sim extra")
+    from lenser.sim.deeplense_like import INSTRUMENTS, instrument_settings
+
+    for name in INSTRUMENTS:
+        s, _ = instrument_settings(name)
+        n = R.fov_num_pix(150, 0.05, s.pix_scale)
+        out = R.resample_to_grid(np.ones((n, n)), s.pix_scale, 150, 0.05, fill=-1.0, conserve_flux=False)
+        assert (out > 0).all(), name

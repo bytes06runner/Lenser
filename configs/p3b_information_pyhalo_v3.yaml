@@ -1,0 +1,35 @@
+# v3 (D-046): pyHalo host = SIS M200 implied by this image's Einstein radius (v2 wrongly used the recipe's 'main halo
+# mass', the mass inside the Einstein radius; v1 crashed, D-045). Information limit for a physically normalised CDM population (U4 + U3; claim C2's premise), on the SAME test
+# lenses as the P3 simulator test split (same base_seed, split_id: lens, source and exposure identical; the cdm
+# substructure is a pyHalo realization instead of the recipe's 25 point masses). Never edit after its committed run.
+# Registered as a pairing with p3_baselines_sim_v1/test. Descriptive (P3b); confirmatory use fixed in P4.
+# Runs as a Kaggle GPU-session job (kaggle/jobs/p3b_information_pyhalo); CPU-bound, 4 workers.
+name: p3b_information_pyhalo_v3
+preset: deeplensesim_model_I
+overrides: {}
+base_seed: 20261116
+split: test
+split_id: 2
+n_per_class: 5000
+classes: [cdm]
+pairs_with: p3_baselines_sim_v1/test
+variants:
+  pyhalo_cdm_mlow7: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0}
+nuisance:
+  - {block: lens, index: 0, param: theta_E, step: 0.001, kind: rel}
+  - {block: lens, index: 0, param: e1, step: 0.001, kind: abs}
+  - {block: lens, index: 0, param: e2, step: 0.001, kind: abs}
+  - {block: lens, index: 0, param: center_x, step: 0.001, kind: abs}
+  - {block: lens, index: 0, param: center_y, step: 0.001, kind: abs}
+  - {block: lens, index: 1, param: gamma1, step: 0.001, kind: abs}
+  - {block: lens, index: 1, param: gamma2, step: 0.001, kind: abs}
+  - {block: source, index: 0, param: amp, step: 0.001, kind: rel}
+  - {block: source, index: 0, param: R_sersic, step: 0.001, kind: rel}
+  - {block: source, index: 0, param: n_sersic, step: 0.001, kind: rel}
+  - {block: source, index: 0, param: e1, step: 0.001, kind: abs}
+  - {block: source, index: 0, param: e2, step: 0.001, kind: abs}
+  - {block: source, index: 0, param: center_x, step: 0.001, kind: abs}
+  - {block: source, index: 0, param: center_y, step: 0.001, kind: abs}
+rcond: 1.0e-8
+refit_max_nfev: 100
+workers: 4

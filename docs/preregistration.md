@@ -46,11 +46,17 @@ calibration; audit P3 M1).
 ## 4. Metrics (U9; estimators fixed here, computed by `lenser.metrics` / `lenser.uncertainty`)
 
 - **Primary (proper scores):** NLL and Brier score on every rung.
-- **Calibration:** class-wise ECE and top-label ECE with **15 equal-mass bins**, reported together with the noise
-  floor from `results/p4/power_v2.json` (per-class unit for class-wise ECE); a miscalibration is claimed only above that floor.
+- **Calibration:** top-label ECE with **15 equal-mass bins** (`lenser.uncertainty.ece`, binning="equal_mass"), with
+  its noise floor from `results/p4/power_v2.json`; and class-wise ECE as implemented in
+  `lenser.uncertainty.classwise_ece` (for each class, 15 EQUAL-WIDTH bins of that class's probability over all
+  images, averaged over classes). The class-wise estimator's noise floor is NOT yet simulated: an extension of
+  `scripts/p4_power.py` must compute it before the tag (re-check N5). A miscalibration is claimed only above the
+  relevant floor.
 - **Abstention:** risk-coverage curve, AUGRC (primary), AURC and selective accuracy at coverage 0.8 (secondary).
 - **Accuracy and macro AUC:** reported, not primary.
-- **Information limit:** per image oracle, linearised and refit-marginalised S/N (`lenser.information`,
+- **Information limit** (the refit S/N is an UPPER bound on the fully marginalised S/N within the stated smooth
+  model family: the refit starts at the true values and finds a local optimum; re-check N6):
+  per image oracle, linearised and refit-marginalised S/N (`lenser.information`,
   nuisance set = the 14 parameters of D-038 for Sérsic sources; for real-galaxy sources a separate nuisance set,
   OPEN §10.4).
 
@@ -112,7 +118,8 @@ are reported in a separate, labelled section and cannot support claims in the ab
    epoch budget chosen by a short validation-only comparison (30 vs 50 epochs) on the R0 training data before
    freezing; (c) model selection by validation NLL for all; 5 seeds each. GPU-hour estimate printed by `scripts/p4_gpu_estimate.py` (`results/p4/gpu_estimate_v1.json`, shown in
    `docs/generated/P3b_evidence.md`): close to one week of Kaggle GPU quota, so the run may need two weeks or a
-   smaller plan (fewer epochs for the pretrained models). Srijeet decides.
+   smaller plan (fewer epochs for the pretrained models). It covers final TRAINING only: data generation, the
+   30-vs-50-epoch validation comparison and all evaluation come on top (re-check N8). Srijeet decides.
 2. Exact severities for F1-F7 (proposal: chosen so that the median refit S/N spans from far above to below 3
    across each factor's severities, computed on a separate registered DESIGN split, never on test lenses:
    `configs/p4_design_severities_v1.yaml` and `_v2`; no model involved).
