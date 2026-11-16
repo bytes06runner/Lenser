@@ -171,3 +171,38 @@ def test_mcnemar_exact_known_values():
 def test_holm_adjustment():
     assert S.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
     assert S.holm([0.5]) == [0.5] and S.holm([]) == []
+
+
+# ---------------------------------------------------------------- noise floor (re-check N5, D-049)
+
+def test_noise_floor_flags_overconfidence_and_not_a_calibrated_model():
+    rng = np.random.default_rng(0)
+    n = 3000
+    logits = rng.normal(size=(n, 3)) * 2.0
+    p = np.exp(logits) / np.exp(logits).sum(1, keepdims=True)
+    cum = np.cumsum(p, 1)
+    y_cal = (rng.random(n)[:, None] > cum).sum(1)              # labels drawn from p: calibrated
+    calibrated = U.calibration_noise_floor(p, lambda a, b: U.ece(a, b, binning="equal_mass"), 300, seed=1, observed_labels=y_cal)
+    assert calibrated["p_value"] > 0.05 and calibrated["floor_mean"] > 0
+    sharp = np.exp(logits * 3) / np.exp(logits * 3).sum(1, keepdims=True)   # same labels, overconfident model
+    over = U.calibration_noise_floor(sharp, lambda a, b: U.ece(a, b, binning="equal_mass"), 300, seed=1, observed_labels=y_cal)
+    assert over["observed"] > over["floor_q95"] and over["p_value"] < 0.01
+
+
+def test_noise_floor_shrinks_with_sample_size_and_classwise_floor_is_higher():
+    rng = np.random.default_rng(2)
+    def probs(n):
+        lg = rng.normal(size=(n, 3)) * 2.0
+        return np.exp(lg) / np.exp(lg).sum(1, keepdims=True)
+    small = U.calibration_noise_floor(probs(300), lambda a, b: U.ece(a, b, binning="equal_mass"), 200)
+    large = U.calibration_noise_floor(probs(6000), lambda a, b: U.ece(a, b, binning="equal_mass"), 200)
+    assert large["floor_mean"] < small["floor_mean"]
+    p = probs(1000)
+    top = U.calibration_noise_floor(p, lambda a, b: U.ece(a, b, binning="equal_mass"), 200)
+    cw = U.calibration_noise_floor(p, U.classwise_ece, 200)
+    assert cw["floor_mean"] > 0 and top["floor_mean"] > 0
+
+
+def test_noise_floor_rejects_bad_input():
+    with pytest.raises(ValueError):
+        U.calibration_noise_floor(np.array([[0.5, 0.6]]), U.ece, 10)

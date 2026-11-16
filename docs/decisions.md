@@ -369,3 +369,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Fix:** `scripts/p3_information.py` now saves every block of images (`checkpoint_block`, default 250) as a stamped chunk (`lenser.checkpoint`) and resumes from finished chunks; the result is identical with or without interruption (tested). Default chunk folder `<out>.chunks` (gitignored).
 - **Where CPU-only work runs from now on:** on this Mac (Srijeet gave standing permission for Mac work on 2026-11-16), resumable, or on Kaggle CPU sessions only if Srijeet changes the D-029 rule. GPU sessions only for GPU work (training).
 - **Srijeet's explanation:** _to fill_
+
+### D-049 | 2026-11-16 | P4 prep | Calibration noise floor by consistency resampling (re-check N5); research note
+- **Research** (agent-assisted, sources resolved but not yet through the scripted search, so not citable yet): `docs/research/P4_research_U8_U11_N5.md` covers shortcut controls (U8), real-lens data for the label-free look (U11: SLACS/BELLS HST cutouts first, Euclid Q1 second) and calibration noise floors (N5).
+- **Implemented:** `lenser.uncertainty.calibration_noise_floor`: labels redrawn from the model's own probabilities (perfect calibration by construction), the production estimator recomputed each time; returns floor mean, 95th percentile and a Monte Carlo p-value. Works for top-label and class-wise ECE alike, per model and per rung. Tests: a calibrated model is not flagged, an overconfident one is; the floor shrinks with sample size.
+- **For the pre-registration:** claim miscalibration only above the floor's 95th percentile (with the Holm correction); below it means "not detected".
+- **Srijeet's explanation:** _to fill_

@@ -245,3 +245,31 @@ def summary(probs, labels, n_bins: int = 15) -> dict:
         "selective_accuracy_at_80": selective_accuracy(probs, labels, 0.8),
         "selective_accuracy_at_50": selective_accuracy(probs, labels, 0.5),
     }
+
+
+def calibration_noise_floor(probs, estimator, n_resamples: int = 2000, seed: int = 0, observed_labels=None) -> dict:
+    """Sampling noise floor of a calibration-error estimator by consistency resampling (re-check N5; D-049).
+
+    Labels are redrawn from the model's OWN predicted probabilities (so the model is perfectly calibrated by
+    construction) `n_resamples` times; `estimator(probs, labels)` is recomputed each time with the production code and
+    binning. Returns the floor's mean and 95th percentile, and, if `observed_labels` are given, the observed value and
+    the Monte Carlo p-value P(floor >= observed). A miscalibration is claimed only when the observed value exceeds the
+    floor's 95th percentile (after any multiplicity correction); a value below it means "not detected", not "calibrated".
+    """
+    p = np.asarray(probs, dtype=np.float64)
+    if p.ndim != 2 or not np.allclose(p.sum(axis=1), 1.0, atol=1e-6):
+        raise ValueError("probs must be an (n, K) array of probability rows")
+    rng = np.random.default_rng(seed)
+    cum = np.cumsum(p, axis=1)
+    cum[:, -1] = 1.0
+    vals = np.empty(n_resamples)
+    for b in range(n_resamples):
+        u = rng.random(len(p))[:, None]
+        labels = (u > cum).sum(axis=1)          # inverse-CDF draw of one label per image from its own probabilities
+        vals[b] = estimator(p, labels)
+    out = {"floor_mean": float(vals.mean()), "floor_q95": float(np.quantile(vals, 0.95)), "n_resamples": n_resamples}
+    if observed_labels is not None:
+        obs = float(estimator(p, np.asarray(observed_labels)))
+        out.update({"observed": obs, "excess_over_floor_mean": obs - out["floor_mean"],
+                    "p_value": float((1 + np.sum(vals >= obs)) / (1 + n_resamples))})
+    return out
