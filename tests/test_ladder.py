@@ -207,6 +207,10 @@ def test_disjointness_check_against_training_hashes(tiny, tmp_path):
     cfg = L.load_ladder(tiny, registry=_registry(TINY))
     out, res = tmp_path / "s", tmp_path / "r"
     script.generate(cfg, "R0", 2, out, res, allow_dirty=True)
+    with pytest.raises(Exception):                                          # only sealed sets are checked
+        script.disjoint(cfg, [], out, ["R0"])
+    _mark_clean(res / "tinyladder__R0.json")
+    script.seal(cfg, "R0", out, res)
     settings = L.rung(cfg, "R0").settings.to_dict()
     _, _, train_hashes = generate_sim_split(settings, TINY["base_seed"], 7, 3, workers=1)     # another split
     f = tmp_path / "train_hashes.json"
@@ -216,3 +220,22 @@ def test_disjointness_check_against_training_hashes(tiny, tmp_path):
     f.write_text(json.dumps({"hashes": train_hashes + same}))
     with pytest.raises(Exception):
         script.disjoint(cfg, [f], out, ["R0"])
+
+
+def test_training_hashes_match_the_training_data_path(tmp_path):
+    from lenser.data import generate_sim_split
+    from lenser.sim.deeplense_like import PRESETS, SimSettings
+
+    script = load_module("scripts/p4_training_hashes.py", "p4_training_hashes_t")
+    settings = SimSettings.from_dict(TINY["overrides"], base=PRESETS["deeplensesim_model_I"]).to_dict()
+    got = script.split_hashes(settings, 99, 3, 5, 2, workers=1)
+    _, _, ref = generate_sim_split(settings, 99, 3, 5, workers=1)
+    assert got == ref and len(got) == 15
+
+
+def test_command_line_seal_needs_a_committed_config(tmp_path):
+    script = load_module("scripts/p4_ladder.py", "p4_ladder_cli")
+    with pytest.raises(SystemExit):
+        script._require_committed(tmp_path / "not_in_git.yaml")
+    script._require_committed(REPO_ROOT / "configs" / "p4_ladder_v1.yaml") if not __import__("subprocess").run(
+        ["git", "-C", str(REPO_ROOT), "diff", "--quiet", "HEAD", "--", "configs/p4_ladder_v1.yaml"]).returncode else None

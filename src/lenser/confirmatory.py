@@ -40,6 +40,11 @@ from lenser.metrics import _check
 # ------------------------------------------------------------------ seeds and one-sided bootstrap
 
 
+class UndefinedStatistic(ValueError):
+    """The statistic cannot be computed on these data (e.g. no image is predicted as the class). Only this error may
+    turn a confirmatory test into "not supported"; any other error is a bug and must stop the run (QA of WP5)."""
+
+
 def derive_seed(*names) -> int:
     """A 63-bit seed from the names of what is being resampled (model, rung, test): different tests get unrelated
     streams, and the same test always gets the same stream."""
@@ -69,7 +74,7 @@ def _bootstrap(stat: Callable[[np.ndarray], float], groups: list[np.ndarray], n_
         values[b] = stat(rows(np.concatenate([g[rng.integers(0, len(g), len(g))] for g in groups])))
     finite = values[np.isfinite(values)]
     if len(finite) == 0:
-        raise ValueError("the statistic is undefined in every resample")
+        raise UndefinedStatistic("the statistic is undefined in every resample")
     alpha = (1.0 - level) / 2.0
     not_shown = int(np.sum(finite <= 0)) + (n_boot - len(finite))
     return {"estimate": estimate, "lo": float(np.quantile(finite, alpha)), "hi": float(np.quantile(finite, 1 - alpha)),
@@ -97,7 +102,7 @@ def confidence_gap(probs, labels, cls: int) -> float:
 
 def _finite_estimate(r: dict) -> dict:
     if not np.isfinite(r["estimate"]):
-        raise ValueError("the statistic is undefined on the full data (no image predicted as the class)")
+        raise UndefinedStatistic("the statistic is undefined on the full data (no image predicted as the class)")
     return r
 
 

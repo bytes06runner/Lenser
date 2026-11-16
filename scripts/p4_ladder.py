@@ -37,7 +37,7 @@ DEFAULT_OUT_ROOT = Path("data/sealed")
 DEFAULT_RESULTS = Path("results/p4/ladder")
 # the code a sealed block depends on: the package and this script (not unrelated configs or scripts; D-060)
 RENDER_CODE = ("src/lenser", "scripts/p4_ladder.py")
-STAMP_PACKAGES = ("numpy", "scipy", "astropy", "lenstronomy", "pyHalo", "colossus", "mcfit")
+STAMP_PACKAGES = ("numpy", "scipy", "astropy", "lenstronomy", "pyHalo", "colossus", "mcfit", "numba")
 
 
 # ------------------------------------------------------------------ stamps
@@ -50,8 +50,10 @@ def sealed_settings(cfg: dict, rung_name: str) -> dict:
 
     r = L.rung(cfg, rung_name)
     keys = ("name", "preset", "base_seed", "split", "split_id", "n_per_class", "block")
+    settings = dict(L.rung_record(r)["settings"])
+    settings.pop("cosmos_root", None)      # where the files are mounted is not part of the images; their hashes are
     return {**{k: cfg[k] for k in keys}, "overrides": cfg.get("overrides") or {}, "rung": rung_name,
-            "rung_overrides": r.overrides, "instrument": r.instrument, "settings": L.rung_record(r)["settings"]}
+            "rung_overrides": r.overrides, "instrument": r.instrument, "settings": settings}
 
 
 def _cosmos_files(cfg: dict, rung_name: str) -> dict:
@@ -245,20 +247,31 @@ def seal(cfg: dict, rung_name: str, out_root: Path, results_dir: Path) -> Path:
 # ------------------------------------------------------------------ leakage check
 
 
+def _train_hash_sets(f: Path) -> dict:
+    """Hash lists from a training-hash results file (scripts/p4_training_hashes.py: results.splits.<name>.hashes),
+    a plain JSON list, or {"hashes": [...]}."""
+    doc = json.loads(Path(f).read_text())
+    if isinstance(doc, dict) and "results" in doc:
+        return {f"{Path(f).name}:{k}": v["hashes"] for k, v in doc["results"]["splits"].items()}
+    return {f"train:{Path(f).name}": doc["hashes"] if isinstance(doc, dict) else doc}
+
+
 def disjoint(cfg: dict, train_hash_files: list[Path], out_root: Path, rungs: list[str]) -> dict:
-    """No sealed image equals a training or validation image (content hash). Training hash files are JSON lists of
-    sha256 strings (or {"hashes": [...]}) written by the training data generation."""
+    """No sealed image equals a training or validation image (content hash). Each sealed folder is verified against
+    its SEAL.json first, so the sidecar hashes are the sealed ones. Seed disjointness is guaranteed by the registry;
+    the final training data use Sersic sources only, so no COSMOS galaxy can be shared."""
     from lenser import ladder as L
     from lenser.hashing import assert_disjoint
+    from lenser.seal import verify_seal
     from lenser.sim.deeplense_like import CLASSES
 
     sets = {}
     for f in train_hash_files:
-        doc = json.loads(Path(f).read_text())
-        sets[f"train:{Path(f).name}"] = doc["hashes"] if isinstance(doc, dict) else doc
+        sets.update(_train_hash_sets(Path(f)))
     sealed = []
     for r in rungs:
         d = out_root / L.set_name(cfg, r)
+        verify_seal(d)
         for c, start, _ in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES)):
             sealed += json.loads(_block_paths(d, CLASSES[c], start)[1].read_text())["hashes"]
     sets["sealed"] = sealed
@@ -347,6 +360,16 @@ def estimate(cfg: dict, rungs: list[str]) -> dict:
                     "by the cores used; classes a rung does not change reuse R0's information values"}
 
 
+def _require_committed(path: Path) -> None:
+    """Sealing from the command line uses only a tracked, unmodified ladder config (QA of WP5)."""
+    import subprocess
+
+    tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(path)], capture_output=True).returncode == 0
+    clean = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", str(path)]).returncode == 0
+    if not (tracked and clean):
+        raise SystemExit(f"{path} must be committed and unmodified before sealing")
+
+
 # ------------------------------------------------------------------ main
 
 
@@ -376,6 +399,7 @@ def main(argv: list[str] | None = None) -> int:
     dj.add_argument("--train-hashes", nargs="+", required=True)
     dj.add_argument("--out-root", default=str(DEFAULT_OUT_ROOT))
     dj.add_argument("--rungs", nargs="*", default=None)
+    dj.add_argument("--out", required=True, help="results file of the check")
     args = ap.parse_args(argv)
     cfg = L.load_ladder(args.config)
     if args.cmd == "estimate":
@@ -397,10 +421,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"p4_ladder: wrote {generate(cfg, r, args.workers, Path(args.out_root), Path(args.results_dir), args.allow_dirty)}")
         return 0
     if args.cmd == "seal":
+        _require_committed(Path(args.config))
         for r in args.rung:
             print(f"p4_ladder: sealed {seal(cfg, r, Path(args.out_root), Path(args.results_dir))}")
         return 0
-    res = disjoint(cfg, [Path(f) for f in args.train_hashes], Path(args.out_root), args.rungs or list(cfg["rungs"]))
+    from lenser import provenance
+    from lenser.results_io import write_results
+
+    if Path(args.out).exists():
+        raise SystemExit(f"{args.out} exists; results files are never overwritten")
+    rungs = args.rungs or list(cfg["rungs"])
+    res = disjoint(cfg, [Path(f) for f in args.train_hashes], Path(args.out_root), rungs)
+    prov = provenance.collect(seed=int(cfg["base_seed"]), config={"ladder": args.config, "rungs": rungs,
+                              "train_hashes": args.train_hashes}, dataset_version=cfg["name"], entry_point=__file__)
+    write_results(args.out, results={**res, "rungs": rungs, "train_hash_files": args.train_hashes}, provenance=prov)
     print(f"p4_ladder: disjoint OK {res}")
     return 0
 

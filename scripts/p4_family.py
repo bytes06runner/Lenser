@@ -23,7 +23,12 @@ import yaml
 def check(family: dict, repo: Path) -> dict:
     from lenser import evaluate as E
 
-    tests = E.expand_family(family)
+    tests = E.expand_family(family)         # also checks each kind's fields, class and measure names
+    units = family["model_units"]
+    if len(units) != 3 or len(set(units)) != 3:
+        raise SystemExit("the pre-registration has three model types (§2)")
+    if not 0 < float(family["robustness"]["share_of_seeds"]) <= 1:
+        raise SystemExit("robustness.share_of_seeds must be in (0, 1]")
     m, alpha, B = len(tests), float(family["alpha"]), int(family["bootstrap_resamples"])
     ladder = yaml.safe_load((repo / family["ladder"]).read_text())
     missing = sorted(E.family_rungs(family) - set(ladder["rungs"]))

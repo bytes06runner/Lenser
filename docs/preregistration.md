@@ -138,7 +138,9 @@ hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis).
   (paired bootstrap): models stay confident when they say "cdm" on images that carry no marginalised signal.
   *Against:* not larger.
 - **P-5 (3 tests):** after temperature scaling fitted on R0 validation, the gap on vortex predictions on F3-large
-  is still positive (bootstrap). *Against:* not positive.
+  is still positive (bootstrap). The ensemble is scaled AFTER pooling: one temperature fitted on the ensemble's R0
+  validation log-probabilities (§8 item 2); each member, for the robustness rule, with its own temperature.
+  *Against:* not positive.
 
 **Family: 16 tests, Holm at 0.05.** The list lives in a machine-readable file (`configs/prereg_family_v1.yaml`,
 WP5); a script prints the count and the Holm levels from it before the tag.
@@ -159,8 +161,10 @@ the lensing-blind floor and worst-group results (§7); per-seed results.
   no image predicted as the class) counts as not showing the effect, and the number of such resamples is reported.
   A test whose statistic is undefined on the data as a whole counts as NOT supported (p = 1), with the reason
   reported (`lenser.evaluate.run_family`).
-- Seeds: every result is given for the ensemble and for each seed. A confirmatory result is called **robust**
-  only if it holds for the ensemble AND has the same sign in at least 4 of the 5 seeds.
+- Seeds: every result is given for the ensemble and for each seed. A supported model hypothesis is called
+  **robust** only if, in addition, its point estimate has the hypothesised direction for at least 80% of the
+  ensemble members (4 of 5; 3 of 3 if the allowed 3-seed cut of §2 is used). For P-1 the direction means both parts:
+  accuracy lower AND gap larger. C2 involves no model and is not subject to the rule (`lenser.evaluate.run_family`).
 - Random seeds of all resampling are derived from the names of the model, rung and test (hash), not typed.
 
 ## 7. Shortcut controls (U8)
@@ -195,13 +199,19 @@ terms have passed the scripted checks. Not part of any family; the paper may not
 ## 10. Seals, tags, order of events
 
 1. Work packages WP1-WP5 of `docs/P4_build_plan.md` (code, tests, cost estimate, design run for F6).
-2. Generate every sealed test set from registered seeds (`scripts/p4_ladder.py generate`; Kaggle CPU sessions, which
+2. Record the content hashes of the final training and validation images (`scripts/p4_training_hashes.py`,
+   `configs/p4_final_data_v1.yaml`; the images follow from their registered seeds, so they can be hashed now; the
+   training job later re-renders them and must reproduce the same digests).
+3. Generate every sealed test set from registered seeds (`scripts/p4_ladder.py generate`; Kaggle CPU sessions, which
    Srijeet allowed on 2026-11-16, or the Mac, resumable), seal it (`seal` refuses incomplete, mixed, edited or
-   dirty sets), check it against the training hashes (`disjoint`), commit every `SEAL.json`.
-3. Remove this banner; Srijeet's explicit yes; tag `prereg-v1`; push the tag.
-4. Train the final models (§2) on Kaggle GPU, write `models/FROZEN_MANIFEST.json`, commit; tag
-   `models-frozen-v1` on a later commit; push.
-5. Only then evaluate, through `lenser.seal.open_sealed_set` and `frozen_model_path`.
+   dirty sets, and a config that is not committed), check it against the training hashes (`disjoint`, which first
+   verifies every seal and writes a results file), commit every `SEAL.json`.
+4. Remove this banner; Srijeet's explicit yes; tag `prereg-v1`; push the tag.
+5. Train the final models (§2) on Kaggle GPU (re-rendered training data must match the digests of step 2), write
+   `models/FROZEN_MANIFEST.json`, commit; tag `models-frozen-v1` on a later commit; push.
+6. Only then evaluate: open every rung through `lenser.seal.open_sealed_set`, read it with
+   `lenser.evaluate.load_sealed_rung`, load models only through `frozen_model_path`, compute the family with
+   `lenser.evaluate.run_family` (inputs validated first; only a genuinely undefined statistic counts as p = 1).
 
 ## 11. What counts as post hoc
 

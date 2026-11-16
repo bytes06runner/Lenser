@@ -1,0 +1,13 @@
+# Final-model training data (pre-registration §2: sizes as in configs/p3_baselines_sim_v1.yaml), registered splits of
+# base seed 20261201 (D-059). scripts/p4_training_hashes.py renders them ONCE before the prereg-v1 tag only to record
+# their content hashes (for the leakage check against the sealed ladder, scripts/p4_ladder.py disjoint); the training
+# job renders the same images again and must reproduce the same digests (D-061). Never edit after its hashes are used.
+name: p4_final_v1
+preset: deeplensesim_model_I
+overrides: {}
+base_seed: 20261201
+splits:
+  train: {split_id: 0, n_per_class: 30000}
+  val: {split_id: 1, n_per_class: 3000}
+block: 1000
+workers: 2

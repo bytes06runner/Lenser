@@ -9,6 +9,9 @@ bootstrap_resamples: 10000
 ladder: configs/p4_ladder_v1.yaml
 # the unit for model hypotheses: the 5-seed deep ensemble of each architecture (pre-registration §2, §5)
 model_units: [resnet18_scratch, resnet18_pt, vit_tiny]
+# pre-registration §6: a supported model hypothesis is ROBUST only if its effect has the hypothesised direction in at
+# least this share of the ensemble members (4 of 5 seeds; 3 of 3 if the allowed 3-seed cut is used)
+robustness: {share_of_seeds: 0.8}
 tests:
   - id: C2
     kind: share_below          # more than half of cdm images on F5-fiducial have refit S/N below 3 (no model)

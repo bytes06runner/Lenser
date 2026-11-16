@@ -19,15 +19,26 @@ halo_needed = pytest.mark.skipif(
 
 GRID = {"num_pix": 40, "pix_scale": 0.15, "n_sub": 5, "vortex_n": 10}
 LADDER = {"name": "dry", "preset": "deeplensesim_model_I", "overrides": GRID, "base_seed": 77, "split": "test",
-          "split_id": 4, "n_per_class": 6, "block": 3,
+          "split_id": 4, "n_per_class": 24, "block": 12,
           "timing": {"split": "design", "split_id": 5, "n_per_class": 1, "information_n": 1},
-          "information": {"all_images": ["R0"], "first_n_per_class": 6, "nuisance_image_source": [],
+          "information": {"all_images": ["R0"], "first_n_per_class": 24, "nuisance_image_source": [],
                           "los_samples": 16, "refit_max_nfev": 3},
           "budget": {"generation_cpu_hours": 1, "information_cpu_hours": 1, "disk_gb": 1},
           "rungs": {"R0": {}, "F2_noise_x2": {"background_rms": 0.05},
                     "F3_lens_large": {"main_halo_log10_mass_sigma": 0.2, "lens_e_sigma": 0.2, "shear_sigma": 0.08},
                     "F5_pyhalo_0.025": {"substructure_model": "pyhalo_cdm", "pyhalo_log_mlow": 9.0}}}
 SPEC = {"total_flux": {}, "peak_flux": {}, "ring_radius": {}, "light_ellipticity": {}, "radial_profile": {"bins": 6}}
+
+
+def features(X):
+    """Throw-away model features: the scalar statistics plus 8 x 8 block means of the image (enough for a toy model to
+    react to substructure, so every test of the family is defined in the dry run)."""
+    from lenser import confirmatory as C
+
+    X = np.asarray(X, dtype=np.float64)
+    k = X.shape[1] // 8
+    blocks = X[:, : 8 * k, : 8 * k].reshape(len(X), 8, k, 8, k).mean(axis=(2, 4)).reshape(len(X), -1)
+    return np.column_stack([C.image_statistics(X, SPEC), blocks])
 
 
 @halo_needed
@@ -67,16 +78,16 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
     assert "data/sealed/dry__R0/SEAL.json" in git(repo, "ls-files").split()
 
     # 2. throw-away models (the lensing-blind floor), 2 seeds per model unit; temperature from validation
-    settings = SimSettings.from_dict(GRID, base=None).to_dict() if False else \
-        L.rung(LADDER, "R0").settings.to_dict()
-    Xtr, ytr, _ = generate_sim_split(settings, 77, 0, 20, workers=1)
-    Xva, yva, _ = generate_sim_split(settings, 77, 1, 10, workers=1)
-    Ftr = C.image_statistics(Xtr.astype(np.float64), SPEC)
-    Fva = C.image_statistics(Xva.astype(np.float64), SPEC)
+    settings = L.rung(LADDER, "R0").settings.to_dict()
+    Xtr, ytr, _ = generate_sim_split(settings, 77, 0, 60, workers=1)
+    Xva, yva, _ = generate_sim_split(settings, 77, 1, 20, workers=1)
+    Ftr = features(Xtr)
+    Fva = features(Xva)
     (repo / "models").mkdir()
     manifest = {}
+    member_seeds = {u: (10 * k, 10 * k + 1) for k, u in enumerate(family["model_units"])}   # distinct per unit
     for unit in family["model_units"]:
-        for seed in (0, 1):
+        for seed in member_seeds[unit]:
             idx = np.random.default_rng(seed).choice(len(ytr), len(ytr), replace=True)
             m = C.fit_logistic(Ftr[idx], ytr[idx], l2=0.1, n_classes=3)
             path = repo / "models" / f"{unit}_seed{seed}.npz"
@@ -84,26 +95,26 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
             manifest[f"models/{path.name}"] = file_sha256(path)
     temps = {}
     for unit in family["model_units"]:
-        pv = np.mean([C.predict_logistic(dict(np.load(repo / "models" / f"{unit}_seed{s}.npz")), Fva) for s in (0, 1)],
-                     axis=0)
+        pv = np.mean([C.predict_logistic(dict(np.load(repo / "models" / f"{unit}_seed{s}.npz")), Fva)
+                      for s in member_seeds[unit]], axis=0)
         temps[unit] = fit_temperature(np.log(np.clip(pv, 1e-12, 1)), yva)
     (repo / "models" / "FROZEN_MANIFEST.json").write_text(json.dumps({"models": manifest}))
     commit_all(repo, "freeze")
     git(repo, "tag", "models-frozen-v1")
 
     # 3. evaluation, only through the gatekeeper
-    probs, probs_ts, info, labels = {}, {}, {}, None
+    probs, probs_ts, info, index = {}, {}, {}, {}
     for r in LADDER["rungs"]:
         d = repo / "data" / "sealed" / L.set_name(LADDER, r)
         opened = open_sealed_set(d, repo_root=repo)
-        X = np.concatenate([np.load(d / f"images_{lab}_{s:06d}.npy") for lab in CLASSES for s in (0, 3)])
-        y = np.repeat(np.arange(3), 6)
-        labels = y if labels is None else labels
-        assert np.array_equal(labels, y)
-        F = C.image_statistics(X.astype(np.float64), SPEC)
+        rung_data = E.load_sealed_rung(d, LADDER)                    # canonical order; labels and lens ids from files
+        X, y = rung_data["images"], rung_data["labels"]
+        index[r] = {"labels": y, "lens": rung_data["lens"]}
+        F = features(X)
         for unit in family["model_units"]:
             ens = np.mean([C.predict_logistic(dict(np.load(frozen_model_path(f"models/{unit}_seed{s}.npz", opened,
-                                                                               repo))), F) for s in (0, 1)], axis=0)
+                                                                               repo))), F)
+                           for s in member_seeds[unit]], axis=0)
             probs[(unit, r)] = ens
             probs_ts[(unit, r)] = softmax(np.log(np.clip(ens, 1e-12, 1)) / temps[unit])
         # information limit for cdm and axion rows (no_sub rows stay NaN)
@@ -111,16 +122,20 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
         for meas in ("snr_oracle", "snr_refit"):
             info[(r, meas)] = np.full(len(y), np.nan)
         for row in np.flatnonzero(y > 0):
-            out = I.batch_one((CLASSES[y[row]], int(row % 6)))
+            out = I.batch_one((CLASSES[y[row]], int(rung_data["lens"][row] % 10**9)))
             for meas in ("snr_oracle", "snr_refit"):
                 info[(r, meas)][row] = out[meas]
 
     # 4. the whole family, Holm-adjusted
-    res = E.run_family(family, probs, probs_ts, labels, info, n_boot=200)
+    assert all(np.array_equal(index[r]["lens"], index["R0"]["lens"]) for r in index)   # same lenses, same rows
+    res = E.run_family(family, probs, probs_ts, index, info, n_boot=200)
     json.dumps(res, allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     assert res["n_tests"] == 16 and len(res["tests"]) == 16
     for t in res["tests"]:
         assert 0 < t["p_value"] <= 1 and t["p_holm"] >= t["p_value"] - 1e-12
+        assert "undefined" not in t, t                              # every test really ran
+    # the three model units are different models
+    assert not np.allclose(probs[(family["model_units"][0], "R0")], probs[(family["model_units"][1], "R0")])
     assert {t["hypothesis"] for t in res["tests"]} == {"C2", "P-1", "P-2", "P-3", "P-4", "P-5"}
 
     # 5. tampering after the tags is still refused

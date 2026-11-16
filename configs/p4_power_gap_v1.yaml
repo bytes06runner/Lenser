@@ -1,13 +1,16 @@
-# Power of the confidence-gap tests (P-1 gap part, P-4) at the pre-registered sample size (D-060).
-# Simulated predictions: R0 probabilities are calibrated (labels drawn from them) at a given logit scale (higher =
-# more accurate and confident); the shifted rung is the SAME images with probabilities sharpened by a factor chosen by
-# bisection to raise the gap on the tested class's predictions by delta. Power at the smallest Holm level of the
-# 16-test family from the bootstrap standard error (normal approximation, one-sided). No model and no sealed data.
+# Power of the gap tests (P-1 gap part and accuracy part, P-4) at the pre-registered sample size (D-061, replacing a
+# first construction that only sharpened probabilities and so understated the noise about 100-fold; never committed).
+# R0: calibrated probabilities (labels drawn from them) at a logit scale. Shifted rung, SAME images: a fraction
+# `flip_rate` of true tested-class images is now predicted as another class (accuracy falls) and the same fraction of
+# other images is predicted as the tested class with probability `confidence` (the gap on tested-class predictions
+# grows). The ACHIEVED gap increase and the bootstrap standard error are measured; power at the smallest Holm level
+# of the 16-test family by the normal approximation; the McNemar part exactly. No model and no sealed data.
 name: p4_power_gap_v1
 seed_names: [p4_power_gap_v1]
 n_per_class: [1000, 2500]
 logit_scales: [1.5, 3.0]
-deltas: [0.005, 0.01, 0.02, 0.03]
+flip_rates: [0.01, 0.02, 0.05, 0.1]
+confidence: 0.9
 tested_class: 2
 alpha: 0.05
 family_size: 16
