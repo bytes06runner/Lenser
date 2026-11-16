@@ -144,7 +144,8 @@ def render_information(path: Path, doc: dict) -> list[str]:
               "| Class | measure | S/N quantiles | share below 1 / 3 / 5 |", "|---|---|---|---|"]
         for cls, c in v["classes"].items():
             # snr_prior (prior-aware limit, D-052) appears only in files made with `prior_aware: true`
-            for meas in [m for m in ("snr_oracle", "snr_linear", "snr_refit", "snr_prior") if m in c["summary"]]:
+            for meas in [m for m in ("snr_oracle", "snr_linear", "snr_refit", "snr_prior", "snr_prior_los",
+                                     "snr_prior_los_infl", "snr_prior_los_cf") if m in c["summary"]]:
                 sm = c["summary"][meas]
                 sb = " / ".join(format(sm["share_below"][k], ".4f") for k in sorted(sm["share_below"], key=float))
                 L.append(f"| {cls} | {meas} | {_q(sm['quantiles'])} | {sb} |")
@@ -154,6 +155,20 @@ def render_information(path: Path, doc: dict) -> list[str]:
             L.append(f"| {cls} | {_q(c['fraction_absorbed_linear_quantiles'], '.3f')} | "
                      f"{_q(c['refit_over_linear_quantiles'], '.3f')} | {c['condition_number_max']:.3g} | "
                      f"{c['refit_status_counts']} |")
+        for cls, c in v["classes"].items():
+            if "los_convergence" in c:
+                lc = c["los_convergence"]
+                L.append(f"Line of sight unknown, {cls}: {v.get('los_samples')} samples per image; D-056 check "
+                         f"(median |change| from {lc.get('m_half')} to {lc.get('m')} samples) "
+                         f"{lc.get('median_rel_change', float('nan')):.3f} against {lc.get('tolerance')}: "
+                         f"{'converged' if lc.get('converged') else 'NOT converged, reported as optimistic'}; "
+                         f"excess kurtosis along the signal, quantiles {_q(c['los_kurtosis_quantiles'], '.2f')}.")
+            if c.get("los_convergence_corrected", {}).get("checked"):
+                k = c["los_convergence_corrected"]
+                L.append(f"Corrected estimate (D-057), {cls}: t* finite for {k['share_t_star_finite']:.2f} of images; "
+                         f"signed median change {k['signed_median_rel_change']:.3f}; cross-fit <= inflated <= plug-in "
+                         f"for {k['share_ordered_cf_infl_plugin']:.2f}: "
+                         f"{'converged' if k['converged'] else 'NOT converged'}.")
         L.append("")
     return L
 

@@ -6,6 +6,8 @@ Inputs (each optional; a section appears when its committed file exists):
   results/p3b/cosmos_inventory_v{2,1}.json    scripts/p3b_cosmos_inventory.py (newest shown)
   results/p3b/p3b_information_pyhalo_v{3,2}.json  scripts/p3_information.py (pyHalo CDM population; newest shown)
   results/p4/p4_design_severities_v{3,4,5}.json scripts/p3_information.py (candidate ladder severities; all shown)
+  results/p4/p4_design_los_v1.json, p4_design_r4_v1.json  scripts/p3_information.py (line of sight, R4; D-055)
+  results/p3b/crosscheck_pyhalo_v3_mac_kaggle_v1.json  scripts/p3b_crosscheck.py (reproducibility)
 Every candidate file must have an entry in STATUS (current, superseded, or partly superseded by variant).
   results/p4/power_v1.json, power_v2.json     scripts/p4_power.py (v2 replaces v1 on the page)
 Output: docs/generated/P3b_evidence.md (do not edit by hand)
@@ -27,7 +29,8 @@ LICENCES = Path("results/p3b/source_licences_v1.json")
 COSMOS_CANDIDATES = [Path("results/p3b/cosmos_inventory_v2.json"), Path("results/p3b/cosmos_inventory_v1.json")]
 PYHALO_CANDIDATES = [Path("results/p3b/p3b_information_pyhalo_v3.json"), Path("results/p3b/p3b_information_pyhalo_v2.json")]
 # Every existing design file is shown (v3 holds R0/F1/F2/F3, v4 the corrected F5), oldest first, with labels.
-DESIGN_CANDIDATES = [Path("results/p4/p4_design_severities_v5.json"), Path("results/p4/p4_design_severities_v4.json"), Path("results/p4/p4_design_severities_v3.json")]
+DESIGN_CANDIDATES = [Path("results/p4/p4_design_r4_v1.json"), Path("results/p4/p4_design_los_v1.json"),
+                     Path("results/p4/p4_design_severities_v5.json"), Path("results/p4/p4_design_severities_v4.json"), Path("results/p4/p4_design_severities_v3.json")]
 # Status of EVERY candidate file (QA F16: fail closed). None = current. Otherwise (label, variants): variants is None
 # when the whole file is superseded, or a tuple of variant-name prefixes whose sections are superseded (QA F14).
 STATUS: dict[str, tuple[str, tuple[str, ...] | None] | None] = {
@@ -37,12 +40,15 @@ STATUS: dict[str, tuple[str, tuple[str, ...] | None] | None] = {
     "results/p3b/p3b_information_pyhalo_v2.json": (
         "SUPERSEDED (D-046): pyHalo host mass set to the lens's point-mass 'main halo mass' instead of its M200; do not use.",
         None),
+    "results/p4/p4_design_r4_v1.json": None,
+    "results/p4/p4_design_los_v1.json": None,
     "results/p4/p4_design_severities_v5.json": None,
     "results/p4/p4_design_severities_v4.json": None,
     "results/p4/p4_design_severities_v3.json": (
         "PARTLY SUPERSEDED (D-046): the F5_* (pyHalo) variants used the wrong host mass; R0, F1, F2 and F3 are valid.",
         ("F5_",)),
 }
+CROSSCHECK = Path("results/p3b/crosscheck_pyhalo_v3_mac_kaggle_v1.json")
 POWER = Path("results/p4/power_v1.json")
 POWER_V2 = Path("results/p4/power_v2.json")
 GPU = Path("results/p4/gpu_estimate_v1.json")
@@ -117,6 +123,28 @@ def render_gpu(path: Path, doc: dict) -> list[str]:
     return L
 
 
+def render_crosscheck(path: Path, doc: dict) -> list[str]:
+    r = doc["results"]
+    L = ["## Reproducibility: the same pyHalo information run on two machines", "",
+         f"Source: `{path.as_posix()}` (scripts/p3b_crosscheck.py). Same config and images, different machines and "
+         "software versions. pyHalo results reproduce to a small relative tolerance, not bit for bit (D-056).", "",
+         "| Run | file | commit | Python | numpy | scipy | astropy |", "|---|---|---|---|---|---|---|"]
+    for tag in ("run_a", "run_b"):
+        x = r[tag]
+        L.append(f"| {tag[-1].upper()} | `{x['path']}` | `{x['git_commit'][:10]}` | {x['python']} | "
+                 f"{x['packages'].get('numpy')} | {x['packages'].get('scipy')} | {x['packages'].get('astropy')} |")
+    L += ["", "| Variant | class | measure | images | identical | max relative difference | median relative difference |",
+          "|---|---|---|---|---|---|---|"]
+    for vname, v in r["comparison"].items():
+        for cls, c in v.items():
+            for key in ("snr_oracle", "snr_linear", "snr_refit"):
+                if key in c:
+                    m = c[key]
+                    L.append(f"| {vname} | {cls} | {key} | {m['n']} | {m['n_identical']} | {m['max_rel_diff']:.2e} | "
+                             f"{m['median_rel_diff']:.2e} |")
+    return L + [""]
+
+
 def first_existing(root: Path, candidates: list[Path]) -> Path | None:
     for c in candidates:
         if (root / c).exists():
@@ -156,6 +184,7 @@ def render(root: Path) -> str:
     sections = ((LICENCES, render_licences), (first_existing(root, COSMOS_CANDIDATES), render_cosmos),
                 (first_existing(root, PYHALO_CANDIDATES), p3.render_information),
                 *[(d, p3.render_information) for d in reversed(DESIGN_CANDIDATES) if (root / d).exists()],
+                (CROSSCHECK, render_crosscheck),
                 (POWER_V2 if (root / POWER_V2).exists() else POWER, render_power), (GPU, render_gpu))
     for path, fn in sections:
         if path is not None and (root / path).exists():
