@@ -13,7 +13,7 @@ split_id: 4
 n_per_class: 2500
 block: 250
 # a separate registered design split used ONLY to time the rungs for the cost estimate (never the sealed lenses)
-timing: {split: design, split_id: 5, n_per_class: 3}
+timing: {split: design, split_id: 5, n_per_class: 3, information_n: 3}
 # information limit on the sealed sets (pre-registration §4): which images, which nuisance set
 information:
   all_images: [R0, F3_lens_small, F3_lens_medium, F3_lens_large, F5_pyhalo_0.025, F5_pyhalo_0.05, F5_pyhalo_0.1]
@@ -21,9 +21,10 @@ information:
   nuisance_image_source: [F4_cosmos_twin, F4_cosmos, R4a, R4b]
   los_samples: 64
   refit_max_nfev: 100
-# stop-and-report thresholds for the projected cost (D-052 build plan, WP3); a projection above them is reported,
-# never silently shrunk
-budget: {generation_cpu_hours: 200, information_cpu_hours: 600, disk_gb: 40}
+# stop-and-report thresholds for the projected cost (D-060): about ten 12-hour Kaggle CPU sessions (4 cores) for the
+# information limit and four for generation, and what a Kaggle dataset can hold comfortably. A projection above them
+# is reported (rule 8), never silently shrunk.
+budget: {generation_cpu_hours: 200, information_cpu_hours: 480, disk_gb: 40}
 rungs:
   R0: {}
   F1_psf_0.2: {psf_fwhm: 0.2}

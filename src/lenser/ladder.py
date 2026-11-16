@@ -7,9 +7,10 @@ simulator's per-ingredient random streams keep everything else identical.
 
 What is stored is what a model sees: the noisy image on the R0 grid (instrument rungs are rendered on the
 instrument's grid over the R0 field of view and resampled, lenser.sim.resample), min-max scaled per image (as in
-lenser.data), float16. Per image the store also keeps the content hash of the noisy image before scaling (for the
-disjointness check against training data, lenser.hashing) and the image's scalar parameters (for the information
-limit, worst-group and paired analyses).
+lenser.data), float16. Per image the store also keeps the content hash of the noisy image before scaling, on the R0
+grid (for instrument rungs: AFTER resampling) - the same definition lenser.data.generate_sim_split uses for training
+images on the R0 grid, so an exact duplicate would be caught by lenser.hashing; the real guarantee of disjointness is
+the registry (distinct seeds) - and the image's scalar parameters (information limit, worst-group, paired analyses).
 
 Each rung is its own sealed set: data/sealed/<ladder>__<rung>/ with images_<class>_<start>.npy, a block sidecar
 block_<class>_<start>.json (hashes, parameters, stamp) and SEAL.json (lenser.seal).

@@ -36,7 +36,9 @@ limit, `lenser.information`) or something else? Do common fixes restore honest c
 Every rung re-renders the **same sealed R0 test lenses** (same seeds, registered test pairings; per-ingredient
 random streams keep everything except the named factor identical), so per-image paired comparisons with R0 are
 possible. Grid fixed at R0's (150 × 150 pixels of 0.05″). Classes whose images a factor does not change are
-re-used from the paired set, not re-drawn.
+re-rendered from the same seeds and are therefore bit-identical to R0's (tested; D-059); their information-limit
+values are taken from R0. The ladder is `configs/p4_ladder_v1.yaml` (21 rungs, generated and sealed by
+`scripts/p4_ladder.py`; each rung its own sealed set).
 
 | Factor | Setting varied | Severities (fixed) | Chosen from |
 |---|---|---|---|
@@ -51,8 +53,11 @@ re-used from the paired set, not re-drawn.
 | R4b realistic everything | R4a + F5 fiducial + F6 at 1 | 1 | the case an astronomer would call realistic |
 
 **F6 applies to all three classes** (interlopers lie along every line of sight, whatever the lens contains).
-If pyHalo cannot render line-of-sight haloes without subhaloes for the no-substructure and vortex classes,
-F6 falls back to the cdm class only and the limitation is stated in the paper; the choice is recorded before sealing.
+pyHalo renders line-of-sight haloes without subhaloes for every class from their own random stream (D-055), so the
+cdm-only fallback is not needed. Before the F6 rungs are sealed, the corrected line-of-sight estimator must pass its
+convergence rule on the design run `p4_design_los_v2_*` (D-057, D-058); if it does not, the information limit on F6
+and R4b uses a larger M (information settings are not part of the sealed settings, D-060) and is reported as
+optimistic where the rule still fails.
 
 **Test size:** 2,500 images per class per rung (`results/p4/power_v2.json`: per-class precision for class-level
 hypotheses, pooled power for accuracy differences under Holm).
@@ -94,10 +99,13 @@ hypotheses, pooled power for accuracy differences under Holm).
   **Line of sight (F6, R4b):** measures 1-3 and `snr_prior` hold the image's own line-of-sight haloes fixed (known).
   `snr_prior_los` treats them as unknown clutter: their image covariance is estimated from M other line-of-sight
   realizations of the same lens and added to the noise, S/N² = sᵀ(N + JΣJᵀ + C_LOS)⁻¹s (D-055, D-056). It is the
-  yardstick on rungs with a line of sight. Convergence rule, fixed before any run: nested M = 16, 32, 64 from the
-  same draws; converged if the median relative change between 32 and 64 is below 0.05; otherwise the value at 64 is
-  reported as optimistic (an upper bound) and the sealed-set runs use a larger M. The excess kurtosis of the clutter
-  along the signal direction is reported (0 = Gaussian).
+  yardstick on rungs with a line of sight. Estimator (D-057, D-058): the sample covariance of M = 64 renders is
+  inflated by the random-matrix factor t* (headline value), bracketed by a 4-fold cross-fit (conservative) and the
+  plain plug-in (optimistic); images where t* has no finite value are flagged, not reported. Convergence rule
+  (D-058, fixed before the design re-run): t* finite for at least 95% of images, signed median change of the
+  inflated value from M/2 to M below 0.02 in size, and class medians ordered cross-fit ≤ inflated ≤ plug-in;
+  otherwise the value is reported as optimistic and a larger M is used. The excess kurtosis of the clutter along
+  the signal direction is reported (0 = Gaussian).
   **Instrument rungs (F7, R4):** the limit is computed on the instrument's own pixel grid before resampling to the
   R0 grid; resampling cannot add information, so this is an upper bound on the information in the images the
   classifiers see.
@@ -149,6 +157,8 @@ the lensing-blind floor and worst-group results (§7); per-seed results.
 - Bootstrap p-values are percentile-bootstrap p-values: p = (1 + number of resamples that do not show the effect)
   / (B + 1), consistent with the reported interval. A resample in which the statistic is undefined (for example
   no image predicted as the class) counts as not showing the effect, and the number of such resamples is reported.
+  A test whose statistic is undefined on the data as a whole counts as NOT supported (p = 1), with the reason
+  reported (`lenser.evaluate.run_family`).
 - Seeds: every result is given for the ensemble and for each seed. A confirmatory result is called **robust**
   only if it holds for the ensemble AND has the same sign in at least 4 of the 5 seeds.
 - Random seeds of all resampling are derived from the names of the model, rung and test (hash), not typed.
@@ -185,7 +195,9 @@ terms have passed the scripted checks. Not part of any family; the paper may not
 ## 10. Seals, tags, order of events
 
 1. Work packages WP1-WP5 of `docs/P4_build_plan.md` (code, tests, cost estimate, design run for F6).
-2. Generate every sealed test set from registered seeds on the Mac (CPU, resumable; D-048), write `SEAL.json`, commit.
+2. Generate every sealed test set from registered seeds (`scripts/p4_ladder.py generate`; Kaggle CPU sessions, which
+   Srijeet allowed on 2026-11-16, or the Mac, resumable), seal it (`seal` refuses incomplete, mixed, edited or
+   dirty sets), check it against the training hashes (`disjoint`), commit every `SEAL.json`.
 3. Remove this banner; Srijeet's explicit yes; tag `prereg-v1`; push the tag.
 4. Train the final models (§2) on Kaggle GPU, write `models/FROZEN_MANIFEST.json`, commit; tag
    `models-frozen-v1` on a later commit; push.

@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""The sealed shift ladder: cost estimate, generation and sealing (WP3 of docs/P4_build_plan.md; D-059).
+"""The sealed shift ladder: cost estimate, generation, sealing and the leakage check (WP3; D-059, D-060).
 
   estimate <ladder.yaml> <out.json> [--rungs ...]
-        Times a few images of every rung on the ladder's separate TIMING split (never the sealed lenses), and the
-        information limit on one image per class for the rungs that get it, then projects CPU hours, disk and the
-        information-limit cost for the full ladder and compares them with the config's budget. Over budget = the
-        result says STOP AND REPORT (rule 8); nothing is shrunk silently.
-  generate <ladder.yaml> --rung NAME [--rung ...] [--workers N] [--out-root DIR] [--results-dir DIR]
-        Renders the rung's sealed set block by block into <out-root>/<ladder>__<rung>/ (resumable: a finished block
-        whose stamp and file hash match is skipped) and writes a results file with provenance.
-  seal <ladder.yaml> --rung NAME [...] [--out-root DIR]
-        Verifies every block of the rung and writes SEAL.json (lenser.seal.write_seal). Refuses if incomplete.
+        Times images of every rung on the ladder's separate TIMING split (never the sealed lenses), after a warm-up
+        image, and the information limit on `timing.information_n` images per class; finds which classes a rung
+        actually changes (first timing image of each class compared with R0's), so unchanged classes are not
+        counted twice; projects CPU hours, disk = upload size, and compares with the config's budget.
+        Over budget = STOP AND REPORT (rule 8); nothing is shrunk silently.
+  generate <ladder.yaml> --rung NAME [...] [--workers N] [--out-root DIR] [--results-dir DIR] [--allow-dirty]
+        Renders a rung's sealed set block by block into <out-root>/<ladder>__<rung>/ (resumable; blocks are saved as
+        each finishes). Refuses a dirty tree unless --allow-dirty (such sets can never be sealed).
+  seal <ladder.yaml> --rung NAME [...] [--out-root DIR] [--results-dir DIR]
+        Seals only if: the folder holds exactly the planned files, every block is complete and valid, all blocks
+        carry one stamp whose sealed settings equal the CURRENT config's, and the rung's generate results file exists,
+        is clean, and lists exactly these files with these hashes. Writes SEAL.json (lenser.seal.write_seal).
+  disjoint <ladder.yaml> --train-hashes FILE [...] [--out-root DIR] [--rungs ...]
+        Checks by content hash that no sealed image equals a training/validation image (lenser.hashing).
 
 Images: noisy, on the R0 grid, min-max scaled per image, float16 (lenser.ladder).
 """
@@ -20,51 +25,122 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import platform
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
 
 DEFAULT_OUT_ROOT = Path("data/sealed")
 DEFAULT_RESULTS = Path("results/p4/ladder")
+# the code a sealed block depends on: the package and this script (not unrelated configs or scripts; D-060)
+RENDER_CODE = ("src/lenser", "scripts/p4_ladder.py")
+STAMP_PACKAGES = ("numpy", "scipy", "astropy", "lenstronomy", "pyHalo", "colossus", "mcfit")
 
 
-# ------------------------------------------------------------------ generation
+# ------------------------------------------------------------------ stamps
 
 
-def _stamp(cfg: dict, rung_name: str) -> dict:
-    """Everything that, if changed, makes a finished block invalid."""
+def sealed_settings(cfg: dict, rung_name: str) -> dict:
+    """Exactly what determines a rung's images (and nothing else: information, budget and timing settings may change
+    without invalidating sealed blocks; QA of WP3)."""
+    from lenser import ladder as L
+
+    r = L.rung(cfg, rung_name)
+    keys = ("name", "preset", "base_seed", "split", "split_id", "n_per_class", "block")
+    return {**{k: cfg[k] for k in keys}, "overrides": cfg.get("overrides") or {}, "rung": rung_name,
+            "rung_overrides": r.overrides, "instrument": r.instrument, "settings": L.rung_record(r)["settings"]}
+
+
+def _cosmos_files(cfg: dict, rung_name: str) -> dict:
+    """SHA-256 of the COSMOS catalogue files a real-galaxy rung reads (empty for other rungs)."""
+    from lenser import ladder as L
+    from lenser.hashing import file_sha256
+
+    s = L.rung(cfg, rung_name).settings
+    if s.source_model == "sersic":
+        return {}
+    root = Path(s.cosmos_root)
+    return {p.name: file_sha256(p) for p in sorted(root.glob("*.fits"))}
+
+
+def make_stamp(cfg: dict, rung_name: str) -> dict:
     from lenser import provenance
 
-    prov_packages = provenance.package_versions((*provenance.DEFAULT_PACKAGES, "astropy", "scipy", "lenstronomy",
-                                                 "pyHalo", "colossus"))
-    return {"config_sha256": provenance.config_sha256(cfg), "rung": rung_name,
-            "code": provenance.code_fingerprint(), "packages": prov_packages}
+    return {"sealed_sha256": provenance.config_sha256(sealed_settings(cfg, rung_name)), "rung": rung_name,
+            "code": provenance.code_fingerprint(paths=RENDER_CODE),
+            "packages": provenance.package_versions(STAMP_PACKAGES),
+            "platform": {"system": platform.system(), "machine": platform.machine(),
+                         "python": platform.python_version()},
+            "cosmos": _cosmos_files(cfg, rung_name)}
+
+
+# ------------------------------------------------------------------ blocks
 
 
 def _block_paths(d: Path, label: str, start: int) -> tuple[Path, Path]:
     return d / f"images_{label}_{start:06d}.npy", d / f"block_{label}_{start:06d}.json"
 
 
-def _block_done(npy: Path, side: Path, stamp: dict | None, n: int) -> bool:
-    """A block is done if both files exist, it holds n images and the array file matches its recorded hash.
-    With a stamp, a block made with other code, config or packages stops the run (never mixed into one set)."""
+def planned_files(cfg: dict) -> set[str]:
+    from lenser import ladder as L
+    from lenser.sim.deeplense_like import CLASSES
+
+    out = set()
+    for c, start, _ in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES)):
+        npy, side = _block_paths(Path("."), CLASSES[c], start)
+        out |= {npy.name, side.name}
+    return out
+
+
+def _block_done(npy: Path, side: Path, stamp: dict | None, n: int, num_pix: int) -> bool:
+    """A block is done if both files exist, the sidecar lists n hashes and n parameter rows, the array file matches
+    its recorded hash and has shape (n, num_pix, num_pix) and dtype float16. With a stamp, a block made with other
+    sealed settings, code, packages or platform stops the run (never mixed into one set)."""
     from lenser.hashing import file_sha256
 
     if not (npy.exists() and side.exists()):
         return False
     meta = json.loads(side.read_text())
     if stamp is not None and meta.get("stamp") != stamp:
-        raise SystemExit(f"{side} was made with other code/config/packages; use a fresh output folder")
-    return meta.get("n") == n and meta.get("npy_sha256") == file_sha256(npy)
+        raise SystemExit(f"{side} was made with other settings/code/packages/platform; use a fresh output folder")
+    if not (meta.get("n") == n and len(meta.get("hashes", [])) == n and len(meta.get("meta", [])) == n
+            and meta.get("npy_sha256") == file_sha256(npy)):
+        return False
+    arr = np.load(npy, mmap_mode="r", allow_pickle=False)
+    return arr.shape == (n, num_pix, num_pix) and arr.dtype == np.float16
 
 
-def _atomic_write_bytes(path: Path, write) -> None:
+def _atomic_write(path: Path, write) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     write(tmp)
     os.replace(tmp, path)
+
+
+def _save_block(d: Path, out: dict, stamp: dict) -> None:
+    from lenser.hashing import file_sha256
+    from lenser.sim.deeplense_like import CLASSES
+
+    npy, side = _block_paths(d, CLASSES[out["class_id"]], out["start"])
+
+    def save_npy(p):
+        with open(p, "wb") as fh:
+            np.save(fh, out["images"], allow_pickle=False)
+    _atomic_write(npy, save_npy)
+    doc = {"stamp": stamp, "n": int(len(out["hashes"])), "npy_sha256": file_sha256(npy), "hashes": out["hashes"],
+           "meta": out["meta"]}
+    _atomic_write(side, lambda p: p.write_text(json.dumps(doc, sort_keys=True, allow_nan=False)))
+
+
+def results_path(cfg: dict, rung_name: str, results_dir: Path) -> Path:
+    from lenser import ladder as L
+
+    return results_dir / f"{L.set_name(cfg, rung_name)}.json"
+
+
+# ------------------------------------------------------------------ generate
 
 
 def generate(cfg: dict, rung_name: str, workers: int, out_root: Path, results_dir: Path,
@@ -80,96 +156,135 @@ def generate(cfg: dict, rung_name: str, workers: int, out_root: Path, results_di
     d = out_root / L.set_name(cfg, rung_name)
     if (d / "SEAL.json").exists():
         raise SystemExit(f"{d} is already sealed")
+    out_path = results_path(cfg, rung_name, results_dir)
+    if out_path.exists():
+        raise SystemExit(f"{out_path} exists; results files are never overwritten")
+    prov = provenance.collect(seed=int(cfg["base_seed"]), config=sealed_settings(cfg, rung_name),
+                              dataset_version=L.set_name(cfg, rung_name), entry_point=__file__)
+    if prov["git_dirty"] and not allow_dirty:
+        raise SystemExit("the code is not committed (rule 7); commit first, or pass --allow-dirty for a throw-away set")
     d.mkdir(parents=True, exist_ok=True)
-    prov = provenance.collect(seed=int(cfg["base_seed"]), config=cfg, dataset_version=L.set_name(cfg, rung_name),
-                              entry_point=__file__)
-    code_at_start = provenance.code_fingerprint()
-    stamp = _stamp(cfg, rung_name)
-    todo = []
-    for c, start, stop in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES)):
-        npy, side = _block_paths(d, CLASSES[c], start)
-        if not _block_done(npy, side, stamp, stop - start):
-            todo.append((int(cfg["split_id"]), c, start, stop))
+    code_at_start = provenance.code_fingerprint(paths=RENDER_CODE)
+    stamp = make_stamp(cfg, rung_name)
+    num_pix = L.rung(cfg, rung_name).target_num_pix
+    plan = L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES))
+    todo = [(int(cfg["split_id"]), c, s, e) for c, s, e in plan
+            if not _block_done(*_block_paths(d, CLASSES[c], s), stamp, e - s, num_pix)]
     t0 = time.time()
     if todo:
         prewarm_caches()
         with ProcessPoolExecutor(max_workers=workers, initializer=L.worker_init, initargs=(cfg, rung_name)) as ex:
-            for out in ex.map(L.render_block, todo):
-                label = CLASSES[out["class_id"]]
-                npy, side = _block_paths(d, label, out["start"])
-                def _save(p, arr=out["images"]):
-                    with open(p, "wb") as fh:
-                        np.save(fh, arr, allow_pickle=False)
-                _atomic_write_bytes(npy, _save)
-                side_doc = {"stamp": stamp, "n": int(len(out["hashes"])), "npy_sha256": file_sha256(npy),
-                            "hashes": out["hashes"], "meta": out["meta"]}
-                _atomic_write_bytes(side, lambda p: p.write_text(json.dumps(side_doc, sort_keys=True,
-                                                                             allow_nan=False)))
-                print(f"  {npy.name}: {side_doc['n']} images", flush=True)
+            futures = [ex.submit(L.render_block, job) for job in todo]
+            for f in as_completed(futures):           # each block saved as soon as it finishes (QA of WP3)
+                out = f.result()
+                _save_block(d, out, stamp)
+                print(f"  {CLASSES[out['class_id']]} {out['start']}: {len(out['hashes'])} images", flush=True)
     files, per_class = {}, {}
     for c, label in enumerate(CLASSES):
         hashes = []
-        for _, start, stop in [b for b in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES))
-                               if b[0] == c]:
+        for _, start, stop in [b for b in plan if b[0] == c]:
             npy, side = _block_paths(d, label, start)
-            if not _block_done(npy, side, stamp, stop - start):
+            if not _block_done(npy, side, stamp, stop - start, num_pix):
                 raise SystemExit(f"block {npy.name} is missing or damaged")
             hashes += json.loads(side.read_text())["hashes"]
             files[npy.name] = file_sha256(npy)
             files[side.name] = file_sha256(side)
         per_class[label] = {"n": len(hashes), "content_hash_digest": digest(hashes),
                             "n_distinct_images": len(set(hashes))}
-    if provenance.code_fingerprint() != code_at_start:
+    if provenance.code_fingerprint(paths=RENDER_CODE) != code_at_start:
         prov["git_dirty"] = True
-        print("WARNING: code changed during the run; the result is written but marked dirty")
+        print("WARNING: code changed during the run; the result is marked dirty and the set cannot be sealed")
     results = {"set": L.set_name(cfg, rung_name), "folder": str(d), **L.rung_record(L.rung(cfg, rung_name)),
-               "classes": per_class, "files": files, "seconds_this_run": time.time() - t0}
+               "stamp": stamp, "classes": per_class, "files": files, "seconds_this_run": time.time() - t0}
     results_dir.mkdir(parents=True, exist_ok=True)
-    out_path = results_dir / f"{L.set_name(cfg, rung_name)}.json"
-    if out_path.exists():
-        raise SystemExit(f"{out_path} exists; results files are never overwritten")
     write_results(out_path, results=results, provenance=prov, allow_dirty=allow_dirty or prov["git_dirty"])
     return out_path
 
 
-def seal(cfg: dict, rung_name: str, out_root: Path) -> Path:
+# ------------------------------------------------------------------ seal
+
+
+def seal(cfg: dict, rung_name: str, out_root: Path, results_dir: Path) -> Path:
     from lenser import ladder as L
+    from lenser import provenance
+    from lenser.hashing import file_sha256
+    from lenser.results_io import read_results
     from lenser.seal import write_seal
     from lenser.sim.deeplense_like import CLASSES
 
     d = out_root / L.set_name(cfg, rung_name)
+    present = {p.name for p in d.iterdir()} if d.exists() else set()
+    if any((d / n).is_dir() for n in present):
+        raise SystemExit(f"cannot seal {d}: it contains a folder")
+    if present != planned_files(cfg):
+        raise SystemExit(f"cannot seal {d}: unexpected files {sorted(present - planned_files(cfg))}, "
+                         f"missing {sorted(planned_files(cfg) - present)}")
+    num_pix = L.rung(cfg, rung_name).target_num_pix
     stamps = set()
     for c, start, stop in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES)):
         npy, side = _block_paths(d, CLASSES[c], start)
-        if not _block_done(npy, side, None, stop - start):
-            raise SystemExit(f"cannot seal {d}: block {npy.name} is missing or damaged")
+        if not _block_done(npy, side, None, stop - start, num_pix):
+            raise SystemExit(f"cannot seal {d}: block {npy.name} is incomplete or damaged")
         stamps.add(json.dumps(json.loads(side.read_text())["stamp"], sort_keys=True))
-    # all blocks from one code state, config and package set (sealing may happen later, on another machine)
-    if len(stamps) != 1 or json.loads(next(iter(stamps)))["rung"] != rung_name:
-        raise SystemExit(f"cannot seal {d}: its blocks were made with different code/config/packages or rung")
-    extra = sorted(p.name for p in d.iterdir() if p.suffix == ".tmp")
-    if extra:
-        raise SystemExit(f"cannot seal {d}: unfinished temporary files {extra}")
+    if len(stamps) != 1:
+        raise SystemExit(f"cannot seal {d}: its blocks were made with different settings/code/packages/platform")
+    stamp = json.loads(next(iter(stamps)))
+    if stamp["rung"] != rung_name or stamp["sealed_sha256"] != provenance.config_sha256(sealed_settings(cfg, rung_name)):
+        raise SystemExit(f"cannot seal {d}: it was generated with other sealed settings than the current config")
+    rp = results_path(cfg, rung_name, results_dir)
+    if not rp.exists():
+        raise SystemExit(f"cannot seal {d}: no generate results file {rp}")
+    doc = read_results(rp)
+    if doc["provenance"]["git_dirty"]:
+        raise SystemExit(f"cannot seal {d}: it was generated from uncommitted code (rule 7)")
+    if doc["results"]["files"] != {n: file_sha256(d / n) for n in sorted(present)}:
+        raise SystemExit(f"cannot seal {d}: its files differ from those recorded in {rp}")
     return write_seal(d, L.set_name(cfg, rung_name))
+
+
+# ------------------------------------------------------------------ leakage check
+
+
+def disjoint(cfg: dict, train_hash_files: list[Path], out_root: Path, rungs: list[str]) -> dict:
+    """No sealed image equals a training or validation image (content hash). Training hash files are JSON lists of
+    sha256 strings (or {"hashes": [...]}) written by the training data generation."""
+    from lenser import ladder as L
+    from lenser.hashing import assert_disjoint
+    from lenser.sim.deeplense_like import CLASSES
+
+    sets = {}
+    for f in train_hash_files:
+        doc = json.loads(Path(f).read_text())
+        sets[f"train:{Path(f).name}"] = doc["hashes"] if isinstance(doc, dict) else doc
+    sealed = []
+    for r in rungs:
+        d = out_root / L.set_name(cfg, r)
+        for c, start, _ in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES)):
+            sealed += json.loads(_block_paths(d, CLASSES[c], start)[1].read_text())["hashes"]
+    sets["sealed"] = sealed
+    assert_disjoint(sets)
+    return {"n_sealed": len(sealed), "n_train": {k: len(v) for k, v in sets.items() if k != "sealed"}}
 
 
 # ------------------------------------------------------------------ cost estimate
 
 
-def _time_render(cfg: dict, rung_name: str, n: int, split_id: int) -> dict:
+def _render_seconds(cfg: dict, rung_name: str, n: int, split_id: int) -> tuple[dict, dict]:
+    """Seconds per image per class (after a warm-up image) and the first image's content hash per class."""
     from lenser import ladder as L
     from lenser.sim.deeplense_like import CLASSES
 
     L.worker_init(cfg, rung_name)
-    out = {}
+    secs, first = {}, {}
     for c, label in enumerate(CLASSES):
+        first[label] = L.render_block((split_id, c, 0, 1))["hashes"][0]       # warm-up (pools, caches) + hash
         t = time.perf_counter()
-        L.render_block((split_id, c, 0, n))
-        out[label] = (time.perf_counter() - t) / n
-    return out
+        L.render_block((split_id, c, 1, 1 + n))
+        secs[label] = (time.perf_counter() - t) / n
+    return secs, first
 
 
-def _time_information(cfg: dict, rung_name: str, split_id: int) -> dict:
+def _information_seconds(cfg: dict, rung_name: str, split_id: int, n: int, classes: list[str]) -> dict:
     from lenser import information as I
     from lenser import ladder as L
     from lenser.oracle import clean_simulator
@@ -182,44 +297,54 @@ def _time_information(cfg: dict, rung_name: str, split_id: int) -> dict:
     pv = I.nuisance_prior_from_settings(sim, nuisance)
     los = int(info.get("los_samples", 0)) if r.settings.pyhalo_los_normalization > 0 else 0
     out = {}
-    for label in ("cdm", "axion"):
-        seed = image_seed(int(cfg["base_seed"]), split_id, CLASSES.index(label), 0)
-        t = time.perf_counter()
-        I.image_information(sim, label, seed, nuisance=nuisance, prior_variance=pv, los_samples=los)
-        I.refit_snr(sim, label, seed, nuisance=nuisance, max_nfev=int(info.get("refit_max_nfev", 100)))
-        out[label] = time.perf_counter() - t
+    for label in classes:
+        times = []
+        for i in range(n):
+            seed = image_seed(int(cfg["base_seed"]), split_id, CLASSES.index(label), i)
+            t = time.perf_counter()
+            I.image_information(sim, label, seed, nuisance=nuisance, prior_variance=pv, los_samples=los)
+            I.refit_snr(sim, label, seed, nuisance=nuisance, max_nfev=int(info.get("refit_max_nfev", 100)))
+            times.append(time.perf_counter() - t)
+        out[label] = float(np.mean(times))
     return out
 
 
+def project(per_rung: dict, budget: dict) -> dict:
+    """Totals and the budget verdict from per-rung projections (pure arithmetic, tested)."""
+    tot = {k: float(sum(v[k] for v in per_rung.values())) for k in ("generation_cpu_hours", "information_cpu_hours",
+                                                                       "disk_gb")}
+    over = {k: v for k, v in tot.items() if v > float(budget[k])}
+    return {"total": {**tot, "upload_gb": tot["disk_gb"]}, "over_budget": over,
+            "verdict": "STOP AND REPORT" if over else "within budget"}
+
+
 def estimate(cfg: dict, rungs: list[str]) -> dict:
+    from lenser import ladder as L
     from lenser.sim.deeplense_like import CLASSES
 
-    t = cfg["timing"]
-    info = cfg["information"]
-    n, n_classes = int(cfg["n_per_class"]), len(CLASSES)
-    per_rung, gen_h, info_h, disk = {}, 0.0, 0.0, 0.0
+    t, info = cfg["timing"], cfg["information"]
+    n = int(cfg["n_per_class"])
+    _, r0_first = _render_seconds(cfg, "R0", 1, int(t["split_id"]))
+    per_rung = {}
     for name in rungs:
-        render = _time_render(cfg, name, int(t["n_per_class"]), int(t["split_id"]))
-        g = sum(render.values()) * n / 3600.0
+        secs, first = _render_seconds(cfg, name, int(t["n_per_class"]), int(t["split_id"]))
+        changed = [c for c in CLASSES if name == "R0" or first[c] != r0_first[c]]
+        info_classes = [c for c in ("cdm", "axion") if c in changed]
         n_info = n if name in info["all_images"] else min(n, int(info["first_n_per_class"]))
-        it = _time_information(cfg, name, int(t["split_id"]))
-        ih = sum(it.values()) * n_info / 3600.0
-        from lenser import ladder as L
-
+        isec = _information_seconds(cfg, name, int(t["split_id"]), int(t["information_n"]), info_classes)
         npix = L.rung(cfg, name).target_num_pix
-        dgb = n * n_classes * npix * npix * 2 / 1e9
-        per_rung[name] = {"render_seconds_per_image": render, "generation_cpu_hours": g,
-                          "information_seconds_per_image": it, "information_images_per_class": n_info,
-                          "information_cpu_hours": ih, "disk_gb": dgb}
-        gen_h, info_h, disk = gen_h + g, info_h + ih, disk + dgb
-        print(f"  {name}: generation {g:.2f} CPU-h, information {ih:.2f} CPU-h, {dgb:.2f} GB", flush=True)
-    b = cfg["budget"]
-    over = {k: v for k, v in (("generation_cpu_hours", gen_h), ("information_cpu_hours", info_h), ("disk_gb", disk))
-            if v > float(b[k])}
-    return {"per_rung": per_rung, "total": {"generation_cpu_hours": gen_h, "information_cpu_hours": info_h,
-                                            "disk_gb": disk}, "budget": b, "over_budget": over,
-            "verdict": "STOP AND REPORT" if over else "within budget",
-            "note": "single-process timings on the machine named in provenance; CPU hours divide by the cores used"}
+        per_rung[name] = {"render_seconds_per_image": secs, "classes_changed_vs_R0": changed,
+                          "information_classes": info_classes, "information_seconds_per_image": isec,
+                          "information_images_per_class": n_info,
+                          "generation_cpu_hours": sum(secs.values()) * n / 3600.0,
+                          "information_cpu_hours": sum(isec.values()) * n_info / 3600.0,
+                          "disk_gb": n * len(CLASSES) * npix * npix * 2 / 1e9}
+        v = per_rung[name]
+        print(f"  {name}: changed {changed}; generation {v['generation_cpu_hours']:.2f} CPU-h, information "
+              f"{v['information_cpu_hours']:.2f} CPU-h, {v['disk_gb']:.2f} GB", flush=True)
+    return {"per_rung": per_rung, **project(per_rung, cfg["budget"]), "budget": cfg["budget"],
+            "note": "single-process timings after a warm-up image, on the machine in provenance; CPU hours divide "
+                    "by the cores used; classes a rung does not change reuse R0's information values"}
 
 
 # ------------------------------------------------------------------ main
@@ -245,6 +370,12 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("config")
     s.add_argument("--rung", action="append", required=True)
     s.add_argument("--out-root", default=str(DEFAULT_OUT_ROOT))
+    s.add_argument("--results-dir", default=str(DEFAULT_RESULTS))
+    dj = sub.add_parser("disjoint")
+    dj.add_argument("config")
+    dj.add_argument("--train-hashes", nargs="+", required=True)
+    dj.add_argument("--out-root", default=str(DEFAULT_OUT_ROOT))
+    dj.add_argument("--rungs", nargs="*", default=None)
     args = ap.parse_args(argv)
     cfg = L.load_ladder(args.config)
     if args.cmd == "estimate":
@@ -253,11 +384,11 @@ def main(argv: list[str] | None = None) -> int:
 
         if Path(args.out).exists():
             raise SystemExit(f"{args.out} exists; results files are never overwritten")
-        prov = provenance.collect(seed=int(cfg["base_seed"]), config=cfg, dataset_version=f"{cfg['name']} timing split",
-                                  entry_point=__file__, packages=(*provenance.DEFAULT_PACKAGES, "astropy", "scipy",
-                                                                  "lenstronomy", "pyHalo"))
+        prov = provenance.collect(seed=int(cfg["base_seed"]), config=cfg,
+                                  dataset_version=f"{cfg['name']} timing split", entry_point=__file__,
+                                  packages=STAMP_PACKAGES)
         res = estimate(cfg, args.rungs or list(cfg["rungs"]))
-        res["machine"] = {"cpu_count": os.cpu_count()}
+        res["machine"] = {"cpu_count": os.cpu_count(), "platform": platform.platform()}
         write_results(args.out, results=res, provenance=prov)
         print(f"p4_ladder estimate: {res['verdict']}; totals {res['total']}")
         return 0
@@ -265,8 +396,12 @@ def main(argv: list[str] | None = None) -> int:
         for r in args.rung:
             print(f"p4_ladder: wrote {generate(cfg, r, args.workers, Path(args.out_root), Path(args.results_dir), args.allow_dirty)}")
         return 0
-    for r in args.rung:
-        print(f"p4_ladder: sealed {seal(cfg, r, Path(args.out_root))}")
+    if args.cmd == "seal":
+        for r in args.rung:
+            print(f"p4_ladder: sealed {seal(cfg, r, Path(args.out_root), Path(args.results_dir))}")
+        return 0
+    res = disjoint(cfg, [Path(f) for f in args.train_hashes], Path(args.out_root), args.rungs or list(cfg["rungs"]))
+    print(f"p4_ladder: disjoint OK {res}")
     return 0
 
 

@@ -1,0 +1,51 @@
+# The confirmatory family of docs/preregistration.md §5 (draft v2; decisions D-052, D-053, D-054, D-060).
+# Machine-readable: lenser.evaluate expands it (per_model tests once per model unit) and computes every test;
+# scripts/p4_family.py prints the count and the Holm levels and checks it against the ladder and the bootstrap size.
+# Never edit after the prereg-v1 tag.
+name: prereg_family_v1
+alpha: 0.05
+correction: holm
+bootstrap_resamples: 10000
+ladder: configs/p4_ladder_v1.yaml
+# the unit for model hypotheses: the 5-seed deep ensemble of each architecture (pre-registration §2, §5)
+model_units: [resnet18_scratch, resnet18_pt, vit_tiny]
+tests:
+  - id: C2
+    kind: share_below          # more than half of cdm images on F5-fiducial have refit S/N below 3 (no model)
+    per_model: false
+    rung: F5_pyhalo_0.025
+    class: cdm
+    measure: snr_refit
+    threshold: 3.0
+    null_share: 0.5
+  - id: P-1
+    kind: shortcut_collapse    # vortex accuracy falls AND the gap on vortex predictions grows (intersection-union)
+    per_model: true
+    reference: R0
+    shift: F3_lens_large
+    class: axion
+  - id: P-2
+    kind: gap_difference       # the vortex gap grows more than the cdm gap
+    per_model: true
+    reference: R0
+    shift: F3_lens_large
+    class: axion
+    versus: cdm
+  - id: P-3
+    kind: auc_difference       # refit S/N predicts correctness better than oracle S/N (whole lenses resampled)
+    per_model: true
+    rungs: [R0, F2_noise_x2, F2_noise_x4, F2_noise_x8, F3_lens_small, F3_lens_medium, F3_lens_large]
+    classes: [cdm, axion]
+    better: snr_refit
+    worse: snr_oracle
+  - id: P-4
+    kind: gap_change           # the gap on cdm predictions grows from R0 to F5-fiducial
+    per_model: true
+    reference: R0
+    shift: F5_pyhalo_0.025
+    class: cdm
+  - id: P-5
+    kind: gap_positive_temperature_scaled   # after temperature scaling (fitted on R0 validation) the vortex gap on F3-large is still positive
+    per_model: true
+    rung: F3_lens_large
+    class: axion

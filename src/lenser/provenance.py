@@ -108,13 +108,15 @@ def worktree_fingerprint(repo_root: Path | None = None) -> str:
     return "dirty:" + h.hexdigest()
 
 
-def code_fingerprint(repo_root: Path | None = None) -> str:
+def code_fingerprint(repo_root: Path | None = None, paths: tuple[str, ...] | None = None) -> str:
     """SHA-256 over the committed blob ids of every tracked file in the code folders (src/, scripts/, kaggle/,
     configs/, notebooks/) plus the uncommitted-edit fingerprint. Unlike the commit hash it does NOT change when only
     documentation or results are committed, so resumable runs survive docs-only commits (QA F3), while any change to
     code or configs changes it (QA F1)."""
     top = repo_toplevel(repo_root)
-    dirs = [d for d in CODE_DIRS if (top / d).exists()]
+    # `paths` narrows the fingerprint to the code a job actually runs (D-060: sealed-set blocks depend on the
+    # simulator and the generator only, not on unrelated configs or scripts)
+    dirs = [d for d in (paths if paths is not None else CODE_DIRS) if (top / d).exists()]
     if not dirs:
         return hashlib.sha256(b"").hexdigest()
     h = hashlib.sha256(_git_out(["ls-files", "-s", "--", *dirs], top).encode())

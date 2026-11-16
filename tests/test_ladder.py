@@ -17,7 +17,7 @@ halo_needed = pytest.mark.skipif(
 TINY = {"name": "tinyladder", "preset": "deeplensesim_model_I",
         "overrides": {"num_pix": 40, "pix_scale": 0.15, "n_sub": 5, "vortex_n": 10},
         "base_seed": 99, "split": "test", "split_id": 0, "n_per_class": 4, "block": 2,
-        "timing": {"split": "design", "split_id": 1, "n_per_class": 1},
+        "timing": {"split": "design", "split_id": 1, "n_per_class": 1, "information_n": 1},
         "information": {"all_images": ["R0"], "first_n_per_class": 1, "nuisance_image_source": [], "los_samples": 16,
                         "refit_max_nfev": 3},
         "budget": {"generation_cpu_hours": 1, "information_cpu_hours": 1, "disk_gb": 1},
@@ -34,6 +34,14 @@ def _registry(cfg):
     reg.append({"base_seed": cfg["base_seed"], "split_id": cfg["timing"]["split_id"],
                 "dataset": f"{cfg['name']}_timing", "split": "design", "role": "sanity"})
     return reg
+
+
+def _mark_clean(results_file):
+    """Stand-in for a generation run from committed code (tests run in a working tree that may be dirty)."""
+    doc = json.loads(results_file.read_text())
+    doc["provenance"]["git_dirty"] = False
+    doc["provenance"]["entry_point"].update(clean=True, tracked=True)
+    results_file.write_text(json.dumps(doc))
 
 
 @pytest.fixture
@@ -108,8 +116,9 @@ def test_generate_resume_pairing_seal_and_tamper(tiny, tmp_path):
     (res / "tinyladder__R0.json").unlink()
     script.generate(cfg, "R0", 2, out, res, allow_dirty=True)
     assert (d0 / "images_axion_000002.npy").read_bytes() == before
-    # seal, then any change is caught
-    script.seal(cfg, "R0", out)
+    # seal (from a clean generation run), then any change is caught
+    _mark_clean(res / "tinyladder__R0.json")
+    script.seal(cfg, "R0", out, res)
     verify_seal(d0)
     with pytest.raises(SystemExit):
         script.generate(cfg, "R0", 2, out, res, allow_dirty=True)          # sealed sets are never regenerated
@@ -131,14 +140,29 @@ def test_seal_refuses_incomplete_or_mixed_sets(tiny, tmp_path):
     d = out / "tinyladder__F1_psf"
     (d / "images_no_sub_000002.npy").unlink()
     with pytest.raises(SystemExit):
-        script.seal(cfg, "F1_psf", out)                                     # incomplete
-    script.generate(cfg, "F1_psf", 2, out, tmp_path / "res2", allow_dirty=True)
+        script.seal(cfg, "F1_psf", out, res)                                # incomplete
+    res2 = tmp_path / "res2"
+    script.generate(cfg, "F1_psf", 2, out, res2, allow_dirty=True)
+    rf = res2 / "tinyladder__F1_psf.json"
+    with pytest.raises(SystemExit):
+        script.seal(cfg, "F1_psf", out, res2)                               # generated from uncommitted code
+    _mark_clean(rf)
+    (d / "images_no_sub_009999.npy").write_bytes(b"stale")
+    with pytest.raises(SystemExit):
+        script.seal(cfg, "F1_psf", out, res2)                               # a stray file in the folder
+    (d / "images_no_sub_009999.npy").unlink()
+    edited = dict(cfg, rungs=dict(cfg["rungs"], F1_psf={"psf_fwhm": 0.35}))
+    with pytest.raises(SystemExit):
+        script.seal(edited, "F1_psf", out, res2)                            # config edited after generation
+    looser = dict(cfg, information=dict(cfg["information"], los_samples=32), budget={**cfg["budget"], "disk_gb": 9})
+    script.seal(looser, "F1_psf", out, res2)                                # information/budget edits are harmless
+    (d / "SEAL.json").unlink()
     sc = d / "block_cdm_000000.json"
     doc = json.loads(sc.read_text())
     doc["stamp"]["code"] = "other"
     sc.write_text(json.dumps(doc))
     with pytest.raises(SystemExit):
-        script.seal(cfg, "F1_psf", out)                                     # blocks from different code
+        script.seal(cfg, "F1_psf", out, res2)                               # blocks from different code
     with pytest.raises(SystemExit):
         script.generate(cfg, "F1_psf", 2, out, tmp_path / "res3", allow_dirty=True)   # never mixed into one set
 
@@ -149,3 +173,46 @@ def test_blocks_cover_every_image_once():
     b = L.blocks(10, 4, 3)
     assert b == [(c, s, min(s + 4, 10)) for c in range(3) for s in (0, 4, 8)]
     assert sum(stop - start for _, start, stop in b) == 30
+
+
+def test_generate_refuses_a_dirty_tree_without_the_flag(tiny, tmp_path, monkeypatch):
+    from lenser import ladder as L
+    from lenser import provenance
+
+    script = load_module("scripts/p4_ladder.py", "p4_ladder_dirty")
+    cfg = L.load_ladder(tiny, registry=_registry(TINY))
+    real = provenance.collect
+    monkeypatch.setattr(provenance, "collect", lambda *a, **k: {**real(*a, **k), "git_dirty": True})
+    with pytest.raises(SystemExit):
+        script.generate(cfg, "R0", 1, tmp_path / "s", tmp_path / "r", allow_dirty=False)
+
+
+def test_projection_arithmetic_and_budget_verdict():
+    script = load_module("scripts/p4_ladder.py", "p4_ladder_proj")
+    per = {"a": {"generation_cpu_hours": 1.0, "information_cpu_hours": 2.0, "disk_gb": 0.5},
+           "b": {"generation_cpu_hours": 3.0, "information_cpu_hours": 4.0, "disk_gb": 0.25}}
+    ok = script.project(per, {"generation_cpu_hours": 10, "information_cpu_hours": 10, "disk_gb": 1})
+    assert ok["total"] == {"generation_cpu_hours": 4.0, "information_cpu_hours": 6.0, "disk_gb": 0.75,
+                           "upload_gb": 0.75} and ok["verdict"] == "within budget"
+    over = script.project(per, {"generation_cpu_hours": 3, "information_cpu_hours": 10, "disk_gb": 1})
+    assert over["verdict"] == "STOP AND REPORT" and set(over["over_budget"]) == {"generation_cpu_hours"}
+
+
+@halo_needed
+def test_disjointness_check_against_training_hashes(tiny, tmp_path):
+    from lenser import ladder as L
+    from lenser.data import generate_sim_split
+
+    script = load_module("scripts/p4_ladder.py", "p4_ladder_disj")
+    cfg = L.load_ladder(tiny, registry=_registry(TINY))
+    out, res = tmp_path / "s", tmp_path / "r"
+    script.generate(cfg, "R0", 2, out, res, allow_dirty=True)
+    settings = L.rung(cfg, "R0").settings.to_dict()
+    _, _, train_hashes = generate_sim_split(settings, TINY["base_seed"], 7, 3, workers=1)     # another split
+    f = tmp_path / "train_hashes.json"
+    f.write_text(json.dumps(train_hashes))
+    assert script.disjoint(cfg, [f], out, ["R0"])["n_sealed"] == 12
+    _, _, same = generate_sim_split(settings, TINY["base_seed"], TINY["split_id"], 1, workers=1)  # a leak
+    f.write_text(json.dumps({"hashes": train_hashes + same}))
+    with pytest.raises(Exception):
+        script.disjoint(cfg, [f], out, ["R0"])
