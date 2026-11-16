@@ -1,0 +1,115 @@
+{
+  "provenance": {
+    "config": {
+      "run_a": "results/p3b/p3b_information_pyhalo_v3.json",
+      "run_b": "results/kaggle/p3b_information_pyhalo_v3/20261116-1230_618c10a/results.json"
+    },
+    "config_sha256": "bcb6b7ad6c70c5563943458c6074cbd070348a3c29b80f54151daa0375d8bedf",
+    "created_utc": "2026-11-16T16:41:12+00:00",
+    "dataset_version": "results comparison",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p3b_crosscheck.py",
+      "sha256": "7d1b66080f28dae63b91e2e872aa2cdc7c8cbadf2563b6305c5214c7d3bb84d9",
+      "tracked": true
+    },
+    "git_commit": "45e91856da2d4c90a81ab173d165ed03d288d79f",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "comparison": {
+      "pyhalo_cdm_mlow7": {
+        "cdm": {
+          "condition_number": {
+            "max_rel_diff": 8.168912451433372e-14,
+            "median_rel_diff": 1.3297482727952203e-14,
+            "n": 5000,
+            "n_compared": 5000,
+            "n_identical": 16
+          },
+          "fraction_absorbed_linear": {
+            "max_rel_diff": 3.5209549535433632e-09,
+            "median_rel_diff": 9.20616436717566e-12,
+            "n": 5000,
+            "n_compared": 5000,
+            "n_identical": 306
+          },
+          "refit_nfev": {
+            "max_rel_diff": 0.0,
+            "median_rel_diff": 0.0,
+            "n": 5000,
+            "n_compared": 5000,
+            "n_identical": 5000
+          },
+          "refit_shift_steps": {
+            "max_rel_diff": 1.9729097460170015e-07,
+            "median_rel_diff": 5.340721242753805e-10,
+            "n": 5000,
+            "n_compared": 5000,
+            "n_identical": 0
+          },
+          "snr_linear": {
+            "max_rel_diff": 1.1223479536959403e-07,
+            "median_rel_diff": 2.4062894767872914e-09,
+            "n": 5000,
+            "n_compared": 5000,
+            "n_identical": 1
+          },
+          "snr_oracle": {
+            "max_rel_diff": 4.094273727258447e-08,
+            "median_rel_diff": 4.1957040133877523e-10,
+            "n": 5000,
+            "n_compared": 5000,
+            "n_identical": 247
+          },
+          "snr_refit": {
+            "max_rel_diff": 1.7429337260602419e-07,
+            "median_rel_diff": 8.550262519871485e-09,
+            "n": 5000,
+            "n_compared": 5000,
+            "n_identical": 1
+          }
+        }
+      }
+    },
+    "run_a": {
+      "git_commit": "daaf422bad3a4f139ea28dd590497c08275671be",
+      "git_dirty": false,
+      "packages": {
+        "astropy": "8.0.2",
+        "lenstronomy": "1.14.3",
+        "numpy": "2.4.6",
+        "pyHalo": "1.4.6",
+        "scipy": "1.17.1"
+      },
+      "path": "results/p3b/p3b_information_pyhalo_v3.json",
+      "python": "3.11.16",
+      "seconds": 7370.244704961777
+    },
+    "run_b": {
+      "git_commit": "618c10a6ee93be7a7d9798c0dc1d029cf6649c34",
+      "git_dirty": false,
+      "packages": {
+        "astropy": "8.0.2",
+        "lenstronomy": "1.14.3",
+        "numpy": "2.1.3",
+        "pyHalo": "1.4.6",
+        "scipy": "1.16.3"
+      },
+      "path": "results/kaggle/p3b_information_pyhalo_v3/20261116-1230_618c10a/results.json",
+      "python": "3.13.16",
+      "seconds": 36358.394844293594
+    }
+  },
+  "schema": "lenser.results/v1"
+}
