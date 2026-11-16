@@ -208,10 +208,16 @@ def angular_diameter_distance_between(cosmo, z1: float, z2: float):
     astropy 8 accepts cosmo.angular_diameter_distance(z1, z2) (and deprecates the old name); astropy 7 (the version
     on Kaggle) only has cosmo.angular_diameter_distance_z1z2(z1, z2). Both give the same quantity.
     """
+    import inspect
+
     try:
+        two_args = len(inspect.signature(cosmo.angular_diameter_distance).parameters) >= 2
+    except (TypeError, ValueError):     # signature not available: assume the modern interface
+        two_args = True
+    # Decide by the interface, not by catching TypeError, so errors from bad inputs propagate (QA F11).
+    if two_args or not hasattr(cosmo, "angular_diameter_distance_z1z2"):
         return cosmo.angular_diameter_distance(z1, z2)
-    except TypeError:
-        return cosmo.angular_diameter_distance_z1z2(z1, z2)
+    return cosmo.angular_diameter_distance_z1z2(z1, z2)
 
 
 def sis_host_log_m200(theta_e_arcsec: float, z_lens: float, z_source: float, H0: float, Om0: float, Ob0: float) -> dict:
@@ -228,6 +234,8 @@ def sis_host_log_m200(theta_e_arcsec: float, z_lens: float, z_source: float, H0:
     from astropy import units as u
     from astropy.cosmology import FlatLambdaCDM
 
+    if not theta_e_arcsec > 0:
+        raise ValueError("theta_e_arcsec must be positive")
     cosmo = FlatLambdaCDM(H0=H0, Om0=Om0, Ob0=Ob0)
     d_s = cosmo.angular_diameter_distance(z_source)
     d_ls = angular_diameter_distance_between(cosmo, z_lens, z_source)

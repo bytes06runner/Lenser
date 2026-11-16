@@ -361,3 +361,18 @@ def test_angular_diameter_distance_between_works_with_both_astropy_interfaces():
 
     assert dl.angular_diameter_distance_between(Astropy7Like(), 0.5, 1.0) == ("z1z2", 0.5, 1.0)
     assert dl.angular_diameter_distance_between(Astropy8Like(), 0.5, 1.0) == ("two", 0.5, 1.0)
+
+
+def test_angular_diameter_distance_between_lets_input_errors_propagate():
+    """QA F11: a TypeError from bad input is not retried through the old astropy-7 method."""
+    from lenser.sim import deeplense_like as dl
+
+    class Astropy8Like:
+        def angular_diameter_distance(self, z, z2=None, /):
+            raise TypeError("bad input")
+
+        def angular_diameter_distance_z1z2(self, z1, z2):
+            raise AssertionError("must not fall back")
+
+    with pytest.raises(TypeError, match="bad input"):
+        dl.angular_diameter_distance_between(Astropy8Like(), "x", 1.0)

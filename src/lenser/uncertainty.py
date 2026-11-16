@@ -255,17 +255,23 @@ def calibration_noise_floor(probs, estimator, n_resamples: int = 2000, seed: int
     binning. Returns the floor's mean and 95th percentile, and, if `observed_labels` are given, the observed value and
     the Monte Carlo p-value P(floor >= observed). A miscalibration is claimed only when the observed value exceeds the
     floor's 95th percentile (after any multiplicity correction); a value below it means "not detected", not "calibrated".
+    Use a different `seed` per model and rung (e.g. derived from their names) so their floors are not correlated, and
+    enough `n_resamples` that 1 / (n_resamples + 1) is below the smallest Holm level used (QA F8).
     """
     p = np.asarray(probs, dtype=np.float64)
-    if p.ndim != 2 or not np.allclose(p.sum(axis=1), 1.0, atol=1e-6):
-        raise ValueError("probs must be an (n, K) array of probability rows")
+    if p.ndim != 2 or not np.allclose(p.sum(axis=1), 1.0, atol=1e-6) or np.any(p < 0):
+        raise ValueError("probs must be an (n, K) array of non-negative probability rows")
+    if int(n_resamples) < 1:
+        raise ValueError("n_resamples must be at least 1 (the smallest possible p-value is 1 / (n_resamples + 1))")
+    if observed_labels is not None and np.asarray(observed_labels).shape != (len(p),):
+        raise ValueError("observed_labels must have one label per row of probs")
     rng = np.random.default_rng(seed)
     cum = np.cumsum(p, axis=1)
     cum[:, -1] = 1.0
     vals = np.empty(n_resamples)
     for b in range(n_resamples):
         u = rng.random(len(p))[:, None]
-        labels = (u > cum).sum(axis=1)          # inverse-CDF draw of one label per image from its own probabilities
+        labels = (u >= cum).sum(axis=1)         # inverse-CDF draw; u >= cum never selects a zero-probability class (QA F7)
         vals[b] = estimator(p, labels)
     out = {"floor_mean": float(vals.mean()), "floor_q95": float(np.quantile(vals, 0.95)), "n_resamples": n_resamples}
     if observed_labels is not None:

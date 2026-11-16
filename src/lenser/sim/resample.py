@@ -24,6 +24,8 @@ def fov_num_pix(target_num_pix: int, target_scale: float, source_scale: float) -
     (n - 1) / 2 * source_scale >= (target_num_pix - 1) / 2 * target_scale (re-check N2: covering only the pixel
     EDGES left a one-pixel border of fill values for the HST preset).
     """
+    if not (source_scale > 0 and target_scale > 0):
+        raise ValueError("pixel scales must be positive")
     n = int(np.ceil((target_num_pix - 1) * target_scale / source_scale - 1e-9)) + 1
     if n % 2 != target_num_pix % 2:
         n += 1
@@ -42,6 +44,10 @@ def resample_to_grid(img: np.ndarray, source_scale: float, target_num_pix: int, 
     c_out = (np.arange(target_num_pix) - (target_num_pix - 1) / 2.0) * target_scale
     # corresponding fractional input pixel index
     idx = c_out / source_scale + (n_in - 1) / 2.0
+    # floating-point round-off can put an edge index a hair outside [0, n_in - 1]; snap those back (QA F12)
+    tol = 1e-6
+    idx = np.where((idx < 0) & (idx > -tol), 0.0, idx)
+    idx = np.where((idx > n_in - 1) & (idx < n_in - 1 + tol), float(n_in - 1), idx)
     yy, xx = np.meshgrid(idx, idx, indexing="ij")
     out = ndimage.map_coordinates(img, [yy, xx], order=order, mode="constant", cval=np.nan)
     out = np.where(np.isnan(out), fill, out)

@@ -223,3 +223,53 @@ def test_information_run_resumes_from_checkpoints_with_identical_results(tmp_pat
     assert again["cdm"]["per_image"] == full["cdm"]["per_image"]
     plain = script.run_variant(cfg, settings, workers=2)
     assert plain["cdm"]["per_image"] == full["cdm"]["per_image"]
+
+
+@sim_needed
+def test_information_resume_two_classes_middle_block_and_stale_stamp(tmp_path):
+    """QA F6: two classes, a missing MIDDLE block, whole-output equality, and a stale stamp refuses old chunks."""
+    import json
+
+    import pytest
+
+    from conftest import load_module
+    from lenser.checkpoint import ChunkCheckpoint, make_stamp
+    from lenser.sim.deeplense_like import SimSettings
+
+    script = load_module("scripts/p3_information.py", "p3_information_ckpt2")
+    cfg = {"base_seed": 5, "split_id": 0, "n_per_class": 5, "rcond": 1e-8, "refit_max_nfev": 10, "checkpoint_block": 2,
+           "classes": ["cdm", "axion"],
+           "nuisance": [{"block": b, "index": i, "param": p, "step": s, "kind": k} for b, i, p, s, k in I.DEFAULT_NUISANCE]}
+    settings = SimSettings(num_pix=40, pix_scale=0.15, n_sub=5, vortex_n=10).to_dict()
+    stamp = make_stamp(config_sha256="x", seed=5, git_commit="c", worktree="clean", dataset_version="d")
+    root = tmp_path / "chunks"
+    full = script.run_variant(cfg, settings, workers=2, ckpt=ChunkCheckpoint(root, stamp), variant="v")
+    assert len(list(root.glob("*.json"))) == 6                     # 3 blocks (2, 2, 1) per class
+    (root / "v__axion__000002.json").unlink()
+    again = script.run_variant(cfg, settings, workers=2, ckpt=ChunkCheckpoint(root, stamp), variant="v")
+    assert json.dumps(again, sort_keys=True, default=str) == json.dumps(full, sort_keys=True, default=str)
+    stale = make_stamp(config_sha256="x", seed=5, git_commit="OTHER", worktree="clean", dataset_version="d")
+    from lenser.checkpoint import StaleCheckpointError
+    with pytest.raises(StaleCheckpointError):
+        script.run_variant(cfg, settings, workers=2, ckpt=ChunkCheckpoint(root, stale), variant="v")
+    # recheck: resuming with a different block size must not silently mix block layouts
+    with pytest.raises(SystemExit):
+        script.run_variant({**cfg, "checkpoint_block": 3}, settings, workers=2, ckpt=ChunkCheckpoint(root, stamp),
+                           variant="v")
+
+
+def test_nan_condition_numbers_survive_a_checkpoint_round_trip(tmp_path):
+    """QA F5: chunks are strict JSON, so NaN is stored as null and read back as NaN."""
+    import numpy as np
+
+    from lenser.checkpoint import ChunkCheckpoint, make_stamp
+
+    stamp = make_stamp(config_sha256="x", seed=1, git_commit="c", worktree="clean", dataset_version="d")
+    ck = ChunkCheckpoint(tmp_path, stamp)
+    rows = [{"snr": 1.0, "cond": float("nan")}]
+    from conftest import load_module
+    script = load_module("scripts/p3_information.py", "p3_information_nan")
+    ck.save("v__cdm__000000", script.nan_to_none(rows))
+    back = ck.load("v__cdm__000000")
+    arr = np.array([np.nan if x["cond"] is None else x["cond"] for x in back], dtype=np.float64)
+    assert np.isnan(arr[0])

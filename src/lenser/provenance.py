@@ -108,6 +108,27 @@ def worktree_fingerprint(repo_root: Path | None = None) -> str:
     return "dirty:" + h.hexdigest()
 
 
+def code_fingerprint(repo_root: Path | None = None) -> str:
+    """SHA-256 over the committed blob ids of every tracked file in the code folders (src/, scripts/, kaggle/,
+    configs/, notebooks/) plus the uncommitted-edit fingerprint. Unlike the commit hash it does NOT change when only
+    documentation or results are committed, so resumable runs survive docs-only commits (QA F3), while any change to
+    code or configs changes it (QA F1)."""
+    top = repo_toplevel(repo_root)
+    dirs = [d for d in CODE_DIRS if (top / d).exists()]
+    if not dirs:
+        return hashlib.sha256(b"").hexdigest()
+    h = hashlib.sha256(_git_out(["ls-files", "-s", "--", *dirs], top).encode())
+    # uncommitted edits, restricted to the code folders (an uncommitted docs edit must not count; recheck)
+    h.update(subprocess.run(["git", "diff", "HEAD", "--binary", "--", *dirs], cwd=top, capture_output=True,
+                            check=True).stdout)
+    listed = _git(["ls-files", "-z", "--others", "--exclude-standard", "--", *dirs], top).stdout
+    for rel in sorted(f for f in listed.split("\0") if f):
+        path = top / rel
+        h.update(rel.encode())
+        h.update(_sha256_file(path).encode() if path.is_file() else b"<not a regular file>")
+    return h.hexdigest()
+
+
 def entry_point_info(script: str | os.PathLike[str], repo_root: Path | None = None) -> dict[str, Any]:
     """Repo-relative path, SHA-256 and git status of the script that produced a result."""
     top = repo_toplevel(repo_root)

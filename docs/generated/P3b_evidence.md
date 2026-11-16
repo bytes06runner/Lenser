@@ -4,7 +4,7 @@
 
 Descriptive only: no model is evaluated on any of these settings before the P4 pre-registration tags.
 
-## Real-galaxy source datasets: licences (Zenodo metadata)
+## Real-galaxy source datasets: licences (Zenodo metadata) — `source_licences_v1.json`
 
 Source: `results/p3b/source_licences_v1.json` (checked 2026-11-15T21:11:57Z UTC).
 
@@ -13,7 +13,7 @@ Source: `results/p3b/source_licences_v1.json` (checked 2026-11-15T21:11:57Z UTC)
 | cosmos_real_galaxy | cc-by-4.0 | 10.5281/zenodo.3242143 | COSMOS_25.2_training_sample.tar.gz (4370425117); COSMOS_23.5_training_sample_readme.txt (7902); COSMOS_23.5_training_sample.tar.gz (4420324733); COSMOS_25.2_training_sample_readme.txt (7883) |
 | galaxy10_decals | cc-by-4.0 | 10.5281/zenodo.10845026 | Galaxy10_DECals.h5 (2735267419); Galaxy10_DECals_NoDuplicated.h5 (2726423918) |
 
-## COSMOS F814W<23.5 sample: inventory and galaxy pools
+## COSMOS F814W<23.5 sample: inventory and galaxy pools — `cosmos_inventory_v2.json`
 
 Source: `results/p3b/cosmos_inventory_v2.json`. Archive `COSMOS_23.5_training_sample.tar.gz`: 4420324733 bytes, SHA-256 `8e84899c9e696da1790cae54871e69a79c406f2e29d08f2f191fc50a5b2b38d3`. Manifest `data/manifests/cosmos_23.5_v2.sha256` (119 files, 5877474462 bytes). Catalogue galaxies: **56062**. Selection: `{'hlr_max_arcsec': 0.6, 'hlr_min_arcsec': 0.15, 'mag_max': 22.5, 'n_max': 6.0, 'n_min': 0.5}`.
 
@@ -23,7 +23,7 @@ Source: `results/p3b/cosmos_inventory_v2.json`. Archive `COSMOS_23.5_training_sa
 | train | [0, 1, 2, 3, 4, 5, 6, 7] | 13389 |
 | val | [8] | 1643 |
 
-## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038)
+## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p3b_information_pyhalo_v2.json`
 
 > **SUPERSEDED (D-046): pyHalo host mass set to the lens's point-mass 'main halo mass' instead of its M200; do not use.**
 
@@ -41,7 +41,7 @@ Source: `results/p3b/p3b_information_pyhalo_v2.json` (commit `64af798011`; paire
 |---|---|---|---|---|
 | cdm | 0.966 / 0.996 / 0.999 / 1.000 / 1.000 | 0.723 / 0.917 / 0.974 / 0.997 / 1.014 | 1.01e+03 | {'1': 55, '2': 3659, '3': 814, '4': 472} |
 
-## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038)
+## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_severities_v3.json`
 
 > **PARTLY SUPERSEDED (D-046): the F5_* (pyHalo) variants used the wrong host mass; R0, F1, F2 and F3 are valid.**
 
@@ -191,7 +191,7 @@ Source: `results/p4/p4_design_severities_v3.json` (commit `64af798011`; paired w
 | axion | 0.848 / 0.979 / 0.987 / 0.991 / 0.994 | 0.349 / 0.537 / 0.643 / 0.791 / 0.978 | 955 | {'2': 200} |
 | cdm | 0.493 / 0.670 / 0.775 / 0.874 / 0.953 | 0.869 / 0.967 / 0.991 / 1.000 / 1.020 | 1.02e+03 | {'2': 200} |
 
-### Variant `F5_pyhalo_sigma_0.025` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_sigma_sub': 0.025, 'substructure_model': 'pyhalo_cdm'}`)
+### Variant `F5_pyhalo_sigma_0.025` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_sigma_sub': 0.025, 'substructure_model': 'pyhalo_cdm'}`) — **SUPERSEDED (see label above); do not use**
 
 | Class | measure | S/N quantiles | share below 1 / 3 / 5 |
 |---|---|---|---|
@@ -207,7 +207,7 @@ Source: `results/p4/p4_design_severities_v3.json` (commit `64af798011`; paired w
 | axion | 0.841 / 0.979 / 0.987 / 0.991 / 0.995 | 0.370 / 0.535 / 0.616 / 0.780 / 0.979 | 993 | {'2': 200} |
 | cdm | 0.963 / 0.997 / 0.999 / 1.000 / 1.000 | 0.696 / 0.925 / 0.970 / 0.995 / 1.007 | 991 | {'1': 4, '2': 141, '3': 35, '4': 20} |
 
-### Variant `F5_pyhalo_sigma_0.05` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_sigma_sub': 0.05, 'substructure_model': 'pyhalo_cdm'}`)
+### Variant `F5_pyhalo_sigma_0.05` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_sigma_sub': 0.05, 'substructure_model': 'pyhalo_cdm'}`) — **SUPERSEDED (see label above); do not use**
 
 | Class | measure | S/N quantiles | share below 1 / 3 / 5 |
 |---|---|---|---|
@@ -223,7 +223,7 @@ Source: `results/p4/p4_design_severities_v3.json` (commit `64af798011`; paired w
 | axion | 0.841 / 0.979 / 0.987 / 0.991 / 0.995 | 0.370 / 0.535 / 0.616 / 0.780 / 0.979 | 993 | {'2': 200} |
 | cdm | 0.988 / 0.997 / 0.999 / 0.999 / 1.000 | 0.557 / 0.751 / 0.903 / 0.964 / 1.005 | 991 | {'2': 153, '3': 29, '4': 18} |
 
-### Variant `F5_pyhalo_sigma_0.1` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_sigma_sub': 0.1, 'substructure_model': 'pyhalo_cdm'}`)
+### Variant `F5_pyhalo_sigma_0.1` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_sigma_sub': 0.1, 'substructure_model': 'pyhalo_cdm'}`) — **SUPERSEDED (see label above); do not use**
 
 | Class | measure | S/N quantiles | share below 1 / 3 / 5 |
 |---|---|---|---|
@@ -255,7 +255,7 @@ Source: `results/p4/p4_design_severities_v3.json` (commit `64af798011`; paired w
 | axion | 0.841 / 0.979 / 0.987 / 0.991 / 0.995 | 0.370 / 0.535 / 0.616 / 0.780 / 0.979 | 993 | {'2': 200} |
 | cdm | 0.524 / 0.660 / 0.783 / 0.883 / 0.946 | 0.875 / 0.964 / 0.989 / 1.001 / 1.021 | 991 | {'2': 200} |
 
-## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038)
+## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_severities_v4.json`
 
 Source: `results/p4/p4_design_severities_v4.json` (commit `618c10a6ee`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.
 
@@ -323,7 +323,7 @@ Source: `results/p4/p4_design_severities_v4.json` (commit `618c10a6ee`; paired w
 | axion | 0.837 / 0.976 / 0.987 / 0.991 / 0.994 | 0.365 / 0.535 / 0.630 / 0.786 / 0.977 | 980 | {'2': 200} |
 | cdm | 0.498 / 0.677 / 0.786 / 0.880 / 0.936 | 0.890 / 0.961 / 0.989 / 1.002 / 1.020 | 956 | {'2': 200} |
 
-## Sample sizes for the pre-registration (Monte Carlo) — unit: per_class (n images)
+## Sample sizes for the pre-registration (Monte Carlo) — unit: per_class (n images) — `power_v2.json`
 
 Source: `results/p4/power_v2.json`. n = images per class per rung (3 classes). Holm first-step level 0.0025.
 
@@ -355,7 +355,7 @@ Source: `results/p4/power_v2.json`. n = images per class per rung (3 classes). H
 | 2500 | disc_0.05_delta_0.01: 0.96 / 0.79; disc_0.1_delta_0.02: 1.00 / 0.99; disc_0.1_delta_0.03: 1.00 / 1.00; disc_0.2_delta_0.05: 1.00 / 1.00 |
 | 5000 | disc_0.05_delta_0.01: 1.00 / 0.99; disc_0.1_delta_0.02: 1.00 / 1.00; disc_0.1_delta_0.03: 1.00 / 1.00; disc_0.2_delta_0.05: 1.00 / 1.00 |
 
-## GPU-hour estimate for the proposed final training run (P4 draft 10.1)
+## GPU-hour estimate for the proposed final training run (P4 draft 10.1) — `gpu_estimate_v1.json`
 
 Source: `results/p4/gpu_estimate_v1.json` (from the epoch times recorded in the committed P3 results).
 

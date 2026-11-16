@@ -41,6 +41,34 @@ def summarise(values: np.ndarray) -> dict:
             "share_below": {f"{t}": float(np.mean(values < t)) for t in THRESHOLDS}}
 
 
+# Keys that do not change the numbers or the chunk layout, so they are left out of the chunk stamp. checkpoint_block
+# stays IN the stamp: chunk ids hold only the start index, so a different block size must not reuse old chunks.
+RUN_ONLY_KEYS = ("workers",)
+
+
+def nan_to_none(rows: list[dict]) -> list[dict]:
+    """Chunks are strict JSON: NaN (e.g. an undefined condition number) is stored as null (QA F5)."""
+    return [{k: (None if isinstance(v, float) and v != v else v) for k, v in r.items()} for r in rows]
+
+
+def validate_config(cfg: dict) -> None:
+    """Fail BEFORE any work on settings that would only fail later (QA F4)."""
+    import re
+
+    from lenser.oracle import SUBSTRUCTURE_CLASSES
+
+    if int(cfg["n_per_class"]) < 1:
+        raise SystemExit("n_per_class must be at least 1")
+    if int(cfg.get("checkpoint_block", 250)) < 1:
+        raise SystemExit("checkpoint_block must be at least 1")
+    unknown = set(cfg.get("classes", SUBSTRUCTURE_CLASSES)) - set(SUBSTRUCTURE_CLASSES)
+    if unknown:
+        raise SystemExit(f"unknown classes {sorted(unknown)}; choose from {SUBSTRUCTURE_CLASSES}")
+    bad = [n for n in cfg["variants"] if not re.fullmatch(r"[A-Za-z0-9_.-]+", n)]
+    if bad:
+        raise SystemExit(f"variant names must use letters, digits, _ . - only: {bad}")
+
+
 def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant: str = "v") -> dict:
     """All images of one variant. With `ckpt` (a lenser.checkpoint.ChunkCheckpoint) the work is done in blocks of
     `checkpoint_block` images (config, default 250), each saved when finished and skipped on a restart (D-048):
@@ -63,18 +91,22 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
         for label, start, stop in blocks:
             cid = f"{variant}__{label}__{start:06d}"
             if ckpt is not None and ckpt.is_done(cid):
-                rows += ckpt.load(cid)
+                loaded = ckpt.load(cid)
+                if len(loaded) != stop - start:
+                    raise SystemExit(f"chunk {cid} holds {len(loaded)} images, expected {stop - start}; "
+                                     "use a new checkpoint folder")
+                rows += loaded
                 continue
             jobs = [(label, i) for i in range(start, stop)]
             part = list(ex.map(I.batch_one, jobs, chunksize=max(1, len(jobs) // (4 * workers) or 1)))
             if ckpt is not None:
-                ckpt.save(cid, part)
+                ckpt.save(cid, nan_to_none(part))
             rows += part
             print(f"  {cid}: {stop - start} images", flush=True)
     out = {}
     for k, label in enumerate(classes):
         r = rows[k * n:(k + 1) * n]
-        arr = {key: np.array([x[key] for x in r], dtype=np.float64) for key in r[0]}
+        arr = {key: np.array([np.nan if x[key] is None else x[key] for x in r], dtype=np.float64) for key in r[0]}
         ratio = np.divide(arr["snr_refit"], arr["snr_linear"], out=np.full(n, np.nan), where=arr["snr_linear"] > 0)
         out[label] = {
             "n": n,
@@ -125,12 +157,23 @@ def main(argv: list[str] | None = None) -> int:
     cfg = yaml.safe_load(Path(args.config).read_text())
     check_config_against_registry({"name": cfg["name"], "base_seed": cfg["base_seed"],
                                    "splits": {cfg["split"]: {"split_id": cfg["split_id"]}}}, load_registry())
+    validate_config(cfg)
     results, t0 = {"pairs_with": cfg["pairs_with"], "variants": {}}, time.time()
     from lenser.checkpoint import ChunkCheckpoint, make_stamp
 
-    stamp = make_stamp(config_sha256=provenance.config_sha256(cfg), seed=int(cfg["base_seed"]),
-                       git_commit=provenance.git_commit(), worktree=provenance.worktree_fingerprint(),
-                       dataset_version=f"lenser.sim:{cfg['preset']}:{cfg['pairs_with']}")
+    packages = (*provenance.DEFAULT_PACKAGES, "astropy", "scipy", "colossus", "mcfit")
+    dataset_version = f"lenser.sim:{cfg['preset']}:{cfg['pairs_with']}"
+    # Provenance is taken at the START: that is the code the workers import (QA F1).
+    prov = provenance.collect(seed=int(cfg["base_seed"]), config=cfg, dataset_version=dataset_version,
+                              entry_point=__file__, packages=packages)
+    code_at_start = provenance.code_fingerprint()
+    # Chunk stamp: config without run-only settings, code fingerprint, Python and package versions (QA F2, F3).
+    stamp_cfg = {k: v for k, v in cfg.items() if k not in RUN_ONLY_KEYS}
+    versions = provenance.canonical_json({"python": prov["python_version"], "packages": prov["packages"]})
+    stamp = make_stamp(config_sha256=provenance.config_sha256(stamp_cfg), seed=int(cfg["base_seed"]),
+                       git_commit=code_at_start,   # code fingerprint, not the commit: docs-only commits keep chunks (F3)
+                       worktree="in code fingerprint",
+                       dataset_version=dataset_version + "|" + versions)
     ckpt = ChunkCheckpoint(Path(args.checkpoint_dir or (str(args.out) + ".chunks")), stamp)
     for name, overrides in cfg["variants"].items():
         merged = {**(cfg.get("overrides") or {}), **(overrides or {})}
@@ -143,10 +186,13 @@ def main(argv: list[str] | None = None) -> int:
         results["oracle_cross_check_max_rel_diff"] = cross_check_oracle(
             results["variants"][cc["variant"]]["classes"], Path(cc["path"]))
     results["seconds"] = time.time() - t0
-    prov = provenance.collect(seed=int(cfg["base_seed"]), config=cfg,
-                              dataset_version=f"lenser.sim:{cfg['preset']}:{cfg['pairs_with']}",
-                              entry_point=__file__, packages=(*provenance.DEFAULT_PACKAGES, "astropy", "scipy"))
-    write_results(args.out, results=results, provenance=prov, allow_dirty=args.allow_dirty)
+    code_changed = provenance.code_fingerprint() != code_at_start
+    if code_changed:
+        # Code or configs changed while the run was going: the recorded provenance would not describe all of it.
+        # The numbers are still written (hours of work), but marked dirty so make_macros.py keeps them out of the paper.
+        prov["git_dirty"] = True
+        print("WARNING: code changed during the run; the result is written but marked dirty and cannot reach the paper")
+    write_results(args.out, results=results, provenance=prov, allow_dirty=args.allow_dirty or code_changed)
     print(f"p3_information: wrote {args.out} in {results['seconds']:.0f} s; "
           f"oracle cross-check {results.get('oracle_cross_check_max_rel_diff')}")
     return 0
