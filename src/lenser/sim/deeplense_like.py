@@ -202,6 +202,18 @@ def deeplensesim_vortex_half_length(axion_mass_ev: float) -> float:
     return 0.06 / (2.0 * axion_mass_ev) * 1e-22
 
 
+def angular_diameter_distance_between(cosmo, z1: float, z2: float):
+    """Angular-diameter distance from redshift z1 to z2, across astropy versions (D-047).
+
+    astropy 8 accepts cosmo.angular_diameter_distance(z1, z2) (and deprecates the old name); astropy 7 (the version
+    on Kaggle) only has cosmo.angular_diameter_distance_z1z2(z1, z2). Both give the same quantity.
+    """
+    try:
+        return cosmo.angular_diameter_distance(z1, z2)
+    except TypeError:
+        return cosmo.angular_diameter_distance_z1z2(z1, z2)
+
+
 def sis_host_log_m200(theta_e_arcsec: float, z_lens: float, z_source: float, H0: float, Om0: float, Ob0: float) -> dict:
     """Host halo mass implied by a lens's Einstein radius, for a singular isothermal sphere (re-check N1, D-046).
 
@@ -218,7 +230,7 @@ def sis_host_log_m200(theta_e_arcsec: float, z_lens: float, z_source: float, H0:
 
     cosmo = FlatLambdaCDM(H0=H0, Om0=Om0, Ob0=Ob0)
     d_s = cosmo.angular_diameter_distance(z_source)
-    d_ls = cosmo.angular_diameter_distance(z_lens, z_source)
+    d_ls = angular_diameter_distance_between(cosmo, z_lens, z_source)
     theta = (theta_e_arcsec * u.arcsec).to(u.rad).value
     sigma = (const.c * np.sqrt(theta * d_s / (4.0 * np.pi * d_ls))).to(u.m / u.s)
     rho_c = cosmo.critical_density(z_lens).to(u.kg / u.m ** 3)
@@ -268,7 +280,7 @@ class DeepLenseLikeSimulator:
         else:
             d_l = cosmo.angular_diameter_distance(zl).to(u.m).value
             d_s = cosmo.angular_diameter_distance(zs).to(u.m).value
-            d_ls = cosmo.angular_diameter_distance(zl, zs).to(u.m).value
+            d_ls = angular_diameter_distance_between(cosmo, zl, zs).to(u.m).value
         g_over_c2 = (const.G / const.c**2).to(u.m / u.kg).value
         msun = const.M_sun.to(u.kg).value
         # theta_E(M) = sqrt(4 G M / c^2 * D_LS / (D_L D_S)) = _theta_coeff * sqrt(M / M_sun)

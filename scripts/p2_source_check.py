@@ -176,7 +176,9 @@ def check_einstein_radius(cfg: dict) -> dict:
     # (b) textbook: angular-diameter distances, D_LS from the lens to the source
     dl = cosmo.angular_diameter_distance(zl).to(u.m).value
     ds = cosmo.angular_diameter_distance(zs).to(u.m).value
-    dls = cosmo.angular_diameter_distance(zl, zs).to(u.m).value
+    from lenser.sim.deeplense_like import angular_diameter_distance_between
+
+    dls = angular_diameter_distance_between(cosmo, zl, zs).to(u.m).value
     theta_ad = theta_e_point_mass(m_kg, dl, ds, dls)
     return {
         "theta_E_deeplensesim_arcsec": theta_dls,

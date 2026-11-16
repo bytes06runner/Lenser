@@ -123,7 +123,7 @@ def test_sis_m200_is_self_consistent():
     mean_density = (m / (4.0 / 3.0 * math.pi * r ** 3)).to(u.kg / u.m ** 3)
     assert (mean_density / cosmo.critical_density(0.5).to(u.kg / u.m ** 3)).value == pytest.approx(200.0, rel=1e-6)
     sigma = out["sigma_v_km_s"] * u.km / u.s
-    theta = (4 * math.pi * (sigma / const.c) ** 2 * cosmo.angular_diameter_distance(0.5, 1.0)
+    theta = (4 * math.pi * (sigma / const.c) ** 2 * dl.angular_diameter_distance_between(cosmo, 0.5, 1.0)
              / cosmo.angular_diameter_distance(1.0)).decompose().value
     assert (theta * u.rad).to(u.arcsec).value == pytest.approx(1.3, rel=1e-6)
     assert dl.sis_host_log_m200(2.0, 0.5, 1.0, 70.0, 0.3, 0.05)["log_m200"] > out["log_m200"]

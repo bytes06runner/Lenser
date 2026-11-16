@@ -357,3 +357,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **N5, N6, N8 fixed in the draft and glossary:** the class-wise ECE estimator is stated as implemented, and its noise floor is listed as still to be simulated; the refit S/N is an upper bound; the GPU estimate covers training only.
 - **N7 fixed:** the local environment had pyHalo 1.4.3 (left over from the compatibility search); reinstalled the pinned 1.4.6 and re-ran the tests.
 - **Srijeet's explanation:** _to fill_
+
+### D-047 | 2026-11-16 | P3b | astropy version mismatch broke the corrected pyHalo run on Kaggle; fixed and tested in a Kaggle-like environment
+- **What happened:** the corrected pyHalo information run (kernel `lenser-p3b-information-pyhalo`, version 3) failed within a minute: `angular_diameter_distance(z1, z2)` with two redshifts exists only in astropy 8, while Kaggle's image has astropy 7.2.3 and our `sim` extra allowed `astropy>=7.0`. Local tests ran on astropy 8 and could not see it. lenstronomy 1.14.3 itself makes the same call for multi-plane lensing, so line-of-sight rungs would also have failed on astropy 7. Earlier Kaggle results are unaffected (single-plane, one-redshift distances only).
+- **Fix:** the `sim` extra now requires `astropy>=8.0,<9` (Kaggle's install upgrades it); our own calls go through `angular_diameter_distance_between` (works with both interfaces; tested with stand-ins for both). The simulator, pyHalo, information-limit, source and resampling tests (93) pass in a separate environment matching Kaggle (Python 3.13, Kaggle's numpy, starting from astropy 7.2.3, upgraded by our install), and a tiny end-to-end run of the v3 configuration succeeds there, also from an empty home folder (D-045).
+- **Process change:** before pushing a Kaggle job, run its tests in that Kaggle-like environment (scratch venv) as well as locally.
+- **Srijeet's explanation:** _to fill_

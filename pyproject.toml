@@ -31,7 +31,7 @@ lit = [
 # because image pixels depend on its numerics; bump only with a new decision entry.
 sim = [
   "lenstronomy==1.14.3",
-  "astropy>=7.0,<9",
+  "astropy>=8.0,<9",   # lenstronomy 1.14.3 multi-plane needs the two-redshift distance call (D-047)
   "scipy>=1.11",
   "matplotlib>=3.8",
   "nbformat>=5.9",

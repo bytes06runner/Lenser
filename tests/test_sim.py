@@ -344,3 +344,20 @@ def test_unknown_instrument():
         pytest.skip("needs the sim extra")
     with pytest.raises(ValueError):
         dl.instrument_settings("jwst")
+
+
+def test_angular_diameter_distance_between_works_with_both_astropy_interfaces():
+    """D-047: astropy 7 (Kaggle) has only angular_diameter_distance_z1z2; astropy 8 also takes two redshifts."""
+    class Astropy7Like:
+        def angular_diameter_distance(self, z):
+            return ("one", z)
+
+        def angular_diameter_distance_z1z2(self, z1, z2):
+            return ("z1z2", z1, z2)
+
+    class Astropy8Like:
+        def angular_diameter_distance(self, z1, z2=None):
+            return ("two", z1, z2)
+
+    assert dl.angular_diameter_distance_between(Astropy7Like(), 0.5, 1.0) == ("z1z2", 0.5, 1.0)
+    assert dl.angular_diameter_distance_between(Astropy8Like(), 0.5, 1.0) == ("two", 0.5, 1.0)
