@@ -49,8 +49,14 @@ RUN_ONLY_KEYS = ("workers",)
 
 
 def nan_to_none(rows: list[dict]) -> list[dict]:
-    """Chunks are strict JSON: NaN (e.g. an undefined condition number) is stored as null (QA F5)."""
-    return [{k: (None if isinstance(v, float) and v != v else v) for k, v in r.items()} for r in rows]
+    """Chunks are strict JSON: NaN or infinity (e.g. an undefined condition number, a flagged t*) is stored as null
+    (QA F5, D-057)."""
+    return [{k: (None if isinstance(v, float) and not np.isfinite(v) else v) for k, v in r.items()} for r in rows]
+
+
+def finite_list(a: np.ndarray) -> list:
+    """Per-image values for the results file (strict JSON): non-finite values become null."""
+    return [float(x) if np.isfinite(x) else None for x in np.asarray(a, dtype=np.float64)]
 
 
 def validate_config(cfg: dict) -> None:
@@ -121,6 +127,33 @@ def los_convergence(arr: dict) -> dict:
             "tolerance": LOS_CONVERGENCE_TOLERANCE, "converged": bool(med < LOS_CONVERGENCE_TOLERANCE)}
 
 
+# D-057 rule (replaces D-056's for the corrected estimator; D-056's metric is still reported): on images with a finite
+# t*, the inflated estimate is converged if (i) t* is finite for at least LOS_TSTAR_FINITE_MIN of the images, (ii) the
+# SIGNED median relative change of the inflated estimate from M/2 to M is below LOS_INFL_TOLERANCE in size, and (iii)
+# cross-fit <= inflated <= plug-in holds for at least LOS_ORDER_MIN of the images. Fixed before the re-run.
+LOS_TSTAR_FINITE_MIN = 0.95
+LOS_INFL_TOLERANCE = 0.02
+LOS_ORDER_MIN = 0.90
+
+
+def los_convergence_corrected(arr: dict, m: int) -> dict:
+    """The D-057 convergence rule for the inflated line-of-sight estimate (see the constants above)."""
+    infl, infl_half = arr.get("snr_prior_los_infl"), arr.get(f"snr_prior_los_infl_m{m // 2}")
+    if infl is None or infl_half is None:
+        return {"checked": False}
+    plug, cf = arr["snr_prior_los"], arr["snr_prior_los_cf"]
+    finite = np.isfinite(infl)
+    both = finite & np.isfinite(infl_half) & (infl > 0)
+    signed = float(np.median((infl[both] - infl_half[both]) / infl[both])) if both.any() else float("nan")
+    order = float(np.mean((cf[finite] <= infl[finite] + 1e-12) & (infl[finite] <= plug[finite] + 1e-12))) \
+        if finite.any() else float("nan")
+    share_finite = float(np.mean(finite))
+    ok = (share_finite >= LOS_TSTAR_FINITE_MIN and abs(signed) < LOS_INFL_TOLERANCE and order >= LOS_ORDER_MIN)
+    return {"checked": True, "m": m, "share_t_star_finite": share_finite, "signed_median_rel_change": signed,
+            "share_ordered_cf_infl_plugin": order, "rule": {"t_star_finite_min": LOS_TSTAR_FINITE_MIN,
+            "tolerance": LOS_INFL_TOLERANCE, "order_min": LOS_ORDER_MIN}, "converged": bool(ok)}
+
+
 def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant: str = "v") -> dict:
     """All images of one variant. With `ckpt` (a lenser.checkpoint.ChunkCheckpoint) the work is done in blocks of
     `checkpoint_block` images (config, default 250), each saved when finished and skipped on a restart (D-048):
@@ -159,24 +192,29 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
     for k, label in enumerate(classes):
         r = rows[k * n:(k + 1) * n]
         arr = {key: np.array([np.nan if x[key] is None else x[key] for x in r], dtype=np.float64) for key in r[0]}
-        measures = ("snr_oracle", "snr_linear", "snr_refit") + tuple(m for m in ("snr_prior", "snr_prior_los")
-                                                                      if m in arr)
-        los_extra = tuple(sorted(k for k in arr if k.startswith("snr_prior_los_m"))) + \
+        measures = ("snr_oracle", "snr_linear", "snr_refit") + tuple(
+            m for m in ("snr_prior", "snr_prior_los", "snr_prior_los_infl", "snr_prior_los_cf") if m in arr)
+        los_extra = tuple(sorted(k for k in arr if k.startswith(("snr_prior_los_m", "snr_prior_los_infl_m",
+                                                                  "snr_prior_los_cf_m", "los_t_star")))) + \
             (("los_projection_kurtosis",) if "los_projection_kurtosis" in arr else ())
         ratio = np.divide(arr["snr_refit"], arr["snr_linear"], out=np.full(n, np.nan), where=arr["snr_linear"] > 0)
         out[label] = {
             "n": n,
-            "per_image": {k2: arr[k2].tolist() for k2 in measures + ("fraction_absorbed_linear", "condition_number")
+            "per_image": {k2: finite_list(arr[k2]) for k2 in measures + ("fraction_absorbed_linear", "condition_number")
                           + (("prior_nonlinearity_max",) if "prior_nonlinearity_max" in arr else ()) + los_extra
                           + tuple(k3 for k3 in ("refit_nfev", "refit_shift_steps") if k3 in arr)},
             "refit_shift_steps_quantiles": (summarise(arr["refit_shift_steps"])["quantiles"]
                                             if "refit_shift_steps" in arr else None),
-            "summary": {k2: summarise(arr[k2]) for k2 in measures},
+            "summary": {k2: summarise(arr[k2][np.isfinite(arr[k2])]) for k2 in measures},
+            **({"n_los_flagged": int(np.sum(~np.isfinite(arr["snr_prior_los_infl"])))}
+               if "snr_prior_los_infl" in arr else {}),
             "fraction_absorbed_linear_quantiles": summarise(arr["fraction_absorbed_linear"])["quantiles"],
             "refit_over_linear_quantiles": summarise(ratio[np.isfinite(ratio)])["quantiles"],
             "condition_number_max": float(arr["condition_number"].max()),
             **({"prior_nonlinearity_quantiles": summarise(arr["prior_nonlinearity_max"])["quantiles"]}
                if "prior_nonlinearity_max" in arr else {}),
+            **({"los_convergence_corrected": los_convergence_corrected(arr, int(cfg.get("los_samples", 0)))}
+               if "snr_prior_los_infl" in arr else {}),
             **({"los_convergence": los_convergence(arr), "los_kurtosis_quantiles":
                 summarise(arr["los_projection_kurtosis"][np.isfinite(arr["los_projection_kurtosis"])])["quantiles"]}
                if "snr_prior_los" in arr else {}),
