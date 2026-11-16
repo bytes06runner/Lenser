@@ -321,6 +321,90 @@ Source: `results/p4/p4_design_severities_v4.json` (commit `618c10a6ee`; paired w
 | axion | 0.837 / 0.976 / 0.987 / 0.991 / 0.994 | 0.365 / 0.535 / 0.630 / 0.786 / 0.977 | 980 | {'2': 200} |
 | cdm | 0.498 / 0.677 / 0.786 / 0.880 / 0.936 | 0.890 / 0.961 / 0.989 / 1.002 / 1.020 | 956 | {'2': 200} |
 
+## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_severities_v5.json`
+
+Source: `results/p4/p4_design_severities_v5.json` (commit `123bc158f0`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.
+
+### Variant `F1_psf_0.2` (overrides: `{'psf_fwhm': 0.2}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 21.6 / 27.9 / 32.4 / 39.6 / 49.2 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 1.72 / 2.04 / 2.53 / 4.09 / 11.1 | 0.0000 / 0.6500 / 0.7850 |
+| axion | snr_refit | 1.53 / 1.78 / 2.28 / 3.54 / 10.8 | 0.0000 / 0.6950 / 0.7950 |
+| cdm | snr_oracle | 15.4 / 23.9 / 31.4 / 40.8 / 55.2 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 5.04 / 8.53 / 12.1 / 16.8 / 24.9 | 0.0000 / 0.0200 / 0.0450 |
+| cdm | snr_refit | 5 / 8.41 / 12.1 / 16.5 / 24.6 | 0.0000 / 0.0200 / 0.0500 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.844 / 0.984 / 0.994 / 0.997 / 0.998 | 0.714 / 0.864 / 0.944 / 0.990 / 1.047 | 1.12e+03 | {'2': 200} |
+| cdm | 0.562 / 0.760 / 0.841 / 0.892 / 0.958 | 0.918 / 0.977 / 0.993 / 1.003 / 1.024 | 1.1e+03 | {'2': 200} |
+
+### Variant `F1_psf_0.3` (overrides: `{'psf_fwhm': 0.3}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 18.7 / 23.6 / 27.1 / 33.6 / 41.2 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 1.24 / 1.56 / 1.98 / 3.19 / 9.31 | 0.0000 / 0.7300 / 0.8150 |
+| axion | snr_refit | 1.32 / 1.57 / 2.02 / 2.99 / 9.18 | 0.0000 / 0.7500 / 0.8200 |
+| cdm | snr_oracle | 13.1 / 20 / 26.4 / 34.5 / 46.7 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 4.03 / 6.43 / 9.19 / 12.8 / 18.8 | 0.0000 / 0.0300 / 0.0950 |
+| cdm | snr_refit | 3.97 / 6.42 / 9.16 / 12.7 / 18.8 | 0.0000 / 0.0350 / 0.1000 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.857 / 0.985 / 0.994 / 0.998 / 0.999 | 0.817 / 0.961 / 0.998 / 1.084 / 1.186 | 1.33e+03 | {'2': 200} |
+| cdm | 0.638 / 0.800 / 0.876 / 0.918 / 0.966 | 0.920 / 0.981 / 0.996 / 1.008 / 1.037 | 1.31e+03 | {'2': 200} |
+
+### Variant `F1_psf_0.45` (overrides: `{'psf_fwhm': 0.45}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 14.9 / 18.5 / 21.3 / 26.5 / 32.1 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 0.91 / 1.21 / 1.57 / 2.42 / 7.08 | 0.1000 / 0.7850 / 0.8950 |
+| axion | snr_refit | 1.03 / 1.28 / 1.65 / 2.37 / 6.84 | 0.0500 / 0.7900 / 0.8950 |
+| cdm | snr_oracle | 10.2 / 15.9 / 21.1 / 27.6 / 37.4 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 2.69 / 4.49 / 6.61 / 9.03 / 12.9 | 0.0050 / 0.0700 / 0.3150 |
+| cdm | snr_refit | 2.72 / 4.52 / 6.56 / 8.9 / 12.8 | 0.0050 / 0.0700 / 0.3150 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.881 / 0.988 / 0.994 / 0.998 / 0.999 | 0.873 / 0.969 / 1.015 / 1.110 / 1.233 | 1.9e+03 | {'2': 200} |
+| cdm | 0.732 / 0.846 / 0.899 / 0.937 / 0.973 | 0.933 / 0.979 / 0.998 / 1.013 / 1.041 | 1.89e+03 | {'2': 200} |
+
+### Variant `F1_psf_0.6` (overrides: `{'psf_fwhm': 0.6}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 11.8 / 14.7 / 16.9 / 21.2 / 25.4 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 0.703 / 0.974 / 1.25 / 1.85 / 5.26 | 0.2750 / 0.8300 / 0.9300 |
+| axion | snr_refit | 0.786 / 1.01 / 1.31 / 1.85 / 5.12 | 0.2350 / 0.8400 / 0.9400 |
+| cdm | snr_oracle | 8.36 / 13.2 / 17.3 / 22.3 / 30.5 | 0.0000 / 0.0000 / 0.0050 |
+| cdm | snr_linear | 1.88 / 3.28 / 4.8 / 6.57 / 9.56 | 0.0150 / 0.2000 / 0.5250 |
+| cdm | snr_refit | 1.89 / 3.33 / 4.74 / 6.47 / 9.71 | 0.0150 / 0.2050 / 0.5200 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.908 / 0.989 / 0.994 / 0.997 / 0.999 | 0.877 / 0.967 / 1.015 / 1.114 / 1.239 | 2.71e+03 | {'2': 200} |
+| cdm | 0.787 / 0.880 / 0.919 / 0.952 / 0.980 | 0.928 / 0.979 / 1.000 / 1.020 / 1.058 | 2.69e+03 | {'2': 200} |
+
+### Variant `R0` (overrides: `{}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 24.7 / 32.7 / 38.5 / 47 / 60 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 3.16 / 3.78 / 4.43 / 6.2 / 14.7 | 0.0000 / 0.0350 / 0.6200 |
+| axion | snr_refit | 1.74 / 2.02 / 2.53 / 4.19 / 13.3 | 0.0000 / 0.6650 / 0.7800 |
+| cdm | snr_oracle | 19 / 29.1 / 38 / 48.9 / 67.4 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 6.89 / 12.2 / 17 / 24.2 / 34.8 | 0.0000 / 0.0150 / 0.0250 |
+| cdm | snr_refit | 6.58 / 12 / 16.8 / 23.1 / 33.7 | 0.0000 / 0.0150 / 0.0250 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.823 / 0.977 / 0.987 / 0.991 / 0.994 | 0.369 / 0.540 / 0.634 / 0.824 / 0.981 | 999 | {'2': 200} |
+| cdm | 0.471 / 0.687 / 0.778 / 0.851 / 0.937 | 0.890 / 0.965 / 0.985 / 0.998 / 1.015 | 987 | {'2': 200} |
+
 ## Sample sizes for the pre-registration (Monte Carlo) — unit: per_class (n images) — `power_v2.json`
 
 Source: `results/p4/power_v2.json`. n = images per class per rung (3 classes). Holm first-step level 0.0025.

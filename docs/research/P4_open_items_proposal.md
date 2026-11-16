@@ -18,9 +18,11 @@ the fallback is 3 seeds for the pretrained models (ensembles of 3 are still info
 Reading of `p4_design_severities_v3` (valid R0/F1/F2/F3) and `_v4` (corrected F5) on the design splits:
 - **F2 noise:** the three tested levels move the cold-dark-matter refit S/N from well above 3 to around it — a usable
   dose-response. **Propose:** R0, ×2, ×4, ×8 noise.
-- **F1 blur:** the tested widths up to 0.2 arcsec barely move the information. **Propose:** add wider PSFs (up to
-  Euclid-like and beyond) in one more small design run on the Mac (CPU), then choose three widths spanning the range;
-  keep 0.2 arcsec as the mildest.
+- **F1 blur:** v3 showed widths up to 0.2 arcsec barely move the information (Euclid VIS, 0.16 arcsec, is inside that
+  range). The wider-blur run `p4_design_severities_v5` (D-051; R0 and 0.2 to 0.6 arcsec on the same lenses) shows a
+  smooth, monotone dose-response: the refit S/N falls step by step with width for both classes, and the share of images
+  below 3 grows, most for the vortex class. Even at 0.6 arcsec most point-mass CDM images stay above 3, so blur alone
+  does not erase that signal. **Propose:** R0, then 0.2, 0.45 and 0.6 arcsec (mild, medium, ground-based seeing).
 - **F3 lens diversity:** the information barely changes (as intended): this factor targets the ring-size shortcut
   (prediction P-1), not the signal. **Propose:** small / medium / large as designed.
 - **F5 physical CDM (pyHalo, host = SIS M200):** at all three tested abundances the refit S/N is below detection for
