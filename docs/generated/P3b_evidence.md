@@ -23,6 +23,24 @@ Source: `results/p3b/cosmos_inventory_v2.json`. Archive `COSMOS_23.5_training_sa
 | train | [0, 1, 2, 3, 4, 5, 6, 7] | 13389 |
 | val | [8] | 1643 |
 
+## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038)
+
+> **SUPERSEDED (D-046): pyHalo host mass set to the lens's point-mass 'main halo mass' instead of its M200; do not use.**
+
+Source: `results/p3b/p3b_information_pyhalo_v2.json` (commit `64af798011`; paired with `p3_baselines_sim_v1/test`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Quantiles 5 / 25 / 50 / 75 / 95 %.
+
+### Variant `pyhalo_cdm_mlow7` (overrides: `{'pyhalo_log_mlow': 7.0, 'substructure_model': 'pyhalo_cdm'}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| cdm | snr_oracle | 1.82 / 2.14 / 2.43 / 2.85 / 3.76 | 0.0004 / 0.8086 / 0.9948 |
+| cdm | snr_linear | 0.0284 / 0.0496 / 0.0814 / 0.155 / 0.482 | 0.9886 / 0.9998 / 1.0000 |
+| cdm | snr_refit | 0.0225 / 0.0448 / 0.0776 / 0.152 / 0.48 | 0.9884 / 0.9998 / 1.0000 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| cdm | 0.966 / 0.996 / 0.999 / 1.000 / 1.000 | 0.723 / 0.917 / 0.974 / 0.997 / 1.014 | 1.01e+03 | {'1': 55, '2': 3659, '3': 814, '4': 472} |
+
 ## Sample sizes for the pre-registration (Monte Carlo) — unit: per_class (n images)
 
 Source: `results/p4/power_v2.json`. n = images per class per rung (3 classes). Holm first-step level 0.0025.
