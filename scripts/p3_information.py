@@ -69,6 +69,32 @@ def validate_config(cfg: dict) -> None:
     bad = [n for n in cfg["variants"] if not re.fullmatch(r"[A-Za-z0-9_.-]+", n)]
     if bad:
         raise SystemExit(f"variant names must use letters, digits, _ . - only: {bad}")
+    for name, ov in cfg["variants"].items():
+        m = int({**cfg, **(ov or {})}.get("los_samples", 0))
+        if m == 1 or m < 0:
+            raise SystemExit(f"variant {name}: los_samples must be 0 (off) or at least 2")
+        if m and not cfg.get("prior_aware", False):
+            raise SystemExit(f"variant {name}: los_samples needs prior_aware: true")
+
+
+# Variant keys that are not simulator settings (D-055): `instrument` renders the rung on that instrument's grid
+# (lenser.sim.deeplense_like.instrument_rung_settings); `los_samples` sets the number of line-of-sight samples for
+# the prior-aware limit of that variant (overrides the config-level value).
+SPECIAL_VARIANT_KEYS = ("instrument", "los_samples")
+
+
+def variant_settings(cfg: dict, overrides: dict | None):
+    """(SimSettings, run config for this variant, instrument record or None, recorded overrides)."""
+    from lenser.sim.deeplense_like import PRESETS, SimSettings, instrument_rung_settings
+
+    merged = {**(cfg.get("overrides") or {}), **(overrides or {})}
+    special = {k: merged.pop(k) for k in SPECIAL_VARIANT_KEYS if k in merged}
+    settings = SimSettings.from_dict(merged, base=PRESETS[cfg["preset"]])
+    record = None
+    if "instrument" in special:
+        settings, record = instrument_rung_settings(str(special["instrument"]), settings)
+    vcfg = {**cfg, **({"los_samples": int(special["los_samples"])} if "los_samples" in special else {})}
+    return settings, vcfg, record, {**merged, **special}
 
 
 def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant: str = "v") -> dict:
@@ -82,7 +108,7 @@ def run_variant(cfg: dict, settings_dict: dict, workers: int, ckpt=None, variant
     from lenser import information as I
 
     init_args = (settings_dict, int(cfg["base_seed"]), int(cfg["split_id"]), _nuisance(cfg), float(cfg["rcond"]),
-                 int(cfg["refit_max_nfev"]), bool(cfg.get("prior_aware", False)))
+                 int(cfg["refit_max_nfev"]), bool(cfg.get("prior_aware", False)), int(cfg.get("los_samples", 0)))
     from lenser.parallel import prewarm_caches
 
     prewarm_caches()   # create colossus cache folders before the workers race to (D-045)
@@ -148,7 +174,6 @@ def main(argv: list[str] | None = None) -> int:
     from lenser import provenance
     from lenser.registry import check_config_against_registry, load_registry
     from lenser.results_io import write_results
-    from lenser.sim.deeplense_like import PRESETS, SimSettings
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("config")
@@ -181,10 +206,9 @@ def main(argv: list[str] | None = None) -> int:
                        dataset_version=dataset_version + "|" + versions)
     ckpt = ChunkCheckpoint(Path(args.checkpoint_dir or (str(args.out) + ".chunks")), stamp)
     for name, overrides in cfg["variants"].items():
-        merged = {**(cfg.get("overrides") or {}), **(overrides or {})}
-        settings = SimSettings.from_dict(merged, base=PRESETS[cfg["preset"]])
-        v = run_variant(cfg, settings.to_dict(), int(cfg["workers"]), ckpt=ckpt, variant=name)
-        results["variants"][name] = {"overrides": merged, "classes": v}
+        settings, vcfg, record, recorded = variant_settings(cfg, overrides)
+        v = run_variant(vcfg, settings.to_dict(), int(cfg["workers"]), ckpt=ckpt, variant=name)
+        results["variants"][name] = {"overrides": recorded, "classes": v, **({"instrument": record} if record else {})}
         print(f"variant {name}: done ({time.time() - t0:.0f} s)", flush=True)
     if cfg.get("cross_check_oracle"):
         cc = cfg["cross_check_oracle"]

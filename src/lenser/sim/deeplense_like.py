@@ -137,6 +137,8 @@ class SimSettings:
             raise ValueError(f"unknown source_model {self.source_model!r}; choose from {SOURCE_MODELS}")
         if self.substructure_model not in SUBSTRUCTURE_MODELS:
             raise ValueError(f"unknown substructure_model {self.substructure_model!r}; choose from {SUBSTRUCTURE_MODELS}")
+        if not self.pyhalo_los_normalization >= 0:
+            raise ValueError("pyhalo_los_normalization must be >= 0")
         if self.sub_slope == -1.0:
             raise ValueError("sub_slope = -1 needs a logarithmic sampler; not supported")
         if self.num_pix <= 0 or self.pix_scale <= 0:
@@ -259,7 +261,13 @@ def seeded_global_numpy(seed_int: int):
         np.random.set_state(state)
 
 
-COMPONENTS: dict[str, int] = {"source": 0, "exposure": 1, "macro": 2, "substructure": 3, "knots": 4, "noise": 5}
+def pyhalo_cone_arcsec(s: SimSettings) -> float:
+    """Opening angle of pyHalo's rendering cone: the setting if given, else 1.2 x the image diagonal."""
+    return s.pyhalo_cone_arcsec or 1.2 * math.sqrt(2.0) * s.num_pix * s.pix_scale
+
+
+COMPONENTS: dict[str, int] = {"source": 0, "exposure": 1, "macro": 2, "substructure": 3, "knots": 4, "noise": 5,
+                              "line_of_sight": 6}
 
 
 def component_rng(seed: np.random.SeedSequence, component: str) -> np.random.Generator:
@@ -344,21 +352,47 @@ class DeepLenseLikeSimulator:
                                         "sub_total_mass": float(masses.sum())}
 
     def _cdm_pyhalo(self, rng: np.random.Generator, theta_e: float) -> tuple[list[str], list[dict], dict, list[float]]:
-        """A pyHalo CDM realization (truncated NFW subhaloes, optional line-of-sight haloes, and the negative
-        convergence sheets pyHalo adds so the mean density is unchanged). Seeded from this image's
-        substructure stream through numpy's global state (pyHalo has no seed argument)."""
+        """A pyHalo CDM SUBHALO realization (truncated NFW subhaloes and the negative convergence sheet pyHalo adds
+        so the mean density is unchanged), seeded from this image's substructure stream. Line-of-sight haloes are
+        NOT drawn here: they come from their own stream in `_line_of_sight`, so switching them on leaves the
+        subhaloes of every image unchanged (paired rungs F5 -> F6; D-055)."""
+        return self._pyhalo_realization(rng, theta_e, sigma_sub=self.s.pyhalo_sigma_sub, los_normalization=0.0)
+
+    def _line_of_sight(self, rng: np.random.Generator, theta_e: float) -> tuple[list[str], list[dict], dict, list[float]]:
+        """pyHalo line-of-sight haloes (field haloes between observer and source, with pyHalo's two-halo term and
+        negative convergence sheets on every plane), WITHOUT subhaloes, from this image's line_of_sight stream.
+        Added to every class when pyhalo_los_normalization > 0: interlopers do not depend on what the lens contains."""
+        names, kws, params, zs = self._pyhalo_realization(rng, theta_e, sigma_sub=0.0,
+                                                          los_normalization=self.s.pyhalo_los_normalization)
+        return names, kws, {"n_los_halos": params["n_halos"], "los_halo_total_mass": params["halo_total_mass"],
+                            "n_los_planes": len(set(zs))}, zs
+
+    def line_of_sight_sample(self, seed: np.random.SeedSequence, m: int, theta_e: float):
+        """Another possible line of sight for the SAME lens: realization number m >= 1 from a stream that differs
+        from the image's own (spawn key + (line_of_sight, m)). Used by lenser.information to estimate how much the
+        unknown interlopers can make an image vary (D-055). Returns (names, kwargs, redshifts)."""
+        if m < 1:
+            raise ValueError("sample numbers start at 1 (0 is the image's own line of sight)")
+        key = tuple(seed.spawn_key) + (COMPONENTS["line_of_sight"], int(m))
+        rng = np.random.default_rng(np.random.SeedSequence(entropy=seed.entropy, spawn_key=key))
+        names, kws, _, zs = self._line_of_sight(rng, theta_e)
+        return names, kws, zs
+
+    def _pyhalo_realization(self, rng: np.random.Generator, theta_e: float, sigma_sub: float,
+                            los_normalization: float) -> tuple[list[str], list[dict], dict, list[float]]:
+        """One pyHalo CDM realization seeded from `rng` through numpy's global state (pyHalo has no seed argument)."""
         from pyHalo.PresetModels.cdm import CDM
 
         s = self.s
-        cone = s.pyhalo_cone_arcsec or 1.2 * math.sqrt(2.0) * s.num_pix * s.pix_scale
+        cone = pyhalo_cone_arcsec(s)
         # The host halo IS the lens: its total (M200) mass sets pyHalo's subhalo infall, tidal truncation and
         # spatial distribution. It is derived from this image's Einstein radius (SIS approximation, D-046).
         host = sis_host_log_m200(theta_e, s.z_lens, s.z_source, s.H0, s.Om0, s.Ob0)
         log_m_host = s.pyhalo_log_m_host if s.pyhalo_log_m_host is not None else host["log_m200"]
         with seeded_global_numpy(int(rng.integers(0, 2**32 - 1))):
-            real = CDM(s.z_lens, s.z_source, sigma_sub=s.pyhalo_sigma_sub, log_mlow=s.pyhalo_log_mlow,
+            real = CDM(s.z_lens, s.z_source, sigma_sub=sigma_sub, log_mlow=s.pyhalo_log_mlow,
                        log_mhigh=s.pyhalo_log_mhigh, shmf_log_slope=s.pyhalo_shmf_log_slope,
-                       cone_opening_angle_arcsec=cone, LOS_normalization=s.pyhalo_los_normalization,
+                       cone_opening_angle_arcsec=cone, LOS_normalization=los_normalization,
                        log_m_host=log_m_host, c_host=s.pyhalo_c_host,
                        kwargs_cosmo={"H0": s.H0, "Om0": s.Om0, "Ob0": s.Ob0})
             names, redshifts, kwargs, numerical = real.lensing_quantities()
@@ -465,6 +499,18 @@ class DeepLenseLikeSimulator:
         exp_time: float
         params: dict
         lens_redshifts: list | None = None   # None = every deflector at the lens redshift (single plane)
+        n_line_of_sight: int = 0             # the LAST n entries of lens_list are line-of-sight haloes (and sheets)
+
+        def smooth_lens(self) -> tuple[list, list, list | None]:
+            """(lens_list, lens_kw, lens_redshifts) of everything EXCEPT the class's substructure: the macro lens
+            (SIE + shear, always the first two entries) plus any line-of-sight haloes. Line-of-sight haloes are in
+            every class, so they belong to the reference image the substructure is compared with (D-055)."""
+            n = self.n_line_of_sight
+            if n == 0:
+                return list(self.lens_list[:2]), [dict(k) for k in self.lens_kw[:2]], None
+            return (list(self.lens_list[:2]) + list(self.lens_list[-n:]),
+                    [dict(k) for k in self.lens_kw[:2]] + [dict(k) for k in self.lens_kw[-n:]],
+                    list(self.lens_redshifts[:2]) + list(self.lens_redshifts[-n:]))
 
     def draw(self, label: str, seed: np.random.SeedSequence) -> "DeepLenseLikeSimulator.Parts":
         """Draw all ingredients of one image from its seed (no rendering, no noise)."""
@@ -487,11 +533,22 @@ class DeepLenseLikeSimulator:
         else:
             extra = ([], [], {})
         params.update(extra[2])
+        lens_list, lens_kw = lens_list + extra[0], lens_kw + extra[1]
+        n_los = 0
+        if s.pyhalo_los_normalization > 0:
+            # line-of-sight haloes for EVERY class, from their own stream (D-055)
+            los_names, los_kw, los_par, los_z = self._line_of_sight(component_rng(seed, "line_of_sight"),
+                                                                    params["theta_E"])
+            if redshifts is None:
+                redshifts = [s.z_lens] * len(lens_list)
+            redshifts = redshifts + los_z
+            lens_list, lens_kw = lens_list + los_names, lens_kw + [dict(k) for k in los_kw]
+            n_los = len(los_names)
+            params.update(los_par)
         params.update(src_par)
         params.update({"label": label, "exp_time": exp_time,
                        "seed_entropy": int(seed.entropy), "seed_spawn_key": list(seed.spawn_key)})
-        return self.Parts(lens_list + extra[0], lens_kw + extra[1], src_list, src_kw, float(exp_time), params,
-                          redshifts)
+        return self.Parts(lens_list, lens_kw, src_list, src_kw, float(exp_time), params, redshifts, n_los)
 
     def _lens_model(self, lens_list: list, lens_redshifts: list | None):
         from lenstronomy.LensModel.lens_model import LensModel
@@ -594,4 +651,22 @@ def instrument_settings(instrument: str, base: SimSettings | None = None, num_pi
               "derived": {"background_rms": float(data["background_rms"]), "exposure_time": float(data["exposure_time"]),
                           "pixel_scale": float(band["pixel_scale"]), "psf_fwhm": float(band["seeing"]),
                           "source_magnitude": float(source_magnitude), "source_amp": float(src_amp[0]["amp"])}}
+    return settings, record
+
+
+def instrument_rung_settings(instrument: str, base: SimSettings, **kwargs) -> tuple[SimSettings, dict]:
+    """Settings for a ladder rung observed with `instrument` (F7, R4a, R4b; pre-registration §3, D-055).
+
+    The image is rendered on the instrument's pixel grid over (at least) the field of view of `base` (the R0 grid):
+    `fov_num_pix` instrument pixels, later resampled to the R0 grid by lenser.sim.resample. pyHalo's rendering cone
+    is fixed to the one `base` would use, so a lens drawn from the same seed gets the same subhaloes and line of
+    sight as on the R0-grid rungs (pairing). Every other observing quantity comes from instrument_settings."""
+    from lenser.sim.resample import fov_num_pix
+
+    probe, _ = instrument_settings(instrument, base=base, **kwargs)
+    n = fov_num_pix(base.num_pix, base.pix_scale, probe.pix_scale)
+    paired = dataclasses.replace(base, pyhalo_cone_arcsec=pyhalo_cone_arcsec(base))
+    settings, record = instrument_settings(instrument, base=paired, num_pix=n, **kwargs)
+    record["resample_to"] = {"num_pix": int(base.num_pix), "pix_scale": float(base.pix_scale)}
+    record["render_num_pix"] = int(n)
     return settings, record

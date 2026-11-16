@@ -237,20 +237,21 @@ def _param_step(value: float, step: float, kind: str) -> float:
 
 
 def smooth_jacobian(sim, parts, nuisance=DEFAULT_NUISANCE, step_scale: float = 1.0) -> tuple[np.ndarray, list[str]]:
-    """Central finite-difference Jacobian (counts per unit parameter) of the SMOOTH image (macro lens only:
-    the first two lens components, SIE + shear, and the source) with respect to the nuisance parameters.
+    """Central finite-difference Jacobian (counts per unit parameter) of the SMOOTH image with respect to the
+    nuisance parameters. Smooth = everything except the class's substructure (`Parts.smooth_lens`): the macro lens
+    (SIE + shear, the first two lens components), any line-of-sight haloes (held fixed, D-055), and the source.
 
     `parts` comes from DeepLenseLikeSimulator.draw(); any substructure in it is ignored here.
     """
-    n_macro = 2
-    lens_list, src_list = parts.lens_list[:n_macro], parts.src_list
+    lens_list, base_lens, zs = parts.smooth_lens()
+    src_list = parts.src_list
     for block, idx, name, _, _ in nuisance:
         target = parts.lens_kw if block == "lens" else parts.src_kw
-        if idx >= len(target) or name not in target[idx]:
+        if (block == "lens" and idx >= 2) or idx >= len(target) or name not in target[idx]:
             raise ValueError(f"nuisance parameter {block}{idx}.{name} does not exist for this image's models "
-                             f"({src_list if block == 'source' else lens_list}); choose a nuisance set that matches "
-                             f"the source model (e.g. a real-galaxy INTERPOL source has no R_sersic)")
-    base_lens = [dict(k) for k in parts.lens_kw[:n_macro]]
+                             f"({src_list if block == 'source' else lens_list[:2]}); nuisance lens parameters belong "
+                             f"to the macro lens (components 0, 1); choose a nuisance set that matches the source "
+                             f"model (e.g. a real-galaxy INTERPOL source has no R_sersic)")
     base_src = [dict(k) for k in parts.src_kw]
     cols, names = [], []
     for block, idx, name, step, kind in nuisance:
@@ -260,8 +261,8 @@ def smooth_jacobian(sim, parts, nuisance=DEFAULT_NUISANCE, step_scale: float = 1
         minus_l, minus_s = [dict(k) for k in base_lens], [dict(k) for k in base_src]
         (plus_l if block == "lens" else plus_s)[idx][name] += h
         (minus_l if block == "lens" else minus_s)[idx][name] -= h
-        up = sim.render(lens_list, plus_l, src_list, plus_s, parts.exp_time)
-        down = sim.render(lens_list, minus_l, src_list, minus_s, parts.exp_time)
+        up = sim.render(lens_list, plus_l, src_list, plus_s, parts.exp_time, zs)
+        down = sim.render(lens_list, minus_l, src_list, minus_s, parts.exp_time, zs)
         cols.append(((up - down) / (2.0 * h)).ravel())
         names.append(f"{block}{idx}.{name}")
     return np.stack(cols, axis=1), names
@@ -277,10 +278,10 @@ def prior_linearity(sim, parts, nuisance, prior_variance, variance: np.ndarray, 
     0 = perfectly linear; values near or above 1 mean the Gaussian-linear prior-aware limit is only a rough
     approximation for that parameter (QA of WP1). Known (0) and flat (None/inf) parameters are skipped."""
     w = 1.0 / np.sqrt(np.asarray(variance, dtype=np.float64).ravel())
-    lens_list, src_list = parts.lens_list[:2], parts.src_list
-    base_lens = [dict(k) for k in parts.lens_kw[:2]]
+    lens_list, base_lens, zs = parts.smooth_lens()
+    src_list = parts.src_list
     base_src = [dict(k) for k in parts.src_kw]
-    smooth = sim.render(lens_list, base_lens, src_list, base_src, parts.exp_time).ravel()
+    smooth = sim.render(lens_list, base_lens, src_list, base_src, parts.exp_time, zs).ravel()
     out = {}
     for col, ((block, idx, name, _, _), pv) in enumerate(zip(nuisance, prior_variance)):
         if pv is None or not np.isfinite(pv) or pv <= 0:
@@ -291,14 +292,35 @@ def prior_linearity(sim, parts, nuisance, prior_variance, variance: np.ndarray, 
         for sign in (1.0, -1.0):
             lk, sk = [dict(k) for k in base_lens], [dict(k) for k in base_src]
             (lk if block == "lens" else sk)[idx][name] += sign * sd
-            shifted = sim.render(lens_list, lk, src_list, sk, parts.exp_time).ravel()
+            shifted = sim.render(lens_list, lk, src_list, sk, parts.exp_time, zs).ravel()
             worst = max(worst, float(np.linalg.norm((shifted - smooth) * w - sign * lin) / np.linalg.norm(lin)))
         out[f"{block}{idx}.{name}"] = worst
     return {"per_parameter": out, "max": max(out.values()) if out else 0.0}
 
 
+def line_of_sight_columns(sim, parts, seed, n_samples: int) -> np.ndarray:
+    """Centred image changes from `n_samples` OTHER line-of-sight realizations of the same lens (counts; one column
+    each). With prior variance 1 / (n_samples - 1) per column in prior_aware_snr they add the Monte Carlo estimate of
+    the interlopers' image covariance C_LOS, so the prior-aware limit becomes s^T (N + A Sigma A^T + C_LOS)^-1 s: the
+    line of sight is treated as unknown clutter, as it is for a real observer (D-055). A finite sample under-estimates
+    C_LOS, so the limit is optimistic for small n_samples; compare with a doubled n_samples to check convergence."""
+    if n_samples < 2:
+        raise ValueError("n_samples must be at least 2")
+    if parts.n_line_of_sight == 0:
+        raise ValueError("this image has no line of sight")
+    macro_l, macro_k = list(parts.lens_list[:2]), [dict(k) for k in parts.lens_kw[:2]]
+    z_l = sim.s.z_lens
+    renders = []
+    for m in range(1, n_samples + 1):
+        names, kws, zs = sim.line_of_sight_sample(seed, m, parts.params["theta_E"])
+        renders.append(sim.render(macro_l + list(names), macro_k + [dict(k) for k in kws], parts.src_list,
+                                  parts.src_kw, parts.exp_time, [z_l, z_l] + list(zs)).ravel())
+    R = np.stack(renders, axis=1)
+    return R - R.mean(axis=1, keepdims=True)
+
+
 def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: float = 1e-8,
-                      step_check: bool = False, prior_variance=None) -> dict:
+                      step_check: bool = False, prior_variance=None, los_samples: int = 0) -> dict:
     """Oracle and marginalised S/N of one image. `sim` must have noise switched off. With `prior_variance` (one entry
     per nuisance parameter, e.g. from nuisance_prior_from_settings) the prior-aware S/N is added (same Jacobian)."""
     from lenser.oracle import SUBSTRUCTURE_CLASSES, noise_variance
@@ -308,7 +330,8 @@ def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: f
     if label not in SUBSTRUCTURE_CLASSES:
         raise ValueError(f"label must be one of {SUBSTRUCTURE_CLASSES}")
     parts = sim.draw(label, seed)
-    smooth = sim.render(parts.lens_list[:2], parts.lens_kw[:2], parts.src_list, parts.src_kw, parts.exp_time)
+    sl, sk, sz = parts.smooth_lens()
+    smooth = sim.render(sl, sk, parts.src_list, parts.src_kw, parts.exp_time, sz)
     full = sim.render(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw, parts.exp_time,
                       parts.lens_redshifts)
     var = noise_variance(smooth, parts.exp_time, sim.s.background_rms, sim.s.double_poisson)
@@ -316,7 +339,12 @@ def image_information(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, rcond: f
     proj = project_out(full - smooth, var, J, rcond=rcond)
     out = {**proj.to_dict(), "parameters": names}
     if prior_variance is not None:
-        pri = prior_aware_snr(full - smooth, var, J, prior_variance, rcond=rcond)
+        J_pri, pv = J, list(prior_variance)
+        if los_samples and parts.n_line_of_sight:
+            D = line_of_sight_columns(sim, parts, seed, los_samples)
+            J_pri, pv = np.column_stack([J, D]), pv + [1.0 / (los_samples - 1)] * los_samples
+            out["los_samples"] = int(los_samples)
+        pri = prior_aware_snr(full - smooth, var, J_pri, pv, rcond=rcond)
         out.update({k: pri[k] for k in ("snr_prior", "fraction_absorbed_prior", "n_known", "n_flat")})
         out["prior_nonlinearity_max"] = prior_linearity(sim, parts, nuisance, prior_variance, var, J)["max"]
     if step_check:  # finite-difference convergence: halve the steps and compare
@@ -350,10 +378,10 @@ def refit_snr(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, max_nfev: int = 
     if label not in SUBSTRUCTURE_CLASSES:
         raise ValueError(f"label must be one of {SUBSTRUCTURE_CLASSES}")
     parts = sim.draw(label, seed)
-    lens_list, src_list = parts.lens_list[:2], parts.src_list
-    base_lens = [dict(k) for k in parts.lens_kw[:2]]
+    lens_list, base_lens, zs = parts.smooth_lens()     # macro lens + any line-of-sight haloes (held fixed)
+    src_list = parts.src_list
     base_src = [dict(k) for k in parts.src_kw]
-    smooth = sim.render(lens_list, base_lens, src_list, base_src, parts.exp_time)
+    smooth = sim.render(lens_list, base_lens, src_list, base_src, parts.exp_time, zs)
     full = sim.render(parts.lens_list, parts.lens_kw, src_list, base_src, parts.exp_time, parts.lens_redshifts)
     w = 1.0 / np.sqrt(noise_variance(smooth, parts.exp_time, sim.s.background_rms, sim.s.double_poisson))
     x0 = np.array([(base_lens if b == "lens" else base_src)[i][n] for b, i, n, _, _ in nuisance], dtype=np.float64)
@@ -363,7 +391,7 @@ def refit_snr(sim, label: str, seed, nuisance=DEFAULT_NUISANCE, max_nfev: int = 
         lens_kw, src_kw = [dict(k) for k in base_lens], [dict(k) for k in base_src]
         for (b, i, n, _, _), val in zip(nuisance, x0 + z * scale):
             (lens_kw if b == "lens" else src_kw)[i][n] = float(val)
-        return ((full - sim.render(lens_list, lens_kw, src_list, src_kw, parts.exp_time)) * w).ravel()
+        return ((full - sim.render(lens_list, lens_kw, src_list, src_kw, parts.exp_time, zs)) * w).ravel()
 
     r0 = residual(np.zeros_like(x0))
     fit = least_squares(residual, np.zeros_like(x0), method="trf", max_nfev=max_nfev, x_scale=1.0)
@@ -378,9 +406,10 @@ _BATCH: dict = {}
 
 
 def batch_init(settings_dict: dict, base_seed: int, split_id: int, nuisance, rcond: float, refit_max_nfev: int,
-               prior_aware: bool = False) -> None:
+               prior_aware: bool = False, los_samples: int = 0) -> None:
     """Per-worker set-up: a noise-free simulator for `settings_dict` and the run parameters. With `prior_aware`, the
-    nuisance population variances are read once from the settings (nuisance_prior_from_settings)."""
+    nuisance population variances are read once from the settings (nuisance_prior_from_settings); with
+    `los_samples` > 0 the prior-aware limit also treats the line of sight as unknown (line_of_sight_columns)."""
     from lenser.oracle import clean_simulator
     from lenser.sim.deeplense_like import SimSettings
 
@@ -388,6 +417,7 @@ def batch_init(settings_dict: dict, base_seed: int, split_id: int, nuisance, rco
                   split_id=int(split_id), nuisance=tuple(tuple(n) for n in nuisance), rcond=float(rcond),
                   refit_max_nfev=int(refit_max_nfev))
     _BATCH["prior"] = nuisance_prior_from_settings(_BATCH["sim"], _BATCH["nuisance"]) if prior_aware else None
+    _BATCH["los_samples"] = int(los_samples)
 
 
 def batch_one(args: tuple[str, int]) -> dict:
@@ -398,7 +428,7 @@ def batch_one(args: tuple[str, int]) -> dict:
     b = _BATCH
     seed = image_seed(b["base_seed"], b["split_id"], CLASSES.index(label), int(index))
     lin = image_information(b["sim"], label, seed, nuisance=b["nuisance"], rcond=b["rcond"],
-                            prior_variance=b.get("prior"))
+                            prior_variance=b.get("prior"), los_samples=b.get("los_samples", 0))
     ref = refit_snr(b["sim"], label, seed, nuisance=b["nuisance"], max_nfev=b["refit_max_nfev"])
     return {"snr_oracle": lin["snr_oracle"], "snr_linear": lin["snr_marginalised"],
             "fraction_absorbed_linear": lin["fraction_absorbed"], "condition_number": lin["condition_number"],

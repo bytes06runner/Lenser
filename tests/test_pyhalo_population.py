@@ -81,7 +81,8 @@ def test_line_of_sight_haloes_use_multi_plane(pyhalo_sim):
     parts = los.draw("cdm", dl.image_seed(5, 0, 1, 0))
     assert len(set(parts.lens_redshifts)) > 1
     img, p = los.simulate("cdm", dl.image_seed(5, 0, 1, 0))
-    assert np.isfinite(img).all() and p["n_halos"] > p["n_subhalos"]
+    # D-055: line-of-sight haloes are a separate realization, counted in n_los_halos; n_halos stays the subhaloes
+    assert np.isfinite(img).all() and p["n_los_halos"] > 0 and p["n_halos"] == p["n_subhalos"]
 
 
 @halo_needed

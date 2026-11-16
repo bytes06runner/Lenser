@@ -30,3 +30,6 @@ entries:
   - {base_seed: 20261118, split_id: 3, dataset: p4_design_severities_v4, split: design, role: sanity}
   # D-051: wider blur design run (F1 beyond 0.2 arcsec), new design split
   - {base_seed: 20261118, split_id: 4, dataset: p4_design_severities_v5, split: design, role: sanity}
+  # D-055: design runs for the line of sight (F6) and the combined rungs (R4a, R4b)
+  - {base_seed: 20261118, split_id: 5, dataset: p4_design_los_v1, split: design, role: sanity}
+  - {base_seed: 20261118, split_id: 6, dataset: p4_design_r4_v1, split: design, role: sanity}

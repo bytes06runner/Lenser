@@ -13,3 +13,5 @@ they do not creep into the code. Revisit after P7.
 - Conformal prediction sets (APS/RAPS) as an alternative abstention rule, and weighted conformal under shift (P2 research §7); only if not pre-registered in P4.
 - Predicting accuracy under shift from unlabelled data (thresholded-confidence or agreement-based estimators) as a survey-facing diagnostic (P2 research §7).
 - Offer upstream a short data note on DeepLenseSim (sizes, noise statistics, checksums), only after ML4SCI agrees (EMAIL-002).
+
+- **Fainter sources on the instrument rungs** (D-055): F7/R4 use the DeepLense Model II source magnitude (20). A variant with source magnitudes drawn from a lensed-source population would make the instrument rungs closer to survey depth. Not in the pre-registered ladder.
