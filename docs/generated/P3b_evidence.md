@@ -547,6 +547,38 @@ Corrected estimate (D-057, D-058), axion: t* finite for 1.00 of images (0 flagge
 Line of sight unknown, cdm: 64 samples per image; D-056 check (median |change| from 32 to 64 samples) 0.065 against 0.05: NOT converged, reported as optimistic; excess kurtosis along the signal, quantiles -0.36 / 0.27 / 1.17 / 1.81 / 4.13.
 Corrected estimate (D-057, D-058), cdm: t* finite for 1.00 of images (0 flagged); signed median change from 32 to 64 samples -0.024; class medians cross-fit / inflated / plug-in 5.02 / 5.43 / 5.57 (ordered): NOT converged.
 
+## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_los_v2_full.json`
+
+Source: `results/p4/p4_design_los_v2_full.json` (commit `a547574490`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
+
+### Variant `F6_los_1.0` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_los_normalization': 1.0, 'pyhalo_sigma_sub': 0.025, 'substructure_model': 'pyhalo_cdm'}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 24.9 / 30.9 / 36.1 / 42.3 / 59.3 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 3.17 / 3.93 / 4.41 / 6.93 / 12.6 | 0.0000 / 0.0300 / 0.6400 |
+| axion | snr_refit | 1.75 / 2.1 / 2.6 / 6.09 / 11.9 | 0.0000 / 0.6700 / 0.7400 |
+| axion | snr_prior | 24.4 / 30.8 / 36 / 42.1 / 59.2 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_prior_los | 12.7 / 14 / 14.9 / 16.7 / 18.7 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_prior_los_infl | 12.4 / 13.6 / 14.5 / 15.9 / 18.2 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_prior_los_cf | 11.3 / 12.5 / 13.7 / 14.8 / 17.1 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_oracle | 10.4 / 12.1 / 14 / 15.6 / 19.4 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 0.401 / 0.513 / 0.635 / 0.773 / 1.34 | 0.8800 / 1.0000 / 1.0000 |
+| cdm | snr_refit | 0.11 / 0.182 / 0.29 / 0.428 / 0.965 | 0.9500 / 1.0000 / 1.0000 |
+| cdm | snr_prior | 9.81 / 11.6 / 13.2 / 15.4 / 19.2 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_prior_los | 3.63 / 4.05 / 4.37 / 4.61 / 5.2 | 0.0000 / 0.0100 / 0.9100 |
+| cdm | snr_prior_los_infl | 3.53 / 3.88 / 4.2 / 4.41 / 5.03 | 0.0000 / 0.0100 / 0.9300 |
+| cdm | snr_prior_los_cf | 3.21 / 3.5 / 3.87 / 4.17 / 4.78 | 0.0000 / 0.0200 / 0.9800 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.831 / 0.971 / 0.986 / 0.991 / 0.995 | 0.384 / 0.539 / 0.643 / 0.871 / 0.975 | 973 | {'2': 100} |
+| cdm | 0.993 / 0.997 / 0.998 / 0.999 / 0.999 | 0.162 / 0.314 / 0.465 / 0.646 / 0.909 | 959 | {'2': 100} |
+Line of sight unknown, axion: 64 samples per image; D-056 check (median |change| from 32 to 64 samples) 0.039 against 0.05: converged; excess kurtosis along the signal, quantiles -0.65 / 0.02 / 0.50 / 1.37 / 4.20.
+Corrected estimate (D-057, D-058), axion: t* finite for 1.00 of images (0 flagged); signed median change from 32 to 64 samples 0.006; class medians cross-fit / inflated / plug-in 13.7 / 14.5 / 14.9 (ordered): converged.
+Line of sight unknown, cdm: 64 samples per image; D-056 check (median |change| from 32 to 64 samples) 0.063 against 0.05: NOT converged, reported as optimistic; excess kurtosis along the signal, quantiles -0.57 / -0.16 / 0.23 / 0.94 / 2.73.
+Corrected estimate (D-057, D-058), cdm: t* finite for 1.00 of images (0 flagged); signed median change from 32 to 64 samples -0.009; class medians cross-fit / inflated / plug-in 3.87 / 4.2 / 4.37 (ordered): converged.
+
 ## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_prior_v1.json`
 
 Source: `results/p4/p4_design_prior_v1.json` (commit `d382505c78`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
