@@ -1,0 +1,60 @@
+"""Kaggle CPU job: generate and seal rungs of the sealed shift ladder (configs/p4_ladder_v1.yaml) from the pinned
+checkout (D-063). Finished blocks of an earlier session (attached as kernel output) are reused; sealing runs in the
+pinned checkout, so its committed-config check is real. Outputs: <out>/sealed/<set>/ and <out>/results/<set>.json."""
+
+from __future__ import annotations
+
+import argparse
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+CONFIG = "configs/p4_ladder_v1.yaml"
+RUNGS = ["F5_pyhalo_0.025", "F5_pyhalo_0.05", "F5_pyhalo_0.1", "F6_los_0.5", "F6_los_1"]
+WORKERS = 4
+
+
+def restore(src: Path | None, sealed: Path) -> int:
+    """Copy finished block files (never SEAL.json, never results) from an earlier session's output."""
+    if src is None or not src.exists():
+        return 0
+    n = 0
+    for f in list(src.rglob("images_*.npy")) + list(src.rglob("block_*.json")):
+        dest = sealed / f.parent.name / f.name
+        if f.parent.name.startswith("p4_ladder_v1__") and not dest.exists():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dest)
+            n += 1
+    print(f"restored {n} block files", flush=True)
+    return n
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[3]))
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--restore-from", default=None)
+    args = ap.parse_args(argv)
+    repo, out = Path(args.repo), Path(args.out)
+    sealed, results = out / "sealed", out / "results"
+    restore(Path(args.restore_from) if args.restore_from else None, sealed)
+    script = [sys.executable, str(repo / "scripts/p4_ladder.py")]
+    for r in RUNGS:
+        if (sealed / f"p4_ladder_v1__{r}" / "SEAL.json").exists():
+            continue
+        rf = results / f"p4_ladder_v1__{r}.json"
+        if not rf.exists():
+            rc = subprocess.run(script + ["generate", CONFIG, "--rung", r, "--workers", str(WORKERS),
+                                          "--out-root", str(sealed), "--results-dir", str(results)], cwd=repo).returncode
+            if rc:
+                return rc
+        rc = subprocess.run(script + ["seal", CONFIG, "--rung", r, "--out-root", str(sealed),
+                                      "--results-dir", str(results)], cwd=repo).returncode
+        if rc:
+            return rc
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
