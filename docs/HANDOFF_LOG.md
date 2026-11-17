@@ -103,3 +103,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - WP2 built: line-of-sight haloes for every class from their own stream; unknown line of sight counted in the prior-aware limit (a probe showed treating it as known made F6 look harmless); instrument rungs paired with R0.
 - Independent check: no high finding; convergence rule for the line-of-sight samples fixed before running (D-056). pyHalo results reproduce to about 1e-8 relative (recorded).
 - Design runs for F6 and R4 started on the Mac at 16:10 IST.
+
+## 2026-11-17 12:10 IST | Account B | Phase P4 (coding, overnight) | pin of the ladder jobs
+- Line-of-sight estimator corrected (t* inflation, cross-fit) after the first convergence rule failed honestly; F6 gate: vortex converged, cdm narrowly not -> M = 128 for sealed F6/R4b information runs.
+- WP3 sealed ladder and WP5 confirmatory machinery built; each package independently checked and fixed (D-057 to D-061); flawed intermediate outputs discarded, never committed.
+- Independent audit of the whole P4 preparation: three blockers fixed (D-063); one cost decision left for Srijeet.
+- Sealed ladder generation started (Kaggle CPU groups A and B, real-galaxy rungs on the Mac); full-strength line-of-sight design resumed on Kaggle.
