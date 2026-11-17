@@ -547,6 +547,82 @@ Corrected estimate (D-057, D-058), axion: t* finite for 1.00 of images (0 flagge
 Line of sight unknown, cdm: 64 samples per image; D-056 check (median |change| from 32 to 64 samples) 0.065 against 0.05: NOT converged, reported as optimistic; excess kurtosis along the signal, quantiles -0.36 / 0.27 / 1.17 / 1.81 / 4.13.
 Corrected estimate (D-057, D-058), cdm: t* finite for 1.00 of images (0 flagged); signed median change from 32 to 64 samples -0.024; class medians cross-fit / inflated / plug-in 5.02 / 5.43 / 5.57 (ordered): NOT converged.
 
+## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_prior_v1.json`
+
+Source: `results/p4/p4_design_prior_v1.json` (commit `d382505c78`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
+
+### Variant `F3_lens_large` (overrides: `{'lens_e_sigma': 0.2, 'main_halo_log10_mass_sigma': 0.2, 'shear_sigma': 0.08}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 22.8 / 28.7 / 34.7 / 40 / 50.8 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 2.15 / 3.25 / 4.67 / 7.36 / 13.5 | 0.0000 / 0.1850 / 0.5500 |
+| axion | snr_refit | 1.12 / 2.04 / 3.1 / 5.67 / 12.1 | 0.0300 / 0.4750 / 0.7200 |
+| axion | snr_prior | 4.27 / 6.69 / 8.83 / 11.8 / 16.5 | 0.0000 / 0.0050 / 0.0900 |
+| cdm | snr_oracle | 16 / 26 / 34.2 / 41.1 / 56 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 4.24 / 9.48 / 14.8 / 20.3 / 28.6 | 0.0050 / 0.0150 / 0.0750 |
+| cdm | snr_refit | 3.7 / 8.94 / 14.3 / 19.9 / 28 | 0.0050 / 0.0200 / 0.0800 |
+| cdm | snr_prior | 5.83 / 12.1 / 16.9 / 23.6 / 33 | 0.0000 / 0.0100 / 0.0250 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.843 / 0.956 / 0.984 / 0.991 / 0.995 | 0.425 / 0.578 / 0.707 / 0.873 / 0.989 | 1.18e+03 | {'2': 200} |
+| cdm | 0.528 / 0.687 / 0.810 / 0.886 / 0.965 | 0.844 / 0.948 / 0.983 / 1.000 / 1.020 | 1.36e+03 | {'2': 200} |
+
+### Variant `F3_lens_medium` (overrides: `{'lens_e_sigma': 0.1, 'main_halo_log10_mass_sigma': 0.1, 'shear_sigma': 0.04}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 24.7 / 32 / 37.7 / 42.6 / 52.6 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 2.8 / 3.79 / 4.77 / 7.51 / 13.9 | 0.0000 / 0.1000 / 0.5450 |
+| axion | snr_refit | 1.45 / 2.13 / 2.8 / 6.64 / 12.8 | 0.0000 / 0.5450 / 0.7050 |
+| axion | snr_prior | 6.57 / 8.27 / 9.91 / 11.9 / 15.5 | 0.0000 / 0.0000 / 0.0050 |
+| cdm | snr_oracle | 16.7 / 27.9 / 36 / 44.7 / 61.1 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 5.76 / 11.4 / 16.3 / 22.3 / 33.4 | 0.0000 / 0.0150 / 0.0250 |
+| cdm | snr_refit | 5.6 / 11 / 15.8 / 22.1 / 32.2 | 0.0000 / 0.0150 / 0.0250 |
+| cdm | snr_prior | 6.92 / 13.4 / 19.1 / 26.1 / 37.7 | 0.0000 / 0.0050 / 0.0100 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.833 / 0.954 / 0.985 / 0.991 / 0.994 | 0.377 / 0.557 / 0.663 / 0.883 / 0.985 | 1.12e+03 | {'2': 200} |
+| cdm | 0.517 / 0.678 / 0.788 / 0.869 / 0.944 | 0.870 / 0.963 / 0.988 / 1.000 / 1.021 | 1.14e+03 | {'2': 200} |
+
+### Variant `F3_lens_small` (overrides: `{'lens_e_sigma': 0.05, 'main_halo_log10_mass_sigma': 0.05, 'shear_sigma': 0.02}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 25 / 32.2 / 37.3 / 43.5 / 56.1 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 3.02 / 3.81 / 4.6 / 8.05 / 14 | 0.0000 / 0.0500 / 0.5750 |
+| axion | snr_refit | 1.58 / 2.16 / 2.68 / 6.32 / 13.5 | 0.0000 / 0.5900 / 0.7000 |
+| axion | snr_prior | 7.13 / 8.87 / 10.1 / 12 / 16.4 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_oracle | 18.2 / 28.3 / 36.6 / 46.1 / 65 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 6.23 / 11.1 / 17 / 23.4 / 33.9 | 0.0000 / 0.0100 / 0.0300 |
+| cdm | snr_refit | 5.92 / 10.8 / 16.6 / 23.2 / 33 | 0.0000 / 0.0100 / 0.0300 |
+| cdm | snr_prior | 7.53 / 13.4 / 19.9 / 26.9 / 39.1 | 0.0000 / 0.0000 / 0.0150 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.837 / 0.956 / 0.985 / 0.991 / 0.994 | 0.338 / 0.549 / 0.676 / 0.866 / 0.983 | 1.02e+03 | {'2': 200} |
+| cdm | 0.476 / 0.681 / 0.785 / 0.862 / 0.938 | 0.852 / 0.967 / 0.986 / 1.000 / 1.015 | 996 | {'2': 200} |
+
+### Variant `R0` (overrides: `{}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 25.4 / 32 / 36.7 / 43.3 / 59 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 3.18 / 3.72 / 4.56 / 7.17 / 15 | 0.0000 / 0.0250 / 0.5900 |
+| axion | snr_refit | 1.71 / 2.15 / 2.68 / 5.79 / 14.7 | 0.0000 / 0.5900 / 0.7100 |
+| axion | snr_prior | 25.1 / 32 / 36.6 / 42.9 / 58.9 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_oracle | 18.2 / 27.1 / 36.7 / 45.9 / 67 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 6.36 / 10.9 / 17.5 / 24.3 / 34.6 | 0.0000 / 0.0100 / 0.0300 |
+| cdm | snr_refit | 5.92 / 10.6 / 16.9 / 24.3 / 33.5 | 0.0000 / 0.0100 / 0.0300 |
+| cdm | snr_prior | 15.4 / 25.5 / 35.2 / 44.3 / 65.5 | 0.0000 / 0.0000 / 0.0000 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.814 / 0.963 / 0.985 / 0.991 / 0.994 | 0.375 / 0.554 / 0.671 / 0.891 / 0.985 | 970 | {'2': 200} |
+| cdm | 0.494 / 0.669 / 0.774 / 0.853 / 0.936 | 0.849 / 0.963 / 0.988 / 1.000 / 1.017 | 994 | {'2': 200} |
+
 ## Reproducibility: the same pyHalo information run on two machines — `crosscheck_pyhalo_v3_mac_kaggle_v1.json`
 
 Source: `results/p3b/crosscheck_pyhalo_v3_mac_kaggle_v1.json` (scripts/p3b_crosscheck.py). Same config and images, different machines and software versions. pyHalo results reproduce to a small relative tolerance, not bit for bit (D-056).

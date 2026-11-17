@@ -29,7 +29,7 @@ LICENCES = Path("results/p3b/source_licences_v1.json")
 COSMOS_CANDIDATES = [Path("results/p3b/cosmos_inventory_v2.json"), Path("results/p3b/cosmos_inventory_v1.json")]
 PYHALO_CANDIDATES = [Path("results/p3b/p3b_information_pyhalo_v3.json"), Path("results/p3b/p3b_information_pyhalo_v2.json")]
 # Every existing design file is shown (v3 holds R0/F1/F2/F3, v4 the corrected F5), oldest first, with labels.
-DESIGN_CANDIDATES = [Path("results/p4/p4_design_los_v2_full.json"), Path("results/p4/p4_design_los_v2_half.json"),
+DESIGN_CANDIDATES = [Path("results/p4/p4_design_prior_v1.json"), Path("results/p4/p4_design_los_v2_full.json"), Path("results/p4/p4_design_los_v2_half.json"),
                      Path("results/p4/p4_design_r4_v1.json"), Path("results/p4/p4_design_los_v1.json"),
                      Path("results/p4/p4_design_severities_v5.json"), Path("results/p4/p4_design_severities_v4.json"), Path("results/p4/p4_design_severities_v3.json")]
 # Status of EVERY candidate file (QA F16: fail closed). None = current. Otherwise (label, variants): variants is None
@@ -41,6 +41,7 @@ STATUS: dict[str, tuple[str, tuple[str, ...] | None] | None] = {
     "results/p3b/p3b_information_pyhalo_v2.json": (
         "SUPERSEDED (D-046): pyHalo host mass set to the lens's point-mass 'main halo mass' instead of its M200; do not use.",
         None),
+    "results/p4/p4_design_prior_v1.json": None,
     "results/p4/p4_design_los_v2_full.json": None,
     "results/p4/p4_design_los_v2_half.json": None,
     "results/p4/p4_design_r4_v1.json": None,
