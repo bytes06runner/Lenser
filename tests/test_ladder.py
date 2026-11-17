@@ -247,3 +247,28 @@ def test_command_line_seal_needs_a_committed_config(tmp_path):
         script._require_committed(tmp_path / "not_in_git.yaml")
     script._require_committed(REPO_ROOT / "configs" / "p4_ladder_v1.yaml") if not __import__("subprocess").run(
         ["git", "-C", str(REPO_ROOT), "diff", "--quiet", "HEAD", "--", "configs/p4_ladder_v1.yaml"]).returncode else None
+
+
+def test_block_subset_job_matches_generate(tiny, tmp_path):
+    """D-071: blocks rendered by the split Kaggle job are byte-identical to `generate`'s, and `generate` reuses them."""
+    from lenser import ladder as L
+
+    script = load_module("scripts/p4_ladder.py", "p4_ladder_tiny_blocks")
+    job = load_module("kaggle/jobs/p4_ladder_v1_rungs/blocks.py", "p4_ladder_blocks_job")
+    cfg = L.load_ladder(tiny, registry=_registry(TINY))
+    with pytest.raises(SystemExit):
+        job.select(L.blocks(4, 2, 3), ["no_sub", "cdm", "axion"], "cdm", [1])      # not a planned block start
+    split = tmp_path / "split"
+    assert job.render_some(script, cfg, "F1_psf", "cdm", [2], split, 2) == 1
+    assert job.render_some(script, cfg, "F1_psf", "cdm", [2], split, 2) == 0         # already there: skipped
+    d = split / "tinyladder__F1_psf"
+    mtime = (d / "images_cdm_000002.npy").stat().st_mtime_ns
+    script.generate(cfg, "F1_psf", 2, split, tmp_path / "r1", allow_dirty=True)       # fills in the rest
+    assert (d / "images_cdm_000002.npy").stat().st_mtime_ns == mtime                  # reused, not re-rendered
+    ref = tmp_path / "ref"
+    script.generate(cfg, "F1_psf", 2, ref, tmp_path / "r2", allow_dirty=True)
+    for f in sorted(p.name for p in (ref / "tinyladder__F1_psf").iterdir()):
+        assert (d / f).read_bytes() == (ref / "tinyladder__F1_psf" / f).read_bytes(), f
+    a = json.loads((tmp_path / "r1" / "tinyladder__F1_psf.json").read_text())["results"]
+    b = json.loads((tmp_path / "r2" / "tinyladder__F1_psf.json").read_text())["results"]
+    assert a["classes"] == b["classes"] and a["files"] == b["files"]
