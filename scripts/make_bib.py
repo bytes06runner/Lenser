@@ -52,12 +52,22 @@ def entries(lit: dict, screening: dict) -> list[tuple[str, dict]]:
         p = papers[pid]
         return ascii_slug(p["authors"][0].split()[-1]) + p["published"][:4]
 
+    # An explicit `key` in the screening file fixes a paper's key, so a paper added later never renames the keys of
+    # papers already cited (D-067): it is left out of the automatic same-author-same-year suffixing below.
+    explicit = {pid: screening["papers"][pid]["key"] for pid in chosen if "key" in screening["papers"][pid]}
+    for k in explicit.values():
+        if not re.fullmatch(r"[a-z][a-z0-9]*", k):
+            raise SystemExit(f"explicit bib key {k!r} must be lower-case letters and digits")
     group_size: dict[str, int] = {}
     for pid in chosen:
-        group_size[base(pid)] = group_size.get(base(pid), 0) + 1
+        if pid not in explicit:
+            group_size[base(pid)] = group_size.get(base(pid), 0) + 1
     seen: dict[str, int] = {}
     out = []
     for pid in chosen:
+        if pid in explicit:
+            out.append((explicit[pid], papers[pid]))
+            continue
         b = base(pid)
         if group_size[b] == 1:
             key = b

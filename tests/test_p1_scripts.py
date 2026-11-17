@@ -198,3 +198,19 @@ def test_make_bib_keys_and_fields():
 def test_committed_bib_is_up_to_date(monkeypatch):
     monkeypatch.chdir(REPO_ROOT)
     assert mb.main(["--check"]) == 0
+
+
+def test_explicit_bib_key_keeps_existing_keys_stable():
+    """D-067: a later paper with the same first author and year must not rename an existing key."""
+    from conftest import load_module
+
+    mb = load_module("scripts/make_bib.py", "make_bib_keys")
+    lit = {"results": {"papers": {
+        "1": {"authors": ["A. Smith"], "published": "2020-01-01", "title": "t1"},
+        "2": {"authors": ["B. Smith"], "published": "2020-05-01", "title": "t2"}}}}
+    one = {"papers": {"1": {"category": "related"}}}
+    assert [k for k, _ in mb.entries(lit, one)] == ["smith2020"]
+    two = {"papers": {"1": {"category": "related"}, "2": {"category": "related", "key": "smithlater2020"}}}
+    assert sorted(k for k, _ in mb.entries(lit, two)) == ["smith2020", "smithlater2020"]
+    with pytest.raises(SystemExit):
+        mb.entries(lit, {"papers": {"1": {"category": "related", "key": "Bad Key"}}})
