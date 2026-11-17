@@ -592,6 +592,37 @@ Source: `results/p4/ladder_cost_v1.json` (commit `7773ed0249`; machine: macOS-27
 
 Total: generation 14.5 CPU-h (budget 200), information 148.5 CPU-h (budget 480), disk = upload 7.1 GB (budget 40).
 
+## The confirmatory family (scripts/p4_family.py) — `family_v1.json`
+
+Source: `results/p4/family_v1.json`. 16 tests, Holm at 0.05: levels from 0.003125 to 0.050; 10000 bootstrap resamples (smallest possible p-value 0.000100). Tests: `C2`, `P-1:resnet18_scratch`, `P-1:resnet18_pt`, `P-1:vit_tiny`, `P-2:resnet18_scratch`, `P-2:resnet18_pt`, `P-2:vit_tiny`, `P-3:resnet18_scratch`, `P-3:resnet18_pt`, `P-3:vit_tiny`, `P-4:resnet18_scratch`, `P-4:resnet18_pt`, `P-4:vit_tiny`, `P-5:resnet18_scratch`, `P-5:resnet18_pt`, `P-5:vit_tiny`.
+
+## Power of the gap tests (scripts/p4_power_gap.py; simulated predictions, no model) — `power_gap_v1.json`
+
+Source: `results/p4/power_gap_v1.json`. Smallest Holm level 0.003125. gap part: normal approximation with the bootstrap SE of gap_change_test at the achieved gap increase; McNemar part: share of replicates below the level; P-1 (intersection-union) power approximated by the smaller of the two.
+
+| images per class | logit scale | flip rate | achieved gap increase (SE) | power, gap part | power, P-1 |
+|---|---|---|---|---|---|
+| 1000 | 1.5 | 0.01 | 0.0093 (0.0024) | 0.86 | 0.00 |
+| 1000 | 1.5 | 0.02 | 0.0192 (0.0037) | 0.99 | 0.99 |
+| 1000 | 1.5 | 0.05 | 0.0497 (0.0059) | 1.00 | 1.00 |
+| 1000 | 1.5 | 0.1 | 0.0968 (0.0082) | 1.00 | 1.00 |
+| 1000 | 3.0 | 0.01 | 0.0088 (0.0025) | 0.80 | 0.67 |
+| 1000 | 3.0 | 0.02 | 0.0178 (0.0037) | 0.98 | 0.98 |
+| 1000 | 3.0 | 0.05 | 0.0483 (0.0057) | 1.00 | 1.00 |
+| 1000 | 3.0 | 0.1 | 0.0953 (0.0078) | 1.00 | 1.00 |
+| 2500 | 1.5 | 0.01 | 0.0103 (0.0016) | 1.00 | 1.00 |
+| 2500 | 1.5 | 0.02 | 0.0207 (0.0023) | 1.00 | 1.00 |
+| 2500 | 1.5 | 0.05 | 0.0499 (0.0040) | 1.00 | 1.00 |
+| 2500 | 1.5 | 0.1 | 0.0970 (0.0051) | 1.00 | 1.00 |
+| 2500 | 3.0 | 0.01 | 0.0099 (0.0017) | 1.00 | 1.00 |
+| 2500 | 3.0 | 0.02 | 0.0186 (0.0023) | 1.00 | 1.00 |
+| 2500 | 3.0 | 0.05 | 0.0478 (0.0036) | 1.00 | 1.00 |
+| 2500 | 3.0 | 0.1 | 0.0947 (0.0049) | 1.00 | 1.00 |
+
+## Final training data: content hashes recorded before the tag (scripts/p4_training_hashes.py) — `final_data_hashes_v1.json`
+
+Source: `results/p4/final_data_hashes_v1.json`. train: 90000 images (90000 distinct), digest `49ba90dcfba72e29`; val: 9000 images (9000 distinct), digest `6712084a7c679a47`. The training job must reproduce these digests.
+
 ## Sample sizes for the pre-registration (Monte Carlo) — unit: per_class (n images) — `power_v2.json`
 
 Source: `results/p4/power_v2.json`. n = images per class per rung (3 classes). Holm first-step level 0.0025.

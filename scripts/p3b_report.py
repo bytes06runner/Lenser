@@ -53,6 +53,9 @@ STATUS: dict[str, tuple[str, tuple[str, ...] | None] | None] = {
 }
 CROSSCHECK = Path("results/p3b/crosscheck_pyhalo_v3_mac_kaggle_v1.json")
 LADDER_COST = Path("results/p4/ladder_cost_v1.json")
+FAMILY = Path("results/p4/family_v1.json")
+POWER_GAP = Path("results/p4/power_gap_v1.json")
+TRAIN_HASHES = Path("results/p4/final_data_hashes_v1.json")
 POWER = Path("results/p4/power_v1.json")
 POWER_V2 = Path("results/p4/power_v2.json")
 GPU = Path("results/p4/gpu_estimate_v1.json")
@@ -166,6 +169,35 @@ def render_ladder_cost(path: Path, doc: dict) -> list[str]:
     return L
 
 
+def render_family(path: Path, doc: dict) -> list[str]:
+    r = doc["results"]
+    return ["## The confirmatory family (scripts/p4_family.py)", "",
+            f"Source: `{path.as_posix()}`. {r['n_tests']} tests, Holm at {r['alpha']}: levels from "
+            f"{min(r['holm_levels']):.6f} to {max(r['holm_levels']):.3f}; {r['bootstrap_resamples']} bootstrap resamples "
+            f"(smallest possible p-value {r['smallest_bootstrap_p']:.6f}). Tests: "
+            + ", ".join(f"`{t['test_id']}`" for t in r["tests"]) + ".", ""]
+
+
+def render_power_gap(path: Path, doc: dict) -> list[str]:
+    r = doc["results"]
+    L = ["## Power of the gap tests (scripts/p4_power_gap.py; simulated predictions, no model)", "",
+         f"Source: `{path.as_posix()}`. Smallest Holm level {r['smallest_holm_level']:.6f}. {r['method']}.", "",
+         "| images per class | logit scale | flip rate | achieved gap increase (SE) | power, gap part | power, P-1 |",
+         "|---|---|---|---|---|---|"]
+    for v in r["table"].values():
+        L.append(f"| {v['n_per_class']} | {v['logit_scale']} | {v['flip_rate']} | {v['achieved_gap_increase']:.4f} "
+                 f"({v['bootstrap_se']:.4f}) | {v['power_gap_part']:.2f} | {v['power_P1_approx']:.2f} |")
+    return L + [""]
+
+
+def render_train_hashes(path: Path, doc: dict) -> list[str]:
+    r = doc["results"]
+    return ["## Final training data: content hashes recorded before the tag (scripts/p4_training_hashes.py)", "",
+            f"Source: `{path.as_posix()}`. "
+            + "; ".join(f"{k}: {v['n']} images ({v['n_distinct']} distinct), digest `{v['digest'][:16]}`"
+                        for k, v in r["splits"].items()) + ". The training job must reproduce these digests.", ""]
+
+
 def first_existing(root: Path, candidates: list[Path]) -> Path | None:
     for c in candidates:
         if (root / c).exists():
@@ -205,7 +237,8 @@ def render(root: Path) -> str:
     sections = ((LICENCES, render_licences), (first_existing(root, COSMOS_CANDIDATES), render_cosmos),
                 (first_existing(root, PYHALO_CANDIDATES), p3.render_information),
                 *[(d, p3.render_information) for d in reversed(DESIGN_CANDIDATES) if (root / d).exists()],
-                (CROSSCHECK, render_crosscheck), (LADDER_COST, render_ladder_cost),
+                (CROSSCHECK, render_crosscheck), (LADDER_COST, render_ladder_cost), (FAMILY, render_family),
+                (POWER_GAP, render_power_gap), (TRAIN_HASHES, render_train_hashes),
                 (POWER_V2 if (root / POWER_V2).exists() else POWER, render_power), (GPU, render_gpu))
     for path, fn in sections:
         if path is not None and (root / path).exists():

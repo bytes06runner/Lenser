@@ -1,0 +1,235 @@
+{
+  "provenance": {
+    "config": {
+      "alpha": 0.05,
+      "confidence": 0.9,
+      "family_size": 16,
+      "flip_rates": [
+        0.01,
+        0.02,
+        0.05,
+        0.1
+      ],
+      "logit_scales": [
+        1.5,
+        3.0
+      ],
+      "n_boot_se": 400,
+      "n_per_class": [
+        1000,
+        2500
+      ],
+      "name": "p4_power_gap_v1",
+      "reps": 3,
+      "seed_names": [
+        "p4_power_gap_v1"
+      ],
+      "tested_class": 2
+    },
+    "config_sha256": "2deffefb300ae9f7ecbd1677d2ee787c0c9dccefb6ef5a528405f30212163666",
+    "created_utc": "2026-11-17T05:54:17+00:00",
+    "dataset_version": "simulated predictions",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_power_gap.py",
+      "sha256": "08b391127865c45f96b56b74e56bb05371fe8523c31ef835bea65c18e2ed1df2",
+      "tracked": true
+    },
+    "git_commit": "4dec0cc1c7801bab332bc4fb9c71b2e1317c4020",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "method": "gap part: normal approximation with the bootstrap SE of gap_change_test at the achieved gap increase; McNemar part: share of replicates below the level; P-1 (intersection-union) power approximated by the smaller of the two",
+    "smallest_holm_level": 0.003125,
+    "table": {
+      "n1000_scale1.5_flip0.01": {
+        "achieved_gap_increase": 0.009294030750394736,
+        "bootstrap_se": 0.0024473925662624398,
+        "flip_rate": 0.01,
+        "logit_scale": 1.5,
+        "mcnemar_p_median": 0.015625000000000007,
+        "n_per_class": 1000,
+        "power_P1_approx": 0.0,
+        "power_gap_part": 0.8561440990466311,
+        "share_mcnemar_below_level": 0.0
+      },
+      "n1000_scale1.5_flip0.02": {
+        "achieved_gap_increase": 0.019212685755934007,
+        "bootstrap_se": 0.003738807062180714,
+        "flip_rate": 0.02,
+        "logit_scale": 1.5,
+        "mcnemar_p_median": 6.103515625000003e-05,
+        "n_per_class": 1000,
+        "power_P1_approx": 0.9918994186714687,
+        "power_gap_part": 0.9918994186714687,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n1000_scale1.5_flip0.05": {
+        "achieved_gap_increase": 0.049709182173525567,
+        "bootstrap_se": 0.005867114604347987,
+        "flip_rate": 0.05,
+        "logit_scale": 1.5,
+        "mcnemar_p_median": 3.637978807091714e-12,
+        "n_per_class": 1000,
+        "power_P1_approx": 0.9999999952139115,
+        "power_gap_part": 0.9999999952139115,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n1000_scale1.5_flip0.1": {
+        "achieved_gap_increase": 0.09678159762585281,
+        "bootstrap_se": 0.00823826118541237,
+        "flip_rate": 0.1,
+        "logit_scale": 1.5,
+        "mcnemar_p_median": 6.776263578034422e-21,
+        "n_per_class": 1000,
+        "power_P1_approx": 1.0,
+        "power_gap_part": 1.0,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n1000_scale3.0_flip0.01": {
+        "achieved_gap_increase": 0.008829231377863919,
+        "bootstrap_se": 0.0024584616598235082,
+        "flip_rate": 0.01,
+        "logit_scale": 3.0,
+        "mcnemar_p_median": 0.0009765625,
+        "n_per_class": 1000,
+        "power_P1_approx": 0.6666666666666666,
+        "power_gap_part": 0.8042763111669374,
+        "share_mcnemar_below_level": 0.6666666666666666
+      },
+      "n1000_scale3.0_flip0.02": {
+        "achieved_gap_increase": 0.017829411833726994,
+        "bootstrap_se": 0.0037270130750180594,
+        "flip_rate": 0.02,
+        "logit_scale": 3.0,
+        "mcnemar_p_median": 3.814697265625001e-06,
+        "n_per_class": 1000,
+        "power_P1_approx": 0.9797916765402904,
+        "power_gap_part": 0.9797916765402904,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n1000_scale3.0_flip0.05": {
+        "achieved_gap_increase": 0.04825813493929613,
+        "bootstrap_se": 0.005695166490501353,
+        "flip_rate": 0.05,
+        "logit_scale": 3.0,
+        "mcnemar_p_median": 9.094947017729282e-13,
+        "n_per_class": 1000,
+        "power_P1_approx": 0.9999999952425254,
+        "power_gap_part": 0.9999999952425254,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n1000_scale3.0_flip0.1": {
+        "achieved_gap_increase": 0.09529271993078736,
+        "bootstrap_se": 0.007819079487353624,
+        "flip_rate": 0.1,
+        "logit_scale": 3.0,
+        "mcnemar_p_median": 5.169878828456422e-26,
+        "n_per_class": 1000,
+        "power_P1_approx": 1.0,
+        "power_gap_part": 1.0,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n2500_scale1.5_flip0.01": {
+        "achieved_gap_increase": 0.01031750062603439,
+        "bootstrap_se": 0.001634409180638741,
+        "flip_rate": 0.01,
+        "logit_scale": 1.5,
+        "mcnemar_p_median": 3.814697265625001e-06,
+        "n_per_class": 2500,
+        "power_P1_approx": 0.9998270886219834,
+        "power_gap_part": 0.9998270886219834,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n2500_scale1.5_flip0.02": {
+        "achieved_gap_increase": 0.020650845564486302,
+        "bootstrap_se": 0.002334655689056347,
+        "flip_rate": 0.02,
+        "logit_scale": 1.5,
+        "mcnemar_p_median": 9.094947017729282e-13,
+        "n_per_class": 2500,
+        "power_P1_approx": 0.9999999995048964,
+        "power_gap_part": 0.9999999995048964,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n2500_scale1.5_flip0.05": {
+        "achieved_gap_increase": 0.049920969313141196,
+        "bootstrap_se": 0.003974235781907649,
+        "flip_rate": 0.05,
+        "logit_scale": 1.5,
+        "mcnemar_p_median": 4.13590306276516e-25,
+        "n_per_class": 2500,
+        "power_P1_approx": 1.0,
+        "power_gap_part": 1.0,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n2500_scale1.5_flip0.1": {
+        "achieved_gap_increase": 0.09704431315678726,
+        "bootstrap_se": 0.005143394235887488,
+        "flip_rate": 0.1,
+        "logit_scale": 1.5,
+        "mcnemar_p_median": 3.340955887615271e-52,
+        "n_per_class": 2500,
+        "power_P1_approx": 1.0,
+        "power_gap_part": 1.0,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n2500_scale3.0_flip0.01": {
+        "achieved_gap_increase": 0.009938780695178987,
+        "bootstrap_se": 0.001672280539414794,
+        "flip_rate": 0.01,
+        "logit_scale": 3.0,
+        "mcnemar_p_median": 2.3841857910156247e-07,
+        "n_per_class": 2500,
+        "power_P1_approx": 0.9993337364803572,
+        "power_gap_part": 0.9993337364803572,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n2500_scale3.0_flip0.02": {
+        "achieved_gap_increase": 0.01855876799815122,
+        "bootstrap_se": 0.0022958245533126506,
+        "flip_rate": 0.02,
+        "logit_scale": 3.0,
+        "mcnemar_p_median": 3.637978807091714e-12,
+        "n_per_class": 2500,
+        "power_P1_approx": 0.9999999558612498,
+        "power_gap_part": 0.9999999558612498,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n2500_scale3.0_flip0.05": {
+        "achieved_gap_increase": 0.04779261821000765,
+        "bootstrap_se": 0.0036422996847067166,
+        "flip_rate": 0.05,
+        "logit_scale": 3.0,
+        "mcnemar_p_median": 3.944304526105045e-31,
+        "n_per_class": 2500,
+        "power_P1_approx": 1.0,
+        "power_gap_part": 1.0,
+        "share_mcnemar_below_level": 1.0
+      },
+      "n2500_scale3.0_flip0.1": {
+        "achieved_gap_increase": 0.0947466472442023,
+        "bootstrap_se": 0.004910921925749752,
+        "flip_rate": 0.1,
+        "logit_scale": 3.0,
+        "mcnemar_p_median": 1.2154326714572642e-63,
+        "n_per_class": 2500,
+        "power_P1_approx": 1.0,
+        "power_gap_part": 1.0,
+        "share_mcnemar_below_level": 1.0
+      }
+    },
+    "z_critical": 2.734368786533177
+  },
+  "schema": "lenser.results/v1"
+}
