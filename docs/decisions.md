@@ -503,3 +503,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - `results/p4/p4_design_prior_v1.json` (R0 and F3 small/medium/large, new design lenses, prior-aware limit; Mac, clean): descriptive. For an observer who knows the lens POPULATION, the vortex signal collapses as soon as the lens population widens even slightly, while the cdm signal falls much less (numbers on `docs/generated/P3b_evidence.md`). This is the mechanism behind prediction P-1 measured with the D-052 yardstick: in the benchmark, most of the vortex's apparent signal is information about the fixed lens. No model involved; no confirmatory claim.
 - Sealed on the Mac (they need the local COSMOS files): `p4_ladder_v1__F4_cosmos_twin`, `__F4_cosmos`, `__R4a`, `__R4b` (generation results `results/p4/ladder/*.json`, clean; every seal verified; every source galaxy from the TEST pool, the same galaxies on the four rungs). Their `SEAL.json` files are committed now; the image data stay local and gitignored.
 - **Srijeet's explanation:** _to fill_
+
+### D-065 | 2026-11-17 | P4 | Line-of-sight information subset decided by Srijeet
+- **Decision (Srijeet, 2026-11-17, option (a) of D-063):** on the line-of-sight rungs F6 (both strengths) and R4b, the information limit is computed on the first 250 images per class, with M = 128 line-of-sight samples. All other rungs keep the pre-registered subsets (all images on R0, F3, F5; first 1,000 per class elsewhere).
+- **Why acceptable:** no confirmatory test uses F6/R4b information values; the descriptive line-of-sight results keep a pre-stated, fixed subset; the cost stays within the information budget.
+- Pre-registration §4 updated (the OPEN item is closed). The information runs on the sealed sets get their own versioned configs carrying these sizes; `configs/p4_ladder_v1.yaml` stays unchanged (a committed result used it).
+- **Srijeet's explanation:** _to fill_

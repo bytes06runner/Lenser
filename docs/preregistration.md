@@ -117,10 +117,11 @@ hypotheses, pooled power for accuracy differences under Holm).
   beside each model's accuracy on the same two-class question (probabilities renormalised over the two classes).
   Approximate by construction (linear, Gaussian); never used for a confirmatory test.
 - **Where it is computed:** every image of R0, F3 and F5; the first 1,000 images per class of every other rung
-  (a fixed, pre-stated subset). **OPEN (D-063, for Srijeet):** the line-of-sight rungs (F6, R4b) cost far more on
-  Kaggle CPU than the Mac-based estimate projected; their subset size is decided before the tag. No confirmatory
-  test uses information values from F6 or R4b (C2 uses F5, P-3 uses R0, F2, F3), so this affects secondary results
-  only.
+  (a fixed, pre-stated subset), except the line-of-sight rungs F6 and R4b: the first **250** images per class there,
+  with M = 128 line-of-sight samples (Srijeet's decision of 2026-11-17, D-065: their information limit costs far
+  more on Kaggle CPU than projected). No confirmatory test uses information values from F6 or R4b (C2 uses F5, P-3
+  uses R0, F2, F3), so this concerns secondary results only. The information runs on the sealed sets use their own
+  versioned configs, which carry these subset sizes and M.
 
 ## 5. Confirmatory hypotheses, each with what would count against it
 
