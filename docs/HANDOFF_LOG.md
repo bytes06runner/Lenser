@@ -109,3 +109,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - WP3 sealed ladder and WP5 confirmatory machinery built; each package independently checked and fixed (D-057 to D-061); flawed intermediate outputs discarded, never committed.
 - Independent audit of the whole P4 preparation: three blockers fixed (D-063); one cost decision left for Srijeet.
 - Sealed ladder generation started (Kaggle CPU groups A and B, real-galaxy rungs on the Mac); full-strength line-of-sight design resumed on Kaggle.
+
+## 2026-11-18 00:05 IST | Account B | Phase P4 (sealed ladder) | after 31696bf
+- Line-of-sight subset decided by Srijeet (250 per class, M = 128); full-strength F6 design run committed, both classes pass the corrected check (D-070).
+- Kaggle self-resume restores nothing; resume from a zipped dataset instead (D-069). 18 of 21 rungs sealed and committed.
+- Last 3 rungs split into four Kaggle CPU jobs that each fit one session (D-071), running; F5_pyhalo_0.1 needs one short sealing job after its two parts.

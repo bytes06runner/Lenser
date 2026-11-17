@@ -1,44 +1,45 @@
 # HANDOFF
-Updated: 2026-11-17 12:10 IST | Account: B | Phase: P4: WP1-WP5 built, checked and audited (D-053 to D-063); sealed ladder being generated; ONE open cost decision for Srijeet | Last commit: see `git log -1` (handoff commit follows the pin of the generation jobs)
+Updated: 2026-11-18 00:05 IST | Account: B | Phase: P4: sealed ladder 18 of 21 rungs sealed; last 3 rungs running on Kaggle CPU (split jobs, D-071) | Last commit: see `git log -1` (handoff commit follows the pin of the D-071 jobs, `31696bf`)
 
-## Done this session (overnight 16-17 Nov; standing permission: Mac at moderate load, Kaggle CPU allowed, no emails)
-- **Line of sight (F6), R4 and the corrected estimator** (D-055 to D-058, D-062): line-of-sight haloes for every class; the yardstick counts them as unknown clutter; inflation t* + cross-fit bracket. F6 gate (half strength, Kaggle CPU): vortex converged; cdm narrowly NOT converged -> M = 128 on the sealed F6/R4b information runs.
-- **Reproducibility:** 5,000-image pyHalo run reproduced on Kaggle (other Python/numpy/scipy), page section.
-- **WP3 sealed ladder + WP5 confirmatory machinery** (D-059 to D-061): 21 rungs, strict sealing, leakage check, 16-test family, validated evaluation, robustness rule, dry run, corrected gap power, training/validation hashes recorded before the tag (`results/p4/final_data_hashes_v1.json`).
-- **Committed results:** `results/p4/ladder_cost_v1.json`, `p4_design_los_v1/v2_half`, `p4_design_r4_v1`, `family_v1`, `power_gap_v1`, `final_data_hashes_v1`, `results/p3b/crosscheck_pyhalo_v3_mac_kaggle_v1.json` (all on `docs/generated/P3b_evidence.md`).
-- **Independent audit of the whole P4 preparation** `docs/audits/P4_prep_audit.md` (D-063): core sound; three blockers fixed (clean-tree test, adequacy rule, lensing-blind config); corrections recorded; pre-registration amended.
-- Discarded, never committed (code found flawed before): a first ladder estimate, a first gap-power table, a first family output.
+## Done this session (17 Nov, afternoon to midnight; standing permission: Mac at moderate load, Kaggle CPU allowed, no emails)
+- **Sealed rungs:** 18 of 21 committed (`data/sealed/p4_ladder_v1__*/SEAL.json` + `results/p4/ladder/`): group A (12, D-066), the 4 real-galaxy rungs from the Mac (D-064), and F5_pyhalo_0.025 / 0.05 from group B (D-071).
+- **Line-of-sight subset decided** by Srijeet: 250 per class, M = 128 on F6/R4b (D-065).
+- **Full-strength F6 design run** committed (`results/p4/p4_design_los_v2_full.json`, D-070): both classes pass the D-058 check; M = 128 kept as pre-stated.
+- **Kaggle resume fixed** (D-069): a kernel's own output is not restored; finished blocks go in a ZIPPED dataset (folder uploads are flattened).
+- **Literature v5** (D-067, 108 verified entries) and the real-data plan (D-068: HST SLACS/BELLS/BELLS GALLERY, Euclid Q1, exploratory only).
+- `docs/learning/project_primer.md`: the whole project in plain words for Srijeet (no numbers).
 
 ## In progress (exact files/functions, what is half-finished)
-- **Kaggle CPU, running since about 11:50 IST** (pinned `400fb19`): `lenser-p4-ladder-v1-gen-a` (R0, F1, F2, F3, F7) and `lenser-p4-ladder-v1-gen-b` (F5, F6) generate AND seal their rungs into `/kaggle/working/sealed/` + `results/`. If a session hits the 12-hour limit, push again with `kernel_sources: ["srijeetbanerjee/lenser-p4-ladder-v1-gen-<a|b>"]` in its kernel-metadata (job.py restores finished blocks; sealed rungs are skipped). When COMPLETE: download (`uvx --with six kaggle kernels output srijeetbanerjee/lenser-p4-ladder-v1-gen-<a|b> -p <dir>`, several GB), move `sealed/p4_ladder_v1__*` into `data/sealed/`, `results/*.json` into `results/p4/ladder/`, run `verify_seal` on each, commit every `SEAL.json` + the results files.
-- **Kaggle CPU** `lenser-p4-design-los-v2-full` version 2 (resumed from 7 of 8 blocks) -> `results/p4/p4_design_los_v2_full.json`, then regenerate the page.
-- **Mac** (4 workers, started about 12:00 IST): `p3_information.py configs/p4_design_prior_v1.yaml results/p4/p4_design_prior_v1.json`, then `p4_ladder.py generate|seal` for F4_cosmos_twin, F4_cosmos, R4a, R4b (they need the local COSMOS files). Log in the session scratchpad `mac_runs.log`. Do NOT edit code until it finishes.
+- **Kaggle CPU, pushed about 23:55 IST 17 Nov** (pinned `7982844`; render code identical to `400fb19`, so block stamps match):
+  - `lenser-p4-ladder-v1-gen-f6a` (F6_los_0.5, generate + seal, about 5 h) and `lenser-p4-ladder-v1-gen-f6b` (F6_los_1, about 7 h).
+  - `lenser-p4-ladder-v1-f5x-part1` / `part2`: the ten slow cdm blocks of F5_pyhalo_0.1, five each (`kaggle/jobs/p4_ladder_v1_rungs/blocks.py`, about 7 h). No results, no seal.
+- **After the two F5 parts finish:** download their `sealed/p4_ladder_v1__F5_pyhalo_0.1/` (images + block json, about 120 MB), zip the folder, create the private dataset `srijeetbanerjee/lenser-f5x-blocks-z` (zip upload, D-069), then push `kaggle/jobs/p4_ladder_v1_gen_f5x` (restores them, renders the cheap blocks, writes results, seals; under 1 h).
 
 ## Next 3 steps (concrete commands)
-1. Collect the three Kaggle outputs and the Mac run; commit results, SEAL.json files and page; then `p4_ladder.py disjoint configs/p4_ladder_v1.yaml --train-hashes results/p4/final_data_hashes_v1.json --out results/p4/disjoint_v1.json`; commit.
-2. Write the final-model training config (§2 recipe as code; reproduce the digests of `final_data_hashes_v1.json`) and the P6 fix-data settings; decide the line-of-sight information subset (see Open questions); re-audit those pieces.
-3. Ask Srijeet for the explicit yes for `prereg-v1` (never create it without that).
+1. When each job completes: `uvx --with six kaggle kernels output srijeetbanerjee/<kernel> -p <dir> --file-pattern '(SEAL|block_.*|p4_ladder_v1__.*)\.json$'`; check each seal against its clean results file (as in D-066/D-071); copy `SEAL.json` to `data/sealed/<set>/` and the results file to `results/p4/ladder/`; `make test`; commit.
+2. Leakage check where the images are: a small Kaggle CPU job running `p4_ladder.py disjoint configs/p4_ladder_v1.yaml --train-hashes results/p4/final_data_hashes_v1.json --out results/p4/disjoint_v1.json` with all ladder kernel outputs attached; commit the result.
+3. Write the sealed-set information configs (D-065: 250 per class, M = 128 on F6/R4b), the final-model training config and the P6 fix-data settings; re-audit; then ask Srijeet for the explicit yes for `prereg-v1`.
 
 ## Open questions for Srijeet
-1. **Cost decision (rule 8, D-063):** the line-of-sight information limit on F6/R4b is far more expensive on Kaggle CPU than projected. Options: (a) smaller pre-stated subset on F6/R4b (e.g. 250 per class); (b) keep 1,000 per class and run for weeks on Kaggle CPU; (c) M = 64 with cdm labelled optimistic. No confirmatory test depends on it. Recommendation: (a).
-2. Decisions D-052 to D-063 were taken under the delegation of 2026-11-16 and can be overturned before the tag.
-3. Carried: D-019, second-mirror check, rotate the pasted Kaggle token; EMAIL-002 follow-up after 1-2 weeks if no reply; CERN openlab 2027 documents (outside the repo).
+1. Decisions D-052 to D-071 were taken under the delegation of 2026-11-16 and can be overturned before the tag.
+2. Carried: D-019, second-mirror check, rotate the pasted Kaggle token; EMAIL-002 follow-up after 1-2 weeks if no reply.
 
 ## Kaggle jobs (name, status, where outputs go)
-- `lenser-p4-ladder-v1-gen-a`, `lenser-p4-ladder-v1-gen-b`: RUNNING (CPU) -> `data/sealed/` + `results/p4/ladder/`.
-- `lenser-p4-design-los-v2-full` v2: RUNNING (CPU) -> `results/p4/`.
-- `lenser-p4-design-los-v2-half`: COMPLETE, committed. GPU quota reserved for training. Code bundle at `400fb19` (+ pin commit).
+- `lenser-p4-ladder-v1-gen-f6a`, `-gen-f6b`, `-f5x-part1`, `-f5x-part2`: RUNNING (CPU) -> `data/sealed/` + `results/p4/ladder/` (parts: blocks only, for `gen-f5x`).
+- `lenser-p4-ladder-v1-gen-f5x`: NOT YET PUSHED (needs the parts' blocks as a zipped dataset).
+- `lenser-p4-ladder-v1-gen-a`: COMPLETE, committed. `-gen-b`: stopped at the 12-hour limit after 2 rungs, committed. Their outputs hold the sealed images: never push a new version of these two kernels (it would replace the output).
+- `lenser-p4-design-los-v2-full`: COMPLETE, committed. GPU quota reserved for training.
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
-- `docs/audits/P4_prep_audit.md`: blockers F1-F3 fixed (D-063); UNCLEAR items listed there remain until the training config, fix-data settings and the cost decision are done.
-- `make test`: 428 passed, 1 skipped on a clean tree.
+- `docs/audits/P4_prep_audit.md`: blockers F1-F3 fixed (D-063); UNCLEAR items remain until the training config, fix-data settings and the sealed-set information configs exist. D-064 to D-071 are not yet independently re-audited.
+- `make test`: 430 passed, 1 skipped on a clean tree.
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
 - Nothing confirmatory before `prereg-v1`; do NOT create the tag without Srijeet's explicit yes.
-- No code edits in the main checkout while a local run writes results (use a git worktree).
+- Sealed images live only in Kaggle kernel outputs (gen-a, gen-b, the D-071 kernels) and on the Mac for the 4 real-galaxy rungs; never re-push those kernels.
+- Do not change `src/lenser` or `scripts/p4_ladder.py` until every rung is sealed: the block stamps carry the render-code fingerprint.
 - Heavy CPU work: Kaggle CPU or the Mac at moderate load (at most 4 of 10 cores); Kaggle GPU only for training.
-- Sealed data (several GB) is gitignored; only SEAL.json files and results files are committed.
 
 ## Resume commands
 ```
@@ -46,5 +47,5 @@ git pull
 git config user.name bytes06runner && git config user.email cybrobasics@gmail.com
 make setup && uv pip install --python .venv/bin/python -e ".[dev,lit,sim,ml,halo]"
 make test
-for k in lenser-p4-ladder-v1-gen-a lenser-p4-ladder-v1-gen-b lenser-p4-design-los-v2-full; do uvx --with six kaggle kernels status srijeetbanerjee/$k; done
+for k in gen-f6a gen-f6b f5x-part1 f5x-part2; do uvx --with six kaggle kernels status srijeetbanerjee/lenser-p4-ladder-v1-$k; done
 ```
