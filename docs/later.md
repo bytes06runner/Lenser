@@ -16,3 +16,6 @@ they do not creep into the code. Revisit after P7.
 
 - **Fainter sources on the instrument rungs** (D-055): F7/R4 use the DeepLense Model II source magnitude (20). A variant with source magnitudes drawn from a lensed-source population would make the instrument rungs closer to survey depth. Not in the pre-registered ladder.
 - **Original DeepLense Model I/II/III files** (2026-11-17, `docs/research/P4_research_public_datasets.md`): the official links are dead; the best surviving copies are Kaggle datasets uploaded in 2022 by a DeepLense contributor (licence unknown; vortex files need a pickle loader, so they may only be opened in a sandbox after inspecting the pickle). Model I could only partly test the unexplained P3 ViT comparison (the published runs used an unseeded random split); Model II/III could give an external replication. Needs: terms (EMAIL-002), Srijeet's approval, a sandboxed loader. Not in the pre-registered scope.
+
+- **Real-noise and empirical-PSF realism rung** (D-068): CANDELS blank-sky HST mosaics (DOI 10.17909/T94S3X, CC BY 4.0) for real correlated noise; STScI empirical ACS/WFC3 PSFs and Euclid Q1 VIS PSFs (terms to check). Would strengthen F7/R4; a new rung (compute and scope); candidate for a ladder v2 or the journal version.
+- **JWST COWLS lenses** (D-068): high-resolution NIRCam lenses; image terms unknown; exploratory at most.
