@@ -12,6 +12,8 @@
     "srijeetbanerjee/lenser-src"
   ],
   "competition_sources": [],
-  "kernel_sources": [],
+  "kernel_sources": [
+    "srijeetbanerjee/lenser-p4-design-los-v2-full"
+  ],
   "model_sources": []
 }

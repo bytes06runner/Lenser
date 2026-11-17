@@ -29,7 +29,8 @@ LICENCES = Path("results/p3b/source_licences_v1.json")
 COSMOS_CANDIDATES = [Path("results/p3b/cosmos_inventory_v2.json"), Path("results/p3b/cosmos_inventory_v1.json")]
 PYHALO_CANDIDATES = [Path("results/p3b/p3b_information_pyhalo_v3.json"), Path("results/p3b/p3b_information_pyhalo_v2.json")]
 # Every existing design file is shown (v3 holds R0/F1/F2/F3, v4 the corrected F5), oldest first, with labels.
-DESIGN_CANDIDATES = [Path("results/p4/p4_design_r4_v1.json"), Path("results/p4/p4_design_los_v1.json"),
+DESIGN_CANDIDATES = [Path("results/p4/p4_design_los_v2_full.json"), Path("results/p4/p4_design_los_v2_half.json"),
+                     Path("results/p4/p4_design_r4_v1.json"), Path("results/p4/p4_design_los_v1.json"),
                      Path("results/p4/p4_design_severities_v5.json"), Path("results/p4/p4_design_severities_v4.json"), Path("results/p4/p4_design_severities_v3.json")]
 # Status of EVERY candidate file (QA F16: fail closed). None = current. Otherwise (label, variants): variants is None
 # when the whole file is superseded, or a tuple of variant-name prefixes whose sections are superseded (QA F14).
@@ -40,6 +41,8 @@ STATUS: dict[str, tuple[str, tuple[str, ...] | None] | None] = {
     "results/p3b/p3b_information_pyhalo_v2.json": (
         "SUPERSEDED (D-046): pyHalo host mass set to the lens's point-mass 'main halo mass' instead of its M200; do not use.",
         None),
+    "results/p4/p4_design_los_v2_full.json": None,
+    "results/p4/p4_design_los_v2_half.json": None,
     "results/p4/p4_design_r4_v1.json": None,
     "results/p4/p4_design_los_v1.json": None,
     "results/p4/p4_design_severities_v5.json": None,
@@ -49,6 +52,7 @@ STATUS: dict[str, tuple[str, tuple[str, ...] | None] | None] = {
         ("F5_",)),
 }
 CROSSCHECK = Path("results/p3b/crosscheck_pyhalo_v3_mac_kaggle_v1.json")
+LADDER_COST = Path("results/p4/ladder_cost_v1.json")
 POWER = Path("results/p4/power_v1.json")
 POWER_V2 = Path("results/p4/power_v2.json")
 GPU = Path("results/p4/gpu_estimate_v1.json")
@@ -145,6 +149,23 @@ def render_crosscheck(path: Path, doc: dict) -> list[str]:
     return L + [""]
 
 
+def render_ladder_cost(path: Path, doc: dict) -> list[str]:
+    r = doc["results"]
+    L = ["## Projected cost of the sealed ladder (scripts/p4_ladder.py estimate)", "",
+         f"Source: `{path.as_posix()}` (commit `{doc['provenance']['git_commit'][:10]}`; machine: "
+         f"{r.get('machine', {}).get('platform', 'n/a')}). Timings on the ladder's TIMING split only, single process, "
+         "after a warm-up image; CPU hours divide by the cores used. Verdict: **" + r["verdict"] + "**.", "",
+         "| Rung | classes changed vs R0 | generation CPU-h | information CPU-h | disk GB |", "|---|---|---|---|---|"]
+    for name, v in r["per_rung"].items():
+        L.append(f"| {name} | {', '.join(v['classes_changed_vs_R0'])} | {v['generation_cpu_hours']:.2f} | "
+                 f"{v['information_cpu_hours']:.2f} | {v['disk_gb']:.2f} |")
+    t, b = r["total"], r["budget"]
+    L += ["", f"Total: generation {t['generation_cpu_hours']:.1f} CPU-h (budget {b['generation_cpu_hours']}), "
+              f"information {t['information_cpu_hours']:.1f} CPU-h (budget {b['information_cpu_hours']}), "
+              f"disk = upload {t['disk_gb']:.1f} GB (budget {b['disk_gb']}).", ""]
+    return L
+
+
 def first_existing(root: Path, candidates: list[Path]) -> Path | None:
     for c in candidates:
         if (root / c).exists():
@@ -184,7 +205,7 @@ def render(root: Path) -> str:
     sections = ((LICENCES, render_licences), (first_existing(root, COSMOS_CANDIDATES), render_cosmos),
                 (first_existing(root, PYHALO_CANDIDATES), p3.render_information),
                 *[(d, p3.render_information) for d in reversed(DESIGN_CANDIDATES) if (root / d).exists()],
-                (CROSSCHECK, render_crosscheck),
+                (CROSSCHECK, render_crosscheck), (LADDER_COST, render_ladder_cost),
                 (POWER_V2 if (root / POWER_V2).exists() else POWER, render_power), (GPU, render_gpu))
     for path, fn in sections:
         if path is not None and (root / path).exists():

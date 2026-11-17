@@ -515,6 +515,38 @@ Source: `results/p4/p4_design_r4_v1.json` (commit `614f41ece2`; paired with `non
 Line of sight unknown, axion: 64 samples per image; D-056 check (median |change| from 32 to 64 samples) 0.104 against 0.05: NOT converged, reported as optimistic; excess kurtosis along the signal, quantiles -0.65 / -0.06 / 0.47 / 1.31 / 4.16.
 Line of sight unknown, cdm: 64 samples per image; D-056 check (median |change| from 32 to 64 samples) 0.123 against 0.05: NOT converged, reported as optimistic; excess kurtosis along the signal, quantiles -0.51 / -0.12 / 0.28 / 1.01 / 2.43.
 
+## Information limit: oracle, linearised and refit-marginalised S/N (descriptive, D-037, D-038) — `p4_design_los_v2_half.json`
+
+Source: `results/p4/p4_design_los_v2_half.json` (commit `a547574490`; paired with `none (design split, role sanity)`). Oracle: lens and source known. Linear: after projecting out small changes of 14 lens and source parameters. Refit: after a non-linear refit of the same parameters. Prior (when present): for an observer who knows the population the lens and source parameters are drawn from (D-052). Quantiles 5 / 25 / 50 / 75 / 95 %.
+
+### Variant `F6_los_0.5` (overrides: `{'pyhalo_log_mlow': 7.0, 'pyhalo_los_normalization': 0.5, 'pyhalo_sigma_sub': 0.025, 'substructure_model': 'pyhalo_cdm'}`)
+
+| Class | measure | S/N quantiles | share below 1 / 3 / 5 |
+|---|---|---|---|
+| axion | snr_oracle | 24 / 32.2 / 36.4 / 43.8 / 60.5 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_linear | 3.29 / 3.87 / 4.45 / 6.63 / 13.2 | 0.0000 / 0.0200 / 0.6400 |
+| axion | snr_refit | 1.79 / 2.12 / 2.49 / 5.19 / 12.6 | 0.0000 / 0.6400 / 0.7400 |
+| axion | snr_prior | 23.6 / 32.1 / 36.2 / 43.6 / 60 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_prior_los | 14.9 / 17.1 / 18.4 / 20.3 / 24.4 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_prior_los_infl | 14.7 / 16.7 / 18 / 19.8 / 24.1 | 0.0000 / 0.0000 / 0.0000 |
+| axion | snr_prior_los_cf | 13.2 / 15.5 / 16.7 / 18.9 / 22.2 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_oracle | 9.88 / 12 / 13.3 / 15.3 / 18.8 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_linear | 0.414 / 0.554 / 0.65 / 0.786 / 1.22 | 0.9200 / 1.0000 / 1.0000 |
+| cdm | snr_refit | 0.105 / 0.163 / 0.299 / 0.411 / 0.816 | 0.9600 / 1.0000 / 1.0000 |
+| cdm | snr_prior | 9.31 / 11.5 / 12.6 / 15.2 / 18.7 | 0.0000 / 0.0000 / 0.0000 |
+| cdm | snr_prior_los | 4.55 / 5.19 / 5.57 / 6.03 / 6.73 | 0.0000 / 0.0000 / 0.1800 |
+| cdm | snr_prior_los_infl | 4.48 / 5.06 / 5.43 / 5.89 / 6.48 | 0.0000 / 0.0000 / 0.2300 |
+| cdm | snr_prior_los_cf | 4.03 / 4.51 / 5.02 / 5.43 / 6.08 | 0.0000 / 0.0000 / 0.4900 |
+
+| Class | share of chi^2 absorbed (linear), quantiles | refit / linear S/N, quantiles | max condition number | refit status counts |
+|---|---|---|---|---|
+| axion | 0.817 / 0.959 / 0.986 / 0.992 / 0.994 | 0.370 / 0.533 / 0.639 / 0.871 / 0.990 | 982 | {'2': 100} |
+| cdm | 0.993 / 0.997 / 0.998 / 0.998 / 0.999 | 0.149 / 0.268 / 0.458 / 0.708 / 0.898 | 967 | {'2': 100} |
+Line of sight unknown, axion: 64 samples per image; D-056 check (median |change| from 32 to 64 samples) 0.042 against 0.05: converged; excess kurtosis along the signal, quantiles -0.00 / 0.51 / 1.44 / 3.02 / 7.65.
+Corrected estimate (D-057, D-058), axion: t* finite for 1.00 of images (0 flagged); signed median change from 32 to 64 samples -0.008; class medians cross-fit / inflated / plug-in 16.7 / 18 / 18.4 (ordered): converged.
+Line of sight unknown, cdm: 64 samples per image; D-056 check (median |change| from 32 to 64 samples) 0.065 against 0.05: NOT converged, reported as optimistic; excess kurtosis along the signal, quantiles -0.36 / 0.27 / 1.17 / 1.81 / 4.13.
+Corrected estimate (D-057, D-058), cdm: t* finite for 1.00 of images (0 flagged); signed median change from 32 to 64 samples -0.024; class medians cross-fit / inflated / plug-in 5.02 / 5.43 / 5.57 (ordered): NOT converged.
+
 ## Reproducibility: the same pyHalo information run on two machines — `crosscheck_pyhalo_v3_mac_kaggle_v1.json`
 
 Source: `results/p3b/crosscheck_pyhalo_v3_mac_kaggle_v1.json` (scripts/p3b_crosscheck.py). Same config and images, different machines and software versions. pyHalo results reproduce to a small relative tolerance, not bit for bit (D-056).
@@ -529,6 +561,36 @@ Source: `results/p3b/crosscheck_pyhalo_v3_mac_kaggle_v1.json` (scripts/p3b_cross
 | pyhalo_cdm_mlow7 | cdm | snr_oracle | 5000 | 247 | 4.09e-08 | 4.20e-10 |
 | pyhalo_cdm_mlow7 | cdm | snr_linear | 5000 | 1 | 1.12e-07 | 2.41e-09 |
 | pyhalo_cdm_mlow7 | cdm | snr_refit | 5000 | 1 | 1.74e-07 | 8.55e-09 |
+
+## Projected cost of the sealed ladder (scripts/p4_ladder.py estimate) — `ladder_cost_v1.json`
+
+Source: `results/p4/ladder_cost_v1.json` (commit `7773ed0249`; machine: macOS-27.0.1-arm64-arm-64bit). Timings on the ladder's TIMING split only, single process, after a warm-up image; CPU hours divide by the cores used. Verdict: **within budget**.
+
+| Rung | classes changed vs R0 | generation CPU-h | information CPU-h | disk GB |
+|---|---|---|---|---|
+| F1_psf_0.2 | no_sub, cdm, axion | 0.01 | 0.09 | 0.34 |
+| F1_psf_0.45 | no_sub, cdm, axion | 0.01 | 0.10 | 0.34 |
+| F1_psf_0.6 | no_sub, cdm, axion | 0.01 | 0.11 | 0.34 |
+| F2_noise_x2 | no_sub, cdm, axion | 0.01 | 0.09 | 0.34 |
+| F2_noise_x4 | no_sub, cdm, axion | 0.01 | 0.09 | 0.34 |
+| F2_noise_x8 | no_sub, cdm, axion | 0.01 | 0.09 | 0.34 |
+| F3_lens_large | no_sub, cdm, axion | 0.01 | 0.22 | 0.34 |
+| F3_lens_medium | no_sub, cdm, axion | 0.01 | 0.22 | 0.34 |
+| F3_lens_small | no_sub, cdm, axion | 0.01 | 0.23 | 0.34 |
+| F4_cosmos | no_sub, cdm, axion | 0.16 | 0.33 | 0.34 |
+| F4_cosmos_twin | no_sub, cdm, axion | 0.27 | 0.31 | 0.34 |
+| F5_pyhalo_0.025 | cdm | 1.06 | 2.22 | 0.34 |
+| F5_pyhalo_0.05 | cdm | 2.02 | 4.14 | 0.34 |
+| F5_pyhalo_0.1 | cdm | 3.90 | 7.97 | 0.34 |
+| F6_los_0.5 | no_sub, cdm, axion | 1.97 | 31.83 | 0.34 |
+| F6_los_1 | no_sub, cdm, axion | 2.61 | 64.53 | 0.34 |
+| F7_euclid_vis | no_sub, cdm, axion | 0.01 | 0.06 | 0.34 |
+| F7_hst_f160w | no_sub, cdm, axion | 0.01 | 0.07 | 0.34 |
+| R0 | no_sub, cdm, axion | 0.01 | 0.21 | 0.34 |
+| R4a | no_sub, cdm, axion | 0.35 | 0.30 | 0.34 |
+| R4b | no_sub, cdm, axion | 2.08 | 35.32 | 0.34 |
+
+Total: generation 14.5 CPU-h (budget 200), information 148.5 CPU-h (budget 480), disk = upload 7.1 GB (budget 40).
 
 ## Sample sizes for the pre-registration (Monte Carlo) — unit: per_class (n images) — `power_v2.json`
 

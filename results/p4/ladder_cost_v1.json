@@ -1,0 +1,687 @@
+{
+  "provenance": {
+    "config": {
+      "base_seed": 20261201,
+      "block": 250,
+      "budget": {
+        "disk_gb": 40,
+        "generation_cpu_hours": 200,
+        "information_cpu_hours": 480
+      },
+      "information": {
+        "all_images": [
+          "R0",
+          "F3_lens_small",
+          "F3_lens_medium",
+          "F3_lens_large",
+          "F5_pyhalo_0.025",
+          "F5_pyhalo_0.05",
+          "F5_pyhalo_0.1"
+        ],
+        "first_n_per_class": 1000,
+        "los_samples": 64,
+        "nuisance_image_source": [
+          "F4_cosmos_twin",
+          "F4_cosmos",
+          "R4a",
+          "R4b"
+        ],
+        "refit_max_nfev": 100
+      },
+      "n_per_class": 2500,
+      "name": "p4_ladder_v1",
+      "overrides": {},
+      "preset": "deeplensesim_model_I",
+      "rungs": {
+        "F1_psf_0.2": {
+          "psf_fwhm": 0.2
+        },
+        "F1_psf_0.45": {
+          "psf_fwhm": 0.45
+        },
+        "F1_psf_0.6": {
+          "psf_fwhm": 0.6
+        },
+        "F2_noise_x2": {
+          "background_rms": 0.02
+        },
+        "F2_noise_x4": {
+          "background_rms": 0.04
+        },
+        "F2_noise_x8": {
+          "background_rms": 0.08
+        },
+        "F3_lens_large": {
+          "lens_e_sigma": 0.2,
+          "main_halo_log10_mass_sigma": 0.2,
+          "shear_sigma": 0.08
+        },
+        "F3_lens_medium": {
+          "lens_e_sigma": 0.1,
+          "main_halo_log10_mass_sigma": 0.1,
+          "shear_sigma": 0.04
+        },
+        "F3_lens_small": {
+          "lens_e_sigma": 0.05,
+          "main_halo_log10_mass_sigma": 0.05,
+          "shear_sigma": 0.02
+        },
+        "F4_cosmos": {
+          "cosmos_buckets": [
+            9.0
+          ],
+          "source_model": "cosmos"
+        },
+        "F4_cosmos_twin": {
+          "cosmos_buckets": [
+            9.0
+          ],
+          "source_model": "cosmos_twin"
+        },
+        "F5_pyhalo_0.025": {
+          "pyhalo_log_mlow": 7.0,
+          "pyhalo_sigma_sub": 0.025,
+          "substructure_model": "pyhalo_cdm"
+        },
+        "F5_pyhalo_0.05": {
+          "pyhalo_log_mlow": 7.0,
+          "pyhalo_sigma_sub": 0.05,
+          "substructure_model": "pyhalo_cdm"
+        },
+        "F5_pyhalo_0.1": {
+          "pyhalo_log_mlow": 7.0,
+          "pyhalo_sigma_sub": 0.1,
+          "substructure_model": "pyhalo_cdm"
+        },
+        "F6_los_0.5": {
+          "pyhalo_log_mlow": 7.0,
+          "pyhalo_los_normalization": 0.5,
+          "pyhalo_sigma_sub": 0.025,
+          "substructure_model": "pyhalo_cdm"
+        },
+        "F6_los_1": {
+          "pyhalo_log_mlow": 7.0,
+          "pyhalo_los_normalization": 1.0,
+          "pyhalo_sigma_sub": 0.025,
+          "substructure_model": "pyhalo_cdm"
+        },
+        "F7_euclid_vis": {
+          "instrument": "euclid_vis"
+        },
+        "F7_hst_f160w": {
+          "instrument": "hst_wfc3_f160w"
+        },
+        "R0": {},
+        "R4a": {
+          "cosmos_buckets": [
+            9.0
+          ],
+          "instrument": "euclid_vis",
+          "lens_e_sigma": 0.1,
+          "main_halo_log10_mass_sigma": 0.1,
+          "shear_sigma": 0.04,
+          "source_model": "cosmos"
+        },
+        "R4b": {
+          "cosmos_buckets": [
+            9.0
+          ],
+          "instrument": "euclid_vis",
+          "lens_e_sigma": 0.1,
+          "main_halo_log10_mass_sigma": 0.1,
+          "pyhalo_log_mlow": 7.0,
+          "pyhalo_los_normalization": 1.0,
+          "pyhalo_sigma_sub": 0.025,
+          "shear_sigma": 0.04,
+          "source_model": "cosmos",
+          "substructure_model": "pyhalo_cdm"
+        }
+      },
+      "split": "test",
+      "split_id": 4,
+      "timing": {
+        "information_n": 3,
+        "n_per_class": 3,
+        "split": "design",
+        "split_id": 5
+      }
+    },
+    "config_sha256": "516ed6a6d0e098547d522c5645e2dba51216033f57719d3b7014f78304079d29",
+    "created_utc": "2026-11-16T17:22:43+00:00",
+    "dataset_version": "p4_ladder_v1 timing split",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_ladder.py",
+      "sha256": "5c9438c06dce34ae0b682b05f538e41a690fde253a055149c0074405e8ae9369",
+      "tracked": true
+    },
+    "git_commit": "7773ed024969d92b257fbce553604b8ddb050713",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "colossus": "1.4.0",
+      "lenstronomy": "1.14.3",
+      "mcfit": "0.0.22",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "scipy": "1.17.1"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261201
+  },
+  "results": {
+    "budget": {
+      "disk_gb": 40,
+      "generation_cpu_hours": 200,
+      "information_cpu_hours": 480
+    },
+    "machine": {
+      "cpu_count": 10,
+      "platform": "macOS-27.0.1-arm64-arm-64bit"
+    },
+    "note": "single-process timings after a warm-up image, on the machine in provenance; CPU hours divide by the cores used; classes a rung does not change reuse R0's information values",
+    "over_budget": {},
+    "per_rung": {
+      "F1_psf_0.2": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.010811766898970947,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.09056478398162182,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.16036852799879853,
+          "cdm": 0.16566469433504002
+        },
+        "render_seconds_per_image": {
+          "axion": 0.00993963899964001,
+          "cdm": 0.003842486000697439,
+          "no_sub": 0.0017868193341807153
+        }
+      },
+      "F1_psf_0.45": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.011062239344836498,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.0989777392587038,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.17466013899926716,
+          "cdm": 0.18165972233206654
+        },
+        "render_seconds_per_image": {
+          "axion": 0.010062166664283723,
+          "cdm": 0.003958221995465768,
+          "no_sub": 0.0019092359968150656
+        }
+      },
+      "F1_psf_0.6": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.011226321526515272,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.1109221450005188,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.1852071943382422,
+          "cdm": 0.21411252766362546
+        },
+        "render_seconds_per_image": {
+          "axion": 0.010135597331100143,
+          "cdm": 0.004040514002554119,
+          "no_sub": 0.001989791664527729
+        }
+      },
+      "F2_noise_x2": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.010639342360297665,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.0856510146277961,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.15185701399362492,
+          "cdm": 0.15648663866644105
+        },
+        "render_seconds_per_image": {
+          "axion": 0.009882069668189311,
+          "cdm": 0.0037469723320100456,
+          "no_sub": 0.001691610998629282
+        }
+      },
+      "F2_noise_x4": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.010564130092529081,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.08571856860928367,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.1521503193313644,
+          "cdm": 0.15643652766205682
+        },
+        "render_seconds_per_image": {
+          "axion": 0.009862749997409992,
+          "cdm": 0.0037009583320468664,
+          "no_sub": 0.0016486390037850167
+        }
+      },
+      "F2_noise_x8": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.010500684718998081,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.08569623842858062,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.15199000000817856,
+          "cdm": 0.1565164583347117
+        },
+        "render_seconds_per_image": {
+          "axion": 0.009814860997721553,
+          "cdm": 0.0036808193302325285,
+          "no_sub": 0.001625305667403154
+        }
+      },
+      "F3_lens_large": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.010728250462879832,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.22459739583508861,
+        "information_images_per_class": 2500,
+        "information_seconds_per_image": {
+          "axion": 0.16717431966389995,
+          "cdm": 0.15624593033862766
+        },
+        "render_seconds_per_image": {
+          "axion": 0.00994583333764846,
+          "cdm": 0.003783749998547137,
+          "no_sub": 0.0017190973303513601
+        }
+      },
+      "F3_lens_medium": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.010723389119380887,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.22137119005020833,
+        "information_images_per_class": 2500,
+        "information_seconds_per_image": {
+          "axion": 0.16258866666369917,
+          "cdm": 0.15618584700860083
+        },
+        "render_seconds_per_image": {
+          "axion": 0.009900235997823378,
+          "cdm": 0.00378929166860568,
+          "no_sub": 0.001752152665479419
+        }
+      },
+      "F3_lens_small": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.010720823845784051,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.22587415093127033,
+        "information_images_per_class": 2500,
+        "information_seconds_per_image": {
+          "axion": 0.16367999967284655,
+          "cdm": 0.16157877766818274
+        },
+        "render_seconds_per_image": {
+          "axion": 0.009911278000799939,
+          "cdm": 0.0038000276690581813,
+          "no_sub": 0.0017266806680709124
+        }
+      },
+      "F4_cosmos": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.16118696944263153,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.3277405285189161,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.4047918056700534,
+          "cdm": 0.7750740969980446
+        },
+        "render_seconds_per_image": {
+          "axion": 0.07451818066571529,
+          "cdm": 0.11475419433069571,
+          "no_sub": 0.04283686100097839
+        }
+      },
+      "F4_cosmos_twin": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.27154473356724207,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.31163588351908533,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.3561268613314799,
+          "cdm": 0.7657623193372274
+        },
+        "render_seconds_per_image": {
+          "axion": 0.10284556933523466,
+          "cdm": 0.2107197776689039,
+          "no_sub": 0.07745906933268998
+        }
+      },
+      "F5_pyhalo_0.025": {
+        "classes_changed_vs_R0": [
+          "cdm"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 1.0618626641155935,
+        "information_classes": [
+          "cdm"
+        ],
+        "information_cpu_hours": 2.2161562594899604,
+        "information_images_per_class": 2500,
+        "information_seconds_per_image": {
+          "cdm": 3.191265013665543
+        },
+        "render_seconds_per_image": {
+          "axion": 0.009965499998846402,
+          "cdm": 1.5173713749973103,
+          "no_sub": 0.001745361330298086
+        }
+      },
+      "F5_pyhalo_0.05": {
+        "classes_changed_vs_R0": [
+          "cdm"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 2.020780864353987,
+        "information_classes": [
+          "cdm"
+        ],
+        "information_cpu_hours": 4.135470013423198,
+        "information_images_per_class": 2500,
+        "information_seconds_per_image": {
+          "cdm": 5.955076819329406
+        },
+        "render_seconds_per_image": {
+          "axion": 0.009990680666912036,
+          "cdm": 2.89820624999993,
+          "no_sub": 0.0017275140028990184
+        }
+      },
+      "F5_pyhalo_0.1": {
+        "classes_changed_vs_R0": [
+          "cdm"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 3.89640544953417,
+        "information_classes": [
+          "cdm"
+        ],
+        "information_cpu_hours": 7.967230999303057,
+        "information_images_per_class": 2500,
+        "information_seconds_per_image": {
+          "cdm": 11.472812638996402
+        },
+        "render_seconds_per_image": {
+          "axion": 0.010037611335671196,
+          "cdm": 5.5990162776627885,
+          "no_sub": 0.0017699583307451878
+        }
+      },
+      "F6_los_0.5": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 1.9711788770850778,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 31.828603337222983,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 57.51429674966008,
+          "cdm": 57.06867526434265
+        },
+        "render_seconds_per_image": {
+          "axion": 0.42288497199964087,
+          "cdm": 2.0171210556679093,
+          "no_sub": 0.39849155533496133
+        }
+      },
+      "F6_los_1": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 2.6080994402777664,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 64.52908540509304,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 127.3122114026725,
+          "cdm": 104.99249605566244
+        },
+        "render_seconds_per_image": {
+          "axion": 0.7085407219953291,
+          "cdm": 2.346369222000552,
+          "no_sub": 0.7007532500041028
+        }
+      },
+      "F7_euclid_vis": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.006467274306487525,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.05522466434976431,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.10458861133277726,
+          "cdm": 0.09422018032637425
+        },
+        "render_seconds_per_image": {
+          "axion": 0.005384333334707965,
+          "cdm": 0.002479319334573423,
+          "no_sub": 0.0014492223320606474
+        }
+      },
+      "F7_hst_f160w": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.008794406019458419,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.07429186722287406,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.12831762499990873,
+          "cdm": 0.13913309700243795
+        },
+        "render_seconds_per_image": {
+          "axion": 0.007604250000440516,
+          "cdm": 0.0032932223354388648,
+          "no_sub": 0.0017664723321407412
+        }
+      },
+      "R0": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.010764718290037882,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.21459307499416927,
+        "information_images_per_class": 2500,
+        "information_seconds_per_image": {
+          "axion": 0.15192258366247793,
+          "cdm": 0.1570914443291258
+        },
+        "render_seconds_per_image": {
+          "axion": 0.009902708334266208,
+          "cdm": 0.0038243056672702855,
+          "no_sub": 0.0017741803361180548
+        }
+      },
+      "R4a": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 0.34837679375548897,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 0.2967015354618154,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 0.37192787499710295,
+          "cdm": 0.6961976526654325
+        },
+        "render_seconds_per_image": {
+          "axion": 0.11465538866953769,
+          "cdm": 0.2814535833361636,
+          "no_sub": 0.10555361100220277
+        }
+      },
+      "R4b": {
+        "classes_changed_vs_R0": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "disk_gb": 0.3375,
+        "generation_cpu_hours": 2.07941094722291,
+        "information_classes": [
+          "cdm",
+          "axion"
+        ],
+        "information_cpu_hours": 35.320398792502125,
+        "information_images_per_class": 1000,
+        "information_seconds_per_image": {
+          "axion": 62.363658750007744,
+          "cdm": 64.78977690299992
+        },
+        "render_seconds_per_image": {
+          "axion": 0.5863822776688418,
+          "cdm": 1.8898440973328736,
+          "no_sub": 0.5181253889992755
+        }
+      }
+    },
+    "total": {
+      "disk_gb": 7.087500000000003,
+      "generation_cpu_hours": 14.541850086341043,
+      "information_cpu_hours": 148.50650558782405,
+      "upload_gb": 7.087500000000003
+    },
+    "verdict": "within budget"
+  },
+  "schema": "lenser.results/v1"
+}
