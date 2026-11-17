@@ -4,14 +4,14 @@
 
 | Source | Results file | Commit | Data |
 |---|---|---|---|
-| arXiv search | `results/p1/lit_search_v4.json` | `3bf68e4338` | arXiv API, queried 2026-11-15 UTC |
+| arXiv search | `results/p1/lit_search_v5.json` | `906f440a99` | arXiv API, queried 2026-11-17 UTC |
 | full-text scan | `results/p1/fulltext_scan_v2.json` | `9d7b788484` | PDFs listed in config; per-file SHA-256 recorded in results |
 | upstream scan | `results/p1/upstream_scan.json` | `cbe0154102` | https://github.com/ML4SCI/DeepLense@0f17e80b4e8e5a720aeeea563573881ccd70adb0 |
 
 ## 1. arXiv search
 
-- Queries run: **35**; papers fetched directly by ID: **51**; unique papers seen: **250**.
-- Query strings are in `configs/p1_lit_search_v4.yaml`. `total` is the hit count arXiv reported; `returned` is how many were retrieved (capped by `max_results`).
+- Queries run: **35**; papers fetched directly by ID: **75**; unique papers seen: **271**.
+- Query strings are in `configs/p1_lit_search_v5.yaml`. `total` is the hit count arXiv reported; `returned` is how many were retrieved (capped by `max_results`).
 
 | Query | total | returned |
 |---|---|---|
@@ -33,7 +33,7 @@
 | `D3_axion_lensing_ml` | 2 | 2 |
 | `D4_vortex_superfluid_lensing` | 14 | 14 |
 | `D5_lensing_domain_adaptation` | 11 | 11 |
-| `D6_vit_lensing_dm` | 11 | 11 |
+| `D6_vit_lensing_dm` | 12 | 12 |
 | `D7_equivariant_lensing_dm` | 0 | 0 |
 | `D8_ssl_lensing_dm` | 3 | 3 |
 | `D9_physics_informed_lensing_dm` | 5 | 5 |
@@ -56,10 +56,10 @@
 | Category | Papers |
 |---|---|
 | closest | 6 |
-| related | 50 |
-| foundation | 2 |
-| method | 27 |
-| off-topic on title screen | 165 |
+| related | 62 |
+| foundation | 9 |
+| method | 31 |
+| off-topic on title screen | 163 |
 
 ### closest
 
@@ -76,21 +76,32 @@
 
 | arXiv | First author | Date | Title | Why |
 |---|---|---|---|---|
-| [0910.0760](https://arxiv.org/abs/0910.0760) | Vegetti | 2009-10-05 | Detection of a Dark Substructure through Gravitational Imaging | detection of a dark substructure through gravitational imaging (v4, sensitivity background) |
+| [0903.4752](https://arxiv.org/abs/0903.4752) | Vegetti | 2009-03-27 | Statistics of mass substructure from strong gravitational lensing: quantifying the mass fraction and mass function | statistics of mass substructure from strong lensing: mass fraction and mass function (sensitivity context) |
+| [0910.0760](https://arxiv.org/abs/0910.0760) | Vegetti | 2009-10-05 | Detection of a Dark Substructure through Gravitational Imaging | detection of a dark substructure through gravitational imaging (SDSS J0946+1006) |
+| [1201.3643](https://arxiv.org/abs/1201.3643) | Vegetti | 2012-01-17 | Gravitational detection of a low-mass dark satellite at cosmological distance | detection of a low-mass dark satellite at cosmological distance (B1938+666) |
 | [1210.4562](https://arxiv.org/abs/1210.4562) | Hezaveh | 2012-10-16 | Dark Matter Substructure Detection Using Spatially Resolved Spectroscopy of Lensed Dusty Galaxies | Fisher-matrix detectability of a subhalo with lens and source parameters marginalised (v4, U3 precedent) |
+| [1401.0197](https://arxiv.org/abs/1401.0197) | McCully | 2013-12-31 | A New Hybrid Framework to Efficiently Model Lines of Sight to Gravitational Lenses | hybrid framework for lines of sight to lenses; tidal approximation of perturbers (D-057) |
+| [1405.3666](https://arxiv.org/abs/1405.3666) | Vegetti | 2014-05-14 | Inference of the Cold Dark Matter substructure mass function at z=0.2 using strong gravitational lenses | CDM substructure mass function inferred from SLACS lenses (detections and sensitivity) |
 | [1512.06507](https://arxiv.org/abs/1512.06507) | Li | 2015-12-21 | Constraints on the identity of the dark matter from strong gravitational lenses | constraints on the identity of dark matter from strong lenses (v4; overview link verified) |
+| [1601.01388](https://arxiv.org/abs/1601.01388) | Hezaveh | 2016-01-07 | Detection of lensing substructure using ALMA observations of the dusty galaxy SDP.81 | substructure detection in SDP.81 with ALMA |
+| [1610.01599](https://arxiv.org/abs/1610.01599) | Birrer | 2016-10-05 | Line-of-sight effects in strong lensing: Putting theory into practice | line-of-sight shear in lens modelling, theory into practice (D-057) |
 | [1612.05250](https://arxiv.org/abs/1612.05250) | Minor | 2016-12-15 | A robust mass estimator for dark matter subhalo perturbations in strong gravitational lenses | robust mass estimator for subhalo perturbations (v4) |
 | [1708.08843](https://arxiv.org/abs/1708.08843) | Levasseur | 2017-08-29 | Uncertainties in Parameters Estimated with Neural Networks: Application to Strong Gravitational Lensing | uncertainties of lens-parameter networks via variational BNNs; early calibrated-uncertainty reference (audit) |
-| [1811.03627](https://arxiv.org/abs/1811.03627) | Ritondale | 2018-11-08 | Low-mass halo perturbations in strong gravitational lenses at redshift z$\sim$0.5 are consistent with CDM | low-mass halo perturbations at z~0.5 with sensitivity calculations (v4) |
+| [1710.05029](https://arxiv.org/abs/1710.05029) | Despali | 2017-10-13 | Modelling the line-of-sight contribution in substructure lensing | line-of-sight haloes in substructure lensing; they can dominate subhaloes (D-055) |
+| [1811.03627](https://arxiv.org/abs/1811.03627) | Ritondale | 2018-11-08 | Low-mass halo perturbations in strong gravitational lenses at redshift z$\sim$0.5 are consistent with CDM | BELLS GALLERY low-mass halo non-detections consistent with CDM |
+| [1901.11031](https://arxiv.org/abs/1901.11031) | Gilman | 2019-01-30 | Probing dark matter structure down to $10^7$ solar masses: flux ratio statistics in gravitational lenses with line of sight halos | flux-ratio statistics with subhaloes and line-of-sight haloes down to 1e7 solar masses (pyHalo context) |
 | [1905.07424](https://arxiv.org/abs/1905.07424) | Walmsley | 2019-05-17 | Galaxy Zoo: Probabilistic Morphology through Bayesian CNNs and Active Learning | calibrated Bayesian CNN posteriors for galaxy morphology (amendment) |
 | [1909.02005](https://arxiv.org/abs/1909.02005) | Brehmer | 2019-09-04 | Mining for Dark Matter Substructure: Inferring subhalo population properties from strong lenses with machine learning | subhalo population inference with calibrated likelihood ratios |
 | [1910.00015](https://arxiv.org/abs/1910.00015) | Rivero | 2019-09-30 | Direct Detection of Dark Matter Substructure in Strong Lens Images with Convolutional Neural Networks | CNN direct detection of substructure in strong-lens images |
 | [2005.05353](https://arxiv.org/abs/2005.05353) | Varma | 2020-05-11 | Dark Matter Subhalos, Strong Lensing and Machine Learning | CNN subhalo detection in strong lenses |
+| [2006.07383](https://arxiv.org/abs/2006.07383) | Şengül | 2020-06-12 | Quantifying the Line-of-Sight Halo Contribution to the Dark Matter Convergence Power Spectrum from Strong Gravitational Lenses | line-of-sight halo contribution to the convergence power spectrum (D-055) |
 | [2008.11577](https://arxiv.org/abs/2008.11577) | Vattis | 2020-08-26 | Deep learning the astrometric signature of dark matter substructure | deep learning astrometric signature of substructure (different observable) |
 | [2009.06639](https://arxiv.org/abs/2009.06639) | Ostdiek | 2020-09-14 | Extracting the Subhalo Mass Function from Strong Lens Images with Image Segmentation | image segmentation network for the subhalo mass function (v4) |
 | [2010.07032](https://arxiv.org/abs/2010.07032) | Coogan | 2020-10-14 | Targeted Likelihood-Free Inference of Dark Matter Substructure in Strongly-Lensed Galaxies | targeted likelihood-free inference of substructure marginalising lens and source (v4) |
 | [2010.07314](https://arxiv.org/abs/2010.07314) | Vernardos | 2020-10-14 | Quantifying the structure of strong gravitational lens potentials with uncertainty-aware deep neural networks | uncertainty-aware networks for lens potential perturbations with real galaxy sources |
 | [2010.12960](https://arxiv.org/abs/2010.12960) | Lin | 2020-10-24 | Hunting for Dark Matter Subhalos in Strong Gravitational Lensing with Neural Networks | neural networks for subhalo detection in strong lenses (v4) |
+| [2104.08883](https://arxiv.org/abs/2104.08883) | Fleury | 2021-04-18 | Line-of-sight effects in strong gravitational lensing | line-of-sight effects: minimal model with external convergence and shear (D-055, D-057) |
+| [2109.00018](https://arxiv.org/abs/2109.00018) | Amorisco | 2021-08-31 | Halo concentration strengthens dark matter constraints in galaxy-galaxy strong lensing analyses | halo concentration and line-of-sight haloes in galaxy-galaxy lensing constraints |
 | [2110.04512](https://arxiv.org/abs/2110.04512) | He | 2021-10-09 | Galaxy-galaxy strong lens perturbations: line-of-sight haloes versus lens subhaloes | line-of-sight haloes versus lens subhaloes as perturbers (v4; overview link verified) |
 | [2111.08718](https://arxiv.org/abs/2111.08718) | Despali | 2021-11-16 | Detecting low-mass haloes with strong gravitational lensing I: the effect of data quality and lensing configuration | lowest detectable halo mass vs data quality and lensing configuration; sensitivity maps (v4) |
 | [2112.14299](https://arxiv.org/abs/2112.14299) | Ćiprijanović | 2021-12-28 | DeepAdversaries: Examining the Robustness of Deep Learning Models for Galaxy Morphology Classification | robustness of galaxy-morphology CNNs to observational perturbations |
@@ -126,18 +137,28 @@
 | [2608.23534](https://arxiv.org/abs/2608.23534) | Jarugula | 2026-08-24 | Strong Lensing Cosmology with Population-level Calibrated Neural Ratio Estimation | population-level calibrated NRE; post hoc coverage calibration (cosmology, not substructure) |
 | [2610.02315](https://arxiv.org/abs/2610.02315) | Vassilakis | 2026-10-01 | Point spread function requirements for dark matter subhalo detection with the Habitable Worlds Observatory | PSF requirements for subhalo detection (v4; relevant to the PSF rung) |
 | [2611.10228](https://arxiv.org/abs/2611.10228) | Dai | 2026-11-06 | FAIR Universe Weak Lensing ML Uncertainty Challenge: Dataset and Cosmological Inference Competition | NeurIPS 2025 weak-lensing ML uncertainty challenge with simulator imperfections and systematics (amendment) |
+| [2611.17894](https://arxiv.org/abs/2611.17894) | Collaboration | 2026-11-13 | Euclid Data Release 1 (DR1). AstroVink-TREX: Automated strong gravitational lens segmentation as input for mass modelling pipelines | Euclid DR1 automated lens segmentation (data context; returned by unchanged queries after v4) |
 
 ### foundation
 
 | arXiv | First author | Date | Title | Why |
 |---|---|---|---|---|
+| [0805.1931](https://arxiv.org/abs/0805.1931) | Bolton | 2008-05-14 | The Sloan Lens ACS Survey. V. The Full ACS Strong-Lens Sample | SLACS full ACS sample; real HST lenses for the label-free look (U11) |
+| [1107.4629](https://arxiv.org/abs/1107.4629) | Mandelbaum | 2011-07-22 | Precision simulation of ground-based lensing data using observations from space | COSMOS real-galaxy training sample used as real sources (U6, D-042) |
+| [1112.3683](https://arxiv.org/abs/1112.3683) | Brownstein | 2011-12-15 | The BOSS Emission-Line Lens Survey (BELLS). I. A large spectroscopically selected sample of Lens Galaxies at redshift ~ 0.5 | BELLS lens sample; real HST lenses for U11 |
+| [1803.09746](https://arxiv.org/abs/1803.09746) | Birrer | 2018-03-26 | Lenstronomy: multi-purpose gravitational lens modelling software package | lenstronomy, the lens simulator used throughout |
+| [1908.06983](https://arxiv.org/abs/1908.06983) | Gilman | 2019-08-19 | Warm dark matter chills out: constraints on the halo mass function and the free-streaming length of dark matter with 8 quadruple-image strong gravitational lenses | pyHalo introduced (Gilman et al.); simulator of the physical subhalo and line-of-sight populations (U4, D-039) |
 | [1909.07346](https://arxiv.org/abs/1909.07346) | Alexander | 2019-09-16 | Deep Learning the Morphology of Dark Matter Substructure | DeepLense founding paper: CNN classification of substructure types |
 | [2008.12731](https://arxiv.org/abs/2008.12731) | Alexander | 2020-08-28 | Decoding Dark Matter Substructure without Supervision | unsupervised DeepLense |
+| [2106.05976](https://arxiv.org/abs/2106.05976) | Birrer | 2021-06-10 | lenstronomy II: A gravitational lensing software ecosystem | lenstronomy II, the version family used (1.14.3) |
+| [2503.15324](https://arxiv.org/abs/2503.15324) | Collaboration | 2025-03-19 | Euclid Quick Data Release (Q1): The Strong Lensing Discovery Engine A -- System overview and lens catalogue | Euclid Q1 strong-lens catalogue; real Euclid lenses for U11 |
 
 ### method
 
 | arXiv | First author | Date | Title | Why |
 |---|---|---|---|---|
+| [1212.4359](https://arxiv.org/abs/1212.4359) | Taylor | 2012-12-18 | Putting the Precision in Precision Cosmology: How accurate should your data covariance matrix be? | accuracy of estimated data covariance matrices (D-057) |
+| [1505.07818](https://arxiv.org/abs/1505.07818) | Ganin | 2015-05-28 | Domain-Adversarial Training of Neural Networks | domain-adversarial training (DANN), the domain-adaptation fix of P6 |
 | [1512.03385](https://arxiv.org/abs/1512.03385) | He | 2015-12-10 | Deep Residual Learning for Image Recognition | ResNet architecture (P3 review) |
 | [1610.02136](https://arxiv.org/abs/1610.02136) | Hendrycks | 2016-10-07 | A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks | max-softmax baseline for misclassification/OOD detection |
 | [1612.01474](https://arxiv.org/abs/1612.01474) | Lakshminarayanan | 2016-12-05 | Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles | deep ensembles |
@@ -147,6 +168,7 @@
 | [1711.05101](https://arxiv.org/abs/1711.05101) | Loshchilov | 2017-11-14 | Decoupled Weight Decay Regularization | AdamW, decoupled weight decay (P3 review) |
 | [1805.08206](https://arxiv.org/abs/1805.08206) | Geifman | 2018-05-21 | Bias-Reduced Uncertainty Estimation for Deep Neural Classifiers | AURC and excess AURC for selective prediction (P3 review) |
 | [1901.09960](https://arxiv.org/abs/1901.09960) | Hendrycks | 2019-01-28 | Using Pre-Training Can Improve Model Robustness and Uncertainty | pre-training improves robustness and calibration (P3 review) |
+| [1902.06977](https://arxiv.org/abs/1902.06977) | Vaicenavicius | 2019-02-19 | Evaluating model calibration in classification | consistency resampling for calibration tests (the noise floor of D-049) |
 | [1903.12261](https://arxiv.org/abs/1903.12261) | Hendrycks | 2019-03-28 | Benchmarking Neural Network Robustness to Common Corruptions and Perturbations | corruption benchmark with graded severity levels (ladder precedent) |
 | [1904.01685](https://arxiv.org/abs/1904.01685) | Nixon | 2019-04-02 | Measuring Calibration in Deep Learning | measuring calibration; ECE binning issues |
 | [1906.02530](https://arxiv.org/abs/1906.02530) | Ovadia | 2019-06-06 | Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift | uncertainty under dataset shift; calibration degrades with shift |
@@ -165,6 +187,7 @@
 | [2401.12708](https://arxiv.org/abs/2401.12708) | Pugnana | 2024-01-23 | Deep Neural Network Benchmarks for Selective Classification | benchmarks for selective classification |
 | [2407.01032](https://arxiv.org/abs/2407.01032) | Traub | 2024-07-01 | Overcoming Common Flaws in the Evaluation of Selective Classification Systems | AUGRC; shows AURC over-weights high-confidence failures (P3 review) |
 | [2505.15008](https://arxiv.org/abs/2505.15008) | Heng | 2025-05-21 | Know When to Abstain: Optimal Selective Classification with Likelihood Ratios | selective classification incl. covariate shift |
+| [astro-ph/0608064](https://arxiv.org/abs/astro-ph/0608064) | Hartlap | 2006-08-02 | Why your model parameter confidences might be too optimistic -- unbiased estimation of the inverse covariance matrix | inverse of a sample covariance is biased (why the plug-in line-of-sight estimate is optimistic, D-057) |
 
 ### Off-topic on title screen (challenge any of these)
 
@@ -193,7 +216,6 @@
 - [1502.01024](https://arxiv.org/abs/1502.01024) Weak lensing calibration of mass bias in the REFLEX+BCS X-ray galaxy cluster catalogue
 - [1506.01724](https://arxiv.org/abs/1506.01724) A Dark Census: Statistically Detecting the Satellite Populations of Distant Galaxies
 - [1508.00662](https://arxiv.org/abs/1508.00662) Trans-Dimensional Bayesian Inference for Gravitational Lens Substructures
-- [1601.01388](https://arxiv.org/abs/1601.01388) Detection of lensing substructure using ALMA observations of the dusty galaxy SDP.81
 - [1603.04696](https://arxiv.org/abs/1603.04696) Weak lensing study of 16 DAFT/FADA clusters: substructures and filaments
 - [1604.01314](https://arxiv.org/abs/1604.01314) On the faint-end of the high-$z$ galaxy luminosity function
 - [1608.06938](https://arxiv.org/abs/1608.06938) The impact of baryonic physics on the subhalo mass function and implications for gravitational lensing
@@ -217,7 +239,6 @@
 - [1901.03694](https://arxiv.org/abs/1901.03694) Dark Disk Substructure and Superfluid Dark Matter
 - [1907.06649](https://arxiv.org/abs/1907.06649) The lensing properties of subhaloes in massive elliptical galaxies in sterile neutrino cosmologies
 - [1907.07681](https://arxiv.org/abs/1907.07681) Chasing Accreted Structures within Gaia DR2 using Deep Learning
-- [1908.06983](https://arxiv.org/abs/1908.06983) Warm dark matter chills out: constraints on the halo mass function and the free-streaming length of dark matter with 8 quadruple-image strong gravitational lenses
 - [1910.06617](https://arxiv.org/abs/1910.06617) Differentiable probabilistic programming for strong gravitational lensing
 - [2003.02264](https://arxiv.org/abs/2003.02264) The Power of Halometry
 - [2004.01188](https://arxiv.org/abs/2004.01188) Vortices and waves in light dark matter

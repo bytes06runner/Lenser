@@ -169,7 +169,7 @@ def test_render_rejects_unknown_screening_ids_and_categories():
         rp.render(lit, scan, up, {"papers": {"2001.00001": {"category": "maybe", "why": ""}}})
 
 
-@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search_v4.json").exists(), reason="P1 results not committed yet")
+@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search_v5.json").exists(), reason="P1 results not committed yet")
 def test_committed_evidence_page_is_up_to_date(monkeypatch):
     monkeypatch.chdir(REPO_ROOT)
     assert rp.main(["--check"]) == 0
@@ -194,7 +194,7 @@ def test_make_bib_keys_and_fields():
     assert r"T \& one" in text and "doi = {10.1/x}" in text and "note = {ApJ 1}" in text
 
 
-@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search_v4.json").exists(), reason="P1 results not committed yet")
+@pytest.mark.skipif(not (REPO_ROOT / "results/p1/lit_search_v5.json").exists(), reason="P1 results not committed yet")
 def test_committed_bib_is_up_to_date(monkeypatch):
     monkeypatch.chdir(REPO_ROOT)
     assert mb.main(["--check"]) == 0

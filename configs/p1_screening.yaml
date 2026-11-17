@@ -36,6 +36,14 @@
 # Crossref title ('cold dark matter substructures') differs from the arXiv title ('CDM Substructure'), so it
 # fails verify_bib --online; rule 5 says unverifiable papers are not cited (vegetti2009 covers the method).
 #
+# AMENDMENT 5 2026-11-17 (P3b/P4 methods, simulators and data, D-039..D-066): v5 search
+# (configs/p1_lit_search_v5.yaml = v4 + 24 known_ids, same queries) adds the papers behind pyHalo, lenstronomy,
+# line-of-sight lensing, real substructure detections and non-detections, consistency resampling, DANN, the
+# inverse-covariance bias, the COSMOS galaxy sample and real lens samples. Each title and abstract was read before
+# screening. One paper newly returned by the unchanged queries since v4 (2611.17894, Euclid DR1 lens segmentation)
+# was read and screened as related (data context, not a threat to the angle). Results now come from
+# results/p1/lit_search_v5.json.
+#
 # Non-arXiv sources (ML4PS PDFs, deeplense.org manuscripts, upstream repo) are covered by
 # configs/p1_fulltext_scan.yaml and configs/p1_upstream_scan.yaml.
 
@@ -129,3 +137,30 @@ papers:
   "2610.02315": {category: related, why: "PSF requirements for subhalo detection (v4; relevant to the PSF rung)"}
   "1612.05250": {category: related, why: "robust mass estimator for subhalo perturbations (v4)"}
   "2510.17956": {category: related, why: "detectability of subhalos with steep inner density profiles (v4)"}
+
+  # --- amendment 5 (v5, 2026-11-17) ---
+  "1908.06983": {category: foundation, why: "pyHalo introduced (Gilman et al.); simulator of the physical subhalo and line-of-sight populations (U4, D-039)"}
+  "1803.09746": {category: foundation, why: "lenstronomy, the lens simulator used throughout"}
+  "2106.05976": {category: foundation, why: "lenstronomy II, the version family used (1.14.3)"}
+  "1107.4629": {category: foundation, why: "COSMOS real-galaxy training sample used as real sources (U6, D-042)"}
+  "0805.1931": {category: foundation, why: "SLACS full ACS sample; real HST lenses for the label-free look (U11)"}
+  "1112.3683": {category: foundation, why: "BELLS lens sample; real HST lenses for U11"}
+  "2503.15324": {category: foundation, why: "Euclid Q1 strong-lens catalogue; real Euclid lenses for U11"}
+  "2104.08883": {category: related, why: "line-of-sight effects: minimal model with external convergence and shear (D-055, D-057)"}
+  "1401.0197": {category: related, why: "hybrid framework for lines of sight to lenses; tidal approximation of perturbers (D-057)"}
+  "1610.01599": {category: related, why: "line-of-sight shear in lens modelling, theory into practice (D-057)"}
+  "1710.05029": {category: related, why: "line-of-sight haloes in substructure lensing; they can dominate subhaloes (D-055)"}
+  "2006.07383": {category: related, why: "line-of-sight halo contribution to the convergence power spectrum (D-055)"}
+  "1901.11031": {category: related, why: "flux-ratio statistics with subhaloes and line-of-sight haloes down to 1e7 solar masses (pyHalo context)"}
+  "2109.00018": {category: related, why: "halo concentration and line-of-sight haloes in galaxy-galaxy lensing constraints"}
+  "0903.4752": {category: related, why: "statistics of mass substructure from strong lensing: mass fraction and mass function (sensitivity context)"}
+  "0910.0760": {category: related, why: "detection of a dark substructure through gravitational imaging (SDSS J0946+1006)"}
+  "1201.3643": {category: related, why: "detection of a low-mass dark satellite at cosmological distance (B1938+666)"}
+  "1405.3666": {category: related, why: "CDM substructure mass function inferred from SLACS lenses (detections and sensitivity)"}
+  "1811.03627": {category: related, why: "BELLS GALLERY low-mass halo non-detections consistent with CDM"}
+  "1601.01388": {category: related, why: "substructure detection in SDP.81 with ALMA"}
+  "2611.17894": {category: related, why: "Euclid DR1 automated lens segmentation (data context; returned by unchanged queries after v4)"}
+  "1902.06977": {category: method, why: "consistency resampling for calibration tests (the noise floor of D-049)"}
+  "1505.07818": {category: method, why: "domain-adversarial training (DANN), the domain-adaptation fix of P6"}
+  "astro-ph/0608064": {category: method, why: "inverse of a sample covariance is biased (why the plug-in line-of-sight estimate is optimistic, D-057)"}
+  "1212.4359": {category: method, why: "accuracy of estimated data covariance matrices (D-057)"}

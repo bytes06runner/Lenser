@@ -515,3 +515,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Where the images live:** the sealed image arrays (several GB) stay in the Kaggle kernel outputs, where the evaluation will run (they are attached to the evaluation kernel, which opens them through `lenser.seal.open_sealed_set` against the committed seals). Locally only the seals and block records are kept; downloading every image file one by one was too slow and is not needed.
 - **Consequence for the leakage check:** `p4_ladder.py disjoint` verifies each seal against the images, so it runs where the images are (a small Kaggle CPU job), against `results/p4/final_data_hashes_v1.json`.
 - **Srijeet's explanation:** _to fill_
+
+### D-067 | 2026-11-17 | P4 | Literature search v5: the papers behind the P3b/P4 methods, simulators and data
+- `configs/p1_lit_search_v5.yaml` = v4 (same queries and known ids) + 24 known ids for pyHalo, lenstronomy, line-of-sight lensing, real substructure detections and non-detections, consistency resampling, DANN, the inverse-covariance bias, the COSMOS sample and the SLACS, BELLS and Euclid Q1 lens samples (from the research notes in `docs/research/`). Run committed (`results/p1/lit_search_v5.json`, clean): every new id resolved; titles and abstracts read before screening (screening amendment 5). One paper newly returned by the unchanged queries since v4 (Euclid DR1 lens segmentation) was read: data context, no threat to the novelty angle.
+- `paper/refs.bib` regenerated from v5: 108 entries (was 85), all pass `make verify-bib-online`; no existing key changed. `scripts/make_bib.py`, `scripts/p1_report.py`, the P1 tests and the Makefile now read v5.
+- Not on arXiv, so not yet in the bibliography: Holm (1979), McNemar (1947), Efron's bootstrap; they need DOI support in the bibliography builder (paper stage, P7).
+- **Srijeet's explanation:** _to fill_
