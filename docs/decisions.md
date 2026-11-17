@@ -530,3 +530,10 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Not now (scope, `docs/later.md`):** a realism rung with real correlated HST noise (CANDELS blank fields, CC BY 4.0) or empirical HST/Euclid PSFs would strengthen F7/R4 but would be a new rung; JWST COWLS lenses (terms of the images unknown); flux-ratio quasar samples (not images; citation context only).
 - **Papers:** the papers behind these samples and analyses enter through the next scripted search before they are cited.
 - **Srijeet's explanation:** _to fill_
+
+### D-069 | 2026-11-17 | P4 | Resuming Kaggle jobs: a kernel's own earlier output is not restored; attach finished blocks as a zipped dataset
+- **Found:** version 2 of `lenser-p4-design-los-v2-full` (resume with `kernel_sources` pointing at itself) logged "restored 0 finished blocks" and recomputed from scratch; at about 6,000 s per block it could not finish within the 12-hour session limit either.
+- **Probed (throw-away kernel `lenser-input-probe`, listing /kaggle/input only):** a dataset uploaded from a folder is FLATTENED by Kaggle (the folder name the restore step looks for disappears); a dataset uploaded as our own zip that contains the folder keeps it.
+- **Fix:** the first session's 7 finished blocks (downloaded the same morning, one consistent stamp) were uploaded as the private dataset `srijeetbanerjee/lenser-los-v2-full-chunks-z` (zip keeping the folder) and attached to version 3 (`dataset_sources`), with the same pinned commit, so the block stamps can match; the stamp check still refuses blocks from other code, config or package versions. A first flattened upload (`lenser-los-v2-full-chunks`) is unused.
+- **Rule from now on:** to resume a Kaggle job, attach its finished blocks as a zipped dataset (or split the work so each kernel finishes in one session); never rely on a kernel's own output.
+- **Srijeet's explanation:** _to fill_

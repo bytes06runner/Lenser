@@ -9,11 +9,10 @@
   "enable_tpu": false,
   "enable_internet": true,
   "dataset_sources": [
-    "srijeetbanerjee/lenser-src"
+    "srijeetbanerjee/lenser-src",
+    "srijeetbanerjee/lenser-los-v2-full-chunks-z"
   ],
   "competition_sources": [],
-  "kernel_sources": [
-    "srijeetbanerjee/lenser-p4-design-los-v2-full"
-  ],
+  "kernel_sources": [],
   "model_sources": []
 }
