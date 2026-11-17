@@ -509,3 +509,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **Why acceptable:** no confirmatory test uses F6/R4b information values; the descriptive line-of-sight results keep a pre-stated, fixed subset; the cost stays within the information budget.
 - Pre-registration §4 updated (the OPEN item is closed). The information runs on the sealed sets get their own versioned configs carrying these sizes; `configs/p4_ladder_v1.yaml` stays unchanged (a committed result used it).
 - **Srijeet's explanation:** _to fill_
+
+### D-066 | 2026-11-17 | P4 | Twelve ladder rungs sealed on Kaggle (group A); where the sealed images live
+- `lenser-p4-ladder-v1-gen-a` (Kaggle CPU, pinned `400fb19`) generated and sealed R0, F1 (3), F2 (3), F3 (3), F7 (2). Checked here: each `SEAL.json` lists exactly the files of its clean generation results file, every block record matches its seal entry, 2,500 images per class. Committed: the 12 `SEAL.json` files and generation results (`results/p4/ladder/`).
+- **Where the images live:** the sealed image arrays (several GB) stay in the Kaggle kernel outputs, where the evaluation will run (they are attached to the evaluation kernel, which opens them through `lenser.seal.open_sealed_set` against the committed seals). Locally only the seals and block records are kept; downloading every image file one by one was too slow and is not needed.
+- **Consequence for the leakage check:** `p4_ladder.py disjoint` verifies each seal against the images, so it runs where the images are (a small Kaggle CPU job), against `results/p4/final_data_hashes_v1.json`.
+- **Srijeet's explanation:** _to fill_
