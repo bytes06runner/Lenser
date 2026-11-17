@@ -22,9 +22,10 @@ limit, `lenser.information`) or something else? Do common fixes restore honest c
   (b) ResNet-18 ImageNet-pretrained and (c) ViT-Tiny ImageNet-pretrained, AdamW with warm-up and cosine decay as in P3.
 - **Epoch budget: 50 for all three, fixed.** No 30-versus-50 comparison is run: a best epoch at the end of a
   decaying schedule is expected (D-044 L4), the comparison would add a forking path and GPU cost, and the
-  under-training seen in P3 was at 20-30 epochs. **Adequacy check (validation only, pre-stated):** a model's
-  validation NLL at its selected epoch must not exceed its validation NLL at 80% of the budget; a model failing
-  this is reported as such, not retrained with another recipe.
+  under-training seen in P3 was at 20-30 epochs. **Adequacy check (validation only, pre-stated; D-063):** a model
+  is called adequately trained if its best validation NLL improved on the best NLL reached within the first 80% of
+  the budget by less than 2% of its total improvement (from epoch 1 to the best epoch), i.e. the curve has
+  levelled off. A model failing this is reported as possibly under-trained, not retrained with another recipe.
 - **Selection:** best validation NLL, never test data. **Sizes:** train and validation per class as in
   `configs/p3_baselines_sim_v1.yaml`, on NEW registered splits disjoint from every P3 split.
 - **Budget rule:** `scripts/p4_gpu_estimate.py` prints the estimate from committed epoch times before launch
@@ -99,7 +100,9 @@ hypotheses, pooled power for accuracy differences under Holm).
   **Line of sight (F6, R4b):** measures 1-3 and `snr_prior` hold the image's own line-of-sight haloes fixed (known).
   `snr_prior_los` treats them as unknown clutter: their image covariance is estimated from M other line-of-sight
   realizations of the same lens and added to the noise, S/N² = sᵀ(N + JΣJᵀ + C_LOS)⁻¹s (D-055, D-056). It is the
-  yardstick on rungs with a line of sight. Estimator (D-057, D-058): the sample covariance of M = 64 renders is
+  yardstick on rungs with a line of sight. Estimator (D-057, D-058): the sample covariance of M renders (M = 128 on
+  the sealed F6 and R4b sets, because the cdm class narrowly failed the convergence rule at M = 64 on the design
+  run, D-062; set in the information run's own config) is
   inflated by the random-matrix factor t* (headline value), bracketed by a 4-fold cross-fit (conservative) and the
   plain plug-in (optimistic); images where t* has no finite value are flagged, not reported. Convergence rule
   (D-058, fixed before the design re-run): t* finite for at least 95% of images, signed median change of the
@@ -114,7 +117,10 @@ hypotheses, pooled power for accuracy differences under Holm).
   beside each model's accuracy on the same two-class question (probabilities renormalised over the two classes).
   Approximate by construction (linear, Gaussian); never used for a confirmatory test.
 - **Where it is computed:** every image of R0, F3 and F5; the first 1,000 images per class of every other rung
-  (a fixed, pre-stated subset).
+  (a fixed, pre-stated subset). **OPEN (D-063, for Srijeet):** the line-of-sight rungs (F6, R4b) cost far more on
+  Kaggle CPU than the Mac-based estimate projected; their subset size is decided before the tag. No confirmatory
+  test uses information values from F6 or R4b (C2 uses F5, P-3 uses R0, F2, F3), so this affects secondary results
+  only.
 
 ## 5. Confirmatory hypotheses, each with what would count against it
 
@@ -122,7 +128,9 @@ From `docs/research/P3_predictions_before_P4.md` (committed before any shifted e
 hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis). All tests are one-sided.
 
 - **C2 (1 test, no model):** on F5-fiducial, more than half of the cdm test images have refit S/N below 3
-  (exact binomial test of the share against one half). *Against:* the share is not above one half.
+  (exact binomial test of the share against one half). *Against:* the share is not above one half. The design runs
+  already show this descriptively (`p3b_information_pyhalo_v3`, `p4_design_severities_v4`); on the sealed lenses
+  C2 is a pre-registered REPLICATION on fresh images, and is reported as such (audit P4-prep).
 - **P-1 (shortcut collapse; 3 tests):** from R0 to F3-large, accuracy on true-vortex images falls (exact one-sided
   McNemar on the paired images) AND the gap on vortex PREDICTIONS grows, G_axion(F3-large) − G_axion(R0) > 0
   (paired bootstrap). Both must hold; the p-value is the larger of the two (intersection-union test).
@@ -135,8 +143,10 @@ hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis).
   every rung).
   *Against:* the oracle predicts as well or better.
 - **P-4 (3 tests):** on F5-fiducial the gap on cdm predictions exceeds its R0 value, G_cdm(F5) − G_cdm(R0) > 0
-  (paired bootstrap): models stay confident when they say "cdm" on images that carry no marginalised signal.
-  *Against:* not larger.
+  (paired bootstrap): models stay confident when they say "cdm" on images that carry no signal once the lens is
+  refitted (flat-prior refit S/N). For an observer who knows the benchmark's FIXED lens, the prior-aware S/N of the
+  same images stays high (design runs), so P-4 is about confidence relative to the lens-marginalised signal, and the
+  paper states both yardsticks. *Against:* not larger.
 - **P-5 (3 tests):** after temperature scaling fitted on R0 validation, the gap on vortex predictions on F3-large
   is still positive (bootstrap). The ensemble is scaled AFTER pooling: one temperature fitted on the ensemble's R0
   validation log-probabilities (§8 item 2); each member, for the robustness rule, with its own temperature.
@@ -169,9 +179,10 @@ the lensing-blind floor and worst-group results (§7); per-seed results.
 
 ## 7. Shortcut controls (U8)
 
-1. **Lensing-blind floor:** a multinomial logistic model on a fixed list of scalar image statistics (total and
-   peak flux, second-moment ring radius, ellipticity of the light, pixel quantiles, an 8-bin radial profile),
-   trained on the R0 training split, evaluated on every rung. The feature list is committed before the tag.
+1. **Lensing-blind floor:** a multinomial logistic model on scalar statistics of the model-input images (total
+   flux, second-moment ring radius, ellipticity of the light, pixel quantiles, an 8-bin radial profile; peak flux is
+   dropped because it is 1 for every min-max scaled image), trained on the final R0 training split, evaluated on
+   every rung. Features and penalty: `configs/p4_lensing_blind_v1.yaml` (committed before the tag).
 2. **Worst group:** per class × Einstein-radius tercile on F3 (terciles from the rung's own recorded Einstein
    radii): accuracy over images of the true class, gap over images predicted as the class (`group_table`).
 3. **Paired flips:** share of test lenses whose predicted class changes between R0 and each F3 severity.

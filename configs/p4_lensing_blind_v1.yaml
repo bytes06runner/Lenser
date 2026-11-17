@@ -1,0 +1,14 @@
+# The lensing-blind floor of pre-registration §7 (D-063): a multinomial logistic model on scalar statistics of the
+# images AS THE MODELS SEE THEM (per-image min-max scaled), trained on the final R0 training split, evaluated on every
+# sealed rung. Committed before the prereg-v1 tag; never edited after it.
+# `peak_flux` is NOT used: after min-max scaling it equals 1 for every image (audit P4-prep F3).
+name: p4_lensing_blind_v1
+features:
+  total_flux: {}
+  ring_radius: {}
+  light_ellipticity: {}
+  pixel_quantiles: {levels: [0.5, 0.75, 0.9, 0.99]}
+  radial_profile: {bins: 8}
+# L2 penalty on the standardised features (lenser.confirmatory.fit_logistic); fixed here, not tuned on test data
+l2: 0.01
+train: {data: configs/p4_final_data_v1.yaml, split: train}

@@ -97,8 +97,11 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Line-of-sight haloes / multi-plane lensing** (P3b): clumps between us and the source, at other distances; light is bent at several planes in turn.
 - **COSMOS sample / Sérsic twin** (P3b): real Hubble galaxy images used as sources; the twin is the smooth profile fitted to the same galaxy.
 - **Pre-registration draft** (P4): the plan for the confirmatory tests, written before they are run; frozen only by the `prereg-v1` tag.
-- **Prior-aware information limit** (P4, D-052): the substructure S/N for an observer who knows the population the lens and source are drawn from but not this image's values; S/N^2 = b^T (I + A Sigma A^T)^-1 b. Equals the oracle when the population is fixed, the flat-prior limit when it is very wide.
+- **Prior-aware information limit** (P4, D-052): the substructure S/N for an observer who knows the population the lens and source are drawn from but not this image's values; S/N^2 = b^T (I + A Sigma A^T)^-1 b. Equals the oracle when every nuisance parameter is fixed in the population (in R0 only the source position still varies, so it sits a little below the oracle), the flat-prior limit when the population is very wide. With a line of sight, `snr_prior_los` also counts the unknown interloper haloes (D-055 to D-058).
 - **Ideal-observer accuracy** (P4): the best accuracy any classifier can reach for two classes separated by S/N d in Gaussian noise, Phi(d/2).
 - **Confidence gap** (P4, D-053): mean confidence minus accuracy over the images a model PREDICTS as a class; zero for a perfectly calibrated model.
 - **Intersection-union test** (P4): a test that two effects hold together; its p-value is the larger of the two p-values.
 - **Lensing-blind floor** (P4): a simple classifier on brightness, ring size, shape and radial profile only; the level any lensing-aware model must beat.
+- **Random-matrix inflation t*** (P4, D-057): a factor by which the sample covariance of a few dozen line-of-sight renders is stretched so that, inside the inverse, it behaves like the true covariance; removes the optimistic bias of the plain estimate for Gaussian clutter.
+- **Cross-fit** (P4, D-057, D-058): build the detector from some samples and measure its noise on held-out ones; a conservative estimate.
+- **Sealed set** (P4, D-059): a rung's images with a committed SEAL.json of their file hashes; opened only through `lenser.seal.open_sealed_set` after the tags.

@@ -160,3 +160,24 @@ def test_missing_information_values_are_counted():
     res = E.run_family(FAMILY, probs, probs_ts, index, holes, n_boot=20)
     c2 = next(t for t in res["tests"] if t["test_id"] == "C2")
     assert c2["n_missing_information"] == 7 and c2["n"] == 60 - 7
+
+
+def test_lensing_blind_feature_list_is_informative_on_model_inputs():
+    """Every committed feature varies across min-max scaled images (a constant feature carries no information)."""
+    import importlib.util
+
+    if not importlib.util.find_spec("lenstronomy"):
+        pytest.skip("needs the sim extra")
+    from lenser.confirmatory import image_statistics
+    from lenser.data import generate_sim_split
+    from lenser.sim.deeplense_like import PRESETS, SimSettings
+
+    cfg = yaml.safe_load((REPO_ROOT / "configs/p4_lensing_blind_v1.yaml").read_text())
+    assert "peak_flux" not in cfg["features"]
+    s = SimSettings.from_dict({"num_pix": 40, "pix_scale": 0.15, "n_sub": 5, "vortex_n": 10},
+                              base=PRESETS["deeplensesim_model_I"]).to_dict()
+    X, _, _ = generate_sim_split(s, 5, 0, 6, workers=1)
+    F = image_statistics(X.astype(np.float64), cfg["features"])
+    assert np.all(F.std(axis=0) > 0)
+    peak = image_statistics(X.astype(np.float64), {"peak_flux": {}})
+    assert np.allclose(peak, 1.0)                                        # why peak_flux was dropped

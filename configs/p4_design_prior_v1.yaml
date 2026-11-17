@@ -1,0 +1,37 @@
+# P4 design: the prior-aware information limit (WP1, D-052/D-053) on R0 and the three lens-diversity severities F3,
+# promised by docs/P4_build_plan.md WP1 and found missing by the P4-prep audit (D-063). Shows how the limit for an
+# observer who knows the lens POPULATION falls as the population widens. New design lenses. Descriptive, no model.
+# Never edit after its committed run. Runs on the Mac (point-mass recipe, cheap).
+name: p4_design_prior_v1
+preset: deeplensesim_model_I
+overrides: {}
+base_seed: 20261118
+split: design
+split_id: 9
+n_per_class: 200
+pairs_with: none (design split, role sanity)
+prior_aware: true
+variants:
+  R0: {}
+  F3_lens_small: {main_halo_log10_mass_sigma: 0.05, lens_e_sigma: 0.05, shear_sigma: 0.02}
+  F3_lens_medium: {main_halo_log10_mass_sigma: 0.1, lens_e_sigma: 0.1, shear_sigma: 0.04}
+  F3_lens_large: {main_halo_log10_mass_sigma: 0.2, lens_e_sigma: 0.2, shear_sigma: 0.08}
+nuisance:
+- {block: lens, index: 0, param: theta_E, step: 0.001, kind: rel}
+- {block: lens, index: 0, param: e1, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: e2, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: center_x, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: center_y, step: 0.001, kind: abs}
+- {block: lens, index: 1, param: gamma1, step: 0.001, kind: abs}
+- {block: lens, index: 1, param: gamma2, step: 0.001, kind: abs}
+- {block: source, index: 0, param: amp, step: 0.001, kind: rel}
+- {block: source, index: 0, param: R_sersic, step: 0.001, kind: rel}
+- {block: source, index: 0, param: n_sersic, step: 0.001, kind: rel}
+- {block: source, index: 0, param: e1, step: 0.001, kind: abs}
+- {block: source, index: 0, param: e2, step: 0.001, kind: abs}
+- {block: source, index: 0, param: center_x, step: 0.001, kind: abs}
+- {block: source, index: 0, param: center_y, step: 0.001, kind: abs}
+rcond: 1.0e-08
+refit_max_nfev: 100
+workers: 4
+checkpoint_block: 100

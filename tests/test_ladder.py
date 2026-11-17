@@ -36,6 +36,13 @@ def _registry(cfg):
     return reg
 
 
+def _mark_dirty(results_file):
+    """Stand-in for a generation run from uncommitted code (independent of the state of the tree running the tests)."""
+    doc = json.loads(results_file.read_text())
+    doc["provenance"]["git_dirty"] = True
+    results_file.write_text(json.dumps(doc))
+
+
 def _mark_clean(results_file):
     """Stand-in for a generation run from committed code (tests run in a working tree that may be dirty)."""
     doc = json.loads(results_file.read_text())
@@ -144,6 +151,7 @@ def test_seal_refuses_incomplete_or_mixed_sets(tiny, tmp_path):
     res2 = tmp_path / "res2"
     script.generate(cfg, "F1_psf", 2, out, res2, allow_dirty=True)
     rf = res2 / "tinyladder__F1_psf.json"
+    _mark_dirty(rf)                       # set explicitly: the tree running the tests may itself be clean (audit F1)
     with pytest.raises(SystemExit):
         script.seal(cfg, "F1_psf", out, res2)                               # generated from uncommitted code
     _mark_clean(rf)

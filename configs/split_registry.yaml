@@ -64,3 +64,5 @@ entries:
   - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_R4a, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
   - {base_seed: 20261201, split_id: 4, dataset: p4_ladder_v1_R4b, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
   - {base_seed: 20261201, split_id: 5, dataset: p4_ladder_v1_timing, split: design, role: sanity}
+  # D-063: prior-aware information limit on R0 and F3 (WP1 follow-up found missing by the P4-prep audit)
+  - {base_seed: 20261118, split_id: 9, dataset: p4_design_prior_v1, split: design, role: sanity}
