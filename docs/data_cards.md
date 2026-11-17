@@ -55,6 +55,7 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - Simulation settings that matter: not documented by the uploader. Image size matches DeepLenseSim Model I, but the copy also **differs** from the Model I files described in the DeepLenseSim README: fewer images per class than the README's train/test counts (E7 vs README), per-image [0, 1] normalisation and float64 instead of raw counts, a leading channel axis, and no axion-mass entry stored with the vortex images. So it is *Model-I-like*, not *Model I*; what made it is unknown.
 - Split used here: as provided (train / val). No duplicate images within or across splits (E7).
 - Known issues: provenance unverified. A second mirror with the same archive size exists (`dmitriizagorulia/gsoc-deeplense-common`); comparing a sample of its files with our manifest needs a small second download (open question for Srijeet).
+- **Provenance lead (2026-11-17, agent-assisted, NOT yet evidence):** an exploratory check (`docs/research/P4_research_public_datasets.md`) compared the listing of the official GSoC Common Test I archive linked from the ML4SCI GSoC test documents with this copy and found every `.npy` entry equal by name, size and CRC32; it also reports an older Kaggle mirror (`amankumar2002/ml4sci-test-1`, 2023). To become evidence it must be reproduced by a committed script (open item). Terms of use are still unknown (EMAIL-002).
 
 ### DeepLenseSim (code)
 - Source: https://github.com/mwt5345/DeepLenseSim, commit `a0c01910820a1c30593c56e728c7fdb3ac3701b4` (latest on 2026-11-15).
