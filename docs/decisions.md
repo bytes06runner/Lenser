@@ -552,3 +552,14 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
   - Then kernel `gen_f5x` restores those blocks from a zipped dataset (D-069), renders the cheap blocks, writes the results file and seals. `generate` re-checks every restored block (count, hashes, shape, dtype, stamp); a block from a different code or package set is re-rendered, never mixed in.
   - Test `test_block_subset_job_matches_generate`: blocks from the split job are byte-identical to `generate`'s, are reused (not re-rendered), and give the same results file content.
 - **Srijeet's explanation:** _to fill_
+
+### D-072 | 2026-11-18 | P4 | Leakage check of the sealed ladder runs on Kaggle; F6 rungs sealed
+- `lenser-p4-ladder-v1-gen-f6a` / `-gen-f6b` (pinned `7982844`) sealed F6_los_0.5 and F6_los_1; same checks as D-066; committed (20 of 21 rungs).
+- `kaggle/jobs/p4_ladder_v1_disjoint/job.py`: attaches every ladder kernel output plus the private zipped dataset `lenser-ladder-cosmos-z` (the four real-galaxy rungs made on the Mac, each verified against its seal before upload), links into `data/sealed/<set>/` only an attached copy whose `SEAL.json` is byte-identical to the committed one, then runs `p4_ladder.py disjoint` (seal verification of every file + content-hash disjointness against `results/p4/final_data_hashes_v1.json`). Tested (`test_disjoint_job_links_only_committed_seals`). Runs after the last rung is sealed.
+- **Srijeet's explanation:** _to fill_
+
+### D-073 | 2026-11-18 | P4 | The F5_pyhalo_0.1 sealing job refused the restored blocks: astropy 8.0.2 -> 8.0.3 on PyPI
+- `lenser-p4-ladder-v1-gen-f5x` v1 stopped at the stamp check (`_block_done`): the ten cdm blocks from the two parts carry astropy 8.0.2; the new session installed 8.0.3 (released in between; `pyproject.toml` allows `>=8.0,<9`). A probe kernel printed the new stamp: astropy is the only difference. Nothing was mixed or sealed: the guard did its job.
+- **Fix:** the sealing launcher installs `astropy==8.0.2` (`PIP_PINS`), the version of every other block of this rung; the stamp check then passes only if the whole environment matches. Not changed for already sealed rungs (their stamps are fixed in their blocks).
+- **Lesson:** a resumable or split job must pin every stamped package version, not just the code. Before evaluation, the evaluation environment is recorded the same way; the images are already rendered, so later package drift cannot change them.
+- **Srijeet's explanation:** _to fill_
