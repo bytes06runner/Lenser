@@ -274,9 +274,13 @@ def disjoint(cfg: dict, train_hash_files: list[Path], out_root: Path, rungs: lis
         verify_seal(d)
         for c, start, _ in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES)):
             sealed += json.loads(_block_paths(d, CLASSES[c], start)[1].read_text())["hashes"]
-    sets["sealed"] = sealed
-    assert_disjoint(sets)
-    return {"n_sealed": len(sealed), "n_train": {k: len(v) for k, v in sets.items() if k != "sealed"}}
+    # sealed against EACH training-side set (D-079). Training-side sets may share images among themselves by design
+    # (the augmented copy keeps R0 conditions for about a quarter of the training lenses); their own disjointness
+    # (train vs validation) is checked where they are built (lenser.baselines.prepare_sim).
+    for name, hashes in sets.items():
+        assert_disjoint({"sealed": sealed, name: hashes})
+    return {"n_sealed": len(sealed), "n_train": {k: len(v) for k, v in sets.items()},
+            "checked": "sealed vs each training-side set"}
 
 
 # ------------------------------------------------------------------ cost estimate

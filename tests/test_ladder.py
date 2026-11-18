@@ -228,6 +228,14 @@ def test_disjointness_check_against_training_hashes(tiny, tmp_path):
     f.write_text(json.dumps({"hashes": train_hashes + same}))
     with pytest.raises(Exception):
         script.disjoint(cfg, [f], out, ["R0"])
+    # D-079: training-side sets may overlap each other (augmented copy of the training lenses), never a sealed set
+    f.write_text(json.dumps(train_hashes))
+    g = tmp_path / "aug_hashes.json"
+    g.write_text(json.dumps({"hashes": train_hashes[:2]}))
+    assert script.disjoint(cfg, [f, g], out, ["R0"])["checked"] == "sealed vs each training-side set"
+    g.write_text(json.dumps({"hashes": train_hashes[:2] + same}))
+    with pytest.raises(Exception):
+        script.disjoint(cfg, [f, g], out, ["R0"])                           # a leak in the second file
 
 
 def test_training_hashes_match_the_training_data_path(tmp_path):

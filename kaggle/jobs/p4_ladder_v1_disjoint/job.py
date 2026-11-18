@@ -47,6 +47,9 @@ def main(argv=None) -> int:
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[3]))
     ap.add_argument("--out", required=True)
     ap.add_argument("--restore-from", default="/kaggle/input", help="where the sealed sets are attached")
+    ap.add_argument("--train-hashes", nargs="+", default=[TRAIN_HASHES],
+                    help="training-side hash files in the checkout (D-079 adds the fix data)")
+    ap.add_argument("--out-name", default="disjoint_v1.json")
     args = ap.parse_args(argv)
     repo, out = Path(args.repo), Path(args.out)
     from lenser import ladder as L
@@ -58,8 +61,8 @@ def main(argv=None) -> int:
         print(f"{n}: {s}", flush=True)
     (out / "results").mkdir(parents=True, exist_ok=True)
     return subprocess.run([sys.executable, str(repo / "scripts/p4_ladder.py"), "disjoint", CONFIG,
-                           "--train-hashes", TRAIN_HASHES, "--out-root", "data/sealed",
-                           "--out", str(out / "results" / "disjoint_v1.json")], cwd=repo).returncode
+                           "--train-hashes", *args.train_hashes, "--out-root", "data/sealed",
+                           "--out", str(out / "results" / args.out_name)], cwd=repo).returncode
 
 
 if __name__ == "__main__":

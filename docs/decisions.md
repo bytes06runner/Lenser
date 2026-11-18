@@ -598,3 +598,9 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - **Leakage (U6):** content hashes of the augmented train and validation renders, the DANN target set and the 7 × 9,000 validation-shift renders are recorded before the tag and checked against all sealed sets with `disjoint`.
 - **Literature:** the DANN, temperature-scaling and calibration-under-shift papers of the note enter only through a scripted literature search before they are cited.
 - **Srijeet's explanation:** _to fill_
+
+### D-079 | 2026-11-18 | P4 | Fix data hashed; the leakage check compares sealed sets with each training-side set
+- `results/p4/fix_data_hashes_v1.json` (Mac, 4 workers, commit `99cca7c`, clean): content hashes of the augmented training and validation renders, the DANN target set and the seven validation-shift sets of `configs/p4_fix_data_v1.yaml` (counts and per-set digests in the file; every set has only distinct images). About a quarter of the augmented training images equal the plain training images, as the draw rule implies (both conditions kept with probability 1/4).
+- **Change to `p4_ladder.py disjoint`:** it used to require every pair of hash sets to be disjoint, which would wrongly flag that intended overlap between two training-side sets. It now checks the sealed images against EACH training-side set (the question of rule 4); training/validation disjointness is checked where the data are built. Test extended (overlap among training-side sets passes; a sealed image in the second file fails).
+- Leakage check v2 (`kaggle/jobs/p4_ladder_v1_disjoint_v2`, both hash files) runs on Kaggle CPU -> `results/p4/disjoint_v2.json`.
+- **Srijeet's explanation:** _to fill_
