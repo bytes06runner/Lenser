@@ -8,10 +8,17 @@
   "enable_gpu": false,
   "enable_tpu": false,
   "enable_internet": true,
-  "dataset_sources": ["srijeetbanerjee/lenser-src", "srijeetbanerjee/lenser-ladder-cosmos-z"],
+  "dataset_sources": [
+    "srijeetbanerjee/lenser-src",
+    "srijeetbanerjee/lenser-ladder-cosmos-z",
+    "srijeetbanerjee/lenser-ladder-genb-z"
+  ],
   "competition_sources": [],
-  "kernel_sources": ["srijeetbanerjee/lenser-p4-ladder-v1-gen-a", "srijeetbanerjee/lenser-p4-ladder-v1-gen-b",
-                     "srijeetbanerjee/lenser-p4-ladder-v1-gen-f6a", "srijeetbanerjee/lenser-p4-ladder-v1-gen-f6b",
-                     "srijeetbanerjee/lenser-p4-ladder-v1-gen-f5x"],
+  "kernel_sources": [
+    "srijeetbanerjee/lenser-p4-ladder-v1-gen-a",
+    "srijeetbanerjee/lenser-p4-ladder-v1-gen-f6a",
+    "srijeetbanerjee/lenser-p4-ladder-v1-gen-f6b",
+    "srijeetbanerjee/lenser-p4-ladder-v1-gen-f5x"
+  ],
   "model_sources": []
 }

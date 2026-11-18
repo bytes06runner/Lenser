@@ -571,3 +571,9 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **When:** only after `prereg-v1`. C2 (F5) and P-3 (R0, F2, F3) use these values; computing them before the tag would show a confirmatory result before the plan is locked.
 - **Where and cost (projection from `results/p4/ladder_cost_v1.json`, Mac timing):** about 83 Mac CPU-hours in all, about two thirds of it the line-of-sight rungs. Kaggle CPU was about 9 times slower per worker on the F5/F6 jobs, so the Mac (4 workers, kept awake) is the better machine: about 21 hours of wall time. The real-galaxy rungs need the local COSMOS files anyway.
 - **Srijeet's explanation:** _to fill_
+
+### D-075 | 2026-11-18 | P4 | A timed-out Kaggle kernel's output cannot be attached to another kernel
+- The leakage-check job (D-072) found every sealed set except F5_pyhalo_0.025 and F5_pyhalo_0.05. A probe kernel showed why: `kernel_sources` mounts the output of `gen-a` (finished normally) under `/kaggle/input/notebooks/<user>/<kernel>/`, but nothing at all of `gen-b`, whose session was stopped at the 12-hour limit. Its output can still be downloaded through the API.
+- **Fix:** the two sets were downloaded from `gen-b` and uploaded as the private zipped dataset `lenser-ladder-genb-z`; the leakage job attaches it instead of `gen-b`. The job still uses only copies whose `SEAL.json` equals the committed one, and `disjoint` re-verifies every file against the seal.
+- **Rule from now on:** a Kaggle job that produces data other jobs need must finish inside one session (or its data must be re-uploaded as a dataset). Sealed images for the evaluation come from finished kernels or zipped datasets only.
+- **Srijeet's explanation:** _to fill_
