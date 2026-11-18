@@ -272,3 +272,27 @@ def test_block_subset_job_matches_generate(tiny, tmp_path):
     a = json.loads((tmp_path / "r1" / "tinyladder__F1_psf.json").read_text())["results"]
     b = json.loads((tmp_path / "r2" / "tinyladder__F1_psf.json").read_text())["results"]
     assert a["classes"] == b["classes"] and a["files"] == b["files"]
+
+
+def test_disjoint_job_links_only_committed_seals(tmp_path):
+    """D-072: the leakage-check job uses only an attached copy whose SEAL.json equals the committed one."""
+    job = load_module("kaggle/jobs/p4_ladder_v1_disjoint/job.py", "p4_ladder_disjoint_job")
+    sealed, inp = tmp_path / "repo_sealed", tmp_path / "input"
+    (sealed / "s1").mkdir(parents=True)
+    (sealed / "s1" / "SEAL.json").write_text('{"a": 1}')
+    stale = inp / "old_kernel" / "sealed" / "s1"
+    good = inp / "new_kernel" / "sealed" / "s1"
+    for d, seal, data in ((stale, '{"a": 0}', b"old"), (good, '{"a": 1}', b"new")):
+        d.mkdir(parents=True)
+        (d / "SEAL.json").write_text(seal)
+        (d / "images_cdm_000000.npy").write_bytes(data)
+    used = job.link_sealed_sets(inp, sealed, ["s1"])
+    assert used == {"s1": str(good)}
+    assert (sealed / "s1" / "images_cdm_000000.npy").read_bytes() == b"new"
+    assert (sealed / "s1" / "SEAL.json").read_text() == '{"a": 1}'                 # committed seal untouched
+    (sealed / "s2").mkdir()
+    (sealed / "s2" / "SEAL.json").write_text('{"b": 1}')
+    with pytest.raises(SystemExit):
+        job.link_sealed_sets(inp, sealed, ["s2"])                                   # no matching attached copy
+    with pytest.raises(SystemExit):
+        job.link_sealed_sets(inp, sealed, ["s3"])                                   # seal not committed

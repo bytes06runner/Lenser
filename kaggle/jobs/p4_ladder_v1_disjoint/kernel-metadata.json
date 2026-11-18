@@ -1,0 +1,17 @@
+{
+  "id": "srijeetbanerjee/lenser-p4-ladder-v1-disjoint",
+  "title": "lenser-p4-ladder-v1-disjoint",
+  "code_file": "launch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["srijeetbanerjee/lenser-src", "srijeetbanerjee/lenser-ladder-cosmos-z"],
+  "competition_sources": [],
+  "kernel_sources": ["srijeetbanerjee/lenser-p4-ladder-v1-gen-a", "srijeetbanerjee/lenser-p4-ladder-v1-gen-b",
+                     "srijeetbanerjee/lenser-p4-ladder-v1-gen-f6a", "srijeetbanerjee/lenser-p4-ladder-v1-gen-f6b",
+                     "srijeetbanerjee/lenser-p4-ladder-v1-gen-f5x"],
+  "model_sources": []
+}
