@@ -66,3 +66,11 @@ entries:
   - {base_seed: 20261201, split_id: 5, dataset: p4_ladder_v1_timing, split: design, role: sanity}
   # D-063: prior-aware information limit on R0 and F3 (WP1 follow-up found missing by the P4-prep audit)
   - {base_seed: 20261118, split_id: 9, dataset: p4_design_prior_v1, split: design, role: sanity}
+  # D-074: information limit on the SEALED ladder lenses (pre-registration §4); same lenses as p4_ladder_v1_R0/test.
+  # Configs configs/p4_info_sealed_v1_*.yaml, run only AFTER the prereg-v1 tag.
+  - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_a1, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_a2, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_b, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_c, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_d, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_e, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}

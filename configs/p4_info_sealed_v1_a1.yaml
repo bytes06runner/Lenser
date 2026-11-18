@@ -1,0 +1,38 @@
+# P4 information limit on the SEALED ladder lenses, part a1 (pre-registration §4, D-074): every image of R0 and the F3 rungs (P-3 uses R0, F2, F3).
+# Same base_seed and split_id as configs/p4_ladder_v1.yaml, so image i of class c is the sealed image i; every
+# variant must equal its ladder rung's settings (tests/test_info_sealed_configs.py). Runs ONLY AFTER the prereg-v1
+# tag (C2 and P-3 use these values). Descriptive physics, no model. Never edit after its committed run.
+name: p4_info_sealed_v1_a1
+preset: deeplensesim_model_I
+overrides: {}
+base_seed: 20261201
+split: test
+split_id: 4
+n_per_class: 2500
+pairs_with: p4_ladder_v1_R0/test
+prior_aware: true
+los_samples: 0
+variants:
+  R0: {}
+  F3_lens_small: {main_halo_log10_mass_sigma: 0.05, lens_e_sigma: 0.05, shear_sigma: 0.02}
+  F3_lens_medium: {main_halo_log10_mass_sigma: 0.1, lens_e_sigma: 0.1, shear_sigma: 0.04}
+  F3_lens_large: {main_halo_log10_mass_sigma: 0.2, lens_e_sigma: 0.2, shear_sigma: 0.08}
+nuisance:
+- {block: lens, index: 0, param: theta_E, step: 0.001, kind: rel}
+- {block: lens, index: 0, param: e1, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: e2, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: center_x, step: 0.001, kind: abs}
+- {block: lens, index: 0, param: center_y, step: 0.001, kind: abs}
+- {block: lens, index: 1, param: gamma1, step: 0.001, kind: abs}
+- {block: lens, index: 1, param: gamma2, step: 0.001, kind: abs}
+- {block: source, index: 0, param: amp, step: 0.001, kind: rel}
+- {block: source, index: 0, param: R_sersic, step: 0.001, kind: rel}
+- {block: source, index: 0, param: n_sersic, step: 0.001, kind: rel}
+- {block: source, index: 0, param: e1, step: 0.001, kind: abs}
+- {block: source, index: 0, param: e2, step: 0.001, kind: abs}
+- {block: source, index: 0, param: center_x, step: 0.001, kind: abs}
+- {block: source, index: 0, param: center_y, step: 0.001, kind: abs}
+rcond: 1.0e-08
+refit_max_nfev: 100
+workers: 4
+checkpoint_block: 250

@@ -121,7 +121,8 @@ hypotheses, pooled power for accuracy differences under Holm).
   with M = 128 line-of-sight samples (Srijeet's decision of 2026-11-17, D-065: their information limit costs far
   more on Kaggle CPU than projected). No confirmatory test uses information values from F6 or R4b (C2 uses F5, P-3
   uses R0, F2, F3), so this concerns secondary results only. The information runs on the sealed sets use their own
-  versioned configs, which carry these subset sizes and M.
+  versioned configs, which carry these subset sizes and M. They are `configs/p4_info_sealed_v1_{a1,a2,b,c,d,e}.yaml` (D-074), run
+  with `scripts/p3_information.py` only after the `prereg-v1` tag; a test checks each against the ladder and this section.
 
 ## 5. Confirmatory hypotheses, each with what would count against it
 
