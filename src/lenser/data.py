@@ -71,33 +71,43 @@ def stratified_split(labels: np.ndarray, val_fraction: float, seed: int) -> tupl
 # ------------------------------------------------------------------ simulated data
 
 _WORKER_SIM = None
+_WORKER_CONDITIONS = None
 
 
-def _init_worker(settings_dict: dict) -> None:
-    global _WORKER_SIM
+def _init_worker(settings_dict: dict, conditions: dict | None = None) -> None:
+    global _WORKER_SIM, _WORKER_CONDITIONS
     from lenser.sim.deeplense_like import DeepLenseLikeSimulator, SimSettings
 
     _WORKER_SIM = DeepLenseLikeSimulator(SimSettings.from_dict(settings_dict))
+    _WORKER_CONDITIONS = conditions
 
 
 def _make_block(args: tuple[int, int, int, int, int]) -> tuple[int, int, np.ndarray, list[str]]:
     from lenser.hashing import array_sha256
     from lenser.sim.deeplense_like import CLASSES, image_seed
 
+    from lenser.sim.deeplense_like import draw_conditions, with_conditions
+
     base_seed, split_id, class_id, start, stop = args
     imgs, hashes = [], []
     for i in range(start, stop):
-        img, _ = _WORKER_SIM.simulate(CLASSES[class_id], image_seed(base_seed, split_id, class_id, i))
+        seed = image_seed(base_seed, split_id, class_id, i)
+        sim = _WORKER_SIM
+        if _WORKER_CONDITIONS:      # realism augmentation: this image's own observing conditions (D-078)
+            sim = with_conditions(sim, **draw_conditions(seed, _WORKER_CONDITIONS, sim.s))
+        img, _ = sim.simulate(CLASSES[class_id], seed)
         hashes.append(array_sha256(img))
         imgs.append(minmax(img).astype(np.float16))
     return class_id, start, np.stack(imgs), hashes
 
 
 def generate_sim_split(settings_dict: dict, base_seed: int, split_id: int, n_per_class: int,
-                       workers: int = 1, block: int = 250) -> tuple[np.ndarray, np.ndarray, list[str]]:
+                       workers: int = 1, block: int = 250,
+                       conditions: dict | None = None) -> tuple[np.ndarray, np.ndarray, list[str]]:
     """Simulate n_per_class images per class. Returns (X float16, y int64, raw-image content hashes).
 
-    Order is fixed (class 0 indices 0..n-1, then class 1, ...) whatever the number of workers.
+    Order is fixed (class 0 indices 0..n-1, then class 1, ...) whatever the number of workers. With `conditions`
+    (a draw rule of lenser.sim.deeplense_like.draw_conditions), each image gets its own PSF/noise (D-078).
     """
     from lenser.sim.deeplense_like import CLASSES
 
@@ -105,13 +115,14 @@ def generate_sim_split(settings_dict: dict, base_seed: int, split_id: int, n_per
             for c in range(len(CLASSES)) for s in range(0, n_per_class, block)]
     results = []
     if workers <= 1:
-        _init_worker(settings_dict)
+        _init_worker(settings_dict, conditions)
         results = [_make_block(j) for j in jobs]
     else:
         from lenser.parallel import prewarm_caches
 
         prewarm_caches()   # colossus cache folders must exist before parallel workers start (D-045)
-        with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(settings_dict,)) as ex:
+        with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker,
+                                 initargs=(settings_dict, conditions)) as ex:
             results = list(ex.map(_make_block, jobs))
     results.sort(key=lambda r: (r[0], r[1]))
     X = np.concatenate([r[2] for r in results])

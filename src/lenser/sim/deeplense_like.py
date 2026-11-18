@@ -267,7 +267,7 @@ def pyhalo_cone_arcsec(s: SimSettings) -> float:
 
 
 COMPONENTS: dict[str, int] = {"source": 0, "exposure": 1, "macro": 2, "substructure": 3, "knots": 4, "noise": 5,
-                              "line_of_sight": 6}
+                              "line_of_sight": 6, "augment": 7}
 
 
 def component_rng(seed: np.random.SeedSequence, component: str) -> np.random.Generator:
@@ -277,6 +277,48 @@ def component_rng(seed: np.random.SeedSequence, component: str) -> np.random.Gen
 
 
 # ----------------------------------------------------------------------------- simulator
+
+# Observing conditions that may vary per image (realism augmentation, fix 3 of the pre-registration, D-078). Only
+# these two: they change the PSF object and the noise step, nothing the simulator pre-computes from its settings.
+CONDITION_KEYS = ("psf_fwhm", "background_rms")
+
+
+def draw_conditions(seed: np.random.SeedSequence, rule: dict, base: "SimSettings") -> dict:
+    """Per-image observing conditions from the image's own `augment` stream (D-078). For each key of
+    CONDITION_KEYS present in `rule` ({"keep_probability": p, "log_uniform": [lo, hi]}): keep the base value with
+    probability p, else draw log-uniform on [lo, hi]. Two numbers are always drawn per key, in CONDITION_KEYS order,
+    so the stream does not depend on the outcome; the other components of the image are untouched."""
+    unknown = set(rule) - set(CONDITION_KEYS)
+    if unknown:
+        raise ValueError(f"unknown condition keys {sorted(unknown)}; allowed {CONDITION_KEYS}")
+    rng = component_rng(seed, "augment")
+    out = {}
+    for key in CONDITION_KEYS:
+        if key not in rule:
+            continue
+        p = float(rule[key]["keep_probability"])
+        lo, hi = (float(v) for v in rule[key]["log_uniform"])
+        if not (0.0 <= p <= 1.0 and 0.0 < lo <= hi):
+            raise ValueError(f"bad rule for {key}: {rule[key]}")
+        u, v = rng.random(2)
+        out[key] = float(getattr(base, key)) if u < p else float(math.exp(math.log(lo) + v * (math.log(hi) - math.log(lo))))
+    return out
+
+
+def with_conditions(sim: "DeepLenseLikeSimulator", **conditions) -> "DeepLenseLikeSimulator":
+    """A copy of `sim` rendering with other observing conditions (keys of CONDITION_KEYS only); identical to a
+    simulator built from the changed settings (tested), without recomputing distances or galaxy pools."""
+    import copy
+    import dataclasses
+
+    bad = set(conditions) - set(CONDITION_KEYS)
+    if bad:
+        raise ValueError(f"only {CONDITION_KEYS} can change per image, not {sorted(bad)}")
+    new = copy.copy(sim)
+    new.s = dataclasses.replace(sim.s, **conditions)
+    new._build_instrument()
+    return new
+
 
 class DeepLenseLikeSimulator:
     """Draws one image at a time. Construct once per settings object (it pre-computes distances)."""
