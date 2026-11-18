@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-18 11:30 IST | Account: B | Phase: P4: sealed ladder complete (21/21) and leakage-checked; training and information configs fixed; P6 fix settings and re-audit left before the tag | Last commit: see `git log -1`
+Updated: 2026-11-18 09:46 IST | Account: B | Phase: P4: sealed ladder complete (21/21) and leakage-checked; training and information configs fixed; P6 fix settings and re-audit left before the tag | Last commit: see `git log -1`
 
 ## Done this session (17-18 Nov; standing permission: Mac at moderate load, Kaggle CPU allowed, no emails)
 - **Sealed ladder complete:** all 21 `SEAL.json` + generation results committed (D-066, D-064, D-071, D-073). The last three rungs were split across Kaggle jobs that each fit one session; split rendering is byte-identical to `generate` (test).
