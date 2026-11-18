@@ -1,7 +1,9 @@
 # HANDOFF
-Updated: 2026-11-18 09:46 IST | Account: B | Phase: P4: sealed ladder complete (21/21) and leakage-checked; training and information configs fixed; P6 fix settings and re-audit left before the tag | Last commit: see `git log -1`
+Updated: 2026-11-18 10:35 IST | Account: B | Phase: P4: all pre-tag work done except the independent re-audit; then Srijeet's explanations and explicit yes for prereg-v1 | Last commit: see `git log -1`
 
 ## Done this session (17-18 Nov; standing permission: Mac at moderate load, Kaggle CPU allowed, no emails)
+- **Fix settings decided and hashed (audit U5/U6 settled):** D-078 (settings of fixes 3-5; research note `docs/research/P4_research_fix_settings.md`), `configs/p4_fix_data_v1.yaml`, per-image observing conditions in the simulator (`draw_conditions`, `with_conditions`), `results/p4/fix_data_hashes_v1.json` (D-079).
+- **Leakage check v2 passed** (`results/p4/disjoint_v2.json`): every sealed set verified; sealed images checked against each training-side set (final train/val + all fix data). `disjoint` now checks sealed vs each set (D-079).
 - **Sealed ladder complete:** all 21 `SEAL.json` + generation results committed (D-066, D-064, D-071, D-073). The last three rungs were split across Kaggle jobs that each fit one session; split rendering is byte-identical to `generate` (test).
 - **Leakage check passed** (`results/p4/disjoint_v1.json`, D-077): every seal verified file by file on Kaggle; no sealed image equals a final training/validation image.
 - **Information-limit configs for the sealed sets** (`configs/p4_info_sealed_v1_{a1,a2,b,c,d,e}.yaml`, D-074), tested against the ladder and §4; run ONLY after `prereg-v1` (C2 and P-3 use them). Projected about 21 h on the Mac at 4 workers.
@@ -12,9 +14,9 @@ Updated: 2026-11-18 09:46 IST | Account: B | Phase: P4: sealed ladder complete (
 - Nothing running. No uncommitted work.
 
 ## Next 3 steps (concrete commands)
-1. **P6 fix settings before the tag (audit U5/U6):** write the configs for §8 fixes 3-5 (realism-augmentation draw distribution over the F1/F2 ranges; DANN target split settings from `p4_final_data_v1` split 2, never sealed sets; condition-aware temperature validation sets from registered validation seeds), record hashes of splits 2-3 and augmentation draws, extend the leakage check to them; tests like `tests/test_info_sealed_configs.py`.
-2. **Independent re-audit** of D-064 to D-077 + the U5/U6 configs (verification protocol in CLAUDE.md) -> update `docs/audits/P4_prep_audit.md` and `docs/claims.md`; fix FAILs.
-3. **Ask Srijeet** for: (a) the explicit yes for `prereg-v1` (remove the draft banner first); (b) approval of the GPU estimate (about 22.75 T4 GPU-hours, four sessions); (c) their own explanations in the `_to fill_` lines of the decisions. Then tag, push the tag, train (Kaggle job folder for the four sessions still to write), freeze, tag `models-frozen-v1`, then run the information configs and the evaluation.
+1. **Independent re-audit** (verification protocol in CLAUDE.md): reviewer gets only the repo path, the P4 goal and the checklist; covers D-064 to D-079, the configs `p4_info_sealed_v1_*`, `p4_final_models_v1`, `p4_fix_data_v1`, the hash files and `disjoint_v1/v2`. Writes `docs/audits/P4_prep_reaudit.md`; update `docs/claims.md`; fix FAILs; re-run.
+2. **Srijeet:** writes the `_to fill_` explanations in `docs/decisions.md`; remove the draft banner of `docs/preregistration.md`; explicit yes -> `git tag prereg-v1` + push the tag. Also approve the GPU estimate (about 22.75 T4 GPU-hours; Kaggle GPU quota resets Saturday).
+3. **After the tag:** Kaggle GPU job folder for the four training sessions (resnet18; resnet18_pt; vit_tiny 0-2; vit_tiny 3-4; resume only from zipped datasets, pin stamped packages), train, `models/FROZEN_MANIFEST.json`, tag `models-frozen-v1`; in parallel the information configs on the Mac (`p3_information.py configs/p4_info_sealed_v1_<x>.yaml results/p4/info_sealed_v1_<x>.json`, about 21 h, `caffeinate -i`, 4 workers).
 
 ## Open questions for Srijeet
 1. Explicit yes for `prereg-v1` once steps 1-2 are done (never created without it).
@@ -27,8 +29,8 @@ Updated: 2026-11-18 09:46 IST | Account: B | Phase: P4: sealed ladder complete (
 - `lenser-p4-ladder-v1-disjoint` v2: COMPLETE, committed. Nothing running. GPU quota reserved for the final training.
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
-- `docs/audits/P4_prep_audit.md`: blockers F1-F3 fixed (D-063). Settled since: ladder cost (decided D-065), sealing and leakage (D-077), training config (D-076). Still UNCLEAR: fix settings U5/U6, Srijeet's explanations. D-064 to D-077 not yet independently re-audited.
-- `make test`: 441 passed, 1 skipped on a clean tree.
+- `docs/audits/P4_prep_audit.md`: blockers F1-F3 fixed (D-063). Settled since: ladder cost (decided D-065), sealing and leakage (D-077), training config (D-076). U5/U6 settled by D-078/D-079 (pending re-audit). Still UNCLEAR: Srijeet's explanations. D-064 to D-079 not yet independently re-audited.
+- `make test`: 447 passed, 1 skipped on a clean tree.
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).

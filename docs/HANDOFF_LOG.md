@@ -120,3 +120,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Information configs for the sealed sets (run after the tag) and the final-model training config with a hash-reproduction guard committed (D-074, D-076).
 - Kaggle lessons recorded: pin stamped package versions (D-073), timed-out kernels cannot be attached (D-075).
 - Correction: the entry above is stamped 11:30 IST by mistake; it was written at 09:46 IST.
+
+## 2026-11-18 10:35 IST | Account B | Phase P4 (pre-tag) | after disjoint v2
+- Fix settings 3-5 decided (D-078), coded with tests, their training-side images hashed (D-079).
+- Leakage check v2 passed against the final and fix data. Only the independent re-audit is left before Srijeet's explanations and yes for prereg-v1.

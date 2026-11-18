@@ -1,0 +1,101 @@
+{
+  "provenance": {
+    "config": {
+      "ladder": "configs/p4_ladder_v1.yaml",
+      "rungs": [
+        "R0",
+        "F1_psf_0.2",
+        "F1_psf_0.45",
+        "F1_psf_0.6",
+        "F2_noise_x2",
+        "F2_noise_x4",
+        "F2_noise_x8",
+        "F3_lens_small",
+        "F3_lens_medium",
+        "F3_lens_large",
+        "F4_cosmos_twin",
+        "F4_cosmos",
+        "F5_pyhalo_0.025",
+        "F5_pyhalo_0.05",
+        "F5_pyhalo_0.1",
+        "F6_los_0.5",
+        "F6_los_1",
+        "F7_euclid_vis",
+        "F7_hst_f160w",
+        "R4a",
+        "R4b"
+      ],
+      "train_hashes": [
+        "results/p4/final_data_hashes_v1.json",
+        "results/p4/fix_data_hashes_v1.json"
+      ]
+    },
+    "config_sha256": "424dbcf95a273ce96a1e5a220af82d50f97d155ed934b70813af77d473ee0dae",
+    "created_utc": "2026-11-18T04:56:16+00:00",
+    "dataset_version": "p4_ladder_v1",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_ladder.py",
+      "sha256": "b3bff03eae3f35d5f1f08559958517981482c5b050b2b71301e22763521cecb4",
+      "tracked": true
+    },
+    "git_commit": "43a76879b8f5dee100f53a219efc125f4d6d4db2",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.1.3",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.11.0+cpu"
+    },
+    "python_version": "3.13.18",
+    "seed": 20261201
+  },
+  "results": {
+    "checked": "sealed vs each training-side set",
+    "n_sealed": 157500,
+    "n_train": {
+      "final_data_hashes_v1.json:train": 90000,
+      "final_data_hashes_v1.json:val": 9000,
+      "fix_data_hashes_v1.json:aug_train": 90000,
+      "fix_data_hashes_v1.json:aug_val": 9000,
+      "fix_data_hashes_v1.json:dann_target": 33000,
+      "fix_data_hashes_v1.json:val_shift__F1_psf_0.2": 9000,
+      "fix_data_hashes_v1.json:val_shift__F1_psf_0.45": 9000,
+      "fix_data_hashes_v1.json:val_shift__F1_psf_0.6": 9000,
+      "fix_data_hashes_v1.json:val_shift__F2_noise_x2": 9000,
+      "fix_data_hashes_v1.json:val_shift__F2_noise_x4": 9000,
+      "fix_data_hashes_v1.json:val_shift__F2_noise_x8": 9000,
+      "fix_data_hashes_v1.json:val_shift__R0": 9000
+    },
+    "rungs": [
+      "R0",
+      "F1_psf_0.2",
+      "F1_psf_0.45",
+      "F1_psf_0.6",
+      "F2_noise_x2",
+      "F2_noise_x4",
+      "F2_noise_x8",
+      "F3_lens_small",
+      "F3_lens_medium",
+      "F3_lens_large",
+      "F4_cosmos_twin",
+      "F4_cosmos",
+      "F5_pyhalo_0.025",
+      "F5_pyhalo_0.05",
+      "F5_pyhalo_0.1",
+      "F6_los_0.5",
+      "F6_los_1",
+      "F7_euclid_vis",
+      "F7_hst_f160w",
+      "R4a",
+      "R4b"
+    ],
+    "train_hash_files": [
+      "results/p4/final_data_hashes_v1.json",
+      "results/p4/fix_data_hashes_v1.json"
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
