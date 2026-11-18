@@ -584,3 +584,8 @@ Format: `D-NNN | date | phase | title`, then Decision / Why / Alternatives / Sri
 - **No test split:** `run_one` now trains and saves weights and validation logits without any test data (the P3 behaviour with a test split is unchanged); the final models meet test images only through `lenser.seal.open_sealed_set`, after both tags.
 - **Cost (rule 9):** the committed estimate `results/p4/gpu_estimate_v1.json` gives about 22.75 T4 GPU-hours for all 15 runs (plus about 18 minutes of image generation per session). Planned as four Kaggle GPU sessions (resnet18; resnet18_pt; vit_tiny seeds 0-2; vit_tiny seeds 3-4), each under 7 hours, two at a time. **Needs Srijeet's approval before launch**, and runs only after `prereg-v1`.
 - **Srijeet's explanation:** _to fill_
+
+### D-077 | 2026-11-18 | P4 | Leakage check of the whole sealed ladder passed (§10 step 3 complete)
+- `results/p4/disjoint_v1.json` (Kaggle CPU `lenser-p4-ladder-v1-disjoint` v2, pinned `c613944`, clean): all 21 sealed sets verified file by file against their committed seals, and no sealed image equals any final training or validation image by content hash (`n_sealed` and the training counts are in the file). Inputs: the finished ladder kernels plus the zipped datasets of D-072 and D-075.
+- Still outside this check (audit U6): the DANN target split and the fix-validation split of `configs/p4_final_data_v1.yaml` (splits 2 and 3) and any augmentation draws; they come from registered seeds disjoint by construction, and get their own hash check when their configs are written (P6 settings, before the tag).
+- **Srijeet's explanation:** _to fill_

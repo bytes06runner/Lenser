@@ -1,0 +1,88 @@
+{
+  "provenance": {
+    "config": {
+      "ladder": "configs/p4_ladder_v1.yaml",
+      "rungs": [
+        "R0",
+        "F1_psf_0.2",
+        "F1_psf_0.45",
+        "F1_psf_0.6",
+        "F2_noise_x2",
+        "F2_noise_x4",
+        "F2_noise_x8",
+        "F3_lens_small",
+        "F3_lens_medium",
+        "F3_lens_large",
+        "F4_cosmos_twin",
+        "F4_cosmos",
+        "F5_pyhalo_0.025",
+        "F5_pyhalo_0.05",
+        "F5_pyhalo_0.1",
+        "F6_los_0.5",
+        "F6_los_1",
+        "F7_euclid_vis",
+        "F7_hst_f160w",
+        "R4a",
+        "R4b"
+      ],
+      "train_hashes": [
+        "results/p4/final_data_hashes_v1.json"
+      ]
+    },
+    "config_sha256": "f688daf2140fa8db9be27ee2676fdfee61ebdc4feb68abfa638833e23df76fa5",
+    "created_utc": "2026-11-18T04:12:49+00:00",
+    "dataset_version": "p4_ladder_v1",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_ladder.py",
+      "sha256": "f60f8698362a1d3f85c385b9bd784916c5e4f9da6f5ee87ccc9161d95781d804",
+      "tracked": true
+    },
+    "git_commit": "c6139440ead5491e7b3038581869b0313753a68a",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.1.3",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.11.0+cpu"
+    },
+    "python_version": "3.13.18",
+    "seed": 20261201
+  },
+  "results": {
+    "n_sealed": 157500,
+    "n_train": {
+      "final_data_hashes_v1.json:train": 90000,
+      "final_data_hashes_v1.json:val": 9000
+    },
+    "rungs": [
+      "R0",
+      "F1_psf_0.2",
+      "F1_psf_0.45",
+      "F1_psf_0.6",
+      "F2_noise_x2",
+      "F2_noise_x4",
+      "F2_noise_x8",
+      "F3_lens_small",
+      "F3_lens_medium",
+      "F3_lens_large",
+      "F4_cosmos_twin",
+      "F4_cosmos",
+      "F5_pyhalo_0.025",
+      "F5_pyhalo_0.05",
+      "F5_pyhalo_0.1",
+      "F6_los_0.5",
+      "F6_los_1",
+      "F7_euclid_vis",
+      "F7_hst_f160w",
+      "R4a",
+      "R4b"
+    ],
+    "train_hash_files": [
+      "results/p4/final_data_hashes_v1.json"
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
