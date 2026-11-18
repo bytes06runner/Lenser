@@ -200,6 +200,9 @@ Saliency maps are not evidence and are not produced. Further controls are in `do
    from sealed sets: ResNet-18 pretrained only, 3 seeds.
 5. Condition-aware temperature (a function of recorded PSF width and noise level), fitted on validation sets
    rendered at F1/F2 severities from registered validation seeds.
+Exact settings of fixes 3-5 (draw rule, DANN target and hyperparameters, temperature form, fit data, the rungs
+each fix applies to, and how rungs inside a fix's training conditions are labelled) are fixed in D-078 and in
+`configs/p4_fix_data_v1.yaml`; their training-side images are hashed and leakage-checked before the tag.
 Comparisons of fixes are secondary except P-5. The architecture for fixes 3 and 4 is fixed here to avoid choosing
 it after seeing results.
 
