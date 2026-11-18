@@ -17,7 +17,7 @@ from pathlib import Path
 
 JOB_SCRIPT = "kaggle/jobs/p4_ladder_v1_disjoint/job.py"
 JOB_ARGS: list[str] = []
-PINNED_COMMIT = "PIN_ME"
+PINNED_COMMIT = "c6139440ead5491e7b3038581869b0313753a68a"
 EXTRAS = "[sim,halo]"
 CLONE_DIR = Path("/tmp/Lenser")
 OUT_DIR = Path("/kaggle/working")
