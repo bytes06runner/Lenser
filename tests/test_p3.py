@@ -281,3 +281,74 @@ def test_baseline_configs_are_well_formed(cfg_name):
         TrainConfig(**cfg["train"][m])  # every key is a known option
     for c in cfg.get("comparisons", []):
         assert c["ours_model"] in cfg["models"]
+
+
+def test_final_models_config_follows_preregistration():
+    """D-076: the P4 final-model config is the §2 recipe: three models, 5 seeds, 50 epochs, the registered final
+    splits with no test split, and the recorded training hashes as the expected data."""
+    import yaml
+
+    from conftest import REPO_ROOT
+    from lenser.models import MODEL_NAMES, uses_pretrained
+    from lenser.registry import check_config_against_registry, load_registry
+    from lenser.train import TrainConfig
+
+    cfg = yaml.safe_load((REPO_ROOT / "configs/p4_final_models_v1.yaml").read_text())
+    data = yaml.safe_load((REPO_ROOT / "configs/p4_final_data_v1.yaml").read_text())
+    k2 = yaml.safe_load((REPO_ROOT / "configs/p3_baselines_kaggle_v2.yaml").read_text())["train"]
+    s1 = yaml.safe_load((REPO_ROOT / "configs/p3_baselines_sim_v1.yaml").read_text())["train"]
+    sc = cfg["sim"]
+    assert cfg["name"] == data["name"] and sc["base_seed"] == data["base_seed"] and sc["preset"] == data["preset"]
+    assert sc["splits"] == {k: v for k, v in data["splits"].items()} and "test" not in sc["splits"]
+    check_config_against_registry({"name": cfg["name"], "base_seed": sc["base_seed"], "splits": sc["splits"]},
+                                  load_registry())
+    assert (REPO_ROOT / sc["expected_hashes"]).is_file()
+    assert cfg["models"] == ["resnet18", "resnet18_pt", "vit_tiny"] and cfg["seeds"] == [0, 1, 2, 3, 4]
+    assert set(cfg["models"]) <= set(MODEL_NAMES)
+    assert not uses_pretrained("resnet18", cfg["pretrained"]) and uses_pretrained("resnet18_pt", cfg["pretrained"])
+    for m in cfg["models"]:
+        assert TrainConfig(**cfg["train"][m]).epochs == 50
+    assert {**k2["resnet18"], "epochs": 50} == cfg["train"]["resnet18"]
+    assert {**k2["resnet18_pt"], "epochs": 50} == cfg["train"]["resnet18_pt"]
+    assert {**s1["vit_tiny"], "epochs": 50} == cfg["train"]["vit_tiny"]
+    assert cfg["comparisons"] == []
+
+
+def test_recorded_hashes_check_refuses_other_images(tmp_path):
+    """D-076: training data that do not reproduce the recorded digests stop the job."""
+    from lenser.results_io import write_results
+
+    hashes = {"train": ["a", "b"], "val": ["c"]}
+    sc = {"splits": {"train": {"split_id": 0}, "val": {"split_id": 1}}}
+    rec = {"name": "x", "splits": {"train": {"split_id": 0, "n": 2, "digest": D.digest(["a", "b"])},
+                                   "val": {"split_id": 1, "n": 1, "digest": D.digest(["c"])}}}
+    p = tmp_path / "rec.json"
+    from lenser import provenance
+
+    write_results(p, results=rec, allow_dirty=True,
+                  provenance=provenance.collect(seed=0, config={}, dataset_version="test", entry_point=__file__))
+    assert B.check_recorded_hashes(hashes, sc, p) == str(p)
+    with pytest.raises(SystemExit):
+        B.check_recorded_hashes({"train": ["a", "x"], "val": ["c"]}, sc, p)          # one image differs
+    with pytest.raises(SystemExit):
+        B.check_recorded_hashes({"train": ["a", "b"]}, sc, p)                        # a split is missing
+    with pytest.raises(SystemExit):
+        B.check_recorded_hashes(hashes, {"splits": {"train": {"split_id": 5}, "val": {"split_id": 1}}}, p)
+
+
+@torch_needed
+def test_run_one_without_a_test_split(tmp_path):
+    """D-076: the final models train and save weights and validation logits without touching any test data."""
+    import torch
+
+    rng = np.random.default_rng(1)
+    X = rng.random((30, 32, 32)).astype(np.float16)
+    y = np.repeat([0, 1, 2], 10)
+    out = B.run_one("resnet18", 0, {"train": (X, y), "val": (X, y)},
+                    {"epochs": 1, "batch_size": 16, "lr": 1e-3, "amp": False}, tmp_path, torch.device("cpu"),
+                    pretrained=False, log=lambda *_: None)
+    assert "test" not in out and "val" in out
+    z = np.load(tmp_path / out["files"]["logits"]["path"])
+    assert set(z.files) == {"val_logits", "val_labels"}
+    agg = B.aggregate([out])
+    assert agg["resnet18"]["split"] == "val" and "val_accuracy_mean" in agg["resnet18"]

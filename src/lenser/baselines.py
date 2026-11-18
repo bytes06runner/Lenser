@@ -98,7 +98,25 @@ def prepare_sim(cfg: dict, log=print) -> tuple[dict, dict]:
             "splits_disjoint_by_content_hash": True,
             "dataset_version": f"lenser.sim:{sc['preset']}:{cfg['name']}:{d[:16]}",
             "counts": {k: np.bincount(v[1], minlength=3).tolist() for k, v in data.items()}}
+    if sc.get("expected_hashes"):
+        info["matches_recorded_hashes"] = check_recorded_hashes(hashes, sc, Path(sc["expected_hashes"]))
     return data, info
+
+
+def check_recorded_hashes(hashes: dict[str, list[str]], sc: dict, recorded_path: Path) -> str:
+    """The images just simulated are exactly the ones whose content hashes were recorded before the pre-registration
+    tag (scripts/p4_training_hashes.py, D-061): same splits, split ids, counts and per-split digest. Otherwise the
+    leakage check against the sealed ladder would not describe the data the models were trained on (D-076)."""
+    from lenser.results_io import read_results
+
+    rec = read_results(recorded_path)["results"]["splits"]
+    if set(rec) != set(hashes):
+        raise SystemExit(f"splits {sorted(hashes)} differ from the recorded {sorted(rec)} ({recorded_path})")
+    for split, h in hashes.items():
+        r = rec[split]
+        if (int(r["split_id"]), int(r["n"])) != (int(sc["splits"][split]["split_id"]), len(h)) or r["digest"] != digest(h):
+            raise SystemExit(f"{split}: simulated images do not reproduce the recorded hashes in {recorded_path}")
+    return str(recorded_path)
 
 
 # ------------------------------------------------------------------ one run
@@ -115,55 +133,70 @@ def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, 
     torch.manual_seed(seed)
     model = build_model(model_name, pretrained=pretrained)
     init_hash = state_sha256(model)
-    (Xtr, ytr), (Xva, yva), (Xte, yte) = data["train"], data["val"], data["test"]
+    (Xtr, ytr), (Xva, yva) = data["train"], data["val"]
+    has_test = "test" in data      # the P4 final models have none: their test sets are the sealed ladder (D-076)
     t0 = time.time()
     hist = train_model(model, Xtr, ytr, Xva, yva, tc, seed, device, log=log)
     train_seconds = time.time() - t0
     lv = predict_logits(model, Xva, hist["input_mean"], hist["input_std"], device)
-    lt = predict_logits(model, Xte, hist["input_mean"], hist["input_std"], device)
     temperature = uncertainty.fit_temperature(lv, yva)
     tag = f"{model_name}__s{seed}"
     (out / "logits").mkdir(parents=True, exist_ok=True)
     (out / "models").mkdir(parents=True, exist_ok=True)
     logits_path, model_path = out / "logits" / f"{tag}.npz", out / "models" / f"{tag}.pt"
-    np.savez_compressed(logits_path, val_logits=lv, val_labels=yva, test_logits=lt, test_labels=yte)
+    arrays = {"val_logits": lv, "val_labels": yva}
+    if has_test:
+        Xte, yte = data["test"]
+        lt = predict_logits(model, Xte, hist["input_mean"], hist["input_std"], device)
+        arrays.update(test_logits=lt, test_labels=yte)
+    np.savez_compressed(logits_path, **arrays)
     torch.save({"state_dict": model.state_dict(), "model_name": model_name, "input_mean": hist["input_mean"],
                 "input_std": hist["input_std"]}, model_path)
     from lenser.hashing import file_sha256
 
-    return {
+    payload = {
         "model": model_name, "seed": seed, "train_config": tc.to_dict(), "pretrained": uses_pretrained(model_name, pretrained),
         "n_parameters": n_parameters(model), "init_state_sha256": init_hash, "final_state_sha256": state_sha256(model),
         "best_epoch": hist["best_epoch"], "history": hist["history"], "train_seconds": train_seconds,
         "input_mean": hist["input_mean"], "input_std": hist["input_std"],
-        "val": metrics.summary(metrics.softmax(lv), yva), "test": metrics.summary(metrics.softmax(lt), yte),
-        # candidate estimators (descriptive until P4 fixes the confirmatory ones); temperature is fitted on
-        # validation logits only and then applied to the test logits
-        "test_uncertainty": uncertainty.summary(metrics.softmax(lt), yte),
+        "val": metrics.summary(metrics.softmax(lv), yva),
         "temperature_from_val": temperature,
-        "test_after_temperature": {**metrics.summary(uncertainty.apply_temperature(lt, temperature), yte),
-                                   **uncertainty.summary(uncertainty.apply_temperature(lt, temperature), yte)},
         "files": {"logits": {"path": f"logits/{tag}.npz", "sha256": file_sha256(logits_path)},
                   "model": {"path": f"models/{tag}.pt", "sha256": file_sha256(model_path)}},
     }
+    if has_test:
+        payload.update({
+            "test": metrics.summary(metrics.softmax(lt), yte),
+            # candidate estimators (descriptive until P4 fixes the confirmatory ones); temperature is fitted on
+            # validation logits only and then applied to the test logits
+            "test_uncertainty": uncertainty.summary(metrics.softmax(lt), yte),
+            "test_after_temperature": {**metrics.summary(uncertainty.apply_temperature(lt, temperature), yte),
+                                       **uncertainty.summary(uncertainty.apply_temperature(lt, temperature), yte)},
+        })
+    return payload
 
 
 # ------------------------------------------------------------------ aggregate and compare
 
 
 def aggregate(chunks: list[dict]) -> dict:
+    """Mean and SD over seeds per model, of the test metrics (or, for runs without a test split, the validation
+    metrics; keys say which)."""
     out: dict[str, dict] = {}
     for c in chunks:
-        out.setdefault(c["model"], {"seeds": [], "test_accuracy": [], "test_macro_auc": [], "test_nll": [],
-                                    "test_ece_15": []})
-        a = out[c["model"]]
+        part = "test" if "test" in c else "val"
+        a = out.setdefault(c["model"], {"seeds": [], "split": part, f"{part}_accuracy": [], f"{part}_macro_auc": [],
+                                        f"{part}_nll": [], f"{part}_ece_15": []})
+        if a["split"] != part:
+            raise ValueError(f"model {c['model']}: some chunks have a test split and some do not")
         a["seeds"].append(c["seed"])
-        a["test_accuracy"].append(c["test"]["accuracy"])
-        a["test_macro_auc"].append(c["test"]["macro_auc"])
-        a["test_nll"].append(c["test"]["nll"])
-        a["test_ece_15"].append(c["test"]["ece_15_equal_width"])
+        a[f"{part}_accuracy"].append(c[part]["accuracy"])
+        a[f"{part}_macro_auc"].append(c[part]["macro_auc"])
+        a[f"{part}_nll"].append(c[part]["nll"])
+        a[f"{part}_ece_15"].append(c[part]["ece_15_equal_width"])
     for a in out.values():
-        for k in ("test_accuracy", "test_macro_auc", "test_nll", "test_ece_15"):
+        part = a["split"]
+        for k in (f"{part}_accuracy", f"{part}_macro_auc", f"{part}_nll", f"{part}_ece_15"):
             v = np.asarray(a[k], dtype=float)
             a[k + "_mean"] = float(v.mean())
             a[k + "_sd"] = float(v.std(ddof=1)) if len(v) > 1 else 0.0
@@ -264,7 +297,10 @@ def run_job(config_path: str, repo: Path, out: Path, entry_point: Path, restore_
                                                 for r in cfg["kaggle_copy"]["search_roots"]]
         data, info = prepare_kaggle(cfg_k, repo, log=log)
     elif cfg["dataset"] == "sim":
-        data, info = prepare_sim(cfg, log=log)
+        cfg_s = {**cfg, "sim": dict(cfg["sim"])}
+        if cfg["sim"].get("expected_hashes"):
+            cfg_s["sim"]["expected_hashes"] = str(repo / cfg["sim"]["expected_hashes"])
+        data, info = prepare_sim(cfg_s, log=log)
     else:
         raise ValueError(f"unknown dataset {cfg['dataset']!r}")
     stamp = make_stamp(config_sha256=provenance.config_sha256(cfg), seed=int(cfg["seeds"][0]),

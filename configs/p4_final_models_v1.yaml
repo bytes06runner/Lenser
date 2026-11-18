@@ -1,0 +1,31 @@
+# P4 final models (pre-registration §2, D-052, D-076). Trained on Kaggle GPU AFTER the prereg-v1 tag (§10 step 5),
+# then frozen (models/FROZEN_MANIFEST.json, tag models-frozen-v1). Never edit after its committed run.
+# Data: the registered final splits of configs/p4_final_data_v1.yaml (train split 0, validation split 1, sizes as in
+# configs/p3_baselines_sim_v1.yaml). No test split: the test sets are the sealed ladder, opened only after both tags.
+# expected_hashes: the job re-renders the images and refuses to train unless every split reproduces the digests
+# recorded before the tag (results/p4/final_data_hashes_v1.json), which the ladder leakage check used.
+# Recipes: (a) resnet18 from scratch = the upstream optimiser recipe of the P3 v2 diagnostic
+# (configs/p3_baselines_kaggle_v2.yaml: Adam, one-cycle); (b) resnet18_pt = the AdamW warm-up/cosine recipe of the
+# same file; (c) vit_tiny = the AdamW warm-up/cosine recipe of configs/p3_baselines_sim_v1.yaml. Every model 50
+# epochs (fixed), best validation NLL kept, 5 seeds. The budget rule of §2 (3 seeds for b and c) applies only if a
+# decision records it before training.
+name: p4_final_v1
+dataset: sim
+sim:
+  preset: deeplensesim_model_I
+  overrides: {}
+  base_seed: 20261201
+  splits:
+    train: {split_id: 0, n_per_class: 30000}
+    val:   {split_id: 1, n_per_class: 3000}
+  workers: 4
+  expected_hashes: results/p4/final_data_hashes_v1.json
+models: [resnet18, resnet18_pt, vit_tiny]
+seeds: [0, 1, 2, 3, 4]
+pretrained: true
+train:
+  resnet18: {epochs: 50, batch_size: 128, lr: 1.0e-3, weight_decay: 5.0e-5, optimizer: adam, schedule: onecycle, augment: true, amp: true}
+  resnet18_pt: {epochs: 50, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, decay_norm_and_bias: false, augment: true, amp: true}
+  vit_tiny: {epochs: 50, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, augment: true, amp: true}
+comparisons: []
+max_seconds: 39600
