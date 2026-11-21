@@ -45,6 +45,10 @@
 # keys (same first author and year) and carry an explicit `key`, so no existing key changes. Results now come from
 # results/p1/lit_search_v5.json.
 #
+# AMENDMENT (pre-tag research, 2026-11-21, D-083): eleven papers added through configs/p1_lit_search_v6.yaml
+# (known_ids) and screened below; 2004.01188 (already in the results, unscreened) screened as related.
+# Results now come from results/p1/lit_search_v6.json (same queries as v1-v5).
+#
 # Non-arXiv sources (ML4PS PDFs, deeplense.org manuscripts, upstream repo) are covered by
 # configs/p1_fulltext_scan.yaml and configs/p1_upstream_scan.yaml.
 
@@ -165,3 +169,15 @@ papers:
   "1505.07818": {category: method, why: "domain-adversarial training (DANN), the domain-adaptation fix of P6"}
   "astro-ph/0608064": {category: method, why: "inverse of a sample covariance is biased (why the plug-in line-of-sight estimate is optimistic, D-057)"}
   "1212.4359": {category: method, why: "accuracy of estimated data covariance matrices (D-057)"}
+  "1007.1727": {category: method, why: "Asimov data set and median sensitivity: the statistical meaning of the per-image S/N (D-083)"}
+  "2107.08353": {category: method, why: "top-label calibration: the class-conditional gap conditions on the predicted class (D-083)"}
+  "1711.08513": {category: method, why: "multicalibration: calibration within subgroups (D-083)"}
+  "2306.11781": {category: related, why: "review of lensing dark-matter tests incl. detection thresholds (D-083)"}
+  "2610.19598": {category: related, why: "review of cosmology with strong lenses incl. subhalo science (D-083)"}
+  "2404.14487": {category: related, why: "line-of-sight and subhalo information in one lens (D-083)"}
+  "2202.10191": {category: related, why: "subhalo detection tested on a cosmological simulation (D-083)"}
+  "2304.09895": {category: related, why: "wave dark matter fluctuations in Einstein rings; physics behind the axion class (D-083)"}
+  "2206.11269": {category: related, why: "wave dark matter fluctuations mimic halos (D-083)"}
+  "2604.05237": {category: related, why: "population-level minimum CDM halo mass from real lenses (D-083)"}
+  "2607.17540": {category: related, why: "lensing-substructure benchmark tied to information content (D-083)"}
+  "2004.01188": {category: related, why: "vortices and waves in light dark matter: physics behind the axion vortex class (D-083)"}

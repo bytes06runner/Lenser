@@ -57,7 +57,7 @@ clean:
 
 # ---- P1 literature evidence (network; run only when re-doing the search) ----
 p1-search:
-	$(PY) scripts/lit_search.py configs/p1_lit_search_v5.yaml results/p1/lit_search_v5.json
+	$(PY) scripts/lit_search.py configs/p1_lit_search_v6.yaml results/p1/lit_search_v6.json
 p1-fulltext:
 	$(PY) scripts/fulltext_scan.py configs/p1_fulltext_scan_v2.yaml results/p1/fulltext_scan_v2.json
 p1-report:
