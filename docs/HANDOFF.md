@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-21 (Account A) | Phase: P4: every pre-tag item done or in progress; only Srijeet's explanations and explicit yes remain for prereg-v1 | Last commit: see `git log -1`
+Updated: 2026-11-21 11:21 IST | Account: A | Phase: P4: every pre-tag item done or in progress; only Srijeet's explanations and explicit yes remain for prereg-v1 | Last commit: see `git log -1`
 
 ## Done this session (21 Nov; Srijeet: heavy work on Kaggle CPU, light work on the Mac, GPU from 22 Nov)
 - **Three independent checks, all fixed:** code QA (`docs/audits/QA_2026-11-21_code.md` -> D-082), pre-tag re-audit (`docs/audits/P4_prep_reaudit.md`, "yes after fixes" -> D-084), research pass (`docs/research/P4_pretag_research_2026-11-21.md` -> D-083). A focused re-check of D-080 to D-084 was started (`docs/audits/P4_pretag_recheck_2026-11-21.md`; see In progress).
