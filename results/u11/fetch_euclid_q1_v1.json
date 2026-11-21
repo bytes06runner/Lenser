@@ -1,0 +1,94 @@
+{
+  "provenance": {
+    "config": {
+      "dest": "data/raw/euclid_q1_sled",
+      "expected_version": "0.0.3",
+      "files": [
+        "q1_discovery_engine_lens_catalog.csv",
+        "lens.zip",
+        "modeling_lens_mass.csv",
+        "modeling_lens_sersic.csv",
+        "modeling_lens_mge.csv",
+        "modeling_sersic_magnitude.csv",
+        "modeling_mge_magnitude.csv"
+      ],
+      "name": "u11_fetch_euclid_q1_v1",
+      "record_id": 15025832,
+      "source": "zenodo"
+    },
+    "config_sha256": "23b1cb9705991784adbaf2324045f88bd6961313b88c68adb77027162bc34f47",
+    "created_utc": "2026-11-21T15:27:29+00:00",
+    "dataset_version": "zenodo:15025832",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/u11_fetch_zenodo.py",
+      "sha256": "8a13aa76c7a3000b746fe9c26e26ca10803347400a5c118cf4db0eceb09e6029",
+      "tracked": true
+    },
+    "git_commit": "07f7e85a188c29555c858cccea814da7827daf35",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "access_right": "open",
+    "doi": "10.5281/zenodo.15025832",
+    "files": {
+      "lens.zip": {
+        "md5": "fc09586703c560c2af55dd50d6490c8b",
+        "path": "data/raw/euclid_q1_sled/lens.zip",
+        "sha256": "bea4734a0f3d74cb68b7fdb17b67456682cf969b7af225dc6e46f59ef370a1b8",
+        "size": 3051362622
+      },
+      "modeling_lens_mass.csv": {
+        "md5": "f62e07d7cd7ec4206c014d5a58376f00",
+        "path": "data/raw/euclid_q1_sled/modeling_lens_mass.csv",
+        "sha256": "f2a52616a1ac65137b34abe0892d251e18e2c60e9a64c459914102f44ec49db5",
+        "size": 322960
+      },
+      "modeling_lens_mge.csv": {
+        "md5": "75ab764dacc29e79fc0ee7f2336d65f1",
+        "path": "data/raw/euclid_q1_sled/modeling_lens_mge.csv",
+        "sha256": "b85f7c78aebe898a3d7d77d07a72568cd2d596b525883b358b792e4ce9fa2432",
+        "size": 252612
+      },
+      "modeling_lens_sersic.csv": {
+        "md5": "4c73886cbc715297f77a09ca78eca613",
+        "path": "data/raw/euclid_q1_sled/modeling_lens_sersic.csv",
+        "sha256": "c0b05783ecfdcb4068c3487db11c7eda18e070f8011726fc17d50a04aecd5dc2",
+        "size": 244586
+      },
+      "modeling_mge_magnitude.csv": {
+        "md5": "6d292edc34416e6c8b1d8f08b2f31452",
+        "path": "data/raw/euclid_q1_sled/modeling_mge_magnitude.csv",
+        "sha256": "764f786e0cc003602258b724fa96c99f0a95dc084381dde36c5e37b2f98f937f",
+        "size": 914506
+      },
+      "modeling_sersic_magnitude.csv": {
+        "md5": "a63e7f077965a83725b0e811f916dd37",
+        "path": "data/raw/euclid_q1_sled/modeling_sersic_magnitude.csv",
+        "sha256": "7c7506af33f27d65cc618e998cbbb0868c36a106703f303d6b0b0a74240d94f2",
+        "size": 288390
+      },
+      "q1_discovery_engine_lens_catalog.csv": {
+        "md5": "21f9540189a8ea11a9165a80c341858b",
+        "path": "data/raw/euclid_q1_sled/q1_discovery_engine_lens_catalog.csv",
+        "sha256": "ee5e60cd507413eabf3da8ffa37a3c527212da00feb29083cf516a86d6f26877",
+        "size": 422423
+      }
+    },
+    "license": "cc-by-4.0",
+    "record_id": 15025832,
+    "title": "Euclid Quick Data Release (Q1): The Strong Lensing Discovery Engine",
+    "version": "0.0.3"
+  },
+  "schema": "lenser.results/v1"
+}
