@@ -140,6 +140,63 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
     assert not np.allclose(probs[(family["model_units"][0], "R0")].values, probs[(family["model_units"][1], "R0")].values)
     assert {t["hypothesis"] for t in res["tests"]} == {"C2", "P-1", "P-2", "P-3", "P-4", "P-5", "P-6"}
 
+    # 4b. the same family through scripts/p5_evaluate.py, from files (D-091): predictions, validation logits and
+    # information values written as the real scripts write them; the confirmatory numbers must be the same
+    from lenser import provenance
+    from lenser.results_io import write_results
+
+    ev = load_module("scripts/p5_evaluate.py", "p5_evaluate_dry")
+
+    def raw_logits(m, F):     # the toy model's scores before the softmax (what a network's logits are)
+        return ((np.asarray(F, dtype=np.float64) - m["mu"]) / m["sd"]) @ m["W"] + m["c"]
+
+    arch = {u: a for a, u in ev.UNIT_OF_MODEL.items()}
+    def prov(config):
+        return provenance.collect(seed=0, config=config, dataset_version="dry", entry_point=repo / "scripts" / "run.py",
+                                  repo_root=repo)
+    out = tmp_path / "p5"
+    files, chunks = {}, []
+    for unit in family["model_units"]:
+        for k, s in enumerate(member_seeds[unit]):
+            m = dict(np.load(repo / "models" / f"{unit}_seed{s}.npz"))
+            lv = tmp_path / "train" / "logits" / f"{arch[unit]}__s{k}.npz"
+            lv.parent.mkdir(parents=True, exist_ok=True)
+            np.savez(lv, val_logits=raw_logits(m, Fva), val_labels=yva)
+            chunks.append({"model": arch[unit], "seed": k,
+                           "files": {"logits": {"path": f"logits/{lv.name}", "sha256": file_sha256(lv)}}})
+            for r in LADDER["rungs"]:
+                d = repo / "data" / "sealed" / L.set_name(LADDER, r)
+                rd = E.load_sealed_rung(d, LADDER, open_sealed_set(d, repo_root=repo))
+                f = out / r / f"{arch[unit]}__s{k}.npz"
+                f.parent.mkdir(parents=True, exist_ok=True)
+                np.savez(f, logits=raw_logits(m, features(rd["images"])),
+                         labels=rd["labels"], lens=rd["lens"])
+                files[f"{r}/{arch[unit]}__s{k}"] = {"path": str(f), "sha256": file_sha256(f)}
+    write_results(tmp_path / "predict.json", results={"files": files}, provenance=prov({"name": "dry_predict"}),
+                  allow_dirty=True)
+    write_results(tmp_path / "train" / "results.json", results={"chunks": chunks},
+                  provenance=prov({"name": "dry_final"}), allow_dirty=True)
+    n = LADDER["n_per_class"]
+    variants = {r: {"classes": {CLASSES[c]: {"per_image": {meas: [float(x) for x in info[(r, meas)].values[c * n:(c + 1) * n]]
+                                                           for meas in ("snr_oracle", "snr_refit", "snr_prior")}}
+                                for c in (1, 2)}} for r in LADDER["rungs"]}
+    write_results(tmp_path / "info.json", results={"variants": variants},
+                  provenance=prov({"name": "dry_info", "base_seed": LADDER["base_seed"], "split_id": LADDER["split_id"],
+                                   "n_per_class": n}), allow_dirty=True)
+    final = {"name": "dry_final", "models": [arch[u] for u in family["model_units"]], "seeds": [0, 1]}
+    got = ev.evaluate(repo, tmp_path / "predict.json", tmp_path / "train" / "results.json", tmp_path / "train",
+                      [tmp_path / "info.json"], allow_dirty=True, n_boot=200, log=lambda *_: None, family=family,
+                      ladder=LADDER, final=final, allow_fewer_resamples=True)
+    assert all(got["information_sources"][k] == "computed" for k in got["information_sources"])
+    for a, b in zip(got["confirmatory"]["tests"], res["tests"]):
+        assert a["test_id"] == b["test_id"]
+        assert a["estimate"] == pytest.approx(b["estimate"], rel=1e-6, abs=1e-9)
+        assert a["p_value"] == pytest.approx(b["p_value"], abs=0.02)
+        if a["model"] is not None:
+            assert a["n_seeds"] == 2 and 0 <= a["seeds_with_effect"] <= 2
+    for unit in family["model_units"]:
+        assert got["temperatures"][unit]["ensemble"] == pytest.approx(temps[unit], rel=1e-6)
+
     # code QA Q1: the loader refuses a folder that was not opened, or a file that changed after opening
     d = repo / "data" / "sealed" / L.set_name(LADDER, "R0")
     with pytest.raises(ValueError, match="open_sealed_set"):
