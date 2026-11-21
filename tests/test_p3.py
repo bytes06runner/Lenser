@@ -426,3 +426,22 @@ def test_final_training_sessions_cover_every_chunk_once():
     assert len({c for c, _, _ in kernels.values()}) == 1 and len({p for _, p, _ in kernels.values()}) == 1
     gpu_ids = {m["id"] for n, (_, _, m) in kernels.items() if m["enable_gpu"]}
     assert set(assemble["kernel_sources"]) == gpu_ids
+
+
+@sim_needed
+def test_prepare_sim_enforces_the_recorded_hashes(tmp_repo, entry):
+    """Code QA 2026-11-21 Q9: removing the hash guard from prepare_sim must make a test fail."""
+    from lenser import provenance
+    from lenser.results_io import write_results
+
+    rec = {"splits": {"train": {"split_id": 0, "n": 6, "n_per_class": 2, "digest": "0" * 64},
+                      "val": {"split_id": 1, "n": 6, "n_per_class": 2, "digest": "0" * 64}}}
+    path = tmp_repo / "hashes.json"
+    write_results(path, results=rec, provenance=provenance.collect(seed=0, config={}, dataset_version="t",
+                                                                   entry_point=entry, repo_root=tmp_repo))
+    cfg = {"name": "p4_final_v1", "sim": {"preset": "deeplensesim_model_I", "overrides": {}, "base_seed": 20261201,
+                                          "splits": {"train": {"split_id": 0, "n_per_class": 2},
+                                                     "val": {"split_id": 1, "n_per_class": 2}},
+                                          "workers": 1, "expected_hashes": str(path)}}
+    with pytest.raises(SystemExit, match="do not reproduce"):
+        B.prepare_sim(cfg, log=lambda *_: None)

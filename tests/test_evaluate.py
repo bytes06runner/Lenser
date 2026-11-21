@@ -85,6 +85,18 @@ def _world(n=400, seed=0):
     return probs, probs_ts, index, info, seeds, seeds_ts
 
 
+def _wrap(store, lens):
+    return None if store is None else {k: E.Rows(np.asarray(v), lens) for k, v in store.items()}
+
+
+def _run(family, probs, probs_ts, index, info, probs_seeds=None, probs_ts_seeds=None, **kw):
+    """run_family on plain arrays from _world: wrap them with the R0 lens ids (the rows _world builds)."""
+    lens = index["R0"]["lens"]
+    return E.run_family(family, _wrap(probs, lens), _wrap(probs_ts, lens), index, _wrap(info, lens),
+                        probs_seeds=_wrap(probs_seeds, lens), probs_ts_seeds=_wrap(probs_ts_seeds, lens),
+                        allow_fewer_resamples=True, **kw)
+
+
 def test_family_expands_to_sixteen_tests_and_checks_fields():
     tests = E.expand_family(FAMILY)
     assert len(tests) == 16 and len({t["test_id"] for t in tests}) == 16
@@ -100,7 +112,7 @@ def test_family_expands_to_sixteen_tests_and_checks_fields():
 
 def test_planted_answers_per_unit_and_robustness():
     probs, probs_ts, index, info, seeds, seeds_ts = _world()
-    res = E.run_family(FAMILY, probs, probs_ts, index, info, n_boot=499, probs_seeds=seeds, probs_ts_seeds=seeds_ts)
+    res = _run(FAMILY, probs, probs_ts, index, info, n_boot=499, probs_seeds=seeds, probs_ts_seeds=seeds_ts)
     by = {t["test_id"]: t for t in res["tests"]}
     assert not any("undefined" in t for t in res["tests"])
     for h in ("P-1", "P-2", "P-3", "P-4", "P-5"):
@@ -113,11 +125,11 @@ def test_planted_answers_per_unit_and_robustness():
     # P-3 is directional: swapping the two measures removes the effect
     swapped = dict(FAMILY, tests=[dict(t, better=t["worse"], worse=t["better"]) if t["kind"] == "auc_difference"
                                   else t for t in FAMILY["tests"]])
-    res2 = E.run_family(swapped, probs, probs_ts, index, info, n_boot=199)
+    res2 = _run(swapped, probs, probs_ts, index, info, n_boot=199)
     assert not {t["test_id"]: t for t in res2["tests"]}[f"P-3:{U1}"]["supported"]
     # P-5 uses the temperature-scaled probabilities: well-calibrated scaled probabilities remove the effect
     calm_ts = {k: (probs[(k[0], "R0")] if k[1] == "F3_lens_large" else v) for k, v in probs_ts.items()}
-    res3 = E.run_family(FAMILY, probs, calm_ts, index, info, n_boot=199)
+    res3 = _run(FAMILY, probs, calm_ts, index, info, n_boot=199)
     assert not {t["test_id"]: t for t in res3["tests"]}[f"P-5:{U1}"]["supported"]
 
 
@@ -126,18 +138,18 @@ def test_pipeline_errors_stop_the_run_instead_of_counting_as_not_supported():
     bad = dict(probs)
     bad[(U1, "F3_lens_large")] = bad[(U1, "F3_lens_large")][:-5]                 # truncated
     with pytest.raises(ValueError):
-        E.run_family(FAMILY, bad, probs_ts, index, info, n_boot=20)
+        _run(FAMILY, bad, probs_ts, index, info, n_boot=20)
     short = dict(info)
     short[("R0", "snr_refit")] = short[("R0", "snr_refit")][:-1]
     with pytest.raises(ValueError):
-        E.run_family(FAMILY, probs, probs_ts, index, short, n_boot=20)
+        _run(FAMILY, probs, probs_ts, index, short, n_boot=20)
     perm = dict(index)
     perm["F2_noise_x2"] = {"labels": index["R0"]["labels"], "lens": np.roll(index["R0"]["lens"], 1)}
     with pytest.raises(ValueError):                                             # rows not the same lenses
-        E.run_family(FAMILY, probs, probs_ts, perm, info, n_boot=20)
+        _run(FAMILY, probs, probs_ts, perm, info, n_boot=20)
     missing = {k: v for k, v in probs.items() if k != (U2, "R0")}
     with pytest.raises(ValueError):
-        E.run_family(FAMILY, missing, probs_ts, index, info, n_boot=20)
+        _run(FAMILY, missing, probs_ts, index, info, n_boot=20)
 
 
 def test_only_an_undefined_statistic_counts_as_not_supported():
@@ -145,7 +157,7 @@ def test_only_an_undefined_statistic_counts_as_not_supported():
     for k in list(probs):
         probs[k] = np.tile([1.0, 0.0, 0.0], (len(index["R0"]["labels"]), 1))   # nothing predicted as cdm or vortex
         probs_ts[k] = probs[k]
-    res = E.run_family(FAMILY, probs, probs_ts, index, info, n_boot=30)
+    res = _run(FAMILY, probs, probs_ts, index, info, n_boot=30)
     gap = [t for t in res["tests"] if t["hypothesis"] in ("P-2", "P-4", "P-5")]
     assert all(t["p_value"] == 1.0 and "undefined" in t and not t["supported"] for t in gap)
 
@@ -157,7 +169,7 @@ def test_missing_information_values_are_counted():
     cdm_rows = np.flatnonzero(index["R0"]["labels"] == 1)
     v[cdm_rows[:7]] = np.nan
     holes[("F5_pyhalo_0.025", "snr_refit")] = v
-    res = E.run_family(FAMILY, probs, probs_ts, index, holes, n_boot=20)
+    res = _run(FAMILY, probs, probs_ts, index, holes, n_boot=20)
     c2 = next(t for t in res["tests"] if t["test_id"] == "C2")
     assert c2["n_missing_information"] == 7 and c2["n"] == 60 - 7
 
@@ -181,3 +193,50 @@ def test_lensing_blind_feature_list_is_informative_on_model_inputs():
     assert np.all(F.std(axis=0) > 0)
     peak = image_statistics(X.astype(np.float64), {"peak_flux": {}})
     assert np.allclose(peak, 1.0)                                        # why peak_flux was dropped
+
+
+def test_misaligned_or_unlabelled_arrays_are_refused():
+    """Code QA 2026-11-21 Q2: a permuted array, a plain array or too few resamples cannot reach the tests."""
+    probs, probs_ts, index, info, _, _ = _world(n=60)
+    lens = index["R0"]["lens"]
+    P, PT, INF = _wrap(probs, lens), _wrap(probs_ts, lens), _wrap(info, lens)
+    perm = np.random.default_rng(0).permutation(len(lens))
+    k = (U1, "F3_lens_large")
+    moved = dict(P)
+    moved[k] = E.Rows(P[k].values[perm], lens[perm])           # rows permuted together with their ids
+    with pytest.raises(ValueError, match="canonical order"):
+        E.run_family(FAMILY, moved, PT, index, INF, allow_fewer_resamples=True, n_boot=20)
+    plain = dict(P)
+    plain[k] = probs[k]
+    with pytest.raises(ValueError, match="Rows"):
+        E.run_family(FAMILY, plain, PT, index, INF, allow_fewer_resamples=True, n_boot=20)
+    with pytest.raises(ValueError, match="registered"):
+        E.run_family(FAMILY, P, PT, index, INF, n_boot=20)
+
+
+def test_information_vectors_from_runs_and_seals():
+    """Code QA Q3: rows filled from the runs; an unchanged class takes R0's values only when its sealed files are
+    byte-identical to R0's; a changed class with no run stays NaN; base seed and split must match."""
+    n = 4
+
+    def doc(variants, n_pc=n, seed=7, split=3):
+        return {"provenance": {"config": {"name": "x", "base_seed": seed, "split_id": split, "n_per_class": n_pc}},
+                "results": {"variants": {r: {"classes": {c: {"per_image": {"snr_refit": vals}}
+                                                          for c, vals in cl.items()}} for r, cl in variants.items()}}}
+    r0 = doc({"R0": {"cdm": [1.0, 2.0, 3.0, 4.0], "axion": [5.0, 6.0, 7.0, 8.0]}})
+    f5 = doc({"F5": {"cdm": [0.1, None]}}, n_pc=2)                         # first 2 cdm images only, one undefined
+    files = {f"images_{c}_000000.npy": f"h_{c}" for c in ("no_sub", "cdm", "axion")}
+    seals = {"R0": {"files": files}, "F5": {"files": {**files, "images_cdm_000000.npy": "changed"}},
+             "F6": {"files": {k: "other" for k in files}}}
+    info, rep = E.information_vectors([r0, f5], seals, ["R0", "F5", "F6"], ["snr_refit"], n, 7, 3)
+    v = info[("F5", "snr_refit")]
+    assert np.array_equal(v.lens, E.lens_ids(n))
+    assert np.all(np.isnan(v.values[:n]))                                        # no_sub rows
+    assert v.values[n] == 0.1 and np.all(np.isnan(v.values[n + 1:2 * n]))       # computed subset, rest NaN
+    assert list(v.values[2 * n:]) == [5.0, 6.0, 7.0, 8.0]                         # axion files identical -> R0 values
+    assert rep["F5/axion"].startswith("R0") and rep["F6/cdm"] == "missing"
+    assert np.all(np.isnan(info[("F6", "snr_refit")].values))
+    with pytest.raises(ValueError, match="base_seed"):
+        E.information_vectors([doc({"R0": {"cdm": [1.0], "axion": [1.0]}}, seed=8)], seals, ["R0"], ["snr_refit"], n, 7, 3)
+    with pytest.raises(ValueError, match="two runs"):
+        E.information_vectors([r0, r0], seals, ["R0"], ["snr_refit"], n, 7, 3)

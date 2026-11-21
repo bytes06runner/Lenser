@@ -13,6 +13,10 @@ model unit where `per_model` is true), `validate_inputs` checks every array befo
   probs_seeds[(model, seed, rung)]  optional: each member's probabilities (and probs_ts_seeds with its own
                                     temperature) for the robustness rule
 
+Every array in probs, probs_ts, info and the per-seed stores is a `Rows` (values + the lens id of every row), and
+`run_family` refuses any whose lens ids differ from the rung index: a permuted or mis-joined array cannot enter a
+paired test silently (code QA 2026-11-21, Q2). `rows_from_rung` and `information_vectors` build them.
+
 Only lenser.confirmatory.UndefinedStatistic turns a test into "not supported" (p = 1); any other error is a bug and
 stops the run. Holm's correction is applied over the whole family (lenser.stats.holm).
 """
@@ -20,6 +24,7 @@ stops the run. Holm's correction is applied over the whole family (lenser.stats.
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -34,6 +39,32 @@ KINDS = {"share_below": ("rung", "class", "measure", "threshold", "null_share"),
          "gap_change": ("reference", "shift", "class"),
          "gap_positive_temperature_scaled": ("rung", "class")}
 MEASURES = ("snr_oracle", "snr_linear", "snr_refit", "snr_prior", "snr_prior_los_infl")
+
+
+@dataclass(frozen=True)
+class Rows:
+    """Per-row values (probabilities (n, 3) or information values (n,)) with the sealed lens id of every row."""
+    values: np.ndarray
+    lens: np.ndarray
+
+
+def rows_from_rung(values, rung_data: dict) -> Rows:
+    """Values computed on the images of `load_sealed_rung(...)`, in the same row order."""
+    v = np.asarray(values)
+    if len(v) != len(rung_data["lens"]):
+        raise ValueError("values and rung rows differ in length")
+    return Rows(v, np.asarray(rung_data["lens"]))
+
+
+def _unwrap(store: dict | None, lens: np.ndarray, what: str) -> dict:
+    out = {}
+    for k, v in (store or {}).items():
+        if not isinstance(v, Rows):
+            raise ValueError(f"{what}[{k}]: must be a Rows (values with lens ids), got {type(v).__name__}")
+        if not np.array_equal(np.asarray(v.lens), lens):
+            raise ValueError(f"{what}[{k}]: rows are not the sealed lenses in the canonical order")
+        out[k] = np.asarray(v.values)
+    return out
 
 
 def class_index(name: str) -> int:
@@ -86,23 +117,106 @@ def holm_levels(m: int, alpha: float) -> list[float]:
 # ------------------------------------------------------------------ loading a sealed rung in canonical order
 
 
-def load_sealed_rung(set_dir, cfg: dict) -> dict:
-    """Images, labels and lens ids of an OPENED sealed rung (call lenser.seal.open_sealed_set first), in the canonical
-    order: classes in CLASSES order, blocks by start index. Labels come from the block file names, lens ids from the
-    sidecar parameters (class, index), so a rung whose rows are out of order cannot pass validate_inputs."""
+def load_sealed_rung(set_dir, cfg: dict, opened: dict) -> dict:
+    """Images, labels and lens ids of a sealed rung, in the canonical order: classes in CLASSES order, blocks by start
+    index. Labels come from the block file names, lens ids from the sidecar parameters (class, index).
+
+    `opened` must be what lenser.seal.open_sealed_set returned for THIS folder: the folder's SEAL.json must equal the
+    seal that was verified against the tags, and every file read is hashed again and must match it (code QA
+    2026-11-21, Q1: before, the loader read any folder with no seal or tag check)."""
     from lenser import ladder as L
+    from lenser.hashing import file_sha256
 
     d = Path(set_dir)
+    if not isinstance(opened, dict) or "seal" not in opened or "frozen_models" not in opened:
+        raise ValueError("pass the result of lenser.seal.open_sealed_set(set_dir, repo_root)")
+    seal = json.loads((d / "SEAL.json").read_text())
+    if seal != opened["seal"]:
+        raise ValueError(f"{d}: SEAL.json is not the seal that was opened (wrong folder?)")
+    files = seal["files"]
+
+    def _read(name: str) -> Path:
+        p = d / name
+        if name not in files or file_sha256(p) != files[name]:
+            raise ValueError(f"{d}: {name} is missing from the seal or differs from it")
+        return p
+
     X, labels, lens = [], [], []
     for c, start, stop in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES)):
-        x = np.load(d / f"images_{CLASSES[c]}_{start:06d}.npy", allow_pickle=False)
-        meta = json.loads((d / f"block_{CLASSES[c]}_{start:06d}.json").read_text())["meta"]
+        x = np.load(_read(f"images_{CLASSES[c]}_{start:06d}.npy"), allow_pickle=False)
+        meta = json.loads(_read(f"block_{CLASSES[c]}_{start:06d}.json").read_text())["meta"]
         if len(meta) != len(x) or [m["index"] for m in meta] != list(range(start, stop)):
             raise ValueError(f"{d}: block {CLASSES[c]} {start} is not in canonical order")
         X.append(x)
         labels += [c] * len(x)
         lens += [c * 10**9 + m["index"] for m in meta]
     return {"images": np.concatenate(X), "labels": np.asarray(labels), "lens": np.asarray(lens)}
+
+
+# ------------------------------------------------------------------ information values per row (code QA Q3)
+
+
+def lens_ids(n_per_class: int) -> np.ndarray:
+    """Canonical lens ids of a sealed rung (class c, index i) -> c * 10**9 + i, rows in CLASSES order."""
+    return np.concatenate([c * 10**9 + np.arange(n_per_class) for c in range(len(CLASSES))])
+
+
+def _class_files_identical(seal: dict, seal_r0: dict, cls: str) -> bool:
+    keys = sorted(k for k in seal_r0["files"] if k.startswith(f"images_{cls}_"))
+    return bool(keys) and all(seal["files"].get(k) == seal_r0["files"][k] for k in keys)
+
+
+def information_vectors(info_docs: list[dict], seals: dict, rungs: list[str], measures: list[str],
+                        n_per_class: int, base_seed: int, split_id: int) -> tuple[dict, dict]:
+    """Per-row information values for every (rung, measure), as Rows in the canonical sealed order.
+
+    info_docs: results of scripts/p3_information.py on the sealed lenses (configs/p4_info_sealed_v1_*.yaml); each
+    variant name is a ladder rung, and its config's base_seed and split_id must be the ladder's, so image i of class c
+    in the information run is sealed image i of class c. Values of the first k images of a class fill rows
+    c * n + 0..k-1; images not computed stay NaN (the pre-stated subsets of §4).
+    seals: rung -> SEAL.json content. A class that no information run covers on a rung takes R0's values ONLY if its
+    sealed image files on that rung are byte-identical to R0's (the pre-registration's rule, checked from the seal
+    hashes, not assumed); otherwise its rows stay NaN. no_sub rows are always NaN.
+    Returns (info, report): info[(rung, measure)] = Rows; report lists, per rung and class, where values came from.
+    """
+    from lenser.oracle import SUBSTRUCTURE_CLASSES
+
+    found: dict[tuple[str, str], dict] = {}
+    for doc in info_docs:
+        cfg = doc["provenance"]["config"]
+        if int(cfg["base_seed"]) != int(base_seed) or int(cfg["split_id"]) != int(split_id):
+            raise ValueError(f"information run {cfg.get('name')}: base_seed/split_id differ from the ladder's")
+        if int(cfg["n_per_class"]) > n_per_class:
+            raise ValueError(f"information run {cfg.get('name')}: more images per class than the sealed rung")
+        for rung, v in doc["results"]["variants"].items():
+            for cls, c in v["classes"].items():
+                if (rung, cls) in found:
+                    raise ValueError(f"information values for ({rung}, {cls}) appear in two runs")
+                found[(rung, cls)] = c
+    if "R0" not in rungs or any(("R0", c) not in found for c in SUBSTRUCTURE_CLASSES):
+        raise ValueError("R0 information values for every substructure class are required")
+    ids = lens_ids(n_per_class)
+    info, report = {}, {}
+    for rung in rungs:
+        for cls in SUBSTRUCTURE_CLASSES:
+            if (rung, cls) in found:
+                report[(rung, cls)] = "computed"
+            elif _class_files_identical(seals[rung], seals["R0"], cls):
+                report[(rung, cls)] = "R0 (sealed images byte-identical)"
+            else:
+                report[(rung, cls)] = "missing"
+        for m in measures:
+            vec = np.full(len(ids), np.nan)
+            for cls in SUBSTRUCTURE_CLASSES:
+                src = report[(rung, cls)]
+                if src == "missing":
+                    continue
+                c = found[(rung, cls)] if src == "computed" else found[("R0", cls)]
+                vals = np.array([np.nan if x is None else x for x in c["per_image"][m]], dtype=np.float64)
+                k = CLASSES.index(cls)
+                vec[k * n_per_class: k * n_per_class + len(vals)] = vals
+            info[(rung, m)] = Rows(vec, ids)
+    return info, {f"{r}/{c}": s for (r, c), s in report.items()}
 
 
 # ------------------------------------------------------------------ validation
@@ -205,17 +319,28 @@ def effect_holds(t: dict, res: dict) -> bool:
 
 
 def run_family(family: dict, probs: dict, probs_ts: dict, rung_index: dict, info: dict, n_boot: int | None = None,
-               probs_seeds: dict | None = None, probs_ts_seeds: dict | None = None) -> dict:
+               probs_seeds: dict | None = None, probs_ts_seeds: dict | None = None,
+               allow_fewer_resamples: bool = False) -> dict:
     """All tests, Holm-adjusted over the whole family, plus the robustness rule when per-seed probabilities are given
     (pre-registration §6: a supported model hypothesis is called ROBUST only if its effect has the hypothesised
     direction in at least `robustness.share_of_seeds` of the members; with 5 seeds that is 4 of 5, with 3 seeds 3 of
     3; C2 involves no model and is not subject to it)."""
     from lenser.stats import holm
 
+    registered = int(family["bootstrap_resamples"])
+    B = int(n_boot if n_boot is not None else registered)
+    if B < registered and not allow_fewer_resamples:
+        raise ValueError(f"n_boot={B} is below the registered {registered} (allow_fewer_resamples is for tests only)")
+    rungs = family_rungs(family)
+    missing = sorted(rungs - set(rung_index))
+    if missing:
+        raise ValueError(f"no rung index for {missing}")
+    lens = np.asarray(rung_index[sorted(rungs)[0]]["lens"])
+    probs, probs_ts, info = (_unwrap(probs, lens, "probs"), _unwrap(probs_ts, lens, "probs_ts"),
+                             _unwrap(info, lens, "info"))
+    probs_seeds, probs_ts_seeds = _unwrap(probs_seeds, lens, "probs_seeds"), _unwrap(probs_ts_seeds, lens, "probs_ts_seeds")
     y = validate_inputs(family, probs, probs_ts, rung_index, info)
-    lens = np.asarray(rung_index[sorted(family_rungs(family))[0]]["lens"])
     tests = expand_family(family)
-    B = int(n_boot if n_boot is not None else family["bootstrap_resamples"])
     rows = []
     for t in tests:
         try:
@@ -229,7 +354,7 @@ def run_family(family: dict, probs: dict, probs_ts: dict, rung_index: dict, info
     for t, r, a in zip(tests, rows, adj):
         r["p_holm"] = a
         r["supported"] = bool(a < alpha)
-        if t["model"] is not None and probs_seeds is not None:
+        if t["model"] is not None and probs_seeds:
             seeds = sorted({s for (m, s, _) in probs_seeds if m == t["model"]})
             holds = []
             for s in seeds:
@@ -237,8 +362,8 @@ def run_family(family: dict, probs: dict, probs_ts: dict, rung_index: dict, info
                       if m == t["model"] and ss == s}
                 pts = {(t["model"], rr): (probs_ts_seeds or {})[(t["model"], s, rr)] for (m, ss, rr) in
                        (probs_ts_seeds or {}) if m == t["model"] and ss == s}
-                try:
-                    holds.append(effect_holds(t, run_test(t, ps, pts, y, lens, info, 1)))
+                try:      # point estimates only (n_boot=0): no resample can turn a seed's effect into "no effect" (Q4)
+                    holds.append(effect_holds(t, run_test(t, ps, pts, y, lens, info, 0)))
                 except C.UndefinedStatistic:
                     holds.append(False)
             r["seeds_with_effect"] = int(sum(holds))

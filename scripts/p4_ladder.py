@@ -259,7 +259,8 @@ def _train_hash_sets(f: Path) -> dict:
 def disjoint(cfg: dict, train_hash_files: list[Path], out_root: Path, rungs: list[str]) -> dict:
     """No sealed image equals a training or validation image (content hash). Each sealed folder is verified against
     its SEAL.json first, so the sidecar hashes are the sealed ones. Seed disjointness is guaranteed by the registry;
-    the final training data use Sersic sources only, so no COSMOS galaxy can be shared."""
+    the final training data use Sersic sources only. The DANN target split (fix 4) does use COSMOS galaxies,
+    but only from buckets 0-7, never the sealed bucket 9 (checked in tests/test_fix_data.py)."""
     from lenser import ladder as L
     from lenser.hashing import assert_disjoint
     from lenser.seal import verify_seal

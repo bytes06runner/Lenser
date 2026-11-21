@@ -17,6 +17,8 @@ def _check(probs: np.ndarray, labels: np.ndarray) -> tuple[np.ndarray, np.ndarra
         raise ValueError("probs must be (n, K) and labels (n,)")
     if np.any(labels < 0) or np.any(labels >= probs.shape[1]):
         raise ValueError("labels out of range")
+    if np.any(probs < 0) or not np.all(np.isfinite(probs)):
+        raise ValueError("probabilities must be finite and non-negative")
     if not np.allclose(probs.sum(axis=1), 1.0, atol=1e-4):
         raise ValueError("probability rows must sum to 1")
     return probs, labels

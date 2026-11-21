@@ -107,7 +107,7 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
     for r in LADDER["rungs"]:
         d = repo / "data" / "sealed" / L.set_name(LADDER, r)
         opened = open_sealed_set(d, repo_root=repo)
-        rung_data = E.load_sealed_rung(d, LADDER)                    # canonical order; labels and lens ids from files
+        rung_data = E.load_sealed_rung(d, LADDER, opened)                    # canonical order; labels and lens ids from files
         X, y = rung_data["images"], rung_data["labels"]
         index[r] = {"labels": y, "lens": rung_data["lens"]}
         F = features(X)
@@ -115,8 +115,8 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
             ens = np.mean([C.predict_logistic(dict(np.load(frozen_model_path(f"models/{unit}_seed{s}.npz", opened,
                                                                                repo))), F)
                            for s in member_seeds[unit]], axis=0)
-            probs[(unit, r)] = ens
-            probs_ts[(unit, r)] = softmax(np.log(np.clip(ens, 1e-12, 1)) / temps[unit])
+            probs[(unit, r)] = E.rows_from_rung(ens, rung_data)
+            probs_ts[(unit, r)] = E.rows_from_rung(softmax(np.log(np.clip(ens, 1e-12, 1)) / temps[unit]), rung_data)
         # information limit for cdm and axion rows (no_sub rows stay NaN)
         I.batch_init(L.rung(LADDER, r).settings.to_dict(), 77, 4, I.DEFAULT_NUISANCE, 1e-8, 3)
         for meas in ("snr_oracle", "snr_refit"):
@@ -125,18 +125,34 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
             out = I.batch_one((CLASSES[y[row]], int(rung_data["lens"][row] % 10**9)))
             for meas in ("snr_oracle", "snr_refit"):
                 info[(r, meas)][row] = out[meas]
+        for meas in ("snr_oracle", "snr_refit"):
+            info[(r, meas)] = E.rows_from_rung(info[(r, meas)], rung_data)
 
     # 4. the whole family, Holm-adjusted
     assert all(np.array_equal(index[r]["lens"], index["R0"]["lens"]) for r in index)   # same lenses, same rows
-    res = E.run_family(family, probs, probs_ts, index, info, n_boot=200)
+    res = E.run_family(family, probs, probs_ts, index, info, n_boot=200, allow_fewer_resamples=True)
     json.dumps(res, allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     assert res["n_tests"] == 16 and len(res["tests"]) == 16
     for t in res["tests"]:
         assert 0 < t["p_value"] <= 1 and t["p_holm"] >= t["p_value"] - 1e-12
         assert "undefined" not in t, t                              # every test really ran
     # the three model units are different models
-    assert not np.allclose(probs[(family["model_units"][0], "R0")], probs[(family["model_units"][1], "R0")])
+    assert not np.allclose(probs[(family["model_units"][0], "R0")].values, probs[(family["model_units"][1], "R0")].values)
     assert {t["hypothesis"] for t in res["tests"]} == {"C2", "P-1", "P-2", "P-3", "P-4", "P-5"}
+
+    # code QA Q1: the loader refuses a folder that was not opened, or a file that changed after opening
+    d = repo / "data" / "sealed" / L.set_name(LADDER, "R0")
+    with pytest.raises(ValueError, match="open_sealed_set"):
+        E.load_sealed_rung(d, LADDER, {})
+    opened = open_sealed_set(d, repo_root=repo)
+    other = repo / "data" / "sealed" / L.set_name(LADDER, next(r for r in LADDER["rungs"] if r != "R0"))
+    with pytest.raises(ValueError, match="not the seal that was opened"):
+        E.load_sealed_rung(other, LADDER, opened)
+    victim = sorted(d.glob("images_cdm_*.npy"))[0]
+    raw = victim.read_bytes()
+    victim.write_bytes(raw[:-1] + bytes([raw[-1] ^ 0xFF]))       # flip the last byte
+    with pytest.raises(ValueError, match="differs"):
+        E.load_sealed_rung(d, LADDER, opened)
 
     # 5. tampering after the tags is still refused
     d = repo / "data" / "sealed" / "dry__F3_lens_large"

@@ -247,4 +247,16 @@ def test_logistic_floor_learns_signal_and_stays_at_chance_without_it():
 def test_bootstrap_rejects_bad_settings():
     p, y, _ = _calibrated(50, seed=9)
     with pytest.raises(ValueError):
-        C.gap_positive_test(p, y, 0, 0, 1)
+        C.gap_positive_test(p, y, 0, -1, 1)
+
+
+def test_zero_resamples_gives_the_point_estimate_only():
+    p, y, _ = _calibrated(50, seed=9)
+    r = C.gap_positive_test(p, y, 0, 0, 1)
+    assert r["n_boot"] == 0 and np.isnan(r["p_value"]) and r["estimate"] == pytest.approx(C.confidence_gap(p, y, 0))
+
+
+def test_accuracy_drop_on_an_absent_class_is_undefined():
+    p, y, _ = _calibrated(30, seed=3)
+    with pytest.raises(C.UndefinedStatistic):
+        C.accuracy_drop_test(p, p, np.zeros_like(y), 2)

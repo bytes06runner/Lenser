@@ -12,7 +12,7 @@ family script, WP5).
 
 Contents
 - derive_seed                       resampling seeds from names
-- confidence_gap                    G_c = mean max probability - accuracy, over images of true class c
+- confidence_gap                    G_c = mean max probability - share correct, over images PREDICTED as class c
 - gap_change_test                   P-1 (gap part), P-4: G_c(shift) - G_c(reference) > 0, paired bootstrap
 - gap_change_difference_test        P-2: [G_a(shift) - G_a(ref)] - [G_b(shift) - G_b(ref)] > 0
 - gap_positive_test                 P-5: G_c > 0 on one rung
@@ -62,13 +62,16 @@ def _bootstrap(stat: Callable[[np.ndarray], float], groups: list[np.ndarray], n_
 
     p-value = (1 + #{resamples not showing the effect}) / (B + 1), where a resample whose statistic is undefined
     (NaN) counts as not showing the effect (conservative; QA of WP4). The interval uses the defined resamples."""
-    if n_boot < 1:
-        raise ValueError("n_boot must be at least 1")
+    if n_boot < 0:
+        raise ValueError("n_boot must be at least 0")
     if any(len(g) == 0 for g in groups):
         raise ValueError("every resampling group needs at least one unit")
     rows = (lambda units: units) if members is None else (lambda units: np.concatenate([members[u] for u in units]))
     rng = np.random.default_rng(seed)
     estimate = float(stat(rows(np.concatenate(groups))))
+    if n_boot == 0:     # point estimate only (the per-seed robustness rule); never used for a reported p-value
+        return {"estimate": estimate, "lo": float("nan"), "hi": float("nan"), "p_value": float("nan"),
+                "n_boot": 0, "n_undefined": 0, "seed": int(seed), "level": level}
     values = np.empty(n_boot)
     for b in range(n_boot):
         values[b] = stat(rows(np.concatenate([g[rng.integers(0, len(g), len(g))] for g in groups])))
@@ -166,6 +169,8 @@ def accuracy_drop_test(probs_ref, probs_shift, labels, cls: int) -> dict:
     Under the null b ~ Binomial(b + c, 1/2); p = P(X >= b)."""
     a, s, y = _paired(probs_ref, probs_shift, labels)
     m = y == cls
+    if not m.any():
+        raise UndefinedStatistic(f"no image of true class {cls}")
     ra, rs = a[m].argmax(axis=1) == cls, s[m].argmax(axis=1) == cls
     b, c = int((ra & ~rs).sum()), int((~ra & rs).sum())
     p = 1.0 if b + c == 0 else binomial_upper_tail(b, b + c, 0.5)
