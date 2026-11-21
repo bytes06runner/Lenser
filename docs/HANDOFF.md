@@ -1,42 +1,54 @@
 # HANDOFF
-Updated: 2026-11-18 10:35 IST | Account: B | Phase: P4: all pre-tag work done except the independent re-audit; then Srijeet's explanations and explicit yes for prereg-v1 | Last commit: see `git log -1`
+Updated: 2026-11-21 (Account A) | Phase: P4: every pre-tag item done or in progress; only Srijeet's explanations and explicit yes remain for prereg-v1 | Last commit: see `git log -1`
 
-## Done this session (17-18 Nov; standing permission: Mac at moderate load, Kaggle CPU allowed, no emails)
-- **Fix settings decided and hashed (audit U5/U6 settled):** D-078 (settings of fixes 3-5; research note `docs/research/P4_research_fix_settings.md`), `configs/p4_fix_data_v1.yaml`, per-image observing conditions in the simulator (`draw_conditions`, `with_conditions`), `results/p4/fix_data_hashes_v1.json` (D-079).
-- **Leakage check v2 passed** (`results/p4/disjoint_v2.json`): every sealed set verified; sealed images checked against each training-side set (final train/val + all fix data). `disjoint` now checks sealed vs each set (D-079).
-- **Sealed ladder complete:** all 21 `SEAL.json` + generation results committed (D-066, D-064, D-071, D-073). The last three rungs were split across Kaggle jobs that each fit one session; split rendering is byte-identical to `generate` (test).
-- **Leakage check passed** (`results/p4/disjoint_v1.json`, D-077): every seal verified file by file on Kaggle; no sealed image equals a final training/validation image.
-- **Information-limit configs for the sealed sets** (`configs/p4_info_sealed_v1_{a1,a2,b,c,d,e}.yaml`, D-074), tested against the ladder and §4; run ONLY after `prereg-v1` (C2 and P-3 use them). Projected about 21 h on the Mac at 4 workers.
-- **Final-model training config** (`configs/p4_final_models_v1.yaml`, D-076): §2 recipe; re-rendered data must reproduce the recorded hashes; no test split. GPU estimate (committed) about 22.75 T4 GPU-hours.
-- Full-strength F6 design run (D-070), Kaggle lessons (D-069 zipped resume, D-073 pin stamped packages, D-075 timed-out kernels cannot be attached), `docs/learning/project_primer.md`.
+## Done this session (21 Nov; Srijeet: heavy work on Kaggle CPU, light work on the Mac, GPU from 22 Nov)
+- **Three independent checks, all fixed:** code QA (`docs/audits/QA_2026-11-21_code.md` -> D-082), pre-tag re-audit (`docs/audits/P4_prep_reaudit.md`, "yes after fixes" -> D-084), research pass (`docs/research/P4_pretag_research_2026-11-21.md` -> D-083). A focused re-check of D-080 to D-084 was started (`docs/audits/P4_pretag_recheck_2026-11-21.md`; see In progress).
+- **P-6 added to the confirmatory family (D-083), family now 19 tests** (`configs/prereg_family_v1.yaml`, `results/p4/family_v2.json`): on F3-large the prior-aware S/N predicts the ensemble's errors better than its own confidence. This makes the paper's title question confirmatory. No overlap with the novelty claim found; closest work is an unpublished detector stress test (not citable).
+- **Pre-registration text completed:** yardstick vs literature detection statistics, S/N as a noise-free upper bound, secondary families S1-S5, P-3 row set and missing-value rule, secondary metrics (failure-detection AUROC, smooth ECE).
+- **Evaluation path hardened (D-082):** sealed reads require the opened seal and re-hash every file; every array carries lens ids; `evaluate.information_vectors` builds the per-row information values (R0 reuse only for byte-identical sealed files).
+- **Tag guard (D-084 M2):** the sealed-set information configs refuse to run before `prereg-v1`.
+- **P6 fix settings complete (D-084 L3):** `configs/p6_fixes_v1.yaml` + test.
+- **Final training ready (D-080, D-081):** Kaggle reproduces the training images (render probe on Kaggle CPU, all 600 probed images match); four GPU sessions + one CPU assembly job in `kaggle/jobs/p4_final_v1*` (README there), pinned to the probe's package versions; launchers refuse without the tag.
+- `make test`: 466 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- Nothing running. No uncommitted work.
+1. **Second copy of the sealed sets (D-084 M3):** `scripts/p4_fetch_sealed_copies.sh` downloads the Kaggle-held sets (gen-a, gen-f6a, gen-f6b, gen-f5x kernel outputs; genb-z dataset) into `data/cache/sealed_copies/` (gitignored). It is resumable (re-run the script; finished sources have a `.done` file). When all are down, on a CLEAN tree:
+   `.venv/bin/python scripts/p4_sealed_copies.py configs/p4_ladder_v1.yaml results/p4/sealed_copies_v1.json --sources data/cache/sealed_copies --install`
+   then commit the results file. It must print ALL LOCAL VERIFIED (the four real-galaxy rungs are already local).
+2. **Literature search v6 (D-083):** `configs/p1_lit_search_v6.yaml` is committed; arXiv's API returned HTTP 429 all day. On a CLEAN tree run `.venv/bin/python scripts/lit_search.py configs/p1_lit_search_v6.yaml results/p1/lit_search_v6.json`, then apply the held-back screening amendment (eleven papers + 2004.01188, text in D-083; a copy was kept outside the repo, re-create it from D-083 if lost), switch `scripts/make_bib.py`, `scripts/p1_report.py`, `tests/test_p1_docs.py`, `tests/test_p1_scripts.py`, `Makefile` from v5 to v6, regenerate (`scripts/make_bib.py`, `scripts/p1_report.py`), `make verify-bib-online`, commit.
+3. **Focused re-check** of D-080 to D-084 (`docs/audits/P4_pretag_recheck_2026-11-21.md`): fix any FAIL before the tag.
 
 ## Next 3 steps (concrete commands)
-1. **Independent re-audit** (verification protocol in CLAUDE.md): reviewer gets only the repo path, the P4 goal and the checklist; covers D-064 to D-079, the configs `p4_info_sealed_v1_*`, `p4_final_models_v1`, `p4_fix_data_v1`, the hash files and `disjoint_v1/v2`. Writes `docs/audits/P4_prep_reaudit.md`; update `docs/claims.md`; fix FAILs; re-run.
-2. **Srijeet:** writes the `_to fill_` explanations in `docs/decisions.md`; remove the draft banner of `docs/preregistration.md`; explicit yes -> `git tag prereg-v1` + push the tag. Also approve the GPU estimate (about 22.75 T4 GPU-hours; Kaggle GPU quota resets Saturday).
-3. **After the tag:** Kaggle GPU job folder for the four training sessions (resnet18; resnet18_pt; vit_tiny 0-2; vit_tiny 3-4; resume only from zipped datasets, pin stamped packages), train, `models/FROZEN_MANIFEST.json`, tag `models-frozen-v1`; in parallel the information configs on the Mac (`p3_information.py configs/p4_info_sealed_v1_<x>.yaml results/p4/info_sealed_v1_<x>.json`, about 21 h, `caffeinate -i`, 4 workers).
+1. Finish items 1-3 above (all before the tag).
+2. **Srijeet:** write the `_to fill_` explanations in `docs/decisions.md` (at least the decisions that shape the confirmatory plan: D-052, D-053, D-076, D-078, D-083, D-084), remove the draft banner of `docs/preregistration.md`, give an explicit yes. Then: `git tag prereg-v1 && git push origin prereg-v1`.
+3. **After the tag:**
+   - GPU (rule 9 estimate: about 22.75 T4 GPU-hours, `results/p4/gpu_estimate_v1.json`; needs Srijeet's approval): follow `kaggle/jobs/p4_final_v1/README.md` (same PINNED_COMMIT in all five launchers, bundle WITH the tag: `git bundle create <dir>/lenser.bundle main prereg-v1`, push s1+s2, then s3+s4, then the CPU assembly job), then `models/FROZEN_MANIFEST.json`, tag `models-frozen-v1`.
+   - Information runs on the sealed sets (`configs/p4_info_sealed_v1_{a1,a2,b,c,d,e}.yaml`; guarded by the tag): D-074 found Kaggle CPU about 9 times slower per worker than the Mac for this code (planning estimate, not a committed result), and part c needs the local COSMOS files. Plan: a1, a2, b on Kaggle CPU (one job per config, split by rung if a session would exceed 12 h; first measure seconds per image with a 20-image smoke), c, d, e on the Mac overnight at 4 workers with `caffeinate -i`. Commit each result.
+   - Then write the evaluation script (P5) using `open_sealed_set`, `load_sealed_rung(..., opened)`, `rows_from_rung`, `information_vectors`, `run_family` (no `allow_fewer_resamples`).
 
 ## Open questions for Srijeet
-1. Explicit yes for `prereg-v1` once steps 1-2 are done (never created without it).
-2. GPU approval for the final training (rule 9): about 22.75 T4 GPU-hours, after the tag.
-3. Decisions D-052 to D-077 were taken under the delegation of 2026-11-16 and can be overturned before the tag; each needs Srijeet's own explanation.
-4. Carried: D-019, second-mirror check, rotate the pasted Kaggle token; EMAIL-002 follow-up after 1-2 weeks if no reply.
+1. Explicit yes for `prereg-v1` (never created without it) after your explanations.
+2. GPU approval for the final training (about 22.75 T4 GPU-hours) after the tag.
+3. P-6 and D-083/D-084 were decided under your instruction to take the best decisions; overturn anything before the tag if you disagree.
+4. Carried: D-019, second-mirror check, rotate the Kaggle token pasted in chat; EMAIL-002 follow-up if no reply.
 
 ## Kaggle jobs (name, status, where outputs go)
-- Sealed images live in: kernel outputs `lenser-p4-ladder-v1-gen-a`, `-gen-f6a`, `-gen-f6b`, `-gen-f5x` (attachable), and private zipped datasets `lenser-ladder-cosmos-z` (F4 x2, R4a, R4b) and `lenser-ladder-genb-z` (F5 0.025, 0.05). Never push new versions of those kernels. `-gen-b` (timed out) cannot be attached.
-- `lenser-p4-ladder-v1-disjoint` v2: COMPLETE, committed. Nothing running. GPU quota reserved for the final training.
+- `lenser-p4-render-probe-v1` (CPU): COMPLETE, result committed (`results/p4/render_probe_kaggle_cpu_v1.json`).
+- Sealed images: kernel outputs `lenser-p4-ladder-v1-gen-a`, `-gen-f6a`, `-gen-f6b`, `-gen-f5x`, datasets `lenser-ladder-cosmos-z`, `lenser-ladder-genb-z`. Never push new versions of those kernels. Second copy on the Mac in progress (above).
+- `lenser-p4-final-v1-*`: prepared, NOT pushed (after the tag).
+- Code bundle `srijeetbanerjee/lenser-src`: main at 2902cf6 (refresh before any new job; for training, WITH the tag).
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
-- `docs/audits/P4_prep_audit.md`: blockers F1-F3 fixed (D-063). Settled since: ladder cost (decided D-065), sealing and leakage (D-077), training config (D-076). U5/U6 settled by D-078/D-079 (pending re-audit). Still UNCLEAR: Srijeet's explanations. D-064 to D-079 not yet independently re-audited.
-- `make test`: 447 passed, 1 skipped on a clean tree.
+- `docs/audits/QA_2026-11-21_code.md`: Q1-Q9 fixed (D-082); Q10 accepted.
+- `docs/audits/P4_prep_reaudit.md`: M1-M3 and L3-L8 fixed or in progress (D-084); L1/L2 become checks in the P6 jobs (listed in `configs/p6_fixes_v1.yaml`); L9 (pass `binning="equal_mass"` and the frozen threshold in P5 code) and L10 carried to P5.
+- Focused re-check of D-080 to D-084: running at handoff (see In progress).
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
-- Nothing confirmatory before `prereg-v1`: that includes the sealed-set information runs. Do NOT create the tag without Srijeet's explicit yes.
-- Kaggle: pin every package version a stamp records (astropy 8.0.3 broke a resume, D-073); resume only from zipped datasets; a timed-out kernel's output cannot be attached.
-- Heavy CPU work: Kaggle CPU or the Mac at moderate load (at most 4 of 10 cores, `caffeinate -i`); Kaggle GPU only for training.
+- Nothing confirmatory before `prereg-v1`; the tag only with Srijeet's explicit yes. The information runs on sealed lenses are confirmatory inputs (code now refuses them before the tag).
+- Results scripts refuse a dirty tree: commit before running anything that writes a results file.
+- Kaggle: pin every stamped package version; resume only from zipped datasets; a timed-out kernel cannot be attached; at most 2 GPU sessions at once.
+- Heavy CPU work: Kaggle CPU, or the Mac at most 4 workers with `caffeinate -i` and on power.
 
 ## Resume commands
 ```
@@ -44,4 +56,5 @@ git pull
 git config user.name bytes06runner && git config user.email cybrobasics@gmail.com
 make setup && uv pip install --python .venv/bin/python -e ".[dev,lit,sim,ml,halo]"
 make test
+./scripts/p4_fetch_sealed_copies.sh    # resumable second-copy download (if not finished)
 ```

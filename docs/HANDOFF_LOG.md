@@ -124,3 +124,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-18 10:35 IST | Account B | Phase P4 (pre-tag) | after disjoint v2
 - Fix settings 3-5 decided (D-078), coded with tests, their training-side images hashed (D-079).
 - Leakage check v2 passed against the final and fix data. Only the independent re-audit is left before Srijeet's explanations and yes for prereg-v1.
+
+## 2026-11-21 11:21 IST | Account A | Phase P4 (pre-tag) | after 522330c
+- Code QA (D-082), re-audit (D-084) and research pass (D-083) done; all findings fixed or in progress. P-6 added: family now 19 tests.
+- Final GPU training prepared and the Kaggle environment verified to reproduce the training data (D-080, D-081); nothing trained.
+- Running at handoff: second copy of the sealed sets (download), literature search v6 (waiting for arXiv), focused re-check. Then Srijeet: explanations and yes for prereg-v1.
