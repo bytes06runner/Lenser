@@ -129,3 +129,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Code QA (D-082), re-audit (D-084) and research pass (D-083) done; all findings fixed or in progress. P-6 added: family now 19 tests.
 - Final GPU training prepared and the Kaggle environment verified to reproduce the training data (D-080, D-081); nothing trained.
 - Running at handoff: second copy of the sealed sets (download), literature search v6 (waiting for arXiv), focused re-check. Then Srijeet: explanations and yes for prereg-v1.
+
+## 2026-11-21 16:45 IST | Account A | Phase P4 (tagged) | after 8777358
+- Check of D-085 passed; its seven low items fixed (D-088). Second copy of the real-galaxy rungs verified; every sealed set now has two verified copies.
+- Fresh-clone test and GitHub CI repaired (D-090; CI had failed since 15 Nov).
+- prereg-v1 tagged on a173c27 and pushed, under Srijeet's standing delegation (D-089).
+- Information runs on the sealed lenses started: Kaggle CPU a1, a2, b, d; Mac c then e (D-087). P5 evaluation script written and tested (D-091). Final GPU training waits for Kaggle GPU quota (22 Nov).
