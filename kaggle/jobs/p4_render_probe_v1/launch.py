@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PINNED_COMMIT = "0000000000000000000000000000000000000000"
+PINNED_COMMIT = "86a1af73108f3d132a1baaace0985a2e2ab383f6"
 EXTRAS = "[sim]"
 CLONE_DIR = Path("/tmp/Lenser")
 OUT = Path("/kaggle/working/render_probe_kaggle_cpu_v1.json")
