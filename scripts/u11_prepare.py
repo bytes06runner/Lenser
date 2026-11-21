@@ -92,7 +92,9 @@ def prepare_euclid(cfg: dict, repo: Path, log=print) -> dict:
     with open(repo / files["q1_discovery_engine_lens_catalog.csv"]["path"], newline="") as f:
         cat = [r for r in csv.DictReader(f) if r["subset"] == "discovery_engine" and r["grade"] == "A"]
     with open(repo / files["modeling_lens_mass.csv"]["path"], newline="") as f:
-        theta = {r["id_str"]: float(r["einstein_radius_effective_median_pdf"]) for r in csv.DictReader(f)}
+        # a blank radius is unknown: the lens stays in E1 and is outside the radius-matched subset E1m (D-104)
+        theta = {r["id_str"]: (float(r["einstein_radius_effective_median_pdf"])
+                               if r["einstein_radius_effective_median_pdf"].strip() else None) for r in csv.DictReader(f)}
     n_field = int(cfg["preprocessing"]["euclid_pixels"])
     E1 = {"ids": [], "primary": [], "raw": [], "clip": [], "excluded": {}, "theta_e": {}}
     E0 = {"ids": [], "primary": [], "raw": [], "clip": [], "excluded": {}}

@@ -778,4 +778,5 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 
 ### D-104 | 2026-11-21 | U11 | Which HST cutout to use when a target lies on a sky-cell edge
 - 28 of the 112 SLACS zips hold several ACS F814W cutouts (one per overlapping Hubble Advanced Products sky cell, all complete) and, when there are several, one `hst_combined_skycells` cutout. Rule, fixed before any model was used: the combined cutout if present, otherwise the only cutout, otherwise the first in name order (`lenser.u11.hst_from_zip`, tested). The first preparation run stopped on this case (it refused ambiguity instead of guessing) and wrote nothing.
+- Also fixed before any model was used: a blank Einstein radius in `modeling_lens_mass.csv` is unknown; that lens stays in E1 and is outside the radius-matched subset E1m.
 - **In plain words:** some lenses sit where Hubble's mosaic tiles overlap, so the archive returns several copies of the same patch of sky; we always take the merged copy, by a rule written down before any result exists.
