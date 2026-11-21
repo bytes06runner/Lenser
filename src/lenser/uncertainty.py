@@ -188,6 +188,76 @@ def coverage_at_risk(probs, labels, max_risk: float, confidence=None) -> float:
     return float(cov[ok[-1]]) if len(ok) else 0.0
 
 
+def failure_auroc(probs, labels, confidence=None) -> float:
+    """Failure-detection AUROC (pre-registration §4, D-083): the probability that a randomly chosen CORRECT prediction
+    has a higher confidence than a randomly chosen WRONG one (ties count one half). 0.5 = confidence does not rank the
+    model's own errors at all; 1 = every error is less confident than every success. Unlike AUGRC it does not change
+    when accuracy alone changes. NaN if there are no errors or no successes."""
+    from lenser.confirmatory import auc
+
+    p, y = _check(probs, labels)
+    conf = p.max(axis=1) if confidence is None else np.asarray(confidence, dtype=np.float64)
+    return auc(conf, p.argmax(axis=1) == y)
+
+
+def _reflected_gaussian(t: np.ndarray, f: np.ndarray, sigma: float) -> np.ndarray:
+    """K(t, f) for a Gaussian of width sigma reflected at 0 and 1: the mirror images of f are 2k + f and 2k - f.
+    Rows t, columns f. Each column integrates to 1 over [0, 1]."""
+    d = t[:, None] - f[None, :]
+    s = t[:, None] + f[None, :]
+    k_max = int(np.ceil(6 * sigma / 2)) + 1
+    out = np.zeros_like(d)
+    for k in range(-k_max, k_max + 1):
+        # an image whose distance to every grid point exceeds 10 sigma adds less than 1e-21 of its peak: skipped
+        if 2 * abs(k) - 1 <= 10 * sigma:                      # t - f lies in [-1, 1]; image at 2k
+            out += np.exp(-0.5 * ((d - 2 * k) / sigma) ** 2)
+        if max(0.0, abs(2 * k - 1) - 1) <= 10 * sigma:        # t + f lies in [0, 2]; image at 2k
+            out += np.exp(-0.5 * ((s - 2 * k) / sigma) ** 2)
+    return out / (np.sqrt(2 * np.pi) * sigma)
+
+
+def smooth_ece_at(conf, hit, sigma: float, n_grid: int | None = None, chunk: int = 2000) -> float:
+    """Smooth ECE at a fixed bandwidth (Blasiok and Nakkiran 2023, arXiv:2309.12236): the residuals conf - hit are
+    smoothed with a reflected Gaussian kernel of width sigma on [0, 1]; smECE_sigma = integral of |smoothed residual
+    density| / integral of the smoothed density of conf. Integrals on a uniform grid of n_grid points (default:
+    enough that the grid step is at most sigma / 20)."""
+    f = np.asarray(conf, dtype=np.float64)
+    r = f - np.asarray(hit, dtype=np.float64)
+    if f.ndim != 1 or r.shape != f.shape or not np.all((f >= 0) & (f <= 1)):
+        raise ValueError("conf must be a 1-D array in [0, 1] with one hit per entry")
+    if sigma <= 0:
+        raise ValueError("sigma must be positive")
+    n_grid = n_grid or max(2001, int(np.ceil(20 / sigma)) + 1)
+    t = np.linspace(0.0, 1.0, n_grid)
+    num, dens = np.zeros(n_grid), np.zeros(n_grid)
+    for a in range(0, len(f), chunk):
+        K = _reflected_gaussian(t, f[a:a + chunk], sigma)
+        num += K @ r[a:a + chunk]
+        dens += K.sum(axis=1)
+    return float(np.trapezoid(np.abs(num), t) / np.trapezoid(dens, t))
+
+
+def smooth_ece(probs, labels, tol: float = 1e-5, sigma_min: float = 1e-3) -> dict:
+    """Top-label smooth ECE with the paper's automatic bandwidth: the fixed point sigma* = smECE_{sigma*}, found by
+    bisection on (0, 1] (smECE_sigma decreases as sigma grows, so the fixed point is unique). Returns the value at
+    sigma* and sigma* itself. A fixed point below sigma_min (an almost perfectly calibrated, very large sample) is
+    reported at sigma_min, as in the authors' reference code. Pre-registration §4 (D-083): reported beside the binned
+    top-label ECE."""
+    conf, hit = _top_label(probs, labels)
+    if smooth_ece_at(conf, hit, sigma_min) <= sigma_min:
+        return {"smooth_ece": smooth_ece_at(conf, hit, sigma_min), "sigma": sigma_min}
+    lo, hi = sigma_min, 1.0
+    if smooth_ece_at(conf, hit, hi) >= hi:
+        return {"smooth_ece": smooth_ece_at(conf, hit, hi), "sigma": hi}
+    while hi - lo > tol:
+        mid = 0.5 * (lo + hi)
+        if smooth_ece_at(conf, hit, mid) > mid:
+            lo = mid
+        else:
+            hi = mid
+    return {"smooth_ece": smooth_ece_at(conf, hit, hi), "sigma": hi}
+
+
 # ------------------------------------------------------------------ temperature scaling
 
 

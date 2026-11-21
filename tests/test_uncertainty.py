@@ -206,3 +206,52 @@ def test_noise_floor_shrinks_with_sample_size_and_classwise_floor_is_higher():
 def test_noise_floor_rejects_bad_input():
     with pytest.raises(ValueError):
         U.calibration_noise_floor(np.array([[0.5, 0.6]]), U.ece, 10)
+
+
+# ---------------- secondary metrics named in the pre-registration §4 (D-092)
+
+def test_failure_auroc_ranks_errors_by_confidence():
+    from lenser.uncertainty import failure_auroc
+
+    y = np.array([0, 0, 0, 0])
+    p_good = np.array([[0.9, 0.05, 0.05], [0.8, 0.1, 0.1], [0.2, 0.7, 0.1], [0.3, 0.6, 0.1]])   # errors less confident
+    assert failure_auroc(p_good, y) == 1.0
+    p_bad = np.array([[0.5, 0.25, 0.25], [0.45, 0.3, 0.25], [0.1, 0.9, 0.0], [0.1, 0.0, 0.9]])  # errors MORE confident
+    assert failure_auroc(p_bad, y) == 0.0
+    assert np.isnan(failure_auroc(p_good[:2], y[:2]))                                            # no errors: undefined
+
+
+def test_smooth_ece_matches_the_integral_of_its_definition():
+    """smECE_sigma = int |sum_i K(t, f_i)(f_i - y_i)| dt / int sum_i K(t, f_i) dt with a reflected Gaussian K
+    (Blasiok and Nakkiran 2023), checked against adaptive quadrature."""
+    pytest.importorskip("scipy")
+    from scipy.integrate import quad
+    from scipy.stats import norm
+
+    from lenser.uncertainty import smooth_ece_at
+
+    f = np.array([0.95, 0.99, 0.6, 0.97, 0.88, 0.4, 0.999])
+    y = np.array([1, 1, 0, 0, 1, 1, 0.0])
+    for s in (0.03, 0.14, 0.5):
+        def K(t, fi):
+            return sum(norm.pdf(t, 2 * k + fi, s) + norm.pdf(t, 2 * k - fi, s) for k in range(-4, 5))
+        num = quad(lambda t: abs(sum(K(t, fi) * (fi - yi) for fi, yi in zip(f, y))), 0, 1, limit=500)[0]
+        den = quad(lambda t: sum(K(t, fi) for fi in f), 0, 1, limit=500)[0]
+        assert smooth_ece_at(f, y, s) == pytest.approx(num / den, rel=1e-5)
+
+
+def test_smooth_ece_bandwidth_is_its_fixed_point_and_small_when_calibrated():
+    from lenser.uncertainty import smooth_ece, smooth_ece_at
+
+    rng = np.random.default_rng(0)
+    z = rng.normal(0, 2, (2000, 3))
+    p = np.exp(z) / np.exp(z).sum(1, keepdims=True)
+    y = np.array([rng.choice(3, p=q) for q in p])            # labels drawn from the model itself: calibrated
+    r = smooth_ece(p, y)
+    conf, hit = p.max(1), (p.argmax(1) == y).astype(float)
+    assert r["smooth_ece"] == pytest.approx(r["sigma"], abs=1e-4)
+    assert smooth_ece_at(conf, hit, r["sigma"]) == pytest.approx(r["smooth_ece"])
+    hot = np.exp(z / 0.4) / np.exp(z / 0.4).sum(1, keepdims=True)   # same labels, overconfident model
+    assert r["smooth_ece"] < 0.05 < smooth_ece(hot, y)["smooth_ece"]
+    with pytest.raises(ValueError):
+        smooth_ece_at(np.array([1.2]), np.array([1.0]), 0.1)
