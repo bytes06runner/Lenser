@@ -13,6 +13,8 @@ import pytest
 
 from lenser.sim import deeplense_like as dl
 
+from conftest import sim_extra
+
 halo_needed = pytest.mark.skipif(
     not all(importlib.util.find_spec(m) for m in ("lenstronomy", "astropy", "pyHalo", "colossus", "mcfit")),
     reason="needs the sim and halo extras")
@@ -247,6 +249,7 @@ def test_instrument_rung_renders_the_same_lens_on_the_instrument_grid(sims):
     assert img.shape == (s.num_pix, s.num_pix) and np.all(np.isfinite(img))
 
 
+@sim_extra
 def test_special_variant_keys_are_validated():
     from conftest import load_module
 

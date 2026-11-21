@@ -8,6 +8,8 @@ import pytest
 
 from lenser.sim import sources as S
 
+from conftest import sim_extra
+
 astropy_needed = pytest.mark.skipif(importlib.util.find_spec("astropy") is None, reason="needs astropy")
 
 
@@ -26,6 +28,7 @@ def test_sersic_twin_round_and_elliptical():
     assert t2["e1"] == pytest.approx(1 / 3) and t2["n_sersic"] == 4.0
 
 
+@sim_extra
 def test_prepare_stamp_subtracts_thresholds_crops_normalises():
     rng = np.random.default_rng(0)
     img = rng.normal(5.0, 0.1, (41, 41))
@@ -203,6 +206,7 @@ def test_cosmos_inventory_script_on_fake_sample(tmp_path):
     assert r["manifest"]["n_files"] == 3
 
 
+@sim_extra
 def test_neighbour_galaxy_is_removed():
     img = np.zeros((40, 40))
     img[18:23, 18:23] = 5.0          # central galaxy

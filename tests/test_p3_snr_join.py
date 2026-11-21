@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from conftest import load_module
+from conftest import load_module, sim_extra
 
 J = load_module("scripts/p3_snr_join.py", "p3_snr_join")
 
@@ -22,6 +22,7 @@ def test_class_slices_requires_contiguous_blocks():
         J.class_slices(np.array([0, 1, 0, 1, 2, 2]))
 
 
+@sim_extra
 def test_analyse_finds_confidence_rising_with_signal():
     rng = np.random.default_rng(0)
     n = 300
@@ -55,6 +56,7 @@ def test_load_test_logits_checks_hashes(tmp_path):
         J.load_test_logits(res, tmp_path)
 
 
+@sim_extra
 def test_figure_is_written(tmp_path):
     rows = [{"measure_median": m, "accuracy": 0.5, "mean_confidence": 0.6} for m in (1.0, 2.0, 4.0)]
     table = {c: {"snr_oracle": {"bins": rows}} for c in ("cdm", "axion")}

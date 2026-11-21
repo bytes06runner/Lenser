@@ -12,6 +12,8 @@ import pytest
 
 from lenser import information as I
 
+from conftest import sim_extra
+
 sim_needed = pytest.mark.skipif(not all(importlib.util.find_spec(m) for m in ("lenstronomy", "astropy")),
                                 reason="needs the sim extra")
 
@@ -96,6 +98,7 @@ def test_bad_inputs_are_refused():
         I.prior_aware_snr(s, -var, J, [1.0] * J.shape[1])
 
 
+@sim_extra
 def test_monte_carlo_detectability_equals_the_formula():
     """Nuisance x ~ N(0, Sigma) and unit noise; data = A x + n without the signal, b + A x + n with it. The best
     statistic t = b^T C^-1 d (C = I + A Sigma A^T) separates the two by exactly snr_prior standard deviations,
@@ -120,6 +123,7 @@ def test_monte_carlo_detectability_equals_the_formula():
     assert abs(acc - p) < 5 * np.sqrt(p * (1 - p) / (2 * trials))
 
 
+@sim_extra
 def test_ideal_observer_accuracy():
     assert float(I.ideal_observer_accuracy(0.0)) == pytest.approx(0.5)
     v = I.ideal_observer_accuracy(np.linspace(0, 10, 11))

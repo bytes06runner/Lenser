@@ -58,3 +58,9 @@ def tmp_repo(tmp_path: Path) -> Path:
 @pytest.fixture
 def entry(tmp_repo: Path) -> Path:
     return tmp_repo / "scripts" / "run.py"
+
+
+# Tests that need the optional simulator stack skip cleanly on a base install (`make setup`, CI: `.[dev]`),
+# instead of failing with ModuleNotFoundError (fresh-clone test before the prereg-v1 tag, D-090).
+SIM_MODULES = ("lenstronomy", "astropy", "scipy", "matplotlib")
+sim_extra = pytest.mark.skipif(not all(importlib.util.find_spec(m) for m in SIM_MODULES), reason="needs the sim extra")

@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 import yaml
 
-from conftest import REPO_ROOT, load_module
+from conftest import REPO_ROOT, load_module, sim_extra
 
 halo_needed = pytest.mark.skipif(
     not all(importlib.util.find_spec(m) for m in ("lenstronomy", "astropy", "pyHalo", "colossus", "mcfit")),
@@ -58,6 +58,7 @@ def tiny(tmp_path):
     return p
 
 
+@sim_extra
 def test_real_ladder_config_is_valid_and_registered():
     from lenser import ladder as L
 
@@ -68,6 +69,7 @@ def test_real_ladder_config_is_valid_and_registered():
         assert any(name.startswith(r) for name in cfg["rungs"]) and r in pre
 
 
+@sim_extra
 def test_registration_is_enforced(tiny):
     from lenser import ladder as L
 
@@ -183,6 +185,7 @@ def test_blocks_cover_every_image_once():
     assert sum(stop - start for _, start, stop in b) == 30
 
 
+@sim_extra
 def test_generate_refuses_a_dirty_tree_without_the_flag(tiny, tmp_path, monkeypatch):
     from lenser import ladder as L
     from lenser import provenance
@@ -238,6 +241,7 @@ def test_disjointness_check_against_training_hashes(tiny, tmp_path):
         script.disjoint(cfg, [f, g], out, ["R0"])                           # a leak in the second file
 
 
+@sim_extra
 def test_training_hashes_match_the_training_data_path(tmp_path):
     from lenser.data import generate_sim_split
     from lenser.sim.deeplense_like import PRESETS, SimSettings
@@ -257,6 +261,7 @@ def test_command_line_seal_needs_a_committed_config(tmp_path):
         ["git", "-C", str(REPO_ROOT), "diff", "--quiet", "HEAD", "--", "configs/p4_ladder_v1.yaml"]).returncode else None
 
 
+@sim_extra
 def test_block_subset_job_matches_generate(tiny, tmp_path):
     """D-071: blocks rendered by the split Kaggle job are byte-identical to `generate`'s, and `generate` reuses them."""
     from lenser import ladder as L

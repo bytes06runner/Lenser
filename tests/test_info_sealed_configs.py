@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from conftest import REPO_ROOT, load_module
+from conftest import REPO_ROOT, load_module, sim_extra
 
 CONFIGS = sorted((REPO_ROOT / "configs").glob("p4_info_sealed_v1_*.yaml"))
 LOS_N, LOS_M = 250, 128                    # D-065
@@ -31,12 +31,14 @@ def _cfg(path: Path) -> dict:
     return yaml.safe_load(path.read_text())
 
 
+@sim_extra
 def test_every_rung_exactly_once(ladder):
     seen = [r for p in CONFIGS for r in _cfg(p)["variants"]]
     assert sorted(seen) == sorted(ladder["rungs"])
     assert len(seen) == len(set(seen))
 
 
+@sim_extra
 @pytest.mark.parametrize("path", CONFIGS, ids=lambda p: p.stem)
 def test_config_matches_ladder_and_preregistration(path, ladder, info):
     from lenser import information as I
