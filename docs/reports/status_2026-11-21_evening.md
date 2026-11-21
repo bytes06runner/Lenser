@@ -75,5 +75,5 @@ ViT seeds, the plan already allows a 3-seed ensemble for that architecture (§2)
 ## Downloads that need your OK
 - Euclid Q1 strong-lens cutouts: Zenodo record 10.5281/zenodo.15025832, file `lens.zip`, about 3.1 GB, plus the
   catalogue CSV (about 0.4 MB). ESA's non-commercial terms recorded.
-- Hubble cutouts of the SLACS, BELLS and BELLS GALLERY lenses from MAST (public; small cutouts, of the order of tens
-  before anything is used).
+- Hubble cutouts of the SLACS, BELLS and BELLS GALLERY lenses from MAST (public; small cutouts around each lens;
+  the script records every file size and checksum before anything is used).
