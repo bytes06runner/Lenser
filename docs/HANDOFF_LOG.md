@@ -141,3 +141,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Secondary families S1-S4 coded (D-095); S1 could never pass Holm with the planned resamples: amendment A1 (10,000), tagged prereg-v1-a1 before any model exists.
 - Smooth ECE and failure-detection AUROC added (D-092). CI now also runs the physics tests on Linux; all pass (D-096).
 - Run c committed clean via the frozen run clone (D-093); run e and Kaggle a1, a2, b, d running. GPU training on 22 Nov.
+
+## 2026-11-21 17:40 IST | Account A | Phase P4 (tagged) | after 29ef423
+- Second independent code QA (secondary families, smooth ECE, input checks): no high defect; all items fixed (D-097).
+- Amendment A2 tagged (prereg-v1-a2): direction of S3/S4 recorded; S1 accuracy by exact McNemar as §6 says. Still before any model exists.
