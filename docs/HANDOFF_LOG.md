@@ -145,3 +145,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-21 17:40 IST | Account A | Phase P4 (tagged) | after 29ef423
 - Second independent code QA (secondary families, smooth ECE, input checks): no high defect; all items fixed (D-097).
 - Amendment A2 tagged (prereg-v1-a2): direction of S3/S4 recorded; S1 accuracy by exact McNemar as §6 says. Still before any model exists.
+
+## 2026-11-21 21:25 IST | Account A | Phase P4 (training queued) | after 1b85ee4
+- Srijeet: explanations need not come from him (drafted for all decisions, D-098); real data wanted; downloads approved; GPU quota back.
+- Final GPU training pushed (ResNet sessions, queued). Euclid Q1 and SLACS HST real lens images downloading by scripts with checksums.
+- Amendment A3 tagged: the full real-image protocol fixed before any frozen model sees a real image (D-099); U11 code tested (D-100). Information run b committed.

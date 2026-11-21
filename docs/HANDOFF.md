@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-21 17:40 IST | Account: A | Phase: P4: prereg-v1 and amendments prereg-v1-a1, prereg-v1-a2 tagged; information runs on the sealed lenses running; final GPU training waits for Kaggle GPU (22 Nov) | Last commit: see `git log -1`
+Updated: 2026-11-21 21:25 IST | Account: A | Phase: P4: plan tagged (prereg-v1, -a1, -a2, -a3); final GPU training pushed (queued); real lens images downloading; information runs b, c done | Last commit: see `git log -1`
 
 ## Done this session (21 Nov, afternoon; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
 - **Plan locked: tag `prereg-v1` on `a173c27` (D-089)** after the D-085 check passed and its low items were fixed (D-088); two verified copies of every sealed set (`results/p4/sealed_copies_v1.json`, `_v2.json`); all 21 seals re-verified against the tag.
@@ -9,6 +9,13 @@ Updated: 2026-11-21 17:40 IST | Account: A | Phase: P4: prereg-v1 and amendments
 - **Second code QA (`docs/audits/QA_2026-11-21_D092_D096.md`): no high defect; all medium and low items fixed (D-097).** Amendment A2 (tag `prereg-v1-a2` on `29ef423`): S3 and S4 keep the one-sided direction of the hypotheses they repeat; S1 accuracy uses the exact McNemar test the plan prescribes; configs are checked against their tags at run time.
 - **CI green again (D-090) and now also runs the physics tests on Linux (D-096).** All nine Kaggle launchers pinned to `a173c27` and check that the tag points there.
 - `make test`: 500 passed, 1 skipped (Mac). CI: base jobs and `test-physics` pass.
+
+## Update 21:25 IST (evening session)
+- **GPU training pushed** 20:53 IST: `lenser-p4-final-v1-s1-resnet18` and `-s2-resnet18-pt` (T4), QUEUED on Kaggle at 21:23. When both COMPLETE, push s3 and s4 (ViT) the same way; watch the real GPU-hours used (quota 30 h, plan about 26-27 h incl. re-rendering; if short, the plan's 3-seed cut for the ViT, §2). Then the CPU assembly job, freeze, tag `models-frozen-v1`.
+- **Real data (U11), Srijeet's OK for downloads (chat):** Euclid Q1 lens record downloading (`scripts/u11_fetch_zenodo.py`, background; resumable by re-running the same command: `caffeinate -i .venv/bin/python scripts/u11_fetch_zenodo.py configs/u11_fetch_euclid_q1_v1.yaml results/u11/fetch_euclid_q1_v1.json`), SLACS HST cutouts downloading (`scripts/u11_fetch_hst.py configs/u11_fetch_hst_slacs_v1.yaml results/u11/fetch_hst_slacs_v1.json`, resumable). Commit both results files when done; add data cards (licences: Zenodo CC-BY-4.0 + ESA CC BY-NC 3.0 IGO for Euclid; MAST public with acknowledgement).
+- **Amendment A3 tagged (`prereg-v1-a3`)**: the full U11 protocol (`configs/u11_protocol_v1.yaml`). Code: `src/lenser/u11.py` (D-100). Still to write before inference: Euclid reader (after inventorying `lens.zip`), the sample-preparation script (hashed manifest), the inference script (frozen models, penultimate features).
+- **Explanations:** every decision has a plain-language explanation drafted at Srijeet's request (D-098). Status report for Srijeet: `docs/reports/status_2026-11-21_evening.md`.
+- **Information runs:** b COMPLETE and committed (`results/kaggle/p4_info_sealed_v1_b/v1/`); a1, a2, d running on Kaggle CPU; e on the Mac (frozen clone), 9 of 20 blocks at 21:20.
 
 ## In progress (exact files/functions, what is half-finished)
 1. **Mac run e** (frozen clone, started about 16:55 IST; 20 blocks of 25 images at about 20 minutes each: expected near 23:30 IST):
@@ -40,7 +47,7 @@ Updated: 2026-11-21 17:40 IST | Account: A | Phase: P4: prereg-v1 and amendments
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
-- Never move or re-create `prereg-v1`, `prereg-v1-a1` or `prereg-v1-a2`. `models-frozen-v1` goes on a strictly later commit.
+- Never move or re-create `prereg-v1` or its amendment tags `prereg-v1-a1`, `-a2`, `-a3`. `models-frozen-v1` goes on a strictly later commit.
 - Long runs: from a frozen clone (D-093). A run whose code fingerprint changes is written but marked dirty.
 - Kaggle: at most 2 GPU sessions at once; resume only from zipped datasets; a timed-out kernel cannot be attached.
 - Heavy CPU work: Kaggle CPU, or the Mac at most 4 workers with `caffeinate -i` and on power (run e uses 4 now).
