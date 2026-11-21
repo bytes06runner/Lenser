@@ -1,0 +1,260 @@
+{
+  "provenance": {
+    "config": {
+      "alpha": 0.05,
+      "bootstrap_resamples": 10000,
+      "correction": "holm",
+      "ladder": "configs/p4_ladder_v1.yaml",
+      "model_units": [
+        "resnet18_scratch",
+        "resnet18_pt",
+        "vit_tiny"
+      ],
+      "name": "prereg_family_v1",
+      "robustness": {
+        "share_of_seeds": 0.8
+      },
+      "tests": [
+        {
+          "class": "cdm",
+          "id": "C2",
+          "kind": "share_below",
+          "measure": "snr_refit",
+          "null_share": 0.5,
+          "per_model": false,
+          "rung": "F5_pyhalo_0.025",
+          "threshold": 3.0
+        },
+        {
+          "class": "axion",
+          "id": "P-1",
+          "kind": "shortcut_collapse",
+          "per_model": true,
+          "reference": "R0",
+          "shift": "F3_lens_large"
+        },
+        {
+          "class": "axion",
+          "id": "P-2",
+          "kind": "gap_difference",
+          "per_model": true,
+          "reference": "R0",
+          "shift": "F3_lens_large",
+          "versus": "cdm"
+        },
+        {
+          "better": "snr_refit",
+          "classes": [
+            "cdm",
+            "axion"
+          ],
+          "id": "P-3",
+          "kind": "auc_difference",
+          "per_model": true,
+          "rungs": [
+            "R0",
+            "F2_noise_x2",
+            "F2_noise_x4",
+            "F2_noise_x8",
+            "F3_lens_small",
+            "F3_lens_medium",
+            "F3_lens_large"
+          ],
+          "worse": "snr_oracle"
+        },
+        {
+          "class": "cdm",
+          "id": "P-4",
+          "kind": "gap_change",
+          "per_model": true,
+          "reference": "R0",
+          "shift": "F5_pyhalo_0.025"
+        },
+        {
+          "class": "axion",
+          "id": "P-5",
+          "kind": "gap_positive_temperature_scaled",
+          "per_model": true,
+          "rung": "F3_lens_large"
+        },
+        {
+          "classes": [
+            "cdm",
+            "axion"
+          ],
+          "id": "P-6",
+          "kind": "information_vs_confidence",
+          "measure": "snr_prior",
+          "per_model": true,
+          "rung": "F3_lens_large"
+        }
+      ]
+    },
+    "config_sha256": "f36a5c3851659fd7e8c72e9f8e23cd1747bf6360abfca4d67a7ab9656bae1b3d",
+    "created_utc": "2026-11-21T05:50:07+00:00",
+    "dataset_version": "family definition",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_family.py",
+      "sha256": "59c89c439bcf17b7ef68b39f038381f7f3551e71e76080e512be89ef5e6fe1b5",
+      "tracked": true
+    },
+    "git_commit": "879d46dfb31e69b93b7554a1078e5c1988f181d3",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "alpha": 0.05,
+    "bootstrap_resamples": 10000,
+    "holm_levels": [
+      0.002631578947368421,
+      0.002777777777777778,
+      0.0029411764705882353,
+      0.003125,
+      0.0033333333333333335,
+      0.0035714285714285718,
+      0.0038461538461538464,
+      0.004166666666666667,
+      0.004545454545454546,
+      0.005,
+      0.005555555555555556,
+      0.00625,
+      0.0071428571428571435,
+      0.008333333333333333,
+      0.01,
+      0.0125,
+      0.016666666666666666,
+      0.025,
+      0.05
+    ],
+    "n_tests": 19,
+    "name": "prereg_family_v1",
+    "smallest_bootstrap_p": 9.999000099990002e-05,
+    "tests": [
+      {
+        "id": "C2",
+        "kind": "share_below",
+        "model": null,
+        "test_id": "C2"
+      },
+      {
+        "id": "P-1",
+        "kind": "shortcut_collapse",
+        "model": "resnet18_scratch",
+        "test_id": "P-1:resnet18_scratch"
+      },
+      {
+        "id": "P-1",
+        "kind": "shortcut_collapse",
+        "model": "resnet18_pt",
+        "test_id": "P-1:resnet18_pt"
+      },
+      {
+        "id": "P-1",
+        "kind": "shortcut_collapse",
+        "model": "vit_tiny",
+        "test_id": "P-1:vit_tiny"
+      },
+      {
+        "id": "P-2",
+        "kind": "gap_difference",
+        "model": "resnet18_scratch",
+        "test_id": "P-2:resnet18_scratch"
+      },
+      {
+        "id": "P-2",
+        "kind": "gap_difference",
+        "model": "resnet18_pt",
+        "test_id": "P-2:resnet18_pt"
+      },
+      {
+        "id": "P-2",
+        "kind": "gap_difference",
+        "model": "vit_tiny",
+        "test_id": "P-2:vit_tiny"
+      },
+      {
+        "id": "P-3",
+        "kind": "auc_difference",
+        "model": "resnet18_scratch",
+        "test_id": "P-3:resnet18_scratch"
+      },
+      {
+        "id": "P-3",
+        "kind": "auc_difference",
+        "model": "resnet18_pt",
+        "test_id": "P-3:resnet18_pt"
+      },
+      {
+        "id": "P-3",
+        "kind": "auc_difference",
+        "model": "vit_tiny",
+        "test_id": "P-3:vit_tiny"
+      },
+      {
+        "id": "P-4",
+        "kind": "gap_change",
+        "model": "resnet18_scratch",
+        "test_id": "P-4:resnet18_scratch"
+      },
+      {
+        "id": "P-4",
+        "kind": "gap_change",
+        "model": "resnet18_pt",
+        "test_id": "P-4:resnet18_pt"
+      },
+      {
+        "id": "P-4",
+        "kind": "gap_change",
+        "model": "vit_tiny",
+        "test_id": "P-4:vit_tiny"
+      },
+      {
+        "id": "P-5",
+        "kind": "gap_positive_temperature_scaled",
+        "model": "resnet18_scratch",
+        "test_id": "P-5:resnet18_scratch"
+      },
+      {
+        "id": "P-5",
+        "kind": "gap_positive_temperature_scaled",
+        "model": "resnet18_pt",
+        "test_id": "P-5:resnet18_pt"
+      },
+      {
+        "id": "P-5",
+        "kind": "gap_positive_temperature_scaled",
+        "model": "vit_tiny",
+        "test_id": "P-5:vit_tiny"
+      },
+      {
+        "id": "P-6",
+        "kind": "information_vs_confidence",
+        "model": "resnet18_scratch",
+        "test_id": "P-6:resnet18_scratch"
+      },
+      {
+        "id": "P-6",
+        "kind": "information_vs_confidence",
+        "model": "resnet18_pt",
+        "test_id": "P-6:resnet18_pt"
+      },
+      {
+        "id": "P-6",
+        "kind": "information_vs_confidence",
+        "model": "vit_tiny",
+        "test_id": "P-6:vit_tiny"
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
