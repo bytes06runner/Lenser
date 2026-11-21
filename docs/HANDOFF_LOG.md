@@ -154,3 +154,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-21 21:55 IST | Account A | Phase P4 (training queued) | after 0c55fae
 - Real lens images downloaded, verified and prepared (Euclid Q1, SLACS HST incl. non-lens controls); U11 inference and analysis scripts tested; A4 fixed a syntax error in the tagged A3 file (words unchanged).
 - GPU sessions still queued on Kaggle (no GPU hours used).
+
+## 2026-11-22 02:10 IST | Account A | Phase P4 (training running) | after 72fd99a
+- Information runs a1 (Kaggle) and e (Mac) committed, clean; a2 and d still running.
+- Both ResNet GPU sessions left Kaggle's queue at about 01:44 IST and are training; ViT sessions follow when they finish.

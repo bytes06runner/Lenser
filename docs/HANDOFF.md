@@ -11,10 +11,10 @@ Updated: 2026-11-21 21:25 IST | Account: A | Phase: P4: plan tagged (prereg-v1, 
 - `make test`: 500 passed, 1 skipped (Mac). CI: base jobs and `test-physics` pass.
 
 ## Update 21:55 IST (evening session)
-- **GPU training pushed** 20:53 IST (`lenser-p4-final-v1-s1-resnet18`, `-s2-resnet18-pt`, T4): still QUEUED at 21:52, so no GPU hours used. If still queued, open the kernel in the Kaggle web UI (needs Srijeet's login) to see why. When both COMPLETE, push s3 and s4 (ViT), then the CPU assembly job, freeze, tag `models-frozen-v1`.
+- **GPU training:** `lenser-p4-final-v1-s1-resnet18` and `-s2-resnet18-pt` (T4, pushed 20:53 IST on 21 Nov) waited in Kaggle's GPU queue until about 01:44 IST on 22 Nov (CPU jobs kept running meanwhile, so the wait was GPU supply, not an account limit); RUNNING since, expected to finish around 09:00-09:30 IST. Record the real GPU-hours each used before pushing s3 and s4. When both COMPLETE, push s3 and s4 (ViT), then the CPU assembly job, freeze, tag `models-frozen-v1`.
 - **Real data (U11) is ready for the frozen models:** Euclid Q1 and SLACS HST downloads verified and committed (`results/u11/fetch_*_v1.json`); all samples prepared and hashed (`results/u11/prepared_v1.json`; images in `data/u11/prepared/`, gitignored). Protocol: amendment A3 (`prereg-v1-a3`) with the syntax correction A4 (`prereg-v1-a4`); rules for sky-cell edges and blank radii in D-104. Code: `scripts/u11_prepare.py`, `u11_infer.py`, `u11_analyse.py`, `src/lenser/u11.py` (all tested). After the freeze: `scripts/u11_infer.py configs/u11_protocol_v1.yaml results/u11/prepared_v1.json results/u11/infer_v1.json --device mps`, commit, then `scripts/u11_analyse.py configs/u11_protocol_v1.yaml results/u11/infer_v1.json results/u11/analysis_v1.json`.
 - **Explanations:** every decision has a plain-language explanation drafted at Srijeet's request (D-098). Status report: `docs/reports/status_2026-11-21_evening.md`.
-- **Information runs:** b and c committed; a1, a2, d running on Kaggle CPU; e on the Mac (frozen clone), 11 of 20 blocks at 21:49.
+- **Information runs:** a1, b, c, e committed (clean); a2 and d still running on Kaggle CPU. The Mac is idle.
 
 ## In progress (exact files/functions, what is half-finished)
 1. **Mac run e** (frozen clone, started about 16:55 IST; 20 blocks of 25 images at about 20 minutes each: expected near 23:30 IST):
