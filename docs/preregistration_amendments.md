@@ -42,3 +42,25 @@ each entry says what existed when it was made, so a reader can judge whether it 
   runs "had started"; more precisely, run c was finished and committed and the others were running. Neither
   correction changes A1's content.
 - **What existed when it was made:** the same as for A1 (no trained final model, no prediction on any sealed set).
+
+## A3 | 2026-11-21 | The U11 real-image protocol in full (tag `prereg-v1-a3`)
+
+- **What the plan says (§9; D-068):** an exploratory, label-free report on HST cutouts of known lenses (confidence and
+  abstention distributions only), not part of any family, never called a validation.
+- **Why an amendment:** the protocol below fixes the samples, exclusions, preprocessing and analyses in advance, and
+  goes beyond §9 in three ways: a Euclid sample (D-068 named it, §9 did not), negative controls, and label-free
+  analyses beyond confidence and abstention (symmetry consistency, out-of-distribution scores, disagreement). The
+  research behind it: `docs/research/P5_real_data_options_2026-11-21.md`. Machine form: `configs/u11_protocol_v1.yaml`.
+- **Samples:** SLACS grade A lenses in ACS F814W (primary) and WFC3/IR F160W; SLACS grade X targets (imaged by the
+  same programme, not lenses) as negative controls; Euclid Q1 grade-A lenses (Strong Lensing Discovery Engine,
+  `lens.zip`) with one off-lens patch per lens as a control, and a sub-analysis of those with an Einstein radius near
+  the training value. BELLS and BELLS GALLERY are not included: no scripted source of their coordinates was available
+  today; they can be added only by a later amendment made before the U11 inference.
+- **Key reasoning, in plain words:** no real lens has a true substructure label, so accuracy cannot be measured. But a
+  lens's class cannot change when its image is rotated or flipped; if a model's answer changes, at least one answer
+  is wrong, which gives a lower bound on its errors without labels. If it changes its answer while confident every
+  time, it does not know it is wrong. The same bound is computed on the sealed rungs, where the true error rate is
+  known, so the reader can see how tight the bound is. Non-lens galaxies and empty sky have a known answer: any
+  confident substructure call there is wrong.
+- **What existed when it was made:** the real images were being downloaded (Euclid `lens.zip`, SLACS cutouts); no
+  final model had finished training; no model of this project had seen any real lens image.

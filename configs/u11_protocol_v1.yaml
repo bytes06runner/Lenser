@@ -1,0 +1,47 @@
+# U11 protocol (amendment A3; docs/preregistration_amendments.md; D-099). Exploratory, label-free; not part of any
+# family; no p-values. Fixed before any frozen model sees a real image. Never edit after tag prereg-v1-a3.
+name: u11_protocol_v1
+samples:
+  H1:  {what: SLACS grade A lenses, band: ACS/WFC F814W, source: results/u11/fetch_hst_slacs_v1.json, status: A, member_suffix: _acs_wfc_f814w.fits, role: primary}
+  H0:  {what: SLACS grade X targets (imaged, not lenses), band: ACS/WFC F814W, source: results/u11/fetch_hst_slacs_v1.json, status: X, member_suffix: _acs_wfc_f814w.fits, role: negative control}
+  H1n: {what: SLACS grade A lenses, band: WFC3/IR F160W (0.04 arcsec HAP product, not the coarse one), source: results/u11/fetch_hst_slacs_v1.json, status: A, member_suffix: _wfc3_ir_f160w.fits, role: secondary (band of the F7_hst_f160w rung)}
+  E1:  {what: Euclid Q1 grade A lenses of the discovery_engine subset that are in lens.zip, band: VIS, source: results/u11/fetch_euclid_q1_v1.json, role: secondary}
+  E0:  {what: one off-lens patch per E1 lens (the top-left 76 x 76 VIS pixels of its cutout), band: VIS, role: negative control}
+  E1m: {what: E1 lenses whose Einstein radius in modeling_lens_mass.csv lies in [1.0, 1.6] arcsec, role: sub-analysis (Einstein radius near the training value)}
+exclusions:                      # automatic only; no visual inspection, no other cut
+  - the band's image is missing
+  - any non-finite pixel, or zero weight (HST WHT) / non-positive RMS (Euclid), within 3 arcsec of the cutout centre
+  - Euclid only: the lens-light model file is missing (E1 primary variant)
+preprocessing:
+  centre: catalogue position (HST: SDSS position, the cutout centre; Euclid: the cutout centre)
+  field_arcsec: 7.5              # R0's field: 150 pixels of 0.05 arcsec
+  hst_pixels: 188                # fov_num_pix(150, 0.05, 0.04)
+  euclid_pixels: 76              # fov_num_pix(150, 0.05, 0.1), central crop of the 300 x 300 cutout
+  lens_light:
+    primary: subtracted          # the classifiers never saw lens light
+    hst: >-
+      least-squares fit of one elliptical Sersic profile plus a constant to the SCI image, weights WHT, convolved with a
+      Gaussian PSF of FWHM 0.1 arcsec, with the annulus 0.5-1.5 x the SLACS SIE Einstein radius masked (controls and
+      lenses without a radius: the median radius of the H1 sample); the fitted light is subtracted
+    euclid: subtract the published lens-light model (result/lens_light.fits of each lens in lens.zip)
+    variant: unsubtracted        # reported as a robustness variant
+  resample: lenser.sim.resample.resample_to_grid to 150 x 150 pixels of 0.05 arcsec (as the F7 rungs)
+  normalise:
+    primary: lenser.data.minmax
+    variant: clip to the 0.1 and 99.9 percentiles, then minmax
+analyses:                        # for each model unit (5-seed ensemble) and each member; primary variant first
+  symmetry:
+    views: dihedral_8            # 4 rotations x (identity, flip); the true class cannot change
+    bound: mean over images of (1 - share of views agreeing with the modal predicted class); a lower bound on errors
+    confident_inconsistency: share of images whose views do not all agree although every view's confidence >= the frozen threshold
+    also_on: [R0, F4_cosmos, F7_hst_f160w, F7_euclid_vis, R4a, R4b]   # sealed rungs, where the true error rate is known
+  ood_scores: [max_softmax, energy, mahalanobis]   # Mahalanobis: penultimate features, class means and shared covariance from R0 validation
+  ood_auroc: [real vs R0, real vs F7_hst_f160w (HST), real vs F7_euclid_vis (Euclid), real vs R4a, real vs R4b, lens vs control]
+  abstention: share of images below the frozen R0-validation threshold (coverage 0.8), beside the same share on every rung
+  disagreement: [ensemble mutual information, Cohen kappa between the three ensembles' predicted classes]
+  controls: share of confident (>= frozen threshold) cdm or vortex predictions on H0 and E0 (wrong by construction)
+  context: per-lens outputs for SDSS J0946+1006, described only
+  intervals: lens-level percentile bootstrap, 2000 resamples, 95%
+claims:
+  allowed: descriptive, label-free statements about confidence, abstention, OOD scores, disagreement, the symmetry lower bound and controls
+  not_allowed: accuracy, calibration or ECE on real images; any detection or non-detection of dark matter in a real lens; validation
