@@ -1,0 +1,29 @@
+# Secondary families S1-S4 of the pre-registration (§5 "Secondary families", §4 metrics, §6 statistics), in machine form
+# for scripts/p5_secondary.py (D-094). Every value below is read from the frozen plan text (prereg-v1); the one
+# deviation is amendment A1 (docs/preregistration_amendments.md), marked where it applies. S5 (fixes) is run in P6.
+# Never edit after amendment tag prereg-v1-a1.
+name: p5_secondary_v1
+family: configs/prereg_family_v1.yaml
+alpha: 0.05            # each family Holm-corrected within itself at 0.05
+reference_rung: R0
+
+S1:                    # change from R0 on each of the 20 other rungs, per ensemble; one family per metric; two-sided
+  metrics: [nll, brier, accuracy, augrc, failure_auroc]
+  bootstrap_resamples_preregistered: 2000
+  bootstrap_resamples: 10000          # amendment A1: 2,000 cannot pass Holm's first step for 60 two-sided tests
+  two_sided_p: doubled_smaller_tail   # consistent with the percentile interval (§6)
+
+S2:                    # top-label ECE above its noise floor, every rung, per ensemble (63 tests)
+  ece_bins: 15
+  ece_binning: equal_mass
+  noise_floor_redraws: 2000
+
+S3:                    # 12 tests, one family
+  bootstrap_resamples: 2000
+  p3_better: snr_prior                # P-3 with the prior-aware S/N in place of the refit S/N
+  p6_nonlinearity_measure: prior_nonlinearity_max
+  p6_nonlinearity_cut: 1.0            # excluded when > 1 or undefined
+  p1_shifts: [F3_lens_small, F3_lens_medium]
+
+S4:                    # C2 at two other thresholds on F5-fiducial (2 tests), exact binomial as C2
+  thresholds: [3.1622776601683795, 10.0]   # S/N sqrt(10) and 10

@@ -14,6 +14,7 @@ from pathlib import Path
 
 CONFIG = "configs/p4_info_sealed_v1_a1.yaml"
 PINNED_COMMIT = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"
+EXPECTED_PREREG = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"  # the commit prereg-v1 points at (QA L-5)
 EXTRAS = "[sim,halo]"
 PIP_PINS: list[str] = ["astropy==8.0.3", "scipy==1.16.3", "colossus==1.4.0", "mcfit==0.0.22"]
 CLONE_DIR = Path("/tmp/Lenser")
@@ -38,6 +39,10 @@ def main() -> int:
                          text=True).stdout.strip()
     if tag != "prereg-v1":
         sys.exit("the prereg-v1 tag is not in the bundle: sealed-ladder information runs start only after it")
+    tagged = subprocess.run(["git", "-C", str(CLONE_DIR), "rev-parse", "refs/tags/prereg-v1^{commit}"],
+                            capture_output=True, text=True).stdout.strip()
+    if tagged != EXPECTED_PREREG:
+        sys.exit(f"prereg-v1 points at {tagged}, expected {EXPECTED_PREREG}")
     if subprocess.run(["git", "-C", str(CLONE_DIR), "merge-base", "--is-ancestor", "prereg-v1", "HEAD"]).returncode != 0:
         sys.exit("PINNED_COMMIT does not descend from prereg-v1")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", f"{CLONE_DIR}{EXTRAS}", *PIP_PINS], check=True)

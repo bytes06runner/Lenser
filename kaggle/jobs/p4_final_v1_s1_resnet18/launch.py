@@ -17,6 +17,7 @@ from pathlib import Path
 
 ONLY = "resnet18__s0,resnet18__s1,resnet18__s2,resnet18__s3,resnet18__s4"
 PINNED_COMMIT = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"
+EXPECTED_PREREG = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"  # the commit prereg-v1 points at (QA L-5)
 PIP_PINS: list[str] = ["astropy==8.0.3", "scipy==1.16.3"]  # the versions the Kaggle render probe matched with (D-080)
 EXTRAS = "[sim]"
 CLONE_DIR = Path("/tmp/Lenser")
@@ -40,6 +41,10 @@ def main() -> int:
     tag = subprocess.run(["git", "-C", str(CLONE_DIR), "tag", "--list", "prereg-v1"], capture_output=True, text=True).stdout.strip()
     if tag != "prereg-v1":
         sys.exit("the prereg-v1 tag is not in the bundle: final models are trained only after the pre-registration tag")
+    tagged = subprocess.run(["git", "-C", str(CLONE_DIR), "rev-parse", "refs/tags/prereg-v1^{commit}"],
+                            capture_output=True, text=True).stdout.strip()
+    if tagged != EXPECTED_PREREG:
+        sys.exit(f"prereg-v1 points at {tagged}, expected {EXPECTED_PREREG}")
     if subprocess.run(["git", "-C", str(CLONE_DIR), "merge-base", "--is-ancestor", "prereg-v1", "HEAD"]).returncode != 0:
         sys.exit("PINNED_COMMIT does not descend from prereg-v1")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", f"{CLONE_DIR}{EXTRAS}", *PIP_PINS], check=True)

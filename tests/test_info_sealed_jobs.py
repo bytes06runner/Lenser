@@ -56,3 +56,19 @@ def test_job_restores_chunks_and_calls_the_script(monkeypatch, tmp_path):
     assert cmd[0] == sys.executable and cmd[1].endswith("scripts/p3_information.py")
     assert cmd[2].endswith("configs/p4_info_sealed_v1_b.yaml") and cmd[3].endswith("info_sealed_v1_b.json")
     assert cmd[4:] == ["--checkpoint-dir", str(chunks)]
+
+
+def test_launchers_pin_the_exact_prereg_commit():
+    """QA 2026-11-21 L-5: every post-tag launcher checks that prereg-v1 points at the registered commit."""
+    import subprocess
+
+    tag = subprocess.run(["git", "-C", str(REPO_ROOT), "rev-parse", "-q", "--verify", "refs/tags/prereg-v1^{commit}"],
+                         capture_output=True, text=True).stdout.strip()
+    dirs = sorted((REPO_ROOT / "kaggle/jobs").glob("p4_info_sealed_v1_*")) + sorted((REPO_ROOT / "kaggle/jobs").glob("p4_final_v1_*"))
+    assert len(dirs) == 9
+    for d in dirs:
+        text = (d / "launch.py").read_text()
+        exp = re.search(r'^EXPECTED_PREREG = "([0-9a-f]{40})"', text, flags=re.M).group(1)
+        assert 'rev-parse", "refs/tags/prereg-v1^{commit}"' in text and "tagged != EXPECTED_PREREG" in text, d.name
+        if tag:                    # a shallow CI checkout has no tags
+            assert exp == tag, d.name

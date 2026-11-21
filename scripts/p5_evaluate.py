@@ -57,41 +57,78 @@ def unit_of(model: str) -> str:
     return UNIT_OF_MODEL[model]
 
 
-def load_validation(training_doc: dict, training_dir: Path) -> tuple[dict, np.ndarray]:
-    """(model, seed) -> R0 validation logits, and the common validation labels."""
-    vals, labels = {}, None
-    for c in training_doc["results"]["chunks"]:
-        f = c["files"]["logits"]
-        with np.load(_verified(training_dir / f["path"], f["sha256"])) as z:
-            lv, yv = np.asarray(z["val_logits"], dtype=np.float64), np.asarray(z["val_labels"]).astype(int)
-        if labels is None:
-            labels = yv
-        elif not np.array_equal(labels, yv):
-            raise ValueError(f"{c['model']} seed {c['seed']}: validation labels differ from the other models'")
-        vals[(c["model"], int(c["seed"]))] = lv
-    if labels is None:
-        raise ValueError("the training results list no chunks")
-    return vals, labels
-
-
-def load_predictions(predict_doc: dict, repo: Path, rung_index: dict) -> dict:
-    """(model, seed, rung) -> logits, after checking hash, labels and lens ids against the sealed rung."""
+def _predict_module():
     from importlib.util import module_from_spec, spec_from_file_location
 
     spec = spec_from_file_location("p5_predict_names", Path(__file__).resolve().parent / "p5_predict.py")
     mod = module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def frozen_by_model(manifest_models: dict, model_key=None) -> dict:
+    """(architecture, seed) -> SHA-256 of the frozen weights, from the manifest stored at models-frozen-v1."""
+    key = model_key or (lambda rel: _predict_module().parse_model_file(rel))
+    out = {}
+    for rel, sha in manifest_models.items():
+        k = key(rel)
+        if k in out:
+            raise ValueError(f"two frozen files for {k}")
+        out[k] = sha
+    return out
+
+
+def load_validation(training_doc: dict, training_dir: Path, frozen: dict | None = None) -> tuple[dict, np.ndarray]:
+    """(model, seed) -> R0 validation logits, and the common validation labels. With `frozen`, every chunk's weights
+    hash must be the frozen one and the chunks must be exactly the frozen models (QA 2026-11-21 M-2)."""
+    vals, labels = {}, None
+    for c in training_doc["results"]["chunks"]:
+        key = (c["model"], int(c["seed"]))
+        if key in vals:
+            raise ValueError(f"{key}: two training chunks")
+        if frozen is not None and frozen.get(key) != c["files"]["model"]["sha256"]:
+            raise SystemExit(f"{key}: the training run's weights are not the frozen model")
+        f = c["files"]["logits"]
+        with np.load(_verified(training_dir / f["path"], f["sha256"])) as z:
+            lv, yv = np.asarray(z["val_logits"], dtype=np.float64), np.asarray(z["val_labels"]).astype(int)
+        if lv.ndim != 2 or lv.shape != (len(yv), 3) or not np.all(np.isfinite(lv)):
+            raise ValueError(f"{key}: validation logits must be a finite (n, 3) array with one label per row")
+        if labels is None:
+            labels = yv
+        elif not np.array_equal(labels, yv):
+            raise ValueError(f"{key}: validation labels differ from the other models'")
+        vals[key] = lv
+    if labels is None:
+        raise ValueError("the training results list no chunks")
+    if frozen is not None and set(vals) != set(frozen):
+        raise SystemExit(f"training chunks {sorted(vals)} are not the frozen models {sorted(frozen)}")
+    return vals, labels
+
+
+def load_predictions(predict_doc: dict, repo: Path, rung_index: dict, frozen: dict | None = None,
+                     images_sha: dict | None = None) -> dict:
+    """(model, seed, rung) -> logits, after checking the file hash, the frozen weights it came from, the hash of the
+    image array it was computed on (row order, QA L-1), and its labels and lens ids against the sealed rung."""
+    mod = _predict_module()
     out = {}
     for key, f in predict_doc["results"]["files"].items():
         rung, tag = key.split("/", 1)
         if rung not in rung_index:
             continue
         model, seed = mod.parse_model_file(tag + ".pt")
+        if (model, seed, rung) in out:
+            raise ValueError(f"{key}: listed twice")
+        if frozen is not None and f.get("model_sha256") != frozen.get((model, seed)):
+            raise SystemExit(f"{key}: not computed with the frozen model")
+        if images_sha is not None and f.get("images_sha256") != images_sha[rung]:
+            raise SystemExit(f"{key}: not computed on the sealed images in the canonical order")
         path = Path(f["path"]) if Path(f["path"]).is_absolute() else repo / f["path"]
         with np.load(_verified(path, f["sha256"])) as z:
             logits, labels, lens = np.asarray(z["logits"], np.float64), np.asarray(z["labels"]), np.asarray(z["lens"])
         if not (np.array_equal(labels, rung_index[rung]["labels"]) and np.array_equal(lens, rung_index[rung]["lens"])):
             raise ValueError(f"{key}: rows are not the sealed rung's lenses in the canonical order")
+        if logits.shape != (len(labels), 3) or not np.all(np.isfinite(logits)):
+            raise ValueError(f"{key}: logits must be a finite (n, 3) array")
         out[(model, seed, rung)] = logits
     return out
 
@@ -137,10 +174,81 @@ def needed_measures(family: dict) -> list[str]:
     return sorted({t[k] for t in E.expand_family(family) for k in ("measure", "better", "worse") if k in t})
 
 
-def evaluate(repo: Path, predict_path: Path, training_path: Path, training_dir: Path, info_paths: list[Path],
-             allow_dirty: bool = False, n_boot: int | None = None, log=print, family: dict | None = None,
-             ladder: dict | None = None, final: dict | None = None, allow_fewer_resamples: bool = False) -> dict:
-    """family, ladder and final default to the committed configs; the dry-run test passes its tiny ones."""
+def needed_information(family: dict) -> set[tuple[str, str]]:
+    """(rung, class) pairs whose information values some test uses (QA 2026-11-21 M-1)."""
+    from lenser import evaluate as E
+
+    out = set()
+    for t in E.expand_family(family):
+        if not any(k in t for k in ("measure", "better", "worse")):
+            continue
+        rungs = list(t.get("rungs", [])) + [t["rung"]] if "rung" in t else list(t.get("rungs", []))
+        classes = list(t.get("classes", [])) + ([t["class"]] if "class" in t else [])
+        out |= {(r, c) for r in rungs for c in classes}
+    return out
+
+
+def information_counts(info_docs: list[dict], rungs: list[str], measures: list[str]) -> dict:
+    """Per rung/class/measure: images computed by the information run (the §4 design subset) and how many of them are
+    non-finite (failed), reported apart (QA M-1)."""
+    out = {}
+    for d in info_docs:
+        for r, v in d["results"]["variants"].items():
+            if r not in rungs:
+                continue
+            for c, cc in v["classes"].items():
+                for m in measures:
+                    vals = np.array([np.nan if x is None else x for x in cc["per_image"][m]], dtype=np.float64)
+                    out[f"{r}/{c}/{m}"] = {"computed": int(len(vals)), "non_finite": int((~np.isfinite(vals)).sum())}
+    return out
+
+
+def registered_information_docs(repo: Path, info_docs: list[tuple[Path, dict]], tag: str = "prereg-v1") -> None:
+    """One results file per configs/p4_info_sealed_v1_*.yaml as committed at the tag, run by scripts/p3_information.py
+    with exactly that config (QA M-1)."""
+    import subprocess
+
+    names = subprocess.run(["git", "-C", str(repo), "ls-tree", "--name-only", f"refs/tags/{tag}", "configs/"],
+                           capture_output=True, text=True, check=True).stdout.split()
+    wanted = {}
+    for n in names:
+        if Path(n).name.startswith("p4_info_sealed_v1_") and n.endswith(".yaml"):
+            text = subprocess.run(["git", "-C", str(repo), "show", f"refs/tags/{tag}:{n}"], capture_output=True,
+                                  text=True, check=True).stdout
+            cfg = yaml.safe_load(text)
+            wanted[cfg["name"]] = cfg
+    got = {}
+    for path, d in info_docs:
+        cfg = d["provenance"]["config"]
+        if not str(d["provenance"].get("entry_point", {}).get("path", "")).endswith("scripts/p3_information.py"):
+            raise SystemExit(f"{path}: not written by scripts/p3_information.py")
+        if cfg.get("name") in got:
+            raise SystemExit(f"{path}: a second results file for {cfg.get('name')}")
+        if wanted.get(cfg.get("name")) != cfg:
+            raise SystemExit(f"{path}: its config is not {cfg.get('name')} as committed at {tag}")
+        got[cfg["name"]] = path
+    if set(got) != set(wanted):
+        raise SystemExit(f"information runs missing: {sorted(set(wanted) - set(got))}")
+
+
+def _config_at_tag(repo: Path, rel: str, tag: str = "prereg-v1") -> dict:
+    import subprocess
+
+    return yaml.safe_load(subprocess.run(["git", "-C", str(repo), "show", f"refs/tags/{tag}:{rel}"],
+                                         capture_output=True, text=True, check=True).stdout)
+
+
+def prepare(repo: Path, predict_path: Path, training_path: Path, training_dir: Path, info_paths: list[Path],
+            allow_dirty: bool = False, log=print, family: dict | None = None, ladder: dict | None = None,
+            final: dict | None = None, model_key=None, registered_inputs: bool = True,
+            extra_measures: tuple[str, ...] = (), rungs: list[str] | None = None) -> dict:
+    """Every input checked and assembled (shared by this script and scripts/p5_secondary.py). family, ladder and final
+    default to the committed configs. The dry-run test passes its tiny ones, a `model_key` for its toy file names and
+    registered_inputs=False (its information run and training config are not the registered ones); every real run
+    checks them against the tags. `rungs` defaults to the confirmatory family's; `extra_measures` adds information
+    measures beyond those the family names (e.g. prior_nonlinearity_max for S3)."""
+    import subprocess
+
     from lenser import evaluate as E
     from lenser import ladder as L
     from lenser.hashing import file_sha256
@@ -150,26 +258,36 @@ def evaluate(repo: Path, predict_path: Path, training_path: Path, training_dir: 
     family = family or yaml.safe_load((repo / FAMILY).read_text())
     ladder = ladder or yaml.safe_load((repo / LADDER).read_text())
     final = final or yaml.safe_load((repo / FINAL).read_text())
-    rungs = sorted(E.family_rungs(family))
-    rung_index, seals = {}, {}
+    array_sha256 = _predict_module().array_sha256
+    rungs = sorted(rungs or E.family_rungs(family))
+    rung_index, seals, images_sha, opened = {}, {}, {}, None
     for r in rungs:
         set_dir = repo / "data" / "sealed" / L.set_name(ladder, r)
         opened = open_sealed_set(set_dir, repo_root=repo)
         data = E.load_sealed_rung(set_dir, ladder, opened)
         rung_index[r] = {"labels": np.asarray(data["labels"]).astype(int), "lens": np.asarray(data["lens"])}
+        images_sha[r] = array_sha256(data["images"])
         seals[r] = json.loads((set_dir / "SEAL.json").read_text())
         del data
         log(f"{r}: opened and verified ({len(rung_index[r]['labels'])} rows)")
     if "R0" not in rung_index:
         raise ValueError("the family must include R0 (information values of other rungs may come from R0)")
+    frozen = frozen_by_model(opened["frozen_models"], model_key)
 
     predict_doc, training_doc = read_results(predict_path), read_results(training_path)
     _clean(predict_doc, predict_path, allow_dirty)
     _clean(training_doc, training_path, allow_dirty)
     if training_doc["provenance"]["config"].get("name") != final["name"]:
         raise SystemExit(f"{training_path}: not the final-model run")
-    vals, val_labels = load_validation(training_doc, training_dir)
-    preds = load_predictions(predict_doc, repo, rung_index)
+    if registered_inputs:
+        if training_doc["provenance"]["config"] != _config_at_tag(repo, str(FINAL)):
+            raise SystemExit(f"{training_path}: its config is not {FINAL} as committed at prereg-v1")
+        commit = predict_doc["provenance"]["git_commit"]
+        if subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", "refs/tags/models-frozen-v1",
+                           commit]).returncode != 0:
+            raise SystemExit(f"{predict_path}: computed at {commit[:10]}, which does not descend from models-frozen-v1")
+    vals, val_labels = load_validation(training_doc, training_dir, frozen)
+    preds = load_predictions(predict_doc, repo, rung_index, frozen, images_sha)
     store = build_probabilities(preds, vals, val_labels, rung_index, list(family["model_units"]),
                                 list(final["models"]), [int(s) for s in final["seeds"]])
 
@@ -177,20 +295,43 @@ def evaluate(repo: Path, predict_path: Path, training_path: Path, training_dir: 
     for p in info_paths:
         d = read_results(p)
         _clean(d, p, allow_dirty)
-        info_docs.append(d)
+        info_docs.append((p, d))
+    if registered_inputs:
+        registered_information_docs(repo, info_docs)
     n_per_class = int(ladder["n_per_class"])
     if len(rung_index["R0"]["labels"]) != 3 * n_per_class:
         raise ValueError("R0 does not hold n_per_class images of each class")
-    info, info_report = E.information_vectors(info_docs, seals, rungs, needed_measures(family), n_per_class,
-                                              int(ladder["base_seed"]), int(ladder["split_id"]))
-    res = E.run_family(family, store["probs"], store["probs_ts"], rung_index, info, n_boot=n_boot,
-                       probs_seeds=store["probs_seeds"], probs_ts_seeds=store["probs_ts_seeds"],
+    measures = sorted(set(needed_measures(family)) | set(extra_measures))
+    info, info_report = E.information_vectors([d for _, d in info_docs], seals, rungs, measures, n_per_class,
+                                              int(ladder["base_seed"]), int(ladder["split_id"]),
+                                              ladder_rungs=list(ladder["rungs"]))
+    missing = sorted(f"{r}/{c}" for r, c in needed_information(family) if info_report[f"{r}/{c}"] == "missing")
+    if missing:
+        raise SystemExit(f"information values that a test needs are missing: {missing}")
+    return {"family": family, "ladder": ladder, "store": store, "rung_index": rung_index, "info": info,
+            "rungs": rungs, "meta": {
+                "temperatures": store["temperatures"], "information_sources": info_report,
+                "information_counts": information_counts([d for _, d in info_docs], rungs, measures),
+                "inputs": {"predict": {"path": str(predict_path), "sha256": file_sha256(predict_path)},
+                           "training": {"path": str(training_path), "sha256": file_sha256(training_path)},
+                           "information": [{"path": str(p), "sha256": file_sha256(p)} for p in info_paths]},
+                "rungs": rungs}}
+
+
+def evaluate(repo: Path, predict_path: Path, training_path: Path, training_dir: Path, info_paths: list[Path],
+             allow_dirty: bool = False, n_boot: int | None = None, log=print, family: dict | None = None,
+             ladder: dict | None = None, final: dict | None = None, allow_fewer_resamples: bool = False,
+             model_key=None, registered_inputs: bool = True) -> dict:
+    """The 19 confirmatory tests on the prepared inputs (registered 10,000 resamples unless told otherwise)."""
+    from lenser import evaluate as E
+
+    d = prepare(repo, predict_path, training_path, training_dir, info_paths, allow_dirty=allow_dirty, log=log,
+                family=family, ladder=ladder, final=final, model_key=model_key, registered_inputs=registered_inputs)
+    s = d["store"]
+    res = E.run_family(d["family"], s["probs"], s["probs_ts"], d["rung_index"], d["info"], n_boot=n_boot,
+                       probs_seeds=s["probs_seeds"], probs_ts_seeds=s["probs_ts_seeds"],
                        allow_fewer_resamples=allow_fewer_resamples)
-    return {"confirmatory": res, "temperatures": store["temperatures"], "information_sources": info_report,
-            "inputs": {"predict": {"path": str(predict_path), "sha256": file_sha256(predict_path)},
-                       "training": {"path": str(training_path), "sha256": file_sha256(training_path)},
-                       "information": [{"path": str(p), "sha256": file_sha256(p)} for p in info_paths]},
-            "rungs": rungs}
+    return {"confirmatory": res, **d["meta"]}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -206,14 +347,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repo", default=".")
     ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args(argv)
-    repo = Path(args.repo)
+    repo, out = Path(args.repo), Path(args.out)
+    if out.exists():
+        raise SystemExit(f"{out} exists: results are never overwritten (QA L-7)")
+    family = yaml.safe_load((repo / FAMILY).read_text())
+    # provenance and the code fingerprint are taken BEFORE the run, as in p3_information.py (QA L-7)
+    prov = provenance.collect(seed=0, config=family, dataset_version="sealed ladder p4_ladder_v1 (prereg-v1)",
+                              entry_point=__file__, repo_root=repo)
+    code_at_start = provenance.code_fingerprint(repo)
     training = Path(args.training)
     res = evaluate(repo, Path(args.predict), training, Path(args.training_dir or training.parent),
                    [Path(p) for p in args.info], allow_dirty=args.allow_dirty)
-    family = yaml.safe_load((repo / FAMILY).read_text())
-    prov = provenance.collect(seed=0, config=family, dataset_version="sealed ladder p4_ladder_v1 (prereg-v1)",
-                              entry_point=__file__, repo_root=repo)
-    write_results(args.out, results=res, provenance=prov, allow_dirty=args.allow_dirty)
+    if provenance.code_fingerprint(repo) != code_at_start:
+        prov["git_dirty"] = True
+        print("WARNING: code changed during the run; the result is written but marked dirty")
+    write_results(out, results=res, provenance=prov, allow_dirty=args.allow_dirty or prov["git_dirty"])
     for t in res["confirmatory"]["tests"]:
         print(f"{t['test_id']}: estimate={t.get('estimate')} p_holm={t['p_holm']:.4g} supported={t['supported']}"
               + (f" robust={t['robust']}" if "robust" in t else ""))

@@ -174,7 +174,8 @@ def _class_files_identical(seal: dict, seal_r0: dict, cls: str) -> bool:
 
 
 def information_vectors(info_docs: list[dict], seals: dict, rungs: list[str], measures: list[str],
-                        n_per_class: int, base_seed: int, split_id: int) -> tuple[dict, dict]:
+                        n_per_class: int, base_seed: int, split_id: int,
+                        ladder_rungs: list[str] | None = None) -> tuple[dict, dict]:
     """Per-row information values for every (rung, measure), as Rows in the canonical sealed order.
 
     info_docs: results of scripts/p3_information.py on the sealed lenses (configs/p4_info_sealed_v1_*.yaml); each
@@ -184,6 +185,8 @@ def information_vectors(info_docs: list[dict], seals: dict, rungs: list[str], me
     seals: rung -> SEAL.json content. A class that no information run covers on a rung takes R0's values ONLY if its
     sealed image files on that rung are byte-identical to R0's (the pre-registration's rule, checked from the seal
     hashes, not assumed); otherwise its rows stay NaN. no_sub rows are always NaN.
+    ladder_rungs: every rung name an information run may contain (default: `rungs`). Vectors are built for `rungs`
+    only, so a run that also covers rungs no test uses is accepted (QA 2026-11-21 H-1); seals are needed for `rungs`.
     Returns (info, report): info[(rung, measure)] = Rows; report lists, per rung and class, where values came from.
     """
     from lenser.oracle import SUBSTRUCTURE_CLASSES
@@ -196,7 +199,7 @@ def information_vectors(info_docs: list[dict], seals: dict, rungs: list[str], me
         if int(cfg["n_per_class"]) > n_per_class:
             raise ValueError(f"information run {cfg.get('name')}: more images per class than the sealed rung")
         for rung, v in doc["results"]["variants"].items():
-            if rung not in rungs:
+            if rung not in (ladder_rungs if ladder_rungs is not None else rungs):
                 raise ValueError(f"information run {cfg.get('name')}: variant {rung!r} is not a rung of the ladder")
             for cls, c in v["classes"].items():
                 for meas, vals in c["per_image"].items():
@@ -386,16 +389,22 @@ def run_family(family: dict, probs: dict, probs_ts: dict, rung_index: dict, info
         r["supported"] = bool(a < alpha)
         if t["model"] is not None and probs_seeds:
             seeds = sorted({s for (m, s, _) in probs_seeds if m == t["model"]})
-            holds = []
+            holds, per_seed = [], []
             for s in seeds:
                 ps = {(t["model"], rr): probs_seeds[(t["model"], s, rr)] for (m, ss, rr) in probs_seeds
                       if m == t["model"] and ss == s}
                 pts = {(t["model"], rr): (probs_ts_seeds or {})[(t["model"], s, rr)] for (m, ss, rr) in
                        (probs_ts_seeds or {}) if m == t["model"] and ss == s}
                 try:      # point estimates only (n_boot=0): no resample can turn a seed's effect into "no effect" (Q4)
-                    holds.append(effect_holds(t, run_test(t, ps, pts, y, lens, info, 0)))
-                except C.UndefinedStatistic:
+                    rs = run_test(t, ps, pts, y, lens, info, 0)
+                    holds.append(effect_holds(t, rs))
+                    per_seed.append({"seed": int(s), "estimate": rs.get("estimate"), "effect": holds[-1],
+                                     **({"accuracy_part": rs["accuracy_part"].get("estimate")}
+                                        if "accuracy_part" in rs else {})})
+                except C.UndefinedStatistic as e:
                     holds.append(False)
+                    per_seed.append({"seed": int(s), "estimate": None, "effect": False, "undefined": str(e)})
+            r["per_seed"] = per_seed      # §6: every result for the ensemble AND for each seed (QA 2026-11-21 L-3)
             r["seeds_with_effect"] = int(sum(holds))
             r["n_seeds"] = len(seeds)
             r["robust"] = bool(r["supported"] and len(seeds) > 0 and sum(holds) >= share * len(seeds) - 1e-9)

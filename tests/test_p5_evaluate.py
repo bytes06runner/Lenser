@@ -96,3 +96,113 @@ def test_dirty_inputs_are_refused_unless_allowed():
     with pytest.raises(SystemExit, match="dirty"):
         ev._clean({"provenance": {"git_dirty": True}}, "x.json", allow_dirty=False)
     ev._clean({"provenance": {"git_dirty": True}}, "x.json", allow_dirty=True)
+
+
+# ---------------- QA 2026-11-21 (D087-D091) findings, each with a test (D-094)
+
+def test_h1_real_information_configs_are_accepted_against_the_real_family():
+    """The six registered information configs contain rungs no test uses; they must be accepted (H-1)."""
+    from lenser import evaluate as E
+
+    family = yaml.safe_load((REPO_ROOT / "configs/prereg_family_v1.yaml").read_text())
+    ladder = yaml.safe_load((REPO_ROOT / "configs/p4_ladder_v1.yaml").read_text())
+    n = 2
+    rungs = sorted(E.family_rungs(family))
+    files = {f"images_{c}_000000.npy": f"{c}-{r}" for c in ("no_sub", "cdm", "axion") for r in ("x",)}
+    seals = {r: {"files": {k: v + r for k, v in files.items()}} for r in rungs}
+    docs = []
+    for f in sorted((REPO_ROOT / "configs").glob("p4_info_sealed_v1_*.yaml")):
+        cfg = yaml.safe_load(f.read_text())
+        classes = cfg.get("classes", ["cdm", "axion"])
+        docs.append({"provenance": {"config": dict(cfg, n_per_class=n)},
+                     "results": {"variants": {v: {"classes": {c: {"per_image": {m: [1.0] * n for m in
+                                                                                   ev.needed_measures(family)}}
+                                                              for c in classes}} for v in cfg["variants"]}}})
+    info, report = E.information_vectors(docs, seals, rungs, ev.needed_measures(family), n, ladder["base_seed"],
+                                         ladder["split_id"], ladder_rungs=list(ladder["rungs"]))
+    assert {k[0] for k in info} == set(rungs)
+    missing = sorted(f"{r}/{c}" for r, c in ev.needed_information(family) if report[f"{r}/{c}"] == "missing")
+    assert missing == []
+    with pytest.raises(ValueError, match="not a rung"):
+        E.information_vectors(docs, seals, rungs, ev.needed_measures(family), n, ladder["base_seed"],
+                              ladder["split_id"])
+
+
+def test_h2_non_finite_validation_logits_are_refused(tmp_path):
+    from lenser.uncertainty import fit_temperature
+
+    z = np.zeros((4, 3))
+    for bad in (np.nan, np.inf):
+        zz = z.copy()
+        zz[1, 2] = bad
+        with pytest.raises(ValueError, match="finite"):
+            fit_temperature(zz, np.array([0, 1, 2, 0]))
+        f = tmp_path / "logits" / "vit_tiny__s0.npz"
+        f.parent.mkdir(exist_ok=True)
+        np.savez(f, val_logits=zz, val_labels=np.array([0, 1, 2, 0]))
+        chunk = {"model": "vit_tiny", "seed": 0, "files": {"logits": {"path": "logits/vit_tiny__s0.npz",
+                                                                       "sha256": _sha(f)}}}
+        with pytest.raises(ValueError, match="finite"):
+            ev.load_validation({"results": {"chunks": [chunk]}}, tmp_path)
+
+
+def test_m1_needed_information_covers_every_information_test():
+    family = yaml.safe_load((REPO_ROOT / "configs/prereg_family_v1.yaml").read_text())
+    need = ev.needed_information(family)
+    assert ("F5_pyhalo_0.025", "cdm") in need                                 # C2
+    assert ("F2_noise_x8", "axion") in need and ("R0", "cdm") in need        # P-3
+    assert ("F3_lens_large", "axion") in need                                 # P-6
+    assert not any(c == "no_sub" for _, c in need)
+
+
+def test_m1_information_docs_must_be_the_registered_configs(tmp_repo):
+    from conftest import commit_all, git
+
+    (tmp_repo / "configs").mkdir()
+    for x in ("a", "b"):
+        (tmp_repo / "configs" / f"p4_info_sealed_v1_{x}.yaml").write_text(f"name: p4_info_sealed_v1_{x}\nn_per_class: 2\n")
+    commit_all(tmp_repo, "configs")
+    git(tmp_repo, "tag", "prereg-v1")
+
+    def doc(name, n=2, entry="scripts/p3_information.py"):
+        return {"provenance": {"config": {"name": name, "n_per_class": n}, "entry_point": {"path": entry}}}
+    ok = [(f"{x}.json", doc(f"p4_info_sealed_v1_{x}")) for x in ("a", "b")]
+    ev.registered_information_docs(tmp_repo, ok)
+    with pytest.raises(SystemExit, match="missing"):
+        ev.registered_information_docs(tmp_repo, ok[:1])
+    with pytest.raises(SystemExit, match="as committed"):
+        ev.registered_information_docs(tmp_repo, [ok[0], ("b.json", doc("p4_info_sealed_v1_b", n=1))])
+    with pytest.raises(SystemExit, match="p3_information"):
+        ev.registered_information_docs(tmp_repo, [ok[0], ("b.json", doc("p4_info_sealed_v1_b", entry="x.py"))])
+
+
+def test_m2_inputs_must_come_from_the_frozen_models(tmp_path):
+    idx = {"R0": _index()}
+    f = tmp_path / "R0" / "vit_tiny__s0.npz"
+    f.parent.mkdir()
+    np.savez(f, logits=np.zeros((12, 3)), labels=idx["R0"]["labels"], lens=idx["R0"]["lens"])
+    frozen = ev.frozen_by_model({"models/p4_final_v1/models/vit_tiny__s0.pt": "a" * 64})
+    assert frozen == {("vit_tiny", 0): "a" * 64}
+    entry = {"path": str(f), "sha256": _sha(f), "model_sha256": "a" * 64, "images_sha256": "i" * 64}
+    doc = {"results": {"files": {"R0/vit_tiny__s0": entry}}}
+    assert list(ev.load_predictions(doc, REPO_ROOT, idx, frozen, {"R0": "i" * 64})) == [("vit_tiny", 0, "R0")]
+    with pytest.raises(SystemExit, match="frozen model"):
+        ev.load_predictions(doc, REPO_ROOT, idx, {("vit_tiny", 0): "b" * 64}, {"R0": "i" * 64})
+    with pytest.raises(SystemExit, match="canonical order"):                  # L-1: image array hash differs
+        ev.load_predictions(doc, REPO_ROOT, idx, frozen, {"R0": "j" * 64})
+    lv = tmp_path / "logits" / "vit_tiny__s0.npz"
+    lv.parent.mkdir()
+    np.savez(lv, val_logits=np.zeros((3, 3)), val_labels=np.array([0, 1, 2]))
+    chunk = {"model": "vit_tiny", "seed": 0, "files": {"logits": {"path": "logits/vit_tiny__s0.npz", "sha256": _sha(lv)},
+                                                       "model": {"sha256": "c" * 64}}}
+    with pytest.raises(SystemExit, match="not the frozen model"):
+        ev.load_validation({"results": {"chunks": [chunk]}}, tmp_path, frozen)
+    with pytest.raises(ValueError, match="two training chunks"):             # L-2
+        ev.load_validation({"results": {"chunks": [chunk, chunk]}}, tmp_path)
+
+
+def test_existing_output_is_never_overwritten(tmp_path):
+    out = tmp_path / "x.json"
+    out.write_text("{}")
+    with pytest.raises(SystemExit, match="never overwritten"):
+        ev.main(["--predict", "p", "--training", "t", "--info", "i", "--out", str(out)])

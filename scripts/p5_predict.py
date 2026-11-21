@@ -34,6 +34,16 @@ def parse_model_file(rel: str) -> tuple[str, int]:
     return m.group("model"), int(m.group("seed"))
 
 
+def array_sha256(a) -> str:
+    """SHA-256 of an array's dtype, shape and bytes in C order (the images a model was given, in that row order)."""
+    import hashlib
+
+    a = np.ascontiguousarray(a)
+    h = hashlib.sha256(f"{a.dtype.str}|{a.shape}|".encode())
+    h.update(a.tobytes())
+    return h.hexdigest()
+
+
 def load_frozen(path: Path, device):
     import torch
 
@@ -60,6 +70,7 @@ def run(ladder_path: Path, repo: Path, out_dir: Path, device_name: str = "auto",
         set_dir = repo / "data" / "sealed" / L.set_name(ladder, r)
         opened = open_sealed_set(set_dir, repo_root=repo)
         data = E.load_sealed_rung(set_dir, ladder, opened)
+        images_sha = array_sha256(data["images"])     # lets the evaluation check the row order (QA 2026-11-21 L-1)
         for rel in sorted(opened["frozen_models"]):
             name, seed = parse_model_file(rel)
             model, mean, std, recorded = load_frozen(frozen_model_path(rel, opened, repo), device)
@@ -69,7 +80,8 @@ def run(ladder_path: Path, repo: Path, out_dir: Path, device_name: str = "auto",
             path = out_dir / r / f"{name}__s{seed}.npz"
             path.parent.mkdir(parents=True, exist_ok=True)
             np.savez_compressed(path, logits=logits, labels=data["labels"], lens=data["lens"])
-            files[f"{r}/{name}__s{seed}"] = {"path": path.as_posix(), "sha256": file_sha256(path), "n": int(len(logits))}
+            files[f"{r}/{name}__s{seed}"] = {"path": path.as_posix(), "sha256": file_sha256(path), "n": int(len(logits)),
+                                             "model_sha256": opened["frozen_models"][rel], "images_sha256": images_sha}
         log(f"{r}: {len(opened['frozen_models'])} models, {time.time() - t0:.0f} s so far")
     return {"device": str(device), "files": files, "seconds": time.time() - t0}
 

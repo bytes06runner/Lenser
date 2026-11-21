@@ -277,6 +277,8 @@ def fit_temperature(logits, labels, lo: float = 1e-2, hi: float = 1e2, iters: in
     y = np.asarray(labels).astype(int)
     if z.ndim != 2 or y.shape != (z.shape[0],):
         raise ValueError("logits must be (n, K) and labels (n,)")
+    if not np.all(np.isfinite(z)):      # a NaN would silently drive the bisection to a bound (QA 2026-11-21 H-2)
+        raise ValueError("logits must be finite")
     a, b = np.log(lo), np.log(hi)
     if _nll_slope(z, y, np.exp(a)) >= 0:
         return float(1.0 / lo)

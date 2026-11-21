@@ -163,7 +163,9 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
             lv.parent.mkdir(parents=True, exist_ok=True)
             np.savez(lv, val_logits=raw_logits(m, Fva), val_labels=yva)
             chunks.append({"model": arch[unit], "seed": k,
-                           "files": {"logits": {"path": f"logits/{lv.name}", "sha256": file_sha256(lv)}}})
+                           "files": {"logits": {"path": f"logits/{lv.name}", "sha256": file_sha256(lv)},
+                                     "model": {"path": f"models/{unit}_seed{s}.npz",
+                                               "sha256": manifest[f"models/{unit}_seed{s}.npz"]}}})
             for r in LADDER["rungs"]:
                 d = repo / "data" / "sealed" / L.set_name(LADDER, r)
                 rd = E.load_sealed_rung(d, LADDER, open_sealed_set(d, repo_root=repo))
@@ -171,7 +173,9 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
                 f.parent.mkdir(parents=True, exist_ok=True)
                 np.savez(f, logits=raw_logits(m, features(rd["images"])),
                          labels=rd["labels"], lens=rd["lens"])
-                files[f"{r}/{arch[unit]}__s{k}"] = {"path": str(f), "sha256": file_sha256(f)}
+                files[f"{r}/{arch[unit]}__s{k}"] = {"path": str(f), "sha256": file_sha256(f),
+                                                    "model_sha256": manifest[f"models/{unit}_seed{s}.npz"],
+                                                    "images_sha256": ev._predict_module().array_sha256(rd["images"])}
     write_results(tmp_path / "predict.json", results={"files": files}, provenance=prov({"name": "dry_predict"}),
                   allow_dirty=True)
     write_results(tmp_path / "train" / "results.json", results={"chunks": chunks},
@@ -184,16 +188,22 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
                   provenance=prov({"name": "dry_info", "base_seed": LADDER["base_seed"], "split_id": LADDER["split_id"],
                                    "n_per_class": n}), allow_dirty=True)
     final = {"name": "dry_final", "models": [arch[u] for u in family["model_units"]], "seeds": [0, 1]}
+
+    def dry_key(rel):      # the toy manifest names its files <unit>_seed<s>.npz
+        unit, s = rel.removeprefix("models/").removesuffix(".npz").split("_seed")
+        return arch[unit], member_seeds[unit].index(int(s))
     got = ev.evaluate(repo, tmp_path / "predict.json", tmp_path / "train" / "results.json", tmp_path / "train",
                       [tmp_path / "info.json"], allow_dirty=True, n_boot=200, log=lambda *_: None, family=family,
-                      ladder=LADDER, final=final, allow_fewer_resamples=True)
+                      ladder=LADDER, final=final, allow_fewer_resamples=True, registered_inputs=False,
+                      model_key=dry_key)
     assert all(got["information_sources"][k] == "computed" for k in got["information_sources"])
     for a, b in zip(got["confirmatory"]["tests"], res["tests"]):
         assert a["test_id"] == b["test_id"]
         assert a["estimate"] == pytest.approx(b["estimate"], rel=1e-6, abs=1e-9)
-        assert a["p_value"] == pytest.approx(b["p_value"], abs=0.02)
+        assert a["p_value"] == pytest.approx(b["p_value"], abs=1.5 / (200 + 1))
         if a["model"] is not None:
             assert a["n_seeds"] == 2 and 0 <= a["seeds_with_effect"] <= 2
+            assert [s["seed"] for s in a["per_seed"]] == [0, 1]
     for unit in family["model_units"]:
         assert got["temperatures"][unit]["ensemble"] == pytest.approx(temps[unit], rel=1e-6)
 
