@@ -20,7 +20,7 @@ import numpy as np
 import yaml
 
 from lenser import oracle, provenance
-from lenser.registry import check_config_against_registry, load_registry
+from lenser.registry import check_config_against_registry, load_registry, require_prereg_tag_for_sealed
 from lenser.results_io import write_results
 from lenser.sim.deeplense_like import CLASSES, PRESETS, SimSettings, image_seed
 
@@ -53,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-dirty", action="store_true")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text())
+    require_prereg_tag_for_sealed(cfg, Path(__file__).resolve().parents[1])  # D-085 check L-7
     prov = provenance.collect(seed=int(cfg["base_seed"]), config=cfg,
                               dataset_version=f"lenser.sim:{cfg['preset']}:paired with {cfg['pairs_with']}",
                               entry_point=__file__, packages=(*provenance.DEFAULT_PACKAGES, "astropy"))

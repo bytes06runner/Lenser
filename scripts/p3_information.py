@@ -254,28 +254,8 @@ def cross_check_oracle(variant_out: dict, oracle_path: Path) -> dict:
     return diffs
 
 
-SEALED_PAIRING_PREFIX = "p4_ladder_"   # datasets whose test splits are the sealed shift ladder (pre-registration §3)
-
-
-def require_prereg_tag_for_sealed(cfg: dict, repo_root: Path) -> None:
-    """Information runs on the SEALED ladder lenses (pairs_with a p4_ladder_* test split) re-render those lenses from
-    their seeds and compute confirmatory statistics (C2 on F5, P-3 and P-6 inputs). They may run only after the
-    pre-registration tag exists (rule 2; re-audit 2026-11-21 M2). Other runs (P3/P3b design runs) are unaffected."""
-    import subprocess
-
-    from lenser.registry import load_registry
-
-    sealed_streams = {(int(e["base_seed"]), int(e["split_id"])) for e in load_registry()
-                      if str(e["dataset"]).startswith(SEALED_PAIRING_PREFIX) and e["role"] == "test"}
-    uses_sealed = (str(cfg.get("pairs_with", "")).strip().startswith(SEALED_PAIRING_PREFIX)
-                   or (int(cfg.get("base_seed", -1)), int(cfg.get("split_id", -1))) in sealed_streams)
-    if not uses_sealed:     # keyed on the random streams, not only on the pairing text (re-check 2026-11-21 row 18)
-        return
-    tag = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "-q", "--verify", "refs/tags/prereg-v1"],
-                         capture_output=True, text=True)
-    if tag.returncode != 0:
-        raise SystemExit(f"{cfg.get('name')}: pairs with the sealed set {cfg['pairs_with']}; runs only after the "
-                         "prereg-v1 tag exists (rule 2)")
+# The guard lives in the package so every script that re-renders lenses uses the same one (D-085 check L-7).
+from lenser.registry import SEALED_PAIRING_PREFIX, require_prereg_tag_for_sealed  # noqa: E402,F401
 
 
 def main(argv: list[str] | None = None) -> int:

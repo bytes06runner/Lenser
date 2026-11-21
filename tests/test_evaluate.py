@@ -286,3 +286,27 @@ def test_information_vectors_refuse_wrong_lengths_and_unknown_rungs():
         E.information_vectors([doc([1.0])], seals, ["R0"], ["snr_refit"], n, 1, 2)
     with pytest.raises(ValueError, match="not a rung"):
         E.information_vectors([doc([1.0, 2.0], rung="R9")], seals, ["R0"], ["snr_refit"], n, 1, 2)
+
+
+def test_p6_undefined_per_class_auc_is_written_as_none(tmp_repo, entry):
+    """D-085 check L-5: a class with no errors has an undefined AUC; the results file must still be writable."""
+    from lenser import provenance
+    from lenser.results_io import write_results
+
+    n = 40
+    y = np.repeat(np.arange(3), n)
+    lens = E.lens_ids(n)
+    rng = np.random.default_rng(1)
+    snr = np.where(y > 0, rng.gamma(2.0, 2.0, len(y)), np.nan)
+    pred = y.copy()
+    wrong = (y == 2) & (rng.random(len(y)) < 0.5)                        # cdm always right, axion half wrong
+    pred[wrong] = 0
+    p = np.full((len(y), 3), 0.1)
+    p[np.arange(len(y)), pred] = 0.8
+    t = {"kind": "information_vs_confidence", "rung": "F3_lens_large", "classes": ["cdm", "axion"],
+         "measure": "snr_prior", "test_id": "P-6:u", "model": "u"}
+    r = E.run_test(t, {("u", "F3_lens_large"): p}, {}, y, lens, {("F3_lens_large", "snr_prior"): snr}, 99)
+    assert r["per_class"]["cdm"]["auc_information"] is None and r["per_class"]["cdm"]["auc_confidence"] is None
+    assert isinstance(r["per_class"]["axion"]["auc_information"], float)
+    prov = provenance.collect(seed=0, config={}, dataset_version="t", entry_point=entry, repo_root=tmp_repo)
+    write_results(tmp_repo / "p6.json", results={"P-6": r}, provenance=prov)

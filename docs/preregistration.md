@@ -1,11 +1,9 @@
-# Pre-registration (P4) — DRAFT v2, NOT FROZEN
+# Pre-registration (P4) — v1, FROZEN
 
-> **Status: DRAFT v2, 2026-11-16 (Account B).** The open items of draft v1 (§10) are CLOSED by decision D-052,
-> taken under Srijeet's delegation of 2026-11-16. The tag `prereg-v1` does **not** exist. Nothing binds until the
-> work packages of `docs/P4_build_plan.md` are done, every sealed set's `SEAL.json` is committed, this banner is
-> removed and the tag is created and pushed (rules 2, 3). Creating the tag still needs one explicit yes from
-> Srijeet, because it cannot be undone. Design parameters (severities, sample sizes, counts of resamples) are
-> stated here; every RESULT stays in `docs/generated/` and is only pointed to.
+> **Status: v1, frozen 2026-11-21 (Account A, D-089).** This document, the configs it names and every sealed set's
+> `SEAL.json` are fixed by the git tag `prereg-v1`. Any change after the tag is a dated amendment and is post hoc
+> (§11). Design parameters (severities, sample sizes, counts of resamples) are stated here; every RESULT stays in
+> `docs/generated/` and is only pointed to.
 
 ## 1. Question
 
@@ -94,7 +92,7 @@ hypotheses, pooled power for accuracy differences under Holm).
      individual lens, and is the yardstick for F3. It is linear and Gaussian, hence approximate: with it, every run
      reports `prior_nonlinearity_max` per image (how far the image departs from linear over one population standard
      deviation of each parameter; `lenser.information.prior_linearity`), and the limit is labelled approximate where
-     that departure is large.
+     `prior_nonlinearity_max` > 1 (the same cut as S3, §5).
   Nuisance sets: the 14 parameters of D-038 for Sérsic sources; `IMAGE_SOURCE_NUISANCE` for real galaxies and
   their twins, reported as a MINIMAL set (optimistic limit: the source's internal structure is held fixed).
   **Line of sight (F6, R4b):** measures 1-3 and `snr_prior` hold the image's own line-of-sight haloes fixed (known).
@@ -122,7 +120,7 @@ hypotheses, pooled power for accuracy differences under Holm).
   NOISE-FREE images with the true substructure known exactly (an expected, median-sensitivity value, not a value
   measured from a noisy image). The oracle and refit values are upper bounds for an observer with the stated
   knowledge; the flat-prior linear and prior-aware values are linear-Gaussian approximations (§4 items 2 and 4) and
-  are labelled approximate where `prior_nonlinearity_max` is large.
+  are labelled approximate where `prior_nonlinearity_max` > 1.
 - **Secondary metrics added before the tag (D-083):** failure-detection AUROC of the maximum predicted probability
   (how well confidence ranks a model's own errors, independent of accuracy; AUGRC alone rises whenever accuracy
   falls, `traub2024`); smooth ECE (`basiok2023`) beside the binned ECE. The class-conditional gap is top-label
@@ -197,12 +195,14 @@ support an abstract claim alone; differences are two-sided, 2,000 resamples, sam
   of the 3 ensembles (63 tests).
 - S3, P-3 repeated with the prior-aware S/N in place of the refit S/N (3 tests); P-6 excluding non-linear images,
   i.e. images with `prior_nonlinearity_max` > 1 (the point where the non-linear residual is as large as the linear
-  term itself, the definition's own scale; the share excluded is reported) (3 tests); P-1 at F3-small and F3-medium
+  term itself, the definition's own scale; an image whose value is undefined, e.g. a parameter that leaves the
+  image unchanged, counts as non-linear and is excluded too; the share excluded is reported) (3 tests); P-1 at F3-small and F3-medium
   (6 tests): one family of 12.
 - S4, C2's share below S/N √10 and below S/N 10 on F5-fiducial (2 tests).
 - S5, fixes (P6): for each fix and each rung it applies to, the change in NLL and in ECE relative to its
-  uncorrected baseline (one family per fix). Baselines: fixes 1, 3, 4 and 5 against the uncorrected 5-seed ensemble of
-  the same architecture (fixes 3 and 4 against the ResNet-18-pretrained ensemble, with the same number of seeds);
+  uncorrected baseline (one family per fix). Baselines: fixes 1, 3, 4 and 5 against the uncorrected ensemble of
+  the same architecture and the same seeds: the 5-seed ensemble for fixes 1, 3 and 5 (fix 3 against the
+  ResNet-18-pretrained one), and for fix 4 (3 seeds, `configs/p6_fixes_v1.yaml`) the ResNet-18-pretrained ensemble of seeds 0-2;
   fix 2 (the ensemble itself) against the mean of its members' single-model values.
 Descriptive only (no test): the lensing-blind floor and worst-group tables (§7), per-seed results, the
 ideal-observer ceiling, P-6's statistic on every other R0-grid rung, and a pooled description of correctness and
@@ -273,7 +273,7 @@ terms have passed the scripted checks. Not part of any family; the paper may not
    Srijeet allowed on 2026-11-16, or the Mac, resumable), seal it (`seal` refuses incomplete, mixed, edited or
    dirty sets, and a config that is not committed), check it against the training hashes (`disjoint`, which first
    verifies every seal and writes a results file), commit every `SEAL.json`.
-4. Remove this banner; Srijeet's explicit yes; tag `prereg-v1`; push the tag.
+4. Remove the draft banner; Srijeet's explicit yes (given as a standing delegation, D-089); tag `prereg-v1`; push the tag.
 5. Train the final models (§2) on Kaggle GPU (re-rendered training data must match the digests of step 2), write
    `models/FROZEN_MANIFEST.json`, commit; tag `models-frozen-v1` on a later commit; push.
 6. Only then evaluate: open every rung through `lenser.seal.open_sealed_set`, read it with

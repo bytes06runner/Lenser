@@ -110,3 +110,18 @@ def test_guard_cannot_be_bypassed_by_editing_the_pairing_text(tmp_repo):
     for pw in (" p4_ladder_v1_R0/test", "something_else/test", ""):
         with pytest.raises(SystemExit, match="prereg-v1"):
             mod.require_prereg_tag_for_sealed(dict(a1, pairs_with=pw), tmp_repo)
+
+
+def test_oracle_script_uses_the_same_guard_and_prefix_is_case_insensitive(tmp_repo):
+    """D-085 check L-6, L-7: the oracle S/N script refuses sealed lenses before the tag; an upper-case pairing text or
+    a config without pairs_with gets the guard's own message, not a KeyError."""
+    import pytest
+
+    from conftest import REPO_ROOT
+    from lenser.registry import require_prereg_tag_for_sealed
+
+    assert "require_prereg_tag_for_sealed(cfg" in (REPO_ROOT / "scripts/p3_oracle_snr.py").read_text()
+    for cfg in ({"name": "x", "pairs_with": "P4_LADDER_v1_R0/test"}, {"name": "y", "base_seed": 20261201, "split_id": 4}):
+        with pytest.raises(SystemExit, match="prereg-v1"):
+            require_prereg_tag_for_sealed(cfg, tmp_repo)
+    require_prereg_tag_for_sealed({"name": "z", "base_seed": "not a number"}, tmp_repo)  # design run, other stream

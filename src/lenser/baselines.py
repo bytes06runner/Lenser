@@ -122,6 +122,15 @@ def check_recorded_hashes(hashes: dict[str, list[str]], sc: dict, recorded_path:
 # ------------------------------------------------------------------ one run
 
 
+def _timm_version() -> str | None:
+    """The ViT models come from timm, so its version is part of where a chunk was trained (D-085 check L-4)."""
+    try:
+        from importlib.metadata import version
+        return version("timm")
+    except Exception:
+        return None
+
+
 def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, device, pretrained: bool = True,
             log=print) -> dict:
     import torch
@@ -160,6 +169,7 @@ def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, 
         "model": model_name, "seed": seed, "train_config": tc.to_dict(), "pretrained": uses_pretrained(model_name, pretrained),
         # where THIS chunk was trained: a split run's results file is written by another session (re-check 2026-11-21)
         "trained_on": {"device": str(device), "platform": _platform.platform(), "torch": torch.__version__,
+                       "timm": _timm_version(),
                        **({"gpu": torch.cuda.get_device_name(0)} if getattr(device, "type", "") == "cuda" else {})},
         "n_parameters": n_parameters(model), "init_state_sha256": init_hash, "final_state_sha256": state_sha256(model),
         "best_epoch": hist["best_epoch"], "history": hist["history"], "train_seconds": train_seconds,

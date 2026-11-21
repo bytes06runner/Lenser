@@ -458,3 +458,13 @@ def test_assembly_session_without_all_chunks_reports_failure(monkeypatch, tmp_pa
     rc = common.main(["configs/p4_final_models_v1.yaml"], REPO_ROOT / "kaggle/jobs/p4_final_v1/job.py",
                      ["--out", str(tmp_path), "--only", ""])
     assert rc == 3
+
+
+def test_final_launchers_require_the_pinned_commit_to_descend_from_the_tag():
+    """D-085 check: the descent check is present in every final-training launcher."""
+    from conftest import REPO_ROOT
+
+    for d in sorted((REPO_ROOT / "kaggle/jobs").glob("p4_final_v1_*")):
+        text = (d / "launch.py").read_text()
+        assert '"merge-base", "--is-ancestor", "prereg-v1", "HEAD"' in text, d.name
+        assert 'PINNED_COMMIT does not descend from prereg-v1' in text, d.name

@@ -73,3 +73,32 @@ def load_registry() -> list[dict]:
     return yaml.safe_load(REGISTRY.read_text())["entries"]
 
 
+
+
+SEALED_PAIRING_PREFIX = "p4_ladder_"   # datasets whose test splits are the sealed shift ladder (pre-registration §3)
+
+
+def require_prereg_tag_for_sealed(cfg: dict, repo_root: Path, entries: list[dict] | None = None) -> None:
+    """Refuse a run on the SEALED ladder lenses before the pre-registration tag exists (rule 2).
+
+    A run uses the sealed lenses if its pairing text names a p4_ladder_* split (any case) or if its
+    (base_seed, split_id) is the random stream of a sealed test split in the registry: the stream, not the text,
+    decides which lenses are rendered (re-audit 2026-11-21 M2, re-check row 18). Used by every script that
+    re-renders lenses from seeds (information limits, oracle S/N; D-085 check L-7). Design runs are unaffected."""
+    import subprocess
+
+    entries = load_registry() if entries is None else entries
+    sealed_streams = {(int(e["base_seed"]), int(e["split_id"])) for e in entries
+                      if str(e["dataset"]).lower().startswith(SEALED_PAIRING_PREFIX) and e["role"] == "test"}
+    pairs_with = str(cfg.get("pairs_with", "")).strip()
+    try:
+        stream = (int(cfg.get("base_seed", -1)), int(cfg.get("split_id", -1)))
+    except (TypeError, ValueError):
+        stream = None
+    if not (pairs_with.lower().startswith(SEALED_PAIRING_PREFIX) or stream in sealed_streams):
+        return
+    tag = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "-q", "--verify", "refs/tags/prereg-v1"],
+                         capture_output=True, text=True)
+    if tag.returncode != 0:
+        raise SystemExit(f"{cfg.get('name')}: uses the sealed lenses (pairs_with={pairs_with!r}, stream={stream}); "
+                         "runs only after the prereg-v1 tag exists (rule 2)")

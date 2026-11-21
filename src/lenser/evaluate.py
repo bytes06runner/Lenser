@@ -157,6 +157,12 @@ def load_sealed_rung(set_dir, cfg: dict, opened: dict) -> dict:
 # ------------------------------------------------------------------ information values per row (code QA Q3)
 
 
+def _defined(x: float) -> float | None:
+    """A descriptive value that is undefined (an AUC of a group with no errors or no successes) is written as None:
+    results files refuse NaN (D-085 check L-5)."""
+    return None if not np.isfinite(x) else float(x)
+
+
 def lens_ids(n_per_class: int) -> np.ndarray:
     """Canonical lens ids of a sealed rung (class c, index i) -> c * 10**9 + i, rows in CLASSES order."""
     return np.concatenate([c * 10**9 + np.arange(n_per_class) for c in range(len(CLASSES))])
@@ -306,10 +312,10 @@ def run_test(t: dict, probs: dict, probs_ts: dict, y: np.ndarray, lens: np.ndarr
         r = C.auc_difference_test(v[keep], conf[keep], correct[keep], y[keep], lens[keep], n_boot, seed)
         return {**{k: r[k] for k in ("estimate", "lo", "hi", "p_value", "n_undefined")},
                 "n_rows": int(keep.sum()), "n_missing_information": int((in_cls & ~keep).sum()),
-                "auc_information": C.auc(v[keep], correct[keep]), "auc_confidence": C.auc(conf[keep], correct[keep]),
+                "auc_information": _defined(C.auc(v[keep], correct[keep])), "auc_confidence": _defined(C.auc(conf[keep], correct[keep])),
                 # descriptive, per true class: is a positive result driven by one class only? (re-check 2026-11-21)
-                "per_class": {CLASSES[c]: {"auc_information": C.auc(v[keep & (y == c)], correct[keep & (y == c)]),
-                                           "auc_confidence": C.auc(conf[keep & (y == c)], correct[keep & (y == c)]),
+                "per_class": {CLASSES[c]: {"auc_information": _defined(C.auc(v[keep & (y == c)], correct[keep & (y == c)])),
+                                           "auc_confidence": _defined(C.auc(conf[keep & (y == c)], correct[keep & (y == c)])),
                                            "n": int((keep & (y == c)).sum())} for c in classes}}
     if kind == "auc_difference":
         classes = [class_index(c) for c in t["classes"]]

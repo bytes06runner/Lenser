@@ -671,3 +671,21 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - **Why split:** the information runs are CPU-only (finite-difference derivatives of the simulator, no network training), and Kaggle CPU sessions run in parallel with the Mac. Kaggle's CPU image reproduced the training images exactly (D-080), so values from both places describe the same images; every results file records where and with which versions it was computed.
 - **Order:** none of these may start before the `prereg-v1` tag (the script refuses, D-084/D-085; the launchers refuse too).
 - **Srijeet's explanation:** _to fill_
+
+### D-088 | 2026-11-21 | P4 | Fixes for the check of D-085
+- **Check:** `docs/audits/P4_D085_check_2026-11-21.md` (independent reviewer, commit `95bc47c`): the three FAILs of the re-check (rows 5, 15, 18) are fixed correctly; no high or medium defect; nothing blocks the tag. Seven low items, all fixed before the tag:
+  - **L-1:** S5's baseline for fix 4 is named exactly: the ResNet-18-pretrained ensemble of seeds 0-2 (fix 4 has 3 seeds); fixes 1, 3 and 5 use the 5-seed ensemble of the same architecture and seeds.
+  - **L-2:** §4 labels a prior-aware or flat-prior value approximate where `prior_nonlinearity_max` > 1, the same cut as S3 (was "large").
+  - **L-3:** S3 says an image whose `prior_nonlinearity_max` is undefined counts as non-linear and is excluded (reported in the excluded share).
+  - **L-4:** each training chunk's `trained_on` also records the timm version (the ViT models come from timm).
+  - **L-5:** descriptive AUCs of P-6 (pooled and per class) that are undefined (a class with no errors) are written as `null`, so the results file can be written; tested with `write_results`.
+  - **L-6, L-7:** the tag guard moved into the package (`lenser.registry.require_prereg_tag_for_sealed`); `scripts/p3_oracle_snr.py` now uses it too; the pairing prefix is matched in any case; a config without `pairs_with` or with a non-numeric seed gets the guard's own message. Tested, plus a test that every final-training launcher checks that its pinned commit descends from `prereg-v1`.
+- **Srijeet's explanation:** _to fill_
+
+### D-089 | 2026-11-21 | P4 | Locking the plan: tag `prereg-v1`
+- **What:** the draft banner of `docs/preregistration.md` is removed and the tag `prereg-v1` is created on the commit that removes it, then pushed. The tag is never moved (rule 3).
+- **Srijeet's explicit yes (§10 step 4):** given in chat on 2026-11-21 as a standing delegation: "take all the decisions by yourself. Take the best decisions ... don't wait for my decisions ... continue with the work professionally." Creating the tag is the step that delegation was about (the tag was the open decision at the time).
+- **Why now (the evidence that the plan is complete):** every sealed set's `SEAL.json` is committed (21 of 21); two copies of every sealed set are verified file by file against the seals (`results/p4/sealed_copies_v1.json`, `results/p4/sealed_copies_v2.json`); the training hashes are recorded and the sealed sets are disjoint from them; three independent reviews (`docs/audits/P4_prep_reaudit.md`, `docs/audits/P4_pretag_recheck_2026-11-21.md`, `docs/audits/P4_D085_check_2026-11-21.md`) found no open high or medium defect, and every low item is fixed (D-084, D-085, D-088); the literature is verified online (120 entries); the full test suite and the fresh-clone test pass on the tagged commit. No frozen model exists and no model has seen any sealed set.
+- **What the tag fixes:** the 19-test confirmatory family (`configs/prereg_family_v1.yaml`, Holm at 0.05, B = 10,000), the rungs, sample sizes, metrics, secondary families S1-S5, the fix settings (`configs/p6_fixes_v1.yaml`), the final-model recipe and the order of events (§10). Anything not in them is post hoc (§11).
+- **Next, in order:** final training on Kaggle GPU (five sessions, D-079), information runs on the sealed lenses (D-087), freeze tag `models-frozen-v1` on a later commit, then evaluation (P5).
+- **Srijeet's explanation:** _to fill_
