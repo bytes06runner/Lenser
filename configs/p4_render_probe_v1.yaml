@@ -1,0 +1,13 @@
+# Render-reproduction probe (D-080). Never edit after its committed run.
+# Question: does a given environment (Kaggle's image, or the Mac) re-render the registered final training and
+# validation images with exactly the content hashes recorded before the tag (results/p4/final_data_hashes_v1.json)?
+# The final-model training job refuses to train otherwise (D-076), so this is checked on Kaggle CPU before any GPU
+# session is spent. It renders the FIRST n_per_class images of each class of each split (no new random draws:
+# the same registered seeds as the training data) and compares them image by image with the recorded hashes.
+# Descriptive check of the environment, not a result of the study.
+name: p4_render_probe_v1
+source_config: configs/p4_final_models_v1.yaml
+recorded_hashes: results/p4/final_data_hashes_v1.json
+n_per_class: 100
+splits: [train, val]
+workers: 4

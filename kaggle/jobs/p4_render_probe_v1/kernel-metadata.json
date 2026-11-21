@@ -1,0 +1,15 @@
+{
+  "id": "srijeetbanerjee/lenser-p4-render-probe-v1",
+  "title": "lenser-p4-render-probe-v1",
+  "code_file": "launch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["srijeetbanerjee/lenser-src"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

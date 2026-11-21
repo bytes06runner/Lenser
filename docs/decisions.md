@@ -604,3 +604,9 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - **Change to `p4_ladder.py disjoint`:** it used to require every pair of hash sets to be disjoint, which would wrongly flag that intended overlap between two training-side sets. It now checks the sealed images against EACH training-side set (the question of rule 4); training/validation disjointness is checked where the data are built. Test extended (overlap among training-side sets passes; a sealed image in the second file fails).
 - Leakage check v2 (`kaggle/jobs/p4_ladder_v1_disjoint_v2`, both hash files) runs on Kaggle CPU -> `results/p4/disjoint_v2.json`.
 - **Srijeet's explanation:** _to fill_
+
+### D-080 | 2026-11-21 | P4 | Render-reproduction probe before any GPU session (Account A)
+- **Risk found while preparing the final-training jobs:** the training-image hashes (`results/p4/final_data_hashes_v1.json`) were recorded on the Mac (Python 3.11, the Mac's numpy). The final-training job re-renders the images on Kaggle (Python 3.13, a different numpy) and refuses to train unless every per-split digest matches (D-076). The ladder leakage checks compared recorded hashes only; nothing had yet checked that Kaggle re-renders the same pixels. A mismatch would be found only after a GPU session had started.
+- **Check:** `scripts/p4_render_probe.py` with `configs/p4_render_probe_v1.yaml` renders the first images of each class of the final train and validation splits (same registered seeds; no new draws) and compares them image by image with the recorded hashes. It passes on the Mac (test). Kaggle CPU job `kaggle/jobs/p4_render_probe_v1` runs it in the default Kaggle environment, with no version pins, i.e. the environment the training job would get.
+- **If Kaggle does not reproduce:** pin the differing packages in the training launchers (as D-073 did for astropy) and repeat the probe until it matches; only then spend GPU time.
+- **Srijeet's explanation:** _to fill_
