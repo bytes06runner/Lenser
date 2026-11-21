@@ -1,0 +1,485 @@
+{
+  "provenance": {
+    "config": {
+      "install": true,
+      "ladder": "configs/p4_ladder_v1.yaml",
+      "sources": [
+        "data/cache/sealed_copies"
+      ]
+    },
+    "config_sha256": "1c0ab60525e4f4efd715839dfe8d061ac4ff6fc6e4bfcbf591dbeffd20110b8c",
+    "created_utc": "2026-11-21T10:27:17+00:00",
+    "dataset_version": "committed SEAL.json files",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_sealed_copies.py",
+      "sha256": "4a3c6c37abfc4d0e08b470eaf8c7d1c6e4637b87590c7026415b8a7a1cc42cb6",
+      "tracked": true
+    },
+    "git_commit": "f1f75494c64b40a7eb632af4a98269b247d28835",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "all_local_verified": true,
+    "rungs": {
+      "F1_psf_0.2": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F1_psf_0.2",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F1_psf_0.2",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F1_psf_0.2"
+      },
+      "F1_psf_0.45": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F1_psf_0.45",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F1_psf_0.45",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F1_psf_0.45"
+      },
+      "F1_psf_0.6": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F1_psf_0.6",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F1_psf_0.6",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F1_psf_0.6"
+      },
+      "F2_noise_x2": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F2_noise_x2",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F2_noise_x2",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F2_noise_x2"
+      },
+      "F2_noise_x4": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F2_noise_x4",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F2_noise_x4",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F2_noise_x4"
+      },
+      "F2_noise_x8": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F2_noise_x8",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F2_noise_x8",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F2_noise_x8"
+      },
+      "F3_lens_large": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F3_lens_large",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F3_lens_large",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F3_lens_large"
+      },
+      "F3_lens_medium": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F3_lens_medium",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F3_lens_medium",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F3_lens_medium"
+      },
+      "F3_lens_small": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F3_lens_small",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F3_lens_small",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F3_lens_small"
+      },
+      "F4_cosmos": {
+        "copies_checked": [],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F4_cosmos",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 1,
+        "set": "p4_ladder_v1__F4_cosmos"
+      },
+      "F4_cosmos_twin": {
+        "copies_checked": [],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F4_cosmos_twin",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 1,
+        "set": "p4_ladder_v1__F4_cosmos_twin"
+      },
+      "F5_pyhalo_0.025": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-ladder-genb-z/p4_ladder_v1__F5_pyhalo_0.025",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F5_pyhalo_0.025",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F5_pyhalo_0.025"
+      },
+      "F5_pyhalo_0.05": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-ladder-genb-z/p4_ladder_v1__F5_pyhalo_0.05",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F5_pyhalo_0.05",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F5_pyhalo_0.05"
+      },
+      "F5_pyhalo_0.1": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-f5x/sealed/p4_ladder_v1__F5_pyhalo_0.1",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F5_pyhalo_0.1",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F5_pyhalo_0.1"
+      },
+      "F6_los_0.5": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-f6a/sealed/p4_ladder_v1__F6_los_0.5",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F6_los_0.5",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F6_los_0.5"
+      },
+      "F6_los_1": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-f6b/sealed/p4_ladder_v1__F6_los_1",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F6_los_1",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F6_los_1"
+      },
+      "F7_euclid_vis": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F7_euclid_vis",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F7_euclid_vis",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F7_euclid_vis"
+      },
+      "F7_hst_f160w": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__F7_hst_f160w",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__F7_hst_f160w",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__F7_hst_f160w"
+      },
+      "R0": {
+        "copies_checked": [
+          {
+            "bad_examples": [],
+            "folder": "data/cache/sealed_copies/lenser-p4-ladder-v1-gen-a/sealed/p4_ladder_v1__R0",
+            "n_bad": 0,
+            "n_files": 60,
+            "ok": true,
+            "seal_equal": true
+          }
+        ],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__R0",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 2,
+        "set": "p4_ladder_v1__R0"
+      },
+      "R4a": {
+        "copies_checked": [],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__R4a",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 1,
+        "set": "p4_ladder_v1__R4a"
+      },
+      "R4b": {
+        "copies_checked": [],
+        "local": {
+          "bad_examples": [],
+          "folder": "data/sealed/p4_ladder_v1__R4b",
+          "n_bad": 0,
+          "n_files": 60,
+          "ok": true,
+          "seal_equal": true
+        },
+        "local_complete_and_verified": true,
+        "n_verified_copies_found": 1,
+        "set": "p4_ladder_v1__R4b"
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
