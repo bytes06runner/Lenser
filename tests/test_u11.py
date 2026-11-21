@@ -101,3 +101,28 @@ def test_euclid_reader_places_the_lens_light_model_on_the_full_grid(tmp_path):
         assert np.allclose(a["vis"], vis) and np.all(a["lens_light"][75:225, 75:225] == 1.0)
         assert np.isnan(a["lens_light"][0, 0]) and U.euclid_from_zip(z, "L2")["lens_light"] is None
         assert U.euclid_from_zip(z, "L3") is None
+
+
+def test_inference_views_match_the_protocol_views():
+    from conftest import load_module
+
+    inf = load_module("scripts/u11_infer.py", "u11_infer")
+    X = np.random.default_rng(5).random((3, 6, 6))
+    V = inf.view_stack(X)
+    for i in range(3):
+        assert np.array_equal(V[:, i], U.dihedral_views(X[i]))
+
+
+def test_penultimate_features_are_the_last_linear_layer_input():
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("torchvision")
+    from conftest import load_module
+    from lenser.models import build_model
+
+    inf = load_module("scripts/u11_infer.py", "u11_infer2")
+    torch.manual_seed(0)
+    m = build_model("resnet18", pretrained=False)
+    X = np.random.default_rng(6).random((5, 32, 32)).astype(np.float32)
+    z, f = inf.logits_and_features(m, X, 0.5, 0.25, torch.device("cpu"), batch_size=2)
+    assert z.shape == (5, 3) and f.shape == (5, 512)
+    np.testing.assert_allclose(f @ m.fc.weight.detach().numpy().T + m.fc.bias.detach().numpy(), z, rtol=1e-4, atol=1e-4)
