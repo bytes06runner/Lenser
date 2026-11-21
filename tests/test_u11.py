@@ -182,3 +182,31 @@ def test_analysis_script_end_to_end_on_synthetic_outputs(tmp_repo, entry, tmp_pa
     assert "H1/primary vs H0/primary|vit_tiny" in r["ood_auroc"] and "H1/primary" in r["context"]
     with pytest.raises(SystemExit, match="never overwritten"):
         an.main([str(REPO_ROOT / "configs/u11_protocol_v1.yaml"), str(tmp_path / "infer.json"), str(out)])
+
+
+def test_hst_member_choice_prefers_the_combined_sky_cell_cutout(tmp_path):
+    import io
+    import zipfile
+
+    pytest.importorskip("astropy")
+    from astropy.io import fits
+
+    def fits_bytes(v):
+        b = io.BytesIO()
+        fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(np.full((4, 4), v), name="SCI"),
+                      fits.ImageHDU(np.ones((4, 4)), name="WHT")]).writeto(b)
+        return b.getvalue()
+
+    zp = tmp_path / "t.zip"
+    with zipfile.ZipFile(zp, "w") as z:
+        z.writestr("hst_cutout_skycell-b_acs_wfc_f814w.fits", fits_bytes(2.0))
+        z.writestr("hst_cutout_skycell-a_acs_wfc_f814w.fits", fits_bytes(1.0))
+        z.writestr("hst_combined_skycells-x_acs_wfc_f814w.fits", fits_bytes(3.0))
+        z.writestr("hst_cutout_skycell-a_wfc3_ir_f160w_coarse.fits", fits_bytes(9.0))
+    assert U.hst_from_zip(zp, "_acs_wfc_f814w.fits")[0][0, 0] == 3.0
+    assert U.hst_from_zip(zp, "_wfc3_ir_f160w.fits") is None                 # the coarse product does not match
+    zp2 = tmp_path / "t2.zip"
+    with zipfile.ZipFile(zp2, "w") as z:
+        z.writestr("hst_cutout_skycell-b_acs_wfc_f814w.fits", fits_bytes(2.0))
+        z.writestr("hst_cutout_skycell-a_acs_wfc_f814w.fits", fits_bytes(1.0))
+    assert U.hst_from_zip(zp2, "_acs_wfc_f814w.fits")[0][0, 0] == 1.0       # first in name order

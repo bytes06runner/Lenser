@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import io
 import zipfile
+from pathlib import Path
 
 import numpy as np
 
@@ -24,16 +25,18 @@ FIELD_NUM_PIX, FIELD_SCALE = 150, 0.05      # R0's grid (arcsec per pixel)
 
 def hst_from_zip(path, member_suffix: str) -> tuple[np.ndarray, np.ndarray] | None:
     """(SCI, WHT) of the cutout member ending with `member_suffix`, read from the MAST zip in memory (never
-    extracted). None if the zip has no such member."""
+    extracted). None if the zip has no such member. A target near the edge of HAP sky cells gets one cutout per
+    overlapping sky cell plus a `hst_combined_skycells` cutout; the rule (D-104, fixed before any model was used):
+    the combined cutout if present, else the only one, else the first in name order."""
     from astropy.io import fits
 
     with zipfile.ZipFile(path) as z:
-        names = [n for n in z.namelist() if n.endswith(member_suffix)]
+        names = sorted(n for n in z.namelist() if n.endswith(member_suffix))
         if not names:
             return None
-        if len(names) > 1:
-            raise ValueError(f"{path}: {len(names)} members end with {member_suffix}")
-        with fits.open(io.BytesIO(z.read(names[0])), memmap=False) as h:
+        combined = [n for n in names if Path(n).name.startswith("hst_combined_skycells")]
+        name = combined[0] if combined else names[0]
+        with fits.open(io.BytesIO(z.read(name)), memmap=False) as h:
             return np.asarray(h["SCI"].data, dtype=np.float64), np.asarray(h["WHT"].data, dtype=np.float64)
 
 
