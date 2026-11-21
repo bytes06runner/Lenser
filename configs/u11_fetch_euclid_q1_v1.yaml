@@ -1,0 +1,15 @@
+# U11 (pre-registration §9; D-068; D-098): real Euclid Q1 strong-lens candidates, downloaded once, checksummed.
+# Srijeet's OK for this download: chat, 2026-11-21 ("Yes, download both").
+name: u11_fetch_euclid_q1_v1
+source: zenodo
+record_id: 15025832              # "Euclid Quick Data Release (Q1): The Strong Lensing Discovery Engine", v0.0.3
+expected_version: 0.0.3
+dest: data/raw/euclid_q1_sled    # gitignored; per-file manifest committed under data/manifests/
+files:
+  - q1_discovery_engine_lens_catalog.csv
+  - lens.zip
+  - modeling_lens_mass.csv
+  - modeling_lens_sersic.csv
+  - modeling_lens_mge.csv
+  - modeling_sersic_magnitude.csv
+  - modeling_mge_magnitude.csv
