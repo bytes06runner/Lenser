@@ -216,7 +216,7 @@ def _reflected_gaussian(t: np.ndarray, f: np.ndarray, sigma: float) -> np.ndarra
     return out / (np.sqrt(2 * np.pi) * sigma)
 
 
-def smooth_ece_at(conf, hit, sigma: float, n_grid: int | None = None, chunk: int = 2000) -> float:
+def smooth_ece_at(conf, hit, sigma: float, n_grid: int | None = None, chunk: int | None = None) -> float:
     """Smooth ECE at a fixed bandwidth (Blasiok and Nakkiran 2023, arXiv:2309.12236): the residuals conf - hit are
     smoothed with a reflected Gaussian kernel of width sigma on [0, 1]; smECE_sigma = integral of |smoothed residual
     density| / integral of the smoothed density of conf. Integrals on a uniform grid of n_grid points (default:
@@ -229,6 +229,7 @@ def smooth_ece_at(conf, hit, sigma: float, n_grid: int | None = None, chunk: int
         raise ValueError("sigma must be positive")
     n_grid = n_grid or max(2001, int(np.ceil(20 / sigma)) + 1)
     t = np.linspace(0.0, 1.0, n_grid)
+    chunk = chunk or max(50, int(4_000_000 // n_grid))      # keeps each kernel block near 32 MB (QA L-7)
     num, dens = np.zeros(n_grid), np.zeros(n_grid)
     for a in range(0, len(f), chunk):
         K = _reflected_gaussian(t, f[a:a + chunk], sigma)

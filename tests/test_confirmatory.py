@@ -260,3 +260,23 @@ def test_accuracy_drop_on_an_absent_class_is_undefined():
     p, y, _ = _calibrated(30, seed=3)
     with pytest.raises(C.UndefinedStatistic):
         C.accuracy_drop_test(p, p, np.zeros_like(y), 2)
+
+
+def test_auc_without_the_loop_equals_the_former_loop():
+    """QA 2026-11-21 (D092-D096) M-5: the vectorised tie ranks give exactly the former values."""
+    def auc_loop(s, pos):
+        order = np.argsort(s, kind="mergesort")
+        ranks = np.empty(len(s))
+        ss = s[order]
+        start = np.flatnonzero(np.r_[True, ss[1:] != ss[:-1]])
+        stop = np.r_[start[1:], len(s)]
+        for i, j in zip(start, stop):
+            ranks[order[i:j]] = (i + j - 1) / 2.0 + 1.0
+        n1, n0 = int(pos.sum()), int((~pos).sum())
+        return float((ranks[pos].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+
+    rng = np.random.default_rng(4)
+    for n, levels in ((50, 3), (500, 20), (2000, 10**6)):
+        s = rng.integers(0, levels, n).astype(float)
+        pos = rng.random(n) < 0.3
+        assert C.auc(s, pos) == auc_loop(s, pos)

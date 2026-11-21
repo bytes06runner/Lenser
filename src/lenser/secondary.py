@@ -34,6 +34,8 @@ def two_sided_change(metric: Callable, probs_ref, probs_shift, labels, n_boot: i
     """metric(shift) - metric(ref) on the same images, paired bootstrap stratified by true class (the row is the
     sealed lens, the same on both rungs). Two-sided p = min(1, 2 * smaller tail), each tail counted as in §6
     ((1 + resamples on that side of 0, or undefined) / (B + 1)), so it agrees with the percentile interval."""
+    if int(n_boot) < 1:
+        raise ValueError("n_boot must be at least 1 (a p-value needs resamples)")
     a, b, y = C._paired(probs_ref, probs_shift, labels)
     groups = C._class_groups(y)
 
@@ -56,6 +58,18 @@ def two_sided_change(metric: Callable, probs_ref, probs_shift, labels, n_boot: i
     return {"estimate": est, "lo": float(np.quantile(fin, 0.025)), "hi": float(np.quantile(fin, 0.975)),
             "p_value": float(min(1.0, 2 * min(lower, upper))), "n_boot": int(n_boot), "n_undefined": int(undef),
             "seed": int(seed)}
+
+
+def accuracy_change(probs_ref, probs_shift, labels) -> dict:
+    """S1 accuracy: change of the share of correct answers from the reference rung, exact two-sided McNemar on the
+    same images (§6: "Exact McNemar for accuracy")."""
+    from lenser.stats import mcnemar_exact
+
+    a, b, y = C._paired(probs_ref, probs_shift, labels)
+    ra, rb = a.argmax(axis=1) == y, b.argmax(axis=1) == y
+    m = mcnemar_exact(ra, rb)
+    return {"estimate": float(rb.mean() - ra.mean()), "p_value": m["p_value"], "b": m["b"], "c": m["c"],
+            "test": "exact two-sided McNemar"}
 
 
 def _holm_rows(rows: list[dict], alpha: float) -> list[dict]:
@@ -86,6 +100,10 @@ def s1(probs: dict, y: np.ndarray, units: list[str], rungs: list[str], cfg: dict
                 if r == reference:
                     continue
                 seed = C.derive_seed("S1", name, u, r)
+                if name == "accuracy":
+                    rows.append(_guard(lambda: accuracy_change(probs[(u, reference)], probs[(u, r)], y),
+                                       metric=name, model=u, rung=r))
+                    continue
                 rows.append(_guard(lambda: two_sided_change(METRICS[name], probs[(u, reference)], probs[(u, r)], y,
                                                             B, seed), metric=name, model=u, rung=r))
         out[name] = _holm_rows(rows, alpha)
@@ -138,6 +156,11 @@ def s3(family: dict, cfg: dict, probs: dict, probs_ts: dict, y: np.ndarray, lens
             inf[(t["rung"], t["measure"])] = np.where(drop, np.nan, v)
             extra = {"n_excluded_nonlinear": int(drop.sum()),
                      "share_excluded_nonlinear": float(drop.sum() / max(1, np.isfinite(v).sum()))}
+            in_cls = np.isin(y, [E.class_index(c) for c in t["classes"]])
+            if not np.any(in_cls & np.isfinite(inf[(t["rung"], t["measure"])])):     # QA L-3: nothing left
+                rows.append({"test_id": t["test_id"], "hypothesis": t["id"], "model": t["model"], "kind": t["kind"],
+                             "estimate": None, "p_value": 1.0, "undefined": "no linear image left", **extra})
+                continue
         row = _guard(lambda: E.run_test(t, probs, probs_ts, y, lens, inf, B), test_id=t["test_id"],
                      hypothesis=t["id"], model=t["model"], kind=t["kind"])
         rows.append({**row, **extra})
@@ -149,7 +172,14 @@ def s4(family: dict, cfg: dict, info: dict, y: np.ndarray, alpha: float) -> list
 
     c2 = next(t for t in family["tests"] if t["id"] == "C2")
     v = np.asarray(info[(c2["rung"], c2["measure"])], dtype=np.float64)
-    keep = (y == E.class_index(c2["class"])) & np.isfinite(v)
-    rows = [{"threshold": float(th), **C.share_below_test(v[keep], float(th), float(c2["null_share"]))}
-            for th in cfg["thresholds"]]
+    in_cls = y == E.class_index(c2["class"])
+    keep = in_cls & np.isfinite(v)
+    rows = []
+    for th in cfg["thresholds"]:
+        row = {"threshold": float(th), "n_missing_information": int((in_cls & ~keep).sum())}     # QA L-5
+        if not keep.any():                                                                    # QA L-3
+            rows.append({**row, "estimate": None, "p_value": 1.0, "undefined": "no information value"})
+            continue
+        r = C.share_below_test(v[keep], float(th), float(c2["null_share"]))
+        rows.append({**row, **r, "estimate": r["share_below"]})
     return _holm_rows(rows, alpha)

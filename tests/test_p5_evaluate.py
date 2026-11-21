@@ -164,8 +164,11 @@ def test_m1_information_docs_must_be_the_registered_configs(tmp_repo):
     commit_all(tmp_repo, "configs")
     git(tmp_repo, "tag", "prereg-v1")
 
-    def doc(name, n=2, entry="scripts/p3_information.py"):
-        return {"provenance": {"config": {"name": name, "n_per_class": n}, "entry_point": {"path": entry}}}
+    head = git(tmp_repo, "rev-parse", "HEAD").strip()
+
+    def doc(name, n=2, entry="scripts/p3_information.py", commit=head):
+        return {"provenance": {"config": {"name": name, "n_per_class": n}, "entry_point": {"path": entry},
+                               "git_commit": commit}}
     ok = [(f"{x}.json", doc(f"p4_info_sealed_v1_{x}")) for x in ("a", "b")]
     ev.registered_information_docs(tmp_repo, ok)
     with pytest.raises(SystemExit, match="missing"):
@@ -174,6 +177,12 @@ def test_m1_information_docs_must_be_the_registered_configs(tmp_repo):
         ev.registered_information_docs(tmp_repo, [ok[0], ("b.json", doc("p4_info_sealed_v1_b", n=1))])
     with pytest.raises(SystemExit, match="p3_information"):
         ev.registered_information_docs(tmp_repo, [ok[0], ("b.json", doc("p4_info_sealed_v1_b", entry="x.py"))])
+    (tmp_repo / "README").write_text("older\n")
+    git(tmp_repo, "checkout", "-q", "-b", "side", "HEAD~1")       # a commit that does not descend from the tag
+    commit_all(tmp_repo, "side")
+    side = git(tmp_repo, "rev-parse", "HEAD").strip()
+    with pytest.raises(SystemExit, match="descend"):
+        ev.registered_information_docs(tmp_repo, [ok[0], ("b.json", doc("p4_info_sealed_v1_b", commit=side))])
 
 
 def test_m2_inputs_must_come_from_the_frozen_models(tmp_path):

@@ -42,6 +42,9 @@ def run(d: dict, cfg: dict, log=print) -> dict:
     unwrap = lambda store: E._unwrap(store, lens, "secondary")     # noqa: E731 (same row check as run_family)
     probs, probs_ts, inf = unwrap(s["probs"]), unwrap(s["probs_ts"]), unwrap(info)
     y = np.asarray(idx["R0"]["labels"]).astype(int)
+    for r, ix in idx.items():         # every rung holds the same lenses in the same rows (QA D092 L-6)
+        if not (np.array_equal(ix["labels"], y) and np.array_equal(ix["lens"], lens)):
+            raise ValueError(f"rung {r}: rows are not the same lenses in the same order as R0")
     units, rungs, alpha = list(family["model_units"]), list(d["rungs"]), float(cfg["alpha"])
     out = {}
     log("S1 ...")
@@ -74,10 +77,12 @@ def main(argv: list[str] | None = None) -> int:
     if out.exists():
         raise SystemExit(f"{out} exists: results are never overwritten")
     cfg = yaml.safe_load((repo / CONFIG).read_text())
+    ev = _evaluate_module()
+    if cfg != ev._config_at_tag(repo, str(CONFIG), tag="prereg-v1-a1"):      # QA D092 M-4: resamples etc. as tagged
+        raise SystemExit(f"{CONFIG} differs from its version at prereg-v1-a1")
     prov = provenance.collect(seed=0, config=cfg, dataset_version="sealed ladder p4_ladder_v1 (prereg-v1, A1)",
                               entry_point=__file__, repo_root=repo)
     code_at_start = provenance.code_fingerprint(repo)
-    ev = _evaluate_module()
     ladder = yaml.safe_load((repo / ev.LADDER).read_text())
     training = Path(args.training)
     d = ev.prepare(repo, Path(args.predict), training, Path(args.training_dir or training.parent),

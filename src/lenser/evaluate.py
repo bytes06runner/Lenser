@@ -399,8 +399,8 @@ def run_family(family: dict, probs: dict, probs_ts: dict, rung_index: dict, info
                     rs = run_test(t, ps, pts, y, lens, info, 0)
                     holds.append(effect_holds(t, rs))
                     per_seed.append({"seed": int(s), "estimate": rs.get("estimate"), "effect": holds[-1],
-                                     **({"accuracy_part": rs["accuracy_part"].get("estimate")}
-                                        if "accuracy_part" in rs else {})})
+                                     **({"accuracy_change": rs["accuracy_part"]["accuracy_shift"]
+                                         - rs["accuracy_part"]["accuracy_ref"]} if "accuracy_part" in rs else {})})
                 except C.UndefinedStatistic as e:
                     holds.append(False)
                     per_seed.append({"seed": int(s), "estimate": None, "effect": False, "undefined": str(e)})

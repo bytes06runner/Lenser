@@ -224,6 +224,9 @@ def registered_information_docs(repo: Path, info_docs: list[tuple[Path, dict]], 
             raise SystemExit(f"{path}: not written by scripts/p3_information.py")
         if cfg.get("name") in got:
             raise SystemExit(f"{path}: a second results file for {cfg.get('name')}")
+        if subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", f"refs/tags/{tag}",
+                           str(d["provenance"].get("git_commit", ""))], capture_output=True).returncode != 0:
+            raise SystemExit(f"{path}: computed at a commit that does not descend from {tag}")      # QA D092 L-8
         if wanted.get(cfg.get("name")) != cfg:
             raise SystemExit(f"{path}: its config is not {cfg.get('name')} as committed at {tag}")
         got[cfg["name"]] = path
@@ -258,6 +261,10 @@ def prepare(repo: Path, predict_path: Path, training_path: Path, training_dir: P
     family = family or yaml.safe_load((repo / FAMILY).read_text())
     ladder = ladder or yaml.safe_load((repo / LADDER).read_text())
     final = final or yaml.safe_load((repo / FINAL).read_text())
+    if registered_inputs:        # the plan's configs as committed at the tag, not the working tree (QA D092 M-4)
+        for rel, cfg in ((FAMILY, family), (LADDER, ladder), (FINAL, final)):
+            if cfg != _config_at_tag(repo, str(rel)):
+                raise SystemExit(f"{rel} differs from its version at prereg-v1")
     array_sha256 = _predict_module().array_sha256
     rungs = sorted(rungs or E.family_rungs(family))
     rung_index, seals, images_sha, opened = {}, {}, {}, None
@@ -282,6 +289,8 @@ def prepare(repo: Path, predict_path: Path, training_path: Path, training_dir: P
     if registered_inputs:
         if training_doc["provenance"]["config"] != _config_at_tag(repo, str(FINAL)):
             raise SystemExit(f"{training_path}: its config is not {FINAL} as committed at prereg-v1")
+        if not str(predict_doc["provenance"].get("entry_point", {}).get("path", "")).endswith("scripts/p5_predict.py"):
+            raise SystemExit(f"{predict_path}: not written by scripts/p5_predict.py")          # QA D092 L-9
         commit = predict_doc["provenance"]["git_commit"]
         if subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", "refs/tags/models-frozen-v1",
                            commit]).returncode != 0:

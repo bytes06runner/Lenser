@@ -214,8 +214,10 @@ def auc(score, positive) -> float:
     sorted_s = s[order]
     start = np.flatnonzero(np.r_[True, sorted_s[1:] != sorted_s[:-1]])
     stop = np.r_[start[1:], len(s)]
-    for i, j in zip(start, stop):
-        ranks[order[i:j]] = (i + j - 1) / 2.0 + 1.0
+    # average rank of each run of tied scores, assigned without a Python loop (QA 2026-11-21 D092-D096 M-5);
+    # the same arithmetic as the former loop, so the values are identical
+    group = np.cumsum(np.r_[True, sorted_s[1:] != sorted_s[:-1]]) - 1
+    ranks[order] = ((start + stop - 1) / 2.0 + 1.0)[group]
     return float((ranks[pos].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
 
 

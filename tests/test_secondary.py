@@ -39,6 +39,13 @@ def test_every_secondary_family_can_reach_significance():
     assert 2 / (CFG["S1"]["bootstrap_resamples"] + 1) < alpha / s1_tests
     assert 1 / (CFG["S2"]["noise_floor_redraws"] + 1) < alpha / (units * n_rungs)
     assert 1 / (CFG["S3"]["bootstrap_resamples"] + 1) < alpha / 12
+    # S4: exact binomial on at least the cdm images of F5 with information values; smallest p = 0.5 ** n
+    assert 0.5 ** 250 < alpha / 2
+    # the confirmatory family: one-sided bootstrap with the registered resamples (QA D092 L-1)
+    from lenser import evaluate as E
+
+    m = len(E.expand_family(FAMILY))
+    assert m == 19 and 1 / (FAMILY["bootstrap_resamples"] + 1) < FAMILY["alpha"] / m
 
 
 def test_two_sided_change_is_null_on_identical_rungs_and_finds_a_planted_change():
@@ -102,3 +109,51 @@ def test_s3_runs_twelve_tests_and_drops_non_linear_images_for_p6():
     expected = int(((y > 0) & ~(np.isfinite(nl) & (nl <= 1))).sum())
     assert len(p6) == 3 and all(r["n_excluded_nonlinear"] == expected for r in p6)
     assert all(r["n_rows"] == 2 * n - expected for r in p6)
+
+
+def test_s1_accuracy_uses_exact_mcnemar_and_empty_inputs_give_undefined_rows():
+    from lenser.stats import mcnemar_exact
+
+    rng = np.random.default_rng(6)
+    y = np.repeat(np.arange(3), 40)
+    a, b = _probs(rng, len(y), 1.0), _probs(rng, len(y), 1.0)
+    r = S.accuracy_change(a, b, y)
+    ra, rb = a.argmax(1) == y, b.argmax(1) == y
+    assert r["p_value"] == mcnemar_exact(ra, rb)["p_value"] and r["estimate"] == pytest.approx(rb.mean() - ra.mean())
+    out = S.s1({("u", "R0"): a, ("u", "A"): b}, y, ["u"], ["R0", "A"], dict(CFG["S1"], bootstrap_resamples=19), 0.05)
+    assert out["accuracy"][0]["test"] == "exact two-sided McNemar"
+    with pytest.raises(ValueError, match="n_boot"):
+        S.two_sided_change(S.METRICS["nll"], a, b, y, 0, 1)
+    c2 = next(t for t in FAMILY["tests"] if t["id"] == "C2")
+    rows = S.s4(FAMILY, CFG["S4"], {(c2["rung"], c2["measure"]): np.full(len(y), np.nan)}, y, 0.05)
+    assert all(r["estimate"] is None and r["p_value"] == 1.0 and r["n_missing_information"] == 40 for r in rows)
+
+
+def test_p5_secondary_run_on_synthetic_inputs_and_row_check():
+    from conftest import load_module
+    from lenser import evaluate as E
+
+    sec = load_module("scripts/p5_secondary.py", "p5_secondary_t")
+    rng = np.random.default_rng(7)
+    n = 20
+    y = np.repeat(np.arange(3), n)
+    lens = E.lens_ids(n)
+    rungs = list(LADDER["rungs"])
+    idx = {r: {"labels": y, "lens": lens} for r in rungs}
+    probs = {(u, r): E.Rows(_probs(rng, len(y), 1.0), lens) for u in FAMILY["model_units"] for r in rungs}
+    info = {}
+    for r in rungs:
+        for m in ("snr_oracle", "snr_refit", "snr_prior"):
+            info[(r, m)] = E.Rows(np.where(y > 0, rng.gamma(2, 2, len(y)), np.nan), lens)
+        info[(r, "prior_nonlinearity_max")] = E.Rows(np.where(y > 0, rng.uniform(0, 2, len(y)), np.nan), lens)
+    cfg = dict(CFG, S1=dict(CFG["S1"], bootstrap_resamples=9), S2=dict(CFG["S2"], noise_floor_redraws=9),
+               S3=dict(CFG["S3"], bootstrap_resamples=9))
+    d = {"family": FAMILY, "store": {"probs": probs, "probs_ts": probs}, "rung_index": idx, "info": info,
+         "rungs": rungs}
+    res = sec.run(d, cfg, log=lambda *_: None)
+    assert len(res["S2"]) == 63 and len(res["S3"]) == 12 and len(res["S4"]) == 2
+    assert all(len(rows) == 60 for rows in res["S1"].values())
+    assert res["S1_note"]["smallest_two_sided_p_preregistered"] > res["S1_note"]["first_holm_level"]
+    bad = dict(idx, R0={"labels": y, "lens": lens[::-1]})
+    with pytest.raises(ValueError):
+        sec.run(dict(d, rung_index=bad), cfg, log=lambda *_: None)

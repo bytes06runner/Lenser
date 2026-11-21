@@ -204,6 +204,8 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
         if a["model"] is not None:
             assert a["n_seeds"] == 2 and 0 <= a["seeds_with_effect"] <= 2
             assert [s["seed"] for s in a["per_seed"]] == [0, 1]
+            if a["kind"] == "shortcut_collapse":
+                assert all(isinstance(s.get("accuracy_change"), float) for s in a["per_seed"] if s["estimate"] is not None)
     for unit in family["model_units"]:
         assert got["temperatures"][unit]["ensemble"] == pytest.approx(temps[unit], rel=1e-6)
 

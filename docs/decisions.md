@@ -733,3 +733,14 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 ### D-096 | 2026-11-21 | P4 | CI also runs the physics tests
 - `.github/workflows/tests.yml` has a second job, `test-physics` (Python 3.11, extras `dev,sim,halo`), next to the base jobs on 3.11 and 3.13. Its first run passed with no test changed, including the dry run of the whole confirmatory path and the tests that compare exact pixel hashes; tests that need local data (sealed images, COSMOS) or torch skip. So the simulator reproduces the same images on Linux as on the Mac, which the Kaggle render probe (D-080) had shown for Kaggle's image. Closes the follow-up of D-090 and QA L-6.
 - **Srijeet's explanation:** _to fill_
+
+### D-097 | 2026-11-21 | P5 | Fixes for the code QA of D-092 to D-096; amendment A2
+- **QA:** `docs/audits/QA_2026-11-21_D092_D096.md` (independent reviewer): no high defect; S1, S2, S4, S3's exclusion rule, smooth ECE (against the paper's definition and edge cases), the earlier guards and A1's arithmetic pass. Fixed:
+  - **M-1:** amendment A2 (`docs/preregistration_amendments.md`, tag `prereg-v1-a2`): S3 and S4 stay one-sided, as the confirmatory hypotheses they repeat.
+  - **M-2:** S1's accuracy family uses the exact two-sided McNemar test, as §6 prescribes for accuracy.
+  - **M-3:** the per-seed output of P-1 now carries the accuracy change of each seed (the key read before did not exist); checked in the dry run.
+  - **M-4:** with registered inputs, the family, ladder and final-model configs must equal their versions at `prereg-v1`, and `configs/p5_secondary_v1.yaml` its version at `prereg-v1-a1` (which fixes the resample counts).
+  - **M-5:** `confirmatory.auc` assigns tied ranks without a Python loop; a test shows it gives exactly the former values. This speeds up S1's failure-detection AUROC and the bootstraps of P-3 and P-6.
+  - **M-6:** `scripts/p5_secondary.py::run` is tested on synthetic inputs for all 21 rungs (family sizes 60/63/12/2) and refuses rows that differ between rungs.
+  - **Low:** L-3 empty inputs in S3's P-6 and in S4 give an undefined row with p = 1; L-4 `n_boot` < 1 refused; L-5 S4 reports missing information values; L-6 row check in `run`; L-7 smooth ECE works in blocks of about 32 MB; L-8 every information run must be computed at a commit descending from `prereg-v1`; L-9 the prediction file must be written by `scripts/p5_predict.py`. L-1 and L-2 are corrections to A1's text, made in A2. L-10: the 0.001 floor was read in the reference package's source (`relplot.metrics.smECE`, `eps=0.001`) during D-092, in a scratch environment that the reviewer did not have.
+- **Srijeet's explanation:** _to fill_
