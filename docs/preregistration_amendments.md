@@ -64,3 +64,13 @@ each entry says what existed when it was made, so a reader can judge whether it 
   confident substructure call there is wrong.
 - **What existed when it was made:** the real images were being downloaded (Euclid `lens.zip`, SLACS cutouts); no
   final model had finished training; no model of this project had seen any real lens image.
+
+## A4 | 2026-11-21 | Syntax correction of A3's machine file (tag `prereg-v1-a4`)
+
+- **What:** `configs/u11_protocol_v1.yaml` as tagged `prereg-v1-a3` was not valid YAML: several plain-text values
+  contained a colon or brackets inside a brace mapping, so no program could read the file. Found by the end-to-end
+  test of the U11 analysis script before anything was run on real data.
+- **Change:** the free-text values are now quoted. Every word is unchanged: removing the added quotation marks
+  reproduces the tagged file except for alignment spaces. The A3 text in this document was never affected.
+- **Guard:** `tests/test_configs_parse.py` checks that every committed config parses.
+- **What existed when it was made:** the same as for A3 (no frozen model; no model had seen a real lens image).

@@ -236,3 +236,49 @@ def auroc(score_positive: np.ndarray, score_negative: np.ndarray) -> float:
     s = np.r_[np.asarray(score_positive, float), np.asarray(score_negative, float)]
     pos = np.r_[np.ones(len(score_positive), bool), np.zeros(len(score_negative), bool)]
     return auc(s, pos)
+
+
+# ------------------------------------------------------------------ A3 summaries from saved model outputs
+
+
+def softmax(z: np.ndarray) -> np.ndarray:
+    z = np.asarray(z, dtype=np.float64)
+    e = np.exp(z - z.max(axis=-1, keepdims=True))
+    return e / e.sum(axis=-1, keepdims=True)
+
+
+def bootstrap_mean(values: np.ndarray, n_boot: int = 2000, seed: int = 0) -> dict:
+    """Mean of per-image values with a lens-level percentile bootstrap 95% interval (A3)."""
+    v = np.asarray(values, dtype=np.float64)
+    v = v[np.isfinite(v)]
+    if len(v) == 0:
+        return {"mean": None, "lo": None, "hi": None, "n": 0}
+    rng = np.random.default_rng(seed)
+    b = np.array([v[rng.integers(0, len(v), len(v))].mean() for _ in range(n_boot)])
+    return {"mean": float(v.mean()), "lo": float(np.quantile(b, 0.025)), "hi": float(np.quantile(b, 0.975)),
+            "n": int(len(v))}
+
+
+def unit_summary(member_view_logits: list[np.ndarray], threshold: float, n_boot: int = 2000, seed: int = 0,
+                 labels: np.ndarray | None = None) -> dict:
+    """A3's per-sample summary for one model unit. member_view_logits: one (8, n, 3) array per ensemble member.
+    The ensemble's probabilities are the mean of the members' softmax, per view. `threshold` is the unit's frozen
+    R0-validation threshold (coverage 0.8). Per-image quantities are bootstrapped over images."""
+    P = np.stack([softmax(z) for z in member_view_logits])          # (members, 8, n, 3)
+    ens = P.mean(axis=0)                                              # (8, n, 3)
+    per_image = np.transpose(ens, (1, 0, 2))                          # (n, 8, 3)
+    pred, conf = per_image.argmax(axis=2), per_image.max(axis=2)
+    counts = np.stack([(pred == k).sum(axis=1) for k in range(3)], axis=1)
+    modal = counts.max(axis=1) / 8.0
+    p0 = ens[0]
+    out = {"symmetry": symmetry_summary(per_image, threshold, labels),
+           "error_lower_bound": bootstrap_mean(1.0 - modal, n_boot, seed),
+           "confident_inconsistent": bootstrap_mean(((modal < 1) & np.all(conf >= threshold, axis=1)).astype(float),
+                                                    n_boot, seed + 1),
+           "abstain_share": bootstrap_mean((p0.max(axis=1) < threshold).astype(float), n_boot, seed + 2),
+           "confident_substructure_share": bootstrap_mean(((p0.max(axis=1) >= threshold) & (p0.argmax(axis=1) > 0))
+                                                          .astype(float), n_boot, seed + 3),
+           "mutual_information": bootstrap_mean(mutual_information(P[:, 0]), n_boot, seed + 4),
+           "predicted_class_shares": [float(np.mean(p0.argmax(axis=1) == k)) for k in range(3)],
+           "n_images": int(p0.shape[0])}
+    return out

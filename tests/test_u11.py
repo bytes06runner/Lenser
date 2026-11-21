@@ -126,3 +126,59 @@ def test_penultimate_features_are_the_last_linear_layer_input():
     z, f = inf.logits_and_features(m, X, 0.5, 0.25, torch.device("cpu"), batch_size=2)
     assert z.shape == (5, 3) and f.shape == (5, 512)
     np.testing.assert_allclose(f @ m.fc.weight.detach().numpy().T + m.fc.bias.detach().numpy(), z, rtol=1e-4, atol=1e-4)
+
+
+def test_unit_summary_on_a_constructed_ensemble():
+    n = 40
+    rng = np.random.default_rng(7)
+    z = np.zeros((8, n, 3))
+    z[:, :, 0] = 6.0                                        # every view says "no substructure", confidently
+    z[:4, :10, 1] = 12.0                                    # first 10 images: half of the views say "cdm"
+    s = U.unit_summary([z, z.copy()], threshold=0.9, n_boot=200, seed=1, labels=np.zeros(n, int))
+    assert s["error_lower_bound"]["mean"] == pytest.approx(10 / 40 * 0.5)
+    assert s["confident_inconsistent"]["mean"] == pytest.approx(10 / 40)
+    assert s["symmetry"]["true_error_over_views"] == pytest.approx(10 / 40 * 0.5)
+    assert s["mutual_information"]["mean"] == pytest.approx(0.0, abs=1e-9)    # identical members
+    assert s["abstain_share"]["mean"] == 0.0 and s["confident_substructure_share"]["mean"] == pytest.approx(0.25)
+    assert s["error_lower_bound"]["lo"] <= s["error_lower_bound"]["mean"] <= s["error_lower_bound"]["hi"]
+
+
+def test_analysis_script_end_to_end_on_synthetic_outputs(tmp_repo, entry, tmp_path):
+    import hashlib
+
+    from conftest import REPO_ROOT, load_module
+    from lenser import provenance
+    from lenser.results_io import read_results, write_results
+
+    an = load_module("scripts/u11_analyse.py", "u11_analyse")
+    rng = np.random.default_rng(8)
+    files = {}
+
+    def put(key, **arrays):
+        p = tmp_path / (key.replace("/", "__") + ".npz")
+        np.savez(p, **arrays)
+        files[key] = {"path": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+
+    for arch in ("resnet18", "resnet18_pt", "vit_tiny"):
+        for s in (0, 1):
+            tag = f"{arch}__s{s}"
+            yv = np.repeat(np.arange(3), 30)
+            put(f"r0val/{tag}", logits=rng.normal(0, 1, (90, 3)) + 3 * np.eye(3)[yv], features=rng.normal(0, 1, (90, 4)) + yv[:, None],
+                labels=yv)
+            for sample, n in (("H1/primary", 12), ("H0/primary", 8)):
+                put(f"{sample}/{tag}", ids=np.array(["J0946+1006"] + [f"X{i}" for i in range(n - 1)]),
+                    logits_views=rng.normal(0, 2, (8, n, 3)), features=rng.normal(3, 1, (n, 4)))
+            for r in ("R0", "R4a", "R4b", "F7_hst_f160w"):
+                put(f"rung/{r}/{tag}", labels=np.repeat(np.arange(3), 5), lens=np.arange(15),
+                    logits_views=rng.normal(0, 2, (8, 15, 3)), features=rng.normal(0, 1, (15, 4)))
+    prov = provenance.collect(seed=0, config={}, dataset_version="t", entry_point=entry, repo_root=tmp_repo)
+    write_results(tmp_path / "infer.json", results={"files": files}, provenance=prov)
+    out = tmp_path / "analysis.json"
+    an.main([str(REPO_ROOT / "configs/u11_protocol_v1.yaml"), str(tmp_path / "infer.json"), str(out), "--allow-dirty"])
+    r = read_results(out)["results"]
+    assert set(r["thresholds"]) == {"resnet18_scratch", "resnet18_pt", "vit_tiny"}
+    assert "H1/primary" in r["samples"] and "rung/R0" in r["rungs"]
+    assert "true_error_over_views" in r["rungs"]["rung/R0"]["vit_tiny"]["symmetry"]
+    assert "H1/primary vs H0/primary|vit_tiny" in r["ood_auroc"] and "H1/primary" in r["context"]
+    with pytest.raises(SystemExit, match="never overwritten"):
+        an.main([str(REPO_ROOT / "configs/u11_protocol_v1.yaml"), str(tmp_path / "infer.json"), str(out)])
