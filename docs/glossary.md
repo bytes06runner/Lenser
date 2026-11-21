@@ -105,3 +105,11 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Random-matrix inflation t*** (P4, D-057): a factor by which the sample covariance of a few dozen line-of-sight renders is stretched so that, inside the inverse, it behaves like the true covariance; removes the optimistic bias of the plain estimate for Gaussian clutter.
 - **Cross-fit** (P4, D-057, D-058): build the detector from some samples and measure its noise on held-out ones; a conservative estimate.
 - **Sealed set** (P4, D-059): a rung's images with a committed SEAL.json of their file hashes; opened only through `lenser.seal.open_sealed_set` after the tags.
+
+## P4/P5 terms (tag, amendments, evaluation)
+- **Pre-registration tag** (`prereg-v1`): a git label on one commit that fixes the plan; it is never moved, so anyone can check what was planned before the results.
+- **Amendment** (A1): a dated, tagged change to the plan after the tag, with its reason and what existed at the time; by our own rule it is post hoc.
+- **Attainable p-value:** the smallest p-value a test can produce at all (for a bootstrap with B resamples, about 1/B one-sided, 2/B two-sided); if it is above the multiple-testing bar, the test can never pass.
+- **Smooth ECE:** calibration error measured with a smooth kernel instead of bins; its kernel width is chosen as the point where the error equals the width (Błasiok and Nakkiran 2023).
+- **Failure-detection AUROC:** the chance that a randomly picked correct answer was given with more confidence than a randomly picked wrong one; 0.5 means confidence says nothing about errors.
+- **Frozen run clone:** a separate checkout used only to run long jobs, so that editing code elsewhere cannot change (or mark as dirty) a run in progress.

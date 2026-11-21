@@ -1,7 +1,8 @@
 # P4 explained: the pre-registration and its tools (D-052, D-053)
 
 For Srijeet, written 2026-11-16. Code: `src/lenser/information.py` (prior-aware limit), `src/lenser/confirmatory.py`
-(statistics). Plan: `docs/preregistration.md` (draft v2) and `docs/P4_build_plan.md`. No numbers here.
+(statistics). Plan: `docs/preregistration.md` (v1, frozen by the tag `prereg-v1`), amendments in
+`docs/preregistration_amendments.md`, build plan `docs/P4_build_plan.md`. No numbers here.
 
 ## 1. Pre-registration in one paragraph
 
@@ -85,6 +86,29 @@ pre-registration (same count, same hypotheses) and that 10,000 bootstrap resampl
 Holm level (0.05 / 16). A "dry run" test does the whole thing on a toy ladder with toy models inside a throw-away git
 repository, including the seals and tags, and then proves that changing one bit of an exam page is still caught.
 That dry run found one gap: one undefined test used to stop all others; now it simply counts as "not supported".
+
+## 2f. Update of 21 November: 19 tests, the tag, and the first amendment (D-083 to D-095)
+
+- **19 tests, not 16.** P-6 was added before the tag (D-083): on the large lens-shift rung, does the physical
+  information in each image (the prior-aware S/N) predict which images the ensemble gets wrong better than the
+  ensemble's own confidence does? If yes, the model "does not know when it is wrong" in a measurable way: something
+  outside the model knows better. It is the paper's title question turned into a test (one per architecture: 3 more).
+- **The tag.** `prereg-v1` (commit `a173c27`) now fixes the plan. Think of it as a sealed envelope posted to
+  yourself: the date stamp proves what you wrote before the exam. It was made after three independent checks, with
+  two verified copies of every exam set, and only once the test suite also passed on a fresh, minimal install.
+- **Amendment A1.** While writing family S1 (a secondary family), a test found that it could never pass: with 2,000
+  resamples a two-sided p-value cannot be smaller than about 1 in 1,000, but Holm's first bar for 60 tests is 1 in
+  1,200 (question 5 below is exactly this). The fix (10,000 resamples) is written in
+  `docs/preregistration_amendments.md`, dated and tagged `prereg-v1-a1`, before any model exists. Honest science
+  does not hide a mistake in the plan; it fixes it in the open, says when, and shows it could not have been chosen
+  to get a nicer result.
+- **Checks on the evaluation script.** `scripts/p5_evaluate.py` only accepts inputs it can trace: predictions made by
+  the frozen models (weights hashes), on the sealed images in the right order (image-array hash), with temperatures
+  fitted on validation images only, and information values from exactly the registered runs. A reviewer found four
+  holes in the first version (D-094); each now has a test.
+- **Two new measuring sticks (D-092):** *smooth ECE* replaces the bins of the usual ECE with a smooth kernel, so the
+  number does not depend on where bin edges fall; *failure-detection AUROC* asks only "are the wrong answers the
+  less confident ones?", independent of how many wrong answers there are.
 
 ## 3. The confidence gap, and a mistake the tests caught
 
