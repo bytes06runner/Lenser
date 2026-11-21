@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ONLY = ""
-PINNED_COMMIT = "0000000000000000000000000000000000000000"
+PINNED_COMMIT = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"
 PIP_PINS: list[str] = ["astropy==8.0.3", "scipy==1.16.3"]  # the versions the Kaggle render probe matched with (D-080)
 EXTRAS = "[sim]"
 CLONE_DIR = Path("/tmp/Lenser")

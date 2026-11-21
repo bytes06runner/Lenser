@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 CONFIG = "configs/p4_info_sealed_v1_d.yaml"
-PINNED_COMMIT = "0000000000000000000000000000000000000000"
+PINNED_COMMIT = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"
 EXTRAS = "[sim,halo]"
 PIP_PINS: list[str] = ["astropy==8.0.3", "scipy==1.16.3", "colossus==1.4.0", "mcfit==0.0.22"]
 CLONE_DIR = Path("/tmp/Lenser")
