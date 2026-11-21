@@ -23,3 +23,19 @@ jobs:
         run: make test PY=python
       - name: Paper checks (macros, language, bibliography format)
         run: make paper PY=python
+
+  # D-090 follow-up (QA 2026-11-21 L-6): the physics, plan-integrity and dry-run tests need the simulator packages.
+  # Local data (sealed images, COSMOS) is not on GitHub; tests that need it skip.
+  test-physics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install (with the simulator and halo extras)
+        run: python -m pip install -e ".[dev,sim,halo]"
+      - name: Test
+        run: make test PY=python
