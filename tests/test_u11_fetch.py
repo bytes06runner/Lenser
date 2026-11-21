@@ -65,3 +65,24 @@ def test_run_refuses_a_wrong_checksum_and_a_new_record_version(tmp_path, monkeyp
     rec["metadata"]["version"] = "0.0.4"
     with pytest.raises(SystemExit, match="version"):
         fz.run(cfg, tmp_path, log=lambda *_: None)
+
+
+fh = load_module("scripts/u11_fetch_hst.py", "u11_fetch_hst")
+
+
+def test_vizier_tsv_parser_and_refusal_of_a_non_table():
+    text = "#c\n\nName\tbSIE\n \tarcsec\n----------\t-----\nJ0008-0004\t 1.16\nJ0029-0055\t 0.96\n"
+    assert fh.parse_tsv(text) == [{"Name": "J0008-0004", "bSIE": "1.16"}, {"Name": "J0029-0055", "bSIE": "0.96"}]
+    with pytest.raises(ValueError):
+        fh.parse_tsv("Content-Type: application/x-votable+xml\nDocumentRef: VOTx1\n")
+
+
+def test_zip_members_are_hashed_without_extracting(tmp_path):
+    import zipfile
+
+    z = tmp_path / "a.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("x_acs_wfc_f814w.fits", b"abc")
+    m = fh.members(z)
+    assert m == [{"name": "x_acs_wfc_f814w.fits", "size": 3, "sha256": hashlib.sha256(b"abc").hexdigest()}]
+    assert list(tmp_path.iterdir()) == [z]

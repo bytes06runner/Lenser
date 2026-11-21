@@ -1,0 +1,13 @@
+# U11 (pre-registration §9; D-068; D-099): real HST cutouts of the SLACS targets, downloaded once, checksummed.
+# Srijeet's OK for these downloads: chat, 2026-11-21 ("Yes, download both").
+name: u11_fetch_hst_slacs_v1
+catalogue:
+  url: https://vizier.cfa.harvard.edu/viz-bin/asu-tsv   # VizieR (Harvard mirror; the Strasbourg server refused requests on 2026-11-21)
+  targets: J/ApJ/682/964/table4     # Bolton et al. 2008, SLACS V: name, SDSS position, lens status code A/B/X
+  models: J/ApJ/682/964/table5      # SIE Einstein radius bSIE (arcsec) for the lenses
+  keep_status: [A, X]               # A = definite lens (primary sample); X = imaged, not a lens (negative control); B excluded
+cutout:
+  url: https://mast.stsci.edu/hapcut/api/v0.1/astrocut   # MAST Hubble Advanced Products cutouts (public)
+  size_px: 188                       # = lenser.sim.resample.fov_num_pix(150, 0.05, 0.04): the 7.5 arcsec field of R0
+  pause_s: 1.0
+dest: data/raw/hst_slacs             # gitignored; one zip per target, as returned by MAST
