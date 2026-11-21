@@ -1,0 +1,91 @@
+{
+  "provenance": {
+    "config": {
+      "n_per_class": 100,
+      "name": "p4_render_probe_v1",
+      "recorded_hashes": "results/p4/final_data_hashes_v1.json",
+      "source_config": "configs/p4_final_models_v1.yaml",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "workers": 4
+    },
+    "config_sha256": "31047e75712e1b32861716cf973ccccef56ef623c38edc26b7231da226c5de32",
+    "created_utc": "2026-11-21T05:16:13+00:00",
+    "dataset_version": "probe of results/p4/final_data_hashes_v1.json",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p4_render_probe.py",
+      "sha256": "226955aebcce0694672462c6373d66c9407ef5591bf7978171dc5de2480070c7",
+      "tracked": true
+    },
+    "git_commit": "86a1af73108f3d132a1baaace0985a2e2ab383f6",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.3",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.1.3",
+      "pyHalo": null,
+      "pyyaml": "6.0.3",
+      "scipy": "1.16.3",
+      "torch": "2.11.0+cpu"
+    },
+    "python_version": "3.13.18",
+    "seed": 0
+  },
+  "results": {
+    "all_match": true,
+    "environment": {
+      "packages": {
+        "astropy": "8.0.3",
+        "lenstronomy": "1.14.3",
+        "numpy": "2.1.3",
+        "pyHalo": null,
+        "scipy": "1.16.3",
+        "torch": "2.11.0+cpu"
+      },
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    },
+    "seconds": 19.784474849700928,
+    "splits": {
+      "train": {
+        "axion": {
+          "first_mismatch_index": null,
+          "n": 100,
+          "n_match": 100
+        },
+        "cdm": {
+          "first_mismatch_index": null,
+          "n": 100,
+          "n_match": 100
+        },
+        "no_sub": {
+          "first_mismatch_index": null,
+          "n": 100,
+          "n_match": 100
+        }
+      },
+      "val": {
+        "axion": {
+          "first_mismatch_index": null,
+          "n": 100,
+          "n_match": 100
+        },
+        "cdm": {
+          "first_mismatch_index": null,
+          "n": 100,
+          "n_match": 100
+        },
+        "no_sub": {
+          "first_mismatch_index": null,
+          "n": 100,
+          "n_match": 100
+        }
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}

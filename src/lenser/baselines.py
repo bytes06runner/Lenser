@@ -277,7 +277,15 @@ def _restore(source: Path, out: Path, stamp: dict, log=print) -> None:
 
 
 def run_job(config_path: str, repo: Path, out: Path, entry_point: Path, restore_from: Path | None = None,
-            allow_dirty: bool = False, device: str = "auto", log=print) -> Path | None:
+            allow_dirty: bool = False, device: str = "auto", log=print, only: list[str] | None = None) -> Path | None:
+    """Train every (model, seed) chunk of the config, then write <out>/results.json.
+
+    only: train just these chunk ids ("<model>__s<seed>") in this session (a run split across Kaggle sessions,
+    D-081). Chunks restored from `restore_from` count as done. results.json is written only when EVERY chunk of the
+    config is done, so a partial session leaves checkpoints and returns None; a later session (or an assembly run
+    with only=[]) restores all chunks and writes the results file. All sessions must run the same commit and config,
+    because restored chunks must carry the same stamp.
+    """
     import platform
 
     import yaml
@@ -311,7 +319,12 @@ def run_job(config_path: str, repo: Path, out: Path, entry_point: Path, restore_
         _restore(restore_from, out, stamp, log=log)
     dev = pick_device(device)
     ids = [f"{m}__s{s}" for m in cfg["models"] for s in cfg["seeds"]]
-    for cid in ckpt.pending(ids):
+    if only is not None:
+        unknown = sorted(set(only) - set(ids))
+        if unknown:
+            raise SystemExit(f"--only names chunks that are not in the config: {unknown}")
+    todo = [c for c in ckpt.pending(ids) if only is None or c in only]
+    for cid in todo:
         if time.monotonic() - t_start > float(cfg.get("max_seconds", 11 * 3600)):
             log("time budget reached; re-run with the previous output attached to resume")
             return None
@@ -320,6 +333,10 @@ def run_job(config_path: str, repo: Path, out: Path, entry_point: Path, restore_
         payload = run_one(model_name, int(seed), data, cfg["train"][model_name], out, dev,
                           pretrained=bool(cfg.get("pretrained", True)), log=log)
         ckpt.save(cid, payload)
+    missing = ckpt.pending(ids)
+    if missing:
+        log(f"session done; {len(missing)} chunk(s) of the config still missing: {missing}; results.json not written")
+        return None
     chunks = [ckpt.load(c) for c in ids]
     agg = aggregate(chunks)
     published = read_results(repo / "results/p3/published_baselines.json")["results"]

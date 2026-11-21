@@ -352,3 +352,77 @@ def test_run_one_without_a_test_split(tmp_path):
     assert set(z.files) == {"val_logits", "val_labels"}
     agg = B.aggregate([out])
     assert agg["resnet18"]["split"] == "val" and "val_accuracy_mean" in agg["resnet18"]
+
+
+# ---------------------------------------------------------------- split training sessions (D-081)
+
+@torch_needed
+def test_run_job_split_across_sessions_then_assembled(tmp_repo, tmp_path):
+    import shutil
+
+    import yaml
+
+    from conftest import REPO_ROOT
+
+    copy = _fake_copy(tmp_path / "data", n=4)
+    (tmp_repo / "results/p3").mkdir(parents=True)
+    shutil.copy(REPO_ROOT / "results/p3/published_baselines.json", tmp_repo / "results/p3/published_baselines.json")
+    cfg = {"name": "split_test", "dataset": "kaggle_copy",
+           "kaggle_copy": {"search_roots": [str(copy.parent)], "manifest": "none", "verify_manifest": False,
+                           "val_fraction": 0.25, "split_seed": 0, "limit_per_class": None},
+           "models": ["resnet18"], "seeds": [0, 1], "pretrained": False,
+           "train": {"resnet18": {"epochs": 1, "batch_size": 3, "lr": 1e-3, "amp": False}},
+           "comparisons": []}
+    (tmp_repo / "configs").mkdir()
+    (tmp_repo / "configs/split.yaml").write_text(yaml.safe_dump(cfg))
+    kw = dict(repo=tmp_repo, entry_point=tmp_repo / "scripts/run.py", allow_dirty=True, device="cpu", log=lambda *_: None)
+
+    with pytest.raises(SystemExit, match="not in the config"):
+        B.run_job("configs/split.yaml", out=tmp_path / "bad", only=["vit_tiny__s0"], **kw)
+
+    s1 = tmp_path / "s1"
+    assert B.run_job("configs/split.yaml", out=s1, only=["resnet18__s0"], **kw) is None  # partial: no results file
+    assert (s1 / "checkpoints/resnet18__s0.json").exists() and not (s1 / "results.json").exists()
+    assert not (s1 / "checkpoints/resnet18__s1.json").exists()
+
+    s2 = tmp_path / "s2"
+    path = B.run_job("configs/split.yaml", out=s2, only=["resnet18__s1"], restore_from=s1, **kw)
+    assert path is not None and path.exists()
+    from lenser.results_io import read_results
+
+    chunks = read_results(path)["results"]["chunks"]
+    assert sorted((c["model"], c["seed"]) for c in chunks) == [("resnet18", 0), ("resnet18", 1)]
+
+    s3 = tmp_path / "s3"  # assembly only: nothing trained, everything restored
+    assert B.run_job("configs/split.yaml", out=s3, only=[], restore_from=s2, **kw) is not None
+
+
+def test_final_training_sessions_cover_every_chunk_once():
+    import json
+    import re
+
+    import yaml
+
+    from conftest import REPO_ROOT
+
+    cfg = yaml.safe_load((REPO_ROOT / "configs/p4_final_models_v1.yaml").read_text())
+    ids = {f"{m}__s{s}" for m in cfg["models"] for s in cfg["seeds"]}
+    jobs = sorted((REPO_ROOT / "kaggle/jobs").glob("p4_final_v1_*"))
+    seen, kernels, assemble = [], {}, None
+    for d in jobs:
+        text = (d / "launch.py").read_text()
+        only = re.search(r'^ONLY = "(.*)"$', text, flags=re.M).group(1)
+        pins = re.search(r"^PIP_PINS: list\[str\] = (.*)$", text, flags=re.M).group(1)
+        commit = re.search(r'^PINNED_COMMIT = "(.*)"$', text, flags=re.M).group(1)
+        meta = json.loads((d / "kernel-metadata.json").read_text())
+        kernels[d.name] = (commit, pins, meta)
+        if only:
+            assert meta["enable_gpu"] is True
+            seen += only.split(",")
+        else:
+            assemble = meta
+            assert meta["enable_gpu"] is False
+    assert sorted(seen) == sorted(ids) and len(seen) == len(set(seen))
+    assert len({c for c, _, _ in kernels.values()}) == 1 and len({p for _, p, _ in kernels.values()}) == 1
+    gpu_ids = {m["id"] for n, (_, _, m) in kernels.items() if m["enable_gpu"]}
+    assert set(assemble["kernel_sources"]) == gpu_ids

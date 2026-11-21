@@ -1,0 +1,15 @@
+{
+  "id": "srijeetbanerjee/lenser-p4-final-v1-assemble",
+  "title": "lenser-p4-final-v1-assemble",
+  "code_file": "launch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["srijeetbanerjee/lenser-src"],
+  "competition_sources": [],
+  "kernel_sources": ["srijeetbanerjee/lenser-p4-final-v1-s1-resnet18", "srijeetbanerjee/lenser-p4-final-v1-s2-resnet18-pt", "srijeetbanerjee/lenser-p4-final-v1-s3-vit-a", "srijeetbanerjee/lenser-p4-final-v1-s4-vit-b"],
+  "model_sources": []
+}
