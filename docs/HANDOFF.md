@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-21 21:25 IST | Account: A | Phase: P4: plan tagged (prereg-v1, -a1, -a2, -a3); final GPU training pushed (queued); real lens images downloading; information runs b, c done | Last commit: see `git log -1`
+Updated: 2026-11-21 21:25 IST | Account: A | Phase: P4: plan tagged (prereg-v1, -a1 to -a4); final GPU training pushed (queued); real lens images prepared; information runs b, c done | Last commit: see `git log -1`
 
 ## Done this session (21 Nov, afternoon; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
 - **Plan locked: tag `prereg-v1` on `a173c27` (D-089)** after the D-085 check passed and its low items were fixed (D-088); two verified copies of every sealed set (`results/p4/sealed_copies_v1.json`, `_v2.json`); all 21 seals re-verified against the tag.
@@ -10,12 +10,11 @@ Updated: 2026-11-21 21:25 IST | Account: A | Phase: P4: plan tagged (prereg-v1, 
 - **CI green again (D-090) and now also runs the physics tests on Linux (D-096).** All nine Kaggle launchers pinned to `a173c27` and check that the tag points there.
 - `make test`: 500 passed, 1 skipped (Mac). CI: base jobs and `test-physics` pass.
 
-## Update 21:25 IST (evening session)
-- **GPU training pushed** 20:53 IST: `lenser-p4-final-v1-s1-resnet18` and `-s2-resnet18-pt` (T4), QUEUED on Kaggle at 21:23. When both COMPLETE, push s3 and s4 (ViT) the same way; watch the real GPU-hours used (quota 30 h, plan about 26-27 h incl. re-rendering; if short, the plan's 3-seed cut for the ViT, §2). Then the CPU assembly job, freeze, tag `models-frozen-v1`.
-- **Real data (U11), Srijeet's OK for downloads (chat):** Euclid Q1 lens record downloading (`scripts/u11_fetch_zenodo.py`, background; resumable by re-running the same command: `caffeinate -i .venv/bin/python scripts/u11_fetch_zenodo.py configs/u11_fetch_euclid_q1_v1.yaml results/u11/fetch_euclid_q1_v1.json`), SLACS HST cutouts downloading (`scripts/u11_fetch_hst.py configs/u11_fetch_hst_slacs_v1.yaml results/u11/fetch_hst_slacs_v1.json`, resumable). Commit both results files when done; add data cards (licences: Zenodo CC-BY-4.0 + ESA CC BY-NC 3.0 IGO for Euclid; MAST public with acknowledgement).
-- **Amendment A3 tagged (`prereg-v1-a3`)**: the full U11 protocol (`configs/u11_protocol_v1.yaml`). Code: `src/lenser/u11.py` (D-100). Still to write before inference: Euclid reader (after inventorying `lens.zip`), the sample-preparation script (hashed manifest), the inference script (frozen models, penultimate features).
-- **Explanations:** every decision has a plain-language explanation drafted at Srijeet's request (D-098). Status report for Srijeet: `docs/reports/status_2026-11-21_evening.md`.
-- **Information runs:** b COMPLETE and committed (`results/kaggle/p4_info_sealed_v1_b/v1/`); a1, a2, d running on Kaggle CPU; e on the Mac (frozen clone), 9 of 20 blocks at 21:20.
+## Update 21:55 IST (evening session)
+- **GPU training pushed** 20:53 IST (`lenser-p4-final-v1-s1-resnet18`, `-s2-resnet18-pt`, T4): still QUEUED at 21:52, so no GPU hours used. If still queued, open the kernel in the Kaggle web UI (needs Srijeet's login) to see why. When both COMPLETE, push s3 and s4 (ViT), then the CPU assembly job, freeze, tag `models-frozen-v1`.
+- **Real data (U11) is ready for the frozen models:** Euclid Q1 and SLACS HST downloads verified and committed (`results/u11/fetch_*_v1.json`); all samples prepared and hashed (`results/u11/prepared_v1.json`; images in `data/u11/prepared/`, gitignored). Protocol: amendment A3 (`prereg-v1-a3`) with the syntax correction A4 (`prereg-v1-a4`); rules for sky-cell edges and blank radii in D-104. Code: `scripts/u11_prepare.py`, `u11_infer.py`, `u11_analyse.py`, `src/lenser/u11.py` (all tested). After the freeze: `scripts/u11_infer.py configs/u11_protocol_v1.yaml results/u11/prepared_v1.json results/u11/infer_v1.json --device mps`, commit, then `scripts/u11_analyse.py configs/u11_protocol_v1.yaml results/u11/infer_v1.json results/u11/analysis_v1.json`.
+- **Explanations:** every decision has a plain-language explanation drafted at Srijeet's request (D-098). Status report: `docs/reports/status_2026-11-21_evening.md`.
+- **Information runs:** b and c committed; a1, a2, d running on Kaggle CPU; e on the Mac (frozen clone), 11 of 20 blocks at 21:49.
 
 ## In progress (exact files/functions, what is half-finished)
 1. **Mac run e** (frozen clone, started about 16:55 IST; 20 blocks of 25 images at about 20 minutes each: expected near 23:30 IST):
@@ -47,7 +46,7 @@ Updated: 2026-11-21 21:25 IST | Account: A | Phase: P4: plan tagged (prereg-v1, 
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
-- Never move or re-create `prereg-v1` or its amendment tags `prereg-v1-a1`, `-a2`, `-a3`. `models-frozen-v1` goes on a strictly later commit.
+- Never move or re-create `prereg-v1` or its amendment tags `prereg-v1-a1` to `-a4`. `models-frozen-v1` goes on a strictly later commit.
 - Long runs: from a frozen clone (D-093). A run whose code fingerprint changes is written but marked dirty.
 - Kaggle: at most 2 GPU sessions at once; resume only from zipped datasets; a timed-out kernel cannot be attached.
 - Heavy CPU work: Kaggle CPU, or the Mac at most 4 workers with `caffeinate -i` and on power (run e uses 4 now).
