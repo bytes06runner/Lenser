@@ -37,7 +37,8 @@ KINDS = {"share_below": ("rung", "class", "measure", "threshold", "null_share"),
          "gap_difference": ("reference", "shift", "class", "versus"),
          "auc_difference": ("rungs", "classes", "better", "worse"),
          "gap_change": ("reference", "shift", "class"),
-         "gap_positive_temperature_scaled": ("rung", "class")}
+         "gap_positive_temperature_scaled": ("rung", "class"),
+         "information_vs_confidence": ("rung", "classes", "measure")}
 MEASURES = ("snr_oracle", "snr_linear", "snr_refit", "snr_prior", "snr_prior_los_infl")
 
 
@@ -287,6 +288,19 @@ def run_test(t: dict, probs: dict, probs_ts: dict, y: np.ndarray, lens: np.ndarr
     if kind == "gap_positive_temperature_scaled":
         r = C.gap_positive_test(probs_ts[(m, t["rung"])], y, class_index(t["class"]), n_boot, seed)
         return {k: r[k] for k in ("estimate", "lo", "hi", "p_value", "n_undefined")}
+    if kind == "information_vs_confidence":
+        # P-6 (D-083): on one rung, over images of the given true classes with a computed information value, does the
+        # per-image information limit predict the ensemble's correctness better than the ensemble's own confidence?
+        classes = [class_index(c) for c in t["classes"]]
+        p = probs[(m, t["rung"])]
+        v = np.asarray(info[(t["rung"], t["measure"])], dtype=np.float64)
+        in_cls = np.isin(y, classes)
+        keep = in_cls & np.isfinite(v)
+        conf, correct = p.max(axis=1), p.argmax(axis=1) == y
+        r = C.auc_difference_test(v[keep], conf[keep], correct[keep], y[keep], lens[keep], n_boot, seed)
+        return {**{k: r[k] for k in ("estimate", "lo", "hi", "p_value", "n_undefined")},
+                "n_rows": int(keep.sum()), "n_missing_information": int((in_cls & ~keep).sum()),
+                "auc_information": C.auc(v[keep], correct[keep]), "auc_confidence": C.auc(conf[keep], correct[keep])}
     if kind == "auc_difference":
         classes = [class_index(c) for c in t["classes"]]
         a_all, b_all, ok_all, st_all, cl_all, missing = [], [], [], [], [], 0

@@ -50,3 +50,16 @@ Sources: `results/p3/information_v1.json` (information limit per test image), `r
 P-1 fails if vortex accuracy stays high under macro-model diversity (the models would then use morphology after
 all), or if confidence drops in step with accuracy (honest models). P-3 fails if the oracle S/N predicts
 correctness as well as or better than the refit S/N. Any of these is a reportable result.
+
+## Addendum, 2026-11-21 (before the prereg-v1 tag; no shifted result has been computed): P-6
+
+- **P-6 (confidence versus the physical yardstick):** on the lens-diversity rung F3-large, the prior-aware S/N of
+  each true cdm or vortex image predicts whether the ensemble classifies it correctly better than the ensemble's
+  own confidence does. Reason for expecting it: P-1 predicts confident errors on vortex images under lens
+  diversity, i.e. confidence that no longer tracks correctness, while the information limit is computed from the
+  physics of each image. Strongest expectation for the from-scratch ResNet-18; the pretrained models may keep
+  more of the link.
+- **What would count against it:** the AUC difference is not positive, meaning confidence ranks the errors at
+  least as well as the yardstick. That would be a positive finding about these models and is reported as such.
+- Added on the recommendation of the pre-tag research pass (`docs/research/P4_pretag_research_2026-11-21.md`),
+  decision D-083.

@@ -49,7 +49,7 @@ values are taken from R0. The ladder is `configs/p4_ladder_v1.yaml` (21 rungs, g
 | F4 source complexity | `source_model` | `cosmos_twin` (control), `cosmos` (real galaxy; test pool only) | U6 |
 | F5 physical subhaloes | `substructure_model: pyhalo_cdm`, `pyhalo_sigma_sub` | 0.025 (fiducial), 0.05, 0.1; cdm class only | design v4 and `p3b_information_pyhalo_v3` |
 | F6 line-of-sight haloes | `pyhalo_los_normalization` on top of F5-fiducial | 0.5, 1 (0 is F5-fiducial) | physics; design run required before sealing (WP3) |
-| F7 instrument | `instrument_settings`, resampled to the R0 grid | Euclid VIS, HST F160W | lenstronomy ObservationConfig |
+| F7 instrument | `instrument_settings`, resampled to the R0 grid | Euclid VIS, HST F160W | lenstronomy ObservationConfig presets (the HST F160W preset's 0.08″ PSF is lenstronomy's drizzled-image setting, about half the undrizzled width; the paper describes the rung as that preset) |
 | R4a realistic observation | F7 Euclid VIS + F3 medium + F4 real galaxies; benchmark substructure | 1 | realism defined by an instrument, not by arbitrary mid levels |
 | R4b realistic everything | R4a + F5 fiducial + F6 at 1 | 1 | the case an astronomer would call realistic |
 
@@ -103,7 +103,8 @@ hypotheses, pooled power for accuracy differences under Holm).
   yardstick on rungs with a line of sight. Estimator (D-057, D-058): the sample covariance of M renders (M = 128 on
   the sealed F6 and R4b sets, because the cdm class narrowly failed the convergence rule at M = 64 on the design
   run, D-062; set in the information run's own config) is
-  inflated by the random-matrix factor t* (headline value), bracketed by a 4-fold cross-fit (conservative) and the
+  inflated by the random-matrix factor t* (headline value; the full-strength design run converged at M = 64 as well,
+  and M = 128 was kept for margin, D-070), bracketed by a 4-fold cross-fit (conservative) and the
   plain plug-in (optimistic); images where t* has no finite value are flagged, not reported. Convergence rule
   (D-058, fixed before the design re-run): t* finite for at least 95% of images, signed median change of the
   inflated value from M/2 to M below 0.02 in size, and class medians ordered cross-fit ≤ inflated ≤ plug-in;
@@ -112,6 +113,18 @@ hypotheses, pooled power for accuracy differences under Holm).
   **Instrument rungs (F7, R4):** the limit is computed on the instrument's own pixel grid before resampling to the
   R0 grid; resampling cannot add information, so this is an upper bound on the information in the images the
   classifiers see.
+- **How the yardstick relates to detection statistics in the literature (wording, D-083):** the flat-prior linear
+  S/N² is the Fisher (Asimov) likelihood-ratio statistic for "substructure versus none" with the nuisance parameters
+  profiled to first order (Cowan et al. 2011, arXiv:1007.1727); sensitivity studies of real lenses use this
+  statistic with a threshold of about 10 (S/N ≈ 3.16; Vassilakis et al. 2026, arXiv:2610.02315) or Bayesian evidence
+  thresholds corresponding to several sigma (Despali et al. 2022, arXiv:2111.08718; O'Riordan et al. 2023,
+  arXiv:2211.15679). C2's threshold of 3 is therefore at the lenient end. Every S/N here is computed on the
+  NOISE-FREE images with the true substructure known exactly (an expected, median-sensitivity value, not a value
+  measured from a noisy image), so it is an upper bound on what any observer can extract from that image.
+- **Secondary metrics added before the tag (D-083):** failure-detection AUROC of the maximum predicted probability
+  (how well confidence ranks a model's own errors, independent of accuracy; AUGRC alone rises whenever accuracy
+  falls, `traub2024`); smooth ECE (`basiok2023`) beside the binned ECE. The class-conditional gap is top-label
+  calibration conditional on the predicted class (Gupta and Ramdas 2021, arXiv:2107.08353).
 - **Ideal-observer ceiling (descriptive):** for the two-class question "class c or no substructure" with equal
   priors and a known-template Gaussian model, an S/N of d allows at most accuracy Φ(d/2). Reported per rung
   beside each model's accuracy on the same two-class question (probabilities renormalised over the two classes).
@@ -144,6 +157,10 @@ hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis).
   resamples whole LENSES with all their rungs, stratified by true class, because the same sealed lens appears on
   every rung).
   *Against:* the oracle predicts as well or better.
+  *Rows (stated before the tag, re-audit L5):* R0 and the three F3 rungs contribute every cdm and vortex lens
+  (2,500 per class); the three F2 rungs contribute the first 1,000 lenses per class, the pre-stated information
+  subset of §4. A row whose information value is not finite (for example a failed refit) is dropped from the
+  statistic and the count of dropped rows is reported; the same rule applies to C2 and P-6.
 - **P-4 (3 tests):** on F5-fiducial the gap on cdm predictions exceeds its R0 value, G_cdm(F5) − G_cdm(R0) > 0
   (paired bootstrap): models stay confident when they say "cdm" on images that carry no signal once the lens is
   refitted (flat-prior refit S/N). For an observer who knows the benchmark's FIXED lens, the prior-aware S/N of the
@@ -154,10 +171,37 @@ hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis).
   validation log-probabilities (§8 item 2); each member, for the robustness rule, with its own temperature.
   *Against:* not positive.
 
-**Family: 16 tests, Holm at 0.05.** The list lives in a machine-readable file (`configs/prereg_family_v1.yaml`,
+- **P-6 (3 tests; added before the tag, D-083): the title question as a confirmatory test.** On F3-large, over the
+  true cdm and true vortex images (all 2,500 lenses per class; rows with a non-finite value dropped and counted),
+  the prior-aware S/N (`snr_prior`, the yardstick of §4 for F3) predicts the ensemble's correctness better than the
+  ensemble's own confidence (its maximum predicted probability): AUC(S/N → correct) − AUC(confidence → correct) > 0,
+  one-sided, bootstrap over whole lenses stratified by true class (`lenser.evaluate`, kind
+  `information_vs_confidence`). Images flagged as non-linear (`prior_nonlinearity_max`) are included; a secondary
+  analysis excludes them. *Against:* the difference is not positive, i.e. the model's confidence already ranks its
+  errors at least as well as the physical yardstick. Why it was added: the earlier family had no test linking the
+  model's confidence to the information limit, which is the paper's central question; comparing confidence within
+  low-S/N subgroups would condition on the true class (the flaw D-053 removed), so the test is a comparison of two
+  predictors of the same errors, as in P-3.
+
+**Family: 19 tests, Holm at 0.05.** The list lives in a machine-readable file (`configs/prereg_family_v1.yaml`,
 WP5); a script prints the count and the Holm levels from it before the tag.
 
-**Secondary (reported with intervals; Holm within their own family; cannot support abstract claims alone):**
+**Secondary families (defined before the tag, re-audit M1; each Holm-corrected within itself at 0.05; none can
+support an abstract claim alone; differences are two-sided, 2,000 resamples, same resampling unit as §6):**
+- S1, one family per metric (NLL, Brier, accuracy, AUGRC, failure-detection AUROC): the change from R0 on each of
+  the 20 other rungs, for each of the 3 ensembles (60 tests per family).
+- S2, calibration: top-label ECE above its noise floor (consistency resampling, §4) on each of the 21 rungs for each
+  of the 3 ensembles (63 tests).
+- S3, P-3 repeated with the prior-aware S/N in place of the refit S/N (3 tests); P-6 excluding non-linear images
+  (3 tests); P-1 at F3-small and F3-medium (6 tests): one family of 12.
+- S4, C2's share below S/N √10 and below S/N 10 on F5-fiducial (2 tests).
+- S5, fixes (P6): for each fix and each rung it applies to, the change in NLL and in ECE relative to the uncorrected
+  ensemble (one family per fix).
+Descriptive only (no test): the lensing-blind floor and worst-group tables (§7), per-seed results, the
+ideal-observer ceiling, P-6's statistic on every other R0-grid rung, and a pooled description of correctness and
+confidence against log S/N with and without rung terms.
+
+**Earlier list of secondary results (kept for the record; now organised by the families above):**
 NLL, Brier, accuracy and AUGRC differences from R0 for every rung and architecture; calibration tests above the
 noise floor; P-3 repeated with the prior-aware S/N; P-1 at the small and medium severities (dose-response);
 the lensing-blind floor and worst-group results (§7); per-seed results.
@@ -201,8 +245,8 @@ Saliency maps are not evidence and are not produced. Further controls are in `do
 5. Condition-aware temperature (a function of recorded PSF width and noise level), fitted on validation sets
    rendered at F1/F2 severities from registered validation seeds.
 Exact settings of fixes 3-5 (draw rule, DANN target and hyperparameters, temperature form, fit data, the rungs
-each fix applies to, and how rungs inside a fix's training conditions are labelled) are fixed in D-078 and in
-`configs/p4_fix_data_v1.yaml`; their training-side images are hashed and leakage-checked before the tag.
+each fix applies to, and how rungs inside a fix's training conditions are labelled) are fixed in D-078, D-084, `configs/p4_fix_data_v1.yaml` (data) and `configs/p6_fixes_v1.yaml` (every training and
+fitting setting, including those D-078 left open); their training-side images are hashed and leakage-checked before the tag.
 Comparisons of fixes are secondary except P-5. The architecture for fixes 3 and 4 is fixed here to avoid choosing
 it after seeing results.
 

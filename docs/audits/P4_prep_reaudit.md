@@ -29,7 +29,7 @@
 | Provenance of every in-scope results file | all `git_dirty: false`; each config existed at the recorded commit and is unchanged since; stored config equals today's YAML; the hash files read by `disjoint_v1/v2` are byte-identical at the pinned commits and today |
 | Information configs (`p4_info_sealed_v1_*`) | mutation test in scratch: changing subset size, M, a severity, a nuisance set, `refit_max_nfev` or the split id each makes `tests/test_info_sealed_configs.py` fail (7 of 7 caught) |
 | Confirmatory statistics on synthetic data | calibrated model gap about 0; planted gap growth recovered (p = 5e-4 at B = 2,000); no change gives p = 1; McNemar direction correct; exact binomial tail equals scipy; Holm adjustment correct |
-| `scripts/verify_bib.py paper/refs.bib --online` | see row 30 |
+| `scripts/verify_bib.py paper/refs.bib --online` | did not finish inside the 9-minute cap of this audit (108 entries with a 3 s pause and retries; it reports only at the end), stopped, no verdict |
 
 ## 2. Claims and checks
 
@@ -64,7 +64,7 @@
 | 27 | Nothing confirmatory computed before the tag (rule 2) | `results/`, `models/` | PASS | no sealed-set information results, no P4 model, no caller of `open_sealed_set`/`run_family` outside the package and tests |
 | 28 | Information runs on sealed lenses happen only after the tag (D-074) | `scripts/p3_information.py` | PASS with note | true today, but enforced by convention only: the runner re-renders the sealed lenses from seeds and never touches the seal machinery, and has no tag guard (defect M2) |
 | 29 | Sealed images are stored durably (previous audit, last item) | HANDOFF, D-066, D-075 | UNCLEAR (medium) | F6 (both) and F5_pyhalo_0.1 exist only in single Kaggle kernel outputs; pyHalo rungs are not guaranteed to re-render byte-identically, so a lost or overwritten output could not be rebuilt to match its seal; F5_pyhalo_0.025 is needed by P-4 (defect M3) |
-| 30 | References added in the phase resolve (D-067: 108 entries) | `paper/refs.bib` | see note | online verification result recorded in section 3 |
+| 30 | References added in the phase resolve (D-067: 108 entries) | `paper/refs.bib`, `results/p1/lit_search_v5.json` | UNCLEAR | the online check could not be completed within this audit's run-time cap; re-run `make verify-bib-online` once (about 10 minutes) and record the output. No P4 document cites a paper, so nothing pre-registered depends on it |
 | 31 | Decisions do not silently change the pre-registration | D-064..D-079 vs `docs/preregistration.md` | PASS | D-065 (250 per class) and D-074 (configs) are written into §4; D-078 is referenced from §8; D-079 changes only the leakage check's logic, which §10 does not fix. §4 does not yet mention the full-strength result of D-070 (defect L6) |
 | 32 | Wording vs code | `confirmatory.py:15`, D-078 | FAIL (low) | module docstring still defines the gap over the TRUE class (the code and §4 use the predicted class); D-078 says on F3-F6 the condition-aware temperature "equals a refitted scalar temperature", but it is exp(a) of the pooled 3-parameter fit, not a scalar refit on R0 data (defect L7) |
 | 33 | F7 HST rung realism | `configs/p4_ladder_v1.yaml`, lenstronomy `HST.py` | PASS with note | PSF FWHM 0.08" is lenstronomy's drizzled-PSF preset; its own comment gives about 0.15" for the undrizzled PSF. Must be described as the preset, not as the HST F160W PSF (defect L8) |

@@ -52,3 +52,9 @@ tests:
     per_model: true
     rung: F3_lens_large
     class: axion
+  - id: P-6
+    kind: information_vs_confidence   # on F3-large the prior-aware S/N predicts the ensemble's errors (true cdm and vortex images) better than the ensemble's own confidence (D-083)
+    per_model: true
+    rung: F3_lens_large
+    classes: [cdm, axion]
+    measure: snr_prior

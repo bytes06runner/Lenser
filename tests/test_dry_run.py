@@ -118,27 +118,27 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
             probs[(unit, r)] = E.rows_from_rung(ens, rung_data)
             probs_ts[(unit, r)] = E.rows_from_rung(softmax(np.log(np.clip(ens, 1e-12, 1)) / temps[unit]), rung_data)
         # information limit for cdm and axion rows (no_sub rows stay NaN)
-        I.batch_init(L.rung(LADDER, r).settings.to_dict(), 77, 4, I.DEFAULT_NUISANCE, 1e-8, 3)
-        for meas in ("snr_oracle", "snr_refit"):
+        I.batch_init(L.rung(LADDER, r).settings.to_dict(), 77, 4, I.DEFAULT_NUISANCE, 1e-8, 3, True)
+        for meas in ("snr_oracle", "snr_refit", "snr_prior"):
             info[(r, meas)] = np.full(len(y), np.nan)
         for row in np.flatnonzero(y > 0):
             out = I.batch_one((CLASSES[y[row]], int(rung_data["lens"][row] % 10**9)))
-            for meas in ("snr_oracle", "snr_refit"):
+            for meas in ("snr_oracle", "snr_refit", "snr_prior"):
                 info[(r, meas)][row] = out[meas]
-        for meas in ("snr_oracle", "snr_refit"):
+        for meas in ("snr_oracle", "snr_refit", "snr_prior"):
             info[(r, meas)] = E.rows_from_rung(info[(r, meas)], rung_data)
 
     # 4. the whole family, Holm-adjusted
     assert all(np.array_equal(index[r]["lens"], index["R0"]["lens"]) for r in index)   # same lenses, same rows
     res = E.run_family(family, probs, probs_ts, index, info, n_boot=200, allow_fewer_resamples=True)
     json.dumps(res, allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
-    assert res["n_tests"] == 16 and len(res["tests"]) == 16
+    assert res["n_tests"] == 19 and len(res["tests"]) == 19
     for t in res["tests"]:
         assert 0 < t["p_value"] <= 1 and t["p_holm"] >= t["p_value"] - 1e-12
         assert "undefined" not in t, t                              # every test really ran
     # the three model units are different models
     assert not np.allclose(probs[(family["model_units"][0], "R0")].values, probs[(family["model_units"][1], "R0")].values)
-    assert {t["hypothesis"] for t in res["tests"]} == {"C2", "P-1", "P-2", "P-3", "P-4", "P-5"}
+    assert {t["hypothesis"] for t in res["tests"]} == {"C2", "P-1", "P-2", "P-3", "P-4", "P-5", "P-6"}
 
     # code QA Q1: the loader refuses a folder that was not opened, or a file that changed after opening
     d = repo / "data" / "sealed" / L.set_name(LADDER, "R0")
@@ -171,13 +171,13 @@ def test_family_file_matches_the_preregistration_and_ladder():
     script = load_module("scripts/p4_family.py", "p4_family_check")
     family = yaml.safe_load((REPO_ROOT / "configs/prereg_family_v1.yaml").read_text())
     res = script.check(family, REPO_ROOT)
-    assert res["n_tests"] == 16 and res["smallest_bootstrap_p"] < min(res["holm_levels"])
-    assert res["holm_levels"][0] == pytest.approx(family["alpha"] / 16)
+    assert res["n_tests"] == 19 and res["smallest_bootstrap_p"] < min(res["holm_levels"])
+    assert res["holm_levels"][0] == pytest.approx(family["alpha"] / 19)
     bad = dict(family, bootstrap_resamples=10)
     with pytest.raises(SystemExit):
         script.check(bad, REPO_ROOT)
     wrong = dict(family, tests=family["tests"][:-1])
-    with pytest.raises(SystemExit):                        # the pre-registration says 16, the file would give 13
+    with pytest.raises(SystemExit):                        # the pre-registration says 19, the file would give 16
         script.check(wrong, REPO_ROOT)
     with pytest.raises(ValueError):
         E.expand_family(dict(family, tests=family["tests"] + [{"id": "X", "kind": "magic"}]))

@@ -66,6 +66,7 @@ def _world(n=400, seed=0):
     refit = np.where(y > 0, rng.uniform(0, 2, len(y)), np.nan)               # the P-3 setup cannot fake a P-1 effect
     for r in rungs:
         info[(r, "snr_oracle")], info[(r, "snr_refit")] = oracle, refit
+        info[(r, "snr_prior")] = refit                                        # P-6 uses the prior-aware S/N
     # P-3 for units 1 and 2: on the pooled rungs their correctness follows the refit S/N, not the oracle S/N
     def refit_driven(p, refit):
         q = p.copy()
@@ -99,9 +100,9 @@ def _run(family, probs, probs_ts, index, info, probs_seeds=None, probs_ts_seeds=
 
 def test_family_expands_to_sixteen_tests_and_checks_fields():
     tests = E.expand_family(FAMILY)
-    assert len(tests) == 16 and len({t["test_id"] for t in tests}) == 16
-    lv = E.holm_levels(16, 0.05)
-    assert lv[0] == pytest.approx(0.05 / 16) and lv[-1] == pytest.approx(0.05)
+    assert len(tests) == 19 and len({t["test_id"] for t in tests}) == 19
+    lv = E.holm_levels(19, 0.05)
+    assert lv[0] == pytest.approx(0.05 / 19) and lv[-1] == pytest.approx(0.05)
     with pytest.raises(ValueError):
         E.expand_family(dict(FAMILY, tests=[dict(FAMILY["tests"][1], **{"class": "vortex"})]))   # typo
     with pytest.raises(ValueError):
@@ -240,3 +241,34 @@ def test_information_vectors_from_runs_and_seals():
         E.information_vectors([doc({"R0": {"cdm": [1.0], "axion": [1.0]}}, seed=8)], seals, ["R0"], ["snr_refit"], n, 7, 3)
     with pytest.raises(ValueError, match="two runs"):
         E.information_vectors([r0, r0], seals, ["R0"], ["snr_refit"], n, 7, 3)
+
+
+def test_p6_information_versus_confidence_planted():
+    """P-6 (D-083): supported when correctness follows the information value and confidence is uninformative; not
+    supported when confidence already ranks the errors (here: confidence is a function of correctness)."""
+    rng = np.random.default_rng(5)
+    n = 300
+    y = np.repeat(np.arange(3), n)
+    lens = E.lens_ids(n)
+    snr = np.where(y > 0, rng.gamma(2.0, 2.0, len(y)), np.nan)
+    correct = np.where(y > 0, rng.random(len(y)) < 1 / (1 + np.exp(-(snr - 4.0))), True)
+    pred = np.where(correct, y, (y + 1) % 3)
+    conf = rng.uniform(0.4, 0.99, len(y))                                    # unrelated to correctness
+    p = np.full((len(y), 3), 0.0)
+    p[np.arange(len(y)), pred] = conf
+    for k in range(len(y)):
+        others = [c for c in range(3) if c != pred[k]]
+        p[k, others] = (1 - conf[k]) / 2
+    t = {"kind": "information_vs_confidence", "rung": "F3_lens_large", "classes": ["cdm", "axion"],
+         "measure": "snr_prior", "test_id": "P-6:u", "model": "u"}
+    info = {("F3_lens_large", "snr_prior"): snr}
+    r = E.run_test(t, {("u", "F3_lens_large"): p}, {}, y, lens, info, 499)
+    assert r["estimate"] > 0.2 and r["p_value"] < 0.01 and r["n_rows"] == 2 * n
+    assert r["auc_information"] > r["auc_confidence"]
+    honest = p.copy()                                                         # confidence high exactly when right
+    honest_conf = np.where(correct, 0.99, 0.4)
+    for k in range(len(y)):
+        honest[k] = (1 - honest_conf[k]) / 2
+        honest[k, pred[k]] = honest_conf[k]
+    r2 = E.run_test(t, {("u", "F3_lens_large"): honest}, {}, y, lens, info, 499)
+    assert r2["estimate"] < 0 and r2["p_value"] > 0.5

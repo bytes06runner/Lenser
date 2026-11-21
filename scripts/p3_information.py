@@ -254,6 +254,24 @@ def cross_check_oracle(variant_out: dict, oracle_path: Path) -> dict:
     return diffs
 
 
+SEALED_PAIRING_PREFIX = "p4_ladder_"   # datasets whose test splits are the sealed shift ladder (pre-registration §3)
+
+
+def require_prereg_tag_for_sealed(cfg: dict, repo_root: Path) -> None:
+    """Information runs on the SEALED ladder lenses (pairs_with a p4_ladder_* test split) re-render those lenses from
+    their seeds and compute confirmatory statistics (C2 on F5, P-3 and P-6 inputs). They may run only after the
+    pre-registration tag exists (rule 2; re-audit 2026-11-21 M2). Other runs (P3/P3b design runs) are unaffected."""
+    import subprocess
+
+    if not str(cfg.get("pairs_with", "")).startswith(SEALED_PAIRING_PREFIX):
+        return
+    tag = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "-q", "--verify", "refs/tags/prereg-v1"],
+                         capture_output=True, text=True)
+    if tag.returncode != 0:
+        raise SystemExit(f"{cfg.get('name')}: pairs with the sealed set {cfg['pairs_with']}; runs only after the "
+                         "prereg-v1 tag exists (rule 2)")
+
+
 def main(argv: list[str] | None = None) -> int:
     from lenser import provenance
     from lenser.registry import check_config_against_registry, load_registry
@@ -269,6 +287,7 @@ def main(argv: list[str] | None = None) -> int:
     if Path(args.out).exists():
         raise SystemExit(f"{args.out} exists; results files are never overwritten")
     cfg = yaml.safe_load(Path(args.config).read_text())
+    require_prereg_tag_for_sealed(cfg, Path(__file__).resolve().parents[1])
     check_config_against_registry({"name": cfg["name"], "base_seed": cfg["base_seed"],
                                    "splits": {cfg["split"]: {"split_id": cfg["split_id"]}}}, load_registry())
     validate_config(cfg)

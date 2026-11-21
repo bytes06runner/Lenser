@@ -1,0 +1,63 @@
+# Training and fitting settings of the P6 fixes (pre-registration §8; decisions D-078, D-084). Fixed BEFORE the
+# prereg-v1 tag (re-audit 2026-11-21 L3) so that no fix setting can be chosen after seeing results. The data of
+# fixes 3-5 are configs/p4_fix_data_v1.yaml (hashed, leakage-checked: results/p4/fix_data_hashes_v1.json).
+# tests/test_p6_fixes_config.py ties every value to D-078, the fix-data config and the final-model recipe.
+# Never edit after the prereg-v1 tag.
+name: p6_fixes_v1
+fix_data: configs/p4_fix_data_v1.yaml
+final_models: configs/p4_final_models_v1.yaml
+
+# Fix 1: one temperature per model and one per pooled ensemble, fitted on R0 VALIDATION logits only
+# (lenser.uncertainty.fit_temperature; the ensemble's temperature on the log of its pooled probabilities).
+temperature:
+  fit_split: val                 # p4_final_v1 split 1 at R0 conditions
+  ensemble: after_pooling
+
+# Fix 2: deep ensemble = mean of the members' probabilities (lenser.uncertainty.ensemble_probs), all 5 seeds.
+ensemble: {members: [0, 1, 2, 3, 4]}
+
+# Fix 3: realism augmentation. Model b (resnet18_pt) trained with its own recipe, unchanged, on the augmented renders.
+augmentation:
+  model: resnet18_pt
+  seeds: [0, 1, 2, 3, 4]
+  train_split: aug_train         # p4_fix_data_v1: split 0 re-rendered with per-image conditions
+  val_split: aug_val             # checkpoint = best NLL on the split-1 lenses rendered with the same draw rule
+  recipe_from: resnet18_pt       # = configs/p4_final_models_v1.yaml train.resnet18_pt (50 epochs, AdamW 3e-4, ...)
+  dihedral_augmentation: true    # the 8 square symmetries, as for every model
+  covered_rungs: [F1_psf_0.2, F1_psf_0.45, F1_psf_0.6, F2_noise_x2, F2_noise_x4, F2_noise_x8]   # labelled "covered by augmentation"
+
+# Fix 4: DANN (Ganin et al.). Settings D-078 left open are fixed here (D-084).
+dann:
+  model: resnet18_pt
+  seeds: [0, 1, 2]
+  source_split: train            # the final training split, labelled
+  target_split: dann_target      # p4_fix_data_v1 indices 0-9,999 per class, NEVER labelled
+  target_diagnostic_indices: [10000, 10999]   # held out, label-free diagnostic only
+  recipe_from: resnet18_pt       # AdamW lr 3e-4, wd 0.05 (no decay on norm/bias), warm-up 2, cosine, 50 epochs, AMP
+  epoch: one_pass_over_source    # an epoch = one shuffled pass over the 90,000 source images (128 per step)
+  target_sampling: cycle_reshuffled   # 128 target images per step from a loader reshuffled whenever it is exhausted
+  forward: concatenated          # source and target batch through the feature extractor together (256 images)
+  head: {layers: [512, 1024, 1024, 1], activation: relu, loss: binary_cross_entropy}
+  head_optimizer: same_as_backbone    # the head's parameters join the model's AdamW groups: same lr, schedule, decay rule
+  loss: classification_plus_domain    # loss = CE(source) + BCE(domain); lambda only scales the REVERSED gradient
+  grl_lambda: {form: ganin, gamma: 10.0}   # lambda_p = 2 / (1 + exp(-gamma p)) - 1, p = step / total steps
+  checkpoint: {metric: r0_val_nll, min_progress: 0.5}   # lowest R0-validation NLL among epochs with p >= 0.5
+  dihedral_augmentation: true
+  matched_rung: R4a              # reported as "in-domain for DANN"
+
+# Fix 5: condition-aware temperature log T = a + b ln(psf/0.087) + c ln(sigma/0.01), fitted on val_shift.
+condition_temperature:
+  fit_split: val_shift           # p4_fix_data_v1 split 3, 7 conditions x 3,000 lenses per class
+  form: {psf_reference: 0.087, noise_reference: 0.01}
+  weights: equal_per_condition
+  optimizer: {method: L-BFGS-B, start: [0.0, 0.0, 0.0], gtol: 1.0e-8, max_iter: 500}
+  applies_to: [R0, F1_psf_0.2, F1_psf_0.45, F1_psf_0.6, F2_noise_x2, F2_noise_x4, F2_noise_x8,
+               F3_lens_small, F3_lens_medium, F3_lens_large, F4_cosmos_twin, F4_cosmos,
+               F5_pyhalo_0.025, F5_pyhalo_0.05, F5_pyhalo_0.1, F6_los_0.5, F6_los_1]
+  not_applicable: [F7_euclid_vis, F7_hst_f160w, R4a, R4b]
+  check: leave_one_condition_out_nll   # reported as a check of the form only
+
+# Leakage checks the P6 jobs must run before training (re-audit L1, L2): assert_disjoint by content hash between
+# aug_train and aug_val, dann_target and val, and the DANN target's COSMOS galaxy ids against every sealed rung's
+# source_galaxy values.
+leakage_checks: [aug_train_vs_aug_val, dann_target_vs_val, dann_galaxies_vs_sealed_galaxies]

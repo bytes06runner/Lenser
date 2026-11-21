@@ -70,3 +70,29 @@ def test_config_matches_ladder_and_preregistration(path, ladder, info):
         for name in cfg["variants"]:
             s = L.rung(ladder, name).settings
             assert s.substructure_model == "pyhalo_cdm" and s.pyhalo_los_normalization == 0, name
+
+
+def test_sealed_information_runs_need_the_prereg_tag(tmp_repo):
+    """Re-audit 2026-11-21 M2: a sealed-set information config is refused before prereg-v1, allowed after;
+    design runs (not paired with the ladder) are never refused."""
+    import pytest
+
+    from conftest import git, load_module
+
+    mod = load_module("scripts/p3_information.py", "p3_information_guard")
+    sealed = {"name": "p4_info_sealed_v1_a2", "pairs_with": "p4_ladder_v1_R0/test"}
+    with pytest.raises(SystemExit, match="prereg-v1"):
+        mod.require_prereg_tag_for_sealed(sealed, tmp_repo)
+    mod.require_prereg_tag_for_sealed({"name": "design", "pairs_with": "p3_baselines_sim_v1/test"}, tmp_repo)
+    git(tmp_repo, "tag", "prereg-v1")
+    mod.require_prereg_tag_for_sealed(sealed, tmp_repo)
+
+
+def test_every_sealed_information_config_is_guarded():
+    import yaml
+
+    from conftest import REPO_ROOT, load_module
+
+    mod = load_module("scripts/p3_information.py", "p3_information_guard2")
+    for f in sorted((REPO_ROOT / "configs").glob("p4_info_sealed_v1_*.yaml")):
+        assert yaml.safe_load(f.read_text())["pairs_with"].startswith(mod.SEALED_PAIRING_PREFIX), f.name
