@@ -1,0 +1,3558 @@
+{
+  "provenance": {
+    "config": {
+      "catalogue": {
+        "keep_status": [
+          "A",
+          "X"
+        ],
+        "models": "J/ApJ/682/964/table5",
+        "targets": "J/ApJ/682/964/table4",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
+      },
+      "cutout": {
+        "pause_s": 1.0,
+        "size_px": 188,
+        "url": "https://mast.stsci.edu/hapcut/api/v0.1/astrocut"
+      },
+      "dest": "data/raw/hst_slacs",
+      "name": "u11_fetch_hst_slacs_v1"
+    },
+    "config_sha256": "0f026a8a7fa07893fd26468bfc0d729128ea01963abb4a42194f9e5d566079d8",
+    "created_utc": "2026-11-21T15:48:19+00:00",
+    "dataset_version": "MAST HAPcut + VizieR J/ApJ/682/964",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/u11_fetch_hst.py",
+      "sha256": "1672ff5e72308f45dbc4407710838fa16c36d1dafc70c21eb4a33719bdec09a1",
+      "tracked": true
+    },
+    "git_commit": "2db8afcb55899d369956425088c2e614e1ac4ff7",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "n_targets": {
+      "A": 70,
+      "X": 42
+    },
+    "n_with_acs_f814w": {
+      "A": 70,
+      "X": 42
+    },
+    "targets": {
+      "J0008-0004": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0008-0004",
+        "_DE": "-00.06894",
+        "_RA": "002.01233",
+        "bSIE": "1.16",
+        "f814w_member": "hst_cutout_skycell-p1232x03y19-ra2d0123-decs0d0689_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1232x03y19-ra2d0123-decs0d0689_acs_wfc_f814w.fits",
+            "sha256": "fa0f12a9b10c02b42c1f4dd81c573e3d69cd06e56e4396c80c462e242db05d16",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1233x19y19-ra2d0123-decs0d0689_acs_wfc_f814w.fits",
+            "sha256": "c1c921aac6b154add7bfc632498d79d451a9f2bab19cd81e9df66afae3a563c2",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1322x03y02-ra2d0123-decs0d0689_acs_wfc_f814w.fits",
+            "sha256": "65895b9c151b18790de9859ea5f47434acc820ec0ebd1fdcc63e45307f9e8a80",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1323x19y02-ra2d0123-decs0d0689_acs_wfc_f814w.fits",
+            "sha256": "0a5ec8ffbb266a9c8abf39c47e8f1d60109e0344fd9f40fa2d5ab6d614418dc1",
+            "size": 368640
+          },
+          {
+            "name": "hst_combined_skycells-ra2d0123-decs0d0689_acs_wfc_f814w.fits",
+            "sha256": "fde12b68a1b047b72405d581f3324d89e0f9b1565d17ee236425c2259393d39d",
+            "size": 599040
+          }
+        ],
+        "zBG": "1.1924",
+        "zFG": "0.4400",
+        "zip_sha256": "185d136ceabf63ab29c09b8281b795717398095865ef89f3754f3d36fd76fcdc",
+        "zip_size": 2075014
+      },
+      "J0028-0929": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J0028-0929",
+        "_DE": "-09.49286",
+        "_RA": "007.07446",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1056x15y13-ra7d0744-decs9d4928_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1056x15y13-ra7d0744-decs9d4928_acs_wfc_f435w.fits",
+            "sha256": "e1441e491f832b54f4b421d9ba1c9049b5e5a4f9928e954a7bb91b86dbc34ba5",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1056x15y13-ra7d0744-decs9d4928_acs_wfc_f814w.fits",
+            "sha256": "e3362077678b6ca0024541bdda42c544b238be82c7bd498e87af1ba7324ac775",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.7146",
+        "zFG": "0.0565",
+        "zip_sha256": "91316a7c81e62cdd103974fcbc71f71a86b19d32f9ba75b920f0195710b5facb",
+        "zip_size": 723466
+      },
+      "J0029-0055": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0029-0055",
+        "_DE": "-00.93069",
+        "_RA": "007.28237",
+        "bSIE": "0.96",
+        "f814w_member": "hst_cutout_skycell-p1234x14y15-ra7d2823-decs0d9306_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1234x14y15-ra7d2823-decs0d9306_wfc3_ir_f160w_coarse.fits",
+            "sha256": "130ab4ab7e9a81cb3c40cd4fef5102da691e182d37281e2812aefd2edbe34743",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1234x14y15-ra7d2823-decs0d9306_acs_wfc_f814w.fits",
+            "sha256": "57fe3e699d52d2d3ac9d8762c227875dd1c2fe4726ab64a74906a604db1656ed",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1234x14y15-ra7d2823-decs0d9306_wfc3_ir_f160w.fits",
+            "sha256": "e0f61d37e68378f129f3bd268839ec86ca8b1680986cf58d2bed3a562e92fee2",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.9313",
+        "zFG": "0.2270",
+        "zip_sha256": "0f593a77fbe378289fb39e6f343ff1f9603420af00789f0a99b2665de25086ab",
+        "zip_size": 1106802
+      },
+      "J0037-0942": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0037-0942",
+        "_DE": "-09.70558",
+        "_RA": "009.47171",
+        "bSIE": "1.53",
+        "f814w_member": "hst_cutout_skycell-p1056x05y12-ra9d4717-decs9d7055_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1056x05y12-ra9d4717-decs9d7055_acs_wfc_f435w.fits",
+            "sha256": "4c025cbdcb011db21b4141e46ed10d94d78ecdc465a0aeb2ae63682c627eb5c7",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1056x05y12-ra9d4717-decs9d7055_acs_wfc_f814w.fits",
+            "sha256": "70ed8a1c01a150f5ed7f443dc055816a5cd794d4493ae4f2bc457f5dda58e2de",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.6322",
+        "zFG": "0.1955",
+        "zip_sha256": "40082d1dd0e5090a1f43560417e0f2d573e15bf0c987b8e1b13e85cdfa4a30fc",
+        "zip_size": 723466
+      },
+      "J0044+0113": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0044+0113",
+        "_DE": "+01.22017",
+        "_RA": "011.01208",
+        "bSIE": "0.79",
+        "f814w_member": "hst_cutout_skycell-p1325x15y08-ra11d0120-decn1d2201_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1325x15y08-ra11d0120-decn1d2201_acs_wfc_f814w.fits",
+            "sha256": "9af73b55ea94c7ff323423f993822e619999c56d04d4531f310ad8ff802fd268",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.1965",
+        "zFG": "0.1196",
+        "zip_sha256": "ce2331ea84743369ba033e50d2c697d87e8973815e3bf96ac9ee7558226555a8",
+        "zip_size": 363186
+      },
+      "J0109+1500": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0109+1500",
+        "_DE": "+15.00903",
+        "_RA": "017.39054",
+        "bSIE": "0.69",
+        "f814w_member": "hst_cutout_skycell-p1594x07y15-ra17d3905-decn15d0090_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1594x07y15-ra17d3905-decn15d0090_acs_wfc_f814w.fits",
+            "sha256": "53544dc7845b0436c9f564d752c7ebcef92bb002e45a0cfb3bbb9ab9e34367ff",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.5248",
+        "zFG": "0.2939",
+        "zip_sha256": "fbd297035f9deef4c727753c93ab3905b3d18a069d6ffc6de8347a6653f213e3",
+        "zip_size": 363188
+      },
+      "J0157-0056": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0157-0056",
+        "_DE": "-00.94058",
+        "_RA": "029.49558",
+        "bSIE": "0.79",
+        "f814w_member": "hst_cutout_skycell-p1239x05y15-ra29d4955-decs0d9405_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1239x05y15-ra29d4955-decs0d9405_acs_wfc_f814w.fits",
+            "sha256": "cd59399bf7813d143b0e15b849895ff379607d9e03c3d7bdbfb40868110faf02",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.9243",
+        "zFG": "0.5132",
+        "zip_sha256": "4e3fd220c3edb99136d2a062064982ffb37f8be5f22337e157d7a2e9b34deb34",
+        "zip_size": 374706
+      },
+      "J0216-0813": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0216-0813",
+        "_DE": "-08.22925",
+        "_RA": "034.21892",
+        "bSIE": "1.16",
+        "f814w_member": "hst_cutout_skycell-p1062x03y18-ra34d2189-decs8d2292_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1062x03y18-ra34d2189-decs8d2292_acs_wfc_f435w.fits",
+            "sha256": "bb897c26c13eb1d5637872c566437a483cc9766a15b672e4892fb51cd14b756d",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1062x03y18-ra34d2189-decs8d2292_acs_wfc_f555w.fits",
+            "sha256": "67d2a63273a7ae06a86eb74da81ae33e67f5fd2e5e9e2564b8cf490550370dd7",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1062x03y18-ra34d2189-decs8d2292_acs_wfc_f814w.fits",
+            "sha256": "ee7e67b63f43ba9087f11e8408ae3971cbb6979d4052b588cc72daae7308fe51",
+            "size": 377280
+          },
+          {
+            "name": "hst_cutout_skycell-p1151x03y02-ra34d2189-decs8d2292_acs_wfc_f435w.fits",
+            "sha256": "27cd4b45ea9c37b4b6dee496ffe6236ad8348ec9808675daf08d6c40f4e0c85d",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1151x03y02-ra34d2189-decs8d2292_acs_wfc_f555w.fits",
+            "sha256": "5c2621529450784d23f7d1a0ade7235960a55be0feae86dd097cd5e3a27db097",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1151x03y02-ra34d2189-decs8d2292_acs_wfc_f814w.fits",
+            "sha256": "bb9ec51ef3d24a09cbe96bdade0c1d67fd54a34ec4d60990c9bfc9f1cb940ca5",
+            "size": 377280
+          },
+          {
+            "name": "hst_combined_skycells-ra34d2189-decs8d2292_acs_wfc_f435w.fits",
+            "sha256": "823a7402b272539cc2464032fecd299c7d2ce410d12e6d94484d84e629705777",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra34d2189-decs8d2292_acs_wfc_f555w.fits",
+            "sha256": "d0e6cdd8e0b2966ce7790fc65f25a1e7e622cde054c3a4e6e61e317ffab69d84",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra34d2189-decs8d2292_acs_wfc_f814w.fits",
+            "sha256": "8b0801c85d0807dfb98003fe5052f242488ec4e72a8be02aaab96f7642b21adf",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.5235",
+        "zFG": "0.3317",
+        "zip_sha256": "9caaddf7f2664acb66c0dbba6bbd491ad50bea7ec508ed8e56354e336e4f8314",
+        "zip_size": 4011484
+      },
+      "J0252+0039": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0252+0039",
+        "_DE": "+00.66622",
+        "_RA": "043.18837",
+        "bSIE": "1.04",
+        "f814w_member": "hst_cutout_skycell-p1333x14y05-ra43d1883-decn0d6662_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1333x14y05-ra43d1883-decn0d6662_wfc3_ir_f160w_coarse.fits",
+            "sha256": "cd9e95783cdcac1a1d967c83207219ef298035e139d2f46feb2a534638f80ff7",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1333x14y05-ra43d1883-decn0d6662_acs_wfc_f814w.fits",
+            "sha256": "307739de30876e3c7364d4ef78b5841b98f6c67778a8919fa96c45d877654da9",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1333x14y05-ra43d1883-decn0d6662_wfc3_ir_f160w.fits",
+            "sha256": "a3ff5199e04b211f64524eeca39f6f33f5b9359130935a80cf18da1932a11f56",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1333x14y05-ra43d1883-decn0d6662_wfc3_uvis_f390w.fits",
+            "sha256": "2c9457796a91657bddb59ad510f2fb5a6e1c2f6d21ca16d9275133df65b4189d",
+            "size": 385920
+          }
+        ],
+        "zBG": "0.9818",
+        "zFG": "0.2803",
+        "zip_sha256": "0a2facf8a91adc8bd606c663f68a43065b80a3a4905164d65a04e26f6d00ac4a",
+        "zip_size": 1498776
+      },
+      "J0330-0020": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0330-0020",
+        "_DE": "-00.34775",
+        "_RA": "052.55058",
+        "bSIE": "1.10",
+        "f814w_member": "hst_cutout_skycell-p1245x09y18-ra52d5505-decs0d3477_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1245x09y18-ra52d5505-decs0d3477_acs_wfc_f814w.fits",
+            "sha256": "fe5757fbbd99e81ef96daa939577a3069a242a66ca86d79afb6d04cb05e74666",
+            "size": 380160
+          },
+          {
+            "name": "hst_cutout_skycell-p1335x09y01-ra52d5505-decs0d3477_acs_wfc_f814w.fits",
+            "sha256": "f2afb5b97c354ab378eafd27082f94dea4dc0d3ca6a38811597587c70b0fab7f",
+            "size": 374400
+          },
+          {
+            "name": "hst_combined_skycells-ra52d5505-decs0d3477_acs_wfc_f814w.fits",
+            "sha256": "039edc3ef8347b9184303f94d8e8c0f9367565f4097a7bdada83e267ecf5c2c9",
+            "size": 596160
+          }
+        ],
+        "zBG": "1.0709",
+        "zFG": "0.3507",
+        "zip_sha256": "b37c2f6f72f8afbb15ac8cfd15ddb087df332fd60d1f188a696bc367dceb659d",
+        "zip_size": 1351576
+      },
+      "J0354-0648": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J0354-0648",
+        "_DE": "-06.81189",
+        "_RA": "058.74362",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1158x19y08-ra58d7436-decs6d8118_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1158x19y08-ra58d7436-decs6d8118_acs_wfc_f435w.fits",
+            "sha256": "cff760c59462ab7154b03b319467b4fb9cc48ecddc9b687b7d33f470f21d6226",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1158x19y08-ra58d7436-decs6d8118_acs_wfc_f814w.fits",
+            "sha256": "090f2362905c00b6ec8cda74ce32614cc7a54615a74b3768a9a2fc5a2227db96",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.3808",
+        "zFG": "0.1301",
+        "zip_sha256": "f40a5f75fe58592a1194170087712a4b91b554d22b3be9a901ab05b84ee4707c",
+        "zip_size": 726350
+      },
+      "J0405-0455": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0405-0455",
+        "_DE": "-04.93122",
+        "_RA": "061.39754",
+        "bSIE": "0.80",
+        "f814w_member": "hst_cutout_skycell-p1158x08y15-ra61d3975-decs4d9312_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1158x08y15-ra61d3975-decs4d9312_acs_wfc_f814w.fits",
+            "sha256": "af9a3a8e56f01e10914ff9eaba71e58a585ba86c23d9a5a82c1c4d61bff2f838",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.8098",
+        "zFG": "0.0753",
+        "zip_sha256": "ac09dfc957634f65a5fdc7e68cb9b95ebb566f38eb29d324523661a7914b13b3",
+        "zip_size": 363186
+      },
+      "J0728+3835": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0728+3835",
+        "_DE": "+38.59047",
+        "_RA": "112.02062",
+        "bSIE": "1.25",
+        "f814w_member": "hst_cutout_skycell-p2107x04y14-ra112d0206-decn38d5904_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2107x04y14-ra112d0206-decn38d5904_wfc3_ir_f160w_coarse.fits",
+            "sha256": "66fa981dfc1a7b0c030a100c2b5cfd5e89bf2d8f19d98f5d010d7c196e214384",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2107x04y14-ra112d0206-decn38d5904_acs_wfc_f814w.fits",
+            "sha256": "abe7641e808fd93811bf968e24843aa6373989a7a70880aa9580b6848c64ab1e",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2107x04y14-ra112d0206-decn38d5904_wfc3_ir_f160w.fits",
+            "sha256": "16fbff068ccd81038effb263399dacf8b0a596bce9f7b9ec5acf7c6069e8ead9",
+            "size": 371520
+          }
+        ],
+        "zBG": "0.6877",
+        "zFG": "0.2058",
+        "zip_sha256": "4ed58991d80a8e9d8041bab75f51289acef79a3fc2a610b4864be79ed0097fc1",
+        "zip_size": 1115460
+      },
+      "J0737+3216": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0737+3216",
+        "_DE": "+32.27183",
+        "_RA": "114.36854",
+        "bSIE": "1.00",
+        "f814w_member": "hst_cutout_skycell-p2033x09y04-ra114d3685-decn32d2718_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2033x09y04-ra114d3685-decn32d2718_acs_wfc_f435w.fits",
+            "sha256": "04d2c25fea96ffb414ffc4de2ffb718602c6b244e878c6e826e552e982d9202f",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2033x09y04-ra114d3685-decn32d2718_acs_wfc_f555w.fits",
+            "sha256": "74450ea430acf0f0786d552cb84f166053a9504ca676ad3b7bd89940191182ab",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2033x09y04-ra114d3685-decn32d2718_acs_wfc_f814w.fits",
+            "sha256": "6ee1ac6ed9e67ff9c14ea833ea08e538b479965673247e1d60ebc557f674e254",
+            "size": 377280
+          },
+          {
+            "name": "hst_cutout_skycell-p2033x09y04-ra114d3685-decn32d2718_wfc3_uvis_f390w.fits",
+            "sha256": "a568167cdf38b2c07666e276b9166f62f44d3ef999df03db3e3ae8a7d07dbed1",
+            "size": 388800
+          }
+        ],
+        "zBG": "0.5812",
+        "zFG": "0.3223",
+        "zip_sha256": "5754e1fb66c8dfb6a99ee061e6aa67b83c0502c8e813a670fb56f1cc61ee338d",
+        "zip_size": 1498778
+      },
+      "J0742+3450": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J0742+3450",
+        "_DE": "+34.83386",
+        "_RA": "115.71600",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2033x04y15-ra115d716-decn34d8338_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2033x04y15-ra115d716-decn34d8338_acs_wfc_f814w.fits",
+            "sha256": "48fa8a6876a97e2d4dbb42a16c54ecb0dab77ab96aaa4bbed0fe36a4ad81fd16",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.7390",
+        "zFG": "0.0853",
+        "zip_sha256": "2c9777dabb05ba0c345d031a48f058bedaefaabd5ff8890aed66d39d1f795f5a",
+        "zip_size": 363188
+      },
+      "J0802+4504": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J0802+4504",
+        "_DE": "+45.08131",
+        "_RA": "120.67008",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2246x03y07-ra120d6700-decn45d0813_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2246x03y07-ra120d6700-decn45d0813_acs_wfc_f435w.fits",
+            "sha256": "8878ba68f1a31e6af5eb283f7f762121411d1c59fdecd82f08f5dfde8a4516b6",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2246x03y07-ra120d6700-decn45d0813_acs_wfc_f814w.fits",
+            "sha256": "7381ed03f486976413e6619c0a2f4a7a94ed24a5241553a7df6aefffc9f54bf7",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.4523",
+        "zFG": "0.1423",
+        "zip_sha256": "c17cb51de074d0871660951c82646d78efd996b4c0a3b0f3962e0b42c14e71b0",
+        "zip_size": 726358
+      },
+      "J0803+4536": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J0803+4536",
+        "_DE": "+45.61544",
+        "_RA": "120.99254",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2246x03y10-ra120d9925-decn45d6154_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2246x03y10-ra120d9925-decn45d6154_acs_wfc_f435w.fits",
+            "sha256": "d14c90fc7b72b6ad00f7c80ac115a75f85fa05ce7baefb4d65c48797dd95ab7f",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2246x03y10-ra120d9925-decn45d6154_acs_wfc_f814w.fits",
+            "sha256": "5216a445955349d876e5aeda0cd64fbd945d47dc31e0fdec47d5b12a330c60e9",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2247x19y10-ra120d9925-decn45d6154_acs_wfc_f435w.fits",
+            "sha256": "026aa05d5ba632adc13b66b82abb68aa1e08f821e0d0aff24e9ecddd08b36eef",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2247x19y10-ra120d9925-decn45d6154_acs_wfc_f814w.fits",
+            "sha256": "e97f0000fe6b7331ec551f4bb861a746842b0178f027c0c4c9be603da9d4cdfc",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra120d9925-decn45d6154_acs_wfc_f435w.fits",
+            "sha256": "137f567562fd66efd65e41435cb4af2db3d6dfb8d8e91eda5b698b657a161fe8",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra120d9925-decn45d6154_acs_wfc_f814w.fits",
+            "sha256": "a7cb64e444fdd8b0754bb1b29562f06b943f33cce83d4dd6f30f987b2ba52966",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.2938",
+        "zFG": "0.1313",
+        "zip_sha256": "9a094fa84892a3af46d5b27e4dc00099e4138de98fc13cb1d5795fe7bb1595ef",
+        "zip_size": 2639794
+      },
+      "J0808+4706": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0808+4706",
+        "_DE": "+47.11081",
+        "_RA": "122.24492",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2247x15y16-ra122d2449-decn47d1108_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2247x15y16-ra122d2449-decn47d1108_wfc3_ir_f160w_coarse.fits",
+            "sha256": "8aed2b77c25dd334d8aa9259ad8dbeea349b021d121f4e83e8890b2efd761a28",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2247x15y16-ra122d2449-decn47d1108_acs_wfc_f814w.fits",
+            "sha256": "01db60f57a02b010048eaf78e27f016dee993ca64c0d08d502003d571e212442",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2247x15y16-ra122d2449-decn47d1108_wfc3_ir_f160w.fits",
+            "sha256": "19f69326d78ca6e16d6bb9c34f8a04b1965fda292d61cf66df42cc9486ad90c7",
+            "size": 368640
+          }
+        ],
+        "zBG": "1.0251",
+        "zFG": "0.2195",
+        "zip_sha256": "e2828236c2ac0c2d30f137ba959e14c838b3e8af680c4c5576e8ef8980db5733",
+        "zip_size": 1112580
+      },
+      "J0822+2652": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0822+2652",
+        "_DE": "+26.87875",
+        "_RA": "125.67633",
+        "bSIE": "1.17",
+        "f814w_member": "hst_cutout_skycell-p1877x17y15-ra125d6763-decn26d8787_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1877x17y15-ra125d6763-decn26d8787_wfc3_ir_f160w_coarse.fits",
+            "sha256": "64298274509c090982ab4e1f35a25bc7911a5201f8deda7c3b5b96311c89030b",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1877x17y15-ra125d6763-decn26d8787_acs_wfc_f814w.fits",
+            "sha256": "d0cc37940a1776d74049093a8cdb4f57c0214f51211df0955ef341876d7d9a48",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1877x17y15-ra125d6763-decn26d8787_wfc3_ir_f160w.fits",
+            "sha256": "b570c8333ad43549df15d7f5ae27001f6c12078d92ed5f5af69234b811a247e8",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.5941",
+        "zFG": "0.2414",
+        "zip_sha256": "c154459b77977b53347bd563bb7dfc49f683230ae05f44f557ade5f8d58f6929",
+        "zip_size": 1112580
+      },
+      "J0841+3824": {
+        "Lens": "A",
+        "Mph": "L",
+        "Name": "J0841+3824",
+        "_DE": "+38.40381",
+        "_RA": "130.37004",
+        "bSIE": "1.41",
+        "f814w_member": "hst_cutout_skycell-p2111x10y13-ra130d3700-decn38d4038_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2111x10y13-ra130d3700-decn38d4038_wfc3_ir_f160w_coarse.fits",
+            "sha256": "c051921dfcafb943eb580476fe7ca146ca1a7249e43dcd6b5606debe960a6478",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2111x10y13-ra130d3700-decn38d4038_acs_wfc_f814w.fits",
+            "sha256": "f741ca54033b65308b06fc3e60843df0450309237ac46a9c4f5d018e6ee14750",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2111x10y13-ra130d3700-decn38d4038_wfc3_ir_f160w.fits",
+            "sha256": "f20ecf65d79a1e51931c58b0396d40595e65e7ecf6f01451b8e725b3daeb8639",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.6567",
+        "zFG": "0.1159",
+        "zip_sha256": "a33f4438f89f6ed50d60e27208c4e323583528c7f0eadc0f169f28b77bc6f3db",
+        "zip_size": 1112580
+      },
+      "J0847+0318": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J0847+0318",
+        "_DE": "+03.30628",
+        "_RA": "131.77871",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1355x12y16-ra131d7787-decn3d3062_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1355x12y16-ra131d7787-decn3d3062_acs_wfc_f435w.fits",
+            "sha256": "cbb886a979af9b164f54dbdfc9ee02d99a7d9ec13afc9639967e51ece49eef3b",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1355x12y16-ra131d7787-decn3d3062_acs_wfc_f814w.fits",
+            "sha256": "8ab47b82b5779b4526f1bf3891c3bac77cb1800599cd02bac922b0a149636cd5",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.4146",
+        "zFG": "0.1192",
+        "zip_sha256": "818c5506d7d6ebe5b3729884033eec1f1dce942c7f2c8b17fc6fb7ee63f051b7",
+        "zip_size": 726354
+      },
+      "J0903+4116": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0903+4116",
+        "_DE": "+41.26919",
+        "_RA": "135.81329",
+        "bSIE": "1.29",
+        "f814w_member": "hst_cutout_skycell-p2183x17y08-ra135d8132-decn41d2691_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2183x17y08-ra135d8132-decn41d2691_wfc3_ir_f160w_coarse.fits",
+            "sha256": "3dde8d83017b2ce3d9d884ec91889a465819994cce930585a27430dafb02a153",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2183x17y08-ra135d8132-decn41d2691_acs_wfc_f814w.fits",
+            "sha256": "3edae4b0cfa91ff4c6ad9025bff0b9939ce55b083ff520da21cd046d07afc69d",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2183x17y08-ra135d8132-decn41d2691_wfc3_ir_f160w.fits",
+            "sha256": "dcd5210973ddb1e133e3875c9bb55abe92085a94ba04b80cb61230a7c6fd1f3d",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2183x17y08-ra135d8132-decn41d2691_wfc3_uvis_f390w.fits",
+            "sha256": "519ba885c72ef919f6b0a293f070463e03d04d435837510c774080b54e31f3d3",
+            "size": 434880
+          }
+        ],
+        "zBG": "1.0645",
+        "zFG": "0.4304",
+        "zip_sha256": "5118e92fad13f1e404b3b9fff7c9b68a5f0340ae8ffabec576272665d0a2f6d2",
+        "zip_size": 1547752
+      },
+      "J0912+0029": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0912+0029",
+        "_DE": "+00.48367",
+        "_RA": "138.02212",
+        "bSIE": "1.63",
+        "f814w_member": "hst_combined_skycells-ra138d0221-decn0d4836_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_combined_skycells-ra138d0221-decn0d4836_acs_wfc_f814w.fits",
+            "sha256": "9e6b4b33df06dc89cb7454e93c206edc94c5dfb09acdd863946d1205fbc44a83",
+            "size": 607680
+          },
+          {
+            "name": "hst_cutout_skycell-p1356x02y05-ra138d0221-decn0d4836_acs_wfc_f555w.fits",
+            "sha256": "a91ee75b5faaeeebe00b1f6bd8256a187f8ec262345601d01172bbdfe036f878",
+            "size": 371520
+          },
+          {
+            "name": "hst_cutout_skycell-p1356x02y05-ra138d0221-decn0d4836_acs_wfc_f814w.fits",
+            "sha256": "18ae6b6cdf7a5b8390514e9f13b2c0b8735843aeceb0810b8edcd057e3f63c92",
+            "size": 371520
+          },
+          {
+            "name": "hst_cutout_skycell-p1356x02y05-ra138d0221-decn0d4836_wfc3_uvis_f390w.fits",
+            "sha256": "e7c5a0d9edcf7ca5ccfb4ddc6c3ba2005ec658c1d51340dc889ff8402506e3c7",
+            "size": 426240
+          },
+          {
+            "name": "hst_cutout_skycell-p1356x03y05-ra138d0221-decn0d4836_acs_wfc_f555w.fits",
+            "sha256": "f3b44845fc230976cbfc5236e904740d1f8d641e3d1f158fc31caee95daadb01",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1356x03y05-ra138d0221-decn0d4836_acs_wfc_f814w.fits",
+            "sha256": "ade25bd11ffd24d30b7326befd9727a30ffb7cdfb93ed12a46eb4005dc570d98",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1356x03y05-ra138d0221-decn0d4836_wfc3_uvis_f390w.fits",
+            "sha256": "cf9b65b998087c706fed795002a84ccb655094184940db30a1219f4bcd1eae95",
+            "size": 426240
+          },
+          {
+            "name": "hst_cutout_skycell-p1357x19y05-ra138d0221-decn0d4836_acs_wfc_f435w.fits",
+            "sha256": "0e25fd6efc6d4edbff5fac71e449f9d854d66c0ee4e0ccb9dfb4ae9f16c6fb86",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1357x19y05-ra138d0221-decn0d4836_acs_wfc_f555w.fits",
+            "sha256": "cefb2f3a44716c779629c52e3d57aa636f2e197f26cebbca85962bb913985893",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1357x19y05-ra138d0221-decn0d4836_acs_wfc_f814w.fits",
+            "sha256": "9b70dcdca164aaf6872af4f7e5d9103fa5affa569e2c874d957c4f44c008ebc0",
+            "size": 383040
+          },
+          {
+            "name": "hst_cutout_skycell-p1357x19y05-ra138d0221-decn0d4836_wfc3_uvis_f390w.fits",
+            "sha256": "351d60d583545f533dff0535d18b13394df1440d4ef763d41fb22e528f2c9199",
+            "size": 426240
+          },
+          {
+            "name": "hst_combined_skycells-ra138d0221-decn0d4836_acs_wfc_f555w.fits",
+            "sha256": "9be4a9c1ef9eeb10d0955d53fc588f04bc0d3eeef265b76111d27eb86d8ecc03",
+            "size": 599040
+          },
+          {
+            "name": "hst_combined_skycells-ra138d0221-decn0d4836_wfc3_uvis_f390w.fits",
+            "sha256": "eed8d03bcc646cf56fc7de6fbead757373f91e8e55ff10a3502eece207c07a66",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.3239",
+        "zFG": "0.1642",
+        "zip_sha256": "ec7bb22edf57355d0031218f81abf8d8d4ba1ca0b02022ca71e9a37ebd588b36",
+        "zip_size": 5680182
+      },
+      "J0912+4136": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J0912+4136",
+        "_DE": "+41.61028",
+        "_RA": "138.18462",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2183x09y09-ra138d1846-decn41d6102_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2183x09y09-ra138d1846-decn41d6102_acs_wfc_f814w.fits",
+            "sha256": "f6812832bcceb3183f0531be426a0f5725e42f78b59c2197136a64d5a68c0cb2",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.1377",
+        "zFG": "0.0646",
+        "zip_sha256": "04e476918ccf685e87d13cf4a5bba374919b04edadb5a751cc833a3ff31884e0",
+        "zip_size": 363190
+      },
+      "J0925+0814": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J0925+0814",
+        "_DE": "+08.23661",
+        "_RA": "141.49729",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1447x11y20-ra141d4972-decn8d2366_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1447x11y20-ra141d4972-decn8d2366_acs_wfc_f435w.fits",
+            "sha256": "4bb2f967c5f4d5672cca6d5c2e78f3ff353721863c1bd2395360cc753dc5b795",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1447x11y20-ra141d4972-decn8d2366_acs_wfc_f814w.fits",
+            "sha256": "a5564f6a27adf400608adc842f49939fa5944633e387ff8092951828e9aebee4",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1536x11y04-ra141d4972-decn8d2366_acs_wfc_f435w.fits",
+            "sha256": "851ff8db4af1f64d77476c2664fa424ff3f417b9281c5146d401119ba210d265",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1536x11y04-ra141d4972-decn8d2366_acs_wfc_f814w.fits",
+            "sha256": "2b569c95ae9ac24ee006b23b10b38dd48a5dfd273c0002ff613b668fa43d7e25",
+            "size": 360000
+          },
+          {
+            "name": "hst_combined_skycells-ra141d4972-decn8d2366_acs_wfc_f435w.fits",
+            "sha256": "4618ed6c39f501cc57d6b454a1b318b72a8e544e114992c12cdb61d992f306b8",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra141d4972-decn8d2366_acs_wfc_f814w.fits",
+            "sha256": "31f4e923e5d8cec0a893f2cc73102bec8e2fca8f0c22dfae692d64338d90e6db",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.2251",
+        "zFG": "0.1345",
+        "zip_sha256": "5d445d4b239cd1d272e6db1a0cf99980297f4d3e9848cb57166d471225d04231",
+        "zip_size": 2628262
+      },
+      "J0934+6034": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J0934+6034",
+        "_DE": "+60.57319",
+        "_RA": "143.60471",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2472x12y05-ra143d6047-decn60d5731_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2472x12y05-ra143d6047-decn60d5731_acs_wfc_f814w.fits",
+            "sha256": "f5e132c9d2c2d6e70233724b26e57d1b4f6fc058807c7641c4f6c23de54cf02a",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.2440",
+        "zFG": "0.1011",
+        "zip_sha256": "79abce7c23d9d8d5ef11a49d3d3e989ed242e7aba7d683adee4858a5eab79c9d",
+        "zip_size": 363190
+      },
+      "J0935-0003": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0935-0003",
+        "_DE": "-00.05967",
+        "_RA": "143.93304",
+        "bSIE": "0.87",
+        "f814w_member": "hst_cutout_skycell-p1268x11y19-ra143d9330-decs0d0596_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1268x11y19-ra143d9330-decs0d0596_acs_wfc_f435w.fits",
+            "sha256": "f367e5edb75cf05d24866f61f273ff3e365904407d987ea8f36cf8c93f368baa",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1268x11y19-ra143d9330-decs0d0596_acs_wfc_f814w.fits",
+            "sha256": "ff38d0290952125adc970cfb15297ee628ce67000c3e477737632b5cd13dc7d5",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1358x11y02-ra143d9330-decs0d0596_acs_wfc_f435w.fits",
+            "sha256": "cfa79f476db6fdb1dfa65b27dc3abda1351f1954e2cfe76c5d26040997591b59",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1358x11y02-ra143d9330-decs0d0596_acs_wfc_f814w.fits",
+            "sha256": "4e2b13e4e294ab41ad236c26a9eb1d94bca16b9ce8bab5e1df7ad78e9d496305",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra143d9330-decs0d0596_acs_wfc_f435w.fits",
+            "sha256": "b414517b09b4f142b344b187d965bba36e49f0d607e4c7b92aacd73a2e499c77",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra143d9330-decs0d0596_acs_wfc_f814w.fits",
+            "sha256": "78b6be0ba52d3ec6172083a1d75acb7bd6501caa440fc68cf4a75ca5f379e77f",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.4670",
+        "zFG": "0.3475",
+        "zip_sha256": "348865d5d2f1d33bbe91fe72d52b10d2a9dc8cfabbd5aadfdce78efd7bcdaa8d",
+        "zip_size": 2639782
+      },
+      "J0936+0913": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0936+0913",
+        "_DE": "+09.22661",
+        "_RA": "144.00321",
+        "bSIE": "1.09",
+        "f814w_member": "hst_cutout_skycell-p1537x18y08-ra144d0032-decn9d2266_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1537x18y08-ra144d0032-decn9d2266_wfc3_ir_f160w_coarse.fits",
+            "sha256": "8225d301e4b86fbeec643e7af4b3cb6379c10cf4a92329af6da029c0c42006b6",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1537x18y08-ra144d0032-decn9d2266_acs_wfc_f814w.fits",
+            "sha256": "d42600076193e81c12d103c4b6658800f49af42e3dd0285205d9d681d7630284",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1537x18y08-ra144d0032-decn9d2266_wfc3_ir_f160w.fits",
+            "sha256": "ee8cafa20c508870bd36eefda335cf9d486202736d1eabc5e42512edcd4c304d",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.5880",
+        "zFG": "0.1897",
+        "zip_sha256": "1d7bc7413663e079b9485e2883b1124bb99d8b9daef2c8eab1cc052104a73a9e",
+        "zip_size": 1112574
+      },
+      "J0946+1006": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0946+1006",
+        "_DE": "+10.11467",
+        "_RA": "146.73617",
+        "bSIE": "1.38",
+        "f814w_member": "hst_cutout_skycell-p1537x06y11-ra146d7361-decn10d1146_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1537x06y11-ra146d7361-decn10d1146_wfc3_ir_f160w_coarse.fits",
+            "sha256": "2e696cb2c5cad47d899137424fc64540c272bd94f8b6113be54ddff5de851e40",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1537x06y11-ra146d7361-decn10d1146_acs_wfc_f814w.fits",
+            "sha256": "0054953944cdfb618f2af9c5c1e574ad32537292ce0a5cb4375b3db6488d4b71",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1537x06y11-ra146d7361-decn10d1146_wfc3_ir_f160w.fits",
+            "sha256": "545bd108d8f6e65e3492b59528fb0d2ffda8d38bc27a57eef0786ce672c40204",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1537x06y11-ra146d7361-decn10d1146_wfc3_uvis_f336w.fits",
+            "sha256": "1685ad62d46a73c3360fed774758a636a0a483e7361caeef635e1933f3e3a92a",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1537x06y11-ra146d7361-decn10d1146_wfc3_uvis_f438w.fits",
+            "sha256": "d4f317333c8c9944f77d19f4f2cee8beab82e36cce4e6a547816adf677fa7f5e",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.6085",
+        "zFG": "0.2219",
+        "zip_sha256": "1cc0fd5d940d72ef1e5978cc86b2bd7d00479b95864c758a9d870573da55f096",
+        "zip_size": 1861964
+      },
+      "J0953+5205": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J0953+5205",
+        "_DE": "+52.09547",
+        "_RA": "148.33508",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2314x15y20-ra148d3350-decn52d0954_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2314x15y20-ra148d3350-decn52d0954_acs_wfc_f435w.fits",
+            "sha256": "65197102b8cc372b84e58ef20ef8b8a251b01bec7dea627d9478efbb1af9c154",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2314x15y20-ra148d3350-decn52d0954_acs_wfc_f814w.fits",
+            "sha256": "7f7b8163b41779c10f58fdb7fdd28f103505960f60fabe0439e64c9acd2f5ae3",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2372x17y03-ra148d3350-decn52d0954_acs_wfc_f435w.fits",
+            "sha256": "d2a60e19af5b600c034e8333d148a677e5ae69d80fea4f7266281b0cf03c05a5",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2372x17y03-ra148d3350-decn52d0954_acs_wfc_f814w.fits",
+            "sha256": "7ee5503c0524ffc25f565a482ae0c8c26d2f610fc33b5272c79b433a7e875780",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra148d3350-decn52d0954_acs_wfc_f435w.fits",
+            "sha256": "ee4b2f64a09aef0d51485ef9ea72ca484e376e7610556d03995ee944c8bd1d5f",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra148d3350-decn52d0954_acs_wfc_f814w.fits",
+            "sha256": "786f30f85a50c38d968b4e5ae039edc571af68bf4fbfe509faf09f333442d83d",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.4673",
+        "zFG": "0.1315",
+        "zip_sha256": "a55e492d2649d6bfc0636293fb87e11f983656937e1dfc1c7c54e8366cb09c53",
+        "zip_size": 2634034
+      },
+      "J0955+0101": {
+        "Lens": "A",
+        "Mph": "L",
+        "Name": "J0955+0101",
+        "_DE": "+01.02900",
+        "_RA": "148.83217",
+        "bSIE": "0.91",
+        "f814w_member": "hst_cutout_skycell-p1359x07y07-ra148d8321-decn1d029_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1359x07y07-ra148d8321-decn1d029_acs_wfc_f435w.fits",
+            "sha256": "388493612bc6c26699d68a11dc54b0a4c15f8cef29a349696d5757992202b985",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1359x07y07-ra148d8321-decn1d029_acs_wfc_f814w.fits",
+            "sha256": "f239aa5dace37bd4d62a75332cf79ffa1a94751f8fb7512ff554c1e79f52425f",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1359x08y07-ra148d8321-decn1d029_acs_wfc_f435w.fits",
+            "sha256": "a14f74986c4a0dd49289965bfa42cefa1a5bdb0e8ddaf2c7a949d874483f9a94",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1359x08y07-ra148d8321-decn1d029_acs_wfc_f814w.fits",
+            "sha256": "179b95a5954da586574059045ec98c8984ef06f4c3b098fcc70afdc125b79894",
+            "size": 360000
+          },
+          {
+            "name": "hst_combined_skycells-ra148d8321-decn1d029_acs_wfc_f435w.fits",
+            "sha256": "ad678148e8c0a4b79526e45182e9e0d850060461e24e7038e9c9e4818a096f7b",
+            "size": 587520
+          },
+          {
+            "name": "hst_combined_skycells-ra148d8321-decn1d029_acs_wfc_f814w.fits",
+            "sha256": "b6a5b2db923b08ea812329e345b318a824e50b4d29ec08658e733b67be956edf",
+            "size": 587520
+          }
+        ],
+        "zBG": "0.3159",
+        "zFG": "0.1109",
+        "zip_sha256": "b2f26c27d304fb0c45a57b69fef5327a5268d23989ce0f599d384ff292b38761",
+        "zip_size": 2616730
+      },
+      "J0956+5100": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0956+5100",
+        "_DE": "+51.00183",
+        "_RA": "149.12408",
+        "bSIE": "1.33",
+        "f814w_member": "hst_cutout_skycell-p2314x13y15-ra149d1240-decn51d0018_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2314x13y15-ra149d1240-decn51d0018_acs_wfc_f435w.fits",
+            "sha256": "5f1bb546f249fdd32f2257a2a4d778a853a2a0c7685d38a227eb20eda4ed37c9",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2314x13y15-ra149d1240-decn51d0018_acs_wfc_f555w.fits",
+            "sha256": "0159b44544ba345adccdeb33f36bf69fdeb01d603c9ca74a4ddc738215a781e3",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2314x13y15-ra149d1240-decn51d0018_acs_wfc_f814w.fits",
+            "sha256": "178f3a38b57413ff112cf46ab414f7abdb96bcda87ac3c0f7dc5c76ac084ad17",
+            "size": 377280
+          },
+          {
+            "name": "hst_cutout_skycell-p2314x13y15-ra149d1240-decn51d0018_wfc3_uvis_f390w.fits",
+            "sha256": "633e4fe3d783f8a46cc8d4593c20e76573553ac0ae5c5d6bb4347d2ee4898e29",
+            "size": 385920
+          }
+        ],
+        "zBG": "0.4699",
+        "zFG": "0.2405",
+        "zip_sha256": "b3e22f46f031a8540cc7c13b91f5f4dc880b6837057432997d3e9111b74c26d3",
+        "zip_size": 1501658
+      },
+      "J0959+0410": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0959+0410",
+        "_DE": "+04.17139",
+        "_RA": "149.93362",
+        "bSIE": "0.99",
+        "f814w_member": "hst_cutout_skycell-p1359x03y20-ra149d9336-decn4d1713_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1359x03y20-ra149d9336-decn4d1713_acs_wfc_f435w.fits",
+            "sha256": "507ca35cef0c71d22b06ad3ad8864b1ab2345d9b2628aadcb2fb7829406308bb",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1359x03y20-ra149d9336-decn4d1713_acs_wfc_f555w.fits",
+            "sha256": "e5d0ea18407dbd9deca6c0928c24302218bdb04f064c0befdf3e3719629dff14",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1359x03y20-ra149d9336-decn4d1713_acs_wfc_f814w.fits",
+            "sha256": "04564ef178041ad0d45cf4df72ae37e197f06e1df303f04e7fc65cdabfe311bd",
+            "size": 377280
+          },
+          {
+            "name": "hst_cutout_skycell-p1359x03y20-ra149d9336-decn4d1713_wfc3_uvis_f390w.fits",
+            "sha256": "ef5b856a2dc73700ff7eacf85cdacd7b3d0d15204407600dd9eb3c5128ffcd6d",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1449x10y03-ra149d9336-decn4d1713_acs_wfc_f435w.fits",
+            "sha256": "9d9b9676125bb00f8171958fa783763c15c8d058fe12fd5220194e7f72cd8218",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1449x10y03-ra149d9336-decn4d1713_acs_wfc_f555w.fits",
+            "sha256": "ca67d34a21a9694b4b7c38a4770856177dd10282f10d5e82cf3a95b2110dbcd3",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1449x10y03-ra149d9336-decn4d1713_acs_wfc_f814w.fits",
+            "sha256": "a29d1fff1340bfdbcdddbca9a18610009b62c89d8b0b9bb6204573b2c1894341",
+            "size": 377280
+          },
+          {
+            "name": "hst_cutout_skycell-p1449x10y03-ra149d9336-decn4d1713_wfc3_uvis_f390w.fits",
+            "sha256": "46cb63ca6775162560171e215f63b59f19e151048833399c0733ac2e8df53f43",
+            "size": 374400
+          },
+          {
+            "name": "hst_combined_skycells-ra149d9336-decn4d1713_acs_wfc_f435w.fits",
+            "sha256": "115bf659e63a168314c2b3ee4f5d2ff3c0b9a61495340267c38b33a90f4faa32",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra149d9336-decn4d1713_acs_wfc_f555w.fits",
+            "sha256": "3f8552618fdbdbf962ede7a20c359c86bd50e3bb1a2cde1a740ba35cdc7b1c81",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra149d9336-decn4d1713_acs_wfc_f814w.fits",
+            "sha256": "1ba523481334267d9c1f54bf1aadbe6d4f2ef49c1f763b327834ba9a55adae6c",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra149d9336-decn4d1713_wfc3_uvis_f390w.fits",
+            "sha256": "8348b83d53c520c02306aa42c8cc7346483aafb0ef10b6b8a2bb5256b0917062",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.5350",
+        "zFG": "0.1260",
+        "zip_sha256": "ae7af82a2ff1df6f924d4c48523013cfbd6cceff5fbb4025253b1eb8a8495630",
+        "zip_size": 5348674
+      },
+      "J0959+4416": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J0959+4416",
+        "_DE": "+44.27761",
+        "_RA": "149.75400",
+        "bSIE": "0.96",
+        "f814w_member": "hst_cutout_skycell-p2252x17y04-ra149d754-decn44d2776_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2252x17y04-ra149d754-decn44d2776_wfc3_ir_f160w_coarse.fits",
+            "sha256": "325cf29c15fed614d7c58b4a39b2de662c6f79bba38d9c2fed3343fc92554580",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2252x17y04-ra149d754-decn44d2776_acs_wfc_f814w.fits",
+            "sha256": "72db4b0b1197a002e37dd467a11af77089899125ed75d9877e20d20139ca0413",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2252x17y04-ra149d754-decn44d2776_wfc3_ir_f160w.fits",
+            "sha256": "a7e7768e55c2c08ac2b79c72d8a4dab5f64a5f0a58252f54c4f7240ec907bfd1",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.5315",
+        "zFG": "0.2369",
+        "zip_sha256": "faa7f523523dbee5df9fea9115ac80cfa2d03abf9f754a5ffe3cc94bb38006b2",
+        "zip_size": 1112574
+      },
+      "J1016+3859": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1016+3859",
+        "_DE": "+38.98425",
+        "_RA": "154.09525",
+        "bSIE": "1.09",
+        "f814w_member": "hst_cutout_skycell-p2116x14y15-ra154d0952-decn38d9842_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2116x14y15-ra154d0952-decn38d9842_wfc3_ir_f160w_coarse.fits",
+            "sha256": "c4303f9c5e44c451e9c788dd859d75a93a8aad275bef6ea0141704eced9f914c",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2116x14y15-ra154d0952-decn38d9842_acs_wfc_f814w.fits",
+            "sha256": "0b045a60cb5b497e525eb4cb5b386e18043fd4dbb4e7082b4f95aa2a150d3c74",
+            "size": 365760
+          },
+          {
+            "name": "hst_cutout_skycell-p2116x14y15-ra154d0952-decn38d9842_wfc3_ir_f160w.fits",
+            "sha256": "e0a7726b64990ff3b1b860095c8a8fcf102e3f62fe7a9c6c82537efc7b83d670",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.4394",
+        "zFG": "0.1679",
+        "zip_sha256": "a213cf191922286f98f1b9a6a7fa0f69824f12209373509050691a8c6e7a0f03",
+        "zip_size": 1103940
+      },
+      "J1020+1122": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1020+1122",
+        "_DE": "+11.37808",
+        "_RA": "155.11058",
+        "bSIE": "1.20",
+        "f814w_member": "hst_cutout_skycell-p1539x05y17-ra155d1105-decn11d3780_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1539x05y17-ra155d1105-decn11d3780_wfc3_ir_f160w_coarse.fits",
+            "sha256": "299b6676ffddbe2147e44662a199f73c239e851fc4264c12299274faee784432",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1539x05y17-ra155d1105-decn11d3780_acs_wfc_f814w.fits",
+            "sha256": "7def39156fab31c4c0ee52d42c5dc421e7874674c67d1da9b6b90687bb722003",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.5530",
+        "zFG": "0.2822",
+        "zip_sha256": "c8b4ce7ce8fba80223ecdc83bbd0e6d4d0dda45ac6efe5bed7361e421c47613a",
+        "zip_size": 743652
+      },
+      "J1023+4230": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1023+4230",
+        "_DE": "+42.50050",
+        "_RA": "155.88442",
+        "bSIE": "1.41",
+        "f814w_member": "hst_cutout_skycell-p2186x04y13-ra155d8844-decn42d5005_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2186x04y13-ra155d8844-decn42d5005_wfc3_ir_f160w_coarse.fits",
+            "sha256": "4d2e3b203c51998ff2baa01c0360ce46f2a948c30c2f35a7e46dbdbd156a6ae1",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2186x04y13-ra155d8844-decn42d5005_acs_wfc_f814w.fits",
+            "sha256": "1c6990c26a163707ed64959cf1812542e87891b39999240bb53d7cbbfe1df5b1",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2186x04y13-ra155d8844-decn42d5005_wfc3_ir_f160w.fits",
+            "sha256": "1e356b78fc23b35addb61a75795400ca2fb5e81ee9474b0d976975aa122a3ff5",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.6960",
+        "zFG": "0.1912",
+        "zip_sha256": "7d9738a5f175647f5d0f1c1f6b1d794e931261653ef562b6d1abbcdda3b5cdc4",
+        "zip_size": 1112580
+      },
+      "J1025-0035": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1025-0035",
+        "_DE": "-00.58819",
+        "_RA": "156.46383",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1271x09y17-ra156d4638-decs0d5881_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1271x09y17-ra156d4638-decs0d5881_acs_wfc_f435w.fits",
+            "sha256": "1f7034e8c4ef17639680d565854cfbaa5f8a0ab6c8db127d36abf5058a07b700",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1271x09y17-ra156d4638-decs0d5881_acs_wfc_f814w.fits",
+            "sha256": "7a7518022cfffe6eb886aa878ba9fe63ff5f0b6c1d73dcb312a98adba3a18d92",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.2764",
+        "zFG": "0.1589",
+        "zip_sha256": "06046e2cbad55e61b93bd79fef6743777333b9b82c599cef3a41e8087aadb4d6",
+        "zip_size": 726354
+      },
+      "J1029+0420": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1029+0420",
+        "_DE": "+04.33383",
+        "_RA": "157.34558",
+        "bSIE": "1.01",
+        "f814w_member": "hst_cutout_skycell-p1451x13y04-ra157d3455-decn4d3338_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1451x13y04-ra157d3455-decn4d3338_wfc3_ir_f160w_coarse.fits",
+            "sha256": "80d7a778f8157ca4a8b8bcb0ceec81c1a56647970c78adbe6cc602d4b9e0fc6c",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1451x13y04-ra157d3455-decn4d3338_acs_wfc_f814w.fits",
+            "sha256": "02eb0f1bf24e60f2d78a0c2c8a99cb8125d16b0fba816058542880b22025a019",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1451x13y04-ra157d3455-decn4d3338_wfc3_ir_f160w.fits",
+            "sha256": "30d20168c78773ec5d93eb0071bba0a46c59969a0635efbc0ac015a532e076cb",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.6154",
+        "zFG": "0.1045",
+        "zip_sha256": "4b514bfd2765d2546dcc0b890f5320b3862bcf3552dfd7cb977b48e8dbd8e79a",
+        "zip_size": 1112574
+      },
+      "J1032+5322": {
+        "Lens": "A",
+        "Mph": "L",
+        "Name": "J1032+5322",
+        "_DE": "+53.37636",
+        "_RA": "158.14933",
+        "bSIE": "1.03",
+        "f814w_member": "hst_cutout_skycell-p2373x08y08-ra158d1493-decn53d3763_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2373x08y08-ra158d1493-decn53d3763_wfc3_ir_f160w_coarse.fits",
+            "sha256": "0bb2695f2ca19d971f60abf85d1d41c6ca2dbefa4f2eb22b106a6b71d7d1983f",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2373x08y08-ra158d1493-decn53d3763_acs_wfc_f814w.fits",
+            "sha256": "699531ca44e54b3e3b43f6d330200d0a8992fc3e6d7dc1e1928f9fb79daa6ac5",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2373x08y08-ra158d1493-decn53d3763_wfc3_ir_f160w.fits",
+            "sha256": "0868911886a65901250b13dade3d2d77175d70850a4c2dacbe576704cdf1d6d4",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.3290",
+        "zFG": "0.1334",
+        "zip_sha256": "d14639ed9d2a61c866878813f37546134e90997b3b33773d1fcce2b91c80e7d8",
+        "zip_size": 1112580
+      },
+      "J1039+0513": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1039+0513",
+        "_DE": "+05.22661",
+        "_RA": "159.76758",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1451x03y08-ra159d7675-decn5d2266_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1451x03y08-ra159d7675-decn5d2266_acs_wfc_f814w.fits",
+            "sha256": "2be8092e25a633dfadc178ac471fa323ef4878751feeec2a27e1686863c9d119",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1452x19y08-ra159d7675-decn5d2266_acs_wfc_f814w.fits",
+            "sha256": "62bee019d111e4c51e0e61353acb844f5379ef993e18fd5960a340b59a046b25",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra159d7675-decn5d2266_acs_wfc_f814w.fits",
+            "sha256": "9fe73db129990294e08b2bbfe4031f3e6c9ad5fa27cf21199bc2edc420293734",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.3627",
+        "zFG": "0.0668",
+        "zip_sha256": "9f491eb584413f5b5e9215e4985582396f9abf42d07c20201d536d718c186198",
+        "zip_size": 1319902
+      },
+      "J1046+4151": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1046+4151",
+        "_DE": "+41.85447",
+        "_RA": "161.52887",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2188x19y10-ra161d5288-decn41d8544_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2188x19y10-ra161d5288-decn41d8544_acs_wfc_f814w.fits",
+            "sha256": "c799ef871ac53c958dce8d467f9e31359261a77c9b2bb8e92c0cb84ec8e7590a",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2188x19y11-ra161d5288-decn41d8544_acs_wfc_f814w.fits",
+            "sha256": "d77f5b93d4a02e518a833466f796b8b5e036d27ec4ba988c2df63777cdb11753",
+            "size": 374400
+          },
+          {
+            "name": "hst_combined_skycells-ra161d5288-decn41d8544_acs_wfc_f814w.fits",
+            "sha256": "e027b0ca4fd8f5b17e8745c5f09687bc2caf1eb0c1b836f988d340f92950bb5d",
+            "size": 587520
+          }
+        ],
+        "zBG": "0.7584",
+        "zFG": "0.1025",
+        "zip_sha256": "02cb97ed1c35aaa3458b3681f9df6bc9fe86a5cd652709e030ccddef1eb30dcf",
+        "zip_size": 1337188
+      },
+      "J1100+5329": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1100+5329",
+        "_DE": "+53.48719",
+        "_RA": "165.10162",
+        "bSIE": "1.52",
+        "f814w_member": "hst_cutout_skycell-p2374x07y09-ra165d1016-decn53d4871_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2374x07y09-ra165d1016-decn53d4871_acs_wfc_f435w.fits",
+            "sha256": "d442c3e72a5b3cdd1bf54e58fc50b506a4e209d627d2a26e0a62d2b1256e6b58",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2374x07y09-ra165d1016-decn53d4871_acs_wfc_f814w.fits",
+            "sha256": "1872f24fe557e0e17862e57da061cf79d2bb0d5ee241c18f460b3cc226fb2a59",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.8581",
+        "zFG": "0.3171",
+        "zip_sha256": "8cd9327cebaa86732a1a645c66d6791056e06aef6bab9cfb3fd7ae11937095b6",
+        "zip_size": 723478
+      },
+      "J1103+5322": {
+        "Lens": "A",
+        "Mph": "U",
+        "Name": "J1103+5322",
+        "_DE": "+53.37450",
+        "_RA": "165.78421",
+        "bSIE": "1.02",
+        "f814w_member": "hst_cutout_skycell-p2374x06y08-ra165d7842-decn53d3745_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2374x06y08-ra165d7842-decn53d3745_acs_wfc_f814w.fits",
+            "sha256": "f7c2bae410de9e2d07205b53f7b0ab7f609ddb718a35b89c03de56cf3809417e",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.7353",
+        "zFG": "0.1582",
+        "zip_sha256": "ed6c65df9f6051dfeee0b6b7a306fe1ea87ad09e137ec2b1c34282bae3bb184b",
+        "zip_size": 374710
+      },
+      "J1106+5228": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1106+5228",
+        "_DE": "+52.47717",
+        "_RA": "166.69229",
+        "bSIE": "1.23",
+        "f814w_member": "hst_cutout_skycell-p2374x03y05-ra166d6922-decn52d4771_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2374x03y05-ra166d6922-decn52d4771_acs_wfc_f435w.fits",
+            "sha256": "c560eb4437ee104501b3bd1978fde1668647a60aeb0d90011f06edc92fe16158",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2374x03y05-ra166d6922-decn52d4771_acs_wfc_f814w.fits",
+            "sha256": "43f180b005f50af9ce1c3c7b96971ab637db1f1fffdf26b64fa707e7381d7d30",
+            "size": 360000
+          }
+        ],
+        "zBG": "0.4069",
+        "zFG": "0.0955",
+        "zip_sha256": "ce1509b82ace7ef051149e6577d8fb2418cb739a0b7ccec9bf02c621c371bcae",
+        "zip_size": 720598
+      },
+      "J1112+0826": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1112+0826",
+        "_DE": "+08.43622",
+        "_RA": "168.21083",
+        "bSIE": "1.49",
+        "f814w_member": "hst_cutout_skycell-p1543x18y04-ra168d2108-decn8d4362_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1543x18y04-ra168d2108-decn8d4362_acs_wfc_f814w.fits",
+            "sha256": "64e9a92344b8e65c74a56cd46f30a0ef9baccd0d7a3ec6ee1fd93dac56ef7613",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.6295",
+        "zFG": "0.2730",
+        "zip_sha256": "59f6fa87fa376d51454b87dd941c32c2dc849c1b9fde319a51834fa2aafc5113",
+        "zip_size": 363188
+      },
+      "J1134+6027": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1134+6027",
+        "_DE": "+60.45375",
+        "_RA": "173.52454",
+        "bSIE": "1.10",
+        "f814w_member": "hst_cutout_skycell-p2476x16y05-ra173d5245-decn60d4537_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2476x16y05-ra173d5245-decn60d4537_wfc3_ir_f160w_coarse.fits",
+            "sha256": "28f4d0e9b9f38f8f570a8ea590e1c3ec9c4db83c46eeb12a2c30de73a866fbda",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2476x16y05-ra173d5245-decn60d4537_acs_wfc_f814w.fits",
+            "sha256": "7223d7e14069b8697ffe45a27758ba8021dd3f6f21a18a4ade40cfdd224333d7",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2476x16y05-ra173d5245-decn60d4537_wfc3_ir_f160w.fits",
+            "sha256": "ca0a4471997c0c432f709d70d36b51918d68e0892f674770888f1c64b6f84d57",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.4742",
+        "zFG": "0.1528",
+        "zip_sha256": "ef4447ea501e0075d10146abf9f3515700299a4cbde3371c9f97817461319cae",
+        "zip_size": 1101060
+      },
+      "J1136+0426": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1136+0426",
+        "_DE": "+04.44028",
+        "_RA": "174.15058",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1455x10y04-ra174d1505-decn4d4402_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1455x10y04-ra174d1505-decn4d4402_acs_wfc_f435w.fits",
+            "sha256": "7b57589db001c1305394faba430665f7e5c9281ba55502505eeb0744435da03e",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1455x10y04-ra174d1505-decn4d4402_acs_wfc_f814w.fits",
+            "sha256": "ef39dbe22345728a7ab71b2b1558a7bcab5f63b4af254a4480761a522af5b1d4",
+            "size": 360000
+          }
+        ],
+        "zBG": "0.5341",
+        "zFG": "0.1282",
+        "zip_sha256": "1eb5c65ca7521fe540a716138d020546bae0a21c4514810620cf3911f2bf9cc8",
+        "zip_size": 720594
+      },
+      "J1140+5640": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1140+5640",
+        "_DE": "+56.67903",
+        "_RA": "175.21954",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2428x05y06-ra175d2195-decn56d6790_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2428x05y06-ra175d2195-decn56d6790_acs_wfc_f435w.fits",
+            "sha256": "01b15eb08ccd50aa8b043674280d42f6d3fa9f021459bbd20b4566d53f7bfe6b",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2428x05y06-ra175d2195-decn56d6790_acs_wfc_f814w.fits",
+            "sha256": "c4485581057c559edfaf0a5aab977924655a2d0ebc166d28fe47c559f92e355e",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.2968",
+        "zFG": "0.0674",
+        "zip_sha256": "bd0c952e968846dc7befaf8d3e2d2cbf723525acd9d74f01c954fcf0b459a31d",
+        "zip_size": 723478
+      },
+      "J1142+1001": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1142+1001",
+        "_DE": "+10.01994",
+        "_RA": "175.73896",
+        "bSIE": "0.98",
+        "f814w_member": "hst_cutout_skycell-p1544x04y11-ra175d7389-decn10d0199_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1544x04y11-ra175d7389-decn10d0199_acs_wfc_f814w.fits",
+            "sha256": "09502c4c944fce068a11806bc18ca2915e85a1b31fd416fa6d6b380cb2767d67",
+            "size": 371520
+          }
+        ],
+        "zBG": "0.5039",
+        "zFG": "0.2218",
+        "zip_sha256": "5eea86e301a78dc96818d3340e876a9a032296cb3bf7e9deb1b39dafeb3fccd9",
+        "zip_size": 371830
+      },
+      "J1143-0144": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1143-0144",
+        "_DE": "-01.74167",
+        "_RA": "175.87350",
+        "bSIE": "1.68",
+        "f814w_member": "hst_cutout_skycell-p1276x12y12-ra175d8735-decs1d7416_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1276x12y12-ra175d8735-decs1d7416_acs_wfc_f555w.fits",
+            "sha256": "2690435553abdf357da0bad6363f580fb89374771a335feb856663d099cca3de",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1276x12y12-ra175d8735-decs1d7416_acs_wfc_f814w.fits",
+            "sha256": "ed093b885f75bffd9c10f6d2283ec7de4a54c0647db287313126d420065866eb",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.4019",
+        "zFG": "0.1060",
+        "zip_sha256": "a8bf08d2f07938bd062dac39f0b17a060212e9798e55123bf33c3b3b6623eb06",
+        "zip_size": 749394
+      },
+      "J1152+0054": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1152+0054",
+        "_DE": "+00.90861",
+        "_RA": "178.03737",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1367x19y06-ra178d0373-decn0d9086_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1367x19y06-ra178d0373-decn0d9086_acs_wfc_f435w.fits",
+            "sha256": "286f79987447ffc6dfc6249116983b3120805aa70c284d3e83d4f1b400790c22",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1367x19y06-ra178d0373-decn0d9086_acs_wfc_f814w.fits",
+            "sha256": "508140717261b2ac0e054765a47ec9b9aaf01c4fbc869c9263629d2c2999dccf",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.1590",
+        "zFG": "0.1062",
+        "zip_sha256": "4e4802e4dd7578fd765362a20fe16d976bdfaeab80f2ad6d8a7130c003536ee4",
+        "zip_size": 726354
+      },
+      "J1153+4612": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1153+4612",
+        "_DE": "+46.20147",
+        "_RA": "178.29496",
+        "bSIE": "1.05",
+        "f814w_member": "hst_cutout_skycell-p2257x16y12-ra178d2949-decn46d2014_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2257x16y12-ra178d2949-decn46d2014_wfc3_ir_f160w_coarse.fits",
+            "sha256": "49e08f311ec85429651f5c162fbdf27859fc604f7146d2b756bc8ab07bf462f3",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2257x16y12-ra178d2949-decn46d2014_acs_wfc_f814w.fits",
+            "sha256": "a01aded85017fd924ac3b3a9c0058e786fc9770386760e0e329072baf6f8bc55",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2257x16y12-ra178d2949-decn46d2014_wfc3_ir_f160w.fits",
+            "sha256": "5667be97c5f6528274126a3e1eab07386ad9f785ad884a05501e2d024cac1a2a",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.8751",
+        "zFG": "0.1797",
+        "zip_sha256": "eabac4a4232b0161d8f8a815122488574c90fd421d4f686f33f6cf1807bd08b5",
+        "zip_size": 1112580
+      },
+      "J1155+6237": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1155+6237",
+        "_DE": "+62.62289",
+        "_RA": "178.79192",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2476x06y14-ra178d7919-decn62d6228_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2476x06y14-ra178d7919-decn62d6228_acs_wfc_f435w.fits",
+            "sha256": "6d366737571155e9b2214b55485ff9a61855f1146a5dcbcb638bc63541aec916",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2476x06y14-ra178d7919-decn62d6228_acs_wfc_f814w.fits",
+            "sha256": "467f9416c2ca05ea5abea41284f9af3de6138b02243cdaf4b650418bd1462b90",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.6690",
+        "zFG": "0.3751",
+        "zip_sha256": "1b381e30a911bcdc9f4dcb3ff7e5fe1c0c00db3a7c638a450fa9129eae74490d",
+        "zip_size": 723478
+      },
+      "J1159+5447": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1159+5447",
+        "_DE": "+54.79397",
+        "_RA": "179.77275",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2376x04y14-ra179d7727-decn54d7939_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2376x04y14-ra179d7727-decn54d7939_acs_wfc_f814w.fits",
+            "sha256": "3569ed7a6e4b00558453f69678b6af066c9be267a4f2362e47b0390b93748da7",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.2695",
+        "zFG": "0.0818",
+        "zip_sha256": "48cbc1aca113075f87ff177239232a73d221be8d69c1e1be4996dd0a013717d5",
+        "zip_size": 374710
+      },
+      "J1203+0233": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1203+0233",
+        "_DE": "+02.55031",
+        "_RA": "180.85371",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1367x07y13-ra180d8537-decn2d5503_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1367x07y13-ra180d8537-decn2d5503_acs_wfc_f814w.fits",
+            "sha256": "8adeaa8b5b83b41f151eb00fdc6c79faf9d42f2293c7762fb5195256dbf47976",
+            "size": 360000
+          }
+        ],
+        "zBG": "0.4380",
+        "zFG": "0.1644",
+        "zip_sha256": "066d6b5d3e7b8a7ec0532ea54a39d10d1a6553285fd56fc3ef4087a2919bdfe4",
+        "zip_size": 360308
+      },
+      "J1204+0358": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1204+0358",
+        "_DE": "+03.96844",
+        "_RA": "181.18362",
+        "bSIE": "1.31",
+        "f814w_member": "hst_cutout_skycell-p1367x06y19-ra181d1836-decn3d9684_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1367x06y19-ra181d1836-decn3d9684_acs_wfc_f435w.fits",
+            "sha256": "e91a3989413da6dd204aa9dd925ebf0084e95e2cf01b781e59d72a306d711932",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1367x06y19-ra181d1836-decn3d9684_acs_wfc_f814w.fits",
+            "sha256": "cf25367e2244d83895bf560b4eaef0d7645de12a2467a78c9cdd57514d553100",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1457x14y02-ra181d1836-decn3d9684_acs_wfc_f435w.fits",
+            "sha256": "3d33da28e531e0e4631f3816f088309592f636e58e6f7e8524d2e29e1e67ae13",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1457x14y02-ra181d1836-decn3d9684_acs_wfc_f814w.fits",
+            "sha256": "cde3bf15f69ae8c8f2837ff6590bf232058fbca8cb942a0857104dec1fae5388",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1457x15y02-ra181d1836-decn3d9684_acs_wfc_f435w.fits",
+            "sha256": "0acfe997b5904345bd0eeb8ab85889b918b95bffe30a4e698ab2dd4736808106",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1457x15y02-ra181d1836-decn3d9684_acs_wfc_f814w.fits",
+            "sha256": "489f15616a8c73b7ff90180654725bff383f70d65fb222ff1b506c6ccd353a8e",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra181d1836-decn3d9684_acs_wfc_f435w.fits",
+            "sha256": "7494f395208e4b9d1fee4d9ff210446da9ee782c56c509115ca7f13b6108bc75",
+            "size": 596160
+          },
+          {
+            "name": "hst_combined_skycells-ra181d1836-decn3d9684_acs_wfc_f814w.fits",
+            "sha256": "164ee5854a5f1e51f67efc4cc1302e8c0ad077c66728ac895c104517663fde20",
+            "size": 596160
+          }
+        ],
+        "zBG": "0.6307",
+        "zFG": "0.1644",
+        "zip_sha256": "b8f9caf4881a317e0b8246d5a8d8e06221595a064704f78ed7cb97263895c3da",
+        "zip_size": 3366114
+      },
+      "J1205+4910": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1205+4910",
+        "_DE": "+49.17483",
+        "_RA": "181.41850",
+        "bSIE": "1.22",
+        "f814w_member": "hst_cutout_skycell-p2319x07y08-ra181d4185-decn49d1748_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2319x07y08-ra181d4185-decn49d1748_acs_wfc_f435w.fits",
+            "sha256": "34d9ef2a3e848f4af9835a01087381b36d3f5e0556ab3933cd89bc3607dbfca9",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2319x07y08-ra181d4185-decn49d1748_acs_wfc_f555w.fits",
+            "sha256": "489adb52a48edc8871aceb943ba60d07c8679f7ca5c95b3ab37b20165b703fd1",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2319x07y08-ra181d4185-decn49d1748_acs_wfc_f814w.fits",
+            "sha256": "0b16caa8cd49feabe45d6113b4f5da344f1a397dc35d642a10b4430a5975308d",
+            "size": 377280
+          }
+        ],
+        "zBG": "0.4808",
+        "zFG": "0.2150",
+        "zip_sha256": "fba5894f938ae90f4471ca656633143155ffd8de065200f86a2d425edf3c6a98",
+        "zip_size": 1112566
+      },
+      "J1211+4550": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1211+4550",
+        "_DE": "+45.84350",
+        "_RA": "182.99479",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2258x19y10-ra182d9947-decn45d8435_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2258x19y10-ra182d9947-decn45d8435_acs_wfc_f814w.fits",
+            "sha256": "b60e00f197f30a3bddc4f2717edc64b174714f84445411551ba40bc06dfe22c0",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.3170",
+        "zFG": "0.1110",
+        "zip_sha256": "b76096bba68764eaf354d760fda686959cf31c127aee066928fcdcdab4ed7ad1",
+        "zip_size": 374710
+      },
+      "J1213+6708": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1213+6708",
+        "_DE": "+67.14139",
+        "_RA": "183.41908",
+        "bSIE": "1.42",
+        "f814w_member": "hst_cutout_skycell-p2519x13y16-ra183d4190-decn67d1413_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2519x13y16-ra183d4190-decn67d1413_acs_wfc_f814w.fits",
+            "sha256": "f96b465282913ffa4a4d9bb04e46a5b8a8b999256f99f6e1f381a81e26b8652c",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.6402",
+        "zFG": "0.1229",
+        "zip_sha256": "6d6bd6b41bab0b75b51f244f0e75994141b9cad75d16f67bd02b2683f1696810",
+        "zip_size": 374710
+      },
+      "J1218+0830": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1218+0830",
+        "_DE": "+08.51397",
+        "_RA": "184.61125",
+        "bSIE": "1.45",
+        "f814w_member": "hst_cutout_skycell-p1547x17y05-ra184d6112-decn8d5139_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1547x17y05-ra184d6112-decn8d5139_acs_wfc_f814w.fits",
+            "sha256": "aa8947e35f82a9b1948040a830b0e0c85534b5c5e939add64b0f3509405719ec",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.7172",
+        "zFG": "0.1350",
+        "zip_sha256": "8af5f0b71aeb063d12ca3189792f652df781ad065519fdf516211edd301de81e",
+        "zip_size": 374708
+      },
+      "J1244+0111": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1244+0111",
+        "_DE": "+01.19633",
+        "_RA": "191.10846",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1370x15y08-ra191d1084-decn1d1963_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1370x15y08-ra191d1084-decn1d1963_wfc3_ir_f160w_coarse.fits",
+            "sha256": "fc7eb9a998ba48aaa6df18e0ef15712dc0bb6eef74920677ab03593d6371cd86",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1370x15y08-ra191d1084-decn1d1963_acs_wfc_f435w.fits",
+            "sha256": "994bf075346c3c7bcd748ffa9fe772725a766b14532bb7f89cfc4ef69e901c92",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1370x15y08-ra191d1084-decn1d1963_acs_wfc_f814w.fits",
+            "sha256": "b7aed79c57ecc0f651cf5cc8f3e0692e4d3400dc055205083d5abf11c0fead56",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1370x15y08-ra191d1084-decn1d1963_wfc3_ir_f160w.fits",
+            "sha256": "3d0bbd99229a37daf70aa6743c35112bd8766f57ae046d1b457dc3a8ae4f2f99",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.5600",
+        "zFG": "0.0725",
+        "zip_sha256": "8e05c9d41ba055bb35381a720eb247a62edd4e9137021e505a77114605380370",
+        "zip_size": 1461340
+      },
+      "J1250+0523": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1250+0523",
+        "_DE": "+05.39697",
+        "_RA": "192.61775",
+        "bSIE": "1.13",
+        "f814w_member": "hst_cutout_skycell-p1460x17y08-ra192d6177-decn5d3969_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1460x17y08-ra192d6177-decn5d3969_acs_wfc_f435w.fits",
+            "sha256": "1911688ebec022fb2577d4f577a49821609629e16086f38e94f52167a5e78c1c",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1460x17y08-ra192d6177-decn5d3969_acs_wfc_f555w.fits",
+            "sha256": "127e69c147028925d45f7a7e606878af8fe631c0633433a95d8416193a7dbefe",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1460x17y08-ra192d6177-decn5d3969_acs_wfc_f814w.fits",
+            "sha256": "e6352d46f96f167d5b24ebae098b1cb992c6a873cc8ad87e07035bd8a51ac160",
+            "size": 377280
+          }
+        ],
+        "zBG": "0.7953",
+        "zFG": "0.2318",
+        "zip_sha256": "1ab6ea96090eb10ffa97db297993ddcb64d5021926887cae98a9597c1a00f57a",
+        "zip_size": 1115440
+      },
+      "J1250-0135": {
+        "Lens": "A",
+        "Mph": "U",
+        "Name": "J1250-0135",
+        "_DE": "-01.59214",
+        "_RA": "192.71050",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1280x08y13-ra192d7105-decs1d5921_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1280x08y13-ra192d7105-decs1d5921_acs_wfc_f435w.fits",
+            "sha256": "6bb437a41ffa74d7aa92c7d58bd0259b1e0296a6ad86d6722169fbf1b1e95d59",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1280x08y13-ra192d7105-decs1d5921_acs_wfc_f814w.fits",
+            "sha256": "fff12be75b4edd62b69d1c039e30674849a68e3df856413ce158fd2a6a7dfc65",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.3526",
+        "zFG": "0.0871",
+        "zip_sha256": "9cfbab3d7ff6535fcfdad76691ecadc17633d37c0ad393db305f8d3b92d0a510",
+        "zip_size": 723474
+      },
+      "J1251-0208": {
+        "Lens": "A",
+        "Mph": "L",
+        "Name": "J1251-0208",
+        "_DE": "-02.13478",
+        "_RA": "192.89879",
+        "bSIE": "0.84",
+        "f814w_member": "hst_cutout_skycell-p1280x07y10-ra192d8987-decs2d1347_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1280x07y10-ra192d8987-decs2d1347_wfc3_ir_f160w_coarse.fits",
+            "sha256": "9c7bafa0fb3c02b2cb99c20f90dd9a6ab5a32ed5b3021827274485f261cf93da",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p1280x07y10-ra192d8987-decs2d1347_acs_wfc_f435w.fits",
+            "sha256": "7a0dedc7afa32ff4ce78b10a5d6c8b7dd1f7ee43a6199756020ae069d2986ff5",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1280x07y10-ra192d8987-decs2d1347_acs_wfc_f814w.fits",
+            "sha256": "360b9603f018c1c9d1d7b118aff60e7518f23c448681e67541081daa4adb1517",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1280x07y10-ra192d8987-decs2d1347_wfc3_ir_f160w.fits",
+            "sha256": "492e919ed8e5bcde60f3c54b922fe942e1f0111a93bdf03281939b0a3960da97",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.7843",
+        "zFG": "0.2243",
+        "zip_sha256": "58d8601a50c8eda12c19154e900e4c9616e3b83a390ed6ba368b722bd0beb7e7",
+        "zip_size": 1461340
+      },
+      "J1259+6134": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1259+6134",
+        "_DE": "+61.56906",
+        "_RA": "194.82937",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2478x05y09-ra194d8293-decn61d5690_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2478x05y09-ra194d8293-decn61d5690_acs_wfc_f435w.fits",
+            "sha256": "1580537715aa7b58941a4e70373c0bc1bbe2140a00163bea6b706a61740b099a",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2478x05y09-ra194d8293-decn61d5690_acs_wfc_f814w.fits",
+            "sha256": "4f7fc77f09330927b569fb92b19fbc8895ee6ef20ccb6a9f4af1a27ee6994c0a",
+            "size": 360000
+          }
+        ],
+        "zBG": "0.4488",
+        "zFG": "0.2334",
+        "zip_sha256": "1c2e62f3be2a8c3af2685d4d0f011347970bb877d50aba10692f302da3d4b946",
+        "zip_size": 720598
+      },
+      "J1343+6027": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1343+6027",
+        "_DE": "+60.46528",
+        "_RA": "205.78437",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2480x16y05-ra205d7843-decn60d4652_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2480x16y05-ra205d7843-decn60d4652_acs_wfc_f435w.fits",
+            "sha256": "14fa3b864ddbfce38e96ed677c8a3ca4591100045314b19866f5c37b544ea46b",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2480x16y05-ra205d7843-decn60d4652_acs_wfc_f814w.fits",
+            "sha256": "e8009f407adf39b789383c36490d69f3d492bd4a238ac871aa551608a317c90e",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.3199",
+        "zFG": "0.1198",
+        "zip_sha256": "04860bba0ec6422595cbbb43bba11f70b2bcf4e69d72bbd57510c1f01f655cf6",
+        "zip_size": 723478
+      },
+      "J1343+6052": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1343+6052",
+        "_DE": "+60.86936",
+        "_RA": "205.78842",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2480x15y06-ra205d7884-decn60d8693_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2480x15y06-ra205d7884-decn60d8693_acs_wfc_f814w.fits",
+            "sha256": "3be4d186ab71ccc84c2fdd551c71757a55d00b7e7cd18b0fb19257f0e086124c",
+            "size": 371520
+          },
+          {
+            "name": "hst_cutout_skycell-p2480x16y06-ra205d7884-decn60d8693_acs_wfc_f814w.fits",
+            "sha256": "f0350064b4a6f0a0960aee8ee700b45245b489f8b34ef7cace3d4cd2167e3133",
+            "size": 360000
+          }
+        ],
+        "zBG": "0.0880",
+        "zFG": "0.0343",
+        "zip_sha256": "1565d7f22b61013ed91f3e72143db2170e416e8bcfb4521acabd67bcb754bcda",
+        "zip_size": 732118
+      },
+      "J1402+6321": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1402+6321",
+        "_DE": "+63.35931",
+        "_RA": "210.61754",
+        "bSIE": "1.35",
+        "f814w_member": "hst_cutout_skycell-p2480x06y17-ra210d6175-decn63d3593_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2480x06y17-ra210d6175-decn63d3593_acs_wfc_f435w.fits",
+            "sha256": "1a49e0bc7ac4e02ed7a87c3a81575a43201caf8b0a6d5f76b1795260030a0b01",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2480x06y17-ra210d6175-decn63d3593_acs_wfc_f555w.fits",
+            "sha256": "051877a7ae0a9d1ff96b4cdf027fccff8e00975477d91b2b4d03a6023a2900fd",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2480x06y17-ra210d6175-decn63d3593_acs_wfc_f814w.fits",
+            "sha256": "6406a77f72ca05a67199a0350a39701fee2ea9ee85facca8ae03a5e1d0c8e6cd",
+            "size": 377280
+          }
+        ],
+        "zBG": "0.4814",
+        "zFG": "0.2046",
+        "zip_sha256": "866fbad139628ab7746791f6de604efe404951f52aa680b6498c0151e40899f5",
+        "zip_size": 1112566
+      },
+      "J1403+0006": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1403+0006",
+        "_DE": "+00.11150",
+        "_RA": "210.87287",
+        "bSIE": "0.83",
+        "f814w_member": "hst_cutout_skycell-p1285x16y20-ra210d8728-decn0d1115_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1285x16y20-ra210d8728-decn0d1115_acs_wfc_f814w.fits",
+            "sha256": "f271cac6713bf307c7f7ef3a4b45405c2a4facf871922e365a081c5ad8ac166e",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1375x16y03-ra210d8728-decn0d1115_acs_wfc_f814w.fits",
+            "sha256": "01905069271b89f2e51769aba2c370669b8a43058aae8b03bbcb4523df0f6661",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra210d8728-decn0d1115_acs_wfc_f814w.fits",
+            "sha256": "578914ad72edcba6ec91b94918b5ebaafb54e3eebf3af905d225dd2db68f67c0",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.4730",
+        "zFG": "0.1888",
+        "zip_sha256": "4b2bf1fc7d108c56fd145c337f3d46d94b8c22d3eb94dd042e9bac10320fab6f",
+        "zip_size": 1319902
+      },
+      "J1416+5136": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1416+5136",
+        "_DE": "+51.60844",
+        "_RA": "214.09308",
+        "bSIE": "1.37",
+        "f814w_member": "hst_cutout_skycell-p2325x16y18-ra214d0930-decn51d6084_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2325x16y18-ra214d0930-decn51d6084_acs_wfc_f814w.fits",
+            "sha256": "8ad90f0e69683612ff188e3c5dfc583ab3468e5e11d473e8bdf82a9c424ae5c3",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2382x16y01-ra214d0930-decn51d6084_acs_wfc_f814w.fits",
+            "sha256": "614cd210f872057ab606f1a6530884cacf08bc4523c8305d8fcf53e9d7ad6958",
+            "size": 374400
+          },
+          {
+            "name": "hst_combined_skycells-ra214d0930-decn51d6084_acs_wfc_f814w.fits",
+            "sha256": "42c30fe66daa55c2db8d4b0c40ae107854651f59d84178011351d5b9278ce7d1",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.8111",
+        "zFG": "0.2987",
+        "zip_sha256": "b7684d1a74fae8bc4430fb609a76019c96d71a495a6ac2ba619ae99fd73819d7",
+        "zip_size": 1342948
+      },
+      "J1420+6019": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1420+6019",
+        "_DE": "+60.32078",
+        "_RA": "215.06604",
+        "bSIE": "1.04",
+        "f814w_member": "hst_cutout_skycell-p2481x13y04-ra215d0660-decn60d3207_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2481x13y04-ra215d0660-decn60d3207_acs_wfc_f435w.fits",
+            "sha256": "4356d38e601ae9c50524d12948e8dbd421621aa97b04af3ec01d2911a2afc408",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2481x13y04-ra215d0660-decn60d3207_acs_wfc_f555w.fits",
+            "sha256": "5d552d789b3c02a969e3c3cb543bf15dffad6cdaf64a385006bc991458ae07ea",
+            "size": 365760
+          },
+          {
+            "name": "hst_cutout_skycell-p2481x13y04-ra215d0660-decn60d3207_acs_wfc_f814w.fits",
+            "sha256": "1850061531b64e9e98e684413f3da2884fac8dda935295a1814d02c03aa6bca4",
+            "size": 377280
+          }
+        ],
+        "zBG": "0.5351",
+        "zFG": "0.0629",
+        "zip_sha256": "83f60ac5648aca11e6d3574a228e7190bd32cbc4adb6102a9363667e0036dd67",
+        "zip_size": 1103926
+      },
+      "J1430+4105": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1430+4105",
+        "_DE": "+41.09919",
+        "_RA": "217.51708",
+        "bSIE": "1.52",
+        "f814w_member": "hst_cutout_skycell-p2198x10y07-ra217d5170-decn41d0991_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2198x10y07-ra217d5170-decn41d0991_wfc3_ir_f160w_coarse.fits",
+            "sha256": "104104035c7ea7af623cd45296041491c8f471bac15d0c273f7bffe811376d63",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2198x10y07-ra217d5170-decn41d0991_acs_wfc_f814w.fits",
+            "sha256": "26fd99023d7e0416e6dc2dde64aa6018bb0ae98f8de15a492b10989f97a64541",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2198x10y07-ra217d5170-decn41d0991_wfc3_ir_f160w.fits",
+            "sha256": "fe83ee162f9358f02d4e83f77c0e03f1389145dfa89f7a955781b0b5a8b1bd6f",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2198x10y07-ra217d5170-decn41d0991_wfc3_uvis_f390w.fits",
+            "sha256": "5cf0e0876287f66b75b59db561e9a25d1faaac35f184b549235fd458517ff736",
+            "size": 385920
+          }
+        ],
+        "zBG": "0.5753",
+        "zFG": "0.2850",
+        "zip_sha256": "2d1f1415b6930bde07bf85ca00a90b72c0b192abbcb71872df66789e6af4ede5",
+        "zip_size": 1493032
+      },
+      "J1430+5115": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1430+5115",
+        "_DE": "+51.25858",
+        "_RA": "217.66608",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2325x07y16-ra217d6660-decn51d2585_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2325x07y16-ra217d6660-decn51d2585_acs_wfc_f814w.fits",
+            "sha256": "2b4e619868e7cf651ca4b2700ab89fc8b3628e581b50346292967c91b520df2e",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.4503",
+        "zFG": "0.1337",
+        "zip_sha256": "c1940dea44312829e7e004e3dbc2e6772e3b11a7497fab569c4a8abd15197a9e",
+        "zip_size": 363190
+      },
+      "J1432+6317": {
+        "Lens": "A",
+        "Mph": "L",
+        "Name": "J1432+6317",
+        "_DE": "+63.28439",
+        "_RA": "218.05558",
+        "bSIE": "1.26",
+        "f814w_member": "hst_cutout_skycell-p2481x07y16-ra218d0555-decn63d2843_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2481x07y16-ra218d0555-decn63d2843_acs_wfc_f814w.fits",
+            "sha256": "c634d01fd94160e5bf3985b468388e102a8189d2e26a853a2227a6f1ad3b67c5",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.6643",
+        "zFG": "0.1230",
+        "zip_sha256": "cfde65a88aa7043b2129edcec22b449c0988200ae6a3e5e3b8f8d9572e5fe74c",
+        "zip_size": 374710
+      },
+      "J1436+4939": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1436+4939",
+        "_DE": "+49.65758",
+        "_RA": "219.03958",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2325x03y10-ra219d0395-decn49d6575_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2325x03y10-ra219d0395-decn49d6575_acs_wfc_f814w.fits",
+            "sha256": "205a37b756f49a76982f71395be4b9276e33c152e379b8da39f8a11a3eeca6de",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2326x19y10-ra219d0395-decn49d6575_acs_wfc_f814w.fits",
+            "sha256": "da2a4d370b354c29e8e031ace626e2a1e1db79b27e817fa0478164c450c71d5e",
+            "size": 360000
+          },
+          {
+            "name": "hst_combined_skycells-ra219d0395-decn49d6575_acs_wfc_f814w.fits",
+            "sha256": "4c1dd2cf1d44aeb9e1fa160671784726c90868ef607a0cc7807cb766350ca43c",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.3145",
+        "zFG": "0.1225",
+        "zip_sha256": "c8230dc0b95bdcb2355cf7704fd85988d1f5aa0c9593c04977a8d3cf4975e29b",
+        "zip_size": 1314148
+      },
+      "J1436-0000": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1436-0000",
+        "_DE": "-00.00811",
+        "_RA": "219.11475",
+        "bSIE": "1.12",
+        "f814w_member": "hst_cutout_skycell-p1287x15y19-ra219d1147-decs0d0081_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1287x15y19-ra219d1147-decs0d0081_acs_wfc_f814w.fits",
+            "sha256": "9cfc7268b5a83e76a5a00b46e08210d401cf5668ccffbf2f6552fe93af479b44",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1377x15y03-ra219d1147-decs0d0081_acs_wfc_f814w.fits",
+            "sha256": "953becd69bc7ee5c9f364cbfa29feb891cc346dd8f855ea5d021b36ebfd158ff",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra219d1147-decs0d0081_acs_wfc_f814w.fits",
+            "sha256": "70fbb210a81f8045f6702e38cdfe3d1c678e7fff3032a3dcc64f59ef85dace49",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.8049",
+        "zFG": "0.2852",
+        "zip_sha256": "272479b638f1d2f90bdfd6e82b951f1e712a96ea28a91dc62b8a2e6718e63d96",
+        "zip_size": 1319902
+      },
+      "J1443+0304": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1443+0304",
+        "_DE": "+03.06894",
+        "_RA": "220.83175",
+        "bSIE": "0.81",
+        "f814w_member": "hst_cutout_skycell-p1377x07y15-ra220d8317-decn3d0689_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1377x07y15-ra220d8317-decn3d0689_acs_wfc_f435w.fits",
+            "sha256": "24164feb99843c444d8623004b652cf99c742247ff6081d909af45fd7feeb06d",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1377x07y15-ra220d8317-decn3d0689_acs_wfc_f814w.fits",
+            "sha256": "5d299694763561130fbf56ac781d83302f7a3bc22e90f402e4bcfb96b786b09d",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1377x08y15-ra220d8317-decn3d0689_acs_wfc_f435w.fits",
+            "sha256": "c3ab9ddde1cee3f7ac847900a8f2c7b65caa62e76d547978a5be8b05d029a181",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1377x08y15-ra220d8317-decn3d0689_acs_wfc_f814w.fits",
+            "sha256": "d2db2f3d38ec20e87baca72345341414c7249f630456e7433395e7675f635648",
+            "size": 360000
+          },
+          {
+            "name": "hst_combined_skycells-ra220d8317-decn3d0689_acs_wfc_f435w.fits",
+            "sha256": "385db959fbddde884830695ba6ea6790e10456890202752607fd31e833efcea1",
+            "size": 587520
+          },
+          {
+            "name": "hst_combined_skycells-ra220d8317-decn3d0689_acs_wfc_f814w.fits",
+            "sha256": "22d47d49a4d3829043810dd731451ea516853cdcf169f0feb76c10f10a7b9012",
+            "size": 587520
+          }
+        ],
+        "zBG": "0.4187",
+        "zFG": "0.1338",
+        "zip_sha256": "852d7906a16af9fffa812662c52bf7364d8ee69d0f294d79a0af4959d19be5a9",
+        "zip_size": 2622502
+      },
+      "J1448-0116": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1448-0116",
+        "_DE": "-01.27072",
+        "_RA": "222.24267",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1288x18y14-ra222d2426-decs1d2707_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1288x18y14-ra222d2426-decs1d2707_acs_wfc_f814w.fits",
+            "sha256": "d3f56cbc1aeda8e145eee9bd81c552ddf83567b7d3838d520ba59ff902415f32",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.7807",
+        "zFG": "0.1474",
+        "zip_sha256": "50074e7e9931451d49031fbd1baee4df6aed98aa20524bed70089bdb8a2303ef",
+        "zip_size": 363188
+      },
+      "J1451-0239": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1451-0239",
+        "_DE": "-02.66011",
+        "_RA": "222.86746",
+        "bSIE": "1.04",
+        "f814w_member": "hst_cutout_skycell-p1288x16y08-ra222d8674-decs2d6601_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1288x16y08-ra222d8674-decs2d6601_acs_wfc_f435w.fits",
+            "sha256": "ac76c80d19266dfbcf9c12fd9169f219579e1085ba28af63041166e7919fbae6",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1288x16y08-ra222d8674-decs2d6601_acs_wfc_f555w.fits",
+            "sha256": "221b9e951b5dd7f4bc3d61f35711fbda8830018513611f36af9e873a07893c88",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1288x16y08-ra222d8674-decs2d6601_acs_wfc_f814w.fits",
+            "sha256": "ac40ff8a26a1455ffe2c74c8a8e5fd02b539fe608a67f20cec0daaec39266e1e",
+            "size": 377280
+          }
+        ],
+        "zBG": "0.5203",
+        "zFG": "0.1254",
+        "zip_sha256": "672cb457be7b6279e51e25893d10b1a27547f67ba5ef7093ee2340085ecc6ebd",
+        "zip_size": 1115440
+      },
+      "J1452-0058": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1452-0058",
+        "_DE": "-00.97228",
+        "_RA": "223.07892",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1288x15y15-ra223d0789-decs0d9722_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1288x15y15-ra223d0789-decs0d9722_acs_wfc_f814w.fits",
+            "sha256": "838862fceb5e161c6f41a53cbed07f5bf49850a2424b00932f5a5edc3d69417f",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1288x15y15-ra223d0789-decs0d9722_wfc3_uvis_f225w.fits",
+            "sha256": "7f591f80aef2ceee0a29922bd87825c242f6d46456100937e8ec02ff7c9fba13",
+            "size": 371520
+          },
+          {
+            "name": "hst_cutout_skycell-p1288x15y15-ra223d0789-decs0d9722_wfc3_uvis_f275w.fits",
+            "sha256": "4da761dbcaa36bd0913f187be0358c140c900e59c509022a01e4eb60edc95481",
+            "size": 371520
+          },
+          {
+            "name": "hst_cutout_skycell-p1288x15y15-ra223d0789-decs0d9722_wfc3_uvis_f336w.fits",
+            "sha256": "d2bb9e4124f5c57506f23708ea9f32ec73e91665707cdb8db3b5e78f316239ce",
+            "size": 371520
+          },
+          {
+            "name": "hst_cutout_skycell-p1288x15y15-ra223d0789-decs0d9722_wfc3_uvis_f390w.fits",
+            "sha256": "559eaad2dda2a3f822736d4d3ae715d30e82d8248accb3d04468d65c0b0a3dac",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.5131",
+        "zFG": "0.1770",
+        "zip_sha256": "cbea8bfaf94897037347bc6550caa4aa435d112340e2a0d9c2dd1a5385464d60",
+        "zip_size": 1847548
+      },
+      "J1515+6128": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1515+6128",
+        "_DE": "+61.48008",
+        "_RA": "228.77142",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2483x17y09-ra228d7714-decn61d4800_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2483x17y09-ra228d7714-decn61d4800_acs_wfc_f435w.fits",
+            "sha256": "6cf6b770b60c1a2e9372b440dce3a7a1276b9ccab68bcb1d54cfa9dfca7061f6",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2483x17y09-ra228d7714-decn61d4800_acs_wfc_f814w.fits",
+            "sha256": "eb7eed69ecb950b6c8b60761437ae955d01514ed21c83853eff01621f1401d23",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.3800",
+        "zFG": "0.2421",
+        "zip_sha256": "dbd31a189734df757e4279b4e1fc13caa650daa722894e9f3ac323eb32d0cd91",
+        "zip_size": 726358
+      },
+      "J1520-0034": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1520-0034",
+        "_DE": "-00.58258",
+        "_RA": "230.03783",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1290x19y17-ra230d0378-decs0d5825_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1290x19y17-ra230d0378-decs0d5825_acs_wfc_f814w.fits",
+            "sha256": "d3494824a5961f19cb9d18c14172cf8ec6324fcbc1e50fc4740c825916601a6e",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.3954",
+        "zFG": "0.1140",
+        "zip_sha256": "5265cac20cb1f3e22bb301a7ead04cef86799db01227a13b3d0668f3a32f63b4",
+        "zip_size": 363188
+      },
+      "J1524-0052": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1524-0052",
+        "_DE": "-00.86919",
+        "_RA": "231.18487",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1290x14y16-ra231d1848-decs0d8691_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1290x14y16-ra231d1848-decs0d8691_acs_wfc_f814w.fits",
+            "sha256": "df0bb200984d82125f2129d3b266e7c614a5a1ebcafd2689b42ff5d8b8426970",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.7323",
+        "zFG": "0.1524",
+        "zip_sha256": "466a69cecf2af3e2b70398bd113479e6896a997ebc27cc6b110dd250a0b4d0f6",
+        "zip_size": 363188
+      },
+      "J1525+0114": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1525+0114",
+        "_DE": "+01.23381",
+        "_RA": "231.35262",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1380x14y08-ra231d3526-decn1d2338_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1380x14y08-ra231d3526-decn1d2338_acs_wfc_f814w.fits",
+            "sha256": "496453f45c3481e351d7cf7307e3835b1548760f1f662044f5a0a19b39dcc27b",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.6269",
+        "zFG": "0.1294",
+        "zip_sha256": "4863772eb9dd081b34467685156023cc3a6d1cb6b6628c1e3fb8c70d264a48d9",
+        "zip_size": 363188
+      },
+      "J1525+3327": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1525+3327",
+        "_DE": "+33.46317",
+        "_RA": "231.27792",
+        "bSIE": "1.31",
+        "f814w_member": "hst_cutout_skycell-p2058x14y09-ra231d2779-decn33d4631_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2058x14y09-ra231d2779-decn33d4631_acs_wfc_f814w.fits",
+            "sha256": "b727d9211fb1c3acda85b60f2ea0e160065fba76d6e19c2344297003bdc49c5b",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.7173",
+        "zFG": "0.3583",
+        "zip_sha256": "9da11709c8351a6db3c95d2114be1374e85943f1886f7f811d77ec5a3c6dc3a0",
+        "zip_size": 374710
+      },
+      "J1531-0105": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1531-0105",
+        "_DE": "-01.09603",
+        "_RA": "232.95862",
+        "bSIE": "1.71",
+        "f814w_member": "hst_cutout_skycell-p1290x07y15-ra232d9586-decs1d0960_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1290x07y15-ra232d9586-decs1d0960_acs_wfc_f814w.fits",
+            "sha256": "59223d794026f7b29e23b0723c3284d00c4bf3c2e99a407ce440c0c221c8ac0c",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.7439",
+        "zFG": "0.1596",
+        "zip_sha256": "99b11f3c4b290a19ba15caf4852ac85ac5d6f4b47799de09e38276976085ce9a",
+        "zip_size": 363188
+      },
+      "J1535-0038": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1535-0038",
+        "_DE": "-00.64786",
+        "_RA": "233.87658",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1290x03y17-ra233d8765-decs0d6478_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1290x03y17-ra233d8765-decs0d6478_acs_wfc_f435w.fits",
+            "sha256": "aa4910400fd36f2e738ab9e53feee64bf25b53fdbbe74c91144e27646c7bb725",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1290x03y17-ra233d8765-decs0d6478_acs_wfc_f814w.fits",
+            "sha256": "cbfb5f8bda80153e4fd9ca3d9b97cdc5a76a722b108987f0d82e06f3bd466d00",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.6585",
+        "zFG": "0.1613",
+        "zip_sha256": "56c9fc597ddf80ed7614c43eff1442a9aeb0b0824c661a5fcf032ae5e6a15425",
+        "zip_size": 726354
+      },
+      "J1537+4125": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1537+4125",
+        "_DE": "+41.43183",
+        "_RA": "234.29692",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2201x07y09-ra234d2969-decn41d4318_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2201x07y09-ra234d2969-decn41d4318_acs_wfc_f814w.fits",
+            "sha256": "dd8dca6bba872edc25023fe98dc10cd994fb23dc949e1587aff494e7427fb01a",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.6811",
+        "zFG": "0.1423",
+        "zip_sha256": "322bfaca97b3866d2e5bdb81f3783a6142baccabe0f07e9ba29985aff8d9eabc",
+        "zip_size": 374710
+      },
+      "J1538+5817": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1538+5817",
+        "_DE": "+58.28606",
+        "_RA": "234.55383",
+        "bSIE": "1.00",
+        "f814w_member": "hst_cutout_skycell-p2437x18y12-ra234d5538-decn58d2860_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2437x18y12-ra234d5538-decn58d2860_acs_wfc_f814w.fits",
+            "sha256": "8532f3baacc8ddbd9e0ab0a6312d5e91499fd6fbf8932e72f8e8bffaf6d8819d",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.5312",
+        "zFG": "0.1428",
+        "zip_sha256": "c0ce6b0f56e1697c87f5dd02584504dfed929b69269496300d95c43ac0eb80e9",
+        "zip_size": 363190
+      },
+      "J1541+4130": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J1541+4130",
+        "_DE": "+41.51631",
+        "_RA": "235.25321",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2201x04y09-ra235d2532-decn41d5163_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2201x04y09-ra235d2532-decn41d5163_acs_wfc_f814w.fits",
+            "sha256": "cb849493d76274d4c385d6341b56e62786a3f9cebc16926a37481c80800a5723",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.5033",
+        "zFG": "0.1423",
+        "zip_sha256": "f7cb0692b015fae549c53b111d162100fd403f691e721ff570fa92d3990d90f9",
+        "zip_size": 374710
+      },
+      "J1547+5720": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1547+5720",
+        "_DE": "+57.33333",
+        "_RA": "236.88008",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2437x13y08-ra236d8800-decn57d3333_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2437x13y08-ra236d8800-decn57d3333_acs_wfc_f435w.fits",
+            "sha256": "9dd505af254df6f2cada150c4ba6a3ed8c677546b65c571c7ce329be9ba9742b",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2437x13y08-ra236d8800-decn57d3333_acs_wfc_f814w.fits",
+            "sha256": "efe6ef105af6ad11ef6072354e225dd8d84b706f15a6679b3b391b984c352393",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.3958",
+        "zFG": "0.1883",
+        "zip_sha256": "f258b831667cfc21f4988114aedc45efdc6bb7835d0c49648aa479bc0d409dbc",
+        "zip_size": 723478
+      },
+      "J1618+4353": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1618+4353",
+        "_DE": "+43.89094",
+        "_RA": "244.67958",
+        "bSIE": null,
+        "f814w_member": "hst_combined_skycells-ra244d6795-decn43d8909_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_combined_skycells-ra244d6795-decn43d8909_acs_wfc_f814w.fits",
+            "sha256": "4d7593bfac5480a5ca5b3e0fcbf0a477386379959d267cafb08193df98cc0a53",
+            "size": 601920
+          },
+          {
+            "name": "hst_cutout_skycell-p2203x07y19-ra244d6795-decn43d8909_acs_wfc_f435w.fits",
+            "sha256": "856b281299683657bfc17b74dd93f3493741da759133de4825b56974b95a1cbc",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2203x07y19-ra244d6795-decn43d8909_acs_wfc_f814w.fits",
+            "sha256": "2f0d30952cdccb6ee38edac55168da1c8ac62a2991ca87fd4eef367291da89eb",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2203x08y19-ra244d6795-decn43d8909_acs_wfc_f435w.fits",
+            "sha256": "6c7ebdf9f4e138daac7c36129aae922021bdd1b0385dd01734020e1d43c415d1",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2203x08y19-ra244d6795-decn43d8909_acs_wfc_f814w.fits",
+            "sha256": "25dc97ab66ef177f28f4177eac8dbd9870d013031db79811d6789eba669e1a98",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2268x02y02-ra244d6795-decn43d8909_acs_wfc_f435w.fits",
+            "sha256": "3386a49f35cd0634d1505eadfbb989f358eeddfc026bd9af5190d1e5743625df",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2268x02y02-ra244d6795-decn43d8909_acs_wfc_f814w.fits",
+            "sha256": "62fb99d017948a2793d4190de7d0b82919b3fd07b6aa77336f38ad372a9a9e03",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2268x03y02-ra244d6795-decn43d8909_acs_wfc_f435w.fits",
+            "sha256": "42b6a2b59456e80c371966c55a8428ce7111508db64b1eeb7044053f01da956c",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2268x03y02-ra244d6795-decn43d8909_acs_wfc_f814w.fits",
+            "sha256": "1470d058f55a4ee98f03c7c7b3d7cc4c6d62f278da59149f305e3b4090c84736",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2269x20y02-ra244d6795-decn43d8909_acs_wfc_f435w.fits",
+            "sha256": "2baf37c28a06b53bd7c978ba07c715a9626b06f29d2571573892d6408aaa3134",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2269x20y02-ra244d6795-decn43d8909_acs_wfc_f814w.fits",
+            "sha256": "8f43ff5b553e98526aea3d06f7f8770253e5c2f4c14b4350ce4d53fa4bac2c71",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra244d6795-decn43d8909_acs_wfc_f435w.fits",
+            "sha256": "5c9e145291cd8141dc48c09a0ae02f66bd75858a60952cb683007481f08a0f50",
+            "size": 601920
+          }
+        ],
+        "zBG": "0.6657",
+        "zFG": "0.1989",
+        "zip_sha256": "c51d751d4c9e31edff02768f28d569b07e786a4ed0a1b461e737d20e87f64c24",
+        "zip_size": 4836082
+      },
+      "J1621+3931": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1621+3931",
+        "_DE": "+39.52906",
+        "_RA": "245.38746",
+        "bSIE": "1.29",
+        "f814w_member": "hst_cutout_skycell-p2134x10y17-ra245d3874-decn39d5290_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2134x10y17-ra245d3874-decn39d5290_acs_wfc_f435w.fits",
+            "sha256": "8f668ce44f55f5befaec408d8f0f1bca0c3c301abb876510385996de5dcba890",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2134x10y17-ra245d3874-decn39d5290_acs_wfc_f814w.fits",
+            "sha256": "81a9c916f4819fae2aea7ca3cbaeec351c87c7ba63a3e5eebe0e71afd25f5e22",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2203x05y01-ra245d3874-decn39d5290_acs_wfc_f435w.fits",
+            "sha256": "1adf615d58511a87b4beb55dee99a6afeafe5606168041f5a44c0b08ba341916",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2203x05y01-ra245d3874-decn39d5290_acs_wfc_f814w.fits",
+            "sha256": "cb6741397582f14f034c9f3151c1cf30bddf2d9111bab631453701fbf5a03964",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra245d3874-decn39d5290_acs_wfc_f435w.fits",
+            "sha256": "eff780a83e701d3ddc17cd1adbb7032f4c0e5cf2d8cb040db4a7ba7f4a7ef353",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra245d3874-decn39d5290_acs_wfc_f814w.fits",
+            "sha256": "6b47d862ea0aa263312d5ab1c90b6b5f207fc7488b2f1246a4a4669f2e3f4da0",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.6021",
+        "zFG": "0.2449",
+        "zip_sha256": "75bbd512c23ea1ae68c300d4ec9e85ba8297a03575627db198a994e1713e702e",
+        "zip_size": 2634034
+      },
+      "J1627-0053": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1627-0053",
+        "_DE": "-00.89933",
+        "_RA": "246.94354",
+        "bSIE": "1.23",
+        "f814w_member": "hst_cutout_skycell-p1294x15y16-ra246d9435-decs0d8993_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1294x15y16-ra246d9435-decs0d8993_acs_wfc_f435w.fits",
+            "sha256": "27acf1d39cab96fdd63005c4e6cdb9243b0a2b91b7c1d639db42339d975311b4",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1294x15y16-ra246d9435-decs0d8993_acs_wfc_f555w.fits",
+            "sha256": "cd326ad39f86e124faeb67efe27031ca9ab93ce1968e926cb8dbddb1fdef2922",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1294x15y16-ra246d9435-decs0d8993_acs_wfc_f814w.fits",
+            "sha256": "fada24d326f628fdd2a4ffd3d10d5e89d66f3c648c1760d921eb3d530557a108",
+            "size": 377280
+          },
+          {
+            "name": "hst_cutout_skycell-p1294x15y16-ra246d9435-decs0d8993_wfc3_uvis_f390w.fits",
+            "sha256": "6ccf70d963a2a2482f77f8bd71032372e6ce0f5545afc5cf23e4e8d532e5c830",
+            "size": 400320
+          }
+        ],
+        "zBG": "0.5241",
+        "zFG": "0.2076",
+        "zip_sha256": "65f5d692917435417a439fc38e3eb819ab89a2519cd7da506e932ea850da02a0",
+        "zip_size": 1516050
+      },
+      "J1630+4520": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1630+4520",
+        "_DE": "+45.34342",
+        "_RA": "247.61733",
+        "bSIE": "1.78",
+        "f814w_member": "hst_cutout_skycell-p2269x11y08-ra247d6173-decn45d3434_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2269x11y08-ra247d6173-decn45d3434_acs_wfc_f435w.fits",
+            "sha256": "2d99df6ce2a6db0487d2b0be97cd91f4b343d80f91be5439eac82875690a6683",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p2269x11y08-ra247d6173-decn45d3434_acs_wfc_f555w.fits",
+            "sha256": "eaf2169145b7a376c133d816149055a8ab8ddfd9e02c26fd08f83b79cc820ede",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2269x11y08-ra247d6173-decn45d3434_acs_wfc_f814w.fits",
+            "sha256": "90223dc1df5c5873a097e571c90b246425fd576c422e356e1e80adec34eecd1b",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p2269x11y08-ra247d6173-decn45d3434_wfc3_uvis_f390w.fits",
+            "sha256": "cb6c2dfe8b52215f1914bea60d74cf285607bb0eebc21d70274f18734f248a9e",
+            "size": 426240
+          }
+        ],
+        "zBG": "0.7933",
+        "zFG": "0.2479",
+        "zip_sha256": "78d5ce14ef86ec20ae82edfe09c5bd034db4fb2ca06aab34a68875cc2129cec1",
+        "zip_size": 1530458
+      },
+      "J1633-0012": {
+        "Lens": "X",
+        "Mph": "U",
+        "Name": "J1633-0012",
+        "_DE": "-00.21561",
+        "_RA": "248.41358",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1294x09y18-ra248d4135-decs0d2156_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1294x09y18-ra248d4135-decs0d2156_acs_wfc_f814w.fits",
+            "sha256": "435617e9acb6f3e1c0ec6b0362a387c53a48691a5142347c3225cc2e915e4e25",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1384x09y02-ra248d4135-decs0d2156_acs_wfc_f814w.fits",
+            "sha256": "4438e58e4083fd04e5d26c45d86366053ae3f947575d5d023c507eac12d60524",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra248d4135-decs0d2156_acs_wfc_f814w.fits",
+            "sha256": "add00f36e3e147d124ba617fccef681fc9fa3402e0fa4d396ac9946db0114768",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.2060",
+        "zFG": "0.0702",
+        "zip_sha256": "dfe9ea3ccb159c1a00ffa97f032c926efcb3c1f0a5c791ce79ab0394d7829703",
+        "zip_size": 1319902
+      },
+      "J1636+4707": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1636+4707",
+        "_DE": "+47.12489",
+        "_RA": "249.01092",
+        "bSIE": "1.09",
+        "f814w_member": "hst_cutout_skycell-p2269x07y16-ra249d0109-decn47d1248_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2269x07y16-ra249d0109-decn47d1248_wfc3_ir_f160w_coarse.fits",
+            "sha256": "0baaa43f944e970aed009ff782cdb814d6e40791a92f843c3541c22ec40a975f",
+            "size": 368640
+          },
+          {
+            "name": "hst_cutout_skycell-p2269x07y16-ra249d0109-decn47d1248_acs_wfc_f435w.fits",
+            "sha256": "273a7699542de4bb5b741915eef92107a2865916bfec60c713d6ab7c28ce57eb",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2269x07y16-ra249d0109-decn47d1248_acs_wfc_f814w.fits",
+            "sha256": "c2d507160c1e0be1c46d43848782186eec73b557f5a55c15b6e152777929f3cd",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2269x07y16-ra249d0109-decn47d1248_wfc3_ir_f160w.fits",
+            "sha256": "41ae78b39a64825592dccb1a7fa2884fd0beffd89158d07a4110c79332a99086",
+            "size": 368640
+          }
+        ],
+        "zBG": "0.6745",
+        "zFG": "0.2282",
+        "zip_sha256": "943f32003669b91fc3fe20a45f79e3636710df031784fa683d6159bab33e11cb",
+        "zip_size": 1464228
+      },
+      "J1700+6221": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1700+6221",
+        "_DE": "+62.35269",
+        "_RA": "255.05825",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2486x13y12-ra255d0582-decn62d3526_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2486x13y12-ra255d0582-decn62d3526_acs_wfc_f814w.fits",
+            "sha256": "ca3a1d193efe2049989a32340a21d9b1b5e01aaa3b2ff1bc3e964835f9b9c322",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.3584",
+        "zFG": "0.1228",
+        "zip_sha256": "8e7393a8137f833b11c96dbcd9dd831de0fe89d92a55a86df10088f9b84dcca9",
+        "zip_size": 363190
+      },
+      "J1717+5739": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J1717+5739",
+        "_DE": "+57.66339",
+        "_RA": "259.34637",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2440x11y10-ra259d3463-decn57d6633_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2440x11y10-ra259d3463-decn57d6633_acs_wfc_f814w.fits",
+            "sha256": "7488e35bf9558522c8f5429c00b867c0c281837d443bec311301cfbc20fa2c6f",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.5748",
+        "zFG": "0.1144",
+        "zip_sha256": "038d4528ee2e26089d80e52b7312a097924978603f0b457b7017be77575a72f1",
+        "zip_size": 363190
+      },
+      "J1718+6424": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J1718+6424",
+        "_DE": "+64.41450",
+        "_RA": "259.65583",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p2527x09y04-ra259d6558-decn64d4145_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p2527x09y04-ra259d6558-decn64d4145_acs_wfc_f435w.fits",
+            "sha256": "02dbded624f16c63d1effed451b8f3510b385739a72779eb5a8ba5a99a15fa6b",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p2527x09y04-ra259d6558-decn64d4145_acs_wfc_f814w.fits",
+            "sha256": "701c99b082c3ff43b409667f996779afe82653a9a80f4e4dece9a2335f13e70b",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.7366",
+        "zFG": "0.0899",
+        "zip_sha256": "fc06c577d6a552a7e6d26e3ee830aa42594940ed76a06cf137363406d5be204e",
+        "zip_size": 726358
+      },
+      "J2141-0001": {
+        "Lens": "A",
+        "Mph": "L",
+        "Name": "J2141-0001",
+        "_DE": "-00.02008",
+        "_RA": "325.47783",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1313x05y19-ra325d4778-decs0d0200_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1313x05y19-ra325d4778-decs0d0200_acs_wfc_f814w.fits",
+            "sha256": "6af7beedf3d3de323e1eafb27a1b01cb0e920e64276b9123b9ba03f92fb59672",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1403x05y02-ra325d4778-decs0d0200_acs_wfc_f814w.fits",
+            "sha256": "30c9d38a312c890a50fc0cb10443d1a6ba0dced4b14e30a62e1a3e8472f0feb4",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1403x05y03-ra325d4778-decs0d0200_acs_wfc_f814w.fits",
+            "sha256": "819d2996c7c8191fad8308fb40f8c55c04051292a9de70525f73f384139bc3fa",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra325d4778-decs0d0200_acs_wfc_f814w.fits",
+            "sha256": "26138b5faa9ba6f18e7ef02e90b0e9c9901ff6881fd8f4177240fe102b5cbdfe",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.7127",
+        "zFG": "0.1380",
+        "zip_sha256": "19c38ea116f45c2912cde5bacc707da814a327ed44136a02ce7594bcad9aff38",
+        "zip_size": 1683068
+      },
+      "J2202-0846": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J2202-0846",
+        "_DE": "-08.78000",
+        "_RA": "330.57633",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1136x16y16-ra330d5763-decs8d78_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1136x16y16-ra330d5763-decs8d78_acs_wfc_f435w.fits",
+            "sha256": "92f350fc3e54079729476ed1bae3cc5dc0443c6170380654c38942d491e6ef47",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1136x16y16-ra330d5763-decs8d78_acs_wfc_f814w.fits",
+            "sha256": "078a31250fd33014354481d47559eb2c001ac323487b5152374f07ae2a2c7666",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.5011",
+        "zFG": "0.1613",
+        "zip_sha256": "7f8c442156f6798d7053e0295d1e6902fa7a8b8395ff20155f2feea1b51142dc",
+        "zip_size": 723466
+      },
+      "J2209-0754": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J2209-0754",
+        "_DE": "-07.91331",
+        "_RA": "332.48721",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1136x08y20-ra332d4872-decs7d9133_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1136x08y20-ra332d4872-decs7d9133_acs_wfc_f814w.fits",
+            "sha256": "928a253806fb37e502efdf4b899933210fab809602826296c5e463eee2d194b4",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1225x08y03-ra332d4872-decs7d9133_acs_wfc_f814w.fits",
+            "sha256": "4d63c08412eb23c76d9b7c63b53eebd0a5d73a0c8202db0ed96ea385b81653bc",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra332d4872-decs7d9133_acs_wfc_f814w.fits",
+            "sha256": "8537576135df359773a492c92cb333a7d07cc9ec7d605358c1250485485a695d",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.2148",
+        "zFG": "0.1112",
+        "zip_sha256": "6f8260b6f0438dc0ce0b1b1b84000ddc24d320219bb22ba80e96d5257efa1bae",
+        "zip_size": 1319902
+      },
+      "J2225+1259": {
+        "Lens": "X",
+        "Mph": "E",
+        "Name": "J2225+1259",
+        "_DE": "+12.99933",
+        "_RA": "336.40558",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1672x07y07-ra336d4055-decn12d9993_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1672x07y07-ra336d4055-decn12d9993_acs_wfc_f814w.fits",
+            "sha256": "6a35e51faed12db7b80cc92cbe7cd728546aa18f1f918eecbfa893f79e1f6a3d",
+            "size": 374400
+          }
+        ],
+        "zBG": "0.6571",
+        "zFG": "0.3103",
+        "zip_sha256": "2ba59ee0488ef22299c5754528998b7ec1b8f333f0aded982422d6640176e1f3",
+        "zip_size": 374710
+      },
+      "J2238-0754": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J2238-0754",
+        "_DE": "-07.91556",
+        "_RA": "339.66750",
+        "bSIE": "1.27",
+        "f814w_member": "hst_cutout_skycell-p1138x11y20-ra339d6675-decs7d9155_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1138x11y20-ra339d6675-decs7d9155_acs_wfc_f435w.fits",
+            "sha256": "2151b1a05644784639a12fc434ff7b80bed19cd8cc8a14de7944205d804cd535",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1138x11y20-ra339d6675-decs7d9155_acs_wfc_f555w.fits",
+            "sha256": "f7a54df985b117b4eb78d530f91646bcc571e75fcbd6d91e908882ac4af3f1c8",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1138x11y20-ra339d6675-decs7d9155_acs_wfc_f814w.fits",
+            "sha256": "bffb49609bd2d28a14934ba645034ce36a2d6a20203218b836814159e7a349c5",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1227x11y03-ra339d6675-decs7d9155_acs_wfc_f435w.fits",
+            "sha256": "c525f61626ce3cb1f66c8a845a7602a42f3bcf320a1c8f312f7b079dfbc55c3d",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1227x11y03-ra339d6675-decs7d9155_acs_wfc_f555w.fits",
+            "sha256": "a1f503a9363709bb40f96bc167d86bbe420b7942097ee052c32c0611c2690cbe",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1227x11y03-ra339d6675-decs7d9155_acs_wfc_f814w.fits",
+            "sha256": "3f8f8f5e5e64ab618f7f030990a4b7abc1865be8f20aebb8b0505c350758b3e1",
+            "size": 374400
+          },
+          {
+            "name": "hst_combined_skycells-ra339d6675-decs7d9155_acs_wfc_f435w.fits",
+            "sha256": "20e61d462c200527fc140797e4c0784b073f8508192264ef54cb76ee14ae4740",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra339d6675-decs7d9155_acs_wfc_f555w.fits",
+            "sha256": "72a874933c8d91f7e3c1476543497be8d5b9522726d95673dfa2ba7edabb088a",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra339d6675-decs7d9155_acs_wfc_f814w.fits",
+            "sha256": "40c36557ab6e7f12436e027fcfed8d3551ea2e784995d950e3cd776b824889a9",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.7126",
+        "zFG": "0.1371",
+        "zip_sha256": "bd1199c879374e107998d44b079579a8aeb432846693eee68a4413b5aa6465df",
+        "zip_size": 3999982
+      },
+      "J2241+1228": {
+        "Lens": "X",
+        "Mph": "L",
+        "Name": "J2241+1228",
+        "_DE": "+12.47056",
+        "_RA": "340.48212",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1673x07y05-ra340d4821-decn12d4705_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1673x07y05-ra340d4821-decn12d4705_acs_wfc_f814w.fits",
+            "sha256": "350a560c04e4c1c13232730911f7519ecefa01f2c0d88b1dc4cac3745d5cf95f",
+            "size": 362880
+          }
+        ],
+        "zBG": "0.7173",
+        "zFG": "0.0998",
+        "zip_sha256": "ad4232702fddac0656a91c4409e648c34eb50a192a4d397c2fc9f1c3c542f4be",
+        "zip_size": 363190
+      },
+      "J2300+0022": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J2300+0022",
+        "_DE": "+00.37722",
+        "_RA": "345.22146",
+        "bSIE": "1.24",
+        "f814w_member": "hst_cutout_skycell-p1408x06y04-ra345d2214-decn0d3772_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1408x06y04-ra345d2214-decn0d3772_acs_wfc_f435w.fits",
+            "sha256": "eea0b09aa4c6b2de9b4c123f0a526b922252ee610aeb605cba4f5475b834994f",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1408x06y04-ra345d2214-decn0d3772_acs_wfc_f555w.fits",
+            "sha256": "ce0958ad18c3577a2d25e3b8ea2b6f67e9911acdc19e24c74796d2f604c46d75",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1408x06y04-ra345d2214-decn0d3772_acs_wfc_f814w.fits",
+            "sha256": "d8470afbe6b952005eaa4721e1c57106e985b445648619d4a4a245ac2f488908",
+            "size": 377280
+          }
+        ],
+        "zBG": "0.4635",
+        "zFG": "0.2285",
+        "zip_sha256": "2186dd4a9c0474a79a2fa93d5eb91f127dd9286459606d195d0c32210c0d904b",
+        "zip_size": 1115440
+      },
+      "J2302-0840": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J2302-0840",
+        "_DE": "-08.68042",
+        "_RA": "345.58408",
+        "bSIE": null,
+        "f814w_member": "hst_cutout_skycell-p1139x04y16-ra345d5840-decs8d6804_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1139x04y16-ra345d5840-decs8d6804_acs_wfc_f814w.fits",
+            "sha256": "04aae3c6a79a734c499870e98ff19b812faa21c64db968f93541b4a035b086c5",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1139x04y17-ra345d5840-decs8d6804_acs_wfc_f814w.fits",
+            "sha256": "bc5cbabe5c579a2c2cc4a88db34c4a6c29c6135a7b8533aae884289e3eb4a279",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra345d5840-decs8d6804_acs_wfc_f814w.fits",
+            "sha256": "5b7880108a364099de59b34e4a303e1cd7a626efd01575add65f7e6f19bc07f4",
+            "size": 587520
+          }
+        ],
+        "zBG": "0.2224",
+        "zFG": "0.0901",
+        "zip_sha256": "921a2d64cd80ef8611c1e19353044e4205b20af19a0550b913ed82dd0ffdefe1",
+        "zip_size": 1314142
+      },
+      "J2303+1422": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J2303+1422",
+        "_DE": "+14.37164",
+        "_RA": "345.84050",
+        "bSIE": "1.62",
+        "f814w_member": "hst_cutout_skycell-p1675x19y13-ra345d8405-decn14d3716_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1675x19y13-ra345d8405-decn14d3716_acs_wfc_f435w.fits",
+            "sha256": "5e3dfa555fdf6404acdb29584c208eae9111604b8484c96ae9531fe57f14ec10",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1675x19y13-ra345d8405-decn14d3716_acs_wfc_f555w.fits",
+            "sha256": "ff97f7d805f483d70ae62f0a33a266d61dd678e50c6c41d7af3db09e53fcda62",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1675x19y13-ra345d8405-decn14d3716_acs_wfc_f814w.fits",
+            "sha256": "08e13f91a918097bae928edc90aa9964ac87fafc2122d48456da7557289a7154",
+            "size": 377280
+          }
+        ],
+        "zBG": "0.5170",
+        "zFG": "0.1553",
+        "zip_sha256": "d91486c16f36a8f777828d9fe3551dd4e1e7e61064b2d0e9fa436dd8f30877a6",
+        "zip_size": 1115446
+      },
+      "J2321-0939": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J2321-0939",
+        "_DE": "-09.65286",
+        "_RA": "350.33721",
+        "bSIE": "1.60",
+        "f814w_member": "hst_cutout_skycell-p1141x17y12-ra350d3372-decs9d6528_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1141x17y12-ra350d3372-decs9d6528_acs_wfc_f435w.fits",
+            "sha256": "5d2fca1afc59ddcc9d9af220b67d10961a09ce198f0a7482189e9f3e8584bba7",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1141x17y12-ra350d3372-decs9d6528_acs_wfc_f814w.fits",
+            "sha256": "2640d11926a68006ba95e6ddd0da8b75b60ed761f3da129ba4db4c118e7f3705",
+            "size": 362880
+          },
+          {
+            "name": "hst_cutout_skycell-p1141x18y12-ra350d3372-decs9d6528_acs_wfc_f435w.fits",
+            "sha256": "b5cba6559fe650d83915d8de98e8fa8c8af50096262996963c8146763259d8b8",
+            "size": 360000
+          },
+          {
+            "name": "hst_cutout_skycell-p1141x18y12-ra350d3372-decs9d6528_acs_wfc_f814w.fits",
+            "sha256": "cfeb4dc93ec0197e062660030dc1b62cededd76811b94f7a240b68ebfe825f16",
+            "size": 362880
+          },
+          {
+            "name": "hst_combined_skycells-ra350d3372-decs9d6528_acs_wfc_f435w.fits",
+            "sha256": "d152b0ae27da6aeefe9334db2a11ffac303bb9534ab1e5a293be7ca88004497d",
+            "size": 587520
+          },
+          {
+            "name": "hst_combined_skycells-ra350d3372-decs9d6528_acs_wfc_f814w.fits",
+            "sha256": "ff27a5453c8e73c2b854fd96abe56e517a7177da86e81b2dae182f8e8ae88367",
+            "size": 587520
+          }
+        ],
+        "zBG": "0.5324",
+        "zFG": "0.0819",
+        "zip_sha256": "de6df5713f70e4e51df66f858336e323447257dc706e0696a1ab07e470d09c65",
+        "zip_size": 2622502
+      },
+      "J2341+0000": {
+        "Lens": "A",
+        "Mph": "E",
+        "Name": "J2341+0000",
+        "_DE": "+00.00519",
+        "_RA": "355.29821",
+        "bSIE": "1.44",
+        "f814w_member": "hst_cutout_skycell-p1321x14y19-ra355d2982-decn0d0051_acs_wfc_f814w.fits",
+        "has_acs_f814w": true,
+        "members": [
+          {
+            "name": "hst_cutout_skycell-p1321x14y19-ra355d2982-decn0d0051_acs_wfc_f814w.fits",
+            "sha256": "f1502d760aaddd5ca86d2c9392d223d9eb75c74dc9db3914195f4e6067f67b83",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1321x14y19-ra355d2982-decn0d0051_wfc3_uvis_f390w.fits",
+            "sha256": "74ae4174c76152982e1b58f05dae66a0183bde3a02d252e444cac407053afd4a",
+            "size": 385920
+          },
+          {
+            "name": "hst_cutout_skycell-p1411x14y03-ra355d2982-decn0d0051_acs_wfc_f814w.fits",
+            "sha256": "e659329f1a93223be91273a227aa77ca797945439a769c8133d9c9e3aed43534",
+            "size": 374400
+          },
+          {
+            "name": "hst_cutout_skycell-p1411x14y03-ra355d2982-decn0d0051_wfc3_uvis_f390w.fits",
+            "sha256": "1d6e4507c6627b2eb60943ba2b29564ca91aaf5e960e596ffb7037f9f40bbcf0",
+            "size": 385920
+          },
+          {
+            "name": "hst_combined_skycells-ra355d2982-decn0d0051_acs_wfc_f814w.fits",
+            "sha256": "76df6755005dc0be80b760dfe8d0feb77cb76ed475720990b79c7bc7c3bacfee",
+            "size": 593280
+          },
+          {
+            "name": "hst_combined_skycells-ra355d2982-decn0d0051_wfc3_uvis_f390w.fits",
+            "sha256": "ec51ecff4440b31d6258d7ede5d179b6109e7e7f853c915f6d523d228dd64c42",
+            "size": 593280
+          }
+        ],
+        "zBG": "0.8070",
+        "zFG": "0.1860",
+        "zip_sha256": "c2416959895c2e776ff7181cf22ba269a7d43a6db1704dcbfeb4f753e586a733",
+        "zip_size": 2708914
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
