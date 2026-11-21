@@ -16,6 +16,7 @@ kaggle.json
 # Data and models: large files live outside git; checksums go in docs/data_cards.md
 data/cache/
 data/generated/
+data/u11/
 data/raw/*
 !data/raw/.gitkeep
 # Sealed sets: data files ignored, but each set's SEAL.json is committed (it anchors the seal in git)

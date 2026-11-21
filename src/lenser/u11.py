@@ -37,6 +37,35 @@ def hst_from_zip(path, member_suffix: str) -> tuple[np.ndarray, np.ndarray] | No
             return np.asarray(h["SCI"].data, dtype=np.float64), np.asarray(h["WHT"].data, dtype=np.float64)
 
 
+def euclid_from_zip(z: zipfile.ZipFile, id_str: str) -> dict | None:
+    """VIS flux and RMS (300 x 300, 0.1 arcsec) of one Euclid Q1 lens from lens.zip (read in memory), and the published
+    VIS lens-light model (150 x 150, the central part of the cutout) placed on the full grid (NaN outside its area).
+    None if the lens folder is not in the archive."""
+    from astropy.io import fits
+
+    base = f"lens/{id_str}/"
+    try:
+        raw = z.read(f"{base}{id_str}.fits")
+    except KeyError:
+        return None
+    with fits.open(io.BytesIO(raw), memmap=False) as h:
+        vis = np.asarray(h["VIS_FLUX"].data, dtype=np.float64)
+        rms = np.asarray(h["VIS_RMS"].data, dtype=np.float64)
+    light = None
+    try:
+        with fits.open(io.BytesIO(z.read(f"{base}result/lens_light.fits")), memmap=False) as h:
+            small = np.asarray(h["VIS"].data, dtype=np.float64)
+        n, m = vis.shape[0], small.shape[0]
+        if (n - m) % 2 or m > n:
+            raise ValueError(f"{id_str}: lens-light model {small.shape} does not centre on {vis.shape}")
+        light = np.full_like(vis, np.nan)
+        a = (n - m) // 2
+        light[a:a + m, a:a + m] = small
+    except KeyError:
+        pass
+    return {"vis": vis, "rms": rms, "lens_light": light}
+
+
 def excluded(img: np.ndarray, weight: np.ndarray | None, pix_scale: float, radius_arcsec: float = 3.0,
              weight_is_rms: bool = False) -> str | None:
     """A3's automatic exclusions: a reason string, or None if the image is kept. Inside `radius_arcsec` of the centre

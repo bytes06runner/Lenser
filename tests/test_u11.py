@@ -77,3 +77,27 @@ def test_scores_and_agreement():
     same = np.tile(np.array([[0.7, 0.2, 0.1]]), (3, 5, 1))
     assert np.allclose(U.mutual_information(same), 0.0)
     assert U.cohen_kappa([0, 1, 2, 1], [0, 1, 2, 1]) == 1.0 and U.cohen_kappa([0, 0, 1, 1], [0, 1, 0, 1]) == 0.0
+
+
+def test_euclid_reader_places_the_lens_light_model_on_the_full_grid(tmp_path):
+    import io
+    import zipfile
+
+    pytest.importorskip("astropy")
+    from astropy.io import fits
+
+    vis = np.random.default_rng(4).random((300, 300))
+    hdus = fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(vis, name="VIS_FLUX"), fits.ImageHDU(vis * 0 + 0.1, name="VIS_RMS")])
+    b = io.BytesIO(); hdus.writeto(b)
+    ll = fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(np.ones((150, 150)), name="VIS")])
+    b2 = io.BytesIO(); ll.writeto(b2)
+    zp = tmp_path / "lens.zip"
+    with zipfile.ZipFile(zp, "w") as z:
+        z.writestr("lens/L1/L1.fits", b.getvalue())
+        z.writestr("lens/L1/result/lens_light.fits", b2.getvalue())
+        z.writestr("lens/L2/L2.fits", b.getvalue())
+    with zipfile.ZipFile(zp) as z:
+        a = U.euclid_from_zip(z, "L1")
+        assert np.allclose(a["vis"], vis) and np.all(a["lens_light"][75:225, 75:225] == 1.0)
+        assert np.isnan(a["lens_light"][0, 0]) and U.euclid_from_zip(z, "L2")["lens_light"] is None
+        assert U.euclid_from_zip(z, "L3") is None
