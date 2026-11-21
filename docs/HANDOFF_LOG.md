@@ -135,3 +135,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Fresh-clone test and GitHub CI repaired (D-090; CI had failed since 15 Nov).
 - prereg-v1 tagged on a173c27 and pushed, under Srijeet's standing delegation (D-089).
 - Information runs on the sealed lenses started: Kaggle CPU a1, a2, b, d; Mac c then e (D-087). P5 evaluation script written and tested (D-091). Final GPU training waits for Kaggle GPU quota (22 Nov).
+
+## 2026-11-21 17:15 IST | Account A | Phase P4 (tagged) | after 02ab7e3
+- Independent QA of the P5 evaluation code: 2 high, 2 medium defects fixed and tested (D-094).
+- Secondary families S1-S4 coded (D-095); S1 could never pass Holm with the planned resamples: amendment A1 (10,000), tagged prereg-v1-a1 before any model exists.
+- Smooth ECE and failure-detection AUROC added (D-092). CI now also runs the physics tests on Linux; all pass (D-096).
+- Run c committed clean via the frozen run clone (D-093); run e and Kaggle a1, a2, b, d running. GPU training on 22 Nov.
