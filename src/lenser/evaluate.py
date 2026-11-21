@@ -190,7 +190,13 @@ def information_vectors(info_docs: list[dict], seals: dict, rungs: list[str], me
         if int(cfg["n_per_class"]) > n_per_class:
             raise ValueError(f"information run {cfg.get('name')}: more images per class than the sealed rung")
         for rung, v in doc["results"]["variants"].items():
+            if rung not in rungs:
+                raise ValueError(f"information run {cfg.get('name')}: variant {rung!r} is not a rung of the ladder")
             for cls, c in v["classes"].items():
+                for meas, vals in c["per_image"].items():
+                    if len(vals) != int(cfg["n_per_class"]):
+                        raise ValueError(f"information run {cfg.get('name')}: {rung}/{cls}/{meas} has {len(vals)} "
+                                         f"values, expected {cfg['n_per_class']}")
                 if (rung, cls) in found:
                     raise ValueError(f"information values for ({rung}, {cls}) appear in two runs")
                 found[(rung, cls)] = c
@@ -300,7 +306,11 @@ def run_test(t: dict, probs: dict, probs_ts: dict, y: np.ndarray, lens: np.ndarr
         r = C.auc_difference_test(v[keep], conf[keep], correct[keep], y[keep], lens[keep], n_boot, seed)
         return {**{k: r[k] for k in ("estimate", "lo", "hi", "p_value", "n_undefined")},
                 "n_rows": int(keep.sum()), "n_missing_information": int((in_cls & ~keep).sum()),
-                "auc_information": C.auc(v[keep], correct[keep]), "auc_confidence": C.auc(conf[keep], correct[keep])}
+                "auc_information": C.auc(v[keep], correct[keep]), "auc_confidence": C.auc(conf[keep], correct[keep]),
+                # descriptive, per true class: is a positive result driven by one class only? (re-check 2026-11-21)
+                "per_class": {CLASSES[c]: {"auc_information": C.auc(v[keep & (y == c)], correct[keep & (y == c)]),
+                                           "auc_confidence": C.auc(conf[keep & (y == c)], correct[keep & (y == c)]),
+                                           "n": int((keep & (y == c)).sum())} for c in classes}}
     if kind == "auc_difference":
         classes = [class_index(c) for c in t["classes"]]
         a_all, b_all, ok_all, st_all, cl_all, missing = [], [], [], [], [], 0

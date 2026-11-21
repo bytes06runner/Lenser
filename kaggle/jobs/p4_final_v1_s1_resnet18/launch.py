@@ -40,6 +40,8 @@ def main() -> int:
     tag = subprocess.run(["git", "-C", str(CLONE_DIR), "tag", "--list", "prereg-v1"], capture_output=True, text=True).stdout.strip()
     if tag != "prereg-v1":
         sys.exit("the prereg-v1 tag is not in the bundle: final models are trained only after the pre-registration tag")
+    if subprocess.run(["git", "-C", str(CLONE_DIR), "merge-base", "--is-ancestor", "prereg-v1", "HEAD"]).returncode != 0:
+        sys.exit("PINNED_COMMIT does not descend from prereg-v1")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", f"{CLONE_DIR}{EXTRAS}", *PIP_PINS], check=True)
     print(f"running kaggle/jobs/p4_final_v1/job.py --only {ONLY!r} at {head}", flush=True)
     cmd = [sys.executable, str(CLONE_DIR / "kaggle/jobs/p4_final_v1/job.py"), "--repo", str(CLONE_DIR),

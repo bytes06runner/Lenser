@@ -272,3 +272,17 @@ def test_p6_information_versus_confidence_planted():
         honest[k, pred[k]] = honest_conf[k]
     r2 = E.run_test(t, {("u", "F3_lens_large"): honest}, {}, y, lens, info, 499)
     assert r2["estimate"] < 0 and r2["p_value"] > 0.5
+
+
+def test_information_vectors_refuse_wrong_lengths_and_unknown_rungs():
+    n = 2
+    files = {f"images_{c}_000000.npy": c for c in ("no_sub", "cdm", "axion")}
+    seals = {"R0": {"files": files}}
+
+    def doc(vals, rung="R0"):
+        return {"provenance": {"config": {"name": "x", "base_seed": 1, "split_id": 2, "n_per_class": n}},
+                "results": {"variants": {rung: {"classes": {c: {"per_image": {"snr_refit": vals}} for c in ("cdm", "axion")}}}}}
+    with pytest.raises(ValueError, match="expected 2"):
+        E.information_vectors([doc([1.0])], seals, ["R0"], ["snr_refit"], n, 1, 2)
+    with pytest.raises(ValueError, match="not a rung"):
+        E.information_vectors([doc([1.0, 2.0], rung="R9")], seals, ["R0"], ["snr_refit"], n, 1, 2)

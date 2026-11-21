@@ -96,3 +96,17 @@ def test_every_sealed_information_config_is_guarded():
     mod = load_module("scripts/p3_information.py", "p3_information_guard2")
     for f in sorted((REPO_ROOT / "configs").glob("p4_info_sealed_v1_*.yaml")):
         assert yaml.safe_load(f.read_text())["pairs_with"].startswith(mod.SEALED_PAIRING_PREFIX), f.name
+
+
+def test_guard_cannot_be_bypassed_by_editing_the_pairing_text(tmp_repo):
+    """Re-check 2026-11-21 row 18: the guard is keyed on the sealed random streams, not only on pairs_with."""
+    import pytest
+    import yaml
+
+    from conftest import REPO_ROOT, load_module
+
+    mod = load_module("scripts/p3_information.py", "p3_information_guard3")
+    a1 = yaml.safe_load((REPO_ROOT / "configs/p4_info_sealed_v1_a1.yaml").read_text())
+    for pw in (" p4_ladder_v1_R0/test", "something_else/test", ""):
+        with pytest.raises(SystemExit, match="prereg-v1"):
+            mod.require_prereg_tag_for_sealed(dict(a1, pairs_with=pw), tmp_repo)

@@ -120,7 +120,9 @@ hypotheses, pooled power for accuracy differences under Holm).
   thresholds corresponding to several sigma (Despali et al. 2022, arXiv:2111.08718; O'Riordan et al. 2023,
   arXiv:2211.15679). C2's threshold of 3 is therefore at the lenient end. Every S/N here is computed on the
   NOISE-FREE images with the true substructure known exactly (an expected, median-sensitivity value, not a value
-  measured from a noisy image), so it is an upper bound on what any observer can extract from that image.
+  measured from a noisy image). The oracle and refit values are upper bounds for an observer with the stated
+  knowledge; the flat-prior linear and prior-aware values are linear-Gaussian approximations (§4 items 2 and 4) and
+  are labelled approximate where `prior_nonlinearity_max` is large.
 - **Secondary metrics added before the tag (D-083):** failure-detection AUROC of the maximum predicted probability
   (how well confidence ranks a model's own errors, independent of accuracy; AUGRC alone rises whenever accuracy
   falls, `traub2024`); smooth ECE (`basiok2023`) beside the binned ECE. The class-conditional gap is top-label
@@ -176,7 +178,8 @@ hypotheses is the 5-seed ensemble of each architecture (3 tests per hypothesis).
   the prior-aware S/N (`snr_prior`, the yardstick of §4 for F3) predicts the ensemble's correctness better than the
   ensemble's own confidence (its maximum predicted probability): AUC(S/N → correct) − AUC(confidence → correct) > 0,
   one-sided, bootstrap over whole lenses stratified by true class (`lenser.evaluate`, kind
-  `information_vs_confidence`). Images flagged as non-linear (`prior_nonlinearity_max`) are included; a secondary
+  `information_vs_confidence`). The two AUCs are also reported per true class (descriptive), so that a positive
+  result driven by one class alone is visible. Images flagged as non-linear (`prior_nonlinearity_max`) are included; a secondary
   analysis excludes them. *Against:* the difference is not positive, i.e. the model's confidence already ranks its
   errors at least as well as the physical yardstick. Why it was added: the earlier family had no test linking the
   model's confidence to the information limit, which is the paper's central question; comparing confidence within
@@ -192,11 +195,15 @@ support an abstract claim alone; differences are two-sided, 2,000 resamples, sam
   the 20 other rungs, for each of the 3 ensembles (60 tests per family).
 - S2, calibration: top-label ECE above its noise floor (consistency resampling, §4) on each of the 21 rungs for each
   of the 3 ensembles (63 tests).
-- S3, P-3 repeated with the prior-aware S/N in place of the refit S/N (3 tests); P-6 excluding non-linear images
-  (3 tests); P-1 at F3-small and F3-medium (6 tests): one family of 12.
+- S3, P-3 repeated with the prior-aware S/N in place of the refit S/N (3 tests); P-6 excluding non-linear images,
+  i.e. images with `prior_nonlinearity_max` > 1 (the point where the non-linear residual is as large as the linear
+  term itself, the definition's own scale; the share excluded is reported) (3 tests); P-1 at F3-small and F3-medium
+  (6 tests): one family of 12.
 - S4, C2's share below S/N √10 and below S/N 10 on F5-fiducial (2 tests).
-- S5, fixes (P6): for each fix and each rung it applies to, the change in NLL and in ECE relative to the uncorrected
-  ensemble (one family per fix).
+- S5, fixes (P6): for each fix and each rung it applies to, the change in NLL and in ECE relative to its
+  uncorrected baseline (one family per fix). Baselines: fixes 1, 3, 4 and 5 against the uncorrected 5-seed ensemble of
+  the same architecture (fixes 3 and 4 against the ResNet-18-pretrained ensemble, with the same number of seeds);
+  fix 2 (the ensemble itself) against the mean of its members' single-model values.
 Descriptive only (no test): the lensing-blind floor and worst-group tables (§7), per-seed results, the
 ideal-observer ceiling, P-6's statistic on every other R0-grid rung, and a pooled description of correctness and
 confidence against log S/N with and without rung terms.

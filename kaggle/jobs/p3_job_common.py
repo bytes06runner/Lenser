@@ -35,6 +35,6 @@ def main(configs: list[str], job_file: Path, argv: list[str] | None = None) -> i
         if path is None:
             # a split session (D-081) succeeds when all of ITS chunks are done; otherwise the time budget ran out
             done = {p.stem for p in (out / "checkpoints").glob("*.json")}
-            if only is None or not set(only) <= done:
-                status = 3
+            if only is None or not only or not set(only) <= done:
+                status = 3   # time budget ran out, or an assembly session (--only "") could not complete the results
     return status

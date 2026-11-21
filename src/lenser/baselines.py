@@ -126,6 +126,8 @@ def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, 
             log=print) -> dict:
     import torch
 
+    import platform as _platform
+
     from lenser.models import build_model, n_parameters, state_sha256, uses_pretrained
     from lenser.train import TrainConfig, predict_logits, train_model
 
@@ -156,6 +158,9 @@ def run_one(model_name: str, seed: int, data: dict, train_cfg: dict, out: Path, 
 
     payload = {
         "model": model_name, "seed": seed, "train_config": tc.to_dict(), "pretrained": uses_pretrained(model_name, pretrained),
+        # where THIS chunk was trained: a split run's results file is written by another session (re-check 2026-11-21)
+        "trained_on": {"device": str(device), "platform": _platform.platform(), "torch": torch.__version__,
+                       **({"gpu": torch.cuda.get_device_name(0)} if getattr(device, "type", "") == "cuda" else {})},
         "n_parameters": n_parameters(model), "init_state_sha256": init_hash, "final_state_sha256": state_sha256(model),
         "best_epoch": hist["best_epoch"], "history": hist["history"], "train_seconds": train_seconds,
         "input_mean": hist["input_mean"], "input_std": hist["input_std"],

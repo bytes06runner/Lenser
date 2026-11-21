@@ -263,7 +263,13 @@ def require_prereg_tag_for_sealed(cfg: dict, repo_root: Path) -> None:
     pre-registration tag exists (rule 2; re-audit 2026-11-21 M2). Other runs (P3/P3b design runs) are unaffected."""
     import subprocess
 
-    if not str(cfg.get("pairs_with", "")).startswith(SEALED_PAIRING_PREFIX):
+    from lenser.registry import load_registry
+
+    sealed_streams = {(int(e["base_seed"]), int(e["split_id"])) for e in load_registry()
+                      if str(e["dataset"]).startswith(SEALED_PAIRING_PREFIX) and e["role"] == "test"}
+    uses_sealed = (str(cfg.get("pairs_with", "")).strip().startswith(SEALED_PAIRING_PREFIX)
+                   or (int(cfg.get("base_seed", -1)), int(cfg.get("split_id", -1))) in sealed_streams)
+    if not uses_sealed:     # keyed on the random streams, not only on the pairing text (re-check 2026-11-21 row 18)
         return
     tag = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "-q", "--verify", "refs/tags/prereg-v1"],
                          capture_output=True, text=True)

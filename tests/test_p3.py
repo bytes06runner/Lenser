@@ -445,3 +445,16 @@ def test_prepare_sim_enforces_the_recorded_hashes(tmp_repo, entry):
                                           "workers": 1, "expected_hashes": str(path)}}
     with pytest.raises(SystemExit, match="do not reproduce"):
         B.prepare_sim(cfg, log=lambda *_: None)
+
+
+def test_assembly_session_without_all_chunks_reports_failure(monkeypatch, tmp_path):
+    """Re-check 2026-11-21 row 5: an assembly session (--only "") that cannot write results.json must not exit 0."""
+    from conftest import REPO_ROOT, load_module
+
+    common = load_module("kaggle/jobs/p3_job_common.py", "p3_job_common_t")
+    import lenser.baselines as LB
+
+    monkeypatch.setattr(LB, "run_job", lambda *a, **k: None)
+    rc = common.main(["configs/p4_final_models_v1.yaml"], REPO_ROOT / "kaggle/jobs/p4_final_v1/job.py",
+                     ["--out", str(tmp_path), "--only", ""])
+    assert rc == 3
