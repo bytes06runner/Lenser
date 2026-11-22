@@ -1,0 +1,1464 @@
+{
+  "provenance": {
+    "config": {
+      "analyses": {
+        "abstention": "share of images below the frozen R0-validation threshold (coverage 0.8), beside the same share on every rung",
+        "context": "per-lens outputs for SDSS J0946+1006, described only",
+        "controls": "share of confident (>= frozen threshold) cdm or vortex predictions on H0 and E0 (wrong by construction)",
+        "disagreement": [
+          "ensemble mutual information",
+          "Cohen kappa between the three ensembles' predicted classes"
+        ],
+        "intervals": "lens-level percentile bootstrap, 2000 resamples, 95%",
+        "ood_auroc": [
+          "real vs R0",
+          "real vs F7_hst_f160w (HST)",
+          "real vs F7_euclid_vis (Euclid)",
+          "real vs R4a",
+          "real vs R4b",
+          "lens vs control"
+        ],
+        "ood_scores": [
+          "max_softmax",
+          "energy",
+          "mahalanobis"
+        ],
+        "symmetry": {
+          "also_on": [
+            "R0",
+            "F4_cosmos",
+            "F7_hst_f160w",
+            "F7_euclid_vis",
+            "R4a",
+            "R4b"
+          ],
+          "bound": "mean over images of (1 - share of views agreeing with the modal predicted class); a lower bound on errors",
+          "confident_inconsistency": "share of images whose views do not all agree although every view's confidence >= the frozen threshold",
+          "views": "dihedral_8"
+        }
+      },
+      "claims": {
+        "allowed": "descriptive, label-free statements about confidence, abstention, OOD scores, disagreement, the symmetry lower bound and controls",
+        "not_allowed": "accuracy, calibration or ECE on real images; any detection or non-detection of dark matter in a real lens; validation"
+      },
+      "exclusions": [
+        "the band's image is missing",
+        "any non-finite pixel, or zero weight (HST WHT) / non-positive RMS (Euclid), within 3 arcsec of the cutout centre",
+        {
+          "Euclid only": "the lens-light model file is missing (E1 primary variant)"
+        }
+      ],
+      "name": "u11_protocol_v1",
+      "preprocessing": {
+        "centre": "catalogue position (HST: SDSS position, the cutout centre; Euclid: the cutout centre)",
+        "euclid_pixels": 76,
+        "field_arcsec": 7.5,
+        "hst_pixels": 188,
+        "lens_light": {
+          "euclid": "subtract the published lens-light model (result/lens_light.fits of each lens in lens.zip)",
+          "hst": "least-squares fit of one elliptical Sersic profile plus a constant to the SCI image, weights WHT, convolved with a Gaussian PSF of FWHM 0.1 arcsec, with the annulus 0.5-1.5 x the SLACS SIE Einstein radius masked (controls and lenses without a radius: the median radius of the H1 sample); the fitted light is subtracted",
+          "primary": "subtracted",
+          "variant": "unsubtracted"
+        },
+        "normalise": {
+          "primary": "lenser.data.minmax",
+          "variant": "clip to the 0.1 and 99.9 percentiles, then minmax"
+        },
+        "resample": "lenser.sim.resample.resample_to_grid to 150 x 150 pixels of 0.05 arcsec (as the F7 rungs)"
+      },
+      "samples": {
+        "E0": {
+          "band": "VIS",
+          "role": "negative control",
+          "what": "one off-lens patch per E1 lens (the top-left 76 x 76 VIS pixels of its cutout)"
+        },
+        "E1": {
+          "band": "VIS",
+          "role": "secondary",
+          "source": "results/u11/fetch_euclid_q1_v1.json",
+          "what": "Euclid Q1 grade A lenses of the discovery_engine subset that are in lens.zip"
+        },
+        "E1m": {
+          "role": "sub-analysis (Einstein radius near the training value)",
+          "what": "E1 lenses whose Einstein radius in modeling_lens_mass.csv lies in [1.0, 1.6] arcsec"
+        },
+        "H0": {
+          "band": "ACS/WFC F814W",
+          "member_suffix": "_acs_wfc_f814w.fits",
+          "not lenses)": null,
+          "role": "negative control",
+          "source": "results/u11/fetch_hst_slacs_v1.json",
+          "status": "X",
+          "what": "SLACS grade X targets (imaged"
+        },
+        "H1": {
+          "band": "ACS/WFC F814W",
+          "member_suffix": "_acs_wfc_f814w.fits",
+          "role": "primary",
+          "source": "results/u11/fetch_hst_slacs_v1.json",
+          "status": "A",
+          "what": "SLACS grade A lenses"
+        },
+        "H1n": {
+          "band": "WFC3/IR F160W (0.04 arcsec HAP product, not the coarse one)",
+          "member_suffix": "_wfc3_ir_f160w.fits",
+          "role": "secondary (band of the F7_hst_f160w rung)",
+          "source": "results/u11/fetch_hst_slacs_v1.json",
+          "status": "A",
+          "what": "SLACS grade A lenses"
+        }
+      }
+    },
+    "config_sha256": "bb3a774a9bc1f0369059f3f1592d6b3199008c40afbe41c3d5ef388ca0a62bbf",
+    "created_utc": "2026-11-22T20:35:44+00:00",
+    "dataset_version": "U11 real images (A3)",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/u11_infer.py",
+      "sha256": "9525fe494abf9c81fb923cb799519ef33cbd86cb613b3dfc94b1f25ab851fc39",
+      "tracked": true
+    },
+    "git_commit": "6528058e5bf539eaae151399be7d999ed6bcc893",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "device": "mps",
+    "files": {
+      "E0/clip/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18__s0.npz",
+        "sha256": "3a1edac58d997eb062f4a08dbac1c73eabfac790c302375df1b1d4e840f3d071"
+      },
+      "E0/clip/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18__s1.npz",
+        "sha256": "2951cd21d56f366b8eddf2638b3c2c8ba96889163eb9fb45fd348cfb012bf1af"
+      },
+      "E0/clip/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18__s2.npz",
+        "sha256": "60c8e783d9506641b2cbde3a131b2438f2fa9fd859cacf5236cd01877825fa7b"
+      },
+      "E0/clip/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18__s3.npz",
+        "sha256": "f2f4b101c4b79d3cd318a87fc934e2a858d507bd5b79e72464bc13331f58d82c"
+      },
+      "E0/clip/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18__s4.npz",
+        "sha256": "6b5a5b2834e3daeeb507f8fde2b6973061bd790cd2789e85e15786d3c4aaa0f3"
+      },
+      "E0/clip/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18_pt__s0.npz",
+        "sha256": "b42dba0c0b93ddc74e6ee8e72ee8942bf3679b2878ae31dad39af875c0b76a60"
+      },
+      "E0/clip/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18_pt__s1.npz",
+        "sha256": "96d837d8b9b4f228cd583e8c13e38d256574516e1b58556d7e992738a27ca91b"
+      },
+      "E0/clip/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18_pt__s2.npz",
+        "sha256": "e14099dd11631773ef6a9f95f3ebbf64b3110ce12b3f234570cf8fa249e4d930"
+      },
+      "E0/clip/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18_pt__s3.npz",
+        "sha256": "813bceb57ac0dc2ab39f35978ce56d67e105104a459ec9a10e5647fe835c0eba"
+      },
+      "E0/clip/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/resnet18_pt__s4.npz",
+        "sha256": "31610d6851e4a3c74ba00d8158ad1f78cfed6c911042ec8abce1d3a67834e043"
+      },
+      "E0/clip/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/vit_tiny__s0.npz",
+        "sha256": "d04ae6967c7425b8ecafacf71b3a29d9265a570655898c8c42741969d0a0a705"
+      },
+      "E0/clip/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/vit_tiny__s1.npz",
+        "sha256": "5ba789c10a3985d358351c93177a99bcf759b9af6816e79f823334de25a80ffa"
+      },
+      "E0/clip/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/vit_tiny__s2.npz",
+        "sha256": "0145210aa10f4dc43ff9ee575ae1f5e92c26fd7e520e62dad6e5011cb0fd6a9b"
+      },
+      "E0/clip/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/vit_tiny__s3.npz",
+        "sha256": "a10afd91e5157e27e555a51e0b358603c858956fafabedeab716fef8061a6006"
+      },
+      "E0/clip/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/clip/vit_tiny__s4.npz",
+        "sha256": "d201ad4c415e3d64b6bf68206aa98b9ef43cdcd5953ba3b52f0d621947b369af"
+      },
+      "E0/primary/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18__s0.npz",
+        "sha256": "83bd98d92786519dc6e652615b3cacb6f967662aeea64bddf94ac8ccaa7b3811"
+      },
+      "E0/primary/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18__s1.npz",
+        "sha256": "a8d673bb7492d1215b3b381c5d7ad86806acfbaccb5f93d69cf0ad5dc4ff279e"
+      },
+      "E0/primary/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18__s2.npz",
+        "sha256": "19299d01b08278e566a7b5cf729a1b5b216bb4ddc87154665c609521c295eb21"
+      },
+      "E0/primary/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18__s3.npz",
+        "sha256": "ff2db4609a33d27b0c7080671912a07ec729a6161b9cb1912f98eb39dfa9f4b9"
+      },
+      "E0/primary/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18__s4.npz",
+        "sha256": "1ce697efc8fc43bd4d384ee1db2116e2349d0cab2cadbf3d5698dc0872010044"
+      },
+      "E0/primary/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18_pt__s0.npz",
+        "sha256": "715ccd01d2755a5b11a69ae152b2a2242dc47c8c8f32fe258ebb9e29e1390098"
+      },
+      "E0/primary/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18_pt__s1.npz",
+        "sha256": "098c588ac31fe995881fcf90ac2b2ac052fdc8600e30818048e5454cd4f7f437"
+      },
+      "E0/primary/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18_pt__s2.npz",
+        "sha256": "0fa5390e2224ad8ad887aaf16079f6a2c735fc9f87c17ce911596c536f7265f8"
+      },
+      "E0/primary/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18_pt__s3.npz",
+        "sha256": "ddc8ba92bed9a2820e9f4b5d914ce3cd9963be226953a2922c7646f9775a3223"
+      },
+      "E0/primary/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/resnet18_pt__s4.npz",
+        "sha256": "dad38d9d5a8e453db89f701ca1a693d5f7ea863ac0d087fe7270276ef8638c94"
+      },
+      "E0/primary/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/vit_tiny__s0.npz",
+        "sha256": "f187f58f9ce55ec868e83cadcea00f1b56906b8f0f4a7982825d7f7ba6d6ba97"
+      },
+      "E0/primary/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/vit_tiny__s1.npz",
+        "sha256": "c9fe67bd1d779d98f9d551f3795bce3cb4d51745314239743156fe538490b9bb"
+      },
+      "E0/primary/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/vit_tiny__s2.npz",
+        "sha256": "b3f86e9dbb8ab62f8533afef758bf5de9988ea7f4c137b7799b10a7c9793f73c"
+      },
+      "E0/primary/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/vit_tiny__s3.npz",
+        "sha256": "811489c423bd1a7bf6efdceadb1af00c50917a3978b56dc731793ff178429a4d"
+      },
+      "E0/primary/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/primary/vit_tiny__s4.npz",
+        "sha256": "ee8e47b35d60fc53c88768dec41e2f35a91ff53b262c3fc435b2b810a4aa6a21"
+      },
+      "E0/raw/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18__s0.npz",
+        "sha256": "83bd98d92786519dc6e652615b3cacb6f967662aeea64bddf94ac8ccaa7b3811"
+      },
+      "E0/raw/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18__s1.npz",
+        "sha256": "a8d673bb7492d1215b3b381c5d7ad86806acfbaccb5f93d69cf0ad5dc4ff279e"
+      },
+      "E0/raw/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18__s2.npz",
+        "sha256": "19299d01b08278e566a7b5cf729a1b5b216bb4ddc87154665c609521c295eb21"
+      },
+      "E0/raw/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18__s3.npz",
+        "sha256": "ff2db4609a33d27b0c7080671912a07ec729a6161b9cb1912f98eb39dfa9f4b9"
+      },
+      "E0/raw/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18__s4.npz",
+        "sha256": "1ce697efc8fc43bd4d384ee1db2116e2349d0cab2cadbf3d5698dc0872010044"
+      },
+      "E0/raw/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18_pt__s0.npz",
+        "sha256": "715ccd01d2755a5b11a69ae152b2a2242dc47c8c8f32fe258ebb9e29e1390098"
+      },
+      "E0/raw/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18_pt__s1.npz",
+        "sha256": "098c588ac31fe995881fcf90ac2b2ac052fdc8600e30818048e5454cd4f7f437"
+      },
+      "E0/raw/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18_pt__s2.npz",
+        "sha256": "0fa5390e2224ad8ad887aaf16079f6a2c735fc9f87c17ce911596c536f7265f8"
+      },
+      "E0/raw/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18_pt__s3.npz",
+        "sha256": "ddc8ba92bed9a2820e9f4b5d914ce3cd9963be226953a2922c7646f9775a3223"
+      },
+      "E0/raw/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/resnet18_pt__s4.npz",
+        "sha256": "dad38d9d5a8e453db89f701ca1a693d5f7ea863ac0d087fe7270276ef8638c94"
+      },
+      "E0/raw/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/vit_tiny__s0.npz",
+        "sha256": "f187f58f9ce55ec868e83cadcea00f1b56906b8f0f4a7982825d7f7ba6d6ba97"
+      },
+      "E0/raw/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/vit_tiny__s1.npz",
+        "sha256": "c9fe67bd1d779d98f9d551f3795bce3cb4d51745314239743156fe538490b9bb"
+      },
+      "E0/raw/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/vit_tiny__s2.npz",
+        "sha256": "b3f86e9dbb8ab62f8533afef758bf5de9988ea7f4c137b7799b10a7c9793f73c"
+      },
+      "E0/raw/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/vit_tiny__s3.npz",
+        "sha256": "811489c423bd1a7bf6efdceadb1af00c50917a3978b56dc731793ff178429a4d"
+      },
+      "E0/raw/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E0/raw/vit_tiny__s4.npz",
+        "sha256": "ee8e47b35d60fc53c88768dec41e2f35a91ff53b262c3fc435b2b810a4aa6a21"
+      },
+      "E1/clip/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18__s0.npz",
+        "sha256": "7b3cd535262196a38346bb56a32721da4af1f9f0503be416b6d5d4d8954abacb"
+      },
+      "E1/clip/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18__s1.npz",
+        "sha256": "eb62573a42f8e0ab4e509b6d42839a44b564d94990590560e8ed09e6ac2e614a"
+      },
+      "E1/clip/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18__s2.npz",
+        "sha256": "b18d10de8c47c8a8afbba150d7536507f85ba3f2af4eca50b2e324a3fd8fc6a1"
+      },
+      "E1/clip/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18__s3.npz",
+        "sha256": "5ad5334565dc002dd13f344c371fd9acd136093d94590be21709cf36258c4192"
+      },
+      "E1/clip/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18__s4.npz",
+        "sha256": "31a067385e7a3dee0572ad9f4e3e6d6f8f7b9424a0d7c741bcfb61f1a81bfbaa"
+      },
+      "E1/clip/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18_pt__s0.npz",
+        "sha256": "c8a696410640b21c37f5210c3579a620c253d1eb024a6893871f779336e414da"
+      },
+      "E1/clip/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18_pt__s1.npz",
+        "sha256": "773160b2c94c0ff721a30a610f21dd3faf545b08677aab67db9a7c76a9ad67e1"
+      },
+      "E1/clip/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18_pt__s2.npz",
+        "sha256": "48a4968f0ae50d7d6777bb535433508509aabb492beab219f200b1ac1cbb549e"
+      },
+      "E1/clip/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18_pt__s3.npz",
+        "sha256": "d9b1693f0c83bc3d628c480011036d6554c0564109feb2a13c17f3f5d98cb2ea"
+      },
+      "E1/clip/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/resnet18_pt__s4.npz",
+        "sha256": "b893561f1e6a473739f0fd5c92def13318eb9cb28fa23f6460f7910cfa0f0046"
+      },
+      "E1/clip/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/vit_tiny__s0.npz",
+        "sha256": "0f5a3b2b8024b7343844ffab13428e51428fa95ab7c842b6e325d30319c25c66"
+      },
+      "E1/clip/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/vit_tiny__s1.npz",
+        "sha256": "11ea6eaf593985bc96273d1b569316b2fe759360e0bcf30acdd0d1098b249d1e"
+      },
+      "E1/clip/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/vit_tiny__s2.npz",
+        "sha256": "66bfe9851ef9f7f9a795712960ac1a8a4f672ea30a8d185581f5166c01749704"
+      },
+      "E1/clip/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/vit_tiny__s3.npz",
+        "sha256": "9bb6841698155e31d8f18d46885b570b68668838fa9dc9ac0b4e39b7296431b4"
+      },
+      "E1/clip/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/clip/vit_tiny__s4.npz",
+        "sha256": "9cf615f7f65f485f24ff6209668d1907028f6d6176a505c7e1862fe0bbf4105e"
+      },
+      "E1/primary/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18__s0.npz",
+        "sha256": "ee34eb8b83d6a6f4f410d081e29a1c850d405836a3fb95fc8e41d58578baa832"
+      },
+      "E1/primary/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18__s1.npz",
+        "sha256": "72badefb8035053dc30bd14138112eb115457c80300a269402045121572a950e"
+      },
+      "E1/primary/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18__s2.npz",
+        "sha256": "245a7a030ab4647a1b68be1edf2c31cd2ffb5eb0524ab35860389402d417a61a"
+      },
+      "E1/primary/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18__s3.npz",
+        "sha256": "b7e81c193524658b2beba8e1bee4837d06c0435d229f3028e15a89d02b7a6bc6"
+      },
+      "E1/primary/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18__s4.npz",
+        "sha256": "4a4ffd9e2cd9d020c3f1326d39517b4f6faeed7af94cc6a51b78752b7736425b"
+      },
+      "E1/primary/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18_pt__s0.npz",
+        "sha256": "c79ce97c16c74a1e624591cdd09bee211cba368de09c96146177487b778a0a49"
+      },
+      "E1/primary/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18_pt__s1.npz",
+        "sha256": "7ddccf44d8b973f82c4e40def8267b59953f10a6f8e31d70950bb93f7d118146"
+      },
+      "E1/primary/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18_pt__s2.npz",
+        "sha256": "a205f5a1dbebd4a0523f1e078145656d64e86f331d319a23d4afc60be402944c"
+      },
+      "E1/primary/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18_pt__s3.npz",
+        "sha256": "41456824a428fcd769d7c888d5aca5d9c1771b12304bcb56ef4fdd110a68ea3b"
+      },
+      "E1/primary/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/resnet18_pt__s4.npz",
+        "sha256": "2b32bbddbe66ddef4b6f8c5409cfa61cc2644187448b992bafe3f84fcfc8aa8b"
+      },
+      "E1/primary/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/vit_tiny__s0.npz",
+        "sha256": "a04277c2ce6475054870d109aa5c2336cd2842c24d76da0f0ddc1605d600cff9"
+      },
+      "E1/primary/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/vit_tiny__s1.npz",
+        "sha256": "6929fc9f7ad6a91a800379532a45e188abc10b2d971abe3d5fc49df32213912b"
+      },
+      "E1/primary/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/vit_tiny__s2.npz",
+        "sha256": "0480af37a0341bcadfe4a45d6b332df6aac6dbe784782d54f898d1241619de09"
+      },
+      "E1/primary/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/vit_tiny__s3.npz",
+        "sha256": "3a2fc4da05d3698987a2517bec1d1fa7102be24c7ff2ce5b3b49b1ac2cd9b600"
+      },
+      "E1/primary/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/primary/vit_tiny__s4.npz",
+        "sha256": "dbccf4667a4ab0e7cc0a51ea960bcfeb705c46bc4bb2371c6172bf2ed2f96033"
+      },
+      "E1/raw/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18__s0.npz",
+        "sha256": "13188a3afb17414e8f3623ec12d5737779cb3c48ae030a606515f7c52e13e6ef"
+      },
+      "E1/raw/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18__s1.npz",
+        "sha256": "8b63af4b4a2d7cf7bb9aaecd5c2e540697a88b5d5c3b04533a84eb9c9f82aa43"
+      },
+      "E1/raw/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18__s2.npz",
+        "sha256": "ce941cd6c20254694613dcf477242b93e6bdc2c6b4f730c6852a055e7bbbe5a7"
+      },
+      "E1/raw/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18__s3.npz",
+        "sha256": "34daf2e6808b5f155b12ca042589b8400c785e6360bb47bea19dfa5242ea40ea"
+      },
+      "E1/raw/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18__s4.npz",
+        "sha256": "b6608085b3e05baa8b41fd1f7b4841713195b543b314123cf290a55498587382"
+      },
+      "E1/raw/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18_pt__s0.npz",
+        "sha256": "81fb0791f644411402abd9494322a55aefce83d461abbd4eeb59c09738013ee7"
+      },
+      "E1/raw/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18_pt__s1.npz",
+        "sha256": "c859d9f9ccee5a550ae3fcdfefac81c4473d77c138b95bb5e521b65581b8f3f2"
+      },
+      "E1/raw/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18_pt__s2.npz",
+        "sha256": "4ebecf9dd79d4982c30114c09e2eda24a7dbcbba56de02cfd85083e2520f2ca4"
+      },
+      "E1/raw/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18_pt__s3.npz",
+        "sha256": "d4ec76ca5188f97b201c1fcfc9d37fb52f1e7f92190f104f54731a8b9aea19cc"
+      },
+      "E1/raw/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/resnet18_pt__s4.npz",
+        "sha256": "d81c9b1080afec53cebbd46400dcef94b8be5ce20014262c187e1513db2bd0d0"
+      },
+      "E1/raw/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/vit_tiny__s0.npz",
+        "sha256": "723cd6331805c105dcce19fab7a96f8bd96ca706be2efdfbdb5c7cb87ee5b33e"
+      },
+      "E1/raw/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/vit_tiny__s1.npz",
+        "sha256": "8070fef8d5b845bd4882d277a90ffc549415ebdb0901c0d5152dcdb025b752a9"
+      },
+      "E1/raw/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/vit_tiny__s2.npz",
+        "sha256": "52b0bb914b081a65746816bc72f5aa52130f3c22f0ab642376f8a4d1ed35f084"
+      },
+      "E1/raw/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/vit_tiny__s3.npz",
+        "sha256": "2c0289c5cd7084373e927ded568a84ea2cbe18c649bae11c5e2713e046d2801a"
+      },
+      "E1/raw/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/E1/raw/vit_tiny__s4.npz",
+        "sha256": "8b744c10033317996421ea1b3faa0f34803946cd9a8221fd83b751e97ba2f655"
+      },
+      "H0/clip/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18__s0.npz",
+        "sha256": "de4a23da0439bf6081e0424bd6595ed76bc77e4ba0b076a21b20082806f33ff9"
+      },
+      "H0/clip/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18__s1.npz",
+        "sha256": "f038f29dc14ad7d89cd989c176dacc5c89590e486516dcda5700e324d6f15025"
+      },
+      "H0/clip/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18__s2.npz",
+        "sha256": "17beaa3ca7444a9ad2d8029417501056a70b10b4151b5c1deea6b91fc0d513bb"
+      },
+      "H0/clip/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18__s3.npz",
+        "sha256": "f0c08d4288aef575efae7e19aacbbf84d9f5a54666eeaeabcdad0a2d52d2f58a"
+      },
+      "H0/clip/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18__s4.npz",
+        "sha256": "e2ad0260586fe39cbe83dbf6fb08eaa75252cabdfd146e905b52c0a23f33b111"
+      },
+      "H0/clip/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18_pt__s0.npz",
+        "sha256": "ae87091052eb9610444da882e1335821eb09cc5065be6f9c49cd994aa3f90f69"
+      },
+      "H0/clip/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18_pt__s1.npz",
+        "sha256": "652788faa9cb28fe5bba024cd79fe01258b70dc387d2c03a2c9a36aa8900f673"
+      },
+      "H0/clip/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18_pt__s2.npz",
+        "sha256": "b75014b18d6be05b7922e55ffa4743f02498a213713dab25dc32206e3fad39ff"
+      },
+      "H0/clip/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18_pt__s3.npz",
+        "sha256": "38c88e91936e8443e589d726a0cc5f35ed294c2279aa8f1a1bf53b0b5d29429f"
+      },
+      "H0/clip/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/resnet18_pt__s4.npz",
+        "sha256": "1370926c9b7372074e4242ed9c2b68c89da6c9d39e3e687807314c09a36a8565"
+      },
+      "H0/clip/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/vit_tiny__s0.npz",
+        "sha256": "b8731c2de208239fa6befc47432dea967f6931d15525e420f4546ae44a9902fb"
+      },
+      "H0/clip/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/vit_tiny__s1.npz",
+        "sha256": "5b176d7c640996285083dbb6d0f879f4f96d895ae5bfdcc9ee2e82fc9e8b7d67"
+      },
+      "H0/clip/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/vit_tiny__s2.npz",
+        "sha256": "47103ad04ac670d391b9619abd68c9259ca80b602e5ab7bb591123760e5d6658"
+      },
+      "H0/clip/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/vit_tiny__s3.npz",
+        "sha256": "5c7f901fe7aed592b986e751465c34be790c3baaea82cc1a55e0beac2d51f2bd"
+      },
+      "H0/clip/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/clip/vit_tiny__s4.npz",
+        "sha256": "0a40d9a97fd8064885f57e62ed85b530d5ac790f127cf1500c31a76f9d1e598e"
+      },
+      "H0/primary/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18__s0.npz",
+        "sha256": "2400963178857139a96e0d2f22f58aaf46acfd8d98e03d34efb5ac83f7c2c6dd"
+      },
+      "H0/primary/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18__s1.npz",
+        "sha256": "80446641c343c206a341a042eabfc76f3cb5b59964273767ff4f7f18638d340b"
+      },
+      "H0/primary/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18__s2.npz",
+        "sha256": "417bc2073834934b51ce6782d853a9d16f81894d53cfb1d4aa1c43687d5b851a"
+      },
+      "H0/primary/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18__s3.npz",
+        "sha256": "f2872a0d1a1cdbc2aa27ea0fe8707a98a189d10b63f3a028693ad1d8c410869f"
+      },
+      "H0/primary/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18__s4.npz",
+        "sha256": "5281c14602645c19344e823cbaa09056778cd23e690079ea317b446c04b563f6"
+      },
+      "H0/primary/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18_pt__s0.npz",
+        "sha256": "de58bd23330e8de23f3a12ada00a303017acc8b2e71bec16c3b38a1425354479"
+      },
+      "H0/primary/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18_pt__s1.npz",
+        "sha256": "bb87a4670a27d3bd8ee185ca5c823470e3dc8d1835d76a4d933198d68bfa6ff1"
+      },
+      "H0/primary/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18_pt__s2.npz",
+        "sha256": "d6cc57729ba26a407a65e8888a9de083b6957b82b98edc8e781212392f8983cd"
+      },
+      "H0/primary/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18_pt__s3.npz",
+        "sha256": "ba6acd6a784d4ba1976e27afa29d376ed0fb50aec9df3210ef541b700a36135a"
+      },
+      "H0/primary/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/resnet18_pt__s4.npz",
+        "sha256": "633581d642b2548dcbfa97fa3692e6384cfb2ed48041da00966022310abe49a3"
+      },
+      "H0/primary/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/vit_tiny__s0.npz",
+        "sha256": "f497fb98c46c7b7d7e4df3f2589164e2b9eb2896685dd9a545429d609ffe02da"
+      },
+      "H0/primary/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/vit_tiny__s1.npz",
+        "sha256": "f9f95c28413376da102f02f29f3040e9efbb2ab8fadd490add335c1ef596fe13"
+      },
+      "H0/primary/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/vit_tiny__s2.npz",
+        "sha256": "a8f737c4aa5089dd77dc3dcb6fdf51ae8c3dec22cdcd88a79148b68f11926a10"
+      },
+      "H0/primary/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/vit_tiny__s3.npz",
+        "sha256": "19fe6667203de8e977483cf7857e148040acf674b50857a073c8278c11de89dd"
+      },
+      "H0/primary/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/primary/vit_tiny__s4.npz",
+        "sha256": "bae741f596375c56fc4a14da6aa2ae3d7b1d59a9ae0eed2e478db30439f74f26"
+      },
+      "H0/raw/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18__s0.npz",
+        "sha256": "8f502301eaa264be89f8393fff0951deb707fa746fe6644eda533d8b3d2fca6b"
+      },
+      "H0/raw/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18__s1.npz",
+        "sha256": "2fe8022945236a7b157222726451ec5dcd6b6694ef7f91c8184566390b466eba"
+      },
+      "H0/raw/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18__s2.npz",
+        "sha256": "ba7b77b450bc5e8cc5f789b2ffb389ffb7b80b2a01762a29d6f58ceee73919e4"
+      },
+      "H0/raw/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18__s3.npz",
+        "sha256": "01fe2aee179b53cffb2bc2347423241cfd2c9f9644d2a8342e018635d3618d2c"
+      },
+      "H0/raw/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18__s4.npz",
+        "sha256": "d553a1128ba62f2ca7938d1e7f1694efd43f03311958f40a709a5fc65578ce01"
+      },
+      "H0/raw/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18_pt__s0.npz",
+        "sha256": "6aa242b9f0be8a04b5ec2a85f6e9f3929ad1f9d2d49233509b0904633a70dba8"
+      },
+      "H0/raw/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18_pt__s1.npz",
+        "sha256": "ffb47f7893fee11d494f833d4afe6af9b619919212d0877c8a07421c28272a71"
+      },
+      "H0/raw/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18_pt__s2.npz",
+        "sha256": "c7dbca80085b7474e653f0f647c2d07d82b90d6012ce15c51bc336152a119e7f"
+      },
+      "H0/raw/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18_pt__s3.npz",
+        "sha256": "d21d34f7f4dfc81b2d967e24f95363fb3a2230044091b60c33f06084a80eefa5"
+      },
+      "H0/raw/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/resnet18_pt__s4.npz",
+        "sha256": "4f36c501da02dafd078a0d98b8cd60648ffcb263ee9ea2e593a6cb04bad0754c"
+      },
+      "H0/raw/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/vit_tiny__s0.npz",
+        "sha256": "1a35709cc27a307fcb33096698a8a7dcc6845ada1503504663fcd93ff43ce8b0"
+      },
+      "H0/raw/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/vit_tiny__s1.npz",
+        "sha256": "2c0fcc066d8cc1ef9a3bfbc2e0e64fc2c91c0c67177548d085d56db36db1af85"
+      },
+      "H0/raw/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/vit_tiny__s2.npz",
+        "sha256": "9a02134bbb42712a55c39f06fbea922efb09d505169350b8c10aa9cd257d7bfd"
+      },
+      "H0/raw/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/vit_tiny__s3.npz",
+        "sha256": "4d3456f676301fc60541ac4d8ac5811e8effc1c4cb4ecf75006cba48c2d37d99"
+      },
+      "H0/raw/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H0/raw/vit_tiny__s4.npz",
+        "sha256": "c23129999b989592e46314aa287d6daa70b6f0259ffae2e17d6fff96fea13588"
+      },
+      "H1/clip/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18__s0.npz",
+        "sha256": "93ae69baa4fc3c48af1a1420c67e7ed53894ed22a308fe0a6db3dc023ae74e9e"
+      },
+      "H1/clip/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18__s1.npz",
+        "sha256": "51e31d4b213ec8883a758e37ae6b3a110ee85c8dd57ddc27f465309d8f05ff4d"
+      },
+      "H1/clip/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18__s2.npz",
+        "sha256": "c96b4e502a7290b54b89ac436cee683365b6d4e50b67b10e5066c4154a97c425"
+      },
+      "H1/clip/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18__s3.npz",
+        "sha256": "9c27f7d3c44a86ddfd55de78d0b86fb7efe369c080b5af36cceb76ff4cf6ab3b"
+      },
+      "H1/clip/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18__s4.npz",
+        "sha256": "128ae36c8ef7c5bbc346a83f3f6fd4a0631c674bcb8086cb9007da209821ba28"
+      },
+      "H1/clip/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18_pt__s0.npz",
+        "sha256": "b84b0ec432f68e8ac77ffa5202d5fe4bfef07a37c043ecb8c5c8ec4368944244"
+      },
+      "H1/clip/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18_pt__s1.npz",
+        "sha256": "822e5da9158ccf315e652986c117d7b620f8698827fa391c798ce5ee148afdce"
+      },
+      "H1/clip/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18_pt__s2.npz",
+        "sha256": "dac2c3df1c5c0b63dce124a63fb70bcedd33ccbf6cd99ba7b180219cdefd2328"
+      },
+      "H1/clip/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18_pt__s3.npz",
+        "sha256": "6809cd23bb0687fdfb1e37b331a0209c3934e9b864d1ba1c7b07d3f5c9ced7de"
+      },
+      "H1/clip/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/resnet18_pt__s4.npz",
+        "sha256": "c9a20f64aa867cf3dc932388f50175185383a0e513edf3a4d81a53b19b705ad1"
+      },
+      "H1/clip/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/vit_tiny__s0.npz",
+        "sha256": "ed890401681a3fc0e70906718b665184a518686cbe8d07d86714890821adaa48"
+      },
+      "H1/clip/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/vit_tiny__s1.npz",
+        "sha256": "b5906c6edad5ffa757aacf83edc1542863f545edccc9d2a3493ae290f45002d1"
+      },
+      "H1/clip/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/vit_tiny__s2.npz",
+        "sha256": "63fa3fe02e7873dcb7acbf2d7b880d844725ea6b9870fceb8dd339ee3bae49a4"
+      },
+      "H1/clip/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/vit_tiny__s3.npz",
+        "sha256": "3b257e10ce3b649f239224233611f3c337fd956bcf5c35382a4d8016b56f2d2f"
+      },
+      "H1/clip/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/clip/vit_tiny__s4.npz",
+        "sha256": "35acbe324993df3c36fe36c227331a4e3e5521874c9e782fac308e5b8a12ad0e"
+      },
+      "H1/primary/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18__s0.npz",
+        "sha256": "5e85213d6419adb2525be2d7d2dac77c97c8c632510d69b4794508f80c63e78b"
+      },
+      "H1/primary/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18__s1.npz",
+        "sha256": "1a5be4d69ec2ad663ba83508e24876e10916b5de96fb523cd43483c24a1eca51"
+      },
+      "H1/primary/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18__s2.npz",
+        "sha256": "06a92e37e9a9bc147788cc3ee4b7ff41d2d687f29d47754168d85702cd072175"
+      },
+      "H1/primary/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18__s3.npz",
+        "sha256": "2ebc1ce79701c9b8b9b40d2719fb4ba95353ed966ff74cc87cdc6b277a32a3e6"
+      },
+      "H1/primary/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18__s4.npz",
+        "sha256": "c60fe9de867b56cb0aab3c805787ab4ec71e8be624a17512dbc9f601911686bb"
+      },
+      "H1/primary/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18_pt__s0.npz",
+        "sha256": "7951e4c7c4f3d38d259596476cdb826a062d7b3bf32eefacb860cb4089a111bf"
+      },
+      "H1/primary/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18_pt__s1.npz",
+        "sha256": "b81a65b364ba16a40ee7e6619bc02cdb2d028ea03880f783025a648d39942d73"
+      },
+      "H1/primary/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18_pt__s2.npz",
+        "sha256": "3e79155c56e7fd9e7a320cb158995a32569a3bc89b340596f95114cb4ebd7e24"
+      },
+      "H1/primary/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18_pt__s3.npz",
+        "sha256": "77b7d9c3d1bf97c4c3f9ddd9eddd6e44c260e84704948909f062e8eaf779bef9"
+      },
+      "H1/primary/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/resnet18_pt__s4.npz",
+        "sha256": "0b77f18afe05fdff9cb8e09f9c143508099f6770f01ad61162c7b6cbef2f75c2"
+      },
+      "H1/primary/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/vit_tiny__s0.npz",
+        "sha256": "c1d65bf6f165fe39d7949238fa61eee588701515c5d956a8971c728683222999"
+      },
+      "H1/primary/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/vit_tiny__s1.npz",
+        "sha256": "e85c6518f5d9c64f3e51b13b0796323841b0228214823a0330ab0ae1638643f9"
+      },
+      "H1/primary/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/vit_tiny__s2.npz",
+        "sha256": "2eb73d711e707db6994866fe0013203cf720c182a1199e734336da17a1d69dd4"
+      },
+      "H1/primary/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/vit_tiny__s3.npz",
+        "sha256": "192cd5a6c2a195058ae434d8d34f6d5c82f195f487d4bf38fbd41900fee99a3e"
+      },
+      "H1/primary/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/primary/vit_tiny__s4.npz",
+        "sha256": "12c90ef07bbb5cb68e3e9e27ffbcafd1d11a1b26795808e50ea88c5176a6079c"
+      },
+      "H1/raw/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18__s0.npz",
+        "sha256": "e35c51368e88d7aecba67c9e81f6d89fc9f93bddb2e42a1ea303f941b80659a7"
+      },
+      "H1/raw/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18__s1.npz",
+        "sha256": "1d55b1b57731346c08be416151d83271e0ea5f8683cd8fbc1d4e42c52de623d0"
+      },
+      "H1/raw/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18__s2.npz",
+        "sha256": "2d5ff9f465bc7434723940ac664e802f6f851d7595e8b789b5f0c997d81b4306"
+      },
+      "H1/raw/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18__s3.npz",
+        "sha256": "45f2660e2f66d4132abd6322db03ca0cf6d143e5ffca7fb8aa151f973132ebd5"
+      },
+      "H1/raw/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18__s4.npz",
+        "sha256": "bab05b0906160734862160e76c9b1bc75afe0130f8756e4b370899f4a90fa5b9"
+      },
+      "H1/raw/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18_pt__s0.npz",
+        "sha256": "97e406b50bb800d25021bc7198eab224d1184b0807aaf4ba1e1167a286a3d12a"
+      },
+      "H1/raw/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18_pt__s1.npz",
+        "sha256": "1ccad8a1a48f7e92238b15daff8aefb89d283d13bc3ffccb2cf5686f0eac024c"
+      },
+      "H1/raw/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18_pt__s2.npz",
+        "sha256": "0ef598ffe68225d3d12e9d6b12911b98369533f885e7b0348601b6b6db72c217"
+      },
+      "H1/raw/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18_pt__s3.npz",
+        "sha256": "210d6b9a09821f8736ff8d13aa83970df62b62ff9e6cc8ab5b14abc9b415da63"
+      },
+      "H1/raw/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/resnet18_pt__s4.npz",
+        "sha256": "8f598dad0f6ad64556b8afd85bbea8db7886fe4349c5aebb0fb72f08fa3dcc22"
+      },
+      "H1/raw/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/vit_tiny__s0.npz",
+        "sha256": "f4c4bb3a1f124d0754e653e924808a180462d50ad09b89bcbd0fd4f2f7098842"
+      },
+      "H1/raw/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/vit_tiny__s1.npz",
+        "sha256": "6681711f80b35383fb87fddeec4e33f2e93db2e07471b6b1ca30ed19f9ceded1"
+      },
+      "H1/raw/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/vit_tiny__s2.npz",
+        "sha256": "3e1dc51887a1a1402fd1d033de792e910c17f0cebe285dd16361288536bfe8f1"
+      },
+      "H1/raw/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/vit_tiny__s3.npz",
+        "sha256": "6c0cca2601887db385a41cad997c380a561687697030a58e8a89b791a3cf8eb0"
+      },
+      "H1/raw/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1/raw/vit_tiny__s4.npz",
+        "sha256": "6ff36e14dd97b9c0c3ba4a7189560c3d2c36203c1a2c1393a0c2d7ff3de98f06"
+      },
+      "H1n/clip/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18__s0.npz",
+        "sha256": "5c759cc742fa6d169f839e919f41c1c595c9ff433dfe2212e6de6c8201023aa1"
+      },
+      "H1n/clip/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18__s1.npz",
+        "sha256": "b8a85aa3c5cf5612d9168c972e53e51dab49c88cd827d658bbe6c764013aa5dc"
+      },
+      "H1n/clip/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18__s2.npz",
+        "sha256": "326ac1c0a873ae32c3ccc24ba0775e84471c9de74365294ceb1e96dd7bdbbbc2"
+      },
+      "H1n/clip/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18__s3.npz",
+        "sha256": "65c71320c711bf2eb438f71c18a08319f87d0875f20e0fbc5d875cca526cca79"
+      },
+      "H1n/clip/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18__s4.npz",
+        "sha256": "7d8acf6a4ab035bfa6a9ac45ea0b004fcdcb178c276fb78085e05783b44de046"
+      },
+      "H1n/clip/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18_pt__s0.npz",
+        "sha256": "4afa4b884640b79d40548c90a1e9faa1e7b6a4f95a6efdea816a7c5a84396e29"
+      },
+      "H1n/clip/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18_pt__s1.npz",
+        "sha256": "436f095fd2fb99d404ab3a9a7f3414b6f2750889c3ab1b1f6a7a806aee515c2a"
+      },
+      "H1n/clip/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18_pt__s2.npz",
+        "sha256": "449374edf8ffe0f6e22aafa48767195ff0d6569ab3171f93b8fe351354c244aa"
+      },
+      "H1n/clip/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18_pt__s3.npz",
+        "sha256": "ed6abdac32ad539c7472d6254ee47e5a0e49666141b22838591a4286155fa4ae"
+      },
+      "H1n/clip/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/resnet18_pt__s4.npz",
+        "sha256": "7a259b711fb0f642e9cbeb2a7b6e3ed8ac6edcb6607c45eb876ebc390601182a"
+      },
+      "H1n/clip/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/vit_tiny__s0.npz",
+        "sha256": "795bff1c15e33d73b82c325d40d42217cf1edc094ffc1833d3e881e159a9f30b"
+      },
+      "H1n/clip/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/vit_tiny__s1.npz",
+        "sha256": "e0982539799af049b7a5f1b356edee8fbb8e9ad3f1fbf18378f4c473cd002b91"
+      },
+      "H1n/clip/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/vit_tiny__s2.npz",
+        "sha256": "d3b1292c1d34ec4a5c167d0f982b2ee1a1248076dd85b9a7d7c1f1d60cbb617d"
+      },
+      "H1n/clip/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/vit_tiny__s3.npz",
+        "sha256": "461bfdf87323e4fe3447b86fb30bc7b6e8c139553942c14f3dfb9c81f7432adf"
+      },
+      "H1n/clip/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/clip/vit_tiny__s4.npz",
+        "sha256": "caffbcdee208c85f004feb1d3447848a92173a21b9437299d936a277371f077d"
+      },
+      "H1n/primary/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18__s0.npz",
+        "sha256": "241c88d80a9e371bac95f5aebf00530d7b4a04b686df5704f56353b3487631b7"
+      },
+      "H1n/primary/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18__s1.npz",
+        "sha256": "e00bdaa1908fd92f715225c6e287ecd51efba1bb58c86ba968be0a6474fa8c14"
+      },
+      "H1n/primary/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18__s2.npz",
+        "sha256": "7aaae39fdfff72a7fbab86f906907bdb0c25332e77760d18a4001537f05d5811"
+      },
+      "H1n/primary/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18__s3.npz",
+        "sha256": "c09f55aa1ea1cef103ef1edc75b714e0be9762ea6d2c1e5ba22e270caa58fbf8"
+      },
+      "H1n/primary/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18__s4.npz",
+        "sha256": "01ba4c58faec84b64eb585c0c26465d3c2ab9beac4b72772cd87adb022e6dc2b"
+      },
+      "H1n/primary/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18_pt__s0.npz",
+        "sha256": "620c97bc153463bcdcf9635c18fc7d20fff24fa0115c778f99868e879b5802be"
+      },
+      "H1n/primary/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18_pt__s1.npz",
+        "sha256": "b26c53bf60390f6c0a88f9a818d3ac3e40d29068d5a4e188c786192d458041d8"
+      },
+      "H1n/primary/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18_pt__s2.npz",
+        "sha256": "12d77df266bc6eef56fef1a6149db4d1f6fda25688b6cd67cbcb4343b04c69b9"
+      },
+      "H1n/primary/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18_pt__s3.npz",
+        "sha256": "41ce22909385881aabd1776b8ee9be6fc76091c42f62d014ff742fc0f8e024a2"
+      },
+      "H1n/primary/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/resnet18_pt__s4.npz",
+        "sha256": "13ce38d4fbe427c16f13a10456bf0468f5377ccb5424255e4d155bba3a9c0047"
+      },
+      "H1n/primary/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/vit_tiny__s0.npz",
+        "sha256": "e6580a5afc09474cdee67a6ed909d83e69e67ecfc89d99bc42ef116fffc81b23"
+      },
+      "H1n/primary/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/vit_tiny__s1.npz",
+        "sha256": "bf7ca51af011c83f1e6f7f55b3d5b25a3f55914dd4399f8e2abe1cf3293322b7"
+      },
+      "H1n/primary/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/vit_tiny__s2.npz",
+        "sha256": "58ea6ee48ad6e243d9408f3e63e884920a2a791213b4d455d5e168b9a96b1f50"
+      },
+      "H1n/primary/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/vit_tiny__s3.npz",
+        "sha256": "7cbd3728e12568e2b83320018110f8a7d5b54b88aed8f26a419e6da08e6b58a1"
+      },
+      "H1n/primary/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/primary/vit_tiny__s4.npz",
+        "sha256": "83629b7cb64a39e9dbd0b18483a3873193ad3a0de8c1826e90c7caf8811494e8"
+      },
+      "H1n/raw/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18__s0.npz",
+        "sha256": "e47135f587d8c97c14710b26426f2fa80368652b164685c5693a4ee913b5faab"
+      },
+      "H1n/raw/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18__s1.npz",
+        "sha256": "bd925119ec450ee9dba8d3eee763cd06260cc3cc1f85df90a87abd221ea9e6fb"
+      },
+      "H1n/raw/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18__s2.npz",
+        "sha256": "57a9fee2a53a3ede2fff23b4e0434e52807855378cd0625b80274e5e80f71c69"
+      },
+      "H1n/raw/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18__s3.npz",
+        "sha256": "107d9a99a1a9df35ab89f819b48b7d9b7c5136d1a7bf67bd196d812f8cfd425a"
+      },
+      "H1n/raw/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18__s4.npz",
+        "sha256": "97e4a007bbf9d4a10026324060e56d61e8946cb87afa6240b924ddcb7c729437"
+      },
+      "H1n/raw/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18_pt__s0.npz",
+        "sha256": "87346cd908783fbb8c7305f8006d66ebeb2e5ea96d8194fdf70012a68995e09e"
+      },
+      "H1n/raw/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18_pt__s1.npz",
+        "sha256": "d68f108121198f0f4f22c7c82ce706202a1b6690449bec3b97515eb7bb755a9a"
+      },
+      "H1n/raw/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18_pt__s2.npz",
+        "sha256": "b7b9cd1f53375b6a0e23d7947b38acffd8b7b004fb78d6a42d51b10c868cf4a6"
+      },
+      "H1n/raw/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18_pt__s3.npz",
+        "sha256": "c181afc6b30bca16c12295e275fe50a8bbcfa1736147b5fb6d171b2ce2178329"
+      },
+      "H1n/raw/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/resnet18_pt__s4.npz",
+        "sha256": "a6e479dd6799feab4a17e7a18ce29bd64507cf5abb21b369c97fea04a9fd6e23"
+      },
+      "H1n/raw/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/vit_tiny__s0.npz",
+        "sha256": "c0b8885eccf0023e4c536eb0881bdc810b31cf6771f7ca59f730bbd92dc07f0a"
+      },
+      "H1n/raw/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/vit_tiny__s1.npz",
+        "sha256": "5a077387553d57473e3c7f78a90850d28e46a30a8ee94a451bf77180c4bc3cf1"
+      },
+      "H1n/raw/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/vit_tiny__s2.npz",
+        "sha256": "f54ad2320f008b91f324b1e6689f7554872d020a8a1203c79c13f8e42134cd0c"
+      },
+      "H1n/raw/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/vit_tiny__s3.npz",
+        "sha256": "62da94d120845743a7bd7db1700dd731bf61b7f549d28794ebee67e2229ea345"
+      },
+      "H1n/raw/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/H1n/raw/vit_tiny__s4.npz",
+        "sha256": "cfbe0928205cef37b2592a763a03238632116763b7f412c2db84d933c2a1c4fe"
+      },
+      "r0val/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18__s0.npz",
+        "sha256": "326b26932a4545a9513aa97aa75a88deba09d607b741ee55e5e539ce2ba17e31"
+      },
+      "r0val/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18__s1.npz",
+        "sha256": "026822c79d13a08addb39d0dfb7b233356fce9b71346494a02c2a37ed986ea09"
+      },
+      "r0val/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18__s2.npz",
+        "sha256": "b0f7c6ce2398d97d7ec861c5f850c593a334c8ebe4f45342922e0294761410cc"
+      },
+      "r0val/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18__s3.npz",
+        "sha256": "94d1de83729357d0268076487ed68a67f31262bd84da2d3f7b2acdc6513bfafb"
+      },
+      "r0val/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18__s4.npz",
+        "sha256": "dcc5271f198f13c74d53021c5d291b98036b25befa26be88a3dded37ab4d0ccf"
+      },
+      "r0val/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18_pt__s0.npz",
+        "sha256": "e91e59520b3092d3da21cebe453977fb65005e7d3f6efee2aaea609fc523a4dc"
+      },
+      "r0val/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18_pt__s1.npz",
+        "sha256": "d4361876cc580d9e2cc825a388570b5f79e6b0eef00b6fbb749d53d3ab2d2af2"
+      },
+      "r0val/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18_pt__s2.npz",
+        "sha256": "735557fd95c012db78e58c6524765ad526f5d8bd8f49bb6c2c7447f32fe43c53"
+      },
+      "r0val/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18_pt__s3.npz",
+        "sha256": "1ec17980a503d99e6b73fa4625c240c39898a215d32933ca0300bbd7fbee8e37"
+      },
+      "r0val/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/resnet18_pt__s4.npz",
+        "sha256": "394eadc825ecff471d20595ad463a9674acdbb7473aa6c759e47fe83d3d9e7e5"
+      },
+      "r0val/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/vit_tiny__s0.npz",
+        "sha256": "f2c3528d4a2e36c607e78c2856df970264dc437bcd1c3ec7006ff096ed5674c8"
+      },
+      "r0val/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/vit_tiny__s1.npz",
+        "sha256": "e90217aee4832ace2cc3529db9b534d2579f7a3242fb70a359d1b53e1c4e2fa8"
+      },
+      "r0val/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/vit_tiny__s2.npz",
+        "sha256": "ccc90b29c50aaf879197417e30aa5be05dc2a7f8b551fb7d8e3e56db7430f741"
+      },
+      "r0val/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/vit_tiny__s3.npz",
+        "sha256": "0dc08e49295a4d9e68b8bd060e7bcad27dd2b7c4a9fea7b5d65f9f6db79d2c70"
+      },
+      "r0val/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/r0val/vit_tiny__s4.npz",
+        "sha256": "8fd6f0204454bdd972b6f338c58b42caf21756fe7fef274f0b606d284a54a5d3"
+      },
+      "rung/F4_cosmos/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18__s0.npz",
+        "sha256": "03c674c3dc18d3166905747ef746c709ab52eec45862de45509c24ed5d91c492"
+      },
+      "rung/F4_cosmos/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18__s1.npz",
+        "sha256": "fb3b31ac3c25d3e49ab32e8a7a58e8796443f51055d3be344e94984c38a20231"
+      },
+      "rung/F4_cosmos/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18__s2.npz",
+        "sha256": "2cf7a6422cc6194574d270fa59c936eb87b40b62bfe1213fea072f3611ebec46"
+      },
+      "rung/F4_cosmos/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18__s3.npz",
+        "sha256": "2ddf69e9ff051371c7485f69d564b02564ac1c43a8a61f4b2e29660a9c0828bf"
+      },
+      "rung/F4_cosmos/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18__s4.npz",
+        "sha256": "7bb67647a0f63c6511762bfd7fb8effd5d69cc9b7e2b1b9eef6f67d86dd7d444"
+      },
+      "rung/F4_cosmos/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18_pt__s0.npz",
+        "sha256": "6de6e1f3db607e03731f1d9db18c66ebabee826878abca1c4c65625fc749a504"
+      },
+      "rung/F4_cosmos/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18_pt__s1.npz",
+        "sha256": "dfa092d61f7c53301e04c6c7edf33defd493845038a4379c5b2e4063f2c1bf3f"
+      },
+      "rung/F4_cosmos/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18_pt__s2.npz",
+        "sha256": "716e5696149a6b7229f4de44ed94229441f0ea9ea398b6dd1dbee3c020f8a8a4"
+      },
+      "rung/F4_cosmos/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18_pt__s3.npz",
+        "sha256": "a3815f0c24ba822cfe83d3c243a818e6a0d1a82302f5d20d1cf5df1160d86f48"
+      },
+      "rung/F4_cosmos/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/resnet18_pt__s4.npz",
+        "sha256": "b622279a809b4bb5f6ecadc02373565de400918d062249303ad29c1c28ca798e"
+      },
+      "rung/F4_cosmos/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/vit_tiny__s0.npz",
+        "sha256": "aa4bc340893e4c6a158ed62391009c63189dcde00262a8e72d30f8bd0c9bee49"
+      },
+      "rung/F4_cosmos/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/vit_tiny__s1.npz",
+        "sha256": "08091c8715e0a39c560d6d5ce128712444c4c92de658a7291afa92111874272e"
+      },
+      "rung/F4_cosmos/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/vit_tiny__s2.npz",
+        "sha256": "42b1775074ed15e2e19e07f32fee22d886dc80b64a94896221de8e5c758f3653"
+      },
+      "rung/F4_cosmos/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/vit_tiny__s3.npz",
+        "sha256": "f55e974b9805a80dcf8954381e49d7ecf96e181f12d06ef9bced717cbc4956f9"
+      },
+      "rung/F4_cosmos/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F4_cosmos/vit_tiny__s4.npz",
+        "sha256": "621c05e9e64b12de23bc8c23d30cfaab7585138782f5f27c726a7ddd7121c846"
+      },
+      "rung/F7_euclid_vis/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18__s0.npz",
+        "sha256": "b1e0d91af4843bc8da0b619eedfa042d7b2e6ea7540dbd2b0d574a49562fd361"
+      },
+      "rung/F7_euclid_vis/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18__s1.npz",
+        "sha256": "d89a4b10cad2717ba92df4a58c0258164ef869e0091be1d05cd1f7ed41a53680"
+      },
+      "rung/F7_euclid_vis/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18__s2.npz",
+        "sha256": "89616c068dfdcfcd163c9f6ef2645a105466af4494858fca93824244972ce6ae"
+      },
+      "rung/F7_euclid_vis/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18__s3.npz",
+        "sha256": "32e367a132d40e5eae31ad107fbc0073ab7adb3c5d2563139c566590201448d1"
+      },
+      "rung/F7_euclid_vis/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18__s4.npz",
+        "sha256": "842a94f926f7ec00823216072f31fdae8f8110ecc5f31f26aa52fc9f94941335"
+      },
+      "rung/F7_euclid_vis/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18_pt__s0.npz",
+        "sha256": "b2cb5dde824f86d5cf5032257fcc2779fef93cd15abf74cd0ef7e86a96adc3d9"
+      },
+      "rung/F7_euclid_vis/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18_pt__s1.npz",
+        "sha256": "ba1671a5786a257760da3e7b69fa3f6c81223ca41eef0fc2780e9dfe6b0098a6"
+      },
+      "rung/F7_euclid_vis/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18_pt__s2.npz",
+        "sha256": "4638ecdabda0791dd9e330c546bc1e03bb072f2a58ec65876cb6dce1b6422989"
+      },
+      "rung/F7_euclid_vis/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18_pt__s3.npz",
+        "sha256": "a525f46397f36569ea8b2443349955c03837c56f47ceddcc3877010f2e4b1e50"
+      },
+      "rung/F7_euclid_vis/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/resnet18_pt__s4.npz",
+        "sha256": "c293d17107e6ea5f925f001fb6b49e989c9afa8e94a1eb109cc7ef95d983a9f0"
+      },
+      "rung/F7_euclid_vis/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/vit_tiny__s0.npz",
+        "sha256": "5f908bb74e1536df8e4c0b67d035a3706017785eae77928d75ab9f75b8671907"
+      },
+      "rung/F7_euclid_vis/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/vit_tiny__s1.npz",
+        "sha256": "c4cc841af5df2f55ace9cda7a8ccc56b6d4f71ead58936131b1348e291954b61"
+      },
+      "rung/F7_euclid_vis/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/vit_tiny__s2.npz",
+        "sha256": "dcdfab4636780e9b3847888d1127f111b25fd48f4237f4226f9d7f77a143b663"
+      },
+      "rung/F7_euclid_vis/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/vit_tiny__s3.npz",
+        "sha256": "7b0b07d1cdbbfaa96a132231104c12dd00988db3c10da03de4793d934d6c13bb"
+      },
+      "rung/F7_euclid_vis/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_euclid_vis/vit_tiny__s4.npz",
+        "sha256": "810aa58e921104fab195fc42868e2f0b7ab8ebd34057ce5394acc21338ea6be5"
+      },
+      "rung/F7_hst_f160w/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18__s0.npz",
+        "sha256": "d41dcd86a30bff438f48b0ffb810e7a9fede59aa16c4f0ef84533eddad8d1f4d"
+      },
+      "rung/F7_hst_f160w/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18__s1.npz",
+        "sha256": "d2ca4ecce9deaac0f5f9002039c4a97110fef5d926f476296f8d89b109293c76"
+      },
+      "rung/F7_hst_f160w/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18__s2.npz",
+        "sha256": "4e125cd180c163d6974bc8de92e3ba2f4a7114451abdc942ece075abe88e5b05"
+      },
+      "rung/F7_hst_f160w/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18__s3.npz",
+        "sha256": "673e6e6d45ae4af471adf429c7cec889ceead165f6dd85caea7ce4819ac1e0d3"
+      },
+      "rung/F7_hst_f160w/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18__s4.npz",
+        "sha256": "ffe9513a0971e09da61eff23de3d4a6d61a6457aff7928d6b530a3970ad50d9a"
+      },
+      "rung/F7_hst_f160w/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18_pt__s0.npz",
+        "sha256": "955efbbc5559d58aabadc13ab384260dd1e0bd3c035f02f2ac6ad7bb9a9c4ae9"
+      },
+      "rung/F7_hst_f160w/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18_pt__s1.npz",
+        "sha256": "2dd667a28a9c484f4f165ec3143cd9485961f33e5ac6ebd42352f00be70b7b31"
+      },
+      "rung/F7_hst_f160w/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18_pt__s2.npz",
+        "sha256": "303734ca60c527047c8ed6bd18f072c7d437818bcbc7b9bb4c5a8d6e0607b6ae"
+      },
+      "rung/F7_hst_f160w/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18_pt__s3.npz",
+        "sha256": "33c001491506efd000beaf32e7195b51ac1c6152a28ef0f11af55dd900a4ed8d"
+      },
+      "rung/F7_hst_f160w/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/resnet18_pt__s4.npz",
+        "sha256": "b25a1aeb6e3d36a7c507850df184bd30329a3d20e6298c9ad0385f0d3f8a2714"
+      },
+      "rung/F7_hst_f160w/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/vit_tiny__s0.npz",
+        "sha256": "6805de87283a70134373ad1ddc58265a0bde370902ccf4a6e382729817f1c775"
+      },
+      "rung/F7_hst_f160w/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/vit_tiny__s1.npz",
+        "sha256": "61db0fe49a78203a5cddef4da2717ae4cf57b6d178dcc0eff22cdd9de2c49fe2"
+      },
+      "rung/F7_hst_f160w/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/vit_tiny__s2.npz",
+        "sha256": "140f937f5bbccd7335797da4ec6261bcc22bcbf3696039479e0211be95d9f5ca"
+      },
+      "rung/F7_hst_f160w/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/vit_tiny__s3.npz",
+        "sha256": "5a05a9b76e41cf7e172935ec51e2af46fa8fa9b50f2e082439200a81e2d9622f"
+      },
+      "rung/F7_hst_f160w/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/F7_hst_f160w/vit_tiny__s4.npz",
+        "sha256": "ba44740ce138284801d8662388ce6d792f55b28b0e0bbcf9f730c4531e9b4a45"
+      },
+      "rung/R0/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18__s0.npz",
+        "sha256": "e132c4e357ed32ab556fa735f1840f97069a60dfc4ebb01267a3a08888a981cd"
+      },
+      "rung/R0/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18__s1.npz",
+        "sha256": "ff1843b5bd4189a5c01f8a1ddf25087d02adcc926299da2c578914a94da5c56c"
+      },
+      "rung/R0/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18__s2.npz",
+        "sha256": "27b4d787b1fdb34244141a99def6057aba54e9eeb2199a1281c1b938f3a3d330"
+      },
+      "rung/R0/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18__s3.npz",
+        "sha256": "6551aa7a89ac531e5e65930dbf80676c264dee944e7b04e3a34b5d109c0e4440"
+      },
+      "rung/R0/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18__s4.npz",
+        "sha256": "1281d0df8adf12346ee81537fba632a191e93f8dfb272b064c0f61ff583a45a1"
+      },
+      "rung/R0/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18_pt__s0.npz",
+        "sha256": "024270f6d0ae8838b21d10f63bdccacf7243f15eac1c7307369157026b31f55d"
+      },
+      "rung/R0/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18_pt__s1.npz",
+        "sha256": "80f409265c93e10ced1f7a7be741be629262e440dd90e36672aba536b48a1cbd"
+      },
+      "rung/R0/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18_pt__s2.npz",
+        "sha256": "1cc56693bd950d76ce43d412ffa20e4600f555402327e6e0a3c2f42bd5fb1028"
+      },
+      "rung/R0/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18_pt__s3.npz",
+        "sha256": "b0f06fcc0c7689211fa3ebfe9fc6dfafc6342a7fb80f841e341492758c1d5193"
+      },
+      "rung/R0/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/resnet18_pt__s4.npz",
+        "sha256": "23dee2214f0e4c6c63258318c14f5bb5de078feeee9d0d7d924784b889b249c9"
+      },
+      "rung/R0/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/vit_tiny__s0.npz",
+        "sha256": "776f0c1461f01dca1d13d29576268d13d1f6ba3b71dbffac5b266cd1b40bf42e"
+      },
+      "rung/R0/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/vit_tiny__s1.npz",
+        "sha256": "f2856a3fbd8e2dbe93b5ce26420b051d02afbd13875f7e3e2c8387ac1355ffa1"
+      },
+      "rung/R0/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/vit_tiny__s2.npz",
+        "sha256": "21c1f4b8bdec5bc6d487c1a71159347cc4548c9ede0fdca10a8246e9e7fa16e6"
+      },
+      "rung/R0/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/vit_tiny__s3.npz",
+        "sha256": "7a64e1d7ca6a33a5a6974d1e1ba3db3ea6a73976744d358c2d56453df3f350bd"
+      },
+      "rung/R0/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R0/vit_tiny__s4.npz",
+        "sha256": "49bbbc39101305e39835be502ec06a950416e811815ef2963ffc10bc719ae952"
+      },
+      "rung/R4a/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18__s0.npz",
+        "sha256": "deb8f3e47dcc65d3545b7b2751bf00fd9db40a4946e5c6392d318998bc0f459f"
+      },
+      "rung/R4a/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18__s1.npz",
+        "sha256": "c8667b95e7b51c74ceaf48bfc6d33556cd334ee7738d14dab16b6c4e5c6628df"
+      },
+      "rung/R4a/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18__s2.npz",
+        "sha256": "f88ff989adfeea35879f025a71ff7bab66961f75229aad27d96c4fe7cfaae0f7"
+      },
+      "rung/R4a/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18__s3.npz",
+        "sha256": "84adc5e9ad8c994599d28cba904e64d8f8cb83f46664da8b18e34eae7ea6efee"
+      },
+      "rung/R4a/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18__s4.npz",
+        "sha256": "6c9a119fd57091bc538baa403e9ac34b565e487f6887f7bc5ca8cd2298ee0952"
+      },
+      "rung/R4a/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18_pt__s0.npz",
+        "sha256": "f61cf57622956b17120a350a9084cea722a1e434eda9a6d45864b51a6637e9f5"
+      },
+      "rung/R4a/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18_pt__s1.npz",
+        "sha256": "f4d5491bd38b1c79832dbb1509a82992b6892ba9fe03bdae34d5590e0950fdf4"
+      },
+      "rung/R4a/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18_pt__s2.npz",
+        "sha256": "fb227fc6e1760f0c023581da377a263eba3cb140d6093682608b7ff4bac46324"
+      },
+      "rung/R4a/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18_pt__s3.npz",
+        "sha256": "8c2644ba916babe7df1da558d27e1d7f3e836d0f6b503425d9923aa45fbcc227"
+      },
+      "rung/R4a/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/resnet18_pt__s4.npz",
+        "sha256": "f3bbe72babc43c72bb48a44c3688424504cab9be8b1b6af8c86abf3177bb33c2"
+      },
+      "rung/R4a/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/vit_tiny__s0.npz",
+        "sha256": "b2d54a21e5ceda5a1754cb63e413ac10410d5038877551671bf7ca95e8a62e38"
+      },
+      "rung/R4a/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/vit_tiny__s1.npz",
+        "sha256": "bdd5eae531726c85769d26fe06610c369b9227408bdda167ac89a61ea6abd3e7"
+      },
+      "rung/R4a/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/vit_tiny__s2.npz",
+        "sha256": "1e01f31d41740949cbe8d4da340472d0a9a3ce3d626bb076aee8fe962a1f8d64"
+      },
+      "rung/R4a/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/vit_tiny__s3.npz",
+        "sha256": "656822d8772120c239e78736b2dac760e293db6cdbcd596f895221b06f884364"
+      },
+      "rung/R4a/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4a/vit_tiny__s4.npz",
+        "sha256": "e55e32af9365883c766b67461b54d8dd8aab023bc4fb6ff20fbb07b9441a3846"
+      },
+      "rung/R4b/resnet18__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18__s0.npz",
+        "sha256": "738f4c5dc993da9fc8f2e81a530e25452afa421ed9867ad988d77c81ee28ed22"
+      },
+      "rung/R4b/resnet18__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18__s1.npz",
+        "sha256": "f1786f4bb524b33d52f573fa4aba87c9921428075ba0d2ee46aed7984372327e"
+      },
+      "rung/R4b/resnet18__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18__s2.npz",
+        "sha256": "8240e747cf569c5c165095b4138680efa88174334ca86ca28b3e77e776536e51"
+      },
+      "rung/R4b/resnet18__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18__s3.npz",
+        "sha256": "267ed7f81b3fa6ba7dab47abbce502dffabb5f05f907516dfb8f3ddf8969853c"
+      },
+      "rung/R4b/resnet18__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18__s4.npz",
+        "sha256": "8fae4c48b5eed28bb984606b691977cf60e431e9e005ac8d322b11e89b0fc740"
+      },
+      "rung/R4b/resnet18_pt__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18_pt__s0.npz",
+        "sha256": "448f5e3c4790269ee6c3a3ba37afef8eee5de513b6c10b73f75a9b45423e1cfa"
+      },
+      "rung/R4b/resnet18_pt__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18_pt__s1.npz",
+        "sha256": "f1f7251f1d8edef6e7879fe83777a77df3e047953f42b6170a108c9fe0f6ba7c"
+      },
+      "rung/R4b/resnet18_pt__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18_pt__s2.npz",
+        "sha256": "3b6fe3833d057aca6c38f53e601faa32c6f939fe42b189f65ae718f6db15ca19"
+      },
+      "rung/R4b/resnet18_pt__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18_pt__s3.npz",
+        "sha256": "9157442e0b5f27b0f79e98538901c845d2fe62dd42493b04b3dca14fcf248d6b"
+      },
+      "rung/R4b/resnet18_pt__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/resnet18_pt__s4.npz",
+        "sha256": "3032940bcbd0380c64d1a0a28379365c633f9dcd36761d34d6ccd505c99456a1"
+      },
+      "rung/R4b/vit_tiny__s0": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/vit_tiny__s0.npz",
+        "sha256": "c25178ae1c952f55a9b7e7f44f33ede6d874b562ee43b36af3fc0e928ea6fb9f"
+      },
+      "rung/R4b/vit_tiny__s1": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/vit_tiny__s1.npz",
+        "sha256": "1b7d68f5f6034e60a07f91922345d5665540d7614944c18e99da887a15ae70b1"
+      },
+      "rung/R4b/vit_tiny__s2": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/vit_tiny__s2.npz",
+        "sha256": "f3b7be34d145b205e48a78e1f79e74bd955529ed40f3c86df5669a721cff2b39"
+      },
+      "rung/R4b/vit_tiny__s3": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/vit_tiny__s3.npz",
+        "sha256": "e4ca1ac79f3a9110aefe326d5d88b80cdc1c60cec56b0b7506fd70bd32e11f75"
+      },
+      "rung/R4b/vit_tiny__s4": {
+        "path": "/Users/srijeetprasadbanerjee/Desktop/Lenser/data/u11/infer/rung/R4b/vit_tiny__s4.npz",
+        "sha256": "f2a668df84a67d6c4b23bdde0176cfd92c3e99c15c4e2ee885e8a94ad7b73e38"
+      }
+    },
+    "prepared": {
+      "path": "results/u11/prepared_v1.json",
+      "sha256": "6b38177bafb09ddd61bd8387eef06507e516ae4edd7d55582e67d067e767ff6b"
+    }
+  },
+  "schema": "lenser.results/v1"
+}
