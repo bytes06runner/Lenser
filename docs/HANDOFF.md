@@ -1,13 +1,14 @@
 # HANDOFF
-Updated: 2026-11-22 10:55 IST | Account: A | Phase: P4: plan tagged (prereg-v1, -a1 to -a4); ResNets trained, ViTs training on Kaggle GPU; information runs a2 (Kaggle) and d (Mac) running | Last commit: see `git log -1`
+Updated: 2026-11-22 11:20 IST | Account: A | Phase: P4: plan tagged (prereg-v1, -a1 to -a4); ResNets trained, ViTs training on Kaggle GPU; information runs a2 (Kaggle) and d (Mac) running | Last commit: see `git log -1`
 
 ## Done this session (21-22 Nov; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
 - **Plan locked:** tag `prereg-v1` on `a173c27` (D-089); amendments A1 to A4 (tags `prereg-v1-a1` to `-a4`, `docs/preregistration_amendments.md`). All 21 seals verified against the tag; two verified copies of every sealed set.
 - **GPU training (D-106):** ResNet sessions s1, s2 COMPLETE (about 12.5 of 30 weekly GPU-hours; outputs in `data/cache/final_v1/`, gitignored). ViT sessions s3 (3 seeds), s4 (2 seeds) RUNNING since about 09:25 IST, 22 Nov; expected around 13:45 (s4) and 16:00 (s3) IST.
 - **Information runs:** a1, b, c, e committed (clean). a2 resumed on Kaggle CPU (version 2, from its 14 saved blocks via the zipped dataset `srijeetbanerjee/lenser-info-a2-blocks-z`). d running on the Mac (see below).
-- **P5 code ready and tested** (`scripts/p5_predict.py`, `p5_evaluate.py`, `p5_secondary.py`); two independent code QAs fixed (D-094, D-097).
+- **P5 code ready and tested** (`scripts/p5_predict.py`, `p5_evaluate.py`, `p5_secondary.py`, and now `p5_descriptive.py` for §4/§7: frozen-threshold abstention, worst group, flips, ideal-observer ceiling, lensing-blind floor; D-107). Three independent code QAs fixed (D-094, D-097, D-108: the line-of-sight ceiling uses the inflated headline estimate).
+- **Data cards** for the Euclid Q1 and SLACS HST images (`docs/data_cards.md`): the stricter ESA terms (CC BY-NC 3.0 IGO) govern Euclid; acknowledgement texts still to re-check by hand before the paper.
 - **Real data (U11) ready:** Euclid Q1 and SLACS HST downloaded, verified, prepared and hashed (`results/u11/fetch_*_v1.json`, `results/u11/prepared_v1.json`; images in `data/u11/prepared/`, gitignored). Protocol A3/A4. Scripts `u11_infer.py`, `u11_analyse.py` tested.
-- `make test`: 500 passed, 1 skipped (Mac). CI green (base and `test-physics`).
+- `make test`: 595 passed, 1 skipped (Mac). CI green (base and `test-physics`).
 
 ## In progress (exact files/functions, what is half-finished)
 1. **Mac run d** (frozen clone `~/Desktop/Lenser_runs` at `b159d61`; 20 blocks of 25 images, about 16.5 minutes each on the Mac; detached from the assistant session with `nohup` so an account switch does not stop it; expected to finish around 15:00 IST on 22 Nov). Log: `~/Desktop/Lenser_runs/logs/info_sealed_v1_d.log` (output is buffered, so it can lag; the block count is the reliable check). Check it is alive: `pgrep -fl p4_info_sealed_v1_d`. Blocks done: `ls ~/Desktop/Lenser/data/cache/info_chunks/info_sealed_v1_d | wc -l` (20 = finished). If it stopped (sleep, reboot), restart with the resume command at the bottom: it reuses the saved blocks.
@@ -17,7 +18,7 @@ Updated: 2026-11-22 10:55 IST | Account: A | Phase: P4: plan tagged (prereg-v1, 
 
 ## Next 3 steps (concrete commands)
 1. **Assemble and freeze** (when s3 and s4 are COMPLETE): download their outputs to `data/cache/final_v1/<kernel>/`; push `kaggle/jobs/p4_final_v1_assemble` (CPU; its kernel sources are the four GPU kernels); pull its results.json into `results/kaggle/p4_final_v1/<run>/` and all 15 model files into `models/p4_final_v1/`; `scripts/p4_freeze_models.py <results.json> models/p4_final_v1 --write`; commit; `git tag -a models-frozen-v1` on that later commit; push the tag.
-2. **P5:** `scripts/p5_predict.py configs/p4_ladder_v1.yaml results/p5/logits results/p5/predict_v1.json` (Mac MPS, clean tree), commit; then `scripts/p5_evaluate.py --predict results/p5/predict_v1.json --training <assembly results.json> --info <all six info results> --out results/p5/confirmatory_v1.json` and `scripts/p5_secondary.py` with the same inputs (`--out results/p5/secondary_v1.json`). Still to write: the §7 descriptive script (lensing-blind floor, worst group, paired flips, ideal-observer ceiling; selective accuracy at the frozen R0-validation coverage threshold, re-audit L9).
+2. **P5:** `scripts/p5_predict.py configs/p4_ladder_v1.yaml results/p5/logits results/p5/predict_v1.json` (Mac MPS, clean tree), commit; then `scripts/p5_evaluate.py --predict results/p5/predict_v1.json --training <assembly results.json> --info <all six info results> --out results/p5/confirmatory_v1.json` and `scripts/p5_secondary.py` with the same inputs (`--out results/p5/secondary_v1.json`). Then `scripts/p5_descriptive.py` with the same inputs (`--out results/p5/descriptive_v1.json`; about 25 minutes on the Mac with 4 workers, so not while run d or another heavy job runs). Then an independent P5 audit.
 3. **U11:** `scripts/u11_infer.py configs/u11_protocol_v1.yaml results/u11/prepared_v1.json results/u11/infer_v1.json --device mps`, commit, then `scripts/u11_analyse.py configs/u11_protocol_v1.yaml results/u11/infer_v1.json results/u11/analysis_v1.json`.
 
 ## Open questions for Srijeet
