@@ -170,3 +170,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-22 13:30 IST | Account A | Phase P4 (training) | after 9640dd4
 - ViT session s4 (seeds 3, 4) complete and downloaded; ViT s3 (seeds 0-2) and Kaggle a2 still running; Mac run d at 14 of 20 blocks.
 - Descriptive script (D-107, D-108) committed and QA'd. Next account: download s3, assemble, freeze, tag models-frozen-v1, then P5.
+
+## 2026-11-22 15:35 IST | Account A | Phase P4 (training) | after 331993f
+- Correction: run d has two variants (40 blocks); F6_los_0.5 finished at 15:20, F6_los_1 runs until about 21:00 IST.
