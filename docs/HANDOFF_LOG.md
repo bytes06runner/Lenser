@@ -177,3 +177,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-22 17:30 IST | Account A | Phase P4 (assembly) | after df87a6e
 - All 15 final models trained (ViT s3 complete and downloaded); assembly job pushed to Kaggle CPU at 17:08 IST.
 - Run d: F6_los_1 blocks take about 33 minutes (more line-of-sight haloes), so it finishes about 02:30 IST on 23 Nov; the Mac is back on power.
+
+## 2026-11-22 21:20 IST | Account A | Phase P5 (started) | after d8f044d
+- Assembly complete; 15 models frozen (D-109), tag models-frozen-v1 on 9b66269 pushed.
+- P5 step 1: frozen-model logits on all 21 sealed rungs committed (clean). Tests wait for a2 (Kaggle) and d (Mac, about 02:30 IST).
