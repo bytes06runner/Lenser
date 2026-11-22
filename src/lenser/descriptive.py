@@ -145,9 +145,10 @@ def ideal_observer_rows(probs, labels, snr, cls: int, nonlinearity=None, nonline
                two_class_accuracy=C.two_class_accuracy(p[rows], y[rows], 0, cls),
                snr_median=float(np.median(s[k_c])))
     if nonlinearity is not None:
+        # an undefined value counts as non-linear, as in the plan's own definition (§5 S3; QA D107 M1)
         nl = np.asarray(nonlinearity, dtype=np.float64)[k_c]
-        out["share_nonlinear"] = _defined(np.mean(nl[np.isfinite(nl)] > nonlinear_cut)) if np.isfinite(nl).any() \
-            else None
+        out["share_nonlinear"] = float(np.mean(~(nl <= nonlinear_cut)))
+        out["n_nonlinearity_undefined"] = int(np.sum(~np.isfinite(nl)))
     else:
         out["share_nonlinear"] = None
     return out

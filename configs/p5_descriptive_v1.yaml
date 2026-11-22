@@ -1,9 +1,11 @@
-# P5 descriptive analyses (pre-registration §4 and §7; D-107). No hypothesis test and no Holm correction; nothing here
-# can support a claim on its own. Every number below is copied from the tagged plan (prereg-v1), not chosen now:
-# coverage 0.8 (§4 abstention), Einstein-radius terciles on F3 (§7.2), flips R0 -> each F3 severity (§7.3),
-# 2,000 resamples for descriptive intervals (§6), the prior-aware yardstick (and its line-of-sight version on rungs
-# with a line of sight) with the nonlinearity cut 1 (§4), the lensing-blind spec configs/p4_lensing_blind_v1.yaml (§7.1).
-# Written 2026-11-22, before any frozen model exists or any sealed set has been opened for evaluation.
+# P5 descriptive analyses (pre-registration §4 and §7; D-107, D-108). No hypothesis test and no Holm correction;
+# nothing here can support a claim on its own. Every number below is copied from the tagged plan (prereg-v1), not
+# chosen now: coverage 0.8 (§4 abstention), Einstein-radius terciles on F3 (§7.2), flips R0 -> each F3 severity (§7.3),
+# 2,000 resamples (the plan's count for secondary intervals, §6) for the one interval here (the blind floor's accuracy),
+# the prior-aware yardstick with the nonlinearity cut 1 (§4), and on rungs with a line of sight its t*-inflated
+# headline estimate (§4, D-057; not the plug-in, QA D107 H1), the lensing-blind spec configs/p4_lensing_blind_v1.yaml
+# (§7.1). Written 2026-11-22, before any frozen model exists or any sealed set has been opened for evaluation.
+# Frozen by the models-frozen-v1 tag: scripts/p5_descriptive.py refuses a version that differs from it.
 name: p5_descriptive_v1
 reference_rung: R0
 abstention_coverage: 0.8
@@ -16,7 +18,7 @@ flips:
   rungs: [F3_lens_small, F3_lens_medium, F3_lens_large]
 ideal_observer:
   yardstick: snr_prior
-  yardstick_los: snr_prior_los
+  yardstick_los: snr_prior_los_infl
   upper: snr_oracle
   nonlinearity: prior_nonlinearity_max
   nonlinear_cut: 1.0

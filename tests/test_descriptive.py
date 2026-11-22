@@ -142,3 +142,137 @@ def test_iter_sim_split_blocks_matches_generate_sim_split():
         assert [(b[0], b[1]) for b in blocks] == [(c, st) for c in range(3) for st in (0, 2, 4)]
         assert np.array_equal(np.concatenate([b[2] for b in blocks]), X)
         assert digest([x for b in blocks for x in b[3]]) == digest(h)
+
+
+def _synthetic_prepared(n=30):
+    """A tiny prepared-input dict as p5_evaluate.prepare returns it: one model unit with 2 seeds, rungs R0,
+    F3_lens_large and F6_los_1. The model never predicts axion (class 2)."""
+    from lenser.evaluate import Rows
+
+    rng = np.random.default_rng(4)
+    y = np.repeat([0, 1, 2], n)
+    lens = np.concatenate([c * 10**9 + np.arange(n) for c in range(3)])
+    rungs = ["R0", "F3_lens_large", "F6_los_1"]
+
+    def p():
+        q = rng.dirichlet([3, 3, 0.2], size=3 * n)
+        return q / q.sum(axis=1, keepdims=True)
+    probs = {("u", r): Rows(p(), lens) for r in rungs}
+    probs_seeds = {("u", s, r): Rows(p(), lens) for s in (0, 1) for r in rungs}
+    info = {}
+    for r in rungs:
+        for m in ("snr_prior", "snr_oracle", "prior_nonlinearity_max"):
+            v = np.full(3 * n, np.nan)
+            v[n:3 * n] = rng.uniform(0.5, 4.0, 2 * n) if m != "prior_nonlinearity_max" else rng.uniform(0, 2, 2 * n)
+            if m == "snr_oracle":
+                v[n:3 * n] += 4.0
+            info[(r, m)] = Rows(v, lens)
+    d = {"family": {"model_units": ["u"]}, "rungs": rungs,
+         "rung_index": {r: {"labels": y, "lens": lens} for r in rungs}, "info": info,
+         "store": {"probs": probs, "probs_seeds": probs_seeds, "val_probs": {"u": p()},
+                   "val_probs_seeds": {("u", s): p() for s in (0, 1)}}}
+    cfg = {"reference_rung": "R0", "abstention_coverage": 0.8, "bootstrap_resamples": 20,
+           "worst_group": {"rungs": ["F3_lens_large"], "key": "theta_E", "n_groups": 3},
+           "flips": {"rungs": ["F3_lens_large"]},
+           "ideal_observer": {"yardstick": "snr_prior", "yardstick_los": "snr_prior_los_infl", "upper": "snr_oracle",
+                              "nonlinearity": "prior_nonlinearity_max", "nonlinear_cut": 1.0}}
+    images = rng.uniform(0, 1, (3 * n, 16, 16)).astype(np.float16)
+    theta = rng.uniform(0.8, 1.6, 3 * n)
+
+    def loader(r, keys):
+        out = {"lens": lens, "images": images}
+        if keys:
+            out["meta"] = {"theta_E": theta}
+        return out
+    notes = {r: {"line_of_sight": r.startswith("F6"), "minimal_nuisance": False, "instrument_grid": False}
+             for r in rungs}
+    spec = {"features": {"total_flux": {}, "radial_profile": {"bins": 4}}, "l2": 0.01}
+    blind = (rng.normal(size=(60, 5)), np.repeat([0, 1, 2], 20))
+    return d, cfg, loader, notes, spec, blind, y, n
+
+
+def test_run_uses_the_inflated_line_of_sight_yardstick_and_flags_undefined_values():
+    import json
+
+    script = load_module("scripts/p5_descriptive.py", "p5_descriptive_synth")
+    d, cfg, loader, notes, spec, blind, y, n = _synthetic_prepared()
+    los_vec = np.array(d["info"][("F6_los_1", "snr_prior")].values) * 0.5
+    los_vec[n:n + 3] = np.nan                         # three cdm lenses with no finite t*: flagged, not reported
+    res = script.run(d, cfg, loader, blind, spec, {"F6_los_1": los_vec}, notes, log=lambda *_: None)
+    json.dumps(res, allow_nan=False, sort_keys=True)
+    io = res["ideal_observer"]
+    assert io["F6_los_1"]["yardstick"] == "snr_prior_los_infl" and io["F6_los_1"]["line_of_sight"] is True
+    assert io["R0"]["yardstick"] == "snr_prior"
+    cdm = io["F6_los_1"]["classes"]["cdm"]
+    assert cdm["n_flagged"] == 3 and cdm["n_with_information"] == n - 3 and cdm["n_computed"] == n
+    assert cdm["ceiling"] <= cdm["ceiling_oracle"]
+    # the model never predicts axion: its gap rows are undefined (None), not an error
+    rows = res["worst_group"]["F3_lens_large"]["u"]["ensemble"]["rows"]
+    assert all(r["gap"] is None and r["n_predicted"] == 0 for r in rows if r["class"] == 2)
+    # a line-of-sight rung without line-of-sight values (or values on a rung without one) is refused
+    with pytest.raises(SystemExit, match="line-of-sight"):
+        script.run(d, cfg, loader, blind, spec, {}, notes, log=lambda *_: None)
+    with pytest.raises(SystemExit, match="line-of-sight"):
+        script.run(d, cfg, loader, blind, spec, {"F6_los_1": los_vec, "R0": los_vec}, notes, log=lambda *_: None)
+
+
+def test_run_reports_a_class_with_no_information_values():
+    script = load_module("scripts/p5_descriptive.py", "p5_descriptive_synth2")
+    d, cfg, loader, notes, spec, blind, y, n = _synthetic_prepared()
+    from lenser.evaluate import Rows
+
+    v = np.array(d["info"][("R0", "snr_prior")].values)
+    v[2 * n:] = np.nan                                 # no axion values on R0
+    d["info"][("R0", "snr_prior")] = Rows(v, d["rung_index"]["R0"]["lens"])
+    res = script.run(d, cfg, loader, blind, spec, {"F6_los_1": d["info"][("F6_los_1", "snr_prior")].values},
+                     notes, log=lambda *_: None)
+    ax = res["ideal_observer"]["R0"]["classes"]["axion"]
+    assert ax["ceiling"] is None and ax["n_flagged"] == n
+
+
+def test_share_nonlinear_counts_undefined_values_as_nonlinear():
+    y = np.repeat([0, 1, 2], 4)
+    snr = np.full(12, np.nan)
+    snr[4:8] = 2.0
+    nl = np.full(12, np.nan)
+    nl[4:8] = [0.5, np.nan, 2.0, 0.1]
+    out = D.ideal_observer_rows(onehot_probs(y), y, snr, 1, nl)
+    assert out["share_nonlinear"] == 0.5 and out["n_nonlinearity_undefined"] == 1
+
+
+def test_rung_notes_follow_the_ladder():
+    script = load_module("scripts/p5_descriptive.py", "p5_descriptive_notes")
+    ladder = yaml.safe_load((REPO_ROOT / "configs/p4_ladder_v1.yaml").read_text())
+    notes = script.rung_notes(ladder)
+    assert {r for r, v in notes.items() if v["line_of_sight"]} == {"F6_los_0.5", "F6_los_1", "R4b"}
+    assert notes["F4_cosmos"]["minimal_nuisance"] and notes["F4_cosmos_twin"]["minimal_nuisance"]
+    assert notes["F7_hst_f160w"]["instrument_grid"] and not notes["R0"]["instrument_grid"]
+
+
+def test_descriptive_config_names_existing_measures_and_the_tagged_spec():
+    from lenser.evaluate import MEASURES
+
+    cfg = yaml.safe_load((REPO_ROOT / "configs/p5_descriptive_v1.yaml").read_text())
+    io = cfg["ideal_observer"]
+    assert io["yardstick_los"] == "snr_prior_los_infl" and io["yardstick_los"] in MEASURES   # QA D107 H1
+    assert io["yardstick"] in MEASURES and io["upper"] in MEASURES
+    assert cfg["blind_floor"]["spec"] == "configs/p4_lensing_blind_v1.yaml"
+    spec = yaml.safe_load((REPO_ROOT / cfg["blind_floor"]["spec"]).read_text())
+    assert spec["train"] == {"data": "configs/p4_final_data_v1.yaml", "split": "train"}
+
+
+@sim_extra
+def test_training_features_checks_the_recorded_digest():
+    from lenser.data import digest, generate_sim_split
+    from lenser.sim.deeplense_like import PRESETS, SimSettings
+
+    script = load_module("scripts/p5_descriptive.py", "p5_descriptive_train")
+    cfg = {"preset": "deeplensesim_model_I", "overrides": {"num_pix": 32, "n_sub": 3}, "base_seed": 5,
+           "splits": {"train": {"split_id": 0, "n_per_class": 3}}}
+    s = SimSettings.from_dict(cfg["overrides"], base=PRESETS[cfg["preset"]]).to_dict()
+    _, _, h = generate_sim_split(s, 5, 0, 3, workers=1)
+    spec = {"total_flux": {}, "radial_profile": {"bins": 4}}
+    F, y = script.training_features(cfg, digest(h), spec, workers=1, block=2, log=lambda *_: None)
+    assert F.shape == (9, 5) and list(y) == [0, 0, 0, 1, 1, 1, 2, 2, 2]
+    with pytest.raises(SystemExit, match="differ"):
+        script.training_features(cfg, "0" * 64, spec, workers=1, block=2, log=lambda *_: None)

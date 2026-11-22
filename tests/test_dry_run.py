@@ -119,13 +119,13 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
             probs_ts[(unit, r)] = E.rows_from_rung(softmax(np.log(np.clip(ens, 1e-12, 1)) / temps[unit]), rung_data)
         # information limit for cdm and axion rows (no_sub rows stay NaN)
         I.batch_init(L.rung(LADDER, r).settings.to_dict(), 77, 4, I.DEFAULT_NUISANCE, 1e-8, 3, True)
-        for meas in ("snr_oracle", "snr_refit", "snr_prior"):
+        for meas in ("snr_oracle", "snr_refit", "snr_prior", "prior_nonlinearity_max"):
             info[(r, meas)] = np.full(len(y), np.nan)
         for row in np.flatnonzero(y > 0):
             out = I.batch_one((CLASSES[y[row]], int(rung_data["lens"][row] % 10**9)))
-            for meas in ("snr_oracle", "snr_refit", "snr_prior"):
+            for meas in ("snr_oracle", "snr_refit", "snr_prior", "prior_nonlinearity_max"):
                 info[(r, meas)][row] = out[meas]
-        for meas in ("snr_oracle", "snr_refit", "snr_prior"):
+        for meas in ("snr_oracle", "snr_refit", "snr_prior", "prior_nonlinearity_max"):
             info[(r, meas)] = E.rows_from_rung(info[(r, meas)], rung_data)
 
     # 4. the whole family, Holm-adjusted
@@ -182,7 +182,7 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
                   provenance=prov({"name": "dry_final"}), allow_dirty=True)
     n = LADDER["n_per_class"]
     variants = {r: {"classes": {CLASSES[c]: {"per_image": {meas: [float(x) for x in info[(r, meas)].values[c * n:(c + 1) * n]]
-                                                           for meas in ("snr_oracle", "snr_refit", "snr_prior")}}
+                                                           for meas in ("snr_oracle", "snr_refit", "snr_prior", "prior_nonlinearity_max")}}
                                 for c in (1, 2)}} for r in LADDER["rungs"]}
     write_results(tmp_path / "info.json", results={"variants": variants},
                   provenance=prov({"name": "dry_info", "base_seed": LADDER["base_seed"], "split_id": LADDER["split_id"],
@@ -214,11 +214,11 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
     prep = ev.prepare(repo, tmp_path / "predict.json", tmp_path / "train" / "results.json", tmp_path / "train",
                       [tmp_path / "info.json"], allow_dirty=True, log=lambda *_: None, family=family, ladder=LADDER,
                       final=final, model_key=dry_key, registered_inputs=False, rungs=list(LADDER["rungs"]),
-                      extra_measures=("snr_prior", "snr_oracle"))
+                      extra_measures=("snr_prior", "snr_oracle", "prior_nonlinearity_max"))
     dcfg = {"reference_rung": "R0", "abstention_coverage": 0.8, "bootstrap_resamples": 50,
             "worst_group": {"rungs": ["F3_lens_large"], "key": "theta_E", "n_groups": 3},
             "flips": {"rungs": ["F3_lens_large"]},
-            "ideal_observer": {"yardstick": "snr_prior", "yardstick_los": "snr_prior_los", "upper": "snr_oracle",
+            "ideal_observer": {"yardstick": "snr_prior", "yardstick_los": "snr_prior_los_infl", "upper": "snr_oracle",
                                "nonlinearity": "prior_nonlinearity_max", "nonlinear_cut": 1.0}}
     bspec = {"features": {k: v for k, v in SPEC.items() if k != "peak_flux"}, "l2": 0.01}
 
@@ -226,8 +226,9 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
         dd = repo / "data" / "sealed" / L.set_name(LADDER, r)
         return E.load_sealed_rung(dd, LADDER, open_sealed_set(dd, repo_root=repo), meta_keys=meta_keys)
     dres = desc.run(prep, dcfg, dry_loader, (C.image_statistics(Xtr, bspec["features"]), ytr), bspec, {},
-                    log=lambda *_: None)
-    json.dumps(dres, allow_nan=False)
+                    desc.rung_notes(LADDER), log=lambda *_: None)
+    json.dumps(dres, allow_nan=False, sort_keys=True)          # as write_results writes it
+    assert 0 <= dres["ideal_observer"]["R0"]["classes"]["cdm"]["share_nonlinear"] <= 1
     u0 = family["model_units"][0]
     sel = dres["selective"][u0]
     pv0 = np.mean([softmax(raw_logits(dict(np.load(repo / "models" / f"{u0}_seed{s}.npz")), Fva))
