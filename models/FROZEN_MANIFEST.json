@@ -1,0 +1,21 @@
+{
+  "models": {
+    "models/p4_final_v1/models/resnet18__s0.pt": "084f95c7db2e0b23fdcfa7ae93d34b8085c526a138ef80f48e17b9eb2322fe57",
+    "models/p4_final_v1/models/resnet18__s1.pt": "9e9a5d929d9f2fbff79e0f3f5ba5c7d168fe1a49ae08775d7b1c24f4d06cc734",
+    "models/p4_final_v1/models/resnet18__s2.pt": "700e82ed1a82c23775e18a6ca9aa5cd34e39bb0dd457f986ba18104110dd96f4",
+    "models/p4_final_v1/models/resnet18__s3.pt": "d8bc4f965c3ae8b33d65a63ba4559b783d608bd367c9441009ece88de979a62a",
+    "models/p4_final_v1/models/resnet18__s4.pt": "ae26be643da6c1f71dee44e05053054e0152c9183de4fc0064ef9d3bc027b6f4",
+    "models/p4_final_v1/models/resnet18_pt__s0.pt": "3679c5d465e98c6154fc04f9b47439dce5f0eb33bb356a0c1bea44d6d03232de",
+    "models/p4_final_v1/models/resnet18_pt__s1.pt": "ef0bd69b99250ddcc8a197a1c7ba8403c51561566b816b0cfbfcc8234c8a5a64",
+    "models/p4_final_v1/models/resnet18_pt__s2.pt": "866067756cc1224fd06c13ca8cd131af6ec14aa4cebc8f0057df5c20b1d8c131",
+    "models/p4_final_v1/models/resnet18_pt__s3.pt": "3a31803fd40119e7d40436cd0ae1a118c527759f6e2dd24e4921d4d19b8d7830",
+    "models/p4_final_v1/models/resnet18_pt__s4.pt": "5233b3d52c1228d19b13dcfbaf107569463210fa47f7f2fdbce031cd5ae16c22",
+    "models/p4_final_v1/models/vit_tiny__s0.pt": "5f749148f494a629318e3fedb06f409662b5b8fddc613395f9b15467c4d0b619",
+    "models/p4_final_v1/models/vit_tiny__s1.pt": "ac075f63be520eac45ce27b4641eddf4d81097a957fd1069610333b2d5636309",
+    "models/p4_final_v1/models/vit_tiny__s2.pt": "2a7805f4c729cffe05036d7f7414a504d02f4a9ede0719509ee78074b9e2b527",
+    "models/p4_final_v1/models/vit_tiny__s3.pt": "baa37a9dd264153df0717cc59559a6c9cb093d2cb1050f077b2f2715c752d238",
+    "models/p4_final_v1/models/vit_tiny__s4.pt": "575b95156f8cc84544b62ebb8db1502d7b0d14a8787f90c03fa4732cd03300ef"
+  },
+  "training_commit": "a173c27aa7f1704d0bef24e059ed399de34d4a2a",
+  "training_results": "results/kaggle/p4_final_v1/v1/p4_final_models_v1/results.json"
+}
