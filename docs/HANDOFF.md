@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-22 21:20 IST | Account: A | Phase: P5 started: models frozen (tag models-frozen-v1), frozen-model predictions on all 21 sealed rungs committed; waiting for information runs a2 (Kaggle) and d (Mac) before the tests | Last commit: see `git log -1`
+Updated: 2026-11-22 23:40 IST | Account: A | Phase: P5 started: models frozen (tag models-frozen-v1), frozen-model predictions on all 21 sealed rungs committed; waiting for information runs a2 (Kaggle) and d (Mac) before the tests | Last commit: see `git log -1`
 
 ## Done this session (21-22 Nov; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
 - **Plan locked:** tag `prereg-v1` on `a173c27` (D-089); amendments A1 to A4 (tags `prereg-v1-a1` to `-a4`).
@@ -12,7 +12,7 @@ Updated: 2026-11-22 21:20 IST | Account: A | Phase: P5 started: models frozen (t
 ## In progress (exact files/functions, what is half-finished)
 1. **Mac run d** (frozen clone `~/Desktop/Lenser_runs` at `b159d61`, detached with `nohup`, so an account switch does not stop it): 40 blocks (20 for F6_los_0.5, done; 20 for F6_los_1 at about 33 minutes each; 28 of 40 at 19:47 IST), expected about 02:30 IST on 23 Nov. Alive: `pgrep -fl info_sealed_v1_d`. Blocks: `ls ~/Desktop/Lenser/data/cache/info_chunks/info_sealed_v1_d | wc -l`. The results file appears only after both variants. If stopped, use the resume command at the bottom (it reuses saved blocks).
    When done: copy `~/Desktop/Lenser_runs/results/p4/info_sealed_v1_d.json` to `results/p4/`, check `provenance.git_dirty` is false, commit. Never edit or commit inside `~/Desktop/Lenser_runs`.
-2. **Kaggle a2** `lenser-p4-info-sealed-v1-a2` version 2 (CPU): RUNNING at 21:10 IST, near the 12-hour limit. When COMPLETE: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p4-info-sealed-v1-a2 -p results/kaggle/p4_info_sealed_v1_a2/v2`, keep `info_sealed_v1_a2.json` and the log, check not dirty, commit. If it times out (ERROR or no results file): zip its saved blocks into the private dataset `srijeetbanerjee/lenser-info-a2-blocks-z` as a new version and push version 3 (D-069, D-106).
+2. **Kaggle a2** `lenser-p4-info-sealed-v1-a2`: version 2 timed out with 22 of 30 blocks (D-110); the 22 blocks are in a new version of `srijeetbanerjee/lenser-info-a2-blocks-z`; **version 3 RUNNING since 23:30 IST** (F5_pyhalo_0.1 blocks take about 2 h each, so it will time out again after about 5 blocks; then download its output to `data/cache/a2_v3_timeout/`, check one stamp, add the blocks to the zipped dataset as a new version and push version 4). Expected about 18:00 IST, 23 Nov. When COMPLETE: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p4-info-sealed-v1-a2 -p results/kaggle/p4_info_sealed_v1_a2/v2`, keep `info_sealed_v1_a2.json` and the log, check not dirty, commit. If it times out (ERROR or no results file): zip its saved blocks into the private dataset `srijeetbanerjee/lenser-info-a2-blocks-z` as a new version and push version 3 (D-069, D-106).
 
 ## Next 3 steps (concrete commands)
 1. **P5 tests** (after a2 and d are committed): `scripts/p5_evaluate.py --predict results/p5/predict_v1.json --training results/kaggle/p4_final_v1/v1/p4_final_models_v1/results.json --info <the six info results: a1, a2, b, c, d, e> --out results/p5/confirmatory_v1.json`; `scripts/p5_secondary.py` with the same inputs (`--out results/p5/secondary_v1.json`); `scripts/p5_descriptive.py` with the same inputs (`--out results/p5/descriptive_v1.json`, about 25 min, 4 workers, not while run d runs). Commit each.
@@ -29,7 +29,7 @@ Updated: 2026-11-22 21:20 IST | Account: A | Phase: P5 started: models frozen (t
 - `lenser-p4-final-v1-s3-vit-a` (GPU): COMPLETE; downloaded to `data/cache/final_v1/s3-vit-a/`.
 - `lenser-p4-final-v1-s4-vit-b` (GPU): COMPLETE about 13:20 IST; downloaded to `data/cache/final_v1/s4-vit-b/`.
 - `lenser-p4-final-v1-assemble` (CPU): version 1 COMPLETE; output in `results/kaggle/p4_final_v1/v1/` (results.json committed).
-- `lenser-p4-info-sealed-v1-a2` version 2 (CPU): RUNNING at 21:10 IST; outputs to `results/kaggle/p4_info_sealed_v1_a2/v2/`.
+- `lenser-p4-info-sealed-v1-a2` version 3 (CPU): RUNNING since 23:30 IST (v1, v2 timed out; D-110); outputs to `results/kaggle/p4_info_sealed_v1_a2/v2/`.
 - `lenser-p4-info-sealed-v1-a1`, `-b`: COMPLETE and committed. `-d` version 1 timed out (12 h); d reruns on the Mac (D-105, D-106).
 - Sealed images: kernel outputs `lenser-p4-ladder-v1-gen-*`, datasets `lenser-ladder-cosmos-z`, `lenser-ladder-genb-z`. Never push new versions of those kernels.
 - Code bundle `srijeetbanerjee/lenser-src`: main at `b159d61` with tag `prereg-v1`.

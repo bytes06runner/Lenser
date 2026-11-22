@@ -181,3 +181,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-22 21:20 IST | Account A | Phase P5 (started) | after d8f044d
 - Assembly complete; 15 models frozen (D-109), tag models-frozen-v1 on 9b66269 pushed.
 - P5 step 1: frozen-model logits on all 21 sealed rungs committed (clean). Tests wait for a2 (Kaggle) and d (Mac, about 02:30 IST).
+
+## 2026-11-22 23:40 IST | Account A | Phase P5 (waiting for information runs) | after abc640c
+- a2 version 2 timed out at 22 of 30 blocks; resumed as version 3 from the updated zipped dataset (D-110); a version 4 will be needed, a2 expected about 18:00 IST on 23 Nov.
+- Run d at 34 of 40 blocks; U11 runs after it; the P5 tests wait for a2.
