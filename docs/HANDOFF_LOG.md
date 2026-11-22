@@ -162,3 +162,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-22 09:30 IST | Account A | Phase P4 (training) | after f1a43a5
 - ResNet training complete on Kaggle GPU (about 12.5 GPU-hours); all five ViT seeds started (D-106).
 - a2 and d had hit Kaggle's 12-hour limit; a2 resumes on Kaggle from its saved blocks, d reruns on the Mac.
+
+## 2026-11-22 10:47 IST | Account A | Phase P4 (training) | after a1f5a30
+- Run d (Mac) restarted detached with nohup after its 5th block, so it survives an account switch; 15 blocks left, about 4 hours.
+- ViT sessions s3, s4 and Kaggle a2 still running; handoff rewritten (its header had been stale since 21 Nov).
