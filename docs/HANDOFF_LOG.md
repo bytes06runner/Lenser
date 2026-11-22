@@ -158,3 +158,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-22 02:10 IST | Account A | Phase P4 (training running) | after 72fd99a
 - Information runs a1 (Kaggle) and e (Mac) committed, clean; a2 and d still running.
 - Both ResNet GPU sessions left Kaggle's queue at about 01:44 IST and are training; ViT sessions follow when they finish.
+
+## 2026-11-22 09:30 IST | Account A | Phase P4 (training) | after f1a43a5
+- ResNet training complete on Kaggle GPU (about 12.5 GPU-hours); all five ViT seeds started (D-106).
+- a2 and d had hit Kaggle's 12-hour limit; a2 resumes on Kaggle from its saved blocks, d reruns on the Mac.
