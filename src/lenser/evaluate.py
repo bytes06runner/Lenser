@@ -118,9 +118,11 @@ def holm_levels(m: int, alpha: float) -> list[float]:
 # ------------------------------------------------------------------ loading a sealed rung in canonical order
 
 
-def load_sealed_rung(set_dir, cfg: dict, opened: dict) -> dict:
+def load_sealed_rung(set_dir, cfg: dict, opened: dict, meta_keys: tuple[str, ...] = ()) -> dict:
     """Images, labels and lens ids of a sealed rung, in the canonical order: classes in CLASSES order, blocks by start
-    index. Labels come from the block file names, lens ids from the sidecar parameters (class, index).
+    index. Labels come from the block file names, lens ids from the sidecar parameters (class, index). With
+    `meta_keys`, also "meta": {key: array} of those recorded per-image parameters (e.g. theta_E for the worst-group
+    table, D-107), read from the same hash-checked sidecar files.
 
     `opened` must be what lenser.seal.open_sealed_set returned for THIS folder: the folder's SEAL.json must equal the
     seal that was verified against the tags, and every file read is hashed again and must match it (code QA
@@ -143,6 +145,7 @@ def load_sealed_rung(set_dir, cfg: dict, opened: dict) -> dict:
         return p
 
     X, labels, lens = [], [], []
+    extra = {k: [] for k in meta_keys}
     for c, start, stop in L.blocks(int(cfg["n_per_class"]), int(cfg["block"]), len(CLASSES)):
         x = np.load(_read(f"images_{CLASSES[c]}_{start:06d}.npy"), allow_pickle=False)
         meta = json.loads(_read(f"block_{CLASSES[c]}_{start:06d}.json").read_text())["meta"]
@@ -151,7 +154,14 @@ def load_sealed_rung(set_dir, cfg: dict, opened: dict) -> dict:
         X.append(x)
         labels += [c] * len(x)
         lens += [c * 10**9 + m["index"] for m in meta]
-    return {"images": np.concatenate(X), "labels": np.asarray(labels), "lens": np.asarray(lens)}
+        for k in meta_keys:
+            if any(k not in m for m in meta):
+                raise ValueError(f"{d}: block {CLASSES[c]} {start} does not record {k!r} for every image")
+            extra[k] += [m[k] for m in meta]
+    out = {"images": np.concatenate(X), "labels": np.asarray(labels), "lens": np.asarray(lens)}
+    if meta_keys:
+        out["meta"] = {k: np.asarray(v) for k, v in extra.items()}
+    return out
 
 
 # ------------------------------------------------------------------ information values per row (code QA Q3)

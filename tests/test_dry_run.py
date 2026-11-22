@@ -209,6 +209,49 @@ def test_full_confirmatory_path_on_a_tiny_ladder(tmp_repo, tmp_path):
     for unit in family["model_units"]:
         assert got["temperatures"][unit]["ensemble"] == pytest.approx(temps[unit], rel=1e-6)
 
+    # 4c. the descriptive analyses of §4 and §7 through scripts/p5_descriptive.py (D-107) on the same prepared inputs
+    desc = load_module("scripts/p5_descriptive.py", "p5_descriptive_dry")
+    prep = ev.prepare(repo, tmp_path / "predict.json", tmp_path / "train" / "results.json", tmp_path / "train",
+                      [tmp_path / "info.json"], allow_dirty=True, log=lambda *_: None, family=family, ladder=LADDER,
+                      final=final, model_key=dry_key, registered_inputs=False, rungs=list(LADDER["rungs"]),
+                      extra_measures=("snr_prior", "snr_oracle"))
+    dcfg = {"reference_rung": "R0", "abstention_coverage": 0.8, "bootstrap_resamples": 50,
+            "worst_group": {"rungs": ["F3_lens_large"], "key": "theta_E", "n_groups": 3},
+            "flips": {"rungs": ["F3_lens_large"]},
+            "ideal_observer": {"yardstick": "snr_prior", "yardstick_los": "snr_prior_los", "upper": "snr_oracle",
+                               "nonlinearity": "prior_nonlinearity_max", "nonlinear_cut": 1.0}}
+    bspec = {"features": {k: v for k, v in SPEC.items() if k != "peak_flux"}, "l2": 0.01}
+
+    def dry_loader(r, meta_keys):
+        dd = repo / "data" / "sealed" / L.set_name(LADDER, r)
+        return E.load_sealed_rung(dd, LADDER, open_sealed_set(dd, repo_root=repo), meta_keys=meta_keys)
+    dres = desc.run(prep, dcfg, dry_loader, (C.image_statistics(Xtr, bspec["features"]), ytr), bspec, {},
+                    log=lambda *_: None)
+    json.dumps(dres, allow_nan=False)
+    u0 = family["model_units"][0]
+    sel = dres["selective"][u0]
+    pv0 = np.mean([softmax(raw_logits(dict(np.load(repo / "models" / f"{u0}_seed{s}.npz")), Fva))
+                   for s in member_seeds[u0]], axis=0)
+    assert sel["threshold"] == pytest.approx(C.coverage_threshold(pv0.max(axis=1), 0.8))   # frozen on validation
+    assert set(sel["ensemble"]) == set(LADDER["rungs"]) and set(sel["seeds"]) == {"0", "1"}
+    assert dres["model_accuracy"][u0]["R0"] == pytest.approx(
+        float(np.mean(probs[(u0, "R0")].values.argmax(axis=1) == index["R0"]["labels"])))
+    wg = dres["worst_group"]["F3_lens_large"][u0]["ensemble"]
+    assert len(wg["rows"]) == 9 and sum(r["n"] for r in wg["rows"]) == 3 * LADDER["n_per_class"]
+    fl = dres["flips"]["F3_lens_large"][u0]["ensemble"]
+    assert fl["share"] == pytest.approx(C.paired_flip_share(probs[(u0, "R0")].values,
+                                                            probs[(u0, "F3_lens_large")].values))
+    io_r0 = dres["ideal_observer"]["R0"]
+    assert io_r0["yardstick"] == "snr_prior"
+    cdm = io_r0["classes"]["cdm"]
+    assert cdm["n_with_information"] == LADDER["n_per_class"]
+    assert cdm["ceiling"] == pytest.approx(float(np.mean(I.ideal_observer_accuracy(
+        info[("R0", "snr_prior")].values[index["R0"]["labels"] == 1]))))
+    assert 0.5 <= cdm["ceiling"] <= cdm["ceiling_oracle"] + 1e-12 <= 1 + 1e-12      # oracle knows more
+    bf = dres["blind_floor"]
+    assert bf["n_train"] == len(ytr) and set(bf["rungs"]) == set(LADDER["rungs"])
+    assert all(0 <= v["accuracy"] <= 1 for v in bf["rungs"].values())
+
     # code QA Q1: the loader refuses a folder that was not opened, or a file that changed after opening
     d = repo / "data" / "sealed" / L.set_name(LADDER, "R0")
     with pytest.raises(ValueError, match="open_sealed_set"):

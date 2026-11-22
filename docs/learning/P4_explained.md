@@ -110,6 +110,23 @@ That dry run found one gap: one undefined test used to stop all others; now it s
   number does not depend on where bin edges fall; *failure-detection AUROC* asks only "are the wrong answers the
   less confident ones?", independent of how many wrong answers there are.
 
+## 2g. Update of 22 November: the descriptive analyses (D-107)
+
+Beside the 19 tests, the plan promised five plain descriptions, now coded (`scripts/p5_descriptive.py`):
+- **Answering only when confident.** Each model gets one confidence cut-off, set on the practice (validation) images
+  so that it answers 80% of them. The same cut-off is then used on every exam set. On a shifted set, a model that
+  knows it is out of its depth should answer fewer images, and be right more often on those it answers.
+- **Worst group.** Lenses are split into small, medium and large Einstein radius (the radius of the ring). Which
+  class and size does the model fail most often? Averages can hide one group that always fails.
+- **Flips.** The same lens in two populations: how often does the answer change, and does it change from right to
+  wrong or from wrong to right?
+- **The physics ceiling.** If a lens carries a signal-to-noise of d, no method can tell "clumps" from "no clumps"
+  more accurately than Φ(d/2) (Φ is the bell-curve area). The model's accuracy on the same lenses sits beside it:
+  the gap is room for improvement; a model above the ceiling would mean a bug or a shortcut.
+- **A cheating baseline.** A simple classifier that sees only brightness numbers (total light, ring size, a radial
+  profile), never the shape of the arcs. If it does well, the classes differ in something trivial and the networks'
+  accuracy must be read against it.
+
 ## 3. The confidence gap, and a mistake the tests caught
 
 **Gap for class c** = (how sure the model is, on average, when it says "c") minus (how often it is right when it

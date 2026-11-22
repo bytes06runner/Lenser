@@ -1,7 +1,7 @@
 # HANDOFF
 Updated: 2026-11-22 10:55 IST | Account: A | Phase: P4: plan tagged (prereg-v1, -a1 to -a4); ResNets trained, ViTs training on Kaggle GPU; information runs a2 (Kaggle) and d (Mac) running | Last commit: see `git log -1`
 
-## Done so far (21-22 Nov; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
+## Done this session (21-22 Nov; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
 - **Plan locked:** tag `prereg-v1` on `a173c27` (D-089); amendments A1 to A4 (tags `prereg-v1-a1` to `-a4`, `docs/preregistration_amendments.md`). All 21 seals verified against the tag; two verified copies of every sealed set.
 - **GPU training (D-106):** ResNet sessions s1, s2 COMPLETE (about 12.5 of 30 weekly GPU-hours; outputs in `data/cache/final_v1/`, gitignored). ViT sessions s3 (3 seeds), s4 (2 seeds) RUNNING since about 09:25 IST, 22 Nov; expected around 13:45 (s4) and 16:00 (s3) IST.
 - **Information runs:** a1, b, c, e committed (clean). a2 resumed on Kaggle CPU (version 2, from its 14 saved blocks via the zipped dataset `srijeetbanerjee/lenser-info-a2-blocks-z`). d running on the Mac (see below).

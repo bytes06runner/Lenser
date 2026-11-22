@@ -141,6 +141,7 @@ def build_probabilities(preds: dict, vals: dict, val_labels: np.ndarray, rung_in
     from lenser.uncertainty import apply_temperature, ensemble_probs, fit_temperature
 
     probs, probs_ts, probs_seeds, probs_ts_seeds, temps = {}, {}, {}, {}, {}
+    val_probs, val_probs_seeds = {}, {}        # R0 validation (the frozen abstention threshold, D-107)
     for model in models:
         unit = unit_of(model)
         if unit not in units:
@@ -152,6 +153,9 @@ def build_probabilities(preds: dict, vals: dict, val_labels: np.ndarray, rung_in
         p_val = ensemble_probs([vals[(model, s)] for s in seeds])
         t_ens = fit_temperature(np.log(np.clip(p_val, 1e-12, 1.0)), val_labels)
         temps[unit] = {"ensemble": t_ens, "members": {str(s): t for s, t in member_t.items()}}
+        val_probs[unit] = p_val
+        for s in seeds:
+            val_probs_seeds[(unit, s)] = softmax(vals[(model, s)])
         for rung, idx in rung_index.items():
             members = []
             for s in seeds:
@@ -165,7 +169,8 @@ def build_probabilities(preds: dict, vals: dict, val_labels: np.ndarray, rung_in
             probs[(unit, rung)] = E.rows_from_rung(p, idx)
             probs_ts[(unit, rung)] = E.rows_from_rung(softmax(np.log(np.clip(p, 1e-12, 1.0)) / t_ens), idx)
     return {"probs": probs, "probs_ts": probs_ts, "probs_seeds": probs_seeds, "probs_ts_seeds": probs_ts_seeds,
-            "temperatures": temps}
+            "temperatures": temps, "val_probs": val_probs, "val_probs_seeds": val_probs_seeds,
+            "val_labels": np.asarray(val_labels).astype(int)}
 
 
 def needed_measures(family: dict) -> list[str]:
