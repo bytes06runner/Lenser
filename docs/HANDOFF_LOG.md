@@ -166,3 +166,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-22 10:47 IST | Account A | Phase P4 (training) | after a1f5a30
 - Run d (Mac) restarted detached with nohup after its 5th block, so it survives an account switch; 15 blocks left, about 4 hours.
 - ViT sessions s3, s4 and Kaggle a2 still running; handoff rewritten (its header had been stale since 21 Nov).
+
+## 2026-11-22 13:30 IST | Account A | Phase P4 (training) | after 9640dd4
+- ViT session s4 (seeds 3, 4) complete and downloaded; ViT s3 (seeds 0-2) and Kaggle a2 still running; Mac run d at 14 of 20 blocks.
+- Descriptive script (D-107, D-108) committed and QA'd. Next account: download s3, assemble, freeze, tag models-frozen-v1, then P5.

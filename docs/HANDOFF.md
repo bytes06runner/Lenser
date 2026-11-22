@@ -1,9 +1,9 @@
 # HANDOFF
-Updated: 2026-11-22 11:20 IST | Account: A | Phase: P4: plan tagged (prereg-v1, -a1 to -a4); ResNets trained, ViTs training on Kaggle GPU; information runs a2 (Kaggle) and d (Mac) running | Last commit: see `git log -1`
+Updated: 2026-11-22 13:30 IST | Account: A | Phase: P4: plan tagged (prereg-v1, -a1 to -a4); ResNets and ViT seeds 3-4 trained, ViT seeds 0-2 (s3) training on Kaggle GPU; information runs a2 (Kaggle) and d (Mac) running | Last commit: see `git log -1`
 
 ## Done this session (21-22 Nov; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
 - **Plan locked:** tag `prereg-v1` on `a173c27` (D-089); amendments A1 to A4 (tags `prereg-v1-a1` to `-a4`, `docs/preregistration_amendments.md`). All 21 seals verified against the tag; two verified copies of every sealed set.
-- **GPU training (D-106):** ResNet sessions s1, s2 COMPLETE (about 12.5 of 30 weekly GPU-hours; outputs in `data/cache/final_v1/`, gitignored). ViT sessions s3 (3 seeds), s4 (2 seeds) RUNNING since about 09:25 IST, 22 Nov; expected around 13:45 (s4) and 16:00 (s3) IST.
+- **GPU training (D-106):** ResNet sessions s1, s2 COMPLETE (about 12.5 of 30 weekly GPU-hours; outputs in `data/cache/final_v1/`, gitignored). ViT session s4 (seeds 3, 4) COMPLETE at about 13:20 IST and downloaded to `data/cache/final_v1/s4-vit-b/` (models, checkpoints, logits, log). ViT session s3 (seeds 0-2) RUNNING since about 09:25 IST, expected around 16:00 IST.
 - **Information runs:** a1, b, c, e committed (clean). a2 resumed on Kaggle CPU (version 2, from its 14 saved blocks via the zipped dataset `srijeetbanerjee/lenser-info-a2-blocks-z`). d running on the Mac (see below).
 - **P5 code ready and tested** (`scripts/p5_predict.py`, `p5_evaluate.py`, `p5_secondary.py`, and now `p5_descriptive.py` for §4/§7: frozen-threshold abstention, worst group, flips, ideal-observer ceiling, lensing-blind floor; D-107). Three independent code QAs fixed (D-094, D-097, D-108: the line-of-sight ceiling uses the inflated headline estimate).
 - **Data cards** for the Euclid Q1 and SLACS HST images (`docs/data_cards.md`): the stricter ESA terms (CC BY-NC 3.0 IGO) govern Euclid; acknowledgement texts still to re-check by hand before the paper.
@@ -11,13 +11,13 @@ Updated: 2026-11-22 11:20 IST | Account: A | Phase: P4: plan tagged (prereg-v1, 
 - `make test`: 595 passed, 1 skipped (Mac). CI green (base and `test-physics`).
 
 ## In progress (exact files/functions, what is half-finished)
-1. **Mac run d** (frozen clone `~/Desktop/Lenser_runs` at `b159d61`; 20 blocks of 25 images, about 16.5 minutes each on the Mac; detached from the assistant session with `nohup` so an account switch does not stop it; expected to finish around 15:00 IST on 22 Nov). Log: `~/Desktop/Lenser_runs/logs/info_sealed_v1_d.log` (output is buffered, so it can lag; the block count is the reliable check). Check it is alive: `pgrep -fl p4_info_sealed_v1_d`. Blocks done: `ls ~/Desktop/Lenser/data/cache/info_chunks/info_sealed_v1_d | wc -l` (20 = finished). If it stopped (sleep, reboot), restart with the resume command at the bottom: it reuses the saved blocks.
+1. **Mac run d** (frozen clone `~/Desktop/Lenser_runs` at `b159d61`; 20 blocks of 25 images, about 16.5 minutes each on the Mac; detached from the assistant session with `nohup` so an account switch does not stop it; expected to finish around 15:00 IST on 22 Nov). Log: `~/Desktop/Lenser_runs/logs/info_sealed_v1_d.log` (output is buffered, so it can lag; the block count is the reliable check). Check it is alive: `pgrep -fl p4_info_sealed_v1_d`. Blocks done: `ls ~/Desktop/Lenser/data/cache/info_chunks/info_sealed_v1_d | wc -l` (20 = finished; 14 at 13:22 IST, so finish around 15:00-15:30 IST). If it stopped (sleep, reboot), restart with the resume command at the bottom: it reuses the saved blocks.
    When done: copy `~/Desktop/Lenser_runs/results/p4/info_sealed_v1_d.json` to `results/p4/` in the main repo, check `provenance.git_dirty` is false, commit. Never edit or commit inside `~/Desktop/Lenser_runs`.
 2. **Kaggle a2** `lenser-p4-info-sealed-v1-a2` version 2 (CPU): RUNNING. When COMPLETE: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p4-info-sealed-v1-a2 -p results/kaggle/p4_info_sealed_v1_a2/v2`, keep `info_sealed_v1_a2.json` and the log, check not dirty, commit.
-3. **Kaggle ViT** `lenser-p4-final-v1-s3-vit-a`, `-s4-vit-b` (GPU): RUNNING. Status: `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p4-final-v1-s3-vit-a`.
+3. **Kaggle ViT** `lenser-p4-final-v1-s3-vit-a` (GPU): RUNNING. Status: `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p4-final-v1-s3-vit-a`. When COMPLETE: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p4-final-v1-s3-vit-a -p data/cache/final_v1/s3-vit-a`. (`-s4-vit-b` is COMPLETE and downloaded; its log line "13 chunk(s) still missing" is expected: each session trains only its own seeds.)
 
 ## Next 3 steps (concrete commands)
-1. **Assemble and freeze** (when s3 and s4 are COMPLETE): download their outputs to `data/cache/final_v1/<kernel>/`; push `kaggle/jobs/p4_final_v1_assemble` (CPU; its kernel sources are the four GPU kernels); pull its results.json into `results/kaggle/p4_final_v1/<run>/` and all 15 model files into `models/p4_final_v1/`; `scripts/p4_freeze_models.py <results.json> models/p4_final_v1 --write`; commit; `git tag -a models-frozen-v1` on that later commit; push the tag.
+1. **Assemble and freeze** (when s3 is COMPLETE; s4 is already downloaded): download its output to `data/cache/final_v1/<kernel>/`; push `kaggle/jobs/p4_final_v1_assemble` (CPU; its kernel sources are the four GPU kernels); pull its results.json into `results/kaggle/p4_final_v1/<run>/` and all 15 model files into `models/p4_final_v1/`; `scripts/p4_freeze_models.py <results.json> models/p4_final_v1 --write`; commit; `git tag -a models-frozen-v1` on that later commit; push the tag.
 2. **P5:** `scripts/p5_predict.py configs/p4_ladder_v1.yaml results/p5/logits results/p5/predict_v1.json` (Mac MPS, clean tree), commit; then `scripts/p5_evaluate.py --predict results/p5/predict_v1.json --training <assembly results.json> --info <all six info results> --out results/p5/confirmatory_v1.json` and `scripts/p5_secondary.py` with the same inputs (`--out results/p5/secondary_v1.json`). Then `scripts/p5_descriptive.py` with the same inputs (`--out results/p5/descriptive_v1.json`; about 25 minutes on the Mac with 4 workers, so not while run d or another heavy job runs). Then an independent P5 audit.
 3. **U11:** `scripts/u11_infer.py configs/u11_protocol_v1.yaml results/u11/prepared_v1.json results/u11/infer_v1.json --device mps`, commit, then `scripts/u11_analyse.py configs/u11_protocol_v1.yaml results/u11/infer_v1.json results/u11/analysis_v1.json`.
 
@@ -28,8 +28,9 @@ Updated: 2026-11-22 11:20 IST | Account: A | Phase: P4: plan tagged (prereg-v1, 
 
 ## Kaggle jobs (name, status, where outputs go)
 - `lenser-p4-final-v1-s1-resnet18`, `-s2-resnet18-pt` (GPU): COMPLETE; outputs in `data/cache/final_v1/` (gitignored).
-- `lenser-p4-final-v1-s3-vit-a`, `-s4-vit-b` (GPU): RUNNING since about 09:25 IST, 22 Nov.
-- `lenser-p4-final-v1-assemble` (CPU): NOT pushed (after s3, s4).
+- `lenser-p4-final-v1-s3-vit-a` (GPU): RUNNING since about 09:25 IST, 22 Nov (expected about 16:00).
+- `lenser-p4-final-v1-s4-vit-b` (GPU): COMPLETE about 13:20 IST; downloaded to `data/cache/final_v1/s4-vit-b/`.
+- `lenser-p4-final-v1-assemble` (CPU): NOT pushed (after s3).
 - `lenser-p4-info-sealed-v1-a2` version 2 (CPU): RUNNING; outputs to `results/kaggle/p4_info_sealed_v1_a2/v2/`.
 - `lenser-p4-info-sealed-v1-a1`, `-b`: COMPLETE and committed. `-d` version 1 timed out (12 h); d reruns on the Mac (D-105, D-106).
 - Sealed images: kernel outputs `lenser-p4-ladder-v1-gen-*`, datasets `lenser-ladder-cosmos-z`, `lenser-ladder-genb-z`. Never push new versions of those kernels.
