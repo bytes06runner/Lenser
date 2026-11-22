@@ -173,3 +173,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-22 15:35 IST | Account A | Phase P4 (training) | after 331993f
 - Correction: run d has two variants (40 blocks); F6_los_0.5 finished at 15:20, F6_los_1 runs until about 21:00 IST.
+
+## 2026-11-22 17:30 IST | Account A | Phase P4 (assembly) | after df87a6e
+- All 15 final models trained (ViT s3 complete and downloaded); assembly job pushed to Kaggle CPU at 17:08 IST.
+- Run d: F6_los_1 blocks take about 33 minutes (more line-of-sight haloes), so it finishes about 02:30 IST on 23 Nov; the Mac is back on power.
