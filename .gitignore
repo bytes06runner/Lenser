@@ -61,3 +61,6 @@ results/kaggle/**/*.log
 
 # resumable-run checkpoints next to a results file (D-048)
 results/**/*.chunks/
+
+# local run logs (long Mac runs)
+logs/
