@@ -1,0 +1,32 @@
+# P6 fix 3: realism augmentation (pre-registration §8; configs/p6_fixes_v1.yaml `augmentation`; D-078, D-120).
+# Model b (resnet18_pt) with its final recipe UNCHANGED (configs/p4_final_models_v1.yaml train.resnet18_pt), 5 seeds,
+# trained on the registered augmented renders of configs/p4_fix_data_v1.yaml: the final training (split 0) and
+# validation (split 1) lenses re-rendered with per-image observing conditions (`augment.rule`). The job re-renders
+# them and refuses to train unless every split reproduces the digests recorded before the tag
+# (results/p4/fix_data_hashes_v1.json: aug_train, aug_val); the train/val content-hash check is the registered
+# leakage check aug_train_vs_aug_val. Checkpoint = best NLL on aug_val. Trained on Kaggle GPU (approved, D-119),
+# then frozen in models/FIXES_MANIFEST.json and tagged fixes-frozen-v1 before any sealed evaluation (A5).
+# tests/test_p6_fix3.py ties every value to the tagged configs. Never edit after its committed run.
+name: p6_fix3_aug_v1
+dataset: sim
+sim:
+  registry_name: p4_final_v1
+  preset: deeplensesim_model_I
+  overrides: {}
+  base_seed: 20261201
+  splits:
+    train: {split_id: 0, n_per_class: 30000}
+    val:   {split_id: 1, n_per_class: 3000}
+  conditions:
+    psf_fwhm: {keep_probability: 0.5, log_uniform: [0.087, 0.6]}
+    background_rms: {keep_probability: 0.5, log_uniform: [0.01, 0.08]}
+  workers: 4
+  expected_hashes: results/p4/fix_data_hashes_v1.json
+  expected_hash_names: {train: aug_train, val: aug_val}
+models: [resnet18_pt]
+seeds: [0, 1, 2, 3, 4]
+pretrained: true
+train:
+  resnet18_pt: {epochs: 50, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, decay_norm_and_bias: false, augment: true, amp: true}
+comparisons: []
+max_seconds: 39600

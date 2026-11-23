@@ -468,3 +468,11 @@ def test_final_launchers_require_the_pinned_commit_to_descend_from_the_tag():
         text = (d / "launch.py").read_text()
         assert '"merge-base", "--is-ancestor", "prereg-v1", "HEAD"' in text, d.name
         assert 'PINNED_COMMIT does not descend from prereg-v1' in text, d.name
+
+
+def test_time_guard_starts_a_chunk_only_if_it_can_finish():
+    """QA 2026-11-23 S1: judged by the longest chunk finished in this session."""
+    assert B.time_left_for_chunk(0.0, [], 100.0)
+    assert not B.time_left_for_chunk(101.0, [], 100.0)
+    assert B.time_left_for_chunk(40.0, [50.0], 100.0)            # 40 + 55 <= 100
+    assert not B.time_left_for_chunk(50.0, [30.0, 50.0], 100.0)  # 50 + 55 > 100

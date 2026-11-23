@@ -77,19 +77,29 @@ def prepare_kaggle(cfg: dict, repo: Path, log=print) -> tuple[dict, dict]:
     return data, info
 
 
-def prepare_sim(cfg: dict, log=print) -> tuple[dict, dict]:
+def prepare_sim(cfg: dict, log=print, keep_hashes: bool = False) -> tuple[dict, dict]:
+    """Simulate the config's splits. Optional `sim` keys (P6 fix 3, D-120):
+    - registry_name: the registered dataset the splits belong to, when the run's own name differs;
+    - conditions: a per-image observing-condition draw rule applied to every split (lenser.data.generate_sim_split);
+    - expected_hash_names: {split: name in the expected_hashes file}, when the recorded names differ.
+    With expected_hashes, 2 images per class of each split are rendered first and compared with the record, so a
+    mismatch stops the run in seconds instead of after the full render."""
     from lenser.hashing import assert_disjoint
     from lenser.registry import check_config_against_registry, load_registry
     from lenser.sim.deeplense_like import PRESETS, SimSettings
 
     sc = cfg["sim"]
-    reg_view = {"name": cfg["name"], "base_seed": sc["base_seed"], "splits": sc["splits"]}
+    reg_view = {"name": sc.get("registry_name", cfg["name"]), "base_seed": sc["base_seed"], "splits": sc["splits"]}
     check_config_against_registry(reg_view, load_registry())
     settings = SimSettings.from_dict(sc.get("overrides") or {}, base=PRESETS[sc["preset"]]).to_dict()
+    conditions = sc.get("conditions")
+    if sc.get("expected_hashes"):
+        precheck_recorded_hashes(settings, sc, Path(sc["expected_hashes"]), conditions)
+        log("first images of every split reproduce the recorded hashes")
     data, hashes, t0 = {}, {}, time.time()
     for split, spec in sc["splits"].items():
         X, y, h = generate_sim_split(settings, int(sc["base_seed"]), int(spec["split_id"]),
-                                     int(spec["n_per_class"]), workers=int(sc.get("workers", 1)))
+                                     int(spec["n_per_class"]), workers=int(sc.get("workers", 1)), conditions=conditions)
         data[split], hashes[split] = (X, y), h
         log(f"simulated {split}: {len(X)} images")
     assert_disjoint(hashes)
@@ -98,18 +108,58 @@ def prepare_sim(cfg: dict, log=print) -> tuple[dict, dict]:
             "splits_disjoint_by_content_hash": True,
             "dataset_version": f"lenser.sim:{sc['preset']}:{cfg['name']}:{d[:16]}",
             "counts": {k: np.bincount(v[1], minlength=3).tolist() for k, v in data.items()}}
+    if conditions is not None:
+        info["conditions"] = conditions
     if sc.get("expected_hashes"):
         info["matches_recorded_hashes"] = check_recorded_hashes(hashes, sc, Path(sc["expected_hashes"]))
+    if keep_hashes:                     # the caller needs them for its own leakage check (P6 fix 4) and pops them
+        info["hashes"] = hashes
     return data, info
+
+
+def _recorded_splits(sc: dict, recorded_path: Path) -> dict:
+    """The recorded entry of each of the config's splits (renamed through expected_hash_names if given)."""
+    from lenser.results_io import read_results
+
+    rec = read_results(recorded_path)["results"]["splits"]
+    names = sc.get("expected_hash_names") or {k: k for k in sc["splits"]}
+    if set(names) != set(sc["splits"]):
+        raise SystemExit(f"expected_hash_names {sorted(names)} must name exactly the splits {sorted(sc['splits'])}")
+    if not sc.get("expected_hash_names") and set(rec) != set(sc["splits"]):
+        raise SystemExit(f"splits {sorted(sc['splits'])} differ from the recorded {sorted(rec)} ({recorded_path})")
+    missing = sorted(v for v in names.values() if v not in rec)
+    if missing:
+        raise SystemExit(f"{missing} are not recorded in {recorded_path}")
+    return {split: rec[names[split]] for split in sc["splits"]}
+
+
+def precheck_recorded_hashes(settings: dict, sc: dict, recorded_path: Path, conditions: dict | None = None,
+                             n_check: int = 2) -> None:
+    """Render the first n_check images per class of every split and compare them with the recorded hashes."""
+    from lenser.sim.deeplense_like import CLASSES
+
+    rec = _recorded_splits(sc, recorded_path)
+    for split, spec in sc["splits"].items():
+        if "hashes" not in rec[split]:          # a record with digests only: the full check after the render decides
+            continue
+        n = int(spec["n_per_class"])
+        if int(rec[split]["n"]) != 3 * n or int(rec[split]["split_id"]) != int(spec["split_id"]):
+            raise SystemExit(f"{split}: the config's split ({spec}) is not the recorded one (n {rec[split]['n']}, "
+                             f"split_id {rec[split]['split_id']}) in {recorded_path}")
+        _, _, h = generate_sim_split(settings, int(sc["base_seed"]), int(spec["split_id"]), n_check, workers=1,
+                                     conditions=conditions)
+        want = [x for c in range(len(CLASSES)) for x in rec[split]["hashes"][c * n:c * n + n_check]]
+        if h != want:
+            raise SystemExit(f"{split}: the first images do not reproduce the recorded hashes in {recorded_path} "
+                             "(package versions differ from the render probe?)")
 
 
 def check_recorded_hashes(hashes: dict[str, list[str]], sc: dict, recorded_path: Path) -> str:
     """The images just simulated are exactly the ones whose content hashes were recorded before the pre-registration
-    tag (scripts/p4_training_hashes.py, D-061): same splits, split ids, counts and per-split digest. Otherwise the
-    leakage check against the sealed ladder would not describe the data the models were trained on (D-076)."""
-    from lenser.results_io import read_results
-
-    rec = read_results(recorded_path)["results"]["splits"]
+    tag (scripts/p4_training_hashes.py, D-061; for fix 3 scripts/p4_fix_data_hashes.py, D-078): same splits, split
+    ids, counts and per-split digest. Otherwise the leakage check against the sealed ladder would not describe the
+    data the models were trained on (D-076)."""
+    rec = _recorded_splits(sc, recorded_path)
     if set(rec) != set(hashes):
         raise SystemExit(f"splits {sorted(hashes)} differ from the recorded {sorted(rec)} ({recorded_path})")
     for split, h in hashes.items():
@@ -291,6 +341,13 @@ def _restore(source: Path, out: Path, stamp: dict, log=print) -> None:
             log(f"restored chunk {tag}")
 
 
+def time_left_for_chunk(elapsed: float, chunk_seconds: list[float], max_seconds: float, margin: float = 1.1) -> bool:
+    """Start another chunk only if it can finish inside the budget, judged by the longest chunk finished in this
+    session (QA 2026-11-23 S1); before any chunk has finished, only the elapsed time is checked."""
+    longest = max(chunk_seconds) if chunk_seconds else 0.0
+    return elapsed + margin * longest <= max_seconds
+
+
 def run_job(config_path: str, repo: Path, out: Path, entry_point: Path, restore_from: Path | None = None,
             allow_dirty: bool = False, device: str = "auto", log=print, only: list[str] | None = None) -> Path | None:
     """Train every (model, seed) chunk of the config, then write <out>/results.json.
@@ -339,15 +396,18 @@ def run_job(config_path: str, repo: Path, out: Path, entry_point: Path, restore_
         if unknown:
             raise SystemExit(f"--only names chunks that are not in the config: {unknown}")
     todo = [c for c in ckpt.pending(ids) if only is None or c in only]
+    chunk_seconds: list[float] = []
     for cid in todo:
-        if time.monotonic() - t_start > float(cfg.get("max_seconds", 11 * 3600)):
+        if not time_left_for_chunk(time.monotonic() - t_start, chunk_seconds, float(cfg.get("max_seconds", 11 * 3600))):
             log("time budget reached; re-run with the previous output attached to resume")
             return None
+        t_chunk = time.monotonic()
         model_name, seed = cid.split("__s")
         log(f"--- {cfg['name']}: {cid} on {dev}")
         payload = run_one(model_name, int(seed), data, cfg["train"][model_name], out, dev,
                           pretrained=bool(cfg.get("pretrained", True)), log=log)
         ckpt.save(cid, payload)
+        chunk_seconds.append(time.monotonic() - t_chunk)
     missing = ckpt.pending(ids)
     if missing:
         log(f"session done; {len(missing)} chunk(s) of the config still missing: {missing}; results.json not written")

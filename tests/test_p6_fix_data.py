@@ -36,7 +36,8 @@ def test_check_galaxies_refuses_a_shared_galaxy():
 
     from lenser.hashing import LeakageError
 
-    ok = fd.check_galaxies(np.array([1, 2, -1]), {"rung_a": {3, 4}, "rung_b": set()})
-    assert ok["n_target_galaxies"] == 2 and ok["sealed_sets_with_galaxies"] == {"rung_a": 2}
+    ok = fd.check_galaxies(np.array([1, 2, -1]), {"rung_a": {3, 4}, "rung_b": set(), "rung_c": {4, 5}})
+    assert ok["n_target_galaxies"] == 2 and ok["n_sealed_galaxies"] == 3      # sealed rungs may share galaxies
+    assert ok["sealed_sets_with_galaxies"] == {"rung_a": 2, "rung_c": 2}
     with pytest.raises(LeakageError):
         fd.check_galaxies(np.array([1, 3]), {"rung_a": {3, 4}})

@@ -1,0 +1,26 @@
+# P6 fix 4: DANN (pre-registration §8; configs/p6_fixes_v1.yaml `dann`; D-078, D-084, D-120). Code: lenser.dann.
+# Source = the final training and validation splits (configs/p4_final_models_v1.yaml `sim`), re-rendered by the job
+# and checked against results/p4/final_data_hashes_v1.json. Target = the registered unlabelled DANN target
+# (configs/p4_fix_data_v1.yaml split 2), rendered once on the Mac (scripts/p6_fix_data.py, D-119) and attached as a
+# private Kaggle dataset; the job checks the file against the committed render record and the hashes recorded
+# before the tag, uses indices 0-9,999 per class for training and 10,000-10,999 as a label-free diagnostic, and
+# never reads the target's labels. Leakage check dann_target_vs_val: content hashes of target vs source train/val.
+# Trained on Kaggle GPU (approved, D-119); frozen in models/FIXES_MANIFEST.json, tag fixes-frozen-v1 (A5), before
+# any sealed evaluation. tests/test_dann.py ties every value to the tagged configs. Never edit after its committed run.
+name: p6_fix4_dann_v1
+source: {config: configs/p4_final_models_v1.yaml}
+target:
+  set: dann_target
+  file: dann_target.npz
+  render_record: results/p6/fix_data_render_v1.json
+  expected_hashes: results/p4/fix_data_hashes_v1.json
+  n_per_class: 11000
+  n_classes: 3
+  train_n_per_class: 10000
+model: resnet18_pt
+pretrained: true
+seeds: [0, 1, 2]
+train: {epochs: 50, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, decay_norm_and_bias: false,
+        augment: true, amp: true, eval_batch_size: 512, head_layers: [512, 1024, 1024, 1], gamma: 10.0,
+        min_progress: 0.5}
+max_seconds: 39600

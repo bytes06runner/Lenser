@@ -98,13 +98,16 @@ def sealed_galaxies(repo: Path, sealed_root: Path = Path("data/sealed")) -> dict
 
 
 def check_galaxies(target_ids: np.ndarray, sealed: dict[str, set[int]]) -> dict:
-    """Config leakage check dann_galaxies_vs_sealed_galaxies: no real galaxy of the target is in any sealed rung."""
+    """Config leakage check dann_galaxies_vs_sealed_galaxies: no real galaxy of the target is in any sealed rung.
+    The sealed rungs share one test-galaxy pool with each other by design, so the target is compared with their
+    union, not each pair of sets."""
     from lenser.hashing import assert_disjoint
 
     t = {str(int(i)) for i in target_ids if i >= 0}
-    assert_disjoint({"dann_target": t, **{k: {str(i) for i in v} for k, v in sealed.items() if v}})
-    return {"n_target_galaxies": len(t), "sealed_sets_with_galaxies": {k: len(v) for k, v in sealed.items() if v},
-            "disjoint": True}
+    union = {str(i) for v in sealed.values() for i in v}
+    assert_disjoint({"dann_target": t, "sealed_rungs": union})
+    return {"n_target_galaxies": len(t), "n_sealed_galaxies": len(union),
+            "sealed_sets_with_galaxies": {k: len(v) for k, v in sealed.items() if v}, "disjoint": True}
 
 
 def main(argv: list[str] | None = None) -> int:
