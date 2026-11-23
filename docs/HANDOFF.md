@@ -1,23 +1,20 @@
 # HANDOFF
-Updated: 2026-11-23 11:40 IST | Account: A | Phase: P5: models frozen (models-frozen-v1), predictions on all 21 sealed rungs and U11 (real images) done and audited; the 19 tests wait for information run a2 (Kaggle) | Last commit: see `git log -1`
+Updated: 2026-11-23 18:30 IST | Account: A | Phase: P5 complete and audited (19 tests, secondary, descriptive, post hoc, U11); waiting for Srijeet's approval to start P6 | Last commit: see `git log -1`
 
 ## Done this session (21-23 Nov; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
-- **Plan locked:** tag `prereg-v1` on `a173c27` (D-089); amendments A1 to A4 (tags `prereg-v1-a1` to `-a4`).
-- **P4 finished (D-109):** 15 final models, `models/FROZEN_MANIFEST.json`, tag `models-frozen-v1` on `9b66269` (pushed). Weights in `models/p4_final_v1/models/` (gitignored; copy in `results/kaggle/p4_final_v1/v1/`).
-- **P5 step 1:** `results/p5/predict_v1.json` (315 logits files in `results/p5/logits/`, gitignored, hashes recorded; clean at `9b66269`).
-- **Information runs:** a1, b, c, d, e committed and clean (d finished on the Mac at 02:04 IST, 23 Nov: `results/p4/info_sealed_v1_d.json`). Only a2 is missing (D-110).
-- **U11 (real images, exploratory, A3):** `results/u11/infer_v1.json`; analysis `results/u11/analysis_v3.json` (D-112, D-113: per-member, E1m and E0m, abstention on every rung, input hashes); v1 and v2 are superseded.
-- **Audit:** `docs/audits/P5_freeze_predict_U11_audit.md` (no high item; freeze, seals, leakage, tag order, every U11 number reproduced); fixes in D-112; re-checked (`docs/audits/P5_freeze_predict_U11_recheck.md`), last items fixed in D-113 (`analysis_v3.json`).
-- `make test`: 595 passed, 1 skipped.
+- **P4 finished (D-109):** 15 models frozen, tag `models-frozen-v1` on `9b66269`.
+- **P5 complete:** predictions (`results/p5/predict_v1.json`), all six information runs (a2 needed 4 Kaggle sessions, D-110, D-114), the 19 confirmatory tests (`confirmatory_v1.json`), secondary families S1-S4 (`secondary_v1.json`), descriptives (`descriptive_v1.json`), post hoc decompositions (`posthoc_v1.json`, D-115), U11 real images (`results/u11/analysis_v3.json`, D-111 to D-113). All clean and committed.
+- **Audits:** `docs/audits/P5_freeze_predict_U11_audit.md` + recheck; `docs/audits/P5_audit.md` + `P5_recheck.md`. Every number reproduces. Binding reading rules in D-115, corrected by D-116 (P-6 is a pooled, between-class effect; P-4 composition; lensing-blind floor beside every accuracy).
+- **Claims:** C015-C018 in `docs/claims.md` (C016, C018 post hoc; C017 descriptive). Learning note `docs/learning/P5_explained.md`; glossary P5 terms.
+- `make test`: 601 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-1. **Kaggle a2** `lenser-p4-info-sealed-v1-a2` **version 4** (CPU), RUNNING since 11:34 IST on 23 Nov from 28 of 30 saved blocks (D-114; v1-v3 timed out). Expected about 15:40 IST. When COMPLETE: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p4-info-sealed-v1-a2 -p results/kaggle/p4_info_sealed_v1_a2/v4`, keep `info_sealed_v1_a2.json` and the log (check `git_dirty` is false and the log says 28 blocks were restored), commit. If it times out again, repeat the zip-and-resume step (D-069, D-110).
-2. **U11 done:** `results/u11/analysis_v3.json` (D-113) after the audit and its re-check (`docs/audits/P5_freeze_predict_U11_recheck.md`).
+- Nothing running. No Kaggle job running. The Mac is idle (a `caffeinate -t` hold may still be active until about 18:45 IST).
 
 ## Next 3 steps (concrete commands)
-1. **P5 tests** (after a2 is committed): `scripts/p5_evaluate.py --predict results/p5/predict_v1.json --training results/kaggle/p4_final_v1/v1/p4_final_models_v1/results.json --info results/kaggle/p4_info_sealed_v1_a1/v1/info_sealed_v1_a1.json <a2 json> results/kaggle/p4_info_sealed_v1_b/v1/info_sealed_v1_b.json results/p4/info_sealed_v1_c.json results/p4/info_sealed_v1_d.json results/p4/info_sealed_v1_e.json --out results/p5/confirmatory_v1.json`; `scripts/p5_secondary.py` with the same inputs (`--out results/p5/secondary_v1.json`); `scripts/p5_descriptive.py` with the same inputs (`--out results/p5/descriptive_v1.json`, about 25 min, 4 workers). Commit each.
-2. **P5 audit** of the tests (independent reviewer, verification protocol), then `docs/claims.md`, `docs/learning/P5_explained.md`, `docs/glossary.md`, and a summary for Srijeet before P6.
-3. **P6 plan:** temperature scaling and deep ensembles from the frozen outputs (no GPU); augmentation and one domain-adaptation method need new GPU training: estimate GPU hours first (rule 9).
+1. **Srijeet approves P5** (phase gate). Present: the four claims C015-C018 and the reading rules of D-115/D-116.
+2. **P6 plan (pre-registered comparisons first):** temperature scaling fitted on R0 validation only and deep ensembles can be computed from the frozen outputs without GPU; augmentation and one domain-adaptation method need new GPU training: write the comparisons as registered in `docs/preregistration.md` §P6, estimate GPU hours (rule 9), and wait for approval before any run. Everything not registered is labelled post hoc.
+3. **P7 groundwork:** `scripts/make_macros.py` entries for C015-C018 (numbers only from the results files), and the paper's timeline noting that information run a2 finished after the predictions (audit L5).
 
 ## Open questions for Srijeet
 1. Tags `prereg-v1` and `-a1` to `-a4` were created under your standing delegation (D-089 quotes it). Tags are never moved; further changes are dated amendments.
@@ -29,7 +26,7 @@ Updated: 2026-11-23 11:40 IST | Account: A | Phase: P5: models frozen (models-fr
 - `lenser-p4-final-v1-s3-vit-a` (GPU): COMPLETE; downloaded to `data/cache/final_v1/s3-vit-a/`.
 - `lenser-p4-final-v1-s4-vit-b` (GPU): COMPLETE about 13:20 IST; downloaded to `data/cache/final_v1/s4-vit-b/`.
 - `lenser-p4-final-v1-assemble` (CPU): version 1 COMPLETE; output in `results/kaggle/p4_final_v1/v1/` (results.json committed).
-- `lenser-p4-info-sealed-v1-a2` version 4 (CPU): RUNNING since 11:34 IST on 23 Nov (v1-v3 timed out; D-110, D-114); outputs to `results/kaggle/p4_info_sealed_v1_a2/v4/`.
+- `lenser-p4-info-sealed-v1-a2` version 4 (CPU): COMPLETE 16:02 IST on 23 Nov (v1-v3 timed out; D-110, D-114); committed `results/kaggle/p4_info_sealed_v1_a2/v4/info_sealed_v1_a2.json`.
 - `lenser-p4-info-sealed-v1-a1`, `-b`: COMPLETE and committed. `-d` version 1 timed out (12 h); d reruns on the Mac (D-105, D-106).
 - Sealed images: kernel outputs `lenser-p4-ladder-v1-gen-*`, datasets `lenser-ladder-cosmos-z`, `lenser-ladder-genb-z`. Never push new versions of those kernels.
 - Code bundle `srijeetbanerjee/lenser-src`: main at `b159d61` with tag `prereg-v1`.

@@ -193,3 +193,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-23 11:40 IST | Account A | Phase P5 (waiting for a2) | after 6fcdbb0
 - U11 finished (analysis v3) after the audit re-check (D-113); glossary has the P5 terms.
 - a2 version 3 timed out at 28 of 30 blocks; version 4 runs the last two (D-114), expected about 15:40 IST; then the 19 tests.
+
+## 2026-11-23 18:30 IST | Account A | Phase P5 (complete, audited) | after cb947c6
+- a2 finished; the 19 tests, secondary, descriptive and post hoc analyses ran clean; independent audit and re-check: every number reproduces.
+- Reading rules D-115/D-116: P-6 holds only pooled across classes; brightness-only floor far above chance on R0; realistic CDM lenses are all called "no substructure" with near-certain confidence (post hoc). Waiting for Srijeet's approval of P5 before P6.
