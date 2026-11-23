@@ -113,3 +113,12 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Smooth ECE:** calibration error measured with a smooth kernel instead of bins; its kernel width is chosen as the point where the error equals the width (Błasiok and Nakkiran 2023).
 - **Failure-detection AUROC:** the chance that a randomly picked correct answer was given with more confidence than a randomly picked wrong one; 0.5 means confidence says nothing about errors.
 - **Frozen run clone:** a separate checkout used only to run long jobs, so that editing code elsewhere cannot change (or mark as dirty) a run in progress.
+
+## P5 terms (evaluation and real images)
+
+- **Logits** (P5): the three raw scores a classifier gives before they are turned into probabilities (softmax). P5 saves them for every frozen model and sealed image, so every later number is computed from files. *The judges' raw marks before they are converted to a ranking.*
+- **Symmetry lower bound** (P5, U11): rotating or flipping a lens image cannot change its true class, so if a model gives different answers for the 8 rotated/flipped views, at least the minority views must be wrong. The average share of such views is a lower bound on the error rate, measurable without labels. *If a witness tells the same story differently when asked from different angles, some versions must be wrong.*
+- **Abstention at a frozen threshold** (P5): the model answers only when its top probability is above a cut-off fixed on R0 validation images (so that it answers 80% of them); the share below the cut-off on a new set shows whether the model "notices" it is unsure there.
+- **Energy score / Mahalanobis score** (P5, U11): two out-of-distribution scores. Energy uses all three logits (higher = less familiar); Mahalanobis measures how far an image's internal features lie from the training classes' feature clouds. *How strange a face looks to someone who has only met one family.*
+- **Cohen's kappa vs raw agreement** (P5, U11): raw agreement is the share of images where two models give the same class; kappa subtracts the agreement expected from their class shares alone. When both models give almost every image the same class, kappa can be near 0 or undefined (0/0) although agreement is near 100%, so both are reported.
+- **Mutual information (ensemble)** (P5, U11): how much the five seeds of one architecture disagree with each other on an image; 0 for a single model by construction.
