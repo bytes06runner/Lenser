@@ -224,12 +224,14 @@ def mutual_information(member_probs: np.ndarray) -> np.ndarray:
     return -(mean * np.log(mean)).sum(axis=1) + (p * np.log(p)).sum(axis=2).mean(axis=0)
 
 
-def cohen_kappa(a: np.ndarray, b: np.ndarray, n_classes: int = 3) -> float:
-    """Agreement between two sets of predicted classes beyond chance (1 = identical, 0 = chance level)."""
+def cohen_kappa(a: np.ndarray, b: np.ndarray, n_classes: int = 3) -> float | None:
+    """Agreement between two sets of predicted classes beyond chance (1 = identical, 0 = no better than the agreement
+    the two class shares give by chance). None when undefined (0/0: both give one and the same class to every image;
+    D-111). With very unequal class shares kappa can be near 0 although raw agreement is high: report both."""
     a, b = np.asarray(a).astype(int), np.asarray(b).astype(int)
     po = float(np.mean(a == b))
     pe = float(sum(np.mean(a == k) * np.mean(b == k) for k in range(n_classes)))
-    return float("nan") if pe == 1.0 else (po - pe) / (1.0 - pe)
+    return None if pe == 1.0 else (po - pe) / (1.0 - pe)
 
 
 def auroc(score_positive: np.ndarray, score_negative: np.ndarray) -> float:
@@ -253,13 +255,14 @@ def softmax(z: np.ndarray) -> np.ndarray:
 def bootstrap_mean(values: np.ndarray, n_boot: int = 2000, seed: int = 0) -> dict:
     """Mean of per-image values with a lens-level percentile bootstrap 95% interval (A3)."""
     v = np.asarray(values, dtype=np.float64)
+    bad = int((~np.isfinite(v)).sum())
     v = v[np.isfinite(v)]
     if len(v) == 0:
-        return {"mean": None, "lo": None, "hi": None, "n": 0}
+        return {"mean": None, "lo": None, "hi": None, "n": 0, "n_non_finite": bad}
     rng = np.random.default_rng(seed)
     b = np.array([v[rng.integers(0, len(v), len(v))].mean() for _ in range(n_boot)])
     return {"mean": float(v.mean()), "lo": float(np.quantile(b, 0.025)), "hi": float(np.quantile(b, 0.975)),
-            "n": int(len(v))}
+            "n": int(len(v)), "n_non_finite": bad}
 
 
 def unit_summary(member_view_logits: list[np.ndarray], threshold: float, n_boot: int = 2000, seed: int = 0,

@@ -77,6 +77,8 @@ def test_scores_and_agreement():
     same = np.tile(np.array([[0.7, 0.2, 0.1]]), (3, 5, 1))
     assert np.allclose(U.mutual_information(same), 0.0)
     assert U.cohen_kappa([0, 1, 2, 1], [0, 1, 2, 1]) == 1.0 and U.cohen_kappa([0, 0, 1, 1], [0, 1, 0, 1]) == 0.0
+    assert U.cohen_kappa([1, 1, 1], [1, 1, 1]) is None                            # 0/0: undefined (D-111, D-112)
+    assert U.bootstrap_mean(np.array([1.0, np.nan, 3.0]), 50)["n_non_finite"] == 1
 
 
 def test_euclid_reader_places_the_lens_light_model_on_the_full_grid(tmp_path):
@@ -171,23 +173,44 @@ def test_analysis_script_end_to_end_on_synthetic_outputs(tmp_repo, entry, tmp_pa
             # every model gives class 1 to every image: Cohen's kappa is 0/0 and must be stored as None (D-111)
             put(f"H1n/primary/{tag}", ids=np.array([f"N{i}" for i in range(5)]),
                 logits_views=np.tile(np.array([0.0, 9.0, 0.0]), (8, 5, 1)), features=rng.normal(3, 1, (5, 4)))
-            for r in ("R0", "R4a", "R4b", "F7_hst_f160w"):
+            put(f"E1/primary/{tag}", ids=np.array([f"E{i}" for i in range(10)]),
+                logits_views=rng.normal(0, 2, (8, 10, 3)), features=rng.normal(3, 1, (10, 4)))
+            for r in ("R0", "R4a", "R4b", "F7_hst_f160w", "F7_euclid_vis"):
                 put(f"rung/{r}/{tag}", labels=np.repeat(np.arange(3), 5), lens=np.arange(15),
                     logits_views=rng.normal(0, 2, (8, 15, 3)), features=rng.normal(0, 1, (15, 4)))
     prov = provenance.collect(seed=0, config={}, dataset_version="t", entry_point=entry, repo_root=tmp_repo)
-    write_results(tmp_path / "infer.json", results={"files": files}, provenance=prov)
+    write_results(tmp_path / "prepared.json", results={"E1m_ids": ["E1", "E4", "E7"]}, provenance=prov)
+    prepared = {"path": str(tmp_path / "prepared.json"),
+                "sha256": hashlib.sha256((tmp_path / "prepared.json").read_bytes()).hexdigest()}
+    write_results(tmp_path / "infer.json", results={"files": files, "prepared": prepared}, provenance=prov)
+    pfiles = {}                                  # P5-style logits on two sealed rungs (abstention on every rung)
+    for rung in ("R0", "F1_psf_0.2"):
+        for arch in ("resnet18", "resnet18_pt", "vit_tiny"):
+            for s in (0, 1):
+                p = tmp_path / f"p5_{rung}_{arch}_{s}.npz"
+                np.savez(p, logits=rng.normal(0, 2, (15, 3)), labels=np.repeat(np.arange(3), 5), lens=np.arange(15))
+                pfiles[f"{rung}/{arch}__s{s}"] = {"path": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+    write_results(tmp_path / "predict.json", results={"files": pfiles}, provenance=prov)
     out = tmp_path / "analysis.json"
-    an.main([str(REPO_ROOT / "configs/u11_protocol_v1.yaml"), str(tmp_path / "infer.json"), str(out), "--allow-dirty"])
+    an.main([str(REPO_ROOT / "configs/u11_protocol_v1.yaml"), str(tmp_path / "infer.json"), str(out), "--allow-dirty",
+             "--predict", str(tmp_path / "predict.json")])
     r = read_results(out)["results"]
     assert set(r["thresholds"]) == {"resnet18_scratch", "resnet18_pt", "vit_tiny"}
     assert "H1/primary" in r["samples"] and "rung/R0" in r["rungs"]
     assert "true_error_over_views" in r["rungs"]["rung/R0"]["vit_tiny"]["symmetry"]
     assert "H1/primary vs H0/primary|vit_tiny" in r["ood_auroc"] and "H1/primary" in r["context"]
-    assert all(v is None for v in r["kappa"]["H1n/primary"].values())
-    assert "/kappa/H1n/primary/resnet18_pt|resnet18_scratch" in r["undefined"]
-    found = []
-    assert an.undefined_to_none({"a": [1.0, float("nan")], "b": np.float64("inf")}, "", found) == {"a": [1.0, None], "b": None}
-    assert found == ["/a[1]", "/b"]
+    assert all(v["kappa"] is None and v["agreement"] == 1.0 for v in r["kappa"]["H1n/primary"].values())
+    assert ["kappa", "H1n/primary", "resnet18_pt|resnet18_scratch", "kappa"] in r["undefined"]
+    assert len(r["undefined"]) == 3                                               # only the 0/0 kappas
+    # D-112: per member, the E1m sub-sample, abstention on every rung, recorded inputs
+    assert set(r["members"]["H1/primary"]) == {f"{a}__s{s}" for a in ("resnet18", "resnet18_pt", "vit_tiny") for s in (0, 1)}
+    assert r["subsamples"]["E1m/primary"]["n_images"] == 3 and r["samples"]["E1m/primary"]["vit_tiny"]["n_images"] == 3
+    assert "E1m/primary vs rung/F7_euclid_vis|vit_tiny" in r["ood_auroc"]
+    assert set(r["abstention_all_rungs"]) == {"R0", "F1_psf_0.2"}
+    assert r["abstention_all_rungs"]["R0"]["vit_tiny"]["n_members"] == 2
+    assert set(r["inputs"]) == {"infer", "prepared", "predict"}
+    with pytest.raises(SystemExit, match="non-finite value"):
+        an.check_finite({"a": [1.0, float("inf")]})
     with pytest.raises(SystemExit, match="never overwritten"):
         an.main([str(REPO_ROOT / "configs/u11_protocol_v1.yaml"), str(tmp_path / "infer.json"), str(out)])
 
