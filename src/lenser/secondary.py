@@ -60,6 +60,65 @@ def two_sided_change(metric: Callable, probs_ref, probs_shift, labels, n_boot: i
             "seed": int(seed)}
 
 
+def two_sided_change_vs_members(metric: Callable, probs_ensemble, members: list, labels, n_boot: int, seed: int) -> dict:
+    """S5 for fix 2 (§5): metric(ensemble) - mean over members of metric(member), on the same images, paired bootstrap
+    stratified by true class; two-sided p as in `two_sided_change`."""
+    if int(n_boot) < 1:
+        raise ValueError("n_boot must be at least 1 (a p-value needs resamples)")
+    e = np.asarray(probs_ensemble, dtype=np.float64)
+    ms = [np.asarray(m, dtype=np.float64) for m in members]
+    y = np.asarray(labels).astype(int)
+    if not ms or any(m.shape != e.shape for m in ms) or len(y) != len(e):
+        raise ValueError("the ensemble and every member must give probabilities for the same images")
+    groups = C._class_groups(y)
+
+    def stat(i):
+        return metric(e[i], y[i]) - float(np.mean([metric(m[i], y[i]) for m in ms]))
+
+    est = float(stat(np.arange(len(y))))
+    if not np.isfinite(est):
+        raise C.UndefinedStatistic("the change is undefined on the full data")
+    rng = np.random.default_rng(seed)
+    vals = np.empty(n_boot)
+    for k in range(n_boot):
+        vals[k] = stat(np.concatenate([g[rng.integers(0, len(g), len(g))] for g in groups]))
+    fin = vals[np.isfinite(vals)]
+    undef = n_boot - len(fin)
+    if len(fin) == 0:
+        raise C.UndefinedStatistic("the change is undefined in every resample")
+    lower = (1 + np.sum(fin <= 0) + undef) / (n_boot + 1)
+    upper = (1 + np.sum(fin >= 0) + undef) / (n_boot + 1)
+    return {"estimate": est, "lo": float(np.quantile(fin, 0.025)), "hi": float(np.quantile(fin, 0.975)),
+            "p_value": float(min(1.0, 2 * min(lower, upper))), "n_boot": int(n_boot), "n_undefined": int(undef),
+            "seed": int(seed)}
+
+
+def s5_metrics(cfg: dict) -> dict[str, Callable]:
+    """The S5 metrics of configs/p6_s5_v1.yaml: NLL and top-label ECE (15 equal-mass bins, §4)."""
+    e = cfg["metrics"]["ece"]
+    return {"nll": M.nll, "ece": lambda p, y: U.ece(p, y, n_bins=int(e["bins"]), binning=str(e["binning"]))}
+
+
+def s5_family(fix: str, pairs: dict, y: np.ndarray, cfg: dict, alpha: float, labels: dict | None = None) -> list[dict]:
+    """One S5 family (one fix): pairs[(unit, rung)] = (baseline probs, fixed probs) or, for fix 2,
+    ("members", [member probs], ensemble probs). Two-sided, B from the config, Holm within the family."""
+    metrics, B = s5_metrics(cfg), int(cfg["bootstrap_resamples"])
+    rows = []
+    for (u, r), pr in sorted(pairs.items()):
+        for name, fn in metrics.items():
+            seed = C.derive_seed("S5", fix, u, r, name)
+            if isinstance(pr[0], str) and pr[0] == "members":
+                rows.append(_guard(lambda: two_sided_change_vs_members(fn, pr[2], pr[1], y, B, seed),
+                                   fix=fix, unit=u, rung=r, metric=name))
+            else:
+                rows.append(_guard(lambda: two_sided_change(fn, pr[0], pr[1], y, B, seed),
+                                   fix=fix, unit=u, rung=r, metric=name))
+            for lab, rs in (labels or {}).items():
+                if r in rs:
+                    rows[-1]["label"] = lab
+    return _holm_rows(rows, alpha)
+
+
 def accuracy_change(probs_ref, probs_shift, labels) -> dict:
     """S1 accuracy: change of the share of correct answers from the reference rung, exact two-sided McNemar on the
     same images (§6: "Exact McNemar for accuracy")."""
