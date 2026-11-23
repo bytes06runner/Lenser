@@ -1,0 +1,62 @@
+{
+  "provenance": {
+    "config": {
+      "inputs": [
+        "results/kaggle/p4_final_v1/v1/p4_final_models_v1/results.json",
+        "results/p4/ladder_cost_v1.json"
+      ],
+      "name": "p6_gpu_estimate_v1"
+    },
+    "config_sha256": "9a2281eb24578eeb716f1024b23fbeb5437f3ce9469d5d3e16f8314b14ed26cd",
+    "created_utc": "2026-11-23T15:23:29+00:00",
+    "dataset_version": "n/a",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_gpu_estimate.py",
+      "sha256": "e70ae932a91888ef4c17cc8c60537b3c2615f5ce51bca73417a31214ed8d1943",
+      "tracked": true
+    },
+    "git_commit": "cfc4b1c1cb74617f60b2b56a40c4a55233105ec5",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "assumptions": {
+      "dann_compute_factor": 2.0,
+      "every session re-renders its data": true,
+      "render_hours_per_image_kaggle_cpu": 2.928388870658832e-06,
+      "session_limit_hours": 12.0
+    },
+    "fix3_augmentation": {
+      "gpu_hours_with_rendering_per_session": 6.2824439697795444,
+      "render_hours": 0.28991049819522435,
+      "seeds": 5,
+      "seeds_per_session_at_80pct_of_limit": 7,
+      "session_hours": 6.2824439697795444,
+      "sessions": 1,
+      "train_hours_per_seed": 1.198506694316864
+    },
+    "fix4_dann": {
+      "gpu_hours_with_rendering_per_session": 7.480950664096409,
+      "r4a_render_factor": 32.36283424879695,
+      "render_hours": 0.28991049819522435,
+      "seeds": 3,
+      "seeds_per_session_at_80pct_of_limit": 3,
+      "session_hours": 7.480950664096409,
+      "sessions": 1,
+      "target_render_hours_if_rendered_in_session": 3.127441800026064,
+      "train_hours_per_seed": 2.397013388633728
+    },
+    "total_gpu_hours": 13.763394633875954
+  },
+  "schema": "lenser.results/v1"
+}
