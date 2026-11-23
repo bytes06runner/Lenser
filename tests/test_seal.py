@@ -226,3 +226,54 @@ def test_annotated_tags_work(repo):
     git(repo, "tag", "-a", "prereg-v1", "-m", "pre-registration")  # annotated tag
     _freeze(repo)  # lightweight freeze tag
     assert open_sealed_set(d, repo)["prereg_tag"] == "prereg-v1"
+
+
+# ------------------------------------------------------------------ amendment A5: models of fixes 3 and 4
+
+
+def _freeze_fixes(repo, model_bytes=b"fix weights", tag=True):
+    from lenser.hashing import file_sha256 as sha
+
+    (repo / "models" / "fix").mkdir(parents=True, exist_ok=True)
+    m = repo / "models" / "fix" / "dann_resnet18_pt__s0.pt"
+    m.write_bytes(model_bytes)
+    (repo / "models" / "FIXES_MANIFEST.json").write_text(json.dumps({"models": {"models/fix/dann_resnet18_pt__s0.pt": sha(m)}}))
+    commit_all(repo, "freeze fixes")
+    if tag:
+        git(repo, "tag", "fixes-frozen-v1")
+    return m
+
+
+def test_fix_models_open_only_after_their_own_later_tag(repo):
+    from lenser.seal import fix_model_path, open_sealed_set_for_fixes
+
+    d, _ = _ready(repo)
+    with pytest.raises(SealError, match="does not exist"):
+        open_sealed_set_for_fixes(d, repo)
+    m = _freeze_fixes(repo)
+    info = open_sealed_set_for_fixes(d, repo)
+    assert fix_model_path("models/fix/dann_resnet18_pt__s0.pt", info, repo) == repo / "models/fix/dann_resnet18_pt__s0.pt"
+    with pytest.raises(SealError, match="not in the fix manifest"):
+        fix_model_path("models/resnet.pt", info, repo)
+    m.write_bytes(b"retrained after the tag")
+    with pytest.raises(SealError, match="differs"):
+        fix_model_path("models/fix/dann_resnet18_pt__s0.pt", info, repo)
+    with pytest.raises(SealError, match="differs"):
+        open_sealed_set_for_fixes(d, repo)
+
+
+def test_fix_tag_on_the_freeze_commit_is_refused(repo):
+    from lenser.seal import open_sealed_set_for_fixes
+
+    d, _ = _ready(repo)
+    git(repo, "tag", "fixes-frozen-v1", "models-frozen-v1")
+    with pytest.raises(SealError, match="strictly after"):
+        open_sealed_set_for_fixes(d, repo)
+
+
+def test_fix_model_path_needs_the_fix_checks(repo):
+    from lenser.seal import fix_model_path
+
+    d, _ = _ready(repo)
+    with pytest.raises(SealError, match="open_sealed_set_for_fixes"):
+        fix_model_path("models/fix/x.pt", open_sealed_set(d, repo), repo)

@@ -210,3 +210,65 @@ def frozen_model_path(rel: str, opened: dict[str, Any], repo_root: str | os.Path
     if file_sha256(path) != models[rel]:
         raise SealError(f"model file differs from frozen manifest: {rel}")
     return path
+
+
+# ------------------------------------------------------------------ models of fixes 3 and 4 (amendment A5)
+
+DEFAULT_FIXES_TAG = "fixes-frozen-v1"
+FIXES_MANIFEST = "models/FIXES_MANIFEST.json"
+
+
+def require_fix_models(
+    repo_root: str | os.PathLike[str],
+    fixes_tag: str = DEFAULT_FIXES_TAG,
+    frozen_tag: str = DEFAULT_FROZEN_TAG,
+    prereg_tag: str = DEFAULT_PREREG_TAG,
+) -> dict[str, str]:
+    """A5: the models of fixes 3 and 4 may see a sealed set only if (a)-(c) hold for the 15 final models AND
+    `fixes-frozen-v1` sits on a commit strictly after `models-frozen-v1`, is an ancestor of HEAD, and every file in
+    FIXES_MANIFEST.json (read from that tag) is on disk with that hash. Returns the fix manifest {path: sha256}."""
+    root = Path(repo_root)
+    require_frozen_models(root, frozen_tag, prereg_tag)
+    if not tag_exists(fixes_tag, root):
+        raise SealError(f"fix-model tag {fixes_tag!r} does not exist")
+    frozen, fixes = _commit_of(_ref(frozen_tag), root), _commit_of(_ref(fixes_tag), root)
+    if frozen == fixes or not is_ancestor(frozen, fixes, root):
+        raise SealError(f"{fixes_tag!r} must sit on a commit strictly after {frozen_tag!r}")
+    if not is_ancestor(fixes, "HEAD", root):
+        raise SealError(f"{fixes_tag!r} is not an ancestor of HEAD")
+    shown = _git(["show", f"{fixes}:{FIXES_MANIFEST}"], root)
+    if shown.returncode != 0:
+        raise SealError(f"{FIXES_MANIFEST} not found at tag {fixes_tag!r}")
+    try:
+        models = json.loads(shown.stdout)["models"]
+    except (json.JSONDecodeError, KeyError, TypeError):
+        raise SealError(f"{FIXES_MANIFEST} at {fixes_tag!r} is malformed") from None
+    if not isinstance(models, dict) or not models:
+        raise SealError("fix manifest lists no models")
+    for rel, expected in models.items():
+        _check_manifest_path(rel)
+        path = root / rel
+        if not path.is_file() or file_sha256(path) != expected:
+            raise SealError(f"fix model missing or differs from the fix manifest: {rel}")
+    return models
+
+
+def open_sealed_set_for_fixes(set_dir: str | os.PathLike[str], repo_root: str | os.PathLike[str]) -> dict[str, Any]:
+    """open_sealed_set plus the A5 checks of the fix models."""
+    opened = open_sealed_set(set_dir, repo_root)
+    opened["fix_models"] = require_fix_models(repo_root)
+    return opened
+
+
+def fix_model_path(rel: str, opened: dict[str, Any], repo_root: str | os.PathLike[str]) -> Path:
+    """The only way evaluation code should get a fix-3/4 model file: listed in the fix manifest, re-hashed now."""
+    models = opened.get("fix_models")
+    if models is None:
+        raise SealError("open the set with open_sealed_set_for_fixes first")
+    if rel not in models:
+        raise SealError(f"{rel!r} is not in the fix manifest")
+    _check_manifest_path(rel)
+    path = Path(repo_root) / rel
+    if file_sha256(path) != models[rel]:
+        raise SealError(f"model file differs from the fix manifest: {rel}")
+    return path

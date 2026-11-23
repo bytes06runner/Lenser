@@ -26,6 +26,7 @@ data/sealed/**
 !data/sealed/*/SEAL.json
 models/*
 !models/FROZEN_MANIFEST.json
+!models/FIXES_MANIFEST.json
 *.pt
 *.pth
 *.ckpt

@@ -13,7 +13,9 @@ Fixes computed here from the frozen P5 outputs (no new model):
   log T = a + b ln(psf/0.087) + c ln(sigma/0.01), (a, b, c) from the committed fit (scripts/p6_fix5.py fit, on the
   registered val_shift images, never a sealed lens) and (psf, sigma) the rung's own settings, against the uncorrected
   ensemble, on the 17 registered rungs (instrument rungs are outside the form's domain).
-Fixes 3 and 4 need new models and are added once those are frozen (A5).
+- fix3_augmentation, fix4_dann (D-124): the ensemble of the fix's frozen models (fix-3: 5 seeds; fix-4: 3 seeds;
+  predictions from scripts/p6_predict_fixes.py, i.e. only after `fixes-frozen-v1`) against the ensemble of the
+  ORIGINAL frozen resnet18_pt models with the SAME seeds, so that ensemble size is not mistaken for the fix.
 
 Usage: python scripts/p6_s5.py --predict results/p5/predict_v1.json --training <final results.json> \
          --info <the six information results> --fixes fix1_temperature fix2_ensemble --out results/p6/s5_fix1_fix2_v1.json
@@ -30,7 +32,38 @@ import numpy as np
 import yaml
 
 CONFIG = Path("configs/p6_s5_v1.yaml")
-AVAILABLE = ("fix1_temperature", "fix2_ensemble", "fix5_condition_temperature")
+AVAILABLE = ("fix1_temperature", "fix2_ensemble", "fix3_augmentation", "fix4_dann", "fix5_condition_temperature")
+FIX_OF_CHUNK = {"fix3_augmentation": lambda c: not c.startswith("dann_"), "fix4_dann": lambda c: c.startswith("dann_")}
+
+
+def fix_ensembles(record: dict, repo: Path, lens, cfg: dict, log=print) -> dict:
+    """(fix, rung) -> Rows of the mean probabilities of that fix's registered seeds, every file re-hashed against the
+    prediction record and every row's lens id kept for the sealed-order check."""
+    from lenser import evaluate as E
+    from lenser import metrics
+    from lenser.hashing import file_sha256
+
+    members: dict = {}
+    for key, f in record["files"].items():
+        p = repo / f["path"]
+        if file_sha256(p) != f["sha256"]:
+            raise SystemExit(f"{p}: differs from the prediction record")
+        r, cid = key.split("/")
+        fix = f["fix"]
+        if not FIX_OF_CHUNK[fix](cid):
+            raise SystemExit(f"{key}: chunk name does not belong to {fix}")
+        with np.load(p) as z:
+            members.setdefault((fix, r), {})[int(cid.rsplit("__s", 1)[1])] = (metrics.softmax(z["logits"]), z["lens"])
+    out = {}
+    for (fix, r), ms in members.items():
+        seeds = [int(s) for s in cfg["fixes"][fix]["seeds"]]
+        if sorted(ms) != sorted(seeds):
+            raise SystemExit(f"{fix}/{r}: seeds {sorted(ms)} differ from the registered {seeds}")
+        ls = ms[seeds[0]][1]
+        if any(not np.array_equal(m[1], ls) for m in ms.values()):
+            raise SystemExit(f"{fix}/{r}: members disagree on the row order")
+        out[(fix, r)] = E.Rows(np.mean([ms[s][0] for s in seeds], axis=0), ls)
+    return out
 
 
 def _evaluate_module():
@@ -60,7 +93,7 @@ def condition_scaled(probs: dict, fit: dict, ladder: dict, rungs: list[str], for
 
 
 def pairs_for(fix: str, cfg: dict, probs: dict, probs_ts: dict, probs_seeds: dict, rungs: list[str],
-              probs_ct: dict | None = None) -> dict:
+              probs_ct: dict | None = None, probs_fix: dict | None = None) -> dict:
     """(unit, rung) -> what S5 compares for this fix (see lenser.secondary.s5_family)."""
     f = cfg["fixes"][fix]
     rs = rungs if f["rungs"] == "all" else list(f["rungs"])
@@ -69,6 +102,9 @@ def pairs_for(fix: str, cfg: dict, probs: dict, probs_ts: dict, probs_seeds: dic
         for r in rs:
             if fix == "fix1_temperature":
                 out[(u, r)] = (probs[(u, r)], probs_ts[(u, r)])
+            elif fix in ("fix3_augmentation", "fix4_dann"):
+                base = np.mean([probs_seeds[(u, int(s), r)] for s in f["seeds"]], axis=0)   # same seeds (D-124)
+                out[(u, r)] = (base, probs_fix[(fix, r)])
             elif fix == "fix5_condition_temperature":
                 out[(u, r)] = (probs[(u, r)], probs_ct[(u, r)])
             elif fix == "fix2_ensemble":
@@ -78,8 +114,9 @@ def pairs_for(fix: str, cfg: dict, probs: dict, probs_ts: dict, probs_seeds: dic
     return out
 
 
-def run(d: dict, cfg: dict, fixes: list[str], log=print, fix5: dict | None = None) -> dict:
-    """fix5: {"fit": the fit results' units, "ladder": the ladder config, "form": the registered form}."""
+def run(d: dict, cfg: dict, fixes: list[str], log=print, fix5: dict | None = None, fix_probs: dict | None = None) -> dict:
+    """fix5: {"fit": the fit results' units, "ladder": the ladder config, "form": the registered form}.
+    fix_probs: (fix, rung) -> Rows of the fix-3/4 ensembles (fix_ensembles)."""
     from lenser import evaluate as E
     from lenser import secondary as S
 
@@ -99,11 +136,16 @@ def run(d: dict, cfg: dict, fixes: list[str], log=print, fix5: dict | None = Non
             raise SystemExit("fix5_condition_temperature needs --fix5 (the committed fit)")
         rs5 = list(cfg["fixes"]["fix5_condition_temperature"]["rungs"])
         probs_ct = condition_scaled(probs, fix5["fit"], fix5["ladder"], rs5, fix5["form"])
+    probs_fix = None
+    if {"fix3_augmentation", "fix4_dann"} & set(fixes):
+        if fix_probs is None:
+            raise SystemExit("fix3_augmentation / fix4_dann need --fix-predict (scripts/p6_predict_fixes.py)")
+        probs_fix = E._unwrap(fix_probs, lens, "fix_probs")
     for fix in fixes:
         if fix not in AVAILABLE:
             raise SystemExit(f"{fix}: not computed by this script (available: {AVAILABLE})")
         log(f"S5 {fix} ...")
-        fam = S.s5_family(fix, pairs_for(fix, cfg, probs, probs_ts, probs_seeds, list(d["rungs"]), probs_ct), y, cfg,
+        fam = S.s5_family(fix, pairs_for(fix, cfg, probs, probs_ts, probs_seeds, list(d["rungs"]), probs_ct, probs_fix), y, cfg,
                           float(cfg["alpha"]), cfg["fixes"][fix].get("labels"))
         out["families"][fix] = {"rows": fam, "n_tests": len(fam), "n_significant": int(sum(r["significant"] for r in fam)),
                                 "bootstrap_resamples": int(cfg["bootstrap_resamples"]),
@@ -121,6 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--training-dir", default=None)
     ap.add_argument("--info", nargs="+", required=True)
     ap.add_argument("--fixes", nargs="+", required=True)
+    ap.add_argument("--fix-predict", default=None, help="results of scripts/p6_predict_fixes.py (fixes 3 and 4)")
     ap.add_argument("--fix5", default=None, help="results of scripts/p6_fix5.py fit (for fix5_condition_temperature)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--repo", default=".")
@@ -151,9 +194,19 @@ def main(argv: list[str] | None = None) -> int:
         if fr["provenance"].get("git_dirty"):
             raise SystemExit(f"{args.fix5} is marked dirty")
         fix5 = {"fit": fr["results"]["units"], "ladder": ladder, "form": fixes_cfg["condition_temperature"]["form"]}
-    res = {**run(d, cfg, list(args.fixes), fix5=fix5), **{k: v for k, v in d["meta"].items() if k != "temperatures"}}
+    fix_probs = None
+    if args.fix_predict:
+        from lenser.results_io import read_results
+
+        fp = read_results(Path(args.fix_predict))
+        if fp["provenance"].get("git_dirty"):
+            raise SystemExit(f"{args.fix_predict} is marked dirty")
+        fix_probs = fix_ensembles(fp["results"], repo, np.asarray(d["rung_index"]["R0"]["lens"]), cfg)
+    res = {**run(d, cfg, list(args.fixes), fix5=fix5, fix_probs=fix_probs), **{k: v for k, v in d["meta"].items() if k != "temperatures"}}
     if args.fix5:
         res["fix5_fit"] = str(args.fix5)
+    if args.fix_predict:
+        res["fix_predictions"] = str(args.fix_predict)
     if provenance.code_fingerprint(repo) != code_at_start:
         prov["git_dirty"] = True
         print("WARNING: code changed during the run; the result is written but marked dirty")

@@ -68,8 +68,10 @@ def test_script_pairs_and_run_on_a_toy_store():
     out = s5.run(d, cfg, ["fix1_temperature", "fix2_ensemble"], log=lambda *_: None)
     assert out["families"]["fix1_temperature"]["n_tests"] == 3 * 2 * 2
     assert out["families"]["fix2_ensemble"]["n_tests"] == 3 * 2 * 2
-    with pytest.raises(SystemExit, match="not computed"):
+    with pytest.raises(SystemExit, match="need --fix-predict"):
         s5.run(d, cfg, ["fix3_augmentation"], log=lambda *_: None)
+    with pytest.raises(SystemExit, match="not computed"):
+        s5.run(d, cfg, ["fix9"], log=lambda *_: None)
 
 
 def test_fix5_scales_each_rung_at_its_own_conditions():
@@ -107,3 +109,47 @@ def test_fix5_scales_each_rung_at_its_own_conditions():
     assert out["families"]["fix5_condition_temperature"]["n_tests"] == 3 * 3 * 2
     with pytest.raises(SystemExit, match="needs --fix5"):
         s5.run(d, cfg, ["fix5_condition_temperature"], log=lambda *_: None)
+
+
+def test_fix3_fix4_compare_with_the_same_seeds_of_the_original_model(tmp_path):
+    """D-124: fix ensembles from the prediction record (re-hashed), against the original resnet18_pt ensemble of the
+    same seeds; wrong seeds or a changed file are refused."""
+    from lenser import metrics
+    from lenser.hashing import file_sha256
+
+    rng = np.random.default_rng(9)
+    n = 30
+    y = np.repeat(np.arange(3), n // 3)
+    lens = E.lens_ids(n // 3)
+    rungs = ["R0", "F2_noise_x2"]
+    files = {}
+    for r in rungs:
+        for cid in [f"resnet18_pt__s{s}" for s in range(5)] + [f"dann_resnet18_pt__s{s}" for s in range(3)]:
+            p = tmp_path / r / f"{cid}.npz"
+            p.parent.mkdir(exist_ok=True)
+            np.savez(p, logits=rng.normal(0, 2, (n, 3)), labels=y, lens=lens)
+            files[f"{r}/{cid}"] = {"path": str(p), "sha256": file_sha256(p),
+                                   "fix": "fix4_dann" if cid.startswith("dann_") else "fix3_augmentation"}
+    fp = s5.fix_ensembles({"files": files}, tmp_path, lens, S5)
+    with np.load(tmp_path / "R0" / "dann_resnet18_pt__s1.npz") as z:
+        one = metrics.softmax(z["logits"])
+    assert fp[("fix4_dann", "R0")].values.shape == (n, 3)
+    assert not np.allclose(fp[("fix4_dann", "R0")].values, one)
+    R = lambda a: E.Rows(a, lens)                                                   # noqa: E731
+    seeds = {(u, s, r): _probs(rng, n, 1.0) for u in ["resnet18_pt"] for s in range(5) for r in rungs}
+    st = {"probs": {("resnet18_pt", r): R(np.mean([seeds[("resnet18_pt", s, r)] for s in range(5)], axis=0)) for r in rungs},
+          "probs_ts": {}, "probs_seeds": {k: R(v) for k, v in seeds.items()}}
+    d = {"rung_index": {r: {"labels": y, "lens": lens} for r in rungs}, "store": st, "rungs": rungs,
+         "meta": {"temperatures": {}}}
+    cfg = {**S5, "bootstrap_resamples": 19}
+    pairs = s5.pairs_for("fix4_dann", cfg, {}, {}, seeds, rungs, None, {k: v.values for k, v in fp.items()})
+    assert np.allclose(pairs[("resnet18_pt", "R0")][0], np.mean([seeds[("resnet18_pt", s, "R0")] for s in range(3)], axis=0))
+    out = s5.run(d, cfg, ["fix3_augmentation", "fix4_dann"], log=lambda *_: None, fix_probs=fp)
+    assert out["families"]["fix3_augmentation"]["n_tests"] == 2 * 2
+    assert {r["label"] for r in out["families"]["fix3_augmentation"]["rows"] if "label" in r} == {"covered_by_augmentation"}
+    del files["R0/dann_resnet18_pt__s2"]
+    with pytest.raises(SystemExit, match="registered"):
+        s5.fix_ensembles({"files": files}, tmp_path, lens, S5)
+    (tmp_path / "R0" / "resnet18_pt__s0.npz").write_bytes(b"x")
+    with pytest.raises(SystemExit, match="differs"):
+        s5.fix_ensembles({"files": files}, tmp_path, lens, S5)
