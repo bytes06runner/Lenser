@@ -197,3 +197,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-23 18:30 IST | Account A | Phase P5 (complete, audited) | after cb947c6
 - a2 finished; the 19 tests, secondary, descriptive and post hoc analyses ran clean; independent audit and re-check: every number reproduces.
 - Reading rules D-115/D-116: P-6 holds only pooled across classes; brightness-only floor far above chance on R0; realistic CDM lenses are all called "no substructure" with near-certain confidence (post hoc). Waiting for Srijeet's approval of P5 before P6.
+
+## 2026-11-23 22:14 IST | Account A | Phase P6 (in progress) | after dc04ad1
+- P5 approved; amendment A5; fixes 1, 2 and 5 computed (S5 clean). Fix 5 helps on blur/noise and hurts every other shift (D-122).
+- Fix-3/4 GPU code reviewed and launched; GPU quota short (6.5 h left): fix 4 running, fix 3 after the weekly reset (D-123). Freeze and evaluation code for fixes 3-4 ready (D-124).

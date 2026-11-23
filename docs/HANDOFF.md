@@ -1,48 +1,46 @@
 # HANDOFF
-Updated: 2026-11-23 18:30 IST | Account: A | Phase: P5 complete and audited (19 tests, secondary, descriptive, post hoc, U11); waiting for Srijeet's approval to start P6 | Last commit: see `git log -1`
+Updated: 2026-11-23 22:14 IST | Account: A | Phase: P6 in progress (fixes 1, 2, 5 complete; fix 4 training on Kaggle GPU; fix 3 waits for the weekly GPU quota reset) | Last commit: see `git log -1`
 
-## Done this session (21-23 Nov; Srijeet delegated every decision: "take all the decisions by yourself ... don't wait for my decisions")
-- **P4 finished (D-109):** 15 models frozen, tag `models-frozen-v1` on `9b66269`.
-- **P5 complete:** predictions (`results/p5/predict_v1.json`), all six information runs (a2 needed 4 Kaggle sessions, D-110, D-114), the 19 confirmatory tests (`confirmatory_v1.json`), secondary families S1-S4 (`secondary_v1.json`), descriptives (`descriptive_v1.json`), post hoc decompositions (`posthoc_v1.json`, D-115), U11 real images (`results/u11/analysis_v3.json`, D-111 to D-113). All clean and committed.
-- **Audits:** `docs/audits/P5_freeze_predict_U11_audit.md` + recheck; `docs/audits/P5_audit.md` + `P5_recheck.md`. Every number reproduces. Binding reading rules in D-115, corrected by D-116 (P-6 is a pooled, between-class effect; P-4 composition; lensing-blind floor beside every accuracy).
-- **Claims:** C015-C018 in `docs/claims.md` (C016, C018 post hoc; C017 descriptive). Learning note `docs/learning/P5_explained.md`; glossary P5 terms.
-- `make test`: 601 passed, 1 skipped.
+## Done this session (23 Nov; P5 approved by Srijeet: "Approve, start P6"; GPU approved: "Okay, go ahead, use the GPU and keep continuing.")
+- **Amendment A5** (tag `prereg-v1-a5`): S5 uses 10,000 resamples; fix-3/4 models frozen in `models/FIXES_MANIFEST.json` + tag `fixes-frozen-v1` before any sealed evaluation (D-117).
+- **Fixes 1 and 2:** `results/p6/s5_fix1_fix2_v1.json` (clean). Not yet read into claims (P6 audit).
+- **Fix 5:** `results/p6/val_shift_predict_v1.json`, `fix5_fit_v1.json`, `s5_fix5_v1.json` (all clean). Binding reading rules in D-122: it helps on F1/F2 and makes the ensembles worse on F3-F6 (T at R0 conditions is below 1).
+- **Fix data:** DANN target and val_shift rendered on the Mac, every hash matches the record, DANN galaxies disjoint from all sealed galaxies (`results/p6/fix_data_render_v1.json`, D-119, D-121).
+- **Fix-3/4 GPU code:** `lenser.dann`, `prepare_sim` extensions, configs `p6_fix3_aug_v1.yaml` / `p6_fix4_dann_v1.yaml`, jobs and launchers pinned to `8e7a8db` (D-120). Independent code review before launch: `docs/audits/P6_gpu_code_review.md` (no blockers; fixes applied).
+- **Freeze/evaluation code for fixes 3-4 ready** (D-124): `scripts/p6_freeze_fixes.py`, `lenser.seal.require_fix_models / open_sealed_set_for_fixes / fix_model_path`, `scripts/p6_predict_fixes.py`, S5 for fixes 3-4 in `scripts/p6_s5.py` with same-seed baselines.
+- `make test`: 646 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- Nothing running. No Kaggle job running. The Mac is idle (a `caffeinate -t` hold may still be active until about 18:45 IST).
+- **Kaggle `srijeetbanerjee/lenser-p6-fix4-dann-v1-s1`** (GPU) RUNNING since 21:26 IST 23 Nov, from `8e7a8db`. Only about 6.5 h of weekly GPU quota were left at 22:05 (Srijeet's report), against about 7.5 h estimated: seeds 0 and 1 should finish (about 00:15 and 02:45 IST), seed 2 is likely cut off by the quota (D-123).
+- **Fix 3:** its queued Kaggle kernel was deleted on Srijeet's yes (it would have halved the quota for both). Re-push `kaggle/jobs/p6_fix3_aug_v1_s1` after the quota resets.
 
 ## Next 3 steps (concrete commands)
-1. **Srijeet approves P5** (phase gate). Present: the four claims C015-C018 and the reading rules of D-115/D-116.
-2. **P6 plan (pre-registered comparisons first):** temperature scaling fitted on R0 validation only and deep ensembles can be computed from the frozen outputs without GPU; augmentation and one domain-adaptation method need new GPU training: write the comparisons as registered in `docs/preregistration.md` §P6, estimate GPU hours (rule 9), and wait for approval before any run. Everything not registered is labelled post hoc.
-3. **P7 groundwork:** `scripts/make_macros.py` entries for C015-C018 (numbers only from the results files), and the paper's timeline noting that information run a2 finished after the predictions (audit L5).
+1. When fix 4 stops: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p6-fix4-dann-v1-s1 -p data/cache/p6_fix4/v1` and inspect the checkpoints. If seed 2 is missing: zip the output folder into a private dataset (keep the folder), add it to the kernel's `dataset_sources` and push again after the reset. **Keep PINNED_COMMIT 8e7a8db** (the chunk stamp includes the commit, so a new commit would not restore the finished seeds).
+2. After the reset: push `kaggle/jobs/p6_fix3_aug_v1_s1` (also pinned to 8e7a8db; the lenser-src bundle already contains it). Run at most 2 GPU sessions at once.
+3. Then: copy each run's `models/` under `models/p6_fix3/` and `models/p6_fix4/`, run `scripts/p6_freeze_fixes.py --fix3 ... --fix4 ... --write`, commit, tag `fixes-frozen-v1` on a LATER commit and push it, run `scripts/p6_predict_fixes.py`, then `scripts/p6_s5.py --fixes fix3_augmentation fix4_dann --fix-predict ...`. Then the P6 audit, claims, learning note, glossary.
 
 ## Open questions for Srijeet
-1. Tags `prereg-v1` and `-a1` to `-a4` were created under your standing delegation (D-089 quotes it). Tags are never moved; further changes are dated amendments.
-2. Plain-language explanations in `docs/decisions.md` were drafted at your request (D-098), not in your own words; read them before defending the plan.
-3. Carried: D-019, second-mirror check, rotate the Kaggle token pasted in chat earlier; EMAIL-002 got no reply (real-data alternative is U11).
+1. When does the Kaggle GPU quota reset (shown on the Kaggle quota page)?
+2. Plain-language explanations in `docs/decisions.md` were drafted at your request, not in your own words; read them before defending the plan.
+3. Carried: D-019, second-mirror check, rotate the Kaggle token pasted in chat earlier; EMAIL-002 got no reply.
 
 ## Kaggle jobs (name, status, where outputs go)
-- `lenser-p4-final-v1-s1-resnet18`, `-s2-resnet18-pt` (GPU): COMPLETE; outputs in `data/cache/final_v1/` (gitignored).
-- `lenser-p4-final-v1-s3-vit-a` (GPU): COMPLETE; downloaded to `data/cache/final_v1/s3-vit-a/`.
-- `lenser-p4-final-v1-s4-vit-b` (GPU): COMPLETE about 13:20 IST; downloaded to `data/cache/final_v1/s4-vit-b/`.
-- `lenser-p4-final-v1-assemble` (CPU): version 1 COMPLETE; output in `results/kaggle/p4_final_v1/v1/` (results.json committed).
-- `lenser-p4-info-sealed-v1-a2` version 4 (CPU): COMPLETE 16:02 IST on 23 Nov (v1-v3 timed out; D-110, D-114); committed `results/kaggle/p4_info_sealed_v1_a2/v4/info_sealed_v1_a2.json`.
-- `lenser-p4-info-sealed-v1-a1`, `-b`: COMPLETE and committed. `-d` version 1 timed out (12 h); d reruns on the Mac (D-105, D-106).
-- Sealed images: kernel outputs `lenser-p4-ladder-v1-gen-*`, datasets `lenser-ladder-cosmos-z`, `lenser-ladder-genb-z`. Never push new versions of those kernels.
-- Code bundle `srijeetbanerjee/lenser-src`: main at `b159d61` with tag `prereg-v1`.
+- `lenser-p6-fix4-dann-v1-s1` (GPU): RUNNING (see above); attaches `srijeetbanerjee/lenser-src` and `srijeetbanerjee/lenser-p6-dann-target` (the DANN target, file SHA-256 in `results/p6/fix_data_render_v1.json`).
+- `lenser-p6-fix3-aug-v1-s1` (GPU): deleted while queued, never ran; to be pushed again after the reset.
+- Code bundle `srijeetbanerjee/lenser-src`: main at `0104192` with all tags (contains the pinned `8e7a8db`).
+- Earlier jobs (P4/P5): all complete; see git history of this file.
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
-- `docs/audits/QA_2026-11-21_D087_D091.md`: fixed (D-094); L-4 and L-8 recorded; L-6 closed (D-096).
-- `docs/audits/QA_2026-11-21_D092_D096.md`: M-1 to M-6 and L-1 to L-10 fixed or answered (D-097).
-- `docs/audits/P4_D085_check_2026-11-21.md`: all fixed (D-088).
-- `docs/audits/P4_prep_reaudit.md`: L9 carried to the §7 descriptive script; L10 carried.
+- `docs/audits/P6_gpu_code_review.md`: no blockers; S1, S2 and nits fixed (N6 accepted, N7 noted).
+- `docs/audits/P5_audit.md` + `P5_recheck.md`: closed. P6 audit not yet run (end of phase).
 
 ## Risks / things the next session must not forget
 - Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
-- Never move or re-create `prereg-v1` or its amendment tags. `models-frozen-v1` goes on a strictly later commit.
-- Long runs: from the frozen clone (D-093). A run whose code fingerprint changes is written but marked dirty.
-- Kaggle: at most 2 GPU sessions at once; 12-hour limit per session; resume only from zipped datasets. Do a timing smoke run before any long job (D-105 lesson).
-- Mac: at most 4 workers, `caffeinate -s -i`, on power with the lid open.
+- Never move or re-create any tag. Commit `models/FIXES_MANIFEST.json` first, then put `fixes-frozen-v1` on a LATER commit (A5; `require_fix_models` checks it is strictly after `models-frozen-v1`).
+- No sealed set may be shown to a fix-3/4 model before `fixes-frozen-v1` exists (A5).
+- Do not edit code dirs while a Mac run is in progress (its fingerprint check marks it dirty).
+- Kaggle: at most 2 GPU sessions; 12-hour limit; GPU quota is weekly and was nearly used up on 23 Nov.
+- Mac: at most 4 workers, caffeinate, on power with the lid open.
 
 ## Resume commands
 ```
@@ -50,5 +48,5 @@ git pull
 git config user.name bytes06runner && git config user.email cybrobasics@gmail.com
 make setup && uv pip install --python .venv/bin/python -e ".[dev,lit,sim,ml,halo]"
 make test
-pgrep -fl p4_info_sealed_v1_d || (cd ~/Desktop/Lenser_runs && mkdir -p logs && PYTHONPATH=$PWD/src nohup caffeinate -s -i ~/Desktop/Lenser/.venv/bin/python scripts/p3_information.py configs/p4_info_sealed_v1_d.yaml results/p4/info_sealed_v1_d.json --checkpoint-dir ~/Desktop/Lenser/data/cache/info_chunks/info_sealed_v1_d >> logs/info_sealed_v1_d.log 2>&1 &)   # resumable
+uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-fix4-dann-v1-s1
 ```
