@@ -1,0 +1,4611 @@
+{
+  "provenance": {
+    "config": {
+      "analyses": {
+        "abstention": "share of images below the frozen R0-validation threshold (coverage 0.8), beside the same share on every rung",
+        "context": "per-lens outputs for SDSS J0946+1006, described only",
+        "controls": "share of confident (>= frozen threshold) cdm or vortex predictions on H0 and E0 (wrong by construction)",
+        "disagreement": [
+          "ensemble mutual information",
+          "Cohen kappa between the three ensembles' predicted classes"
+        ],
+        "intervals": "lens-level percentile bootstrap, 2000 resamples, 95%",
+        "ood_auroc": [
+          "real vs R0",
+          "real vs F7_hst_f160w (HST)",
+          "real vs F7_euclid_vis (Euclid)",
+          "real vs R4a",
+          "real vs R4b",
+          "lens vs control"
+        ],
+        "ood_scores": [
+          "max_softmax",
+          "energy",
+          "mahalanobis"
+        ],
+        "symmetry": {
+          "also_on": [
+            "R0",
+            "F4_cosmos",
+            "F7_hst_f160w",
+            "F7_euclid_vis",
+            "R4a",
+            "R4b"
+          ],
+          "bound": "mean over images of (1 - share of views agreeing with the modal predicted class); a lower bound on errors",
+          "confident_inconsistency": "share of images whose views do not all agree although every view's confidence >= the frozen threshold",
+          "views": "dihedral_8"
+        }
+      },
+      "claims": {
+        "allowed": "descriptive, label-free statements about confidence, abstention, OOD scores, disagreement, the symmetry lower bound and controls",
+        "not_allowed": "accuracy, calibration or ECE on real images; any detection or non-detection of dark matter in a real lens; validation"
+      },
+      "exclusions": [
+        "the band's image is missing",
+        "any non-finite pixel, or zero weight (HST WHT) / non-positive RMS (Euclid), within 3 arcsec of the cutout centre",
+        {
+          "Euclid only": "the lens-light model file is missing (E1 primary variant)"
+        }
+      ],
+      "name": "u11_protocol_v1",
+      "preprocessing": {
+        "centre": "catalogue position (HST: SDSS position, the cutout centre; Euclid: the cutout centre)",
+        "euclid_pixels": 76,
+        "field_arcsec": 7.5,
+        "hst_pixels": 188,
+        "lens_light": {
+          "euclid": "subtract the published lens-light model (result/lens_light.fits of each lens in lens.zip)",
+          "hst": "least-squares fit of one elliptical Sersic profile plus a constant to the SCI image, weights WHT, convolved with a Gaussian PSF of FWHM 0.1 arcsec, with the annulus 0.5-1.5 x the SLACS SIE Einstein radius masked (controls and lenses without a radius: the median radius of the H1 sample); the fitted light is subtracted",
+          "primary": "subtracted",
+          "variant": "unsubtracted"
+        },
+        "normalise": {
+          "primary": "lenser.data.minmax",
+          "variant": "clip to the 0.1 and 99.9 percentiles, then minmax"
+        },
+        "resample": "lenser.sim.resample.resample_to_grid to 150 x 150 pixels of 0.05 arcsec (as the F7 rungs)"
+      },
+      "samples": {
+        "E0": {
+          "band": "VIS",
+          "role": "negative control",
+          "what": "one off-lens patch per E1 lens (the top-left 76 x 76 VIS pixels of its cutout)"
+        },
+        "E1": {
+          "band": "VIS",
+          "role": "secondary",
+          "source": "results/u11/fetch_euclid_q1_v1.json",
+          "what": "Euclid Q1 grade A lenses of the discovery_engine subset that are in lens.zip"
+        },
+        "E1m": {
+          "role": "sub-analysis (Einstein radius near the training value)",
+          "what": "E1 lenses whose Einstein radius in modeling_lens_mass.csv lies in [1.0, 1.6] arcsec"
+        },
+        "H0": {
+          "band": "ACS/WFC F814W",
+          "member_suffix": "_acs_wfc_f814w.fits",
+          "not lenses)": null,
+          "role": "negative control",
+          "source": "results/u11/fetch_hst_slacs_v1.json",
+          "status": "X",
+          "what": "SLACS grade X targets (imaged"
+        },
+        "H1": {
+          "band": "ACS/WFC F814W",
+          "member_suffix": "_acs_wfc_f814w.fits",
+          "role": "primary",
+          "source": "results/u11/fetch_hst_slacs_v1.json",
+          "status": "A",
+          "what": "SLACS grade A lenses"
+        },
+        "H1n": {
+          "band": "WFC3/IR F160W (0.04 arcsec HAP product, not the coarse one)",
+          "member_suffix": "_wfc3_ir_f160w.fits",
+          "role": "secondary (band of the F7_hst_f160w rung)",
+          "source": "results/u11/fetch_hst_slacs_v1.json",
+          "status": "A",
+          "what": "SLACS grade A lenses"
+        }
+      }
+    },
+    "config_sha256": "bb3a774a9bc1f0369059f3f1592d6b3199008c40afbe41c3d5ef388ca0a62bbf",
+    "created_utc": "2026-11-23T00:03:40+00:00",
+    "dataset_version": "U11 real images (A3)",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/u11_analyse.py",
+      "sha256": "901421de001daa9eae8c7ce2f551e1b253bd41068541e82ee3a559664de5a66e",
+      "tracked": true
+    },
+    "git_commit": "dd13758edb1769ea0fe12e2fe68137d962905660",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "context": {
+      "H1/clip": {
+        "resnet18_pt": {
+          "probs_unrotated": [
+            3.0497406889392176e-45,
+            1.0,
+            6.441813686432265e-60
+          ]
+        },
+        "resnet18_scratch": {
+          "probs_unrotated": [
+            5.638746409263048e-18,
+            1.0,
+            7.718824918617754e-24
+          ]
+        },
+        "vit_tiny": {
+          "probs_unrotated": [
+            1.4318607834833997e-05,
+            0.999963786875341,
+            2.189451682419506e-05
+          ]
+        }
+      },
+      "H1/primary": {
+        "resnet18_pt": {
+          "probs_unrotated": [
+            2.245519068854259e-87,
+            1.0,
+            3.617458906133572e-136
+          ]
+        },
+        "resnet18_scratch": {
+          "probs_unrotated": [
+            1.6964365314672687e-23,
+            1.0,
+            8.50501119439295e-30
+          ]
+        },
+        "vit_tiny": {
+          "probs_unrotated": [
+            5.272782686034917e-05,
+            0.9998699127785169,
+            7.735939462272542e-05
+          ]
+        }
+      },
+      "H1/raw": {
+        "resnet18_pt": {
+          "probs_unrotated": [
+            9.160086140443341e-13,
+            0.9999999999990841,
+            1.1655881714586505e-19
+          ]
+        },
+        "resnet18_scratch": {
+          "probs_unrotated": [
+            1.4226981883055944e-07,
+            0.9999997157932882,
+            1.4193689311539748e-07
+          ]
+        },
+        "vit_tiny": {
+          "probs_unrotated": [
+            1.0048531830487722e-05,
+            0.9999802674644569,
+            9.684003712654195e-06
+          ]
+        }
+      },
+      "H1n/clip": {
+        "resnet18_pt": {
+          "probs_unrotated": [
+            6.4299682083228115e-84,
+            1.0,
+            4.814975907468811e-129
+          ]
+        },
+        "resnet18_scratch": {
+          "probs_unrotated": [
+            2.55942955345661e-20,
+            1.0,
+            5.551984045367178e-26
+          ]
+        },
+        "vit_tiny": {
+          "probs_unrotated": [
+            2.3242095982584526e-05,
+            0.9999484691887831,
+            2.8288715234362616e-05
+          ]
+        }
+      },
+      "H1n/primary": {
+        "resnet18_pt": {
+          "probs_unrotated": [
+            1.6146499509310458e-109,
+            1.0,
+            1.2205588459454899e-175
+          ]
+        },
+        "resnet18_scratch": {
+          "probs_unrotated": [
+            5.227073689703318e-28,
+            1.0,
+            2.6495944321464077e-35
+          ]
+        },
+        "vit_tiny": {
+          "probs_unrotated": [
+            0.00011136355926749219,
+            0.9998317356455126,
+            5.690079521977774e-05
+          ]
+        }
+      },
+      "H1n/raw": {
+        "resnet18_pt": {
+          "probs_unrotated": [
+            1.814888555062138e-13,
+            0.9999999999998185,
+            2.7571636582227512e-17
+          ]
+        },
+        "resnet18_scratch": {
+          "probs_unrotated": [
+            3.002326630622713e-08,
+            0.9999991218622906,
+            8.481144430580472e-07
+          ]
+        },
+        "vit_tiny": {
+          "probs_unrotated": [
+            1.7986104063579084e-05,
+            0.9999710085708381,
+            1.1005325098261671e-05
+          ]
+        }
+      }
+    },
+    "kappa": {
+      "E0/clip": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "E0/primary": {
+        "resnet18_pt|resnet18_scratch": 0.0,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "E0/raw": {
+        "resnet18_pt|resnet18_scratch": 0.0,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "E1/clip": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": null
+      },
+      "E1/primary": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": null
+      },
+      "E1/raw": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "H0/clip": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": null
+      },
+      "H0/primary": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": null
+      },
+      "H0/raw": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "H1/clip": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": null
+      },
+      "H1/primary": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": null
+      },
+      "H1/raw": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "H1n/clip": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": null
+      },
+      "H1n/primary": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": null,
+        "resnet18_scratch|vit_tiny": null
+      },
+      "H1n/raw": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "rung/F4_cosmos": {
+        "resnet18_pt|resnet18_scratch": 0.4961770881554812,
+        "resnet18_pt|vit_tiny": 0.5291715996745634,
+        "resnet18_scratch|vit_tiny": 0.46300380033426997
+      },
+      "rung/F7_euclid_vis": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "rung/F7_hst_f160w": {
+        "resnet18_pt|resnet18_scratch": null,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.0
+      },
+      "rung/R0": {
+        "resnet18_pt|resnet18_scratch": 0.9563934415736126,
+        "resnet18_pt|vit_tiny": 0.9651971935016841,
+        "resnet18_scratch|vit_tiny": 0.9463879051113934
+      },
+      "rung/R4a": {
+        "resnet18_pt|resnet18_scratch": 0.0,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.09404878436814465
+      },
+      "rung/R4b": {
+        "resnet18_pt|resnet18_scratch": 0.0,
+        "resnet18_pt|vit_tiny": 0.0,
+        "resnet18_scratch|vit_tiny": 0.09650509052245135
+      }
+    },
+    "ood": {
+      "E0/clip": {
+        "resnet18_pt": {
+          "energy": -26.24980735756447,
+          "mahalanobis": 144224.75618141974,
+          "max_softmax": -0.9981034222503505
+        },
+        "resnet18_scratch": {
+          "energy": -41.08714365459092,
+          "mahalanobis": 286826.32830755395,
+          "max_softmax": -0.9958329995580968
+        },
+        "vit_tiny": {
+          "energy": -6.517639124418341,
+          "mahalanobis": 1420.9941320981227,
+          "max_softmax": -0.9871707597138575
+        }
+      },
+      "E0/primary": {
+        "resnet18_pt": {
+          "energy": -58.49068379534964,
+          "mahalanobis": 704417.694082036,
+          "max_softmax": -0.996532654142556
+        },
+        "resnet18_scratch": {
+          "energy": -39.405007578333304,
+          "mahalanobis": 324136.4856932666,
+          "max_softmax": -0.9876012795422423
+        },
+        "vit_tiny": {
+          "energy": -6.33077552104391,
+          "mahalanobis": 1768.6765056705453,
+          "max_softmax": -0.986012335792102
+        }
+      },
+      "E0/raw": {
+        "resnet18_pt": {
+          "energy": -58.49068379534964,
+          "mahalanobis": 704417.694082036,
+          "max_softmax": -0.996532654142556
+        },
+        "resnet18_scratch": {
+          "energy": -39.405007578333304,
+          "mahalanobis": 324136.4856932666,
+          "max_softmax": -0.9876012795422423
+        },
+        "vit_tiny": {
+          "energy": -6.33077552104391,
+          "mahalanobis": 1768.6765056705453,
+          "max_softmax": -0.986012335792102
+        }
+      },
+      "E1/clip": {
+        "resnet18_pt": {
+          "energy": -43.07955673198015,
+          "mahalanobis": 333193.5737307921,
+          "max_softmax": -0.9995754771248538
+        },
+        "resnet18_scratch": {
+          "energy": -32.16985052563613,
+          "mahalanobis": 135910.81947019976,
+          "max_softmax": -0.9985748679754423
+        },
+        "vit_tiny": {
+          "energy": -6.710005743351656,
+          "mahalanobis": 1107.2999524201387,
+          "max_softmax": -0.998195817979174
+        }
+      },
+      "E1/primary": {
+        "resnet18_pt": {
+          "energy": -87.6090274781938,
+          "mahalanobis": 1467070.1712151102,
+          "max_softmax": -0.9978495986748321
+        },
+        "resnet18_scratch": {
+          "energy": -34.88798524982638,
+          "mahalanobis": 235451.23116842628,
+          "max_softmax": -0.9874529992238322
+        },
+        "vit_tiny": {
+          "energy": -6.355628160562399,
+          "mahalanobis": 1719.9759723502664,
+          "max_softmax": -0.9959852318083852
+        }
+      },
+      "E1/raw": {
+        "resnet18_pt": {
+          "energy": -18.403831190777094,
+          "mahalanobis": 70303.47138509384,
+          "max_softmax": -0.9951969471635337
+        },
+        "resnet18_scratch": {
+          "energy": -9.733511050183736,
+          "mahalanobis": 16736.9510675796,
+          "max_softmax": -0.9855711957554235
+        },
+        "vit_tiny": {
+          "energy": -5.859265684132499,
+          "mahalanobis": 1928.648790686926,
+          "max_softmax": -0.92676671638777
+        }
+      },
+      "H0/clip": {
+        "resnet18_pt": {
+          "energy": -67.85767335659119,
+          "mahalanobis": 899700.7314650044,
+          "max_softmax": -1.0
+        },
+        "resnet18_scratch": {
+          "energy": -43.27684978392066,
+          "mahalanobis": 225912.34641860067,
+          "max_softmax": -0.9999999999999982
+        },
+        "vit_tiny": {
+          "energy": -6.813054652246568,
+          "mahalanobis": 1073.346055247998,
+          "max_softmax": -0.9999681808743386
+        }
+      },
+      "H0/primary": {
+        "resnet18_pt": {
+          "energy": -86.49228609883689,
+          "mahalanobis": 1691486.7386994704,
+          "max_softmax": -0.9981300765063548
+        },
+        "resnet18_scratch": {
+          "energy": -30.780505893840655,
+          "mahalanobis": 215956.26495199438,
+          "max_softmax": -0.9920711124680287
+        },
+        "vit_tiny": {
+          "energy": -6.776134224706979,
+          "mahalanobis": 1233.5017531398662,
+          "max_softmax": -0.9999607711748889
+        }
+      },
+      "H0/raw": {
+        "resnet18_pt": {
+          "energy": -11.363563602783962,
+          "mahalanobis": 93010.7188585397,
+          "max_softmax": -0.9813305624757818
+        },
+        "resnet18_scratch": {
+          "energy": -7.175092414428681,
+          "mahalanobis": 2265.2304690045253,
+          "max_softmax": -0.9676810891090225
+        },
+        "vit_tiny": {
+          "energy": -6.516053670162202,
+          "mahalanobis": 1539.4418288807215,
+          "max_softmax": -0.9635781716898806
+        }
+      },
+      "H1/clip": {
+        "resnet18_pt": {
+          "energy": -105.95468506404333,
+          "mahalanobis": 2075762.5900659016,
+          "max_softmax": -0.99999999999999
+        },
+        "resnet18_scratch": {
+          "energy": -44.48177376453119,
+          "mahalanobis": 312798.9453132236,
+          "max_softmax": -0.9999999034870907
+        },
+        "vit_tiny": {
+          "energy": -6.525397669236682,
+          "mahalanobis": 1583.0809181269367,
+          "max_softmax": -0.9999507019992415
+        }
+      },
+      "H1/primary": {
+        "resnet18_pt": {
+          "energy": -134.18808044815378,
+          "mahalanobis": 3547693.923208089,
+          "max_softmax": -0.9990989286101183
+        },
+        "resnet18_scratch": {
+          "energy": -41.22582625040303,
+          "mahalanobis": 439583.95004006405,
+          "max_softmax": -0.9852060992960304
+        },
+        "vit_tiny": {
+          "energy": -6.356376685697143,
+          "mahalanobis": 1954.9425390227993,
+          "max_softmax": -0.9999167379259611
+        }
+      },
+      "H1/raw": {
+        "resnet18_pt": {
+          "energy": -12.007376761781488,
+          "mahalanobis": 83042.49537523561,
+          "max_softmax": -0.9882247370917879
+        },
+        "resnet18_scratch": {
+          "energy": -6.566927320825169,
+          "mahalanobis": 2827.9192297422487,
+          "max_softmax": -0.9872856322012288
+        },
+        "vit_tiny": {
+          "energy": -6.038886196515914,
+          "mahalanobis": 1977.126629691327,
+          "max_softmax": -0.9399720132291963
+        }
+      },
+      "H1n/clip": {
+        "resnet18_pt": {
+          "energy": -178.7465695832905,
+          "mahalanobis": 4713356.913881999,
+          "max_softmax": -1.0
+        },
+        "resnet18_scratch": {
+          "energy": -51.25794135645816,
+          "mahalanobis": 521921.8875975397,
+          "max_softmax": -0.9999999999999978
+        },
+        "vit_tiny": {
+          "energy": -5.964572424899166,
+          "mahalanobis": 2562.633828232493,
+          "max_softmax": -0.9998959237651913
+        }
+      },
+      "H1n/primary": {
+        "resnet18_pt": {
+          "energy": -219.73556237471732,
+          "mahalanobis": 7450382.649210843,
+          "max_softmax": -1.0
+        },
+        "resnet18_scratch": {
+          "energy": -61.83873204683003,
+          "mahalanobis": 940613.9363486018,
+          "max_softmax": -1.0
+        },
+        "vit_tiny": {
+          "energy": -5.749614442487055,
+          "mahalanobis": 3052.289787890325,
+          "max_softmax": -0.9998341155590508
+        }
+      },
+      "H1n/raw": {
+        "resnet18_pt": {
+          "energy": -14.35067581956126,
+          "mahalanobis": 66037.341944044,
+          "max_softmax": -0.9999109223257042
+        },
+        "resnet18_scratch": {
+          "energy": -6.189938622302485,
+          "mahalanobis": 3166.764901739407,
+          "max_softmax": -0.9986737091795831
+        },
+        "vit_tiny": {
+          "energy": -5.666230509631454,
+          "mahalanobis": 2685.0282027500134,
+          "max_softmax": -0.9520509672149259
+        }
+      },
+      "rung/F4_cosmos": {
+        "resnet18_pt": {
+          "energy": -10.83595704955484,
+          "mahalanobis": 14605.840880920281,
+          "max_softmax": -0.967086751812264
+        },
+        "resnet18_scratch": {
+          "energy": -10.146845468699643,
+          "mahalanobis": 3348.2839416696684,
+          "max_softmax": -0.9676329039194514
+        },
+        "vit_tiny": {
+          "energy": -6.558983724003606,
+          "mahalanobis": 500.40759584486966,
+          "max_softmax": -0.9512049367848876
+        }
+      },
+      "rung/F7_euclid_vis": {
+        "resnet18_pt": {
+          "energy": -22.559097291423466,
+          "mahalanobis": 43722.6956210321,
+          "max_softmax": -0.9999999998617324
+        },
+        "resnet18_scratch": {
+          "energy": -14.242472941768208,
+          "mahalanobis": 9608.103704608171,
+          "max_softmax": -0.9999999857957803
+        },
+        "vit_tiny": {
+          "energy": -6.247642872390569,
+          "mahalanobis": 2165.087842486649,
+          "max_softmax": -0.9500435067342511
+        }
+      },
+      "rung/F7_hst_f160w": {
+        "resnet18_pt": {
+          "energy": -20.327020843661018,
+          "mahalanobis": 49703.791034302776,
+          "max_softmax": -0.9999999950383747
+        },
+        "resnet18_scratch": {
+          "energy": -9.292823183528132,
+          "mahalanobis": 3351.833239300392,
+          "max_softmax": -0.9999928680002725
+        },
+        "vit_tiny": {
+          "energy": -5.613710130231661,
+          "mahalanobis": 2408.905683593694,
+          "max_softmax": -0.9313853963245252
+        }
+      },
+      "rung/R0": {
+        "resnet18_pt": {
+          "energy": -8.202289813482498,
+          "mahalanobis": 553.156774970421,
+          "max_softmax": -0.9857075283230302
+        },
+        "resnet18_scratch": {
+          "energy": -5.624017663564104,
+          "mahalanobis": 196.3559922377416,
+          "max_softmax": -0.9592949797554033
+        },
+        "vit_tiny": {
+          "energy": -7.3037672536503955,
+          "mahalanobis": 195.63917975948857,
+          "max_softmax": -0.9716125962360522
+        }
+      },
+      "rung/R4a": {
+        "resnet18_pt": {
+          "energy": -30.552726613021445,
+          "mahalanobis": 83226.60637190829,
+          "max_softmax": -0.999869965249699
+        },
+        "resnet18_scratch": {
+          "energy": -19.278853348543525,
+          "mahalanobis": 34553.11339349483,
+          "max_softmax": -0.9783526866787307
+        },
+        "vit_tiny": {
+          "energy": -6.160419003313128,
+          "mahalanobis": 1548.850324896524,
+          "max_softmax": -0.9644125380726011
+        }
+      },
+      "rung/R4b": {
+        "resnet18_pt": {
+          "energy": -30.272357762535893,
+          "mahalanobis": 82733.22103622899,
+          "max_softmax": -0.9998578123308217
+        },
+        "resnet18_scratch": {
+          "energy": -18.890388310196855,
+          "mahalanobis": 34058.836885760036,
+          "max_softmax": -0.9748413360996415
+        },
+        "vit_tiny": {
+          "energy": -6.06877560324581,
+          "mahalanobis": 1633.7503547561123,
+          "max_softmax": -0.9581219948406183
+        }
+      }
+    },
+    "ood_auroc": {
+      "E0/clip vs rung/F7_euclid_vis|resnet18_pt": {
+        "energy": 0.4717720207253886,
+        "mahalanobis": 0.9109658031088083,
+        "max_softmax": 0.7918234887737479
+      },
+      "E0/clip vs rung/F7_euclid_vis|resnet18_scratch": {
+        "energy": 0.10730086355785838,
+        "mahalanobis": 0.9096117443868739,
+        "max_softmax": 0.1253658031088083
+      },
+      "E0/clip vs rung/F7_euclid_vis|vit_tiny": {
+        "energy": 0.23887875647668394,
+        "mahalanobis": 0.13595440414507773,
+        "max_softmax": 0.17447875647668393
+      },
+      "E0/clip vs rung/R0|resnet18_pt": {
+        "energy": 0.05139136442141624,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.2994117443868739
+      },
+      "E0/clip vs rung/R0|resnet18_scratch": {
+        "energy": 0.05132780656303972,
+        "mahalanobis": 0.9999993091537133,
+        "max_softmax": 0.05831986183074266
+      },
+      "E0/clip vs rung/R0|vit_tiny": {
+        "energy": 0.5556165803108808,
+        "mahalanobis": 0.9970770293609672,
+        "max_softmax": 0.27827841105354056
+      },
+      "E0/clip vs rung/R4a|resnet18_pt": {
+        "energy": 0.5681430051813472,
+        "mahalanobis": 0.7260697754749568,
+        "max_softmax": 0.7987492227979275
+      },
+      "E0/clip vs rung/R4a|resnet18_scratch": {
+        "energy": 0.15732711571675304,
+        "mahalanobis": 0.8809291882556132,
+        "max_softmax": 0.2169153713298791
+      },
+      "E0/clip vs rung/R4a|vit_tiny": {
+        "energy": 0.5234072538860104,
+        "mahalanobis": 0.557292573402418,
+        "max_softmax": 0.2920538860103627
+      },
+      "E0/clip vs rung/R4b|resnet18_pt": {
+        "energy": 0.5651316062176166,
+        "mahalanobis": 0.7243433506044905,
+        "max_softmax": 0.7954238341968912
+      },
+      "E0/clip vs rung/R4b|resnet18_scratch": {
+        "energy": 0.15372504317789293,
+        "mahalanobis": 0.8819295336787565,
+        "max_softmax": 0.20750915371329878
+      },
+      "E0/clip vs rung/R4b|vit_tiny": {
+        "energy": 0.4948048359240069,
+        "mahalanobis": 0.534460103626943,
+        "max_softmax": 0.2697402417962003
+      },
+      "E0/primary vs rung/F7_euclid_vis|resnet18_pt": {
+        "energy": 0.14019343696027634,
+        "mahalanobis": 0.9354500863557859,
+        "max_softmax": 0.4889671848013817
+      },
+      "E0/primary vs rung/F7_euclid_vis|resnet18_scratch": {
+        "energy": 0.12190328151986184,
+        "mahalanobis": 0.9016435233160621,
+        "max_softmax": 0.23180552677029362
+      },
+      "E0/primary vs rung/F7_euclid_vis|vit_tiny": {
+        "energy": 0.3472773747841105,
+        "mahalanobis": 0.2271993091537133,
+        "max_softmax": 0.20242348877374783
+      },
+      "E0/primary vs rung/R0|resnet18_pt": {
+        "energy": 0.06356545768566493,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.1347979274611399
+      },
+      "E0/primary vs rung/R0|resnet18_scratch": {
+        "energy": 0.0693740932642487,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.11824801381692573
+      },
+      "E0/primary vs rung/R0|vit_tiny": {
+        "energy": 0.5850210708117444,
+        "mahalanobis": 0.998425561312608,
+        "max_softmax": 0.30356753022452504
+      },
+      "E0/primary vs rung/R4a|resnet18_pt": {
+        "energy": 0.2220041450777202,
+        "mahalanobis": 0.8950307426597582,
+        "max_softmax": 0.5486345423143351
+      },
+      "E0/primary vs rung/R4a|resnet18_scratch": {
+        "energy": 0.1801727115716753,
+        "mahalanobis": 0.8812746113989637,
+        "max_softmax": 0.3025533678756477
+      },
+      "E0/primary vs rung/R4a|vit_tiny": {
+        "energy": 0.5846791018998273,
+        "mahalanobis": 0.613278756476684,
+        "max_softmax": 0.34335405872193436
+      },
+      "E0/primary vs rung/R4b|resnet18_pt": {
+        "energy": 0.21912573402417962,
+        "mahalanobis": 0.8950791018998273,
+        "max_softmax": 0.5455879101899828
+      },
+      "E0/primary vs rung/R4b|resnet18_scratch": {
+        "energy": 0.17643868739205526,
+        "mahalanobis": 0.8819378238341969,
+        "max_softmax": 0.2915644214162349
+      },
+      "E0/primary vs rung/R4b|vit_tiny": {
+        "energy": 0.5564200345423144,
+        "mahalanobis": 0.5898113989637306,
+        "max_softmax": 0.31855474956822105
+      },
+      "E0/raw vs rung/F7_euclid_vis|resnet18_pt": {
+        "energy": 0.14019343696027634,
+        "mahalanobis": 0.9354500863557859,
+        "max_softmax": 0.4889671848013817
+      },
+      "E0/raw vs rung/F7_euclid_vis|resnet18_scratch": {
+        "energy": 0.12190328151986184,
+        "mahalanobis": 0.9016435233160621,
+        "max_softmax": 0.23180552677029362
+      },
+      "E0/raw vs rung/F7_euclid_vis|vit_tiny": {
+        "energy": 0.3472773747841105,
+        "mahalanobis": 0.2271993091537133,
+        "max_softmax": 0.20242348877374783
+      },
+      "E0/raw vs rung/R0|resnet18_pt": {
+        "energy": 0.06356545768566493,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.1347979274611399
+      },
+      "E0/raw vs rung/R0|resnet18_scratch": {
+        "energy": 0.0693740932642487,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.11824801381692573
+      },
+      "E0/raw vs rung/R0|vit_tiny": {
+        "energy": 0.5850210708117444,
+        "mahalanobis": 0.998425561312608,
+        "max_softmax": 0.30356753022452504
+      },
+      "E0/raw vs rung/R4a|resnet18_pt": {
+        "energy": 0.2220041450777202,
+        "mahalanobis": 0.8950307426597582,
+        "max_softmax": 0.5486345423143351
+      },
+      "E0/raw vs rung/R4a|resnet18_scratch": {
+        "energy": 0.1801727115716753,
+        "mahalanobis": 0.8812746113989637,
+        "max_softmax": 0.3025533678756477
+      },
+      "E0/raw vs rung/R4a|vit_tiny": {
+        "energy": 0.5846791018998273,
+        "mahalanobis": 0.613278756476684,
+        "max_softmax": 0.34335405872193436
+      },
+      "E0/raw vs rung/R4b|resnet18_pt": {
+        "energy": 0.21912573402417962,
+        "mahalanobis": 0.8950791018998273,
+        "max_softmax": 0.5455879101899828
+      },
+      "E0/raw vs rung/R4b|resnet18_scratch": {
+        "energy": 0.17643868739205526,
+        "mahalanobis": 0.8819378238341969,
+        "max_softmax": 0.2915644214162349
+      },
+      "E0/raw vs rung/R4b|vit_tiny": {
+        "energy": 0.5564200345423144,
+        "mahalanobis": 0.5898113989637306,
+        "max_softmax": 0.31855474956822105
+      },
+      "E1/clip vs E0/clip|resnet18_pt": {
+        "energy": 0.2426830976053774,
+        "mahalanobis": 0.6488446996219017,
+        "max_softmax": 0.18057695000700183
+      },
+      "E1/clip vs E0/clip|resnet18_scratch": {
+        "energy": 0.6937683797787425,
+        "mahalanobis": 0.30233860803808993,
+        "max_softmax": 0.5462120151239322
+      },
+      "E1/clip vs E0/clip|vit_tiny": {
+        "energy": 0.3376277832236381,
+        "mahalanobis": 0.337711805069318,
+        "max_softmax": 0.28508612239182185
+      },
+      "E1/clip vs rung/F7_euclid_vis|resnet18_pt": {
+        "energy": 0.12702846846846846,
+        "mahalanobis": 0.8978032432432432,
+        "max_softmax": 0.37435279279279277
+      },
+      "E1/clip vs rung/F7_euclid_vis|resnet18_scratch": {
+        "energy": 0.06530378378378378,
+        "mahalanobis": 0.9445736936936937,
+        "max_softmax": 0.10371495495495496
+      },
+      "E1/clip vs rung/F7_euclid_vis|vit_tiny": {
+        "energy": 0.1783899099099099,
+        "mahalanobis": 0.09013045045045046,
+        "max_softmax": 0.08487495495495495
+      },
+      "E1/clip vs rung/R0|resnet18_pt": {
+        "energy": 0.008942702702702702,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.04456324324324324
+      },
+      "E1/clip vs rung/R0|resnet18_scratch": {
+        "energy": 0.01263927927927928,
+        "mahalanobis": 0.9999992792792792,
+        "max_softmax": 0.02289873873873874
+      },
+      "E1/clip vs rung/R0|vit_tiny": {
+        "energy": 0.5359351351351351,
+        "mahalanobis": 0.995987027027027,
+        "max_softmax": 0.2188252252252252
+      },
+      "E1/clip vs rung/R4a|resnet18_pt": {
+        "energy": 0.3029030630630631,
+        "mahalanobis": 0.8018789189189189,
+        "max_softmax": 0.47203531531531534
+      },
+      "E1/clip vs rung/R4a|resnet18_scratch": {
+        "energy": 0.18380684684684684,
+        "mahalanobis": 0.854585945945946,
+        "max_softmax": 0.22356936936936936
+      },
+      "E1/clip vs rung/R4a|vit_tiny": {
+        "energy": 0.43003315315315316,
+        "mahalanobis": 0.46769873873873874,
+        "max_softmax": 0.1483992792792793
+      },
+      "E1/clip vs rung/R4b|resnet18_pt": {
+        "energy": 0.2984634234234234,
+        "mahalanobis": 0.8025311711711711,
+        "max_softmax": 0.4686688288288288
+      },
+      "E1/clip vs rung/R4b|resnet18_scratch": {
+        "energy": 0.17678414414414415,
+        "mahalanobis": 0.8563812612612612,
+        "max_softmax": 0.21177693693693694
+      },
+      "E1/clip vs rung/R4b|vit_tiny": {
+        "energy": 0.4036879279279279,
+        "mahalanobis": 0.44687063063063065,
+        "max_softmax": 0.1334781981981982
+      },
+      "E1/primary vs E0/primary|resnet18_pt": {
+        "energy": 0.3435093124212295,
+        "mahalanobis": 0.6079260607758017,
+        "max_softmax": 0.2940204453157821
+      },
+      "E1/primary vs E0/primary|resnet18_scratch": {
+        "energy": 0.5998879708724268,
+        "mahalanobis": 0.4257106847780423,
+        "max_softmax": 0.5285534238902114
+      },
+      "E1/primary vs E0/primary|vit_tiny": {
+        "energy": 0.5673155020305279,
+        "mahalanobis": 0.5160901834476964,
+        "max_softmax": 0.5218316762358213
+      },
+      "E1/primary vs rung/F7_euclid_vis|resnet18_pt": {
+        "energy": 0.10199567567567568,
+        "mahalanobis": 0.9090976576576577,
+        "max_softmax": 0.13700288288288287
+      },
+      "E1/primary vs rung/F7_euclid_vis|resnet18_scratch": {
+        "energy": 0.08953081081081081,
+        "mahalanobis": 0.9524194594594595,
+        "max_softmax": 0.22851963963963964
+      },
+      "E1/primary vs rung/F7_euclid_vis|vit_tiny": {
+        "energy": 0.4036554954954955,
+        "mahalanobis": 0.3057081081081081,
+        "max_softmax": 0.1948727927927928
+      },
+      "E1/primary vs rung/R0|resnet18_pt": {
+        "energy": 0.0208,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.034035675675675676
+      },
+      "E1/primary vs rung/R0|resnet18_scratch": {
+        "energy": 0.024514594594594593,
+        "mahalanobis": 0.9999985585585586,
+        "max_softmax": 0.08904144144144144
+      },
+      "E1/primary vs rung/R0|vit_tiny": {
+        "energy": 0.5911214414414414,
+        "mahalanobis": 0.9987452252252252,
+        "max_softmax": 0.2851142342342342
+      },
+      "E1/primary vs rung/R4a|resnet18_pt": {
+        "energy": 0.14720792792792792,
+        "mahalanobis": 0.8799243243243243,
+        "max_softmax": 0.3087992792792793
+      },
+      "E1/primary vs rung/R4a|resnet18_scratch": {
+        "energy": 0.17271279279279278,
+        "mahalanobis": 0.8996727927927928,
+        "max_softmax": 0.30955603603603604
+      },
+      "E1/primary vs rung/R4a|vit_tiny": {
+        "energy": 0.5801052252252252,
+        "mahalanobis": 0.6032807207207207,
+        "max_softmax": 0.33516756756756755
+      },
+      "E1/primary vs rung/R4b|resnet18_pt": {
+        "energy": 0.14537081081081082,
+        "mahalanobis": 0.880054054054054,
+        "max_softmax": 0.3061945945945946
+      },
+      "E1/primary vs rung/R4b|resnet18_scratch": {
+        "energy": 0.16719351351351353,
+        "mahalanobis": 0.9007279279279279,
+        "max_softmax": 0.2969581981981982
+      },
+      "E1/primary vs rung/R4b|vit_tiny": {
+        "energy": 0.5515971171171171,
+        "mahalanobis": 0.5790818018018018,
+        "max_softmax": 0.30919495495495497
+      },
+      "E1/raw vs E0/raw|resnet18_pt": {
+        "energy": 0.8637165663072399,
+        "mahalanobis": 0.0792045931942305,
+        "max_softmax": 0.695014703822994
+      },
+      "E1/raw vs E0/raw|resnet18_scratch": {
+        "energy": 0.9007982075339588,
+        "mahalanobis": 0.06265228959529477,
+        "max_softmax": 0.8411707043831396
+      },
+      "E1/raw vs E0/raw|vit_tiny": {
+        "energy": 0.4162442234981095,
+        "mahalanobis": 0.46713345469822154,
+        "max_softmax": 0.47357512953367875
+      },
+      "E1/raw vs rung/F7_euclid_vis|resnet18_pt": {
+        "energy": 0.764965045045045,
+        "mahalanobis": 0.5136756756756756,
+        "max_softmax": 0.7911643243243244
+      },
+      "E1/raw vs rung/F7_euclid_vis|resnet18_scratch": {
+        "energy": 0.7791985585585586,
+        "mahalanobis": 0.29117333333333334,
+        "max_softmax": 0.8689664864864864
+      },
+      "E1/raw vs rung/F7_euclid_vis|vit_tiny": {
+        "energy": 0.3997499099099099,
+        "mahalanobis": 0.38505801801801803,
+        "max_softmax": 0.35576864864864866
+      },
+      "E1/raw vs rung/R0|resnet18_pt": {
+        "energy": 0.16031495495495496,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.30317045045045043
+      },
+      "E1/raw vs rung/R0|resnet18_scratch": {
+        "energy": 0.34073441441441443,
+        "mahalanobis": 0.9999863063063064,
+        "max_softmax": 0.3374745945945946
+      },
+      "E1/raw vs rung/R0|vit_tiny": {
+        "energy": 0.6558796396396397,
+        "mahalanobis": 0.9953145945945946,
+        "max_softmax": 0.44722666666666666
+      },
+      "E1/raw vs rung/R4a|resnet18_pt": {
+        "energy": 0.7841138738738739,
+        "mahalanobis": 0.3586263063063063,
+        "max_softmax": 0.7667636036036036
+      },
+      "E1/raw vs rung/R4a|resnet18_scratch": {
+        "energy": 0.7992915315315315,
+        "mahalanobis": 0.31200936936936935,
+        "max_softmax": 0.7699264864864865
+      },
+      "E1/raw vs rung/R4a|vit_tiny": {
+        "energy": 0.47755243243243245,
+        "mahalanobis": 0.584412972972973,
+        "max_softmax": 0.39996612612612614
+      },
+      "E1/raw vs rung/R4b|resnet18_pt": {
+        "energy": 0.7823012612612613,
+        "mahalanobis": 0.35497225225225226,
+        "max_softmax": 0.763905945945946
+      },
+      "E1/raw vs rung/R4b|resnet18_scratch": {
+        "energy": 0.7901506306306306,
+        "mahalanobis": 0.31296216216216216,
+        "max_softmax": 0.7477070270270271
+      },
+      "E1/raw vs rung/R4b|vit_tiny": {
+        "energy": 0.4619055855855856,
+        "mahalanobis": 0.5669246846846847,
+        "max_softmax": 0.38631567567567565
+      },
+      "H0/clip vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 0.9977788617886179,
+        "max_softmax": 6.666666666666667e-05
+      },
+      "H0/clip vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.0
+      },
+      "H0/clip vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.24720650406504066,
+        "mahalanobis": 0.13908617886178862,
+        "max_softmax": 0.17228617886178862
+      },
+      "H0/clip vs rung/R0|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 6.666666666666667e-05
+      },
+      "H0/clip vs rung/R0|resnet18_scratch": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.0
+      },
+      "H0/clip vs rung/R0|vit_tiny": {
+        "energy": 0.5347024390243903,
+        "mahalanobis": 0.979990243902439,
+        "max_softmax": 0.22304065040650406
+      },
+      "H0/clip vs rung/R4a|resnet18_pt": {
+        "energy": 0.14000975609756097,
+        "mahalanobis": 0.9009008130081301,
+        "max_softmax": 0.217
+      },
+      "H0/clip vs rung/R4a|resnet18_scratch": {
+        "energy": 0.04233821138211382,
+        "mahalanobis": 0.9510276422764228,
+        "max_softmax": 0.13181951219512195
+      },
+      "H0/clip vs rung/R4a|vit_tiny": {
+        "energy": 0.3054406504065041,
+        "mahalanobis": 0.38150243902439024,
+        "max_softmax": 0.14988943089430895
+      },
+      "H0/clip vs rung/R4b|resnet18_pt": {
+        "energy": 0.1357788617886179,
+        "mahalanobis": 0.902380487804878,
+        "max_softmax": 0.21453333333333333
+      },
+      "H0/clip vs rung/R4b|resnet18_scratch": {
+        "energy": 0.040022764227642275,
+        "mahalanobis": 0.9524162601626016,
+        "max_softmax": 0.12352845528455285
+      },
+      "H0/clip vs rung/R4b|vit_tiny": {
+        "energy": 0.28649756097560974,
+        "mahalanobis": 0.3644813008130081,
+        "max_softmax": 0.13635121951219512
+      },
+      "H0/primary vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.14384715447154472,
+        "mahalanobis": 0.8292422764227643,
+        "max_softmax": 0.14741463414634146
+      },
+      "H0/primary vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 0.06703414634146342,
+        "mahalanobis": 0.9712682926829268,
+        "max_softmax": 0.23803252032520325
+      },
+      "H0/primary vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.23881951219512196,
+        "mahalanobis": 0.19288455284552847,
+        "max_softmax": 0.16449430894308942
+      },
+      "H0/primary vs rung/R0|resnet18_pt": {
+        "energy": 0.023027642276422764,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.07410569105691057
+      },
+      "H0/primary vs rung/R0|resnet18_scratch": {
+        "energy": 0.023684552845528454,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.14407479674796747
+      },
+      "H0/primary vs rung/R0|vit_tiny": {
+        "energy": 0.5451577235772358,
+        "mahalanobis": 0.9756065040650407,
+        "max_softmax": 0.2320390243902439
+      },
+      "H0/primary vs rung/R4a|resnet18_pt": {
+        "energy": 0.22172682926829268,
+        "mahalanobis": 0.7852130081300813,
+        "max_softmax": 0.34060650406504067
+      },
+      "H0/primary vs rung/R4a|resnet18_scratch": {
+        "energy": 0.2595609756097561,
+        "mahalanobis": 0.809460162601626,
+        "max_softmax": 0.4342536585365854
+      },
+      "H0/primary vs rung/R4a|vit_tiny": {
+        "energy": 0.3175479674796748,
+        "mahalanobis": 0.40600975609756096,
+        "max_softmax": 0.1840162601626016
+      },
+      "H0/primary vs rung/R4b|resnet18_pt": {
+        "energy": 0.21940162601626018,
+        "mahalanobis": 0.785330081300813,
+        "max_softmax": 0.3378536585365854
+      },
+      "H0/primary vs rung/R4b|resnet18_scratch": {
+        "energy": 0.2515317073170732,
+        "mahalanobis": 0.8106959349593496,
+        "max_softmax": 0.4168439024390244
+      },
+      "H0/primary vs rung/R4b|vit_tiny": {
+        "energy": 0.2994308943089431,
+        "mahalanobis": 0.38980162601626017,
+        "max_softmax": 0.16877073170731707
+      },
+      "H0/raw vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.9118569105691057,
+        "mahalanobis": 0.7406146341463414,
+        "max_softmax": 0.9529284552845528
+      },
+      "H0/raw vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 0.7004292682926829,
+        "mahalanobis": 0.20499837398373985,
+        "max_softmax": 0.8268227642276422
+      },
+      "H0/raw vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.27621463414634145,
+        "mahalanobis": 0.2771252032520325,
+        "max_softmax": 0.2352617886178862
+      },
+      "H0/raw vs rung/R0|resnet18_pt": {
+        "energy": 0.3281528455284553,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.6070113821138211
+      },
+      "H0/raw vs rung/R0|resnet18_scratch": {
+        "energy": 0.37112845528455285,
+        "mahalanobis": 0.9999707317073171,
+        "max_softmax": 0.4847252032520325
+      },
+      "H0/raw vs rung/R0|vit_tiny": {
+        "energy": 0.581580487804878,
+        "mahalanobis": 0.9819317073170731,
+        "max_softmax": 0.3319837398373984
+      },
+      "H0/raw vs rung/R4a|resnet18_pt": {
+        "energy": 0.9329853658536585,
+        "mahalanobis": 0.6373365853658537,
+        "max_softmax": 0.9330959349593496
+      },
+      "H0/raw vs rung/R4a|resnet18_scratch": {
+        "energy": 0.8975772357723577,
+        "mahalanobis": 0.12135609756097561,
+        "max_softmax": 0.8403674796747967
+      },
+      "H0/raw vs rung/R4a|vit_tiny": {
+        "energy": 0.2685138211382114,
+        "mahalanobis": 0.47270243902439024,
+        "max_softmax": 0.24815934959349595
+      },
+      "H0/raw vs rung/R4b|resnet18_pt": {
+        "energy": 0.9324260162601626,
+        "mahalanobis": 0.6357918699186992,
+        "max_softmax": 0.9316292682926829
+      },
+      "H0/raw vs rung/R4b|resnet18_scratch": {
+        "energy": 0.8891739837398374,
+        "mahalanobis": 0.1216,
+        "max_softmax": 0.8202211382113821
+      },
+      "H0/raw vs rung/R4b|vit_tiny": {
+        "energy": 0.25947642276422767,
+        "mahalanobis": 0.45707317073170733,
+        "max_softmax": 0.23861138211382113
+      },
+      "H1/clip vs H0/clip|resnet18_pt": {
+        "energy": 0.30766550522648084,
+        "mahalanobis": 0.6836236933797909,
+        "max_softmax": 0.5071428571428571
+      },
+      "H1/clip vs H0/clip|resnet18_scratch": {
+        "energy": 0.43101045296167245,
+        "mahalanobis": 0.6327526132404181,
+        "max_softmax": 0.4980836236933798
+      },
+      "H1/clip vs H0/clip|vit_tiny": {
+        "energy": 0.6818815331010453,
+        "mahalanobis": 0.6682926829268293,
+        "max_softmax": 0.6773519163763067
+      },
+      "H1/clip vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.00018857142857142857,
+        "mahalanobis": 0.9857142857142858,
+        "max_softmax": 0.007393333333333333
+      },
+      "H1/clip vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 1.5238095238095238e-05,
+        "mahalanobis": 0.9999961904761905,
+        "max_softmax": 0.017047619047619048
+      },
+      "H1/clip vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.2830933333333333,
+        "mahalanobis": 0.2369047619047619,
+        "max_softmax": 0.19834285714285715
+      },
+      "H1/clip vs rung/R0|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.00011142857142857143
+      },
+      "H1/clip vs rung/R0|resnet18_scratch": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.0032723809523809524
+      },
+      "H1/clip vs rung/R0|vit_tiny": {
+        "energy": 0.5750266666666667,
+        "mahalanobis": 0.9888380952380952,
+        "max_softmax": 0.2653676190476191
+      },
+      "H1/clip vs rung/R4a|resnet18_pt": {
+        "energy": 0.0748952380952381,
+        "mahalanobis": 0.941512380952381,
+        "max_softmax": 0.2229057142857143
+      },
+      "H1/clip vs rung/R4a|resnet18_scratch": {
+        "energy": 0.05362666666666667,
+        "mahalanobis": 0.9586228571428571,
+        "max_softmax": 0.15239238095238095
+      },
+      "H1/clip vs rung/R4a|vit_tiny": {
+        "energy": 0.4753428571428571,
+        "mahalanobis": 0.5324723809523809,
+        "max_softmax": 0.2779142857142857
+      },
+      "H1/clip vs rung/R4b|resnet18_pt": {
+        "energy": 0.07261142857142858,
+        "mahalanobis": 0.9425009523809523,
+        "max_softmax": 0.2204742857142857
+      },
+      "H1/clip vs rung/R4b|resnet18_scratch": {
+        "energy": 0.0511047619047619,
+        "mahalanobis": 0.9596552380952381,
+        "max_softmax": 0.14369619047619048
+      },
+      "H1/clip vs rung/R4b|vit_tiny": {
+        "energy": 0.45029142857142856,
+        "mahalanobis": 0.5105085714285714,
+        "max_softmax": 0.25601904761904765
+      },
+      "H1/primary vs H0/primary|resnet18_pt": {
+        "energy": 0.32857142857142857,
+        "mahalanobis": 0.6682926829268293,
+        "max_softmax": 0.4682926829268293
+      },
+      "H1/primary vs H0/primary|resnet18_scratch": {
+        "energy": 0.3344947735191638,
+        "mahalanobis": 0.6724738675958188,
+        "max_softmax": 0.40958188153310104
+      },
+      "H1/primary vs H0/primary|vit_tiny": {
+        "energy": 0.6850174216027874,
+        "mahalanobis": 0.681184668989547,
+        "max_softmax": 0.7010452961672474
+      },
+      "H1/primary vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.04197523809523809,
+        "mahalanobis": 0.8717485714285714,
+        "max_softmax": 0.09346666666666667
+      },
+      "H1/primary vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 0.02497904761904762,
+        "mahalanobis": 0.9908857142857143,
+        "max_softmax": 0.2201942857142857
+      },
+      "H1/primary vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.2967238095238095,
+        "mahalanobis": 0.3816761904761905,
+        "max_softmax": 0.20719428571428572
+      },
+      "H1/primary vs rung/R0|resnet18_pt": {
+        "energy": 0.011645714285714285,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.028136190476190478
+      },
+      "H1/primary vs rung/R0|resnet18_scratch": {
+        "energy": 0.012281904761904761,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.11595619047619048
+      },
+      "H1/primary vs rung/R0|vit_tiny": {
+        "energy": 0.6103733333333333,
+        "mahalanobis": 0.9878342857142857,
+        "max_softmax": 0.3076209523809524
+      },
+      "H1/primary vs rung/R4a|resnet18_pt": {
+        "energy": 0.11181904761904762,
+        "mahalanobis": 0.8616133333333333,
+        "max_softmax": 0.2920304761904762
+      },
+      "H1/primary vs rung/R4a|resnet18_scratch": {
+        "energy": 0.1576742857142857,
+        "mahalanobis": 0.8943733333333334,
+        "max_softmax": 0.3520247619047619
+      },
+      "H1/primary vs rung/R4a|vit_tiny": {
+        "energy": 0.5160304761904762,
+        "mahalanobis": 0.5895161904761905,
+        "max_softmax": 0.3628495238095238
+      },
+      "H1/primary vs rung/R4b|resnet18_pt": {
+        "energy": 0.1106,
+        "mahalanobis": 0.8612971428571429,
+        "max_softmax": 0.2894857142857143
+      },
+      "H1/primary vs rung/R4b|resnet18_scratch": {
+        "energy": 0.1530752380952381,
+        "mahalanobis": 0.8952742857142857,
+        "max_softmax": 0.33916857142857143
+      },
+      "H1/primary vs rung/R4b|vit_tiny": {
+        "energy": 0.4921028571428571,
+        "mahalanobis": 0.5685561904761904,
+        "max_softmax": 0.3375485714285714
+      },
+      "H1/raw vs H0/raw|resnet18_pt": {
+        "energy": 0.443205574912892,
+        "mahalanobis": 0.44006968641114985,
+        "max_softmax": 0.42473867595818815
+      },
+      "H1/raw vs H0/raw|resnet18_scratch": {
+        "energy": 0.5498257839721254,
+        "mahalanobis": 0.5846689895470383,
+        "max_softmax": 0.44390243902439025
+      },
+      "H1/raw vs H0/raw|vit_tiny": {
+        "energy": 0.6229965156794425,
+        "mahalanobis": 0.6174216027874564,
+        "max_softmax": 0.6198606271777003
+      },
+      "H1/raw vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.9020571428571429,
+        "mahalanobis": 0.7445314285714286,
+        "max_softmax": 0.9239133333333334
+      },
+      "H1/raw vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 0.7644095238095238,
+        "mahalanobis": 0.3064742857142857,
+        "max_softmax": 0.8482990476190476
+      },
+      "H1/raw vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.3903504761904762,
+        "mahalanobis": 0.38740380952380954,
+        "max_softmax": 0.34377142857142856
+      },
+      "H1/raw vs rung/R0|resnet18_pt": {
+        "energy": 0.27461714285714284,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.5409952380952381
+      },
+      "H1/raw vs rung/R0|resnet18_scratch": {
+        "energy": 0.4163638095238095,
+        "mahalanobis": 0.9999771428571429,
+        "max_softmax": 0.42742857142857144
+      },
+      "H1/raw vs rung/R0|vit_tiny": {
+        "energy": 0.641535238095238,
+        "mahalanobis": 0.9946914285714286,
+        "max_softmax": 0.4459142857142857
+      },
+      "H1/raw vs rung/R4a|resnet18_pt": {
+        "energy": 0.925952380952381,
+        "mahalanobis": 0.6013961904761905,
+        "max_softmax": 0.9043780952380952
+      },
+      "H1/raw vs rung/R4a|resnet18_scratch": {
+        "energy": 0.9145771428571429,
+        "mahalanobis": 0.14511809523809524,
+        "max_softmax": 0.837792380952381
+      },
+      "H1/raw vs rung/R4a|vit_tiny": {
+        "energy": 0.44605333333333336,
+        "mahalanobis": 0.5925504761904762,
+        "max_softmax": 0.4179466666666667
+      },
+      "H1/raw vs rung/R4b|resnet18_pt": {
+        "energy": 0.9250133333333334,
+        "mahalanobis": 0.5970266666666667,
+        "max_softmax": 0.9028295238095239
+      },
+      "H1/raw vs rung/R4b|resnet18_scratch": {
+        "energy": 0.9059961904761905,
+        "mahalanobis": 0.1453847619047619,
+        "max_softmax": 0.8159847619047619
+      },
+      "H1/raw vs rung/R4b|vit_tiny": {
+        "energy": 0.43147619047619046,
+        "mahalanobis": 0.5741123809523809,
+        "max_softmax": 0.4025885714285714
+      },
+      "H1n/clip vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 6.666666666666667e-05
+      },
+      "H1n/clip vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.0
+      },
+      "H1n/clip vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.35013333333333335,
+        "mahalanobis": 0.47569122807017544,
+        "max_softmax": 0.2448280701754386
+      },
+      "H1n/clip vs rung/R0|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 6.666666666666667e-05
+      },
+      "H1n/clip vs rung/R0|resnet18_scratch": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.0
+      },
+      "H1n/clip vs rung/R0|vit_tiny": {
+        "energy": 0.6683789473684211,
+        "mahalanobis": 0.9999929824561403,
+        "max_softmax": 0.36529122807017544
+      },
+      "H1n/clip vs rung/R4a|resnet18_pt": {
+        "energy": 0.0005543859649122807,
+        "mahalanobis": 0.999901754385965,
+        "max_softmax": 0.217
+      },
+      "H1n/clip vs rung/R4a|resnet18_scratch": {
+        "energy": 0.019817543859649123,
+        "mahalanobis": 0.994238596491228,
+        "max_softmax": 0.11048771929824562
+      },
+      "H1n/clip vs rung/R4a|vit_tiny": {
+        "energy": 0.7207789473684211,
+        "mahalanobis": 0.762378947368421,
+        "max_softmax": 0.5287087719298246
+      },
+      "H1n/clip vs rung/R4b|resnet18_pt": {
+        "energy": 0.0005403508771929824,
+        "mahalanobis": 0.9999087719298245,
+        "max_softmax": 0.21453333333333333
+      },
+      "H1n/clip vs rung/R4b|resnet18_scratch": {
+        "energy": 0.019003508771929824,
+        "mahalanobis": 0.9944771929824562,
+        "max_softmax": 0.1036561403508772
+      },
+      "H1n/clip vs rung/R4b|vit_tiny": {
+        "energy": 0.6901824561403509,
+        "mahalanobis": 0.7341543859649122,
+        "max_softmax": 0.4920701754385965
+      },
+      "H1n/primary vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 6.666666666666667e-05
+      },
+      "H1n/primary vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.0
+      },
+      "H1n/primary vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.37846315789473683,
+        "mahalanobis": 0.7164701754385965,
+        "max_softmax": 0.2591017543859649
+      },
+      "H1n/primary vs rung/R0|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 6.666666666666667e-05
+      },
+      "H1n/primary vs rung/R0|resnet18_scratch": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.0
+      },
+      "H1n/primary vs rung/R0|vit_tiny": {
+        "energy": 0.7143087719298246,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.42503859649122805
+      },
+      "H1n/primary vs rung/R4a|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.217
+      },
+      "H1n/primary vs rung/R4a|resnet18_scratch": {
+        "energy": 0.004807017543859649,
+        "mahalanobis": 0.9997052631578948,
+        "max_softmax": 0.10006666666666666
+      },
+      "H1n/primary vs rung/R4a|vit_tiny": {
+        "energy": 0.7584771929824562,
+        "mahalanobis": 0.8313333333333334,
+        "max_softmax": 0.6121192982456141
+      },
+      "H1n/primary vs rung/R4b|resnet18_pt": {
+        "energy": 0.0,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.21453333333333333
+      },
+      "H1n/primary vs rung/R4b|resnet18_scratch": {
+        "energy": 0.004624561403508772,
+        "mahalanobis": 0.9997263157894737,
+        "max_softmax": 0.09413333333333333
+      },
+      "H1n/primary vs rung/R4b|vit_tiny": {
+        "energy": 0.7288070175438597,
+        "mahalanobis": 0.8071578947368421,
+        "max_softmax": 0.5744561403508772
+      },
+      "H1n/raw vs rung/F7_hst_f160w|resnet18_pt": {
+        "energy": 0.8987649122807018,
+        "mahalanobis": 0.8780140350877192,
+        "max_softmax": 0.9014
+      },
+      "H1n/raw vs rung/F7_hst_f160w|resnet18_scratch": {
+        "energy": 0.8529894736842105,
+        "mahalanobis": 0.3802736842105263,
+        "max_softmax": 0.9021754385964912
+      },
+      "H1n/raw vs rung/F7_hst_f160w|vit_tiny": {
+        "energy": 0.47618947368421055,
+        "mahalanobis": 0.5826245614035088,
+        "max_softmax": 0.3973473684210526
+      },
+      "H1n/raw vs rung/R0|resnet18_pt": {
+        "energy": 0.08490526315789473,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.17061052631578946
+      },
+      "H1n/raw vs rung/R0|resnet18_scratch": {
+        "energy": 0.4108982456140351,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.3139368421052632
+      },
+      "H1n/raw vs rung/R0|vit_tiny": {
+        "energy": 0.6962035087719298,
+        "mahalanobis": 1.0,
+        "max_softmax": 0.5225263157894737
+      },
+      "H1n/raw vs rung/R4a|resnet18_pt": {
+        "energy": 0.9050736842105264,
+        "mahalanobis": 0.5861964912280702,
+        "max_softmax": 0.8385263157894737
+      },
+      "H1n/raw vs rung/R4a|resnet18_scratch": {
+        "energy": 0.9336421052631579,
+        "mahalanobis": 0.16997894736842106,
+        "max_softmax": 0.8302105263157895
+      },
+      "H1n/raw vs rung/R4a|vit_tiny": {
+        "energy": 0.6794877192982456,
+        "mahalanobis": 0.7809263157894737,
+        "max_softmax": 0.5882385964912281
+      },
+      "H1n/raw vs rung/R4b|resnet18_pt": {
+        "energy": 0.9031157894736842,
+        "mahalanobis": 0.5760421052631579,
+        "max_softmax": 0.8350631578947368
+      },
+      "H1n/raw vs rung/R4b|resnet18_scratch": {
+        "energy": 0.9251228070175439,
+        "mahalanobis": 0.1712,
+        "max_softmax": 0.8071789473684211
+      },
+      "H1n/raw vs rung/R4b|vit_tiny": {
+        "energy": 0.6544982456140351,
+        "mahalanobis": 0.756659649122807,
+        "max_softmax": 0.561740350877193
+      }
+    },
+    "rungs": {
+      "rung/F4_cosmos": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.2640033333333333,
+            "lo": 0.24466666666666667,
+            "mean": 0.2544,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.7497333333333334,
+            "lo": 0.7305333333333334,
+            "mean": 0.7401333333333333,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.013117083333333331,
+            "lo": 0.010282916666666668,
+            "mean": 0.01165,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.02862756714319849,
+            "lo": 0.025287738365051687,
+            "mean": 0.026937718163229832,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0388,
+            0.9345333333333333,
+            0.02666666666666667
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.01165,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.044533333333333334,
+            "true_error_over_views": 0.60595
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.16346666666666668,
+            "lo": 0.1468,
+            "mean": 0.15533333333333332,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.8466666666666667,
+            "lo": 0.83053,
+            "mean": 0.8386666666666667,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.011016666666666666,
+            "lo": 0.008433333333333333,
+            "mean": 0.0097,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.031156085957862078,
+            "lo": 0.027109247729523583,
+            "mean": 0.0291173393021699,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0336,
+            0.9457333333333333,
+            0.020666666666666667
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0097,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.034666666666666665,
+            "true_error_over_views": 0.61785
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.24867,
+            "lo": 0.2288,
+            "mean": 0.23853333333333335,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.7561366666666667,
+            "lo": 0.7368,
+            "mean": 0.7468,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.024000416666666666,
+            "lo": 0.02021625,
+            "mean": 0.02215,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.05217362502052352,
+            "lo": 0.04676663214558616,
+            "mean": 0.049389914490157304,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.056266666666666666,
+            0.892,
+            0.05173333333333333
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.02215,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.08146666666666667,
+            "true_error_over_views": 0.5768166666666666
+          }
+        }
+      },
+      "rung/F7_euclid_vis": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 4.004622199413077e-10,
+            "lo": 7.616298240977037e-11,
+            "mean": 2.2172067975980406e-10,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0,
+            "true_error_over_views": 0.6666666666666666
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 2.3013978703800268e-08,
+            "lo": 2.0944858193372206e-08,
+            "mean": 2.193589240696767e-08,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0,
+            "true_error_over_views": 0.6666666666666666
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.22653333333333334,
+            "lo": 0.20813333333333334,
+            "mean": 0.2172,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.7918666666666667,
+            "lo": 0.7734666666666666,
+            "mean": 0.7828,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.011683333333333334,
+            "lo": 0.0091,
+            "mean": 0.01035,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.07414106341021663,
+            "lo": 0.06707037086686105,
+            "mean": 0.07062702947856346,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.029733333333333334,
+            0.9702666666666667,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.01035,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.03426666666666667,
+            "true_error_over_views": 0.64095
+          }
+        }
+      },
+      "rung/F7_hst_f160w": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 1.3811468402816678e-08,
+            "lo": 3.4469824759795105e-09,
+            "mean": 7.91415622909023e-09,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0,
+            "true_error_over_views": 0.6666666666666666
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 6.307343170647411e-06,
+            "lo": 5.681541672330552e-06,
+            "mean": 5.978927614877057e-06,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0,
+            "true_error_over_views": 0.6666666666666666
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.5097333333333334,
+            "lo": 0.4872,
+            "mean": 0.49893333333333334,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.5064,
+            "lo": 0.4836,
+            "mean": 0.4952,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.012684166666666661,
+            "lo": 0.01005,
+            "mean": 0.011333333333333334,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.08226419188975485,
+            "lo": 0.07599205433107843,
+            "mean": 0.07911404304059233,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0876,
+            0.9053333333333333,
+            0.007066666666666666
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.011333333333333334,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.04466666666666667,
+            "true_error_over_views": 0.5789
+          }
+        }
+      },
+      "rung/R0": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.21626666666666666,
+            "lo": 0.19879666666666668,
+            "mean": 0.20773333333333333,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.50347,
+            "lo": 0.48066333333333333,
+            "mean": 0.49266666666666664,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0056166666666666665,
+            "lo": 0.003933333333333333,
+            "mean": 0.004733333333333333,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.004601383872764139,
+            "lo": 0.0036880126472016495,
+            "mean": 0.004118244129093794,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.33493333333333336,
+            0.32853333333333334,
+            0.33653333333333335
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.004733333333333333,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0204,
+            "true_error_over_views": 0.014833333333333334
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.2116,
+            "lo": 0.19333333333333333,
+            "mean": 0.20266666666666666,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.4892,
+            "lo": 0.4666666666666667,
+            "mean": 0.478,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0083,
+            "lo": 0.0061333333333333335,
+            "mean": 0.007166666666666667,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.0062101257849185255,
+            "lo": 0.005448924049712883,
+            "mean": 0.005823015371005443,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.33466666666666667,
+            0.32053333333333334,
+            0.3448
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.007166666666666667,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0264,
+            "true_error_over_views": 0.033966666666666666
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.2068,
+            "lo": 0.1884,
+            "mean": 0.19733333333333333,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.4976033333333333,
+            "lo": 0.4739966666666666,
+            "mean": 0.48546666666666666,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0109,
+            "lo": 0.008432916666666667,
+            "mean": 0.009633333333333334,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.025450208668125987,
+            "lo": 0.02221223421894734,
+            "mean": 0.023860136487666952,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.33573333333333333,
+            0.32613333333333333,
+            0.33813333333333334
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.009633333333333334,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.038533333333333336,
+            "true_error_over_views": 0.023366666666666668
+          }
+        }
+      },
+      "rung/R4a": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.010933333333333333,
+            "lo": 0.006666666666666667,
+            "mean": 0.0088,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.9932,
+            "lo": 0.9889333333333333,
+            "mean": 0.9912,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.0002689228733693123,
+            "lo": 0.00015013805102321453,
+            "mean": 0.00020654444674596148,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0,
+            "true_error_over_views": 0.6666666666666666
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.09866666666666667,
+            "lo": 0.08573333333333333,
+            "mean": 0.09213333333333333,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.9072,
+            "lo": 0.8936,
+            "mean": 0.9006666666666666,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.008583333333333333,
+            "lo": 0.006332916666666666,
+            "mean": 0.007416666666666667,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.030495198759516416,
+            "lo": 0.02580402153904253,
+            "mean": 0.028124543893836288,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0324,
+            0.9656,
+            0.002
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.007416666666666667,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.028,
+            "true_error_over_views": 0.6601833333333333
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.20307,
+            "lo": 0.18519666666666668,
+            "mean": 0.19386666666666666,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.8146666666666667,
+            "lo": 0.79733,
+            "mean": 0.8057333333333333,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.009,
+            "lo": 0.006733333333333333,
+            "mean": 0.007816666666666666,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.04779881744853565,
+            "lo": 0.042388747267092464,
+            "mean": 0.045073058869868565,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.008533333333333334,
+            0.9853333333333333,
+            0.0061333333333333335
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.007816666666666666,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.028133333333333333,
+            "true_error_over_views": 0.6632833333333333
+          }
+        }
+      },
+      "rung/R4b": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.012,
+            "lo": 0.007733333333333333,
+            "mean": 0.009866666666666666,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.9921366666666667,
+            "lo": 0.9877333333333334,
+            "mean": 0.9901333333333333,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.00029401038013746316,
+            "lo": 0.00016901895132433772,
+            "mean": 0.00022584410506371188,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0,
+            "true_error_over_views": 0.6666666666666666
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.11720333333333331,
+            "lo": 0.10306666666666667,
+            "mean": 0.11013333333333333,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.8888,
+            "lo": 0.8738666666666667,
+            "mean": 0.8816,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.0092,
+            "lo": 0.006883333333333333,
+            "mean": 0.008033333333333333,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.03514999389106997,
+            "lo": 0.030249160214992625,
+            "mean": 0.03263548975292184,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.038933333333333334,
+            0.9584,
+            0.0026666666666666666
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.008033333333333333,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.029866666666666666,
+            "true_error_over_views": 0.6677833333333333
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.23,
+            "lo": 0.21173333333333333,
+            "mean": 0.22066666666666668,
+            "n": 7500
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 7500
+          },
+          "confident_substructure_share": {
+            "hi": 0.7878700000000001,
+            "lo": 0.7692,
+            "mean": 0.7786666666666666,
+            "n": 7500
+          },
+          "error_lower_bound": {
+            "hi": 0.010267083333333331,
+            "lo": 0.007816666666666666,
+            "mean": 0.009066666666666667,
+            "n": 7500
+          },
+          "mutual_information": {
+            "hi": 0.055684556461852004,
+            "lo": 0.04991456087005477,
+            "mean": 0.05279296499004622,
+            "n": 7500
+          },
+          "n_images": 7500,
+          "predicted_class_shares": [
+            0.009466666666666667,
+            0.9818666666666667,
+            0.008666666666666666
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.009066666666666667,
+            "n_images": 7500,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0336,
+            "true_error_over_views": 0.6658833333333334
+          }
+        }
+      }
+    },
+    "samples": {
+      "E0/clip": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.09326424870466321,
+            "lo": 0.025906735751295335,
+            "mean": 0.05699481865284974,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9740932642487047,
+            "lo": 0.9067357512953368,
+            "mean": 0.9430051813471503,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.005000993654268044,
+            "lo": 0.001126215199129073,
+            "mean": 0.002884196176174464,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.046632124352331605,
+            "lo": 0.0051813471502590676,
+            "mean": 0.025906735751295335,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9948186528497409,
+            "lo": 0.9481865284974094,
+            "mean": 0.9740932642487047,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.012519536192999888,
+            "lo": 0.0008378195424955023,
+            "mean": 0.005421875374604959,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.06217616580310881,
+            "lo": 0.010362694300518135,
+            "mean": 0.03626943005181347,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9896373056994818,
+            "lo": 0.9326424870466321,
+            "mean": 0.9637305699481865,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.010362694300518135,
+            "lo": 0.0,
+            "mean": 0.0045336787564766836,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.029168537081996643,
+            "lo": 0.006126831416837248,
+            "mean": 0.016329786198818905,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0,
+            0.9948186528497409,
+            0.0051813471502590676
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0045336787564766836,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.015544041450777202
+          }
+        }
+      },
+      "E0/primary": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.11917098445595854,
+            "lo": 0.04145077720207254,
+            "mean": 0.07772020725388601,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9585492227979274,
+            "lo": 0.8860103626943006,
+            "mean": 0.9222797927461139,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.00872916252282078,
+            "lo": 0.0024009143197474695,
+            "mean": 0.005283649901729545,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.13471502590673576,
+            "lo": 0.05699481865284974,
+            "mean": 0.09326424870466321,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9430051813471503,
+            "lo": 0.8601036269430051,
+            "mean": 0.9067357512953368,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.03095537455654155,
+            "lo": 0.009573855711241617,
+            "mean": 0.019318330650847572,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0051813471502590676,
+            0.9948186528497409,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.09326424870466321,
+            "lo": 0.025906735751295335,
+            "mean": 0.05699481865284974,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9740932642487047,
+            "lo": 0.9067357512953368,
+            "mean": 0.9430051813471503,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.04114764148415972,
+            "lo": 0.010475621211140517,
+            "mean": 0.024469813719627788,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "E0/raw": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.11917098445595854,
+            "lo": 0.04145077720207254,
+            "mean": 0.07772020725388601,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9585492227979274,
+            "lo": 0.8860103626943006,
+            "mean": 0.9222797927461139,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.008971245845975619,
+            "lo": 0.002495405108699735,
+            "mean": 0.005283649901729545,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.13471502590673576,
+            "lo": 0.05699481865284974,
+            "mean": 0.09326424870466321,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9431347150259061,
+            "lo": 0.8652849740932642,
+            "mean": 0.9067357512953368,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.030265939206537227,
+            "lo": 0.010047349777616184,
+            "mean": 0.019318330650847572,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0051813471502590676,
+            0.9948186528497409,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.09326424870466321,
+            "lo": 0.025906735751295335,
+            "mean": 0.05699481865284974,
+            "n": 193
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "confident_substructure_share": {
+            "hi": 0.9740932642487047,
+            "lo": 0.9067357512953368,
+            "mean": 0.9430051813471503,
+            "n": 193
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 193
+          },
+          "mutual_information": {
+            "hi": 0.040462357444483156,
+            "lo": 0.010431062193303139,
+            "mean": 0.024469813719627788,
+            "n": 193
+          },
+          "n_images": 193,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 193,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "E1/clip": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.02702702702702703,
+            "lo": 0.0,
+            "mean": 0.010810810810810811,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 0.972972972972973,
+            "mean": 0.9891891891891892,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.0018148195132580954,
+            "lo": 8.01737503622902e-06,
+            "mean": 0.0006664034991590316,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.02702702702702703,
+            "lo": 0.0,
+            "mean": 0.010810810810810811,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 0.972972972972973,
+            "mean": 0.9891891891891892,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.005548913921850282,
+            "lo": 2.8763137648097354e-06,
+            "mean": 0.002090589087690027,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.016216216216216217,
+            "lo": 0.0,
+            "mean": 0.005405405405405406,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 0.9837837837837838,
+            "mean": 0.9945945945945946,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.0069883946507640765,
+            "lo": 5.5023379949658685e-06,
+            "mean": 0.0023333442250612793,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "E1/primary": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.05405405405405406,
+            "lo": 0.005405405405405406,
+            "mean": 0.02702702702702703,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 0.9945945945945946,
+            "lo": 0.9459459459459459,
+            "mean": 0.972972972972973,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.006403406832651854,
+            "lo": 0.000701982781860731,
+            "mean": 0.0031769862617519653,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.10810810810810811,
+            "lo": 0.03783783783783784,
+            "mean": 0.07027027027027027,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 0.9621621621621622,
+            "lo": 0.8918918918918919,
+            "mean": 0.9297297297297298,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.004054054054054054,
+            "lo": 0.0,
+            "mean": 0.0013513513513513514,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.034023521955074285,
+            "lo": 0.010191737874611449,
+            "mean": 0.02076677988999538,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0013513513513513514,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.005405405405405406
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.043243243243243246,
+            "lo": 0.005405405405405406,
+            "mean": 0.021621621621621623,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 0.9945945945945946,
+            "lo": 0.9567567567567568,
+            "mean": 0.9783783783783784,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.014685319793016394,
+            "lo": 0.0007952045214931632,
+            "mean": 0.0067695304498111095,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "E1/raw": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.24324324324324326,
+            "lo": 0.12972972972972974,
+            "mean": 0.1837837837837838,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 0.8702702702702703,
+            "lo": 0.7567567567567568,
+            "mean": 0.8162162162162162,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.011286331796891926,
+            "lo": 0.004339846675008797,
+            "mean": 0.007499789379077451,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.1837837837837838,
+            "lo": 0.08635135135135136,
+            "mean": 0.12972972972972974,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 0.9135135135135135,
+            "lo": 0.8216216216216217,
+            "mean": 0.8702702702702703,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.010960515536393746,
+            "lo": 0.003372830760195553,
+            "mean": 0.006817256870312475,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.34054054054054056,
+            "lo": 0.21081081081081082,
+            "mean": 0.2756756756756757,
+            "n": 185
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 185
+          },
+          "confident_substructure_share": {
+            "hi": 0.7891891891891892,
+            "lo": 0.6594594594594595,
+            "mean": 0.7243243243243244,
+            "n": 185
+          },
+          "error_lower_bound": {
+            "hi": 0.04121621621621622,
+            "lo": 0.014864864864864866,
+            "mean": 0.02702702702702703,
+            "n": 185
+          },
+          "mutual_information": {
+            "hi": 0.10017911713413734,
+            "lo": 0.05660094422791672,
+            "mean": 0.07787906722275983,
+            "n": 185
+          },
+          "n_images": 185,
+          "predicted_class_shares": [
+            0.0,
+            0.918918918918919,
+            0.08108108108108109
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.02702702702702703,
+            "n_images": 185,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.10270270270270271
+          }
+        }
+      },
+      "H0/clip": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 8.123583106229189e-18,
+            "lo": -1.408087738583655e-17,
+            "mean": -2.7078610361439683e-18,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 2.7582436493586285e-05,
+            "lo": 5.728649302441029e-06,
+            "mean": 1.2822695916285902e-05,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "H0/primary": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.07317073170731707,
+            "lo": 0.0,
+            "mean": 0.024390243902439025,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 0.926829268292683,
+            "mean": 0.975609756097561,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 0.008483207049812744,
+            "lo": 1.2836882865362629e-06,
+            "mean": 0.002843149981711398,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.17073170731707318,
+            "lo": 0.0,
+            "mean": 0.07317073170731707,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 0.8292682926829268,
+            "mean": 0.926829268292683,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 0.04502833639942357,
+            "lo": 0.0011516224159966984,
+            "mean": 0.017390670728818405,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 2.3547248345352224e-05,
+            "lo": 8.336634902372922e-06,
+            "mean": 1.527721495221825e-05,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "H0/raw": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.6585365853658537,
+            "lo": 0.36585365853658536,
+            "mean": 0.5121951219512195,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 0.6341463414634146,
+            "lo": 0.34146341463414637,
+            "mean": 0.4878048780487805,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 0.04120858020506328,
+            "lo": 0.019126419210101712,
+            "mean": 0.02971131147045712,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.4878048780487805,
+            "lo": 0.1951219512195122,
+            "mean": 0.34146341463414637,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 0.8048780487804879,
+            "lo": 0.5121951219512195,
+            "mean": 0.6585365853658537,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 0.07145850904113903,
+            "lo": 0.025820992463231718,
+            "mean": 0.04709734425134371,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.21951219512195122,
+            "lo": 0.024390243902439025,
+            "mean": 0.12195121951219512,
+            "n": 41
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "confident_substructure_share": {
+            "hi": 0.975609756097561,
+            "lo": 0.7804878048780488,
+            "mean": 0.8780487804878049,
+            "n": 41
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 41
+          },
+          "mutual_information": {
+            "hi": 0.0701447871853047,
+            "lo": 0.004230946887549385,
+            "mean": 0.033400366782663934,
+            "n": 41
+          },
+          "n_images": 41,
+          "predicted_class_shares": [
+            0.0,
+            0.975609756097561,
+            0.024390243902439025
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 41,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "H1/clip": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 1.128808398029834e-14,
+            "lo": 0.0,
+            "mean": 3.762694660099447e-15,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 4.6498730051567004e-07,
+            "lo": 4.098504493483994e-14,
+            "mean": 1.5499886399432846e-07,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 2.421713321625152e-05,
+            "lo": 1.4184165978885728e-05,
+            "mean": 1.8598682557521456e-05,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "H1/primary": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.04285714285714286,
+            "lo": 0.0,
+            "mean": 0.014285714285714285,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 0.9571428571428572,
+            "mean": 0.9857142857142858,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 0.0041583261477732905,
+            "lo": 1.0614806457980515e-09,
+            "mean": 0.0013881166744117433,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.18571428571428572,
+            "lo": 0.04285714285714286,
+            "mean": 0.1,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 0.9571428571428572,
+            "lo": 0.8285714285714286,
+            "mean": 0.9,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 0.06272598836670765,
+            "lo": 0.010606780896867665,
+            "mean": 0.03357746198504411,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 5.37060016835875e-05,
+            "lo": 3.022971974838567e-05,
+            "mean": 4.138489711165578e-05,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "H1/raw": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.5,
+            "lo": 0.2714285714285714,
+            "mean": 0.38571428571428573,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 0.7285714285714285,
+            "lo": 0.5,
+            "mean": 0.6142857142857143,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 0.02570607420132546,
+            "lo": 0.012229791466481635,
+            "mean": 0.018835556145277075,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.3142857142857143,
+            "lo": 0.12857142857142856,
+            "mean": 0.21428571428571427,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 0.8714285714285714,
+            "lo": 0.6857142857142857,
+            "mean": 0.7857142857142857,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 0.021822409605928562,
+            "lo": 0.006682416212336202,
+            "mean": 0.013377759667371304,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.35714285714285715,
+            "lo": 0.15714285714285714,
+            "mean": 0.2571428571428571,
+            "n": 70
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 70
+          },
+          "confident_substructure_share": {
+            "hi": 0.8428571428571429,
+            "lo": 0.6285714285714286,
+            "mean": 0.7428571428571429,
+            "n": 70
+          },
+          "error_lower_bound": {
+            "hi": 0.025,
+            "lo": 0.0,
+            "mean": 0.008928571428571428,
+            "n": 70
+          },
+          "mutual_information": {
+            "hi": 0.09493116608821109,
+            "lo": 0.03330328784931887,
+            "mean": 0.06128394519841859,
+            "n": 70
+          },
+          "n_images": 70,
+          "predicted_class_shares": [
+            0.0,
+            0.9428571428571428,
+            0.05714285714285714
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.008928571428571428,
+            "n_images": 70,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.02857142857142857
+          }
+        }
+      },
+      "H1n/clip": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 0.0,
+            "lo": -3.505967444348037e-18,
+            "mean": -1.168655814782679e-18,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 4.859226919058951e-05,
+            "lo": 3.4355451500569034e-05,
+            "mean": 4.178308945838665e-05,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "H1n/primary": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 0.0,
+            "lo": -1.4023869784534745e-17,
+            "mean": -4.674623261511582e-18,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 0.00012066866033576687,
+            "lo": 7.076280902360914e-05,
+            "mean": 9.356215846119346e-05,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        }
+      },
+      "H1n/raw": {
+        "resnet18_pt": {
+          "abstain_share": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 1.0,
+            "mean": 1.0,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 0.00037523312210029926,
+            "lo": 1.9180731041843767e-07,
+            "mean": 0.00014116867124086896,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "resnet18_scratch": {
+          "abstain_share": {
+            "hi": 0.15789473684210525,
+            "lo": 0.0,
+            "mean": 0.05263157894736842,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 1.0,
+            "lo": 0.8421052631578947,
+            "mean": 0.9473684210526315,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 0.00046243761271164705,
+            "lo": 3.8820459805684424e-05,
+            "mean": 0.00019286850539529705,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.0,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.0
+          }
+        },
+        "vit_tiny": {
+          "abstain_share": {
+            "hi": 0.47368421052631576,
+            "lo": 0.10526315789473684,
+            "mean": 0.2631578947368421,
+            "n": 19
+          },
+          "confident_inconsistent": {
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "n": 19
+          },
+          "confident_substructure_share": {
+            "hi": 0.8947368421052632,
+            "lo": 0.5263157894736842,
+            "mean": 0.7368421052631579,
+            "n": 19
+          },
+          "error_lower_bound": {
+            "hi": 0.07894736842105263,
+            "lo": 0.0,
+            "mean": 0.02631578947368421,
+            "n": 19
+          },
+          "mutual_information": {
+            "hi": 0.13249570235646466,
+            "lo": 0.01125222272344833,
+            "mean": 0.06358947555543848,
+            "n": 19
+          },
+          "n_images": 19,
+          "predicted_class_shares": [
+            0.0,
+            0.9473684210526315,
+            0.05263157894736842
+          ],
+          "symmetry": {
+            "error_lower_bound": 0.02631578947368421,
+            "n_images": 19,
+            "share_confident_inconsistent": 0.0,
+            "share_inconsistent": 0.05263157894736842
+          }
+        }
+      }
+    },
+    "thresholds": {
+      "resnet18_pt": 0.9974597866330853,
+      "resnet18_scratch": 0.980113245018994,
+      "vit_tiny": 0.9909777449483329
+    },
+    "undefined": [
+      "/kappa/E0/clip/resnet18_pt|resnet18_scratch",
+      "/kappa/E0/primary/resnet18_pt|vit_tiny",
+      "/kappa/E0/raw/resnet18_pt|vit_tiny",
+      "/kappa/E1/clip/resnet18_pt|resnet18_scratch",
+      "/kappa/E1/clip/resnet18_pt|vit_tiny",
+      "/kappa/E1/clip/resnet18_scratch|vit_tiny",
+      "/kappa/E1/primary/resnet18_pt|resnet18_scratch",
+      "/kappa/E1/primary/resnet18_pt|vit_tiny",
+      "/kappa/E1/primary/resnet18_scratch|vit_tiny",
+      "/kappa/E1/raw/resnet18_pt|resnet18_scratch",
+      "/kappa/H0/clip/resnet18_pt|resnet18_scratch",
+      "/kappa/H0/clip/resnet18_pt|vit_tiny",
+      "/kappa/H0/clip/resnet18_scratch|vit_tiny",
+      "/kappa/H0/primary/resnet18_pt|resnet18_scratch",
+      "/kappa/H0/primary/resnet18_pt|vit_tiny",
+      "/kappa/H0/primary/resnet18_scratch|vit_tiny",
+      "/kappa/H0/raw/resnet18_pt|resnet18_scratch",
+      "/kappa/H1/clip/resnet18_pt|resnet18_scratch",
+      "/kappa/H1/clip/resnet18_pt|vit_tiny",
+      "/kappa/H1/clip/resnet18_scratch|vit_tiny",
+      "/kappa/H1/primary/resnet18_pt|resnet18_scratch",
+      "/kappa/H1/primary/resnet18_pt|vit_tiny",
+      "/kappa/H1/primary/resnet18_scratch|vit_tiny",
+      "/kappa/H1/raw/resnet18_pt|resnet18_scratch",
+      "/kappa/H1n/clip/resnet18_pt|resnet18_scratch",
+      "/kappa/H1n/clip/resnet18_pt|vit_tiny",
+      "/kappa/H1n/clip/resnet18_scratch|vit_tiny",
+      "/kappa/H1n/primary/resnet18_pt|resnet18_scratch",
+      "/kappa/H1n/primary/resnet18_pt|vit_tiny",
+      "/kappa/H1n/primary/resnet18_scratch|vit_tiny",
+      "/kappa/H1n/raw/resnet18_pt|resnet18_scratch",
+      "/kappa/rung/F7_euclid_vis/resnet18_pt|resnet18_scratch",
+      "/kappa/rung/F7_hst_f160w/resnet18_pt|resnet18_scratch"
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
