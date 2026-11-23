@@ -29,7 +29,7 @@ Updated: 2026-11-23 11:40 IST | Account: A | Phase: P5: models frozen (models-fr
 - `lenser-p4-final-v1-s3-vit-a` (GPU): COMPLETE; downloaded to `data/cache/final_v1/s3-vit-a/`.
 - `lenser-p4-final-v1-s4-vit-b` (GPU): COMPLETE about 13:20 IST; downloaded to `data/cache/final_v1/s4-vit-b/`.
 - `lenser-p4-final-v1-assemble` (CPU): version 1 COMPLETE; output in `results/kaggle/p4_final_v1/v1/` (results.json committed).
-- `lenser-p4-info-sealed-v1-a2` version 4 (CPU): RUNNING since 11:34 IST on 23 Nov (v1-v3 timed out; D-110, D-114); outputs to `results/kaggle/p4_info_sealed_v1_a2/v2/`.
+- `lenser-p4-info-sealed-v1-a2` version 4 (CPU): RUNNING since 11:34 IST on 23 Nov (v1-v3 timed out; D-110, D-114); outputs to `results/kaggle/p4_info_sealed_v1_a2/v4/`.
 - `lenser-p4-info-sealed-v1-a1`, `-b`: COMPLETE and committed. `-d` version 1 timed out (12 h); d reruns on the Mac (D-105, D-106).
 - Sealed images: kernel outputs `lenser-p4-ladder-v1-gen-*`, datasets `lenser-ladder-cosmos-z`, `lenser-ladder-genb-z`. Never push new versions of those kernels.
 - Code bundle `srijeetbanerjee/lenser-src`: main at `b159d61` with tag `prereg-v1`.
