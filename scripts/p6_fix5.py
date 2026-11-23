@@ -40,6 +40,7 @@ FIXES = Path("configs/p6_fixes_v1.yaml")
 FIX_DATA = Path("configs/p4_fix_data_v1.yaml")
 HASHES = Path("results/p4/fix_data_hashes_v1.json")
 UNITS = ("resnet18_scratch", "resnet18_pt", "vit_tiny")
+UNIT_OF_MODEL = {"resnet18": "resnet18_scratch", "resnet18_pt": "resnet18_pt", "vit_tiny": "vit_tiny"}  # as P5
 
 
 def _predict_module():
@@ -207,7 +208,8 @@ def predict(repo: Path, render_record: Path, out_dir: Path, device_name: str = "
 
 
 def load_logits(pred: dict, repo: Path) -> dict:
-    """{(cond, unit, seed): (logits, labels)}, every file re-hashed against the prediction record."""
+    """{(cond, unit, seed): (logits, labels)}, every file re-hashed against the prediction record. Files are named
+    by model (resnet18, ...); keys use the analysis units of P5 (resnet18 -> resnet18_scratch)."""
     from lenser.hashing import file_sha256
 
     out = {}
@@ -216,7 +218,8 @@ def load_logits(pred: dict, repo: Path) -> dict:
         if file_sha256(p) != f["sha256"]:
             raise SystemExit(f"{p}: differs from the prediction record")
         cond, ms = key.split("/")
-        unit, seed = ms.rsplit("__s", 1)
+        model, seed = ms.rsplit("__s", 1)
+        unit = UNIT_OF_MODEL[model]
         with np.load(p) as z:
             out[(cond, unit, int(seed))] = (z["logits"].astype(np.float64), z["labels"].astype(int))
     return out

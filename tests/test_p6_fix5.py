@@ -69,3 +69,19 @@ def test_apply_on_log_probabilities_with_t_one_is_the_identity():
     assert np.allclose(f5.apply(p, 0.0, is_log_probs=True), p)
     sharper = f5.apply(p, -0.5, is_log_probs=True)
     assert sharper[0, 0] > 0.7 and sharper[1, 2] > 0.8
+
+
+def test_load_logits_maps_model_files_to_the_p5_units(tmp_path):
+    """Prediction files are named by model; the fit and S5 use P5's units (resnet18 -> resnet18_scratch)."""
+    from lenser.hashing import file_sha256
+
+    files = {}
+    for m in ("resnet18", "resnet18_pt", "vit_tiny"):
+        p = tmp_path / f"{m}__s0.npz"
+        np.savez(p, logits=np.zeros((2, 3)), labels=np.array([0, 1]))
+        files[f"R0/{m}__s0"] = {"path": str(p), "sha256": file_sha256(p)}
+    out = f5.load_logits({"files": files}, tmp_path)
+    assert {k[1] for k in out} == set(f5.UNITS)
+    p.write_bytes(b"changed")
+    with pytest.raises(SystemExit, match="differs"):
+        f5.load_logits({"files": files}, tmp_path)
