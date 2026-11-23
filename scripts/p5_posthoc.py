@@ -9,7 +9,9 @@ tests do and do not show (docs/audits/P5_audit.md H1-H3, M1, M3):
                only the true class (each row scored by its class's accuracy): a pooled advantage that this score also
                reaches comes from differences BETWEEN classes, not from ranking images within a class.
 - p3           the same split for P-3: per (rung, true class) group, accuracy and the AUC of the refit and the oracle
-               S/N within the group, and the pooled AUC of the group-accuracy score.
+               S/N within the group, and the pooled AUC of the group-accuracy score (built from the same correctness
+               it is scored against, so with many groups it is an UPPER bound for any score that knows only the
+               group; with two classes it equals the AUC of the class indicator).
 - composition  for P-4 (R0 and F5_pyhalo_0.025): which true classes make up the images PREDICTED as each class, with
                their mean confidence, accuracy and confidence gap, and what the ensemble answers on the TRUE cdm images.
 - c2_context   on F5_pyhalo_0.025, cdm images: the share below S/N 3 and the median of each information measure
@@ -184,8 +186,12 @@ def main(argv: list[str] | None = None) -> int:
     d = ev.prepare(repo, Path(args.predict), training, Path(args.training_dir or training.parent),
                    [Path(p) for p in args.info], allow_dirty=args.allow_dirty,
                    extra_measures=("snr_refit", "snr_prior", "snr_oracle"))
+    code_at_start = provenance.code_fingerprint(repo)
     res = {"post_hoc": True, **run(d, E), **d["meta"]}
-    write_results(out, results=res, provenance=prov, allow_dirty=args.allow_dirty)
+    if provenance.code_fingerprint(repo) != code_at_start:                   # as scripts/p5_evaluate.py does
+        prov["git_dirty"] = True
+        print("WARNING: code changed during the run; the result is written but marked dirty")
+    write_results(out, results=res, provenance=prov, allow_dirty=args.allow_dirty or prov["git_dirty"])
     for u in UNITS:
         p6 = res["p6"][u]["pooled"]
         print(f"{u}: P-6 pooled AUC information {p6['auc_information']:.3f}, confidence {p6['auc_confidence']:.3f}, "

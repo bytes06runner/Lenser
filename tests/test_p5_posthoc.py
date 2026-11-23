@@ -66,3 +66,27 @@ def test_information_summary():
                                y, 1, 3.0)
     assert r["snr_refit"]["share_below"] == pytest.approx(2 / 3) and r["snr_refit"]["median"] == 2.0
     assert r["snr_prior"]["n_non_finite"] == 1 and r["snr_prior"]["share_below"] == 0.0
+
+
+def test_run_end_to_end_on_a_toy_prepared_store():
+    """run() on a store shaped like p5_evaluate.prepare's output: Rows with lens ids, every unit and rung."""
+    from lenser import evaluate as E
+
+    rng = np.random.default_rng(4)
+    n = 30
+    y = np.repeat(np.arange(3), n // 3)
+    lens = E.lens_ids(n // 3)
+    rungs = ["R0", "F2_noise_x2", "F2_noise_x4", "F2_noise_x8", "F3_lens_small", "F3_lens_medium", "F3_lens_large",
+             "F5_pyhalo_0.025"]
+    d = {"rung_index": {r: {"labels": y, "lens": lens} for r in rungs},
+         "store": {"probs": {(u, r): E.Rows(rng.dirichlet(np.ones(3), n), lens) for u in ph.UNITS for r in rungs}},
+         "info": {(r, m): E.Rows(rng.uniform(0, 10, n), lens) for r in rungs
+                  for m in ("snr_refit", "snr_prior", "snr_oracle")}}
+    r = ph.run(d, E)
+    assert set(r["p6"]) == set(ph.UNITS) and r["p6"]["vit_tiny"]["n_rows"] == 20
+    assert set(r["composition"]["resnet18_pt"]) == {"R0", "F5_pyhalo_0.025"}
+    assert r["p3"]["resnet18_scratch"]["pooled"]["n_rows"] == 7 * 20
+    assert r["c2_context"]["snr_refit"]["n"] == 10
+    d["rung_index"]["F3_lens_large"] = {"labels": y, "lens": lens[::-1]}
+    with pytest.raises(SystemExit, match="canonical order"):
+        ph.run(d, E)
