@@ -74,3 +74,27 @@ each entry says what existed when it was made, so a reader can judge whether it 
   reproduces the tagged file except for alignment spaces. The A3 text in this document was never affected.
 - **Guard:** `tests/test_configs_parse.py` checks that every committed config parses.
 - **What existed when it was made:** the same as for A3 (no frozen model; no model had seen a real lens image).
+
+## A5 | 2026-11-23 | S5 resamples raised from 2,000 to 10,000; how the fix models are frozen (tag `prereg-v1-a5`)
+
+- **What the plan says (§5, §8, §10):** S5 = for each fix and each rung it applies to, the change in NLL and in ECE
+  relative to its uncorrected baseline, one family per fix, two-sided (A2), 2,000 resamples, Holm at 0.05. §10 orders
+  the freeze of the 15 final models before any evaluation, but does not say how the models of fixes 3 and 4, which
+  are trained only in P6, are frozen.
+- **Defect 1 (the same as A1):** the smallest two-sided p with B resamples is 2 / (B + 1). The families of fixes 1, 2
+  and 5 have 3 ensembles x 21 (or 17) rungs x 2 metrics = 126 (or 102) tests; 2 / 2,001 is above 0.05 / 126 and
+  0.05 / 102, so they could never reject anything. **Change:** S5 uses B = 10,000 for every fix (2 / 10,001 is below
+  0.05 / 126). Nothing else changes: metrics, rungs, baselines, resampling unit, two-sided rule, Holm.
+- **Gap 2 (procedure only):** fixes 3 and 4 produce new models after `models-frozen-v1`. **Change:** they are trained
+  from their registered settings (`configs/p6_fixes_v1.yaml`, unchanged), their weights hashed into
+  `models/FIXES_MANIFEST.json`, committed, and tagged `fixes-frozen-v1` on a strictly later commit BEFORE any of them
+  sees a sealed set; they are loaded only through a loader that re-hashes them against the manifest stored at that
+  tag, as `frozen_model_path` does for the 15 final models. No fix model is retrained or re-selected after that tag.
+- **What existed when it was made:** P5 was complete: the 15 frozen models had been evaluated on every sealed rung
+  (confirmatory, S1-S4, descriptives; `results/p5/`), so the uncorrected NLL and ECE on every rung were known, and
+  P-5 had used the R0-validation temperatures of fix 1. No fix had been evaluated as a fix: no S5 statistic existed,
+  no model of fixes 3 or 4 had been trained, and no fix-5 temperature had been fitted. The two changes fix only
+  whether a family CAN reject and the order of events; neither depends on any result, and neither could be chosen to
+  favour an outcome.
+- **Machine form:** `configs/p6_s5_v1.yaml` (S5 settings read from the plan, `bootstrap_resamples` the only amended
+  value); `tests/test_secondary.py::test_s5_families_can_reach_significance`.

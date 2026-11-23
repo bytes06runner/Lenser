@@ -157,3 +157,30 @@ def test_p5_secondary_run_on_synthetic_inputs_and_row_check():
     bad = dict(idx, R0={"labels": y, "lens": lens[::-1]})
     with pytest.raises(ValueError):
         sec.run(dict(d, rung_index=bad), cfg, log=lambda *_: None)
+
+
+def test_s5_families_can_reach_significance():
+    """Amendment A5: with 2,000 resamples the S5 families of fixes 1, 2 and 5 (two-sided) could never reject; with the
+    amended 10,000 every S5 family can (one family per fix: units x rungs x 2 metrics)."""
+    from pathlib import Path
+
+    import yaml
+
+    from conftest import REPO_ROOT
+
+    s5 = yaml.safe_load((REPO_ROOT / "configs/p6_s5_v1.yaml").read_text())
+    all_rungs = list(LADDER["rungs"])
+    sizes = {}
+    for name, f in s5["fixes"].items():
+        rungs = all_rungs if f["rungs"] == "all" else f["rungs"]
+        assert set(rungs) <= set(all_rungs)
+        sizes[name] = len(f["units"]) * len(rungs) * len(s5["metrics"])
+    assert sizes == {"fix1_temperature": 126, "fix2_ensemble": 126, "fix3_augmentation": 42, "fix4_dann": 42,
+                     "fix5_condition_temperature": 102}
+    alpha = s5["alpha"]
+    assert 2 / (s5["bootstrap_resamples_preregistered"] + 1) > alpha / sizes["fix1_temperature"]   # the defect A5 fixes
+    assert all(2 / (s5["bootstrap_resamples"] + 1) < alpha / m for m in sizes.values())
+    fixes = yaml.safe_load((REPO_ROOT / s5["fixes_config"]).read_text())
+    assert s5["fixes"]["fix5_condition_temperature"]["rungs"] == fixes["condition_temperature"]["applies_to"]
+    assert s5["fixes"]["fix3_augmentation"]["labels"]["covered_by_augmentation"] == fixes["augmentation"]["covered_rungs"]
+    assert s5["fixes"]["fix4_dann"]["seeds"] == fixes["dann"]["seeds"] and s5["fixes"]["fix4_dann"]["labels"]["in_domain_for_dann"] == [fixes["dann"]["matched_rung"]]

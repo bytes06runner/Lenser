@@ -1,0 +1,26 @@
+# Secondary family S5 of the pre-registration (§5 "S5, fixes (P6)", §8 fixes, §4 metrics, §6 statistics), in machine
+# form for the P6 scripts. Every value is read from the frozen plan text (prereg-v1), configs/p6_fixes_v1.yaml and
+# amendment A2 (S5 is two-sided); the one deviation is amendment A5 (bootstrap_resamples). Written 2026-11-23, after
+# P5 and before any fix was evaluated on a sealed set. Never edit after tag prereg-v1-a5.
+name: p6_s5_v1
+fixes_config: configs/p6_fixes_v1.yaml
+alpha: 0.05                          # Holm within each fix's family at 0.05 (one family per fix)
+metrics:
+  nll: {}
+  ece: {bins: 15, binning: equal_mass}          # top-label ECE, the plan's calibration metric (§4)
+two_sided_p: doubled_smaller_tail               # as S1 (§6, A2)
+bootstrap_resamples_preregistered: 2000
+bootstrap_resamples: 10000                      # amendment A5: 2,000 cannot pass Holm's first step for these families
+resampling: paired_images_stratified_by_true_class
+fixes:
+  fix1_temperature:     {units: [resnet18_scratch, resnet18_pt, vit_tiny], seeds: [0, 1, 2, 3, 4], baseline: uncorrected_ensemble, rungs: all}
+  fix2_ensemble:        {units: [resnet18_scratch, resnet18_pt, vit_tiny], seeds: [0, 1, 2, 3, 4], baseline: mean_of_member_values, rungs: all}
+  fix3_augmentation:    {units: [resnet18_pt], seeds: [0, 1, 2, 3, 4], baseline: uncorrected_ensemble, rungs: all,
+                         labels: {covered_by_augmentation: [F1_psf_0.2, F1_psf_0.45, F1_psf_0.6, F2_noise_x2, F2_noise_x4, F2_noise_x8]}}
+  fix4_dann:            {units: [resnet18_pt], seeds: [0, 1, 2], baseline: uncorrected_ensemble, rungs: all,
+                         labels: {in_domain_for_dann: [R4a]}}
+  fix5_condition_temperature: {units: [resnet18_scratch, resnet18_pt, vit_tiny], seeds: [0, 1, 2, 3, 4], baseline: uncorrected_ensemble,
+                         rungs: [R0, F1_psf_0.2, F1_psf_0.45, F1_psf_0.6, F2_noise_x2, F2_noise_x4, F2_noise_x8,
+                                 F3_lens_small, F3_lens_medium, F3_lens_large, F4_cosmos_twin, F4_cosmos,
+                                 F5_pyhalo_0.025, F5_pyhalo_0.05, F5_pyhalo_0.1, F6_los_0.5, F6_los_1],
+                         labels: {fitted_at_the_rungs_own_condition: [R0, F1_psf_0.2, F1_psf_0.45, F1_psf_0.6, F2_noise_x2, F2_noise_x4, F2_noise_x8]}}
