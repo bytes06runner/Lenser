@@ -134,8 +134,14 @@ def information_summary(values: dict, labels, cls: int, threshold: float) -> dic
 
 
 def run(d: dict, ev_E) -> dict:
-    s, info, y = d["store"], d["info"], None
     idx = d["rung_index"]
+    lens = np.asarray(idx["R0"]["lens"])
+    for r in idx:                                          # paired rows, as the confirmatory run requires
+        if not np.array_equal(np.asarray(idx[r]["lens"]), lens):
+            raise SystemExit(f"{r}: rows are not the sealed lenses in the canonical order")
+    # the same unwrapping as lenser.evaluate.run_family: values with lens ids checked against the sealed order
+    s = {"probs": ev_E._unwrap(d["store"]["probs"], lens, "probs")}
+    info = ev_E._unwrap(d["info"], lens, "info")
     cdm, axion = ev_E.class_index("cdm"), ev_E.class_index("axion")
     p3_rungs = ["R0", "F2_noise_x2", "F2_noise_x4", "F2_noise_x8", "F3_lens_small", "F3_lens_medium", "F3_lens_large"]
     res = {"classes": list(ev_E.CLASSES), "p6": {}, "p3": {}, "composition": {}, "c2_context": {}}
@@ -150,9 +156,6 @@ def run(d: dict, ev_E) -> dict:
                                  for r in ("R0", "F5_pyhalo_0.025")}
     res["c2_context"] = information_summary({m: info[("F5_pyhalo_0.025", m)] for m in ("snr_refit", "snr_prior", "snr_oracle")},
                                             idx["F5_pyhalo_0.025"]["labels"], cdm, 3.0)
-    for r in p3_rungs:
-        if not np.array_equal(idx[r]["labels"], idx["R0"]["labels"]):
-            raise SystemExit(f"{r}: row order differs from R0 (paired rows are required)")
     return res
 
 
