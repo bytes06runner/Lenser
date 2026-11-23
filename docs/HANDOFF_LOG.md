@@ -185,3 +185,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-22 23:40 IST | Account A | Phase P5 (waiting for information runs) | after abc640c
 - a2 version 2 timed out at 22 of 30 blocks; resumed as version 3 from the updated zipped dataset (D-110); a version 4 will be needed, a2 expected about 18:00 IST on 23 Nov.
 - Run d at 34 of 40 blocks; U11 runs after it; the P5 tests wait for a2.
+
+## 2026-11-23 06:15 IST | Account A | Phase P5 (waiting for a2) | after cd9c8cf
+- Run d finished and committed; U11 inference and analysis done (v2 after the audit, D-111, D-112).
+- Independent audit of freeze, predictions and U11: no high item; medium gaps fixed; re-check requested. The 19 tests wait for a2 (Kaggle v3, then v4; about 18:00 IST).
