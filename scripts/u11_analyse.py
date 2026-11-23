@@ -2,7 +2,7 @@
 """U11 step 3: the descriptive summaries of amendment A3 from the saved model outputs (D-103). Exploratory and
 label-free: no p-values, no tests, nothing here enters any confirmatory or secondary family.
 
-Usage: python scripts/u11_analyse.py configs/u11_protocol_v1.yaml results/u11/infer_v1.json results/u11/analysis_v2.json \
+Usage: python scripts/u11_analyse.py configs/u11_protocol_v1.yaml results/u11/infer_v1.json results/u11/analysis_v3.json \
          [--predict results/p5/predict_v1.json]
 
 Per model unit (the ensemble of its frozen seeds) and per sample/variant: the symmetry lower bound on errors and the
@@ -13,7 +13,9 @@ Mahalanobis fitted on R0 validation features) and their AUROC for every pair A3 
 agreement) between the three units; per-lens outputs for SDSS J0946+1006 (context only). Since D-112 also: the same
 summaries per ensemble member (A3: "for each model unit and each member"), the sub-sample E1m (E1 lenses with an
 Einstein radius in [1.0, 1.6] arcsec, ids from the preparation record), and abstention at the frozen threshold on
-every sealed rung (from the hash-checked P5 logits, unrotated). The input files (inference, preparation, P5
+every sealed rung (from the hash-checked P5 logits, unrotated). Since D-113: E0m (the E0 control patches of the E1m
+lenses) with the pair E1m vs E0m, and the OOD scores, their AUROCs and the every-rung abstention per member as well
+(per-member mutual information is 0 by construction: one member cannot disagree with itself). The input files (inference, preparation, P5
 predictions) are recorded with their SHA-256. A value that is undefined by construction (kappa 0/0) is None and listed
 in `undefined` (as key lists); any other non-finite value stops the run.
 """
@@ -122,11 +124,12 @@ def main(argv: list[str] | None = None) -> int:
            "kappa": {}, "context": {}, "subsamples": {}}
     if prepared is not None and "E1m_ids" in prepared:                               # A3 sub-analysis (QA M-1)
         for v in ("primary", "raw", "clip"):
-            if any(h == f"E1/{v}" for h, _ in groups):
-                res["subsamples"][f"E1m/{v}"] = {"from": f"E1/{v}", "n_images": add_subsample(
-                    groups, f"E1/{v}", f"E1m/{v}", prepared["E1m_ids"]), "n_ids": len(prepared["E1m_ids"])}
+            for src, dst in ((f"E1/{v}", f"E1m/{v}"), (f"E0/{v}", f"E0m/{v}")):        # E0m: D-113
+                if any(h == src for h, _ in groups):
+                    res["subsamples"][dst] = {"from": src, "n_images": add_subsample(groups, src, dst, prepared["E1m_ids"]),
+                                              "n_ids": len(prepared["E1m_ids"])}
     units = sorted({u for _, u in groups})
-    maha = {}
+    maha, member_ood = {}, {}
     for u in units:
         val = groups[("r0val", u)]
         p_val = np.mean([U.softmax(a["logits"]) for a in val.values()], axis=0)
@@ -152,6 +155,10 @@ def main(argv: list[str] | None = None) -> int:
                   "mahalanobis": np.mean([maha[u][t].score(members[t]["features"]) for t in tags], axis=0)}
         (res["rungs"] if head.startswith("rung/") else res["samples"]).setdefault(head, {})[u] = s
         res["ood"].setdefault(head, {})[u] = scores
+        for j, t in enumerate(tags):                                                 # per member (D-113)
+            member_ood.setdefault(head, {})[t] = {"max_softmax": -U.softmax(z0[j]).max(axis=1),
+                                                  "energy": U.energy(z0[j]),
+                                                  "mahalanobis": maha[u][t].score(members[t]["features"])}
         if "ids" in members[tags[0]]:
             ids = [str(i) for i in members[tags[0]]["ids"]]
             if "J0946+1006" in ids:
@@ -164,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
         sample = head.split("/")[0]
         comps = ["rung/R0", "rung/R4a", "rung/R4b"] + (["rung/F7_hst_f160w"] if sample.startswith("H") else ["rung/F7_euclid_vis"])
         pairs += [(head, c) for c in comps]
-    for ctrl, lens in (("H0", "H1"), ("E0", "E1")):
+    for ctrl, lens in (("H0", "H1"), ("E0", "E1"), ("E0m", "E1m")):
         for v in ("primary", "raw", "clip"):
             pairs.append((f"{lens}/{v}", f"{ctrl}/{v}"))
     auroc = {}
@@ -174,6 +181,12 @@ def main(argv: list[str] | None = None) -> int:
         for u in units:
             auroc[f"{a} vs {b}|{u}"] = {k: U.auroc(res["ood"][a][u][k], res["ood"][b][u][k]) for k in res["ood"][a][u]}
     res["ood_auroc"] = auroc
+    res["members_ood_auroc"] = {f"{a} vs {b}|{t}": {k: U.auroc(member_ood[a][t][k], member_ood[b][t][k])
+                                                    for k in member_ood[a][t]}
+                                for a, b in pairs if a in member_ood and b in member_ood
+                                for t in sorted(member_ood[a]) if t in member_ood[b]}
+    res["members_ood"] = {h: {t: {k: float(np.mean(v)) for k, v in d.items()} for t, d in x.items()}
+                          for h, x in member_ood.items()}
     res["ood"] = {h: {u: {k: float(np.mean(v)) for k, v in d.items()} for u, d in x.items()} for h, x in res["ood"].items()}
     undefined = []
     for (head, _), _m in groups.items():
@@ -211,6 +224,11 @@ def main(argv: list[str] | None = None) -> int:
                 res["abstention_all_rungs"].setdefault(rung, {})[u] = {
                     **U.bootstrap_mean((p0.max(axis=1) < res["thresholds"][u]).astype(float), B, seed),
                     "n_members": len(tags)}
+                for t in tags:                                                       # per member (D-113)
+                    ms = int.from_bytes(hashlib.sha256(f"abstain|{rung}|{t}".encode()).digest()[:4], "big")
+                    pm = U.softmax(members[t])
+                    res.setdefault("members_abstention_all_rungs", {}).setdefault(rung, {})[t] = U.bootstrap_mean(
+                        (pm.max(axis=1) < res["member_thresholds"][t]).astype(float), B, ms)
     res["inputs"] = inputs                                                           # QA M-2
     res["undefined"] = sorted(undefined)
     check_finite(res)                                                                # QA L-2

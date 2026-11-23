@@ -175,6 +175,8 @@ def test_analysis_script_end_to_end_on_synthetic_outputs(tmp_repo, entry, tmp_pa
                 logits_views=np.tile(np.array([0.0, 9.0, 0.0]), (8, 5, 1)), features=rng.normal(3, 1, (5, 4)))
             put(f"E1/primary/{tag}", ids=np.array([f"E{i}" for i in range(10)]),
                 logits_views=rng.normal(0, 2, (8, 10, 3)), features=rng.normal(3, 1, (10, 4)))
+            put(f"E0/primary/{tag}", ids=np.array([f"E{i}" for i in range(12)]),
+                logits_views=rng.normal(0, 2, (8, 12, 3)), features=rng.normal(3, 1, (12, 4)))
             for r in ("R0", "R4a", "R4b", "F7_hst_f160w", "F7_euclid_vis"):
                 put(f"rung/{r}/{tag}", labels=np.repeat(np.arange(3), 5), lens=np.arange(15),
                     logits_views=rng.normal(0, 2, (8, 15, 3)), features=rng.normal(0, 1, (15, 4)))
@@ -209,6 +211,12 @@ def test_analysis_script_end_to_end_on_synthetic_outputs(tmp_repo, entry, tmp_pa
     assert set(r["abstention_all_rungs"]) == {"R0", "F1_psf_0.2"}
     assert r["abstention_all_rungs"]["R0"]["vit_tiny"]["n_members"] == 2
     assert set(r["inputs"]) == {"infer", "prepared", "predict"}
+    # D-113: E0m controls of the E1m lenses, the pair E1m vs E0m, per-member OOD and every-rung abstention
+    assert r["subsamples"]["E0m/primary"]["n_images"] == 3
+    assert "E1m/primary vs E0m/primary|vit_tiny" in r["ood_auroc"]
+    assert "E1m/primary vs E0m/primary|vit_tiny__s1" in r["members_ood_auroc"]
+    assert set(r["members_ood"]["H1/primary"]) == set(r["members"]["H1/primary"])
+    assert set(r["members_abstention_all_rungs"]["R0"]) == {f"{a}__s{s}" for a in ("resnet18", "resnet18_pt", "vit_tiny") for s in (0, 1)}
     with pytest.raises(SystemExit, match="non-finite value"):
         an.check_finite({"a": [1.0, float("inf")]})
     with pytest.raises(SystemExit, match="never overwritten"):
