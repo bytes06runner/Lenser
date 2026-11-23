@@ -46,6 +46,19 @@ def load(infer: dict) -> dict:
     return out
 
 
+def undefined_to_none(x, path: str, found: list):
+    """Replace every non-finite float by None and record where (D-111): e.g. Cohen's kappa is 0/0 when both units
+    give one class to every image. Nothing is dropped; `results.undefined` lists every path."""
+    if isinstance(x, dict):
+        return {k: undefined_to_none(v, f"{path}/{k}", found) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [undefined_to_none(v, f"{path}[{i}]", found) for i, v in enumerate(x)]
+    if isinstance(x, (float, np.floating)) and not np.isfinite(x):
+        found.append(path)
+        return None
+    return x
+
+
 def main(argv: list[str] | None = None) -> int:
     from lenser import provenance
     from lenser import u11 as U
@@ -122,6 +135,9 @@ def main(argv: list[str] | None = None) -> int:
                  for u in units if (head, u) in groups}
         res["kappa"][head] = {f"{x}|{y}": U.cohen_kappa(preds[x], preds[y]) for i, x in enumerate(units)
                               for y in units[i + 1:] if x in preds and y in preds}
+    found: list = []
+    res = undefined_to_none(res, "", found)
+    res["undefined"] = sorted(found)
     write_results(args.out, results=res, provenance=prov, allow_dirty=args.allow_dirty)
     print(f"wrote {args.out}")
     return 0

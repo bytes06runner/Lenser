@@ -168,6 +168,9 @@ def test_analysis_script_end_to_end_on_synthetic_outputs(tmp_repo, entry, tmp_pa
             for sample, n in (("H1/primary", 12), ("H0/primary", 8)):
                 put(f"{sample}/{tag}", ids=np.array(["J0946+1006"] + [f"X{i}" for i in range(n - 1)]),
                     logits_views=rng.normal(0, 2, (8, n, 3)), features=rng.normal(3, 1, (n, 4)))
+            # every model gives class 1 to every image: Cohen's kappa is 0/0 and must be stored as None (D-111)
+            put(f"H1n/primary/{tag}", ids=np.array([f"N{i}" for i in range(5)]),
+                logits_views=np.tile(np.array([0.0, 9.0, 0.0]), (8, 5, 1)), features=rng.normal(3, 1, (5, 4)))
             for r in ("R0", "R4a", "R4b", "F7_hst_f160w"):
                 put(f"rung/{r}/{tag}", labels=np.repeat(np.arange(3), 5), lens=np.arange(15),
                     logits_views=rng.normal(0, 2, (8, 15, 3)), features=rng.normal(0, 1, (15, 4)))
@@ -180,6 +183,11 @@ def test_analysis_script_end_to_end_on_synthetic_outputs(tmp_repo, entry, tmp_pa
     assert "H1/primary" in r["samples"] and "rung/R0" in r["rungs"]
     assert "true_error_over_views" in r["rungs"]["rung/R0"]["vit_tiny"]["symmetry"]
     assert "H1/primary vs H0/primary|vit_tiny" in r["ood_auroc"] and "H1/primary" in r["context"]
+    assert all(v is None for v in r["kappa"]["H1n/primary"].values())
+    assert "/kappa/H1n/primary/resnet18_pt|resnet18_scratch" in r["undefined"]
+    found = []
+    assert an.undefined_to_none({"a": [1.0, float("nan")], "b": np.float64("inf")}, "", found) == {"a": [1.0, None], "b": None}
+    assert found == ["/a[1]", "/b"]
     with pytest.raises(SystemExit, match="never overwritten"):
         an.main([str(REPO_ROOT / "configs/u11_protocol_v1.yaml"), str(tmp_path / "infer.json"), str(out)])
 
