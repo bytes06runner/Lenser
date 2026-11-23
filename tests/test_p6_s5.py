@@ -70,3 +70,40 @@ def test_script_pairs_and_run_on_a_toy_store():
     assert out["families"]["fix2_ensemble"]["n_tests"] == 3 * 2 * 2
     with pytest.raises(SystemExit, match="not computed"):
         s5.run(d, cfg, ["fix3_augmentation"], log=lambda *_: None)
+
+
+def test_fix5_scales_each_rung_at_its_own_conditions():
+    """D-121: fix 5 is the ensemble rescaled with exp(a + b ln(psf/0.087) + c ln(sigma/0.01)) at the rung's settings."""
+    import yaml
+
+    rng = np.random.default_rng(8)
+    n = 30
+    y = np.repeat(np.arange(3), n // 3)
+    lens = E.lens_ids(n // 3)
+    rungs = ["R0", "F1_psf_0.6", "F2_noise_x4"]
+    units = S5["fixes"]["fix5_condition_temperature"]["units"]
+    R = lambda a: E.Rows(a, lens)                                                   # noqa: E731
+    raw = {(u, r): _probs(rng, n, 1.0) for u in units for r in rungs}
+    st = {"probs": {k: R(v) for k, v in raw.items()}, "probs_ts": {k: R(v) for k, v in raw.items()},
+          "probs_seeds": {(u, s, r): R(_probs(rng, n, 1.0)) for u in units for s in range(5) for r in rungs}}
+    d = {"rung_index": {r: {"labels": y, "lens": lens} for r in rungs}, "store": st, "rungs": rungs,
+         "meta": {"temperatures": {}}}
+    cfg = {**S5, "bootstrap_resamples": 19,
+           "fixes": {**S5["fixes"], "fix5_condition_temperature": {**S5["fixes"]["fix5_condition_temperature"],
+                                                                   "rungs": rungs}}}
+    ladder = yaml.safe_load((REPO_ROOT / "configs/p4_ladder_v1.yaml").read_text())
+    form = {"psf_reference": 0.087, "noise_reference": 0.01}
+    fit = {u: {"ensemble": {"theta": [0.1, 0.5, -0.2]}} for u in units}
+    ct = s5.condition_scaled({k: v for k, v in raw.items()}, fit, ladder, rungs, form)
+    lt = 0.1 + 0.5 * np.log(0.6 / 0.087)
+    z = np.log(raw[(units[0], "F1_psf_0.6")]) * np.exp(-lt)
+    want = np.exp(z - z.max(1, keepdims=True)); want /= want.sum(1, keepdims=True)
+    assert np.allclose(ct[(units[0], "F1_psf_0.6")], want)
+    lt4 = 0.1 - 0.2 * np.log(0.04 / 0.01)
+    z4 = np.log(raw[(units[0], "F2_noise_x4")]) * np.exp(-lt4)
+    assert np.allclose(ct[(units[0], "F2_noise_x4")], np.exp(z4) / np.exp(z4).sum(1, keepdims=True))
+    out = s5.run(d, cfg, ["fix5_condition_temperature"], log=lambda *_: None,
+                 fix5={"fit": fit, "ladder": ladder, "form": form})
+    assert out["families"]["fix5_condition_temperature"]["n_tests"] == 3 * 3 * 2
+    with pytest.raises(SystemExit, match="needs --fix5"):
+        s5.run(d, cfg, ["fix5_condition_temperature"], log=lambda *_: None)

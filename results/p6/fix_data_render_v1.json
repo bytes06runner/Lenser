@@ -1,0 +1,194 @@
+{
+  "provenance": {
+    "config": {
+      "augment": {
+        "rule": {
+          "background_rms": {
+            "keep_probability": 0.5,
+            "log_uniform": [
+              0.01,
+              0.08
+            ]
+          },
+          "psf_fwhm": {
+            "keep_probability": 0.5,
+            "log_uniform": [
+              0.087,
+              0.6
+            ]
+          }
+        },
+        "splits": {
+          "aug_train": {
+            "n_per_class": 30000,
+            "split": "train",
+            "split_id": 0
+          },
+          "aug_val": {
+            "n_per_class": 3000,
+            "split": "val",
+            "split_id": 1
+          }
+        }
+      },
+      "base_seed": 20261201,
+      "block": 1000,
+      "dann_target": {
+        "n_per_class": 11000,
+        "settings": {
+          "cosmos_buckets": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "instrument": "euclid_vis",
+          "lens_e_sigma": 0.1,
+          "main_halo_log10_mass_sigma": 0.1,
+          "shear_sigma": 0.04,
+          "source_model": "cosmos"
+        },
+        "split": "dann_target",
+        "split_id": 2,
+        "train_n_per_class": 10000
+      },
+      "name": "p4_final_v1",
+      "overrides": {},
+      "preset": "deeplensesim_model_I",
+      "val_shift": {
+        "conditions": {
+          "F1_psf_0.2": {
+            "psf_fwhm": 0.2
+          },
+          "F1_psf_0.45": {
+            "psf_fwhm": 0.45
+          },
+          "F1_psf_0.6": {
+            "psf_fwhm": 0.6
+          },
+          "F2_noise_x2": {
+            "background_rms": 0.02
+          },
+          "F2_noise_x4": {
+            "background_rms": 0.04
+          },
+          "F2_noise_x8": {
+            "background_rms": 0.08
+          },
+          "R0": {}
+        },
+        "n_per_class": 3000,
+        "split": "val_shift",
+        "split_id": 3
+      },
+      "workers": 4
+    },
+    "config_sha256": "2dbfe22149a816e6fae90e747206d392df0afe3af728a15fc30f61cb0f820e42",
+    "created_utc": "2026-11-23T15:40:34+00:00",
+    "dataset_version": "p4_final_v1 fix data (rendered)",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_fix_data.py",
+      "sha256": "ff2859d9fc985548afcd38635458e1afbd4d21ff63cecbdeadd6aaac19393071",
+      "tracked": true
+    },
+    "git_commit": "356c3781ee66d89e1853a0f51f43720e01cbb6d4",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261201
+  },
+  "results": {
+    "recorded": "results/p4/fix_data_hashes_v1.json",
+    "sets": {
+      "dann_target": {
+        "digest": "fa56a910f86ffc0a2b7eefb0afc1ad2ba109692c44ab43185fb2ee8923e0a0b4",
+        "leakage_dann_galaxies_vs_sealed_galaxies": {
+          "disjoint": true,
+          "n_sealed_galaxies": 1372,
+          "n_target_galaxies": 10866,
+          "sealed_sets_with_galaxies": {
+            "p4_ladder_v1__F4_cosmos": 1372,
+            "p4_ladder_v1__F4_cosmos_twin": 1372,
+            "p4_ladder_v1__R4a": 1372,
+            "p4_ladder_v1__R4b": 1372
+          }
+        },
+        "matches_recorded_hashes": true,
+        "n": 33000,
+        "path": "data/cache/p6_fix_data/dann_target.npz",
+        "sha256": "c7a7bb27f504517e5a19b5768050148a5bf89dba375e28207c1e63370f81ac4d"
+      },
+      "val_shift__F1_psf_0.2": {
+        "digest": "393713a01e21c28eb63786fb89ae6e47709069fd3990bd9f7a56a7b0d79a021c",
+        "leakage_dann_galaxies_vs_sealed_galaxies": null,
+        "matches_recorded_hashes": true,
+        "n": 9000,
+        "path": "data/cache/p6_fix_data/val_shift__F1_psf_0.2.npz",
+        "sha256": "fde62c86c61d5266ff0627e5242cf3ce4af20313a61526b504115cc15c44119f"
+      },
+      "val_shift__F1_psf_0.45": {
+        "digest": "eae336f7c85bebce1f4be7c08eca0b95591f3542a4bc60252d93991ccf1ee313",
+        "leakage_dann_galaxies_vs_sealed_galaxies": null,
+        "matches_recorded_hashes": true,
+        "n": 9000,
+        "path": "data/cache/p6_fix_data/val_shift__F1_psf_0.45.npz",
+        "sha256": "3cc4b97da240dc68c7ccb34d1bcdbc95e6eb7a480f61fa366f85676c16c2cfc1"
+      },
+      "val_shift__F1_psf_0.6": {
+        "digest": "647ae55b91cb92e11a5ac279a2f92c731eacef88f8ab5c8749b9ce74f0f31b9d",
+        "leakage_dann_galaxies_vs_sealed_galaxies": null,
+        "matches_recorded_hashes": true,
+        "n": 9000,
+        "path": "data/cache/p6_fix_data/val_shift__F1_psf_0.6.npz",
+        "sha256": "77f0d8425144a056d68f0384e8cc803f084177dcf5bdf471aa54b20d83c3dfe3"
+      },
+      "val_shift__F2_noise_x2": {
+        "digest": "2a2363488f3d5f270557264f6e67146b138dd1e202b804581f23c8cf676e16fb",
+        "leakage_dann_galaxies_vs_sealed_galaxies": null,
+        "matches_recorded_hashes": true,
+        "n": 9000,
+        "path": "data/cache/p6_fix_data/val_shift__F2_noise_x2.npz",
+        "sha256": "b72ea64a1e9ea47a961181795c65314a68a247df20caefe59dab2bb791b54ebd"
+      },
+      "val_shift__F2_noise_x4": {
+        "digest": "d260c174bb0fc845c92fbcd9d95b9e618dc1e2281db7c9cdd5676cb7ac7954cc",
+        "leakage_dann_galaxies_vs_sealed_galaxies": null,
+        "matches_recorded_hashes": true,
+        "n": 9000,
+        "path": "data/cache/p6_fix_data/val_shift__F2_noise_x4.npz",
+        "sha256": "07169217ee3f4e4ab8a2de0c5c35722fba6ba8a3726c4836303da6f55d0bc5bb"
+      },
+      "val_shift__F2_noise_x8": {
+        "digest": "7e3210e6bf081fef7048a2aa0c9cace655d8ac48025f68e8f97b34163ff91d64",
+        "leakage_dann_galaxies_vs_sealed_galaxies": null,
+        "matches_recorded_hashes": true,
+        "n": 9000,
+        "path": "data/cache/p6_fix_data/val_shift__F2_noise_x8.npz",
+        "sha256": "547f21052798cee3944696796e2af6e9169d70bec7d919bbe9e583031eb53940"
+      },
+      "val_shift__R0": {
+        "digest": "cb5f3ce10f153b5c3f276a7b6ad5089c0ddb06e55d1a6f2d897b5e39451bf7fc",
+        "leakage_dann_galaxies_vs_sealed_galaxies": null,
+        "matches_recorded_hashes": true,
+        "n": 9000,
+        "path": "data/cache/p6_fix_data/val_shift__R0.npz",
+        "sha256": "5ed81ea50816abe36d69c311a9c58068d209f5cc8b50e84733b32b012a93934e"
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
