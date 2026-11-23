@@ -15,7 +15,7 @@ from pathlib import Path
 
 JOB = "kaggle/jobs/p6_fix3_aug_v1/job.py"
 JOB_ARGS: list[str] = []
-PINNED_COMMIT = "0000000000000000000000000000000000000000"
+PINNED_COMMIT = "8e7a8db4ed10aceaf66bd5e1d0afb9e360ff0b17"
 EXPECTED_PREREG = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"  # the commit prereg-v1 points at
 PIP_PINS: list[str] = ["astropy==8.0.3", "scipy==1.16.3"]
 EXTRAS = "[sim]"
