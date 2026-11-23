@@ -1,0 +1,1313 @@
+{
+  "provenance": {
+    "config": {
+      "alpha": 0.05,
+      "bootstrap_resamples": 10000,
+      "correction": "holm",
+      "ladder": "configs/p4_ladder_v1.yaml",
+      "model_units": [
+        "resnet18_scratch",
+        "resnet18_pt",
+        "vit_tiny"
+      ],
+      "name": "prereg_family_v1",
+      "robustness": {
+        "share_of_seeds": 0.8
+      },
+      "tests": [
+        {
+          "class": "cdm",
+          "id": "C2",
+          "kind": "share_below",
+          "measure": "snr_refit",
+          "null_share": 0.5,
+          "per_model": false,
+          "rung": "F5_pyhalo_0.025",
+          "threshold": 3.0
+        },
+        {
+          "class": "axion",
+          "id": "P-1",
+          "kind": "shortcut_collapse",
+          "per_model": true,
+          "reference": "R0",
+          "shift": "F3_lens_large"
+        },
+        {
+          "class": "axion",
+          "id": "P-2",
+          "kind": "gap_difference",
+          "per_model": true,
+          "reference": "R0",
+          "shift": "F3_lens_large",
+          "versus": "cdm"
+        },
+        {
+          "better": "snr_refit",
+          "classes": [
+            "cdm",
+            "axion"
+          ],
+          "id": "P-3",
+          "kind": "auc_difference",
+          "per_model": true,
+          "rungs": [
+            "R0",
+            "F2_noise_x2",
+            "F2_noise_x4",
+            "F2_noise_x8",
+            "F3_lens_small",
+            "F3_lens_medium",
+            "F3_lens_large"
+          ],
+          "worse": "snr_oracle"
+        },
+        {
+          "class": "cdm",
+          "id": "P-4",
+          "kind": "gap_change",
+          "per_model": true,
+          "reference": "R0",
+          "shift": "F5_pyhalo_0.025"
+        },
+        {
+          "class": "axion",
+          "id": "P-5",
+          "kind": "gap_positive_temperature_scaled",
+          "per_model": true,
+          "rung": "F3_lens_large"
+        },
+        {
+          "classes": [
+            "cdm",
+            "axion"
+          ],
+          "id": "P-6",
+          "kind": "information_vs_confidence",
+          "measure": "snr_prior",
+          "per_model": true,
+          "rung": "F3_lens_large"
+        }
+      ]
+    },
+    "config_sha256": "f36a5c3851659fd7e8c72e9f8e23cd1747bf6360abfca4d67a7ab9656bae1b3d",
+    "created_utc": "2026-11-23T10:33:21+00:00",
+    "dataset_version": "sealed ladder p4_ladder_v1 (prereg-v1)",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p5_evaluate.py",
+      "sha256": "4e261870854abe92a7305aae4a3ae793eed91d8bbb8ffbac98d27487f99f6cf5",
+      "tracked": true
+    },
+    "git_commit": "b85b616a793c8b6ecb124befe3947b0eca31050a",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "confirmatory": {
+      "alpha": 0.05,
+      "bootstrap_resamples": 10000,
+      "family": "prereg_family_v1",
+      "holm_levels": [
+        0.002631578947368421,
+        0.002777777777777778,
+        0.0029411764705882353,
+        0.003125,
+        0.0033333333333333335,
+        0.0035714285714285718,
+        0.0038461538461538464,
+        0.004166666666666667,
+        0.004545454545454546,
+        0.005,
+        0.005555555555555556,
+        0.00625,
+        0.0071428571428571435,
+        0.008333333333333333,
+        0.01,
+        0.0125,
+        0.016666666666666666,
+        0.025,
+        0.05
+      ],
+      "n_tests": 19,
+      "tests": [
+        {
+          "estimate": 0.9984,
+          "hypothesis": "C2",
+          "kind": "share_below",
+          "model": null,
+          "n": 2500,
+          "n_missing_information": 0,
+          "p_holm": 0.0,
+          "p_value": 0.0,
+          "supported": true,
+          "test_id": "C2"
+        },
+        {
+          "accuracy_part": {
+            "accuracy_ref": 0.9692,
+            "accuracy_shift": 0.1876,
+            "b": 1963,
+            "c": 9,
+            "p_value": 0.0
+          },
+          "estimate": 0.33251296849497847,
+          "gap_part": {
+            "estimate": 0.33251296849497847,
+            "hi": 0.3639691954881726,
+            "lo": 0.30132959613708676,
+            "n_undefined": 0,
+            "p_value": 9.999000099990002e-05
+          },
+          "hypothesis": "P-1",
+          "kind": "shortcut_collapse",
+          "model": "resnet18_scratch",
+          "n_seeds": 5,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "accuracy_change": -0.7464000000000001,
+              "effect": true,
+              "estimate": 0.4234696080628906,
+              "seed": 0
+            },
+            {
+              "accuracy_change": -0.8036000000000001,
+              "effect": true,
+              "estimate": 0.3846396985789185,
+              "seed": 1
+            },
+            {
+              "accuracy_change": -0.8208,
+              "effect": true,
+              "estimate": 0.39555966460684394,
+              "seed": 2
+            },
+            {
+              "accuracy_change": -0.7236,
+              "effect": true,
+              "estimate": 0.43669622667070124,
+              "seed": 3
+            },
+            {
+              "accuracy_change": -0.7724,
+              "effect": true,
+              "estimate": 0.41341005424298416,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-1:resnet18_scratch"
+        },
+        {
+          "accuracy_part": {
+            "accuracy_ref": 0.9848,
+            "accuracy_shift": 0.076,
+            "b": 2273,
+            "c": 1,
+            "p_value": 0.0
+          },
+          "estimate": 0.38113565337270694,
+          "gap_part": {
+            "estimate": 0.38113565337270694,
+            "hi": 0.43092363550187346,
+            "lo": 0.3305499993750154,
+            "n_undefined": 0,
+            "p_value": 9.999000099990002e-05
+          },
+          "hypothesis": "P-1",
+          "kind": "shortcut_collapse",
+          "model": "resnet18_pt",
+          "n_seeds": 5,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "accuracy_change": -0.8944,
+              "effect": true,
+              "estimate": 0.4462386116668607,
+              "seed": 0
+            },
+            {
+              "accuracy_change": -0.9124,
+              "effect": true,
+              "estimate": 0.4396216166848267,
+              "seed": 1
+            },
+            {
+              "accuracy_change": -0.8984,
+              "effect": true,
+              "estimate": 0.4389800509015614,
+              "seed": 2
+            },
+            {
+              "accuracy_change": -0.9104,
+              "effect": true,
+              "estimate": 0.4326516939917164,
+              "seed": 3
+            },
+            {
+              "accuracy_change": -0.9088,
+              "effect": true,
+              "estimate": 0.41486002586187976,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-1:resnet18_pt"
+        },
+        {
+          "accuracy_part": {
+            "accuracy_ref": 0.9752,
+            "accuracy_shift": 0.062,
+            "b": 2291,
+            "c": 8,
+            "p_value": 0.0
+          },
+          "estimate": 0.1780639016863378,
+          "gap_part": {
+            "estimate": 0.1780639016863378,
+            "hi": 0.2366548867368705,
+            "lo": 0.12035773101353037,
+            "n_undefined": 0,
+            "p_value": 9.999000099990002e-05
+          },
+          "hypothesis": "P-1",
+          "kind": "shortcut_collapse",
+          "model": "vit_tiny",
+          "n_seeds": 5,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "accuracy_change": -0.8928,
+              "effect": true,
+              "estimate": 0.33174898139064934,
+              "seed": 0
+            },
+            {
+              "accuracy_change": -0.7988,
+              "effect": true,
+              "estimate": 0.37555193626266326,
+              "seed": 1
+            },
+            {
+              "accuracy_change": -0.8784000000000001,
+              "effect": true,
+              "estimate": 0.33126651110988414,
+              "seed": 2
+            },
+            {
+              "accuracy_change": -0.8844,
+              "effect": true,
+              "estimate": 0.36070084895312393,
+              "seed": 3
+            },
+            {
+              "accuracy_change": -0.8992,
+              "effect": true,
+              "estimate": 0.3282327019220477,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-1:vit_tiny"
+        },
+        {
+          "estimate": -0.2089062283162081,
+          "hi": -0.1770287601594645,
+          "hypothesis": "P-2",
+          "kind": "gap_difference",
+          "lo": -0.24159354380803574,
+          "model": "resnet18_scratch",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "per_seed": [
+            {
+              "effect": false,
+              "estimate": -0.13562007462647574,
+              "seed": 0
+            },
+            {
+              "effect": false,
+              "estimate": -0.17568231228534253,
+              "seed": 1
+            },
+            {
+              "effect": false,
+              "estimate": -0.18999378648205972,
+              "seed": 2
+            },
+            {
+              "effect": false,
+              "estimate": -0.11358163135572502,
+              "seed": 3
+            },
+            {
+              "effect": false,
+              "estimate": -0.15542746866983947,
+              "seed": 4
+            }
+          ],
+          "robust": false,
+          "seeds_with_effect": 0,
+          "supported": false,
+          "test_id": "P-2:resnet18_scratch"
+        },
+        {
+          "estimate": -0.18389903758591242,
+          "hi": -0.13254059955232175,
+          "hypothesis": "P-2",
+          "kind": "gap_difference",
+          "lo": -0.23638023182595885,
+          "model": "resnet18_pt",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "per_seed": [
+            {
+              "effect": false,
+              "estimate": -0.13202287527227013,
+              "seed": 0
+            },
+            {
+              "effect": false,
+              "estimate": -0.1429761572714382,
+              "seed": 1
+            },
+            {
+              "effect": false,
+              "estimate": -0.13648248699089355,
+              "seed": 2
+            },
+            {
+              "effect": false,
+              "estimate": -0.1465976220544269,
+              "seed": 3
+            },
+            {
+              "effect": false,
+              "estimate": -0.16803115515309752,
+              "seed": 4
+            }
+          ],
+          "robust": false,
+          "seeds_with_effect": 0,
+          "supported": false,
+          "test_id": "P-2:resnet18_pt"
+        },
+        {
+          "estimate": -0.41723543556033604,
+          "hi": -0.3586896649402848,
+          "hypothesis": "P-2",
+          "kind": "gap_difference",
+          "lo": -0.47552711541443127,
+          "model": "vit_tiny",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 1.0,
+          "p_value": 1.0,
+          "per_seed": [
+            {
+              "effect": false,
+              "estimate": -0.277874467772972,
+              "seed": 0
+            },
+            {
+              "effect": false,
+              "estimate": -0.21365713872920755,
+              "seed": 1
+            },
+            {
+              "effect": false,
+              "estimate": -0.26577199741867175,
+              "seed": 2
+            },
+            {
+              "effect": false,
+              "estimate": -0.2396799949718068,
+              "seed": 3
+            },
+            {
+              "effect": false,
+              "estimate": -0.2833318594274459,
+              "seed": 4
+            }
+          ],
+          "robust": false,
+          "seeds_with_effect": 0,
+          "supported": false,
+          "test_id": "P-2:vit_tiny"
+        },
+        {
+          "estimate": 0.20438459538568132,
+          "hi": 0.21354049873332234,
+          "hypothesis": "P-3",
+          "kind": "auc_difference",
+          "lo": 0.19517155298469277,
+          "model": "resnet18_scratch",
+          "n_missing_information": 9000,
+          "n_rows": 26000,
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.1963280054427996,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.20226092091945413,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.19079197635910117,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.19546870897209667,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.2114660574612146,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-3:resnet18_scratch"
+        },
+        {
+          "estimate": 0.1660074129712792,
+          "hi": 0.17437110340727865,
+          "hypothesis": "P-3",
+          "kind": "auc_difference",
+          "lo": 0.15755486715735742,
+          "model": "resnet18_pt",
+          "n_missing_information": 9000,
+          "n_rows": 26000,
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.11845983460413279,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.1483151822754959,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.14538253089696773,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.2141568719472141,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.18416879519668417,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-3:resnet18_pt"
+        },
+        {
+          "estimate": 0.24564864254840357,
+          "hi": 0.25511420708438515,
+          "hypothesis": "P-3",
+          "kind": "auc_difference",
+          "lo": 0.23627043587107818,
+          "model": "vit_tiny",
+          "n_missing_information": 9000,
+          "n_rows": 26000,
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.24922315552884478,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.1929173271112955,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.23899518808846154,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.22890938124937776,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.23851262075038193,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-3:vit_tiny"
+        },
+        {
+          "estimate": 0.6874512944090809,
+          "hi": 0.7157067015181529,
+          "hypothesis": "P-4",
+          "kind": "gap_change",
+          "lo": 0.6608125153037108,
+          "model": "resnet18_scratch",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.680837389984035,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.6917839231950563,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.6931786440053903,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.6884728937947553,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.6664307194156186,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-4:resnet18_scratch"
+        },
+        {
+          "estimate": 0.7365835102195691,
+          "hi": 0.7871507601646385,
+          "hypothesis": "P-4",
+          "kind": "gap_change",
+          "lo": 0.6893206098332624,
+          "model": "resnet18_pt",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.7476073995412836,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.7739596064276512,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.7712371316545227,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.758510197198163,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.7587307384546506,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-4:resnet18_pt"
+        },
+        {
+          "estimate": 0.7064800775324033,
+          "hi": 0.7424674419688861,
+          "hypothesis": "P-4",
+          "kind": "gap_change",
+          "lo": 0.6728187170046932,
+          "model": "vit_tiny",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.7719499482357195,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.7931411940043087,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.7611960849009491,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.7879857326818714,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.8124735733735744,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-4:vit_tiny"
+        },
+        {
+          "estimate": 0.34031829966143745,
+          "hi": 0.37097213812287777,
+          "hypothesis": "P-5",
+          "kind": "gap_positive_temperature_scaled",
+          "lo": 0.3088520763911685,
+          "model": "resnet18_scratch",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.4280674201947372,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.3937939154460352,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.39736141866550406,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.4352503316968976,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.4153251880987253,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-5:resnet18_scratch"
+        },
+        {
+          "estimate": 0.378088382446208,
+          "hi": 0.42847773607561046,
+          "hypothesis": "P-5",
+          "kind": "gap_positive_temperature_scaled",
+          "lo": 0.3266886407298061,
+          "model": "resnet18_pt",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.4423130160848993,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.43104120118364697,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.4327766572234087,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.4253067416322123,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.4078570549990904,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-5:resnet18_pt"
+        },
+        {
+          "estimate": 0.17304335191477138,
+          "hi": 0.2312253302985795,
+          "hypothesis": "P-5",
+          "kind": "gap_positive_temperature_scaled",
+          "lo": 0.11505358441115936,
+          "model": "vit_tiny",
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.30407718926788496,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.34764181578533815,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.3029347873520303,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.32938071499886035,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.300611348353113,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-5:vit_tiny"
+        },
+        {
+          "auc_confidence": 0.5435951305047276,
+          "auc_information": 0.7078233991428623,
+          "estimate": 0.16422826863813467,
+          "hi": 0.18465776470432957,
+          "hypothesis": "P-6",
+          "kind": "information_vs_confidence",
+          "lo": 0.1439684203421571,
+          "model": "resnet18_scratch",
+          "n_missing_information": 0,
+          "n_rows": 5000,
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_class": {
+            "axion": {
+              "auc_confidence": 0.2702660993408144,
+              "auc_information": 0.3529598263168227,
+              "n": 2500
+            },
+            "cdm": {
+              "auc_confidence": 0.7874569229052347,
+              "auc_information": 0.6787118792153077,
+              "n": 2500
+            }
+          },
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.20170342393608276,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.1892665807363505,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.19033893802280288,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.1893396792310662,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.1866063384181459,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-6:resnet18_scratch"
+        },
+        {
+          "auc_confidence": 0.5378843033700015,
+          "auc_information": 0.7340481521652255,
+          "estimate": 0.19616384879522397,
+          "hi": 0.21884865379853877,
+          "hypothesis": "P-6",
+          "kind": "information_vs_confidence",
+          "lo": 0.17439267168799188,
+          "model": "resnet18_pt",
+          "n_missing_information": 0,
+          "n_rows": 5000,
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_class": {
+            "axion": {
+              "auc_confidence": 0.1788425609478241,
+              "auc_information": 0.40947140578719526,
+              "n": 2500
+            },
+            "cdm": {
+              "auc_confidence": 0.7879190805974152,
+              "auc_information": 0.6208509042543654,
+              "n": 2500
+            }
+          },
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.2491056868951052,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.2182744681386215,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.22446763980657802,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.25342255758165855,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.23795512387459156,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-6:resnet18_pt"
+        },
+        {
+          "auc_confidence": 0.7354158052795249,
+          "auc_information": 0.791779537395287,
+          "estimate": 0.056363732115762066,
+          "hi": 0.07210160246552505,
+          "hypothesis": "P-6",
+          "kind": "information_vs_confidence",
+          "lo": 0.04036882235640907,
+          "model": "vit_tiny",
+          "n_missing_information": 0,
+          "n_rows": 5000,
+          "n_seeds": 5,
+          "n_undefined": 0,
+          "p_holm": 0.0017998200179982003,
+          "p_value": 9.999000099990002e-05,
+          "per_class": {
+            "axion": {
+              "auc_confidence": 0.18740491092922484,
+              "auc_information": 0.5070802668684229,
+              "n": 2500
+            },
+            "cdm": {
+              "auc_confidence": 0.9172717460628955,
+              "auc_information": 0.7201017187525552,
+              "n": 2500
+            }
+          },
+          "per_seed": [
+            {
+              "effect": true,
+              "estimate": 0.0713922188326952,
+              "seed": 0
+            },
+            {
+              "effect": true,
+              "estimate": 0.09365635850778609,
+              "seed": 1
+            },
+            {
+              "effect": true,
+              "estimate": 0.08428447424107266,
+              "seed": 2
+            },
+            {
+              "effect": true,
+              "estimate": 0.0848251783198436,
+              "seed": 3
+            },
+            {
+              "effect": true,
+              "estimate": 0.09739198506551039,
+              "seed": 4
+            }
+          ],
+          "robust": true,
+          "seeds_with_effect": 5,
+          "supported": true,
+          "test_id": "P-6:vit_tiny"
+        }
+      ]
+    },
+    "information_counts": {
+      "F2_noise_x2/axion/snr_oracle": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x2/axion/snr_prior": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x2/axion/snr_refit": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x2/cdm/snr_oracle": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x2/cdm/snr_prior": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x2/cdm/snr_refit": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x4/axion/snr_oracle": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x4/axion/snr_prior": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x4/axion/snr_refit": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x4/cdm/snr_oracle": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x4/cdm/snr_prior": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x4/cdm/snr_refit": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x8/axion/snr_oracle": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x8/axion/snr_prior": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x8/axion/snr_refit": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x8/cdm/snr_oracle": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x8/cdm/snr_prior": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F2_noise_x8/cdm/snr_refit": {
+        "computed": 1000,
+        "non_finite": 0
+      },
+      "F3_lens_large/axion/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_large/axion/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_large/axion/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_large/cdm/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_large/cdm/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_large/cdm/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_medium/axion/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_medium/axion/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_medium/axion/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_medium/cdm/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_medium/cdm/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_medium/cdm/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_small/axion/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_small/axion/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_small/axion/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_small/cdm/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_small/cdm/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F3_lens_small/cdm/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F5_pyhalo_0.025/cdm/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F5_pyhalo_0.025/cdm/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "F5_pyhalo_0.025/cdm/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "R0/axion/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "R0/axion/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "R0/axion/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "R0/cdm/snr_oracle": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "R0/cdm/snr_prior": {
+        "computed": 2500,
+        "non_finite": 0
+      },
+      "R0/cdm/snr_refit": {
+        "computed": 2500,
+        "non_finite": 0
+      }
+    },
+    "information_sources": {
+      "F2_noise_x2/axion": "computed",
+      "F2_noise_x2/cdm": "computed",
+      "F2_noise_x4/axion": "computed",
+      "F2_noise_x4/cdm": "computed",
+      "F2_noise_x8/axion": "computed",
+      "F2_noise_x8/cdm": "computed",
+      "F3_lens_large/axion": "computed",
+      "F3_lens_large/cdm": "computed",
+      "F3_lens_medium/axion": "computed",
+      "F3_lens_medium/cdm": "computed",
+      "F3_lens_small/axion": "computed",
+      "F3_lens_small/cdm": "computed",
+      "F5_pyhalo_0.025/axion": "R0 (sealed images byte-identical)",
+      "F5_pyhalo_0.025/cdm": "computed",
+      "R0/axion": "computed",
+      "R0/cdm": "computed"
+    },
+    "inputs": {
+      "information": [
+        {
+          "path": "results/kaggle/p4_info_sealed_v1_a1/v1/info_sealed_v1_a1.json",
+          "sha256": "feffd739a78ed05106186edb54b1ccf5bd3c5014f368304f61699969f2197a0e"
+        },
+        {
+          "path": "results/kaggle/p4_info_sealed_v1_a2/v4/info_sealed_v1_a2.json",
+          "sha256": "c753ad11ea20266c4fa3120f753d5917a416a907b9bbd47425d1e9761b0f0636"
+        },
+        {
+          "path": "results/kaggle/p4_info_sealed_v1_b/v1/info_sealed_v1_b.json",
+          "sha256": "0a834dcbb4089b51c1c3b7149991aeaa9dc68b07a4ac5f513936d1270626e001"
+        },
+        {
+          "path": "results/p4/info_sealed_v1_c.json",
+          "sha256": "16b8264c9066c524aa430e1ebe18a47b27bdbf6aeee8bb0c69ba6c0e44d56e58"
+        },
+        {
+          "path": "results/p4/info_sealed_v1_d.json",
+          "sha256": "9618acb83f2a19d1cd1ff37e16cc3c8b09dfec8a44a4e4cb51b42635fec109d6"
+        },
+        {
+          "path": "results/p4/info_sealed_v1_e.json",
+          "sha256": "355643a278bd5e009375fb20dc14baca90e572feb20b2e160bea9eb98f52bc6a"
+        }
+      ],
+      "predict": {
+        "path": "results/p5/predict_v1.json",
+        "sha256": "50d12842315fdfc0f6674e87cc2a45056ea7e84fe21a0d91498847f81448ccbe"
+      },
+      "training": {
+        "path": "results/kaggle/p4_final_v1/v1/p4_final_models_v1/results.json",
+        "sha256": "3b954a891aac440b77072bdf345e7ffd212d9e65848ff3f88cab4e9cf6c08486"
+      }
+    },
+    "rungs": [
+      "F2_noise_x2",
+      "F2_noise_x4",
+      "F2_noise_x8",
+      "F3_lens_large",
+      "F3_lens_medium",
+      "F3_lens_small",
+      "F5_pyhalo_0.025",
+      "R0"
+    ],
+    "temperatures": {
+      "resnet18_pt": {
+        "ensemble": 1.0913758758435685,
+        "members": {
+          "0": 1.2148051209441506,
+          "1": 1.2236691959288446,
+          "2": 1.2123776790458851,
+          "3": 1.2357010929719106,
+          "4": 1.2230610379431828
+        }
+      },
+      "resnet18_scratch": {
+        "ensemble": 0.9079239584731817,
+        "members": {
+          "0": 1.0339959090027622,
+          "1": 0.9915819252695871,
+          "2": 1.0610863024012656,
+          "3": 1.0316728625120757,
+          "4": 1.0374237564004956
+        }
+      },
+      "vit_tiny": {
+        "ensemble": 1.0444600539700066,
+        "members": {
+          "0": 1.5978876403059257,
+          "1": 1.6055801126178517,
+          "2": 1.5482234304715359,
+          "3": 1.549960210530628,
+          "4": 1.578579467478531
+        }
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
