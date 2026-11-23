@@ -255,3 +255,27 @@ def test_smooth_ece_bandwidth_is_its_fixed_point_and_small_when_calibrated():
     assert r["smooth_ece"] < 0.05 < smooth_ece(hot, y)["smooth_ece"]
     with pytest.raises(ValueError):
         smooth_ece_at(np.array([1.2]), np.array([1.0]), 0.1)
+
+
+def test_equal_mass_bins_match_the_loop_reference_with_ties():
+    """D-118: the vectorised tie ranks give exactly the bins of the former loop (bootstrap resamples have many ties)."""
+    import numpy as np
+
+    from lenser.uncertainty import _bins_equal_mass
+
+    def reference(conf, n_bins):
+        n = len(conf)
+        order = np.argsort(conf, kind="mergesort")
+        sc = conf[order]
+        ranks = np.empty(n)
+        start = np.flatnonzero(np.r_[True, sc[1:] != sc[:-1]])
+        stop = np.r_[start[1:], n]
+        for i, j in zip(start, stop):
+            ranks[order[i:j]] = (i + j - 1) / 2.0 + 1.0
+        return np.minimum(((ranks - 0.5) / n * n_bins).astype(int), n_bins - 1)
+
+    rng = np.random.default_rng(11)
+    for digits in (1, 2, 3, 6):
+        conf = np.round(rng.uniform(0.34, 1.0, 997), digits)[rng.integers(0, 997, 997)]
+        assert np.array_equal(_bins_equal_mass(conf, 15), reference(conf, 15))
+    assert np.array_equal(_bins_equal_mass(np.full(10, 0.5), 15), reference(np.full(10, 0.5), 15))

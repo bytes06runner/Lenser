@@ -38,8 +38,10 @@ def _bins_equal_mass(conf: np.ndarray, n_bins: int) -> np.ndarray:
     ranks = np.empty(n, dtype=np.float64)
     start = np.flatnonzero(np.r_[True, sorted_conf[1:] != sorted_conf[:-1]])  # first index of each tie group
     stop = np.r_[start[1:], n]
-    for i, j in zip(start, stop):
-        ranks[order[i:j]] = (i + j - 1) / 2.0 + 1.0  # average 1-based rank
+    # average 1-based rank of each tie group, assigned without a Python loop (D-118: bootstrap resamples have
+    # thousands of tie groups); the same arithmetic as the former loop, so the values are identical
+    group = np.cumsum(np.r_[True, sorted_conf[1:] != sorted_conf[:-1]]) - 1
+    ranks[order] = ((start + stop - 1) / 2.0 + 1.0)[group]
     return np.minimum(((ranks - 0.5) / n * n_bins).astype(int), n_bins - 1)
 
 
