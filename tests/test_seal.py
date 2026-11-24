@@ -277,3 +277,53 @@ def test_fix_model_path_needs_the_fix_checks(repo):
     d, _ = _ready(repo)
     with pytest.raises(SealError, match="open_sealed_set_for_fixes"):
         fix_model_path("models/fix/x.pt", open_sealed_set(d, repo), repo)
+
+
+# ------------------------------------------------------------------ stage 2 (D-138)
+
+
+def _stage2(repo, d):
+    from lenser.hashing import file_sha256 as sha
+
+    write_seal(d, "v2set")
+    commit_all(repo, "v2 seals")
+    git(repo, "tag", "prereg-v2")
+    m = repo / "models" / "m5.pt"
+    m.write_bytes(b"m5 weights")
+    (repo / "models" / "FROZEN_MANIFEST_v2.json").write_text(json.dumps({"models": {"models/m5.pt": sha(m)}}))
+    commit_all(repo, "freeze v2")
+    git(repo, "tag", "models-frozen-v2")
+    return m
+
+
+def test_stage2_sets_open_only_after_both_stage2_tags(repo):
+    from lenser.seal import open_sealed_set_stage2, stage2_model_path
+
+    _ready(repo)
+    d = repo / "data" / "sealed" / "v2set"
+    d.mkdir(parents=True)
+    (d / "images.npy").write_bytes(b"\x02")
+    with pytest.raises(SealError, match="does not exist"):
+        open_sealed_set_stage2(d, repo)
+    m = _stage2(repo, d)
+    info = open_sealed_set_stage2(d, repo)
+    assert stage2_model_path("models/m5.pt", info, repo) == m
+    assert frozen_model_path("models/resnet.pt", info, repo).name == "resnet.pt"     # stage-1 models still load
+    m.write_bytes(b"retrained")
+    with pytest.raises(SealError, match="differs"):
+        stage2_model_path("models/m5.pt", info, repo)
+
+
+def test_stage2_freeze_on_the_prereg_commit_is_refused(repo):
+    from lenser.seal import require_stage2
+
+    _ready(repo)
+    d = repo / "data" / "sealed" / "v2set"
+    d.mkdir(parents=True)
+    (d / "images.npy").write_bytes(b"\x02")
+    write_seal(d, "v2set")
+    commit_all(repo, "v2 seals")
+    git(repo, "tag", "prereg-v2")
+    git(repo, "tag", "models-frozen-v2", "prereg-v2")
+    with pytest.raises(SealError, match="strictly after"):
+        require_stage2(repo)

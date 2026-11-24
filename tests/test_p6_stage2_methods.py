@@ -1,0 +1,59 @@
+"""scripts/p6_stage2_methods.py (D-138): ensemble scoring and the stage-2 Kaggle CPU launchers."""
+
+import json
+import re
+
+import numpy as np
+import pytest
+
+from conftest import REPO_ROOT, load_module
+
+sm = load_module("scripts/p6_stage2_methods.py", "p6_stage2_methods_t")
+
+
+def test_ensemble_scores_known_answers():
+    y = np.array([0, 1, 2, 0])
+    sure = np.eye(3)[[0, 1, 2, 1]] * 0.97 + 0.01                  # last image confidently wrong (rows sum to 1)
+    ranks = [np.array([0.1, 0.2, 0.3, 0.95])] * 2                 # and the unfamiliarity score flags it
+    r = sm.ensemble_scores([sure, sure], ranks, y, thr_rank=0.8)
+    assert r["accuracy"] == 0.75 and r["confident_error_rate"] == 1.0
+    assert r["m1_at_threshold"] == {"coverage": 0.75, "selective_risk": 0.0}
+    assert r["augrc_m1"] < r["augrc_msp"] + 1e-12
+    assert r["worst_class_brier"] == pytest.approx(max(r["class_brier"].values()))
+    u = np.full((4, 3), 1 / 3)
+    assert sm.ensemble_scores([u, u], ranks, y, 0.8)["nll_exact"] == pytest.approx(np.log(3))
+
+
+CPU_JOBS = ["p6_stage2_render_k1", "p6_stage2_render_k2", "p6_ladder_v2_gen_a", "p6_ladder_v2_gen_b"]
+
+
+@pytest.mark.parametrize("name", CPU_JOBS)
+def test_stage2_cpu_launchers(name):
+    text = (REPO_ROOT / "kaggle/jobs" / name / "launch.py").read_text()
+    job = re.search(r'^JOB = "(.*)"$', text, flags=re.M).group(1)
+    assert (REPO_ROOT / job).exists() and "PINNED_COMMIT does not descend from prereg-v1" in text
+    meta = json.loads((REPO_ROOT / "kaggle/jobs" / name / "kernel-metadata.json").read_text())
+    assert meta["is_private"] and not meta["enable_gpu"] and meta["id"] == "srijeetbanerjee/lenser-" + name.replace("_", "-")
+
+
+def test_ladder_v2_sessions_cover_every_rung_once():
+    import yaml
+
+    rungs = set(yaml.safe_load((REPO_ROOT / "configs/p6_ladder_v2.yaml").read_text())["rungs"])
+    got = []
+    for name in ("p6_ladder_v2_gen_a", "p6_ladder_v2_gen_b"):
+        text = (REPO_ROOT / "kaggle/jobs" / name / "launch.py").read_text()
+        got += re.search(r'"--rungs", "([^"]+)"', text).group(1).split(",")
+    assert sorted(got) == sorted(rungs)
+
+
+def test_render_sessions_cover_the_slow_sets():
+    import yaml
+
+    sd = load_module("scripts/p6_stage2_data.py", "p6_stage2_data_t2")
+    specs = sd.set_specs(yaml.safe_load((REPO_ROOT / "configs/p6_stage2_v1.yaml").read_text()))
+    got = []
+    for name in ("p6_stage2_render_k1", "p6_stage2_render_k2"):
+        text = (REPO_ROOT / "kaggle/jobs" / name / "launch.py").read_text()
+        got += re.search(r'"--sets", "([^"]+)"', text).group(1).split(",")
+    assert set(got) <= set(specs) and {"k2_train", "k1_R4a_train", "k1_F4_train"} <= set(got)

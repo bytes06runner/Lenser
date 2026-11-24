@@ -272,3 +272,72 @@ def fix_model_path(rel: str, opened: dict[str, Any], repo_root: str | os.PathLik
     if file_sha256(path) != models[rel]:
         raise SealError(f"model file differs from the fix manifest: {rel}")
     return path
+
+
+# ------------------------------------------------------------------ stage 2 (docs/preregistration_v2_draft.md §6; D-138)
+
+PREREG_V2_TAG = "prereg-v2"
+FROZEN_V2_TAG = "models-frozen-v2"
+FROZEN_V2_MANIFEST = "models/FROZEN_MANIFEST_v2.json"
+
+
+def _manifest_at(tag: str, manifest: str, root: Path) -> dict[str, str]:
+    shown = _git(["show", f"{_commit_of(_ref(tag), root)}:{manifest}"], root)
+    if shown.returncode != 0:
+        raise SealError(f"{manifest} not found at tag {tag!r}")
+    try:
+        models = json.loads(shown.stdout)["models"]
+    except (json.JSONDecodeError, KeyError, TypeError):
+        raise SealError(f"{manifest} at {tag!r} is malformed") from None
+    if not isinstance(models, dict) or not models:
+        raise SealError(f"{manifest} lists no models")
+    for rel, expected in models.items():
+        _check_manifest_path(rel)
+        path = root / rel
+        if not path.is_file() or file_sha256(path) != expected:
+            raise SealError(f"model missing or differs from {manifest}: {rel}")
+    return models
+
+
+def require_stage2(repo_root: str | os.PathLike[str]) -> dict[str, dict[str, str]]:
+    """Stage-2 order of events: the stage-1 chain holds (prereg-v1 < models-frozen-v1); `prereg-v2` sits on a commit
+    strictly after `models-frozen-v1`; `models-frozen-v2` sits strictly after `prereg-v2`; both are ancestors of HEAD;
+    every model of both manifests is on disk as recorded at its tag. Returns {"stage1": ..., "stage2": ...}."""
+    root = Path(repo_root)
+    stage1 = require_frozen_models(root)
+    for t in (PREREG_V2_TAG, FROZEN_V2_TAG):
+        if not tag_exists(t, root):
+            raise SealError(f"tag {t!r} does not exist")
+    f1, p2, f2 = (_commit_of(_ref(t), root) for t in (DEFAULT_FROZEN_TAG, PREREG_V2_TAG, FROZEN_V2_TAG))
+    if f1 == p2 or not is_ancestor(f1, p2, root):
+        raise SealError(f"{PREREG_V2_TAG!r} must sit on a commit strictly after {DEFAULT_FROZEN_TAG!r}")
+    if p2 == f2 or not is_ancestor(p2, f2, root):
+        raise SealError(f"{FROZEN_V2_TAG!r} must sit on a commit strictly after {PREREG_V2_TAG!r}")
+    if not is_ancestor(f2, "HEAD", root):
+        raise SealError(f"{FROZEN_V2_TAG!r} is not an ancestor of HEAD")
+    return {"stage1": stage1, "stage2": _manifest_at(FROZEN_V2_TAG, FROZEN_V2_MANIFEST, root)}
+
+
+def open_sealed_set_stage2(set_dir: str | os.PathLike[str], repo_root: str | os.PathLike[str]) -> dict[str, Any]:
+    """Gatekeeper for stage-2 evaluation: require_stage2, then the set's files match its SEAL.json and SEAL.json
+    matches the copy committed at `prereg-v2`. `frozen_models` holds the stage-1 manifest (so frozen_model_path works
+    for them), `stage2_models` the stage-2 one."""
+    models = require_stage2(repo_root)
+    seal = verify_seal(set_dir)
+    verify_seal_against_tag(set_dir, repo_root, PREREG_V2_TAG)
+    return {"seal": seal, "frozen_models": models["stage1"], "stage2_models": models["stage2"],
+            "frozen_tag": DEFAULT_FROZEN_TAG, "prereg_tag": PREREG_V2_TAG}
+
+
+def stage2_model_path(rel: str, opened: dict[str, Any], repo_root: str | os.PathLike[str]) -> Path:
+    """The only way stage-2 evaluation code should get a stage-2 model file (M5, K1, K2)."""
+    models = opened.get("stage2_models")
+    if models is None:
+        raise SealError("open the set with open_sealed_set_stage2 first")
+    if rel not in models:
+        raise SealError(f"{rel!r} is not in the stage-2 manifest")
+    _check_manifest_path(rel)
+    path = Path(repo_root) / rel
+    if file_sha256(path) != models[rel]:
+        raise SealError(f"model file differs from the stage-2 manifest: {rel}")
+    return path

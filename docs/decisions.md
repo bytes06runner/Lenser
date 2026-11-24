@@ -1149,3 +1149,30 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - On the Mac, stored: the fresh val_shift (7 conditions), which M3 and M2's checks use locally.
   - Kaggle CPU sessions (no GPU quota), stored, attached to the GPU jobs: K1 F4 and R4a (real galaxies) and K2 (realistic CDM), which are slow to render.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** before any stage-2 training, a fingerprint of every training and validation image is written down and committed, so it can later be proven which images each model learned from. Cheap images are drawn on the Mac, slow ones on Kaggle's free CPU machines.
+
+### D-138 | 2026-11-24 | P6 | Stage-2 code, part 3: seal checks, the methods script, Kaggle CPU render jobs
+- **Hash records committed** (clean, from 7d6df90):
+  - `results/p6/stage2_data_mac_hashes_v1.json`: M5 train/val and K1 F1/F2/F3 train/val, hash only;
+  - `results/p6/stage2_data_val_shift_v1.json`: the fresh val_shift, stored locally.
+
+  Every set is distinct within itself and from the others.
+- **`lenser.seal`:** `require_stage2`, `open_sealed_set_stage2` and `stage2_model_path`. No v2 set opens unless:
+  - the stage-1 chain holds;
+  - `prereg-v2` sits strictly after `models-frozen-v1`;
+  - `models-frozen-v2` sits strictly after `prereg-v2`, and both are ancestors of HEAD;
+  - every model of both manifests is on disk as recorded;
+  - the set's SEAL.json matches its copy at `prereg-v2`.
+
+  So even the post-hoc methods on stage-1 models wait until every stage-2 model is frozen (plan §6). `.gitignore` admits `models/FROZEN_MANIFEST_v2.json`. Tests are in `tests/test_seal.py`.
+- **`scripts/p6_stage2_methods.py`:** M0, M1, M2 and M4 with the config's settings, from the frozen models' features and logits:
+  - M1's Gaussians and M2's curvature on the final R0 training split;
+  - references, priors and member temperatures on R0 validation;
+  - M1's threshold at the 80% quantile of the ENSEMBLE score (mean of member ranks) on R0 validation.
+
+  `--stage dev` runs on the v1 development ladder through the stage-1 seal checks; `--stage confirm` runs on v2 through the stage-2 checks. Tests are in `tests/test_p6_stage2_methods.py`.
+- **Kaggle CPU jobs** (no GPU quota):
+  - `kaggle/jobs/p6_stage2_render` with launchers `_k1` (K1 F4 and R4a, real galaxies) and `_k2` (realistic CDM): stored sets plus their hash records;
+  - `kaggle/jobs/p6_ladder_v2_rungs` with launchers `p6_ladder_v2_gen_a` (cheap rungs) and `_gen_b` (pyHalo rungs): the v2 ladder, generated and sealed as v1 was.
+
+  Tests check the guards and that every rung and every slow set is covered exactly once.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the lock for the fresh test sets is built. No method, old or new, can open them until both the new plan and all new models are locked. The slow images are handed to Kaggle's free CPU machines, and the script that measures the no-retraining repairs is ready for a dry run on the old test sets.
