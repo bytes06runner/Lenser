@@ -95,7 +95,7 @@ def run(cfg: dict, n: int, log=print) -> dict:
         return contrast_statistic([L.to_model_input(x, dataclasses.replace(rr, instrument=None), s)
                                    for x, s in zip(imgs_f7, seeds)])
 
-    c2 = bisect_log(noise_stat, 1e-4, 1.0, s_r0)
+    c2 = bisect_log(noise_stat, 1e-2, 1e3, s_r0)          # images are in counts (an F7 image peaks near 10^3-10^4)
     log(f"c2 extra noise rms = {c2['value']:.5f}")
     return {"design_split_id": split_id, "n_per_class": n, "contrast_R0": s_r0, "contrast_F7_hst_f160w": s_hst,
             "a_hi": a_hi, "c2_extra_noise_rms": c2}
