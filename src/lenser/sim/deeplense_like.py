@@ -278,9 +278,11 @@ def component_rng(seed: np.random.SeedSequence, component: str) -> np.random.Gen
 
 # ----------------------------------------------------------------------------- simulator
 
-# Observing conditions that may vary per image (realism augmentation, fix 3 of the pre-registration, D-078). Only
-# these two: they change the PSF object and the noise step, nothing the simulator pre-computes from its settings.
-CONDITION_KEYS = ("psf_fwhm", "background_rms")
+# Per-image conditions (realism augmentation, fix 3 of the pre-registration, D-078; stage 2's domain randomisation,
+# D-134). Only these: they change the PSF object, the noise step or the source amplitude, all read when an image is
+# drawn, nothing the simulator pre-computes from its settings. New keys are only ever appended: a key absent from a
+# rule draws no random numbers, so the draws of an existing rule (fix 3) are unchanged (tested).
+CONDITION_KEYS = ("psf_fwhm", "background_rms", "source_amp")
 
 
 def draw_conditions(seed: np.random.SeedSequence, rule: dict, base: "SimSettings") -> dict:

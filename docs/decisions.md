@@ -1084,3 +1084,14 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - **Order and budget:** the order of events with `models-frozen-v2`; a power file and development results before the tag; a GPU cut rule.
 - **Still open before the tag:** the stage-2 code (M1, M2, M4 and M3 implementations; extended conditions for the source amplitude; the v2 seal API; power and design scripts), the registry entries, the renders and their hashes, and a second review of the final draft.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** a tough reviewer found real holes in the first draft of the stage-2 plan: one wrong formula, a pass mark that was too easy, and many settings that could have been tuned later. All of these are now pinned down before anything runs, so whatever stage 2 finds will be hard to argue with.
+
+### D-134 | 2026-11-24 | P6 | Stage-2 code, part 1: per-image source brightness; the stage-2 library
+- **`lenser.sim.deeplense_like.CONDITION_KEYS`** gains `source_amp`, appended last. A rule without it draws no extra random numbers, so stage-1 fix 3's registered draws are unchanged: its recorded augmented hashes still reproduce in `tests/test_p6_fix3.py`, and the new test is in `tests/test_fix_data.py`. The fix-3 job is in any case pinned to 8e7a8db.
+- **`lenser.stage2`** (tests `tests/test_stage2.py`):
+  - worst-class Brier;
+  - M4 (calibrate then pool);
+  - M3's corrected guarded temperature and its fit;
+  - M1's relative Mahalanobis, rank averaging over members, the coverage threshold and selective risk;
+  - M2, an in-repo last-layer Laplace: full GGN, isotropic prior, probit predictive, prior chosen on a grid by validation NLL. It is tested against a finite-difference Hessian of the cross-entropy and against the MAP limit, so no new dependency is needed.
+- **A property to state in the plan:** the relative Mahalanobis score flags points that are unfamiliar to every class but typical of the data overall, such as images "between" classes. A point far out in every direction is far from the background too, and the subtraction cancels much of its score. This is the score's design (Ren et al., a lead), and the development results (D-130) show it flags the realistic-CDM errors for the ResNets. The plain class Mahalanobis distance is added to the plan as a descriptive comparator, with no test.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the simulator can now vary the source galaxy's brightness per image, without changing any image the earlier repair was registered with. The four no-retraining repairs and the main stage-2 score are written and checked against answers known in advance.

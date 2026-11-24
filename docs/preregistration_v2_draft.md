@@ -37,6 +37,8 @@ Post-hoc methods (frozen models, CPU):
   - Ensemble score: the mean over members of each member's score converted to its rank among the R0-validation
     scores (split 1).
   - The probabilities are M0's. M1 changes only which images are answered.
+  - Descriptive comparator (no test): the plain class Mahalanobis distance. The relative score flags images unfamiliar to
+    every class but typical overall; points far out in every direction are partly cancelled (D-134).
 - **M2 last-layer Laplace.**
   - Last layer only, full generalised Gauss-Newton on the final R0 training split.
   - Isotropic prior precision chosen from 41 log-spaced values in [1e-4, 1e4] by R0-validation NLL; probit

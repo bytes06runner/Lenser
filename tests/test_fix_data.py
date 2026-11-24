@@ -150,3 +150,22 @@ def test_hashing_script_on_a_tiny_config_uses_the_training_hash_space():
     assert res["splits"]["val_shift__R0"]["hashes"] == plain
     assert res["splits"]["val_shift__F2_noise_x8"]["hashes"] != plain
     assert all(v["n"] == 6 and v["n_distinct"] == 6 for v in res["splits"].values())
+
+
+@sim_needed
+def test_source_amp_condition_equals_changed_settings_and_leaves_fix3_draws_alone():
+    """D-134: source_amp varies per image like the observing conditions; a rule without it draws exactly as before."""
+    import dataclasses
+
+    from lenser.sim.deeplense_like import DeepLenseLikeSimulator, draw_conditions, image_seed, with_conditions
+
+    base = _tiny()
+    sim = DeepLenseLikeSimulator(base)
+    seed = image_seed(3, 0, 2, 5)
+    a, _ = with_conditions(sim, source_amp=80.0).simulate("axion", seed)
+    b, _ = DeepLenseLikeSimulator(dataclasses.replace(base, source_amp=80.0)).simulate("axion", seed)
+    assert np.array_equal(a, b) and not np.array_equal(a, sim.simulate("axion", seed)[0])
+    s = image_seed(1, 0, 0, 3)
+    old = draw_conditions(s, RULE, base)
+    new = draw_conditions(s, {**RULE, "source_amp": {"keep_probability": 0.25, "log_uniform": [5.0, 200.0]}}, base)
+    assert {k: new[k] for k in old} == old and 5.0 <= new["source_amp"] <= 200.0 or new["source_amp"] == base.source_amp
