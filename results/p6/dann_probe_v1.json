@@ -1,0 +1,68 @@
+{
+  "provenance": {
+    "config": {
+      "decision": "D-131",
+      "name": "p6_dann_probe_v1",
+      "post_hoc": true
+    },
+    "config_sha256": "06799fc531f60f367e79d2462a017b0154b4b5e8d8d6da4151107c415d345d36",
+    "created_utc": "2026-11-24T10:04:01+00:00",
+    "dataset_version": "final validation split + DANN target diagnostic (non-sealed)",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_dann_probe.py",
+      "sha256": "13e38e5f53cc40b4ca4577503265778cf879e5f9c3fbc5f69d9781161ade4fb5",
+      "tracked": true
+    },
+    "git_commit": "ee6fa561d55ead5ebec234cbcd34f72fa98c427c",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "dann": {
+      "0": {
+        "domain_head_abs_auc_minus_half": 0.08913161111111112,
+        "domain_head_auc": 0.5891316111111111,
+        "probe_auc": 0.9999998888888889
+      },
+      "1": {
+        "domain_head_abs_auc_minus_half": 0.043340055555555534,
+        "domain_head_auc": 0.5433400555555555,
+        "probe_auc": 0.9999153333333334
+      },
+      "2": {
+        "domain_head_abs_auc_minus_half": 0.015939333333333305,
+        "domain_head_auc": 0.5159393333333333,
+        "probe_auc": 1.0
+      }
+    },
+    "device": "mps",
+    "n_source": 9000,
+    "n_target": 3000,
+    "original": {
+      "0": {
+        "probe_auc": 1.0
+      },
+      "1": {
+        "probe_auc": 1.0
+      },
+      "2": {
+        "probe_auc": 1.0
+      }
+    },
+    "post_hoc": true
+  },
+  "schema": "lenser.results/v1"
+}

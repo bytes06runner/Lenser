@@ -1058,3 +1058,8 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 
   Together these show how much DANN reduced the domain information in the features, compared with no adaptation.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** this checks fairly whether the domain-adaptation repair really made clean and realistic images look alike inside the network. A fresh simple detector tries to tell them apart, in both the repaired and the original networks.
+
+### D-132 | 2026-11-24 | P6 | Reading of the DANN probe (post hoc)
+- **File:** `results/p6/dann_probe_v1.json` (clean, from ee6fa56).
+- **Reading:** the kept domain head of every DANN seed is close to chance at telling the target from the source. But a fresh linear probe on the same penultimate features separates them essentially perfectly, as it does for the original, unadapted models with the same seeds. DANN fooled its own adversary without removing the domain information from the features. Fix 4's adaptation is therefore expected to be weak. Its sealed evaluation (after `fixes-frozen-v1`) still runs exactly as registered. The paper states this probe result beside it, labelled post hoc. Correction to D-125's diagnostic wording, beyond D-126: "domain separation falls" holds only for the domain head, not for the features.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the repair's own built-in checker can no longer tell clean from realistic images. But a new, simple checker tells them apart perfectly, just as it can in the unrepaired networks. The repair hid the difference from one particular checker instead of removing it.
