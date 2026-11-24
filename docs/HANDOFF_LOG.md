@@ -209,3 +209,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-24 15:46 IST | Account A | Phase P6 (stage 2 design) | after 0678f01
 - Post-hoc re-reading of stage 1 (C022: Brier at or above a uniform guess on nearly every shift); feature and pixel diagnostics; DANN probe.
 - Stage 2 decided (D-127); its draft was independently reviewed and rewritten (v0.2, D-133). Next: stage-2 code, data renders, second review, then tag prereg-v2.
+
+## 2026-11-24 16:49 IST | Account A | Phase P6 (stage 2 build) | after 0f9b14d
+- Stage-2 code D-134 to D-138 committed and tested. Fresh data hash records committed. Dev run of the post-hoc methods running on the Mac; four Kaggle CPU jobs render the slow training sets and the v2 ladder.
