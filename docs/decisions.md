@@ -1138,3 +1138,14 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 
   `tests/test_stage2_config.py` ties it to the design results, the registry, the v2 ladder, the stage-1 conditions and the plan's numbers. It also checks that every Holm family can reject with 20,000 resamples, and that bucket 8 is used only by the v2 test rungs.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** every number the stage-2 plan needs is now written in one checked file, so nothing can be adjusted quietly later.
+
+### D-137 | 2026-11-24 | P6 | Stage-2 data script; where each set is rendered
+- `scripts/p6_stage2_data.py` (tests `tests/test_p6_stage2_data.py`) renders any registered stage-2 set and records every image's content hash. That record is committed before `prereg-v2`, and is what the GPU jobs check against.
+  - **M5 sets** go through `lenser.data` with per-image conditions: the same path the GPU job re-renders through, tested equal to `generate_sim_split`. `iter_sim_split_blocks` gains an optional `conditions` argument (unchanged without it).
+  - **The other sets** go through the ladder's render path.
+  - **Hash-only runs** keep no images in memory or on disk.
+- **Where:**
+  - On the Mac, hash only: M5 train/val and K1 F1/F2/F3 train/val. They are cheap, and the GPU job re-renders them.
+  - On the Mac, stored: the fresh val_shift (7 conditions), which M3 and M2's checks use locally.
+  - Kaggle CPU sessions (no GPU quota), stored, attached to the GPU jobs: K1 F4 and R4a (real galaxies) and K2 (realistic CDM), which are slow to render.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** before any stage-2 training, a fingerprint of every training and validation image is written down and committed, so it can later be proven which images each model learned from. Cheap images are drawn on the Mac, slow ones on Kaggle's free CPU machines.

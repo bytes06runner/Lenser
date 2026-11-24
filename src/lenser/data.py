@@ -132,23 +132,24 @@ def generate_sim_split(settings_dict: dict, base_seed: int, split_id: int, n_per
 
 
 def iter_sim_split_blocks(settings_dict: dict, base_seed: int, split_id: int, n_per_class: int,
-                          workers: int = 1, block: int = 250):
+                          workers: int = 1, block: int = 250, conditions: dict | None = None):
     """The images of generate_sim_split, one block at a time in the same canonical order: yields
     (class_id, start, X float16, hashes). For splits too large to hold in memory (the 90,000 R0 training images of
-    the lensing-blind floor, D-107); concatenating the hashes gives the same digest as generate_sim_split."""
+    the lensing-blind floor, D-107); concatenating the hashes gives the same digest as generate_sim_split (with the
+    same `conditions`, D-137)."""
     from lenser.sim.deeplense_like import CLASSES
 
     jobs = [(base_seed, split_id, c, s, min(s + block, n_per_class))
             for c in range(len(CLASSES)) for s in range(0, n_per_class, block)]
     if workers <= 1:
-        _init_worker(settings_dict, None)
+        _init_worker(settings_dict, conditions)
         for j in jobs:
             yield _make_block(j)
         return
     from lenser.parallel import prewarm_caches
 
     prewarm_caches()
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(settings_dict, None)) as ex:
+    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(settings_dict, conditions)) as ex:
         pending = {}
         nxt = 0
         for k in range(min(len(jobs), 2 * workers)):       # at most 2 blocks per worker in flight (bounded memory)
