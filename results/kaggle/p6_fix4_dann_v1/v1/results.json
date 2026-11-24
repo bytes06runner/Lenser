@@ -1,0 +1,3422 @@
+{
+  "provenance": {
+    "config": {
+      "max_seconds": 39600,
+      "model": "resnet18_pt",
+      "name": "p6_fix4_dann_v1",
+      "pretrained": true,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "source": {
+        "config": "configs/p4_final_models_v1.yaml"
+      },
+      "target": {
+        "expected_hashes": "results/p4/fix_data_hashes_v1.json",
+        "file": "dann_target.npz",
+        "n_classes": 3,
+        "n_per_class": 11000,
+        "render_record": "results/p6/fix_data_render_v1.json",
+        "set": "dann_target",
+        "train_n_per_class": 10000
+      },
+      "train": {
+        "amp": true,
+        "augment": true,
+        "batch_size": 128,
+        "decay_norm_and_bias": false,
+        "epochs": 50,
+        "eval_batch_size": 512,
+        "gamma": 10.0,
+        "head_layers": [
+          512,
+          1024,
+          1024,
+          1
+        ],
+        "lr": 0.0003,
+        "min_progress": 0.5,
+        "warmup_epochs": 2,
+        "weight_decay": 0.05
+      }
+    },
+    "config_sha256": "22ad1266f00b29760c0b0d028832c97e9f8a0a62a4223adde4a6f74a22a7a0ba",
+    "created_utc": "2026-11-23T23:37:33+00:00",
+    "dataset_version": "lenser.sim:deeplensesim_model_I:p4_final_v1:7e85c35e401c635d+dann_target:c7a7bb27f504517e",
+    "entry_point": {
+      "clean": true,
+      "path": "kaggle/jobs/p6_fix4_dann_v1/job.py",
+      "sha256": "e6c9195ae6a228ae3295b1bbb99e97c017763e5fb86af6e2fbb4f21ba67285cc",
+      "tracked": true
+    },
+    "git_commit": "8e7a8db4ed10aceaf66bd5e1d0afb9e360ff0b17",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.3",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.1.3",
+      "pyHalo": null,
+      "pyyaml": "6.0.3",
+      "timm": "1.0.30",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    },
+    "python_version": "3.13.16",
+    "seed": 0
+  },
+  "results": {
+    "chunks": [
+      {
+        "best_epoch": 49,
+        "files": {
+          "logits": {
+            "path": "logits/dann_resnet18_pt__s0.npz",
+            "sha256": "3ba0a386fdc48e9a5bf3340b1e75901c265cf57fdb6d4ebec2782c70e32baa0f"
+          },
+          "model": {
+            "path": "models/dann_resnet18_pt__s0.pt",
+            "sha256": "a74247256333d59a86bf2529457e1f12c050b30e2764c552e5b38645c9454d47"
+          }
+        },
+        "final_state_sha256": "b04c28aca661b801a9929267dcf8d2458d718f8134f23be775e6b555e3900f19",
+        "fix": "fix4_dann",
+        "history": [
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.99975,
+              "target_mean_confidence": 0.7324150277171845,
+              "target_predicted_shares": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "epoch": 0,
+            "lambda_at_end": 0.0996679946249559,
+            "progress_at_end": 0.02,
+            "seconds": 189.29813694953918,
+            "train_ce": 0.6082038036982218,
+            "train_domain_accuracy": 0.9754179012404548,
+            "train_domain_bce": 0.07441063984538325,
+            "val_accuracy": 0.7178888888888889,
+            "val_nll": 0.6066077312461051
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.7948333333333333,
+              "target_mean_confidence": 0.9379784097912977,
+              "target_predicted_shares": [
+                0.18833333333333332,
+                0.7966666666666666,
+                0.015
+              ]
+            },
+            "epoch": 1,
+            "lambda_at_end": 0.197375320224904,
+            "progress_at_end": 0.04,
+            "seconds": 178.30563378334045,
+            "train_ce": 0.2766776102595859,
+            "train_domain_accuracy": 0.896913580248091,
+            "train_domain_bce": 0.49209516826681793,
+            "val_accuracy": 0.39744444444444443,
+            "val_nll": 5.78455640085716
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.21391666666666667,
+              "target_mean_confidence": 0.9269138554039565,
+              "target_predicted_shares": [
+                0.18566666666666667,
+                0.5476666666666666,
+                0.26666666666666666
+              ]
+            },
+            "epoch": 2,
+            "lambda_at_end": 0.2913126124515908,
+            "progress_at_end": 0.06,
+            "seconds": 178.45122456550598,
+            "train_ce": 0.27259886346393164,
+            "train_domain_accuracy": 0.709040123462677,
+            "train_domain_bce": 0.7379653201738994,
+            "val_accuracy": 0.6967777777777778,
+            "val_nll": 0.6651023682765854
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4683333333333333,
+              "target_mean_confidence": 0.9054372825707907,
+              "target_predicted_shares": [
+                0.28,
+                0.3923333333333333,
+                0.32766666666666666
+              ]
+            },
+            "epoch": 3,
+            "lambda_at_end": 0.379948962255225,
+            "progress_at_end": 0.08,
+            "seconds": 178.18541860580444,
+            "train_ce": 0.21562758523093328,
+            "train_domain_accuracy": 0.561062962961197,
+            "train_domain_bce": 0.6891038631863065,
+            "val_accuracy": 0.6584444444444445,
+            "val_nll": 0.7911350632498424
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4255833333333333,
+              "target_mean_confidence": 0.8908092524265757,
+              "target_predicted_shares": [
+                0.29733333333333334,
+                0.49433333333333335,
+                0.20833333333333334
+              ]
+            },
+            "epoch": 4,
+            "lambda_at_end": 0.4621171572600098,
+            "progress_at_end": 0.1,
+            "seconds": 178.64375495910645,
+            "train_ce": 0.20615379509396023,
+            "train_domain_accuracy": 0.5431253086407979,
+            "train_domain_bce": 0.6956050126605564,
+            "val_accuracy": 0.9205555555555556,
+            "val_nll": 0.21310766694510752
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.8555,
+              "target_mean_confidence": 0.8999414421094416,
+              "target_predicted_shares": [
+                0.11266666666666666,
+                0.8286666666666667,
+                0.058666666666666666
+              ]
+            },
+            "epoch": 5,
+            "lambda_at_end": 0.5370495669980351,
+            "progress_at_end": 0.12,
+            "seconds": 178.2148311138153,
+            "train_ce": 0.1968241691271464,
+            "train_domain_accuracy": 0.5654302469147576,
+            "train_domain_bce": 0.6896852418263754,
+            "val_accuracy": 0.9021111111111111,
+            "val_nll": 0.2290742138898973
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.38558333333333333,
+              "target_mean_confidence": 0.9077234462330916,
+              "target_predicted_shares": [
+                0.30533333333333335,
+                0.38233333333333336,
+                0.31233333333333335
+              ]
+            },
+            "epoch": 6,
+            "lambda_at_end": 0.6043677771171636,
+            "progress_at_end": 0.14,
+            "seconds": 177.78349947929382,
+            "train_ce": 0.18984028600056965,
+            "train_domain_accuracy": 0.537225308640798,
+            "train_domain_bce": 0.6903435088475546,
+            "val_accuracy": 0.7391111111111112,
+            "val_nll": 0.5271773521598497
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5699166666666666,
+              "target_mean_confidence": 0.9215042928302711,
+              "target_predicted_shares": [
+                0.27,
+                0.4053333333333333,
+                0.32466666666666666
+              ]
+            },
+            "epoch": 7,
+            "lambda_at_end": 0.6640367702678489,
+            "progress_at_end": 0.16,
+            "seconds": 177.72993874549866,
+            "train_ce": 0.162006608707375,
+            "train_domain_accuracy": 0.5145537037054698,
+            "train_domain_bce": 0.6926708749347263,
+            "val_accuracy": 0.907,
+            "val_nll": 0.2596452812433533
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.47275,
+              "target_mean_confidence": 0.9329723727654752,
+              "target_predicted_shares": [
+                0.28633333333333333,
+                0.37,
+                0.3436666666666667
+              ]
+            },
+            "epoch": 8,
+            "lambda_at_end": 0.7162978701990246,
+            "progress_at_end": 0.18,
+            "seconds": 177.76418566703796,
+            "train_ce": 0.15807432584232753,
+            "train_domain_accuracy": 0.5223839506202274,
+            "train_domain_bce": 0.69256635933982,
+            "val_accuracy": 0.8888888888888888,
+            "val_nll": 0.3060714284000622
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.7245,
+              "target_mean_confidence": 0.9132604528906652,
+              "target_predicted_shares": [
+                0.272,
+                0.4756666666666667,
+                0.25233333333333335
+              ]
+            },
+            "epoch": 9,
+            "lambda_at_end": 0.7615941559557646,
+            "progress_at_end": 0.2,
+            "seconds": 177.87429928779602,
+            "train_ce": 0.1612091605451372,
+            "train_domain_accuracy": 0.5201969135814243,
+            "train_domain_bce": 0.6949790975040859,
+            "val_accuracy": 0.9325555555555556,
+            "val_nll": 0.1579086408015401
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.20491666666666666,
+              "target_mean_confidence": 0.9273739019591188,
+              "target_predicted_shares": [
+                0.3016666666666667,
+                0.355,
+                0.3433333333333333
+              ]
+            },
+            "epoch": 10,
+            "lambda_at_end": 0.8004990217606296,
+            "progress_at_end": 0.22,
+            "seconds": 178.230295419693,
+            "train_ce": 0.14411159235106574,
+            "train_domain_accuracy": 0.5127487654368083,
+            "train_domain_bce": 0.6928230897161696,
+            "val_accuracy": 0.8144444444444444,
+            "val_nll": 0.46820495818470276
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.17908333333333334,
+              "target_mean_confidence": 0.9409371113599679,
+              "target_predicted_shares": [
+                0.28933333333333333,
+                0.5376666666666666,
+                0.173
+              ]
+            },
+            "epoch": 11,
+            "lambda_at_end": 0.8336546070121553,
+            "progress_at_end": 0.24,
+            "seconds": 177.75084924697876,
+            "train_ce": 0.15720299798647563,
+            "train_domain_accuracy": 0.5279543209923638,
+            "train_domain_bce": 0.6956191349135504,
+            "val_accuracy": 0.9091111111111111,
+            "val_nll": 0.24845079371292608
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.2798333333333333,
+              "target_mean_confidence": 0.9368755769054591,
+              "target_predicted_shares": [
+                0.2936666666666667,
+                0.36966666666666664,
+                0.33666666666666667
+              ]
+            },
+            "epoch": 12,
+            "lambda_at_end": 0.8617231593133066,
+            "progress_at_end": 0.26,
+            "seconds": 177.494145154953,
+            "train_ce": 0.16262210005521774,
+            "train_domain_accuracy": 0.5275216049406264,
+            "train_domain_bce": 0.6930354680909051,
+            "val_accuracy": 0.7855555555555556,
+            "val_nll": 0.531850499443616
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.38008333333333333,
+              "target_mean_confidence": 0.9392899617528756,
+              "target_predicted_shares": [
+                0.334,
+                0.3616666666666667,
+                0.30433333333333334
+              ]
+            },
+            "epoch": 13,
+            "lambda_at_end": 0.8853516482022625,
+            "progress_at_end": 0.28,
+            "seconds": 177.40408754348755,
+            "train_ce": 0.13518622692161136,
+            "train_domain_accuracy": 0.5124746913592021,
+            "train_domain_bce": 0.6932435999234517,
+            "val_accuracy": 0.9385555555555556,
+            "val_nll": 0.14954296245284282
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.2881666666666667,
+              "target_mean_confidence": 0.9269106297433737,
+              "target_predicted_shares": [
+                0.30266666666666664,
+                0.3546666666666667,
+                0.3426666666666667
+              ]
+            },
+            "epoch": 14,
+            "lambda_at_end": 0.9051482536448667,
+            "progress_at_end": 0.3,
+            "seconds": 177.23160576820374,
+            "train_ce": 0.13194482875400118,
+            "train_domain_accuracy": 0.5082740740776062,
+            "train_domain_bce": 0.6936386446211074,
+            "val_accuracy": 0.9084444444444445,
+            "val_nll": 0.27684026405548545
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4524166666666667,
+              "target_mean_confidence": 0.945887645158915,
+              "target_predicted_shares": [
+                0.3283333333333333,
+                0.3863333333333333,
+                0.2853333333333333
+              ]
+            },
+            "epoch": 15,
+            "lambda_at_end": 0.9216685544064713,
+            "progress_at_end": 0.32,
+            "seconds": 177.28609991073608,
+            "train_ce": 0.13387943408754135,
+            "train_domain_accuracy": 0.5094845679071215,
+            "train_domain_bce": 0.6925151352564494,
+            "val_accuracy": 0.6915555555555556,
+            "val_nll": 0.6413114571714297
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.47925,
+              "target_mean_confidence": 0.946885062111451,
+              "target_predicted_shares": [
+                0.31466666666666665,
+                0.4036666666666667,
+                0.2816666666666667
+              ]
+            },
+            "epoch": 16,
+            "lambda_at_end": 0.9354090706030991,
+            "progress_at_end": 0.34,
+            "seconds": 177.41713857650757,
+            "train_ce": 0.125021396223704,
+            "train_domain_accuracy": 0.5118524691369798,
+            "train_domain_bce": 0.6945519701851739,
+            "val_accuracy": 0.91,
+            "val_nll": 0.2521718263585748
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.25,
+              "target_mean_confidence": 0.9487128459919919,
+              "target_predicted_shares": [
+                0.37066666666666664,
+                0.31566666666666665,
+                0.31366666666666665
+              ]
+            },
+            "epoch": 17,
+            "lambda_at_end": 0.9468060128462681,
+            "progress_at_end": 0.36,
+            "seconds": 177.14749717712402,
+            "train_ce": 0.13152925143241884,
+            "train_domain_accuracy": 0.515174691359202,
+            "train_domain_bce": 0.6947266619576348,
+            "val_accuracy": 0.9264444444444444,
+            "val_nll": 0.2500221891610738
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.25,
+              "target_mean_confidence": 0.9545456032842661,
+              "target_predicted_shares": [
+                0.27066666666666667,
+                0.47733333333333333,
+                0.252
+              ]
+            },
+            "epoch": 18,
+            "lambda_at_end": 0.9562374581277389,
+            "progress_at_end": 0.38,
+            "seconds": 177.1306493282318,
+            "train_ce": 0.13008430151939393,
+            "train_domain_accuracy": 0.5299358024703131,
+            "train_domain_bce": 0.6964043788803949,
+            "val_accuracy": 0.9488888888888889,
+            "val_nll": 0.1241382717086033
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4811666666666667,
+              "target_mean_confidence": 0.9437013505988401,
+              "target_predicted_shares": [
+                0.36766666666666664,
+                0.325,
+                0.30733333333333335
+              ]
+            },
+            "epoch": 19,
+            "lambda_at_end": 0.9640275800758169,
+            "progress_at_end": 0.4,
+            "seconds": 177.15576577186584,
+            "train_ce": 0.10697412104606628,
+            "train_domain_accuracy": 0.5245802469147576,
+            "train_domain_bce": 0.6925366086430019,
+            "val_accuracy": 0.9444444444444444,
+            "val_nll": 0.14463176595896865
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.47875,
+              "target_mean_confidence": 0.9382959171447987,
+              "target_predicted_shares": [
+                0.28833333333333333,
+                0.44166666666666665,
+                0.27
+              ]
+            },
+            "epoch": 20,
+            "lambda_at_end": 0.9704519366134539,
+            "progress_at_end": 0.42,
+            "seconds": 177.3414659500122,
+            "train_ce": 0.10261574416690403,
+            "train_domain_accuracy": 0.5095049382739597,
+            "train_domain_bce": 0.6932900243865119,
+            "val_accuracy": 0.5266666666666666,
+            "val_nll": 1.5148740340540943
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.2866666666666667,
+              "target_mean_confidence": 0.9375671793243849,
+              "target_predicted_shares": [
+                0.29333333333333333,
+                0.3983333333333333,
+                0.30833333333333335
+              ]
+            },
+            "epoch": 21,
+            "lambda_at_end": 0.9757431300314514,
+            "progress_at_end": 0.44,
+            "seconds": 177.18076395988464,
+            "train_ce": 0.10196613867812686,
+            "train_domain_accuracy": 0.5154296296331617,
+            "train_domain_bce": 0.6926246498213874,
+            "val_accuracy": 0.9495555555555556,
+            "val_nll": 0.14959392353430317
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.43766666666666665,
+              "target_mean_confidence": 0.9380453084036311,
+              "target_predicted_shares": [
+                0.289,
+                0.38666666666666666,
+                0.3243333333333333
+              ]
+            },
+            "epoch": 22,
+            "lambda_at_end": 0.9800963962661915,
+            "progress_at_end": 0.46,
+            "seconds": 177.13686442375183,
+            "train_ce": 0.09988333972295126,
+            "train_domain_accuracy": 0.5050413580258687,
+            "train_domain_bce": 0.6933437456448873,
+            "val_accuracy": 0.9516666666666667,
+            "val_nll": 0.13172639279897208
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.3385,
+              "target_mean_confidence": 0.9420652223902788,
+              "target_predicted_shares": [
+                0.3233333333333333,
+                0.362,
+                0.31466666666666665
+              ]
+            },
+            "epoch": 23,
+            "lambda_at_end": 0.9836748576936802,
+            "progress_at_end": 0.48,
+            "seconds": 177.17626690864563,
+            "train_ce": 0.09052104021178352,
+            "train_domain_accuracy": 0.5137481481499142,
+            "train_domain_bce": 0.6937328211466471,
+            "val_accuracy": 0.9196666666666666,
+            "val_nll": 0.27806869182352967
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.47258333333333336,
+              "target_mean_confidence": 0.9101265749185035,
+              "target_predicted_shares": [
+                0.22366666666666668,
+                0.4736666666666667,
+                0.30266666666666664
+              ]
+            },
+            "epoch": 24,
+            "lambda_at_end": 0.9866142981514305,
+            "progress_at_end": 0.5,
+            "seconds": 177.02626752853394,
+            "train_ce": 0.11272260302437677,
+            "train_domain_accuracy": 0.5342216049406263,
+            "train_domain_bce": 0.7088732056405809,
+            "val_accuracy": 0.9515555555555556,
+            "val_nll": 0.1417428432860302
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6965833333333333,
+              "target_mean_confidence": 0.9531333949812518,
+              "target_predicted_shares": [
+                0.334,
+                0.39366666666666666,
+                0.2723333333333333
+              ]
+            },
+            "epoch": 25,
+            "lambda_at_end": 0.989027402201099,
+            "progress_at_end": 0.52,
+            "seconds": 176.77089071273804,
+            "train_ce": 0.09672016731103261,
+            "train_domain_accuracy": 0.49528456790712144,
+            "train_domain_bce": 0.6985945007748074,
+            "val_accuracy": 0.9482222222222222,
+            "val_nll": 0.16981515898220673
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.70975,
+              "target_mean_confidence": 0.9318599623013871,
+              "target_predicted_shares": [
+                0.24533333333333332,
+                0.4076666666666667,
+                0.347
+              ]
+            },
+            "epoch": 26,
+            "lambda_at_end": 0.9910074536781177,
+            "progress_at_end": 0.54,
+            "seconds": 177.02169823646545,
+            "train_ce": 0.08558671905464596,
+            "train_domain_accuracy": 0.4967987654315101,
+            "train_domain_bce": 0.6936930557780796,
+            "val_accuracy": 0.9056666666666666,
+            "val_nll": 0.2274351359322112
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.69525,
+              "target_mean_confidence": 0.9470176822425903,
+              "target_predicted_shares": [
+                0.27566666666666667,
+                0.3863333333333333,
+                0.338
+              ]
+            },
+            "epoch": 27,
+            "lambda_at_end": 0.9926315202011282,
+            "progress_at_end": 0.56,
+            "seconds": 176.81492018699646,
+            "train_ce": 0.08293580938975016,
+            "train_domain_accuracy": 0.5003240740723081,
+            "train_domain_bce": 0.6949146906852722,
+            "val_accuracy": 0.9678888888888889,
+            "val_nll": 0.08581975088752622
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6064166666666667,
+              "target_mean_confidence": 0.9529474653608881,
+              "target_predicted_shares": [
+                0.304,
+                0.3486666666666667,
+                0.3473333333333333
+              ]
+            },
+            "epoch": 28,
+            "lambda_at_end": 0.9939631673505833,
+            "progress_at_end": 0.58,
+            "seconds": 177.04331851005554,
+            "train_ce": 0.07628777358134588,
+            "train_domain_accuracy": 0.5156290123515659,
+            "train_domain_bce": 0.6932136837641398,
+            "val_accuracy": 0.9594444444444444,
+            "val_nll": 0.11939394423307696
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.46625,
+              "target_mean_confidence": 0.9573162143219751,
+              "target_predicted_shares": [
+                0.303,
+                0.37233333333333335,
+                0.32466666666666666
+              ]
+            },
+            "epoch": 29,
+            "lambda_at_end": 0.9950547536867307,
+            "progress_at_end": 0.6,
+            "seconds": 177.2010633945465,
+            "train_ce": 0.07292600861920251,
+            "train_domain_accuracy": 0.5172672839482625,
+            "train_domain_bce": 0.6930110066307915,
+            "val_accuracy": 0.9662222222222222,
+            "val_nll": 0.09101962963763496
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6159166666666667,
+              "target_mean_confidence": 0.9528431172733101,
+              "target_predicted_shares": [
+                0.29033333333333333,
+                0.387,
+                0.32266666666666666
+              ]
+            },
+            "epoch": 30,
+            "lambda_at_end": 0.9959493592219002,
+            "progress_at_end": 0.62,
+            "seconds": 177.5134620666504,
+            "train_ce": 0.06974442870616913,
+            "train_domain_accuracy": 0.5278148148165809,
+            "train_domain_bce": 0.6925154089821709,
+            "val_accuracy": 0.9691111111111111,
+            "val_nll": 0.0847046420671923
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.32816666666666666,
+              "target_mean_confidence": 0.9522234405783908,
+              "target_predicted_shares": [
+                0.27066666666666667,
+                0.4066666666666667,
+                0.32266666666666666
+              ]
+            },
+            "epoch": 31,
+            "lambda_at_end": 0.9966823978396511,
+            "progress_at_end": 0.64,
+            "seconds": 177.4242558479309,
+            "train_ce": 0.06821266241470973,
+            "train_domain_accuracy": 0.5127981481499142,
+            "train_domain_bce": 0.6929800173971388,
+            "val_accuracy": 0.9667777777777777,
+            "val_nll": 0.09746514075310454
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.49816666666666665,
+              "target_mean_confidence": 0.9591588110282518,
+              "target_predicted_shares": [
+                0.301,
+                0.37533333333333335,
+                0.32366666666666666
+              ]
+            },
+            "epoch": 32,
+            "lambda_at_end": 0.9972829600991422,
+            "progress_at_end": 0.66,
+            "seconds": 177.2163965702057,
+            "train_ce": 0.06593768655988905,
+            "train_domain_accuracy": 0.4936530864185757,
+            "train_domain_bce": 0.6936019306076897,
+            "val_accuracy": 0.9714444444444444,
+            "val_nll": 0.07749384065976875
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.30716666666666664,
+              "target_mean_confidence": 0.9665204797132241,
+              "target_predicted_shares": [
+                0.31166666666666665,
+                0.37066666666666664,
+                0.31766666666666665
+              ]
+            },
+            "epoch": 33,
+            "lambda_at_end": 0.9977749279342796,
+            "progress_at_end": 0.68,
+            "seconds": 177.28896856307983,
+            "train_ce": 0.06440355954302682,
+            "train_domain_accuracy": 0.5143728395038181,
+            "train_domain_bce": 0.692329752307468,
+            "val_accuracy": 0.9628888888888889,
+            "val_nll": 0.11696622257772879
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.70975,
+              "target_mean_confidence": 0.958717994346868,
+              "target_predicted_shares": [
+                0.2956666666666667,
+                0.4,
+                0.30433333333333334
+              ]
+            },
+            "epoch": 34,
+            "lambda_at_end": 0.9981778976111988,
+            "progress_at_end": 0.7,
+            "seconds": 177.2339951992035,
+            "train_ce": 0.06209199702739716,
+            "train_domain_accuracy": 0.49860246913697986,
+            "train_domain_bce": 0.6944350043932597,
+            "val_accuracy": 0.9704444444444444,
+            "val_nll": 0.08548925848683542
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.36333333333333334,
+              "target_mean_confidence": 0.9649693809834284,
+              "target_predicted_shares": [
+                0.34,
+                0.3243333333333333,
+                0.33566666666666667
+              ]
+            },
+            "epoch": 35,
+            "lambda_at_end": 0.9985079423323266,
+            "progress_at_end": 0.72,
+            "seconds": 177.75737476348877,
+            "train_ce": 0.0590973870171441,
+            "train_domain_accuracy": 0.49483271605173745,
+            "train_domain_bce": 0.6942603837119209,
+            "val_accuracy": 0.9526666666666667,
+            "val_nll": 0.15414721494756328
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.3545833333333333,
+              "target_mean_confidence": 0.9593290326870979,
+              "target_predicted_shares": [
+                0.32,
+                0.36766666666666664,
+                0.31233333333333335
+              ]
+            },
+            "epoch": 36,
+            "lambda_at_end": 0.9987782412811312,
+            "progress_at_end": 0.74,
+            "seconds": 177.47903728485107,
+            "train_ce": 0.05689840955204434,
+            "train_domain_accuracy": 0.5113018518500858,
+            "train_domain_bce": 0.6936680650181241,
+            "val_accuracy": 0.9604444444444444,
+            "val_nll": 0.1351045043819896
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.47883333333333333,
+              "target_mean_confidence": 0.966756118952128,
+              "target_predicted_shares": [
+                0.33266666666666667,
+                0.35733333333333334,
+                0.31
+              ]
+            },
+            "epoch": 37,
+            "lambda_at_end": 0.998999597785841,
+            "progress_at_end": 0.76,
+            "seconds": 177.45655250549316,
+            "train_ce": 0.054625217510594265,
+            "train_domain_accuracy": 0.483690123462677,
+            "train_domain_bce": 0.6955515208986071,
+            "val_accuracy": 0.9734444444444444,
+            "val_nll": 0.07870766751419452
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.2520833333333333,
+              "target_mean_confidence": 0.9713108019146551,
+              "target_predicted_shares": [
+                0.323,
+                0.33866666666666667,
+                0.3383333333333333
+              ]
+            },
+            "epoch": 38,
+            "lambda_at_end": 0.9991808656700278,
+            "progress_at_end": 0.78,
+            "seconds": 177.28937458992004,
+            "train_ce": 0.05079969628122118,
+            "train_domain_accuracy": 0.4795839506149292,
+            "train_domain_bce": 0.6941368377049764,
+            "val_accuracy": 0.9722222222222222,
+            "val_nll": 0.07580522503116503
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.55825,
+              "target_mean_confidence": 0.9711570466050322,
+              "target_predicted_shares": [
+                0.31633333333333336,
+                0.361,
+                0.32266666666666666
+              ]
+            },
+            "epoch": 39,
+            "lambda_at_end": 0.9993292997390673,
+            "progress_at_end": 0.8,
+            "seconds": 177.4129660129547,
+            "train_ce": 0.05053962663544549,
+            "train_domain_accuracy": 0.5041783950646719,
+            "train_domain_bce": 0.6931977836926778,
+            "val_accuracy": 0.9757777777777777,
+            "val_nll": 0.07229532441618207
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.32825,
+              "target_mean_confidence": 0.9696175834819823,
+              "target_predicted_shares": [
+                0.324,
+                0.36666666666666664,
+                0.30933333333333335
+              ]
+            },
+            "epoch": 40,
+            "lambda_at_end": 0.9994508436877971,
+            "progress_at_end": 0.82,
+            "seconds": 176.91930150985718,
+            "train_ce": 0.04753880483309428,
+            "train_domain_accuracy": 0.48869814814461604,
+            "train_domain_bce": 0.6937296744982402,
+            "val_accuracy": 0.9765555555555555,
+            "val_nll": 0.06661156024221065
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.40525,
+              "target_mean_confidence": 0.9735852867797263,
+              "target_predicted_shares": [
+                0.32033333333333336,
+                0.3596666666666667,
+                0.32
+              ]
+            },
+            "epoch": 41,
+            "lambda_at_end": 0.9995503664595333,
+            "progress_at_end": 0.84,
+            "seconds": 176.80743622779846,
+            "train_ce": 0.04610386955870523,
+            "train_domain_accuracy": 0.5093086419741313,
+            "train_domain_bce": 0.6927566881391737,
+            "val_accuracy": 0.9773333333333334,
+            "val_nll": 0.06761080015885572
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5135833333333333,
+              "target_mean_confidence": 0.9726400702734942,
+              "target_predicted_shares": [
+                0.32366666666666666,
+                0.37066666666666664,
+                0.30566666666666664
+              ]
+            },
+            "epoch": 42,
+            "lambda_at_end": 0.9996318561900732,
+            "progress_at_end": 0.86,
+            "seconds": 176.77135181427002,
+            "train_ce": 0.043929016706678606,
+            "train_domain_accuracy": 0.5021888888888889,
+            "train_domain_bce": 0.69285856540468,
+            "val_accuracy": 0.9767777777777777,
+            "val_nll": 0.0661436436360699
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.36283333333333334,
+              "target_mean_confidence": 0.9716755100272086,
+              "target_predicted_shares": [
+                0.33766666666666667,
+                0.3476666666666667,
+                0.31466666666666665
+              ]
+            },
+            "epoch": 43,
+            "lambda_at_end": 0.9996985792838806,
+            "progress_at_end": 0.88,
+            "seconds": 176.67228865623474,
+            "train_ce": 0.04276876797278722,
+            "train_domain_accuracy": 0.5309777777777778,
+            "train_domain_bce": 0.6922354039827983,
+            "val_accuracy": 0.9774444444444444,
+            "val_nll": 0.06757429225298182
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.41441666666666666,
+              "target_mean_confidence": 0.9716226261911012,
+              "target_predicted_shares": [
+                0.339,
+                0.3466666666666667,
+                0.31433333333333335
+              ]
+            },
+            "epoch": 44,
+            "lambda_at_end": 0.9997532108480274,
+            "progress_at_end": 0.9,
+            "seconds": 176.54516887664795,
+            "train_ce": 0.042314559739165834,
+            "train_domain_accuracy": 0.4620209876590305,
+            "train_domain_bce": 0.6943323552661472,
+            "val_accuracy": 0.978,
+            "val_nll": 0.06339054975418888
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5283333333333333,
+              "target_mean_confidence": 0.973394465907134,
+              "target_predicted_shares": [
+                0.31733333333333336,
+                0.38066666666666665,
+                0.302
+              ]
+            },
+            "epoch": 45,
+            "lambda_at_end": 0.9997979416121845,
+            "progress_at_end": 0.92,
+            "seconds": 176.5183174610138,
+            "train_ce": 0.04191447073751026,
+            "train_domain_accuracy": 0.5133944444444445,
+            "train_domain_bce": 0.6922037235895793,
+            "val_accuracy": 0.9781111111111112,
+            "val_nll": 0.06354305530691784
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.41608333333333336,
+              "target_mean_confidence": 0.9738585008963492,
+              "target_predicted_shares": [
+                0.3373333333333333,
+                0.3413333333333333,
+                0.32133333333333336
+              ]
+            },
+            "epoch": 46,
+            "lambda_at_end": 0.9998345655542968,
+            "progress_at_end": 0.94,
+            "seconds": 176.86254954338074,
+            "train_ce": 0.04099066464768516,
+            "train_domain_accuracy": 0.4489086419741313,
+            "train_domain_bce": 0.6968080830679999,
+            "val_accuracy": 0.9778888888888889,
+            "val_nll": 0.06404927634700593
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.3839166666666667,
+              "target_mean_confidence": 0.9746420860812588,
+              "target_predicted_shares": [
+                0.3393333333333333,
+                0.33866666666666667,
+                0.322
+              ]
+            },
+            "epoch": 47,
+            "lambda_at_end": 0.9998645517007607,
+            "progress_at_end": 0.96,
+            "seconds": 177.2079348564148,
+            "train_ce": 0.040192298307683734,
+            "train_domain_accuracy": 0.47204814814461604,
+            "train_domain_bce": 0.6946332262357076,
+            "val_accuracy": 0.9787777777777777,
+            "val_nll": 0.06054962737010059
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.39641666666666664,
+              "target_mean_confidence": 0.9750486509022815,
+              "target_predicted_shares": [
+                0.3403333333333333,
+                0.33266666666666667,
+                0.327
+              ]
+            },
+            "epoch": 48,
+            "lambda_at_end": 0.9998891029505543,
+            "progress_at_end": 0.98,
+            "seconds": 176.87217545509338,
+            "train_ce": 0.040410141094525655,
+            "train_domain_accuracy": 0.4791672839482625,
+            "train_domain_bce": 0.6927178788714938,
+            "val_accuracy": 0.9782222222222222,
+            "val_nll": 0.06366712577000315
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.40241666666666664,
+              "target_mean_confidence": 0.9745417597019709,
+              "target_predicted_shares": [
+                0.336,
+                0.3436666666666667,
+                0.32033333333333336
+              ]
+            },
+            "epoch": 49,
+            "lambda_at_end": 0.9999092042625952,
+            "progress_at_end": 1.0,
+            "seconds": 177.1713137626648,
+            "train_ce": 0.03995490654442045,
+            "train_domain_accuracy": 0.4899240740776062,
+            "train_domain_bce": 0.69220852988561,
+            "val_accuracy": 0.9785555555555555,
+            "val_nll": 0.06021153607757491
+          }
+        ],
+        "init_state_sha256": "52ca825cfe4cb87dc8c05e438506ac8c3a911713d716fdc2ca2ead3174c7c697",
+        "input_mean": 0.04108062759041786,
+        "input_std": 0.09058365225791931,
+        "model": "resnet18_pt",
+        "n_parameters": 11171779,
+        "seed": 0,
+        "train_config": {
+          "amp": true,
+          "augment": true,
+          "batch_size": 128,
+          "decay_norm_and_bias": false,
+          "epochs": 50,
+          "eval_batch_size": 512,
+          "gamma": 10.0,
+          "head_layers": [
+            512,
+            1024,
+            1024,
+            1
+          ],
+          "lr": 0.0003,
+          "min_progress": 0.5,
+          "warmup_epochs": 2,
+          "weight_decay": 0.05
+        },
+        "train_seconds": 8908.627113103867,
+        "trained_on": {
+          "device": "cuda",
+          "gpu": "Tesla T4",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "timm": "1.0.30",
+          "torch": "2.11.0+cu130"
+        },
+        "val": {
+          "accuracy": 0.9785555555555555,
+          "auc_one_vs_rest": [
+            0.9998030555555556,
+            0.9973151666666666,
+            0.9982550555555556
+          ],
+          "brier": 0.032581322514810586,
+          "confusion": [
+            [
+              3000,
+              0,
+              0
+            ],
+            [
+              14,
+              2880,
+              106
+            ],
+            [
+              0,
+              73,
+              2927
+            ]
+          ],
+          "ece_15_equal_width": 0.007849720338376338,
+          "macro_auc": 0.9984577592592593,
+          "n": 9000,
+          "nll": 0.06021153607757491
+        }
+      },
+      {
+        "best_epoch": 47,
+        "files": {
+          "logits": {
+            "path": "logits/dann_resnet18_pt__s1.npz",
+            "sha256": "b837be6943b1a0564e54a01c6be0a8116b70eb3a53dd5158e6c7f802b230cfca"
+          },
+          "model": {
+            "path": "models/dann_resnet18_pt__s1.pt",
+            "sha256": "3f33caa92b6f82d555f67629e94225f3c05e065033205778102cd68e31b8d25e"
+          }
+        },
+        "final_state_sha256": "5e88faf9cad0ed855eca84c7271d743dc7ba18c8c66def619bb6b37517087183",
+        "fix": "fix4_dann",
+        "history": [
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 1.0,
+              "target_mean_confidence": 0.6622993370801065,
+              "target_predicted_shares": [
+                0.987,
+                0.004333333333333333,
+                0.008666666666666666
+              ]
+            },
+            "epoch": 0,
+            "lambda_at_end": 0.0996679946249559,
+            "progress_at_end": 0.02,
+            "seconds": 179.23033618927002,
+            "train_ce": 0.588764473660787,
+            "train_domain_accuracy": 0.9701839506149292,
+            "train_domain_bce": 0.07138973272965911,
+            "val_accuracy": 0.8533333333333334,
+            "val_nll": 0.34743259697388945
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.751,
+              "target_mean_confidence": 0.9141431946091273,
+              "target_predicted_shares": [
+                0.15,
+                0.8176666666666667,
+                0.03233333333333333
+              ]
+            },
+            "epoch": 1,
+            "lambda_at_end": 0.197375320224904,
+            "progress_at_end": 0.04,
+            "seconds": 179.2523000240326,
+            "train_ce": 0.287047702577379,
+            "train_domain_accuracy": 0.7828537037001716,
+            "train_domain_bce": 0.4749368212562365,
+            "val_accuracy": 0.43655555555555553,
+            "val_nll": 2.969854872900599
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5595,
+              "target_mean_confidence": 0.8700288525364616,
+              "target_predicted_shares": [
+                0.3586666666666667,
+                0.4043333333333333,
+                0.237
+              ]
+            },
+            "epoch": 2,
+            "lambda_at_end": 0.2913126124515908,
+            "progress_at_end": 0.06,
+            "seconds": 179.1400227546692,
+            "train_ce": 0.23935660932328967,
+            "train_domain_accuracy": 0.6108166666666667,
+            "train_domain_bce": 0.6745363578372532,
+            "val_accuracy": 0.8033333333333333,
+            "val_nll": 0.6965428199388397
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.27858333333333335,
+              "target_mean_confidence": 0.9169430234729792,
+              "target_predicted_shares": [
+                0.2623333333333333,
+                0.37566666666666665,
+                0.362
+              ]
+            },
+            "epoch": 3,
+            "lambda_at_end": 0.379948962255225,
+            "progress_at_end": 0.08,
+            "seconds": 179.12606143951416,
+            "train_ce": 0.20511812278959488,
+            "train_domain_accuracy": 0.5630444444444445,
+            "train_domain_bce": 0.6894554920196533,
+            "val_accuracy": 0.5283333333333333,
+            "val_nll": 3.152002025642849
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.36,
+              "target_mean_confidence": 0.9095520182431365,
+              "target_predicted_shares": [
+                0.37533333333333335,
+                0.283,
+                0.3416666666666667
+              ]
+            },
+            "epoch": 4,
+            "lambda_at_end": 0.4621171572600098,
+            "progress_at_end": 0.1,
+            "seconds": 179.10856223106384,
+            "train_ce": 0.21343731082280476,
+            "train_domain_accuracy": 0.5749179012404548,
+            "train_domain_bce": 0.6788468546231587,
+            "val_accuracy": 0.7937777777777778,
+            "val_nll": 0.762092900562914
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.50975,
+              "target_mean_confidence": 0.9212446247868528,
+              "target_predicted_shares": [
+                0.21966666666666668,
+                0.4,
+                0.38033333333333336
+              ]
+            },
+            "epoch": 5,
+            "lambda_at_end": 0.5370495669980351,
+            "progress_at_end": 0.12,
+            "seconds": 178.94647002220154,
+            "train_ce": 0.22443535848723517,
+            "train_domain_accuracy": 0.5838320987648434,
+            "train_domain_bce": 0.7014234661314223,
+            "val_accuracy": 0.6524444444444445,
+            "val_nll": 1.0812918354659213
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5783333333333334,
+              "target_mean_confidence": 0.9357810803085704,
+              "target_predicted_shares": [
+                0.30266666666666664,
+                0.3243333333333333,
+                0.373
+              ]
+            },
+            "epoch": 6,
+            "lambda_at_end": 0.6043677771171636,
+            "progress_at_end": 0.14,
+            "seconds": 178.96489906311035,
+            "train_ce": 0.2085498256948259,
+            "train_domain_accuracy": 0.5604141975296868,
+            "train_domain_bce": 0.6903219445652432,
+            "val_accuracy": 0.9263333333333333,
+            "val_nll": 0.1912270532750576
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.218,
+              "target_mean_confidence": 0.9362280519302836,
+              "target_predicted_shares": [
+                0.2763333333333333,
+                0.44266666666666665,
+                0.281
+              ]
+            },
+            "epoch": 7,
+            "lambda_at_end": 0.6640367702678489,
+            "progress_at_end": 0.16,
+            "seconds": 178.84017133712769,
+            "train_ce": 0.17280236121018727,
+            "train_domain_accuracy": 0.52985,
+            "train_domain_bce": 0.6908893447981941,
+            "val_accuracy": 0.8637777777777778,
+            "val_nll": 0.2864714233666142
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5458333333333333,
+              "target_mean_confidence": 0.9227073756165824,
+              "target_predicted_shares": [
+                0.337,
+                0.33,
+                0.333
+              ]
+            },
+            "epoch": 8,
+            "lambda_at_end": 0.7162978701990246,
+            "progress_at_end": 0.18,
+            "seconds": 179.09879088401794,
+            "train_ce": 0.16133218669891358,
+            "train_domain_accuracy": 0.5160672839535607,
+            "train_domain_bce": 0.6939209177970886,
+            "val_accuracy": 0.923,
+            "val_nll": 0.18991793807188953
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.42233333333333334,
+              "target_mean_confidence": 0.9302287639658343,
+              "target_predicted_shares": [
+                0.3913333333333333,
+                0.26766666666666666,
+                0.341
+              ]
+            },
+            "epoch": 9,
+            "lambda_at_end": 0.7615941559557646,
+            "progress_at_end": 0.2,
+            "seconds": 178.93940925598145,
+            "train_ce": 0.15069291849666172,
+            "train_domain_accuracy": 0.5096858024703131,
+            "train_domain_bce": 0.6932387402216593,
+            "val_accuracy": 0.9128888888888889,
+            "val_nll": 0.2608391689517189
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.2645,
+              "target_mean_confidence": 0.9308881896054935,
+              "target_predicted_shares": [
+                0.2966666666666667,
+                0.3606666666666667,
+                0.3426666666666667
+              ]
+            },
+            "epoch": 10,
+            "lambda_at_end": 0.8004990217606296,
+            "progress_at_end": 0.22,
+            "seconds": 178.73599863052368,
+            "train_ce": 0.17211907018025716,
+            "train_domain_accuracy": 0.5271123456848992,
+            "train_domain_bce": 0.6990069564607408,
+            "val_accuracy": 0.7101111111111111,
+            "val_nll": 0.9016052883059078
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4295833333333333,
+              "target_mean_confidence": 0.9263083831600636,
+              "target_predicted_shares": [
+                0.2806666666666667,
+                0.39166666666666666,
+                0.32766666666666666
+              ]
+            },
+            "epoch": 11,
+            "lambda_at_end": 0.8336546070121553,
+            "progress_at_end": 0.24,
+            "seconds": 178.6801414489746,
+            "train_ce": 0.14901893234782748,
+            "train_domain_accuracy": 0.5171919753074646,
+            "train_domain_bce": 0.6941740779134963,
+            "val_accuracy": 0.9007777777777778,
+            "val_nll": 0.25078906417984487
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.476,
+              "target_mean_confidence": 0.9374609974376764,
+              "target_predicted_shares": [
+                0.22766666666666666,
+                0.539,
+                0.23333333333333334
+              ]
+            },
+            "epoch": 12,
+            "lambda_at_end": 0.8617231593133066,
+            "progress_at_end": 0.26,
+            "seconds": 178.27750444412231,
+            "train_ce": 0.1629426367547777,
+            "train_domain_accuracy": 0.5424783950593737,
+            "train_domain_bce": 0.6964306798723009,
+            "val_accuracy": 0.8761111111111111,
+            "val_nll": 0.295771376233323
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.41658333333333336,
+              "target_mean_confidence": 0.9424312394314457,
+              "target_predicted_shares": [
+                0.24733333333333332,
+                0.44266666666666665,
+                0.31
+              ]
+            },
+            "epoch": 13,
+            "lambda_at_end": 0.8853516482022625,
+            "progress_at_end": 0.28,
+            "seconds": 177.78633427619934,
+            "train_ce": 0.1376337996337149,
+            "train_domain_accuracy": 0.5203691358036465,
+            "train_domain_bce": 0.692872497039371,
+            "val_accuracy": 0.945,
+            "val_nll": 0.14049736961171588
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.43025,
+              "target_mean_confidence": 0.8944582935262858,
+              "target_predicted_shares": [
+                0.24166666666666667,
+                0.5503333333333333,
+                0.208
+              ]
+            },
+            "epoch": 14,
+            "lambda_at_end": 0.9051482536448667,
+            "progress_at_end": 0.3,
+            "seconds": 177.94693756103516,
+            "train_ce": 0.12994269344011944,
+            "train_domain_accuracy": 0.5120709876590305,
+            "train_domain_bce": 0.694949028661516,
+            "val_accuracy": 0.9082222222222223,
+            "val_nll": 0.2478751406840964
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.42041666666666666,
+              "target_mean_confidence": 0.9468705016975253,
+              "target_predicted_shares": [
+                0.31,
+                0.4176666666666667,
+                0.2723333333333333
+              ]
+            },
+            "epoch": 15,
+            "lambda_at_end": 0.9216685544064713,
+            "progress_at_end": 0.32,
+            "seconds": 177.97239089012146,
+            "train_ce": 0.1310837708844079,
+            "train_domain_accuracy": 0.5101475308630201,
+            "train_domain_bce": 0.6933495756785075,
+            "val_accuracy": 0.9412222222222222,
+            "val_nll": 0.15282681684011384
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6505833333333333,
+              "target_mean_confidence": 0.9452597566423909,
+              "target_predicted_shares": [
+                0.318,
+                0.373,
+                0.309
+              ]
+            },
+            "epoch": 16,
+            "lambda_at_end": 0.9354090706030991,
+            "progress_at_end": 0.34,
+            "seconds": 178.03267192840576,
+            "train_ce": 0.12012911960813734,
+            "train_domain_accuracy": 0.5144320987648434,
+            "train_domain_bce": 0.6930521101315816,
+            "val_accuracy": 0.9434444444444444,
+            "val_nll": 0.14600150298816478
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4665,
+              "target_mean_confidence": 0.9332410222470793,
+              "target_predicted_shares": [
+                0.25366666666666665,
+                0.3903333333333333,
+                0.356
+              ]
+            },
+            "epoch": 17,
+            "lambda_at_end": 0.9468060128462681,
+            "progress_at_end": 0.36,
+            "seconds": 177.72126746177673,
+            "train_ce": 0.1268030412779914,
+            "train_domain_accuracy": 0.5147141975296868,
+            "train_domain_bce": 0.695374448246426,
+            "val_accuracy": 0.9115555555555556,
+            "val_nll": 0.21267514100675072
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5475,
+              "target_mean_confidence": 0.9415298877769513,
+              "target_predicted_shares": [
+                0.35133333333333333,
+                0.304,
+                0.3446666666666667
+              ]
+            },
+            "epoch": 18,
+            "lambda_at_end": 0.9562374581277389,
+            "progress_at_end": 0.38,
+            "seconds": 177.93376517295837,
+            "train_ce": 0.11478014818694857,
+            "train_domain_accuracy": 0.5141407407389746,
+            "train_domain_bce": 0.694745485496521,
+            "val_accuracy": 0.9347777777777778,
+            "val_nll": 0.22240434917328894
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.36775,
+              "target_mean_confidence": 0.9535109586881841,
+              "target_predicted_shares": [
+                0.36233333333333334,
+                0.30466666666666664,
+                0.333
+              ]
+            },
+            "epoch": 19,
+            "lambda_at_end": 0.9640275800758169,
+            "progress_at_end": 0.4,
+            "seconds": 177.70762157440186,
+            "train_ce": 0.10435006122324202,
+            "train_domain_accuracy": 0.5173641975296869,
+            "train_domain_bce": 0.6931075024710761,
+            "val_accuracy": 0.9357777777777778,
+            "val_nll": 0.17096246293929843
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.3760833333333333,
+              "target_mean_confidence": 0.9465808625598192,
+              "target_predicted_shares": [
+                0.3443333333333333,
+                0.30733333333333335,
+                0.34833333333333333
+              ]
+            },
+            "epoch": 20,
+            "lambda_at_end": 0.9704519366134539,
+            "progress_at_end": 0.42,
+            "seconds": 177.66786122322083,
+            "train_ce": 0.10428331859376695,
+            "train_domain_accuracy": 0.5125296296331617,
+            "train_domain_bce": 0.695673901049296,
+            "val_accuracy": 0.9641111111111111,
+            "val_nll": 0.09675915481367271
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6691666666666667,
+              "target_mean_confidence": 0.91203351986581,
+              "target_predicted_shares": [
+                0.20233333333333334,
+                0.44566666666666666,
+                0.352
+              ]
+            },
+            "epoch": 21,
+            "lambda_at_end": 0.9757431300314514,
+            "progress_at_end": 0.44,
+            "seconds": 177.6129274368286,
+            "train_ce": 0.10147782090769873,
+            "train_domain_accuracy": 0.5134395061731338,
+            "train_domain_bce": 0.6949793947643704,
+            "val_accuracy": 0.863,
+            "val_nll": 0.35425095814621316
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.71525,
+              "target_mean_confidence": 0.9408069239539739,
+              "target_predicted_shares": [
+                0.2786666666666667,
+                0.3526666666666667,
+                0.36866666666666664
+              ]
+            },
+            "epoch": 22,
+            "lambda_at_end": 0.9800963962661915,
+            "progress_at_end": 0.46,
+            "seconds": 177.67786502838135,
+            "train_ce": 0.09226536788543066,
+            "train_domain_accuracy": 0.5075308641990026,
+            "train_domain_bce": 0.6935635732862685,
+            "val_accuracy": 0.8358888888888889,
+            "val_nll": 0.4421683898345601
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5149166666666667,
+              "target_mean_confidence": 0.9359199210596025,
+              "target_predicted_shares": [
+                0.6226666666666667,
+                0.096,
+                0.2813333333333333
+              ]
+            },
+            "epoch": 23,
+            "lambda_at_end": 0.9836748576936802,
+            "progress_at_end": 0.48,
+            "seconds": 177.87158226966858,
+            "train_ce": 0.09874287793636322,
+            "train_domain_accuracy": 0.5153425925943587,
+            "train_domain_bce": 0.7004466670248244,
+            "val_accuracy": 0.8538888888888889,
+            "val_nll": 0.9813669559513445
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5166666666666667,
+              "target_mean_confidence": 0.9494868397112476,
+              "target_predicted_shares": [
+                0.321,
+                0.296,
+                0.383
+              ]
+            },
+            "epoch": 24,
+            "lambda_at_end": 0.9866142981514305,
+            "progress_at_end": 0.5,
+            "seconds": 177.43298292160034,
+            "train_ce": 0.10382285299566058,
+            "train_domain_accuracy": 0.5375283950646719,
+            "train_domain_bce": 0.6904093551211887,
+            "val_accuracy": 0.566,
+            "val_nll": 1.1871317331925322
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.2946666666666667,
+              "target_mean_confidence": 0.9550713132556302,
+              "target_predicted_shares": [
+                0.31866666666666665,
+                0.37966666666666665,
+                0.3016666666666667
+              ]
+            },
+            "epoch": 25,
+            "lambda_at_end": 0.989027402201099,
+            "progress_at_end": 0.52,
+            "seconds": 177.53481149673462,
+            "train_ce": 0.08755122227801217,
+            "train_domain_accuracy": 0.5063049382739597,
+            "train_domain_bce": 0.6939063470204672,
+            "val_accuracy": 0.9535555555555556,
+            "val_nll": 0.14879273720050645
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.29291666666666666,
+              "target_mean_confidence": 0.9585466903305376,
+              "target_predicted_shares": [
+                0.32666666666666666,
+                0.345,
+                0.3283333333333333
+              ]
+            },
+            "epoch": 26,
+            "lambda_at_end": 0.9910074536781177,
+            "progress_at_end": 0.54,
+            "seconds": 177.5799286365509,
+            "train_ce": 0.07874907911353642,
+            "train_domain_accuracy": 0.5180074074109395,
+            "train_domain_bce": 0.6933451655493842,
+            "val_accuracy": 0.9607777777777777,
+            "val_nll": 0.10262189221427155
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.25883333333333336,
+              "target_mean_confidence": 0.9638288335666589,
+              "target_predicted_shares": [
+                0.3456666666666667,
+                0.344,
+                0.31033333333333335
+              ]
+            },
+            "epoch": 27,
+            "lambda_at_end": 0.9926315202011282,
+            "progress_at_end": 0.56,
+            "seconds": 177.4873344898224,
+            "train_ce": 0.07333990412818062,
+            "train_domain_accuracy": 0.5091302469147576,
+            "train_domain_bce": 0.6935350835694207,
+            "val_accuracy": 0.97,
+            "val_nll": 0.09017444374765371
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.32858333333333334,
+              "target_mean_confidence": 0.9630778484580627,
+              "target_predicted_shares": [
+                0.3496666666666667,
+                0.317,
+                0.3333333333333333
+              ]
+            },
+            "epoch": 28,
+            "lambda_at_end": 0.9939631673505833,
+            "progress_at_end": 0.58,
+            "seconds": 177.72418022155762,
+            "train_ce": 0.07015874020126131,
+            "train_domain_accuracy": 0.507751851855384,
+            "train_domain_bce": 0.6934752171728346,
+            "val_accuracy": 0.93,
+            "val_nll": 0.1712350243801904
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5114166666666666,
+              "target_mean_confidence": 0.9612855055404443,
+              "target_predicted_shares": [
+                0.317,
+                0.363,
+                0.32
+              ]
+            },
+            "epoch": 29,
+            "lambda_at_end": 0.9950547536867307,
+            "progress_at_end": 0.6,
+            "seconds": 177.56601333618164,
+            "train_ce": 0.06757152644263373,
+            "train_domain_accuracy": 0.5135777777777778,
+            "train_domain_bce": 0.6928413053512573,
+            "val_accuracy": 0.9708888888888889,
+            "val_nll": 0.0801052659319454
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.41233333333333333,
+              "target_mean_confidence": 0.955916086440719,
+              "target_predicted_shares": [
+                0.27066666666666667,
+                0.372,
+                0.35733333333333334
+              ]
+            },
+            "epoch": 30,
+            "lambda_at_end": 0.9959493592219002,
+            "progress_at_end": 0.62,
+            "seconds": 177.72666239738464,
+            "train_ce": 0.07113812035454645,
+            "train_domain_accuracy": 0.5029672839482625,
+            "train_domain_bce": 0.6957022684627109,
+            "val_accuracy": 0.9616666666666667,
+            "val_nll": 0.11841306880953528
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.46141666666666664,
+              "target_mean_confidence": 0.9588147679989231,
+              "target_predicted_shares": [
+                0.3363333333333333,
+                0.327,
+                0.33666666666666667
+              ]
+            },
+            "epoch": 31,
+            "lambda_at_end": 0.9966823978396511,
+            "progress_at_end": 0.64,
+            "seconds": 177.75572204589844,
+            "train_ce": 0.0621264042602645,
+            "train_domain_accuracy": 0.5005969135814243,
+            "train_domain_bce": 0.6932153388341268,
+            "val_accuracy": 0.9621111111111111,
+            "val_nll": 0.11251666111760164
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.47408333333333336,
+              "target_mean_confidence": 0.9681709651517819,
+              "target_predicted_shares": [
+                0.31533333333333335,
+                0.328,
+                0.3566666666666667
+              ]
+            },
+            "epoch": 32,
+            "lambda_at_end": 0.9972829600991422,
+            "progress_at_end": 0.66,
+            "seconds": 177.89573192596436,
+            "train_ce": 0.06125983600484,
+            "train_domain_accuracy": 0.5116858024703131,
+            "train_domain_bce": 0.6936478014310201,
+            "val_accuracy": 0.9697777777777777,
+            "val_nll": 0.08624484605042826
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.273,
+              "target_mean_confidence": 0.9688203858915783,
+              "target_predicted_shares": [
+                0.3343333333333333,
+                0.332,
+                0.33366666666666667
+              ]
+            },
+            "epoch": 33,
+            "lambda_at_end": 0.9977749279342796,
+            "progress_at_end": 0.68,
+            "seconds": 177.87167119979858,
+            "train_ce": 0.05938800364202923,
+            "train_domain_accuracy": 0.5128148148112827,
+            "train_domain_bce": 0.6940316166453891,
+            "val_accuracy": 0.9726666666666667,
+            "val_nll": 0.07678888734587717
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.26725,
+              "target_mean_confidence": 0.9684460624214722,
+              "target_predicted_shares": [
+                0.317,
+                0.35833333333333334,
+                0.32466666666666666
+              ]
+            },
+            "epoch": 34,
+            "lambda_at_end": 0.9981778976111988,
+            "progress_at_end": 0.7,
+            "seconds": 177.65092873573303,
+            "train_ce": 0.05502213805649016,
+            "train_domain_accuracy": 0.503088271607293,
+            "train_domain_bce": 0.6931952422565884,
+            "val_accuracy": 0.9714444444444444,
+            "val_nll": 0.08774841221803442
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5626666666666666,
+              "target_mean_confidence": 0.96758428669771,
+              "target_predicted_shares": [
+                0.35333333333333333,
+                0.306,
+                0.3406666666666667
+              ]
+            },
+            "epoch": 35,
+            "lambda_at_end": 0.9985079423323266,
+            "progress_at_end": 0.72,
+            "seconds": 177.9650843143463,
+            "train_ce": 0.053075175415145025,
+            "train_domain_accuracy": 0.5126444444444445,
+            "train_domain_bce": 0.6929721335622999,
+            "val_accuracy": 0.9721111111111111,
+            "val_nll": 0.07940363352741789
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.46791666666666665,
+              "target_mean_confidence": 0.9682673903438275,
+              "target_predicted_shares": [
+                0.32033333333333336,
+                0.335,
+                0.3446666666666667
+              ]
+            },
+            "epoch": 36,
+            "lambda_at_end": 0.9987782412811312,
+            "progress_at_end": 0.74,
+            "seconds": 177.77557682991028,
+            "train_ce": 0.051294818178812665,
+            "train_domain_accuracy": 0.506740123462677,
+            "train_domain_bce": 0.6943205141597324,
+            "val_accuracy": 0.9764444444444444,
+            "val_nll": 0.06429422181427692
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.475,
+              "target_mean_confidence": 0.968013335436336,
+              "target_predicted_shares": [
+                0.31766666666666665,
+                0.3556666666666667,
+                0.32666666666666666
+              ]
+            },
+            "epoch": 37,
+            "lambda_at_end": 0.998999597785841,
+            "progress_at_end": 0.76,
+            "seconds": 177.23397946357727,
+            "train_ce": 0.049628864892323814,
+            "train_domain_accuracy": 0.5027685185220506,
+            "train_domain_bce": 0.693556017949846,
+            "val_accuracy": 0.976,
+            "val_nll": 0.07181783292245798
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4835,
+              "target_mean_confidence": 0.9716269206809599,
+              "target_predicted_shares": [
+                0.37266666666666665,
+                0.31966666666666665,
+                0.30766666666666664
+              ]
+            },
+            "epoch": 38,
+            "lambda_at_end": 0.9991808656700278,
+            "progress_at_end": 0.78,
+            "seconds": 177.60873007774353,
+            "train_ce": 0.04608971491919624,
+            "train_domain_accuracy": 0.501813580248091,
+            "train_domain_bce": 0.6938018805291918,
+            "val_accuracy": 0.9751111111111112,
+            "val_nll": 0.07584928766589649
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5556666666666666,
+              "target_mean_confidence": 0.971478006004679,
+              "target_predicted_shares": [
+                0.32766666666666666,
+                0.3486666666666667,
+                0.32366666666666666
+              ]
+            },
+            "epoch": 39,
+            "lambda_at_end": 0.9993292997390673,
+            "progress_at_end": 0.8,
+            "seconds": 177.40776181221008,
+            "train_ce": 0.044194093183676404,
+            "train_domain_accuracy": 0.5108506172868941,
+            "train_domain_bce": 0.6932844690640767,
+            "val_accuracy": 0.978,
+            "val_nll": 0.0629065214065787
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.404,
+              "target_mean_confidence": 0.9732008427400084,
+              "target_predicted_shares": [
+                0.358,
+                0.30766666666666664,
+                0.3343333333333333
+              ]
+            },
+            "epoch": 40,
+            "lambda_at_end": 0.9994508436877971,
+            "progress_at_end": 0.82,
+            "seconds": 177.69226217269897,
+            "train_ce": 0.04331701938841078,
+            "train_domain_accuracy": 0.5198185185220506,
+            "train_domain_bce": 0.6924385958353678,
+            "val_accuracy": 0.9762222222222222,
+            "val_nll": 0.07235314787243145
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5190833333333333,
+              "target_mean_confidence": 0.9732476917221901,
+              "target_predicted_shares": [
+                0.3446666666666667,
+                0.3243333333333333,
+                0.331
+              ]
+            },
+            "epoch": 41,
+            "lambda_at_end": 0.9995503664595333,
+            "progress_at_end": 0.84,
+            "seconds": 178.08080458641052,
+            "train_ce": 0.04173578156365289,
+            "train_domain_accuracy": 0.48551358024809094,
+            "train_domain_bce": 0.6951137527783712,
+            "val_accuracy": 0.9781111111111112,
+            "val_nll": 0.06208668204069233
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.32375,
+              "target_mean_confidence": 0.9765979702737844,
+              "target_predicted_shares": [
+                0.3383333333333333,
+                0.335,
+                0.32666666666666666
+              ]
+            },
+            "epoch": 42,
+            "lambda_at_end": 0.9996318561900732,
+            "progress_at_end": 0.86,
+            "seconds": 178.00736546516418,
+            "train_ce": 0.03983089700937271,
+            "train_domain_accuracy": 0.5129623456848992,
+            "train_domain_bce": 0.6926620140499539,
+            "val_accuracy": 0.9787777777777777,
+            "val_nll": 0.061438253698403514
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5106666666666667,
+              "target_mean_confidence": 0.9774408260553634,
+              "target_predicted_shares": [
+                0.3383333333333333,
+                0.333,
+                0.32866666666666666
+              ]
+            },
+            "epoch": 43,
+            "lambda_at_end": 0.9996985792838806,
+            "progress_at_end": 0.88,
+            "seconds": 177.9556107521057,
+            "train_ce": 0.039107606041431424,
+            "train_domain_accuracy": 0.5212012345737881,
+            "train_domain_bce": 0.6928373040835063,
+            "val_accuracy": 0.979,
+            "val_nll": 0.061808106612131646
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.326,
+              "target_mean_confidence": 0.9762098847900931,
+              "target_predicted_shares": [
+                0.34,
+                0.338,
+                0.322
+              ]
+            },
+            "epoch": 44,
+            "lambda_at_end": 0.9997532108480274,
+            "progress_at_end": 0.9,
+            "seconds": 177.5647165775299,
+            "train_ce": 0.037053042720423805,
+            "train_domain_accuracy": 0.5253870370335049,
+            "train_domain_bce": 0.6926171125411987,
+            "val_accuracy": 0.9793333333333333,
+            "val_nll": 0.06071966083666507
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5230833333333333,
+              "target_mean_confidence": 0.9763155453175295,
+              "target_predicted_shares": [
+                0.3313333333333333,
+                0.3403333333333333,
+                0.3283333333333333
+              ]
+            },
+            "epoch": 45,
+            "lambda_at_end": 0.9997979416121845,
+            "progress_at_end": 0.92,
+            "seconds": 177.70664381980896,
+            "train_ce": 0.036249185201856826,
+            "train_domain_accuracy": 0.5210543209870656,
+            "train_domain_bce": 0.693042482471466,
+            "val_accuracy": 0.9785555555555555,
+            "val_nll": 0.06101523028809049
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.7014166666666667,
+              "target_mean_confidence": 0.9767205617687271,
+              "target_predicted_shares": [
+                0.332,
+                0.3453333333333333,
+                0.32266666666666666
+              ]
+            },
+            "epoch": 46,
+            "lambda_at_end": 0.9998345655542968,
+            "progress_at_end": 0.94,
+            "seconds": 177.31550979614258,
+            "train_ce": 0.03521084846787983,
+            "train_domain_accuracy": 0.5519703703721365,
+            "train_domain_bce": 0.6909680850664774,
+            "val_accuracy": 0.9785555555555555,
+            "val_nll": 0.060852029656345265
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6860833333333334,
+              "target_mean_confidence": 0.9764051738420799,
+              "target_predicted_shares": [
+                0.3396666666666667,
+                0.33466666666666667,
+                0.32566666666666666
+              ]
+            },
+            "epoch": 47,
+            "lambda_at_end": 0.9998645517007607,
+            "progress_at_end": 0.96,
+            "seconds": 177.62569975852966,
+            "train_ce": 0.035226098085774316,
+            "train_domain_accuracy": 0.54325,
+            "train_domain_bce": 0.691775164296892,
+            "val_accuracy": 0.9792222222222222,
+            "val_nll": 0.05805580165451685
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6083333333333333,
+              "target_mean_confidence": 0.9765176899500412,
+              "target_predicted_shares": [
+                0.3396666666666667,
+                0.33566666666666667,
+                0.32466666666666666
+              ]
+            },
+            "epoch": 48,
+            "lambda_at_end": 0.9998891029505543,
+            "progress_at_end": 0.98,
+            "seconds": 177.6233766078949,
+            "train_ce": 0.03582605071200265,
+            "train_domain_accuracy": 0.5789067901240454,
+            "train_domain_bce": 0.6920451243188646,
+            "val_accuracy": 0.9783333333333334,
+            "val_nll": 0.06217165370277363
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6285,
+              "target_mean_confidence": 0.9768043347405228,
+              "target_predicted_shares": [
+                0.3403333333333333,
+                0.33166666666666667,
+                0.328
+              ]
+            },
+            "epoch": 49,
+            "lambda_at_end": 0.9999092042625952,
+            "progress_at_end": 1.0,
+            "seconds": 177.4993450641632,
+            "train_ce": 0.03490372468895382,
+            "train_domain_accuracy": 0.5722080246925354,
+            "train_domain_bce": 0.6921148389286466,
+            "val_accuracy": 0.979,
+            "val_nll": 0.05884803412862271
+          }
+        ],
+        "init_state_sha256": "5ccca6dbc24c3a3f9f28b36af81406eac73aa15a1c2ae7575ba51ec3d1c8513b",
+        "input_mean": 0.04108062759041786,
+        "input_std": 0.09058365225791931,
+        "model": "resnet18_pt",
+        "n_parameters": 11171779,
+        "seed": 1,
+        "train_config": {
+          "amp": true,
+          "augment": true,
+          "batch_size": 128,
+          "decay_norm_and_bias": false,
+          "epochs": 50,
+          "eval_batch_size": 512,
+          "gamma": 10.0,
+          "head_layers": [
+            512,
+            1024,
+            1024,
+            1
+          ],
+          "lr": 0.0003,
+          "min_progress": 0.5,
+          "warmup_epochs": 2,
+          "weight_decay": 0.05
+        },
+        "train_seconds": 8930.47652387619,
+        "trained_on": {
+          "device": "cuda",
+          "gpu": "Tesla T4",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "timm": "1.0.30",
+          "torch": "2.11.0+cu130"
+        },
+        "val": {
+          "accuracy": 0.9792222222222222,
+          "auc_one_vs_rest": [
+            0.9998340555555556,
+            0.9976935555555555,
+            0.9985218333333333
+          ],
+          "brier": 0.031114105679928616,
+          "confusion": [
+            [
+              2998,
+              2,
+              0
+            ],
+            [
+              14,
+              2872,
+              114
+            ],
+            [
+              0,
+              57,
+              2943
+            ]
+          ],
+          "ece_15_equal_width": 0.007858945718161028,
+          "macro_auc": 0.9986831481481482,
+          "n": 9000,
+          "nll": 0.05805580165451685
+        }
+      },
+      {
+        "best_epoch": 49,
+        "files": {
+          "logits": {
+            "path": "logits/dann_resnet18_pt__s2.npz",
+            "sha256": "9f14114dd3f082ff810470afa0fddf461f27036aebcdca145ba6cfb28bd322d8"
+          },
+          "model": {
+            "path": "models/dann_resnet18_pt__s2.pt",
+            "sha256": "2b7f23735124b938a6e48158a70634656fd71face8aa7d80b72a8651168f5085"
+          }
+        },
+        "final_state_sha256": "c28fc6d22b2bd30c0b43bcf37667c1a9e5069280e0482d0aad075062cf915616",
+        "fix": "fix4_dann",
+        "history": [
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 1.0,
+              "target_mean_confidence": 0.5045097145012143,
+              "target_predicted_shares": [
+                0.787,
+                0.004666666666666667,
+                0.20833333333333334
+              ]
+            },
+            "epoch": 0,
+            "lambda_at_end": 0.0996679946249559,
+            "progress_at_end": 0.02,
+            "seconds": 179.5231635570526,
+            "train_ce": 0.5789033123228285,
+            "train_domain_accuracy": 0.9818530864185757,
+            "train_domain_bce": 0.07351374436897135,
+            "val_accuracy": 0.8452222222222222,
+            "val_nll": 0.36144243349773314
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.10666666666666667,
+              "target_mean_confidence": 0.8653176468994673,
+              "target_predicted_shares": [
+                0.18433333333333332,
+                0.6396666666666667,
+                0.176
+              ]
+            },
+            "epoch": 1,
+            "lambda_at_end": 0.197375320224904,
+            "progress_at_end": 0.04,
+            "seconds": 179.12143421173096,
+            "train_ce": 0.2906546305126614,
+            "train_domain_accuracy": 0.809069135802322,
+            "train_domain_bce": 0.48956748138319495,
+            "val_accuracy": 0.6612222222222223,
+            "val_nll": 0.5919835231983192
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.543,
+              "target_mean_confidence": 0.9143647130439867,
+              "target_predicted_shares": [
+                0.23866666666666667,
+                0.5813333333333334,
+                0.18
+              ]
+            },
+            "epoch": 2,
+            "lambda_at_end": 0.2913126124515908,
+            "progress_at_end": 0.06,
+            "seconds": 178.71668791770935,
+            "train_ce": 0.2546595222844018,
+            "train_domain_accuracy": 0.720638271607293,
+            "train_domain_bce": 0.5701016424364513,
+            "val_accuracy": 0.8745555555555555,
+            "val_nll": 0.36239493613544105
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.247,
+              "target_mean_confidence": 0.8960733374196771,
+              "target_predicted_shares": [
+                0.23566666666666666,
+                0.546,
+                0.21833333333333332
+              ]
+            },
+            "epoch": 3,
+            "lambda_at_end": 0.379948962255225,
+            "progress_at_end": 0.08,
+            "seconds": 178.40877294540405,
+            "train_ce": 0.21664728275934855,
+            "train_domain_accuracy": 0.5811543209923639,
+            "train_domain_bce": 0.6785882319132487,
+            "val_accuracy": 0.5457777777777778,
+            "val_nll": 3.1499343148376826
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6579166666666667,
+              "target_mean_confidence": 0.9207686413627004,
+              "target_predicted_shares": [
+                0.32966666666666666,
+                0.41633333333333333,
+                0.254
+              ]
+            },
+            "epoch": 4,
+            "lambda_at_end": 0.4621171572600098,
+            "progress_at_end": 0.1,
+            "seconds": 178.4752960205078,
+            "train_ce": 0.20391818454530505,
+            "train_domain_accuracy": 0.5723524691369798,
+            "train_domain_bce": 0.6808037148475647,
+            "val_accuracy": 0.8874444444444445,
+            "val_nll": 0.3587265109504828
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.7616666666666667,
+              "target_mean_confidence": 0.9315496536410632,
+              "target_predicted_shares": [
+                0.344,
+                0.327,
+                0.329
+              ]
+            },
+            "epoch": 5,
+            "lambda_at_end": 0.5370495669980351,
+            "progress_at_end": 0.12,
+            "seconds": 178.34886598587036,
+            "train_ce": 0.1892636545419693,
+            "train_domain_accuracy": 0.5487697530852423,
+            "train_domain_bce": 0.6906852580070496,
+            "val_accuracy": 0.9142222222222223,
+            "val_nll": 0.21786993872838067
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.7330833333333333,
+              "target_mean_confidence": 0.9309671729493494,
+              "target_predicted_shares": [
+                0.347,
+                0.36566666666666664,
+                0.28733333333333333
+              ]
+            },
+            "epoch": 6,
+            "lambda_at_end": 0.6043677771171636,
+            "progress_at_end": 0.14,
+            "seconds": 178.58125281333923,
+            "train_ce": 0.17622287148369684,
+            "train_domain_accuracy": 0.5359,
+            "train_domain_bce": 0.6898347072283427,
+            "val_accuracy": 0.9025555555555556,
+            "val_nll": 0.24293461712976416
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.606,
+              "target_mean_confidence": 0.9229798427926049,
+              "target_predicted_shares": [
+                0.32133333333333336,
+                0.288,
+                0.39066666666666666
+              ]
+            },
+            "epoch": 7,
+            "lambda_at_end": 0.6640367702678489,
+            "progress_at_end": 0.16,
+            "seconds": 178.4562792778015,
+            "train_ce": 0.17566076098548042,
+            "train_domain_accuracy": 0.5367339506202274,
+            "train_domain_bce": 0.6923027127371894,
+            "val_accuracy": 0.93,
+            "val_nll": 0.17009522805507693
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4800833333333333,
+              "target_mean_confidence": 0.9085414223750695,
+              "target_predicted_shares": [
+                0.263,
+                0.45266666666666666,
+                0.2843333333333333
+              ]
+            },
+            "epoch": 8,
+            "lambda_at_end": 0.7162978701990246,
+            "progress_at_end": 0.18,
+            "seconds": 178.30500149726868,
+            "train_ce": 0.1655202804830339,
+            "train_domain_accuracy": 0.5236660493850708,
+            "train_domain_bce": 0.6923233659214444,
+            "val_accuracy": 0.35655555555555557,
+            "val_nll": 2.73725907577098
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.7203333333333334,
+              "target_mean_confidence": 0.9338520494064727,
+              "target_predicted_shares": [
+                0.33766666666666667,
+                0.3406666666666667,
+                0.32166666666666666
+              ]
+            },
+            "epoch": 9,
+            "lambda_at_end": 0.7615941559557646,
+            "progress_at_end": 0.2,
+            "seconds": 178.34023332595825,
+            "train_ce": 0.17779304021464454,
+            "train_domain_accuracy": 0.5262290123462677,
+            "train_domain_bce": 0.7002312975989448,
+            "val_accuracy": 0.9155555555555556,
+            "val_nll": 0.2340668402507179
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4305833333333333,
+              "target_mean_confidence": 0.9368360280532326,
+              "target_predicted_shares": [
+                0.3406666666666667,
+                0.30266666666666664,
+                0.3566666666666667
+              ]
+            },
+            "epoch": 10,
+            "lambda_at_end": 0.8004990217606296,
+            "progress_at_end": 0.22,
+            "seconds": 178.21477389335632,
+            "train_ce": 0.14742764230569202,
+            "train_domain_accuracy": 0.517801851855384,
+            "train_domain_bce": 0.692530802737342,
+            "val_accuracy": 0.9293333333333333,
+            "val_nll": 0.18279569693971434
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5075,
+              "target_mean_confidence": 0.9374341297783361,
+              "target_predicted_shares": [
+                0.30933333333333335,
+                0.38366666666666666,
+                0.307
+              ]
+            },
+            "epoch": 11,
+            "lambda_at_end": 0.8336546070121553,
+            "progress_at_end": 0.24,
+            "seconds": 178.1215045452118,
+            "train_ce": 0.14717264099650912,
+            "train_domain_accuracy": 0.5205808641963535,
+            "train_domain_bce": 0.6934305868148803,
+            "val_accuracy": 0.899,
+            "val_nll": 0.28868638898718657
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4355,
+              "target_mean_confidence": 0.916504126651291,
+              "target_predicted_shares": [
+                0.31366666666666665,
+                0.401,
+                0.2853333333333333
+              ]
+            },
+            "epoch": 12,
+            "lambda_at_end": 0.8617231593133066,
+            "progress_at_end": 0.26,
+            "seconds": 178.3330602645874,
+            "train_ce": 0.1615131139172448,
+            "train_domain_accuracy": 0.5356913580258688,
+            "train_domain_bce": 0.6979483988761902,
+            "val_accuracy": 0.9295555555555556,
+            "val_nll": 0.18472170217142503
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.60925,
+              "target_mean_confidence": 0.935003670578516,
+              "target_predicted_shares": [
+                0.298,
+                0.43266666666666664,
+                0.2693333333333333
+              ]
+            },
+            "epoch": 13,
+            "lambda_at_end": 0.8853516482022625,
+            "progress_at_end": 0.28,
+            "seconds": 178.2532935142517,
+            "train_ce": 0.13448330848879284,
+            "train_domain_accuracy": 0.5190358024703132,
+            "train_domain_bce": 0.6928039640850491,
+            "val_accuracy": 0.9397777777777778,
+            "val_nll": 0.1449754789126302
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.3205,
+              "target_mean_confidence": 0.9479602782290795,
+              "target_predicted_shares": [
+                0.311,
+                0.34933333333333333,
+                0.3396666666666667
+              ]
+            },
+            "epoch": 14,
+            "lambda_at_end": 0.9051482536448667,
+            "progress_at_end": 0.3,
+            "seconds": 178.52244901657104,
+            "train_ce": 0.14943004630671608,
+            "train_domain_accuracy": 0.5381691358036466,
+            "train_domain_bce": 0.6989393973244561,
+            "val_accuracy": 0.9124444444444444,
+            "val_nll": 0.2715878066749843
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5806666666666667,
+              "target_mean_confidence": 0.9370843798125421,
+              "target_predicted_shares": [
+                0.30133333333333334,
+                0.362,
+                0.33666666666666667
+              ]
+            },
+            "epoch": 15,
+            "lambda_at_end": 0.9216685544064713,
+            "progress_at_end": 0.32,
+            "seconds": 177.94871926307678,
+            "train_ce": 0.12541389865875244,
+            "train_domain_accuracy": 0.5126512345737881,
+            "train_domain_bce": 0.6933951446215312,
+            "val_accuracy": 0.949,
+            "val_nll": 0.1384363250803358
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6290833333333333,
+              "target_mean_confidence": 0.9373854570501249,
+              "target_predicted_shares": [
+                0.3273333333333333,
+                0.3426666666666667,
+                0.33
+              ]
+            },
+            "epoch": 16,
+            "lambda_at_end": 0.9354090706030991,
+            "progress_at_end": 0.34,
+            "seconds": 178.16152477264404,
+            "train_ce": 0.11554333669609494,
+            "train_domain_accuracy": 0.5158197530852424,
+            "train_domain_bce": 0.6934082676675585,
+            "val_accuracy": 0.9266666666666666,
+            "val_nll": 0.18623591907716097
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.572,
+              "target_mean_confidence": 0.8941332216780908,
+              "target_predicted_shares": [
+                0.17866666666666667,
+                0.49866666666666665,
+                0.32266666666666666
+              ]
+            },
+            "epoch": 17,
+            "lambda_at_end": 0.9468060128462681,
+            "progress_at_end": 0.36,
+            "seconds": 177.81457829475403,
+            "train_ce": 0.11922687990930346,
+            "train_domain_accuracy": 0.5150098765426212,
+            "train_domain_bce": 0.6946831723001268,
+            "val_accuracy": 0.5491111111111111,
+            "val_nll": 1.4770501857340423
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.55275,
+              "target_mean_confidence": 0.9436116363835387,
+              "target_predicted_shares": [
+                0.29433333333333334,
+                0.3893333333333333,
+                0.31633333333333336
+              ]
+            },
+            "epoch": 18,
+            "lambda_at_end": 0.9562374581277389,
+            "progress_at_end": 0.38,
+            "seconds": 177.70073556900024,
+            "train_ce": 0.10480429018735886,
+            "train_domain_accuracy": 0.5176092592610253,
+            "train_domain_bce": 0.6935008842256334,
+            "val_accuracy": 0.9446666666666667,
+            "val_nll": 0.14126349869098417
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.26066666666666666,
+              "target_mean_confidence": 0.9363609304981484,
+              "target_predicted_shares": [
+                0.26666666666666666,
+                0.3863333333333333,
+                0.347
+              ]
+            },
+            "epoch": 19,
+            "lambda_at_end": 0.9640275800758169,
+            "progress_at_end": 0.4,
+            "seconds": 177.6011621952057,
+            "train_ce": 0.0988133904616038,
+            "train_domain_accuracy": 0.5179240740776062,
+            "train_domain_bce": 0.6934993964089288,
+            "val_accuracy": 0.9587777777777777,
+            "val_nll": 0.1062853747160444
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.8041666666666667,
+              "target_mean_confidence": 0.9511684674724261,
+              "target_predicted_shares": [
+                0.37766666666666665,
+                0.36533333333333334,
+                0.257
+              ]
+            },
+            "epoch": 20,
+            "lambda_at_end": 0.9704519366134539,
+            "progress_at_end": 0.42,
+            "seconds": 177.50756812095642,
+            "train_ce": 0.10417727551725176,
+            "train_domain_accuracy": 0.525290123462677,
+            "train_domain_bce": 0.6955716565503014,
+            "val_accuracy": 0.9108888888888889,
+            "val_nll": 0.22952492469848357
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.46458333333333335,
+              "target_mean_confidence": 0.9435053054180986,
+              "target_predicted_shares": [
+                0.239,
+                0.463,
+                0.298
+              ]
+            },
+            "epoch": 21,
+            "lambda_at_end": 0.9757431300314514,
+            "progress_at_end": 0.44,
+            "seconds": 177.83383464813232,
+            "train_ce": 0.11660249952077865,
+            "train_domain_accuracy": 0.528636419751909,
+            "train_domain_bce": 0.6962836481306288,
+            "val_accuracy": 0.9337777777777778,
+            "val_nll": 0.18729665454026878
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.36766666666666664,
+              "target_mean_confidence": 0.9421213586216466,
+              "target_predicted_shares": [
+                0.30533333333333335,
+                0.36466666666666664,
+                0.33
+              ]
+            },
+            "epoch": 22,
+            "lambda_at_end": 0.9800963962661915,
+            "progress_at_end": 0.46,
+            "seconds": 177.7323706150055,
+            "train_ce": 0.09032254570325216,
+            "train_domain_accuracy": 0.5155351851887173,
+            "train_domain_bce": 0.6928590445942349,
+            "val_accuracy": 0.9074444444444445,
+            "val_nll": 0.22110789188692542
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4365,
+              "target_mean_confidence": 0.9549396089613756,
+              "target_predicted_shares": [
+                0.29833333333333334,
+                0.349,
+                0.3526666666666667
+              ]
+            },
+            "epoch": 23,
+            "lambda_at_end": 0.9836748576936802,
+            "progress_at_end": 0.48,
+            "seconds": 177.3197455406189,
+            "train_ce": 0.08364294097688463,
+            "train_domain_accuracy": 0.5186222222222222,
+            "train_domain_bce": 0.6927251417265998,
+            "val_accuracy": 0.9681111111111111,
+            "val_nll": 0.08569434619026907
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.3323333333333333,
+              "target_mean_confidence": 0.9571535922472982,
+              "target_predicted_shares": [
+                0.312,
+                0.392,
+                0.296
+              ]
+            },
+            "epoch": 24,
+            "lambda_at_end": 0.9866142981514305,
+            "progress_at_end": 0.5,
+            "seconds": 177.55690050125122,
+            "train_ce": 0.08003831843005287,
+            "train_domain_accuracy": 0.5179679012404548,
+            "train_domain_bce": 0.6938370277086894,
+            "val_accuracy": 0.945,
+            "val_nll": 0.15582543507617025
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4151666666666667,
+              "target_mean_confidence": 0.9608207613555866,
+              "target_predicted_shares": [
+                0.339,
+                0.3486666666666667,
+                0.31233333333333335
+              ]
+            },
+            "epoch": 25,
+            "lambda_at_end": 0.989027402201099,
+            "progress_at_end": 0.52,
+            "seconds": 177.46294236183167,
+            "train_ce": 0.08213318752712674,
+            "train_domain_accuracy": 0.5190265432145861,
+            "train_domain_bce": 0.6931728873994615,
+            "val_accuracy": 0.961,
+            "val_nll": 0.10137908333431453
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.7124166666666667,
+              "target_mean_confidence": 0.9540030917150135,
+              "target_predicted_shares": [
+                0.2816666666666667,
+                0.374,
+                0.3443333333333333
+              ]
+            },
+            "epoch": 26,
+            "lambda_at_end": 0.9910074536781177,
+            "progress_at_end": 0.54,
+            "seconds": 177.2712128162384,
+            "train_ce": 0.07729022724098629,
+            "train_domain_accuracy": 0.5127555555555555,
+            "train_domain_bce": 0.6934680494202508,
+            "val_accuracy": 0.9664444444444444,
+            "val_nll": 0.09542120609925309
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5794166666666667,
+              "target_mean_confidence": 0.959527104546004,
+              "target_predicted_shares": [
+                0.312,
+                0.37366666666666665,
+                0.31433333333333335
+              ]
+            },
+            "epoch": 27,
+            "lambda_at_end": 0.9926315202011282,
+            "progress_at_end": 0.56,
+            "seconds": 177.35224390029907,
+            "train_ce": 0.07083179268969429,
+            "train_domain_accuracy": 0.510825308643447,
+            "train_domain_bce": 0.6928646668752034,
+            "val_accuracy": 0.9622222222222222,
+            "val_nll": 0.10745172798060486
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.534,
+              "target_mean_confidence": 0.9619361168569676,
+              "target_predicted_shares": [
+                0.3416666666666667,
+                0.30733333333333335,
+                0.351
+              ]
+            },
+            "epoch": 28,
+            "lambda_at_end": 0.9939631673505833,
+            "progress_at_end": 0.58,
+            "seconds": 177.47781443595886,
+            "train_ce": 0.0671346475481987,
+            "train_domain_accuracy": 0.5142703703721364,
+            "train_domain_bce": 0.6928406966951158,
+            "val_accuracy": 0.9653333333333334,
+            "val_nll": 0.10539026834359191
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5135833333333333,
+              "target_mean_confidence": 0.9695737149785585,
+              "target_predicted_shares": [
+                0.35933333333333334,
+                0.2796666666666667,
+                0.361
+              ]
+            },
+            "epoch": 29,
+            "lambda_at_end": 0.9950547536867307,
+            "progress_at_end": 0.6,
+            "seconds": 177.5077464580536,
+            "train_ce": 0.06512656080060535,
+            "train_domain_accuracy": 0.508113580248091,
+            "train_domain_bce": 0.6932270318455166,
+            "val_accuracy": 0.9638888888888889,
+            "val_nll": 0.11028573748180945
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.49216666666666664,
+              "target_mean_confidence": 0.9669446518244589,
+              "target_predicted_shares": [
+                0.345,
+                0.32366666666666666,
+                0.3313333333333333
+              ]
+            },
+            "epoch": 30,
+            "lambda_at_end": 0.9959493592219002,
+            "progress_at_end": 0.62,
+            "seconds": 177.853129863739,
+            "train_ce": 0.06373534873591528,
+            "train_domain_accuracy": 0.5082,
+            "train_domain_bce": 0.6956645824220445,
+            "val_accuracy": 0.9717777777777777,
+            "val_nll": 0.07656664505328212
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6971666666666667,
+              "target_mean_confidence": 0.9663028898671506,
+              "target_predicted_shares": [
+                0.299,
+                0.39366666666666666,
+                0.30733333333333335
+              ]
+            },
+            "epoch": 31,
+            "lambda_at_end": 0.9966823978396511,
+            "progress_at_end": 0.64,
+            "seconds": 177.5614776611328,
+            "train_ce": 0.06318276179234186,
+            "train_domain_accuracy": 0.5011666666666666,
+            "train_domain_bce": 0.695297234333886,
+            "val_accuracy": 0.9725555555555555,
+            "val_nll": 0.07873550022929901
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5438333333333333,
+              "target_mean_confidence": 0.9585539054576975,
+              "target_predicted_shares": [
+                0.32466666666666666,
+                0.324,
+                0.35133333333333333
+              ]
+            },
+            "epoch": 32,
+            "lambda_at_end": 0.9972829600991422,
+            "progress_at_end": 0.66,
+            "seconds": 177.37082362174988,
+            "train_ce": 0.06268834850655662,
+            "train_domain_accuracy": 0.4948851851834191,
+            "train_domain_bce": 0.6973506096310086,
+            "val_accuracy": 0.966,
+            "val_nll": 0.12254644981740481
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.30783333333333335,
+              "target_mean_confidence": 0.9710151273290191,
+              "target_predicted_shares": [
+                0.30366666666666664,
+                0.36133333333333334,
+                0.335
+              ]
+            },
+            "epoch": 33,
+            "lambda_at_end": 0.9977749279342796,
+            "progress_at_end": 0.68,
+            "seconds": 177.39279890060425,
+            "train_ce": 0.05623118140565025,
+            "train_domain_accuracy": 0.49680555555555556,
+            "train_domain_bce": 0.6937436487833659,
+            "val_accuracy": 0.969,
+            "val_nll": 0.08777382848696756
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.45725,
+              "target_mean_confidence": 0.9732612681122964,
+              "target_predicted_shares": [
+                0.325,
+                0.3396666666666667,
+                0.3353333333333333
+              ]
+            },
+            "epoch": 34,
+            "lambda_at_end": 0.9981778976111988,
+            "progress_at_end": 0.7,
+            "seconds": 177.7046971321106,
+            "train_ce": 0.05326946711540222,
+            "train_domain_accuracy": 0.4962080246925354,
+            "train_domain_bce": 0.6938206946372986,
+            "val_accuracy": 0.9753333333333334,
+            "val_nll": 0.06825586465559323
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.38575,
+              "target_mean_confidence": 0.9705582952806912,
+              "target_predicted_shares": [
+                0.3403333333333333,
+                0.336,
+                0.32366666666666666
+              ]
+            },
+            "epoch": 35,
+            "lambda_at_end": 0.9985079423323266,
+            "progress_at_end": 0.72,
+            "seconds": 177.45373439788818,
+            "train_ce": 0.05101046818494797,
+            "train_domain_accuracy": 0.5247907407442729,
+            "train_domain_bce": 0.6928344764497545,
+            "val_accuracy": 0.9597777777777777,
+            "val_nll": 0.12221261288450026
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.25116666666666665,
+              "target_mean_confidence": 0.9749041034507818,
+              "target_predicted_shares": [
+                0.311,
+                0.3383333333333333,
+                0.3506666666666667
+              ]
+            },
+            "epoch": 36,
+            "lambda_at_end": 0.9987782412811312,
+            "progress_at_end": 0.74,
+            "seconds": 177.57694482803345,
+            "train_ce": 0.04885387281311883,
+            "train_domain_accuracy": 0.4966759259223938,
+            "train_domain_bce": 0.6942819530593024,
+            "val_accuracy": 0.976,
+            "val_nll": 0.07191598659263121
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.30125,
+              "target_mean_confidence": 0.9735641217843819,
+              "target_predicted_shares": [
+                0.358,
+                0.2816666666666667,
+                0.36033333333333334
+              ]
+            },
+            "epoch": 37,
+            "lambda_at_end": 0.998999597785841,
+            "progress_at_end": 0.76,
+            "seconds": 177.79127287864685,
+            "train_ce": 0.04679169559876124,
+            "train_domain_accuracy": 0.5153129629664951,
+            "train_domain_bce": 0.6929753772841559,
+            "val_accuracy": 0.9788888888888889,
+            "val_nll": 0.06208350801802545
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5106666666666667,
+              "target_mean_confidence": 0.9722639594333508,
+              "target_predicted_shares": [
+                0.294,
+                0.36566666666666664,
+                0.3403333333333333
+              ]
+            },
+            "epoch": 38,
+            "lambda_at_end": 0.9991808656700278,
+            "progress_at_end": 0.78,
+            "seconds": 177.68877983093262,
+            "train_ce": 0.04367204747994741,
+            "train_domain_accuracy": 0.5247814814805984,
+            "train_domain_bce": 0.6928575846036276,
+            "val_accuracy": 0.9742222222222222,
+            "val_nll": 0.07710124121844324
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.7109166666666666,
+              "target_mean_confidence": 0.9749494173194433,
+              "target_predicted_shares": [
+                0.3243333333333333,
+                0.3323333333333333,
+                0.3433333333333333
+              ]
+            },
+            "epoch": 39,
+            "lambda_at_end": 0.9993292997390673,
+            "progress_at_end": 0.8,
+            "seconds": 177.7181215286255,
+            "train_ce": 0.042465418129497105,
+            "train_domain_accuracy": 0.47757530864344705,
+            "train_domain_bce": 0.6937469766298929,
+            "val_accuracy": 0.9762222222222222,
+            "val_nll": 0.07160006345921306
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6443333333333333,
+              "target_mean_confidence": 0.9771414662792864,
+              "target_predicted_shares": [
+                0.32233333333333336,
+                0.336,
+                0.3416666666666667
+              ]
+            },
+            "epoch": 40,
+            "lambda_at_end": 0.9994508436877971,
+            "progress_at_end": 0.82,
+            "seconds": 177.72589230537415,
+            "train_ce": 0.041319850455390085,
+            "train_domain_accuracy": 0.4865851851860682,
+            "train_domain_bce": 0.6935419500880772,
+            "val_accuracy": 0.9796666666666667,
+            "val_nll": 0.05829307172862449
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5559166666666666,
+              "target_mean_confidence": 0.9777697609944386,
+              "target_predicted_shares": [
+                0.32466666666666666,
+                0.3353333333333333,
+                0.34
+              ]
+            },
+            "epoch": 41,
+            "lambda_at_end": 0.9995503664595333,
+            "progress_at_end": 0.84,
+            "seconds": 177.99033093452454,
+            "train_ce": 0.03963266309367286,
+            "train_domain_accuracy": 0.49454135802586874,
+            "train_domain_bce": 0.6936861211564805,
+            "val_accuracy": 0.9787777777777777,
+            "val_nll": 0.06451344450724827
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.32608333333333334,
+              "target_mean_confidence": 0.9783054286485732,
+              "target_predicted_shares": [
+                0.3333333333333333,
+                0.32666666666666666,
+                0.34
+              ]
+            },
+            "epoch": 42,
+            "lambda_at_end": 0.9996318561900732,
+            "progress_at_end": 0.86,
+            "seconds": 177.7812008857727,
+            "train_ce": 0.039154196535216436,
+            "train_domain_accuracy": 0.5357339506149292,
+            "train_domain_bce": 0.6924161929660373,
+            "val_accuracy": 0.9806666666666667,
+            "val_nll": 0.05991570407471021
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5529166666666666,
+              "target_mean_confidence": 0.9802275301749863,
+              "target_predicted_shares": [
+                0.32766666666666666,
+                0.32366666666666666,
+                0.3486666666666667
+              ]
+            },
+            "epoch": 43,
+            "lambda_at_end": 0.9996985792838806,
+            "progress_at_end": 0.88,
+            "seconds": 177.82811999320984,
+            "train_ce": 0.03628230135440826,
+            "train_domain_accuracy": 0.5061981481446161,
+            "train_domain_bce": 0.6928888463126288,
+            "val_accuracy": 0.9812222222222222,
+            "val_nll": 0.05813855767471423
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.4563333333333333,
+              "target_mean_confidence": 0.9799491422991232,
+              "target_predicted_shares": [
+                0.3263333333333333,
+                0.32966666666666666,
+                0.344
+              ]
+            },
+            "epoch": 44,
+            "lambda_at_end": 0.9997532108480274,
+            "progress_at_end": 0.9,
+            "seconds": 177.6445755958557,
+            "train_ce": 0.035627011267344154,
+            "train_domain_accuracy": 0.5492370370335049,
+            "train_domain_bce": 0.6923178922865126,
+            "val_accuracy": 0.979,
+            "val_nll": 0.06335785553165445
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.6214166666666666,
+              "target_mean_confidence": 0.9777018011968397,
+              "target_predicted_shares": [
+                0.33,
+                0.3283333333333333,
+                0.3416666666666667
+              ]
+            },
+            "epoch": 45,
+            "lambda_at_end": 0.9997979416121845,
+            "progress_at_end": 0.92,
+            "seconds": 177.52564001083374,
+            "train_ce": 0.034796627479129365,
+            "train_domain_accuracy": 0.5248333333333334,
+            "train_domain_bce": 0.6925703600141737,
+            "val_accuracy": 0.9808888888888889,
+            "val_nll": 0.059381218951306616
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.61575,
+              "target_mean_confidence": 0.9781419945618953,
+              "target_predicted_shares": [
+                0.3313333333333333,
+                0.32366666666666666,
+                0.345
+              ]
+            },
+            "epoch": 46,
+            "lambda_at_end": 0.9998345655542968,
+            "progress_at_end": 0.94,
+            "seconds": 177.4056646823883,
+            "train_ce": 0.03373543421162499,
+            "train_domain_accuracy": 0.5492222222222222,
+            "train_domain_bce": 0.6914790397750007,
+            "val_accuracy": 0.979,
+            "val_nll": 0.06038564476615658
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.51725,
+              "target_mean_confidence": 0.9783702848407735,
+              "target_predicted_shares": [
+                0.32966666666666666,
+                0.34,
+                0.3303333333333333
+              ]
+            },
+            "epoch": 47,
+            "lambda_at_end": 0.9998645517007607,
+            "progress_at_end": 0.96,
+            "seconds": 177.32901167869568,
+            "train_ce": 0.03334312569697698,
+            "train_domain_accuracy": 0.5012691358036465,
+            "train_domain_bce": 0.6925621798833211,
+            "val_accuracy": 0.9802222222222222,
+            "val_nll": 0.05789060468707741
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.53275,
+              "target_mean_confidence": 0.9785242797107934,
+              "target_predicted_shares": [
+                0.337,
+                0.324,
+                0.339
+              ]
+            },
+            "epoch": 48,
+            "lambda_at_end": 0.9998891029505543,
+            "progress_at_end": 0.98,
+            "seconds": 177.47247648239136,
+            "train_ce": 0.03352350546916326,
+            "train_domain_accuracy": 0.46921543209817673,
+            "train_domain_bce": 0.6929203882111443,
+            "val_accuracy": 0.9803333333333333,
+            "val_nll": 0.058059642915415405
+          },
+          {
+            "diagnostic": {
+              "domain_accuracy_val_vs_target": 0.5395833333333333,
+              "target_mean_confidence": 0.9787343392806425,
+              "target_predicted_shares": [
+                0.331,
+                0.333,
+                0.336
+              ]
+            },
+            "epoch": 49,
+            "lambda_at_end": 0.9999092042625952,
+            "progress_at_end": 1.0,
+            "seconds": 177.3154227733612,
+            "train_ce": 0.033364269346661035,
+            "train_domain_accuracy": 0.467838271607293,
+            "train_domain_bce": 0.6927380015161302,
+            "val_accuracy": 0.9801111111111112,
+            "val_nll": 0.056913689962912725
+          }
+        ],
+        "init_state_sha256": "0c845b3ab656531df88fb8e57f32d092aea1a7e990c96189f33198266e28a7b0",
+        "input_mean": 0.04108062759041786,
+        "input_std": 0.09058365225791931,
+        "model": "resnet18_pt",
+        "n_parameters": 11171779,
+        "seed": 2,
+        "train_config": {
+          "amp": true,
+          "augment": true,
+          "batch_size": 128,
+          "decay_norm_and_bias": false,
+          "epochs": 50,
+          "eval_batch_size": 512,
+          "gamma": 10.0,
+          "head_layers": [
+            512,
+            1024,
+            1024,
+            1
+          ],
+          "lr": 0.0003,
+          "min_progress": 0.5,
+          "warmup_epochs": 2,
+          "weight_decay": 0.05
+        },
+        "train_seconds": 8923.15400838852,
+        "trained_on": {
+          "device": "cuda",
+          "gpu": "Tesla T4",
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "timm": "1.0.30",
+          "torch": "2.11.0+cu130"
+        },
+        "val": {
+          "accuracy": 0.9801111111111112,
+          "auc_one_vs_rest": [
+            0.9998151666666667,
+            0.9976511666666666,
+            0.9985892222222222
+          ],
+          "brier": 0.029680924017930883,
+          "confusion": [
+            [
+              2998,
+              2,
+              0
+            ],
+            [
+              15,
+              2873,
+              112
+            ],
+            [
+              0,
+              50,
+              2950
+            ]
+          ],
+          "ece_15_equal_width": 0.00815657752404977,
+          "macro_auc": 0.9986851851851851,
+          "n": 9000,
+          "nll": 0.056913689962912725
+        }
+      }
+    ],
+    "data": {
+      "counts": {
+        "train": [
+          30000,
+          30000,
+          30000
+        ],
+        "val": [
+          3000,
+          3000,
+          3000
+        ]
+      },
+      "dataset_version": "lenser.sim:deeplensesim_model_I:p4_final_v1:7e85c35e401c635d",
+      "image_hash_digest": "7e85c35e401c635d000a27e1c4558c413080d61a7aff4158df5ebe116615a24e",
+      "leakage_dann_target_vs_val": "disjoint by content hash (source train, source val, target)",
+      "matches_recorded_hashes": "/tmp/Lenser/results/p4/final_data_hashes_v1.json",
+      "seconds_to_generate": 884.5878794193268,
+      "settings": {
+        "H0": 70.0,
+        "Ob0": 0.05,
+        "Om0": 0.3,
+        "background_rms": 0.01,
+        "cosmos_buckets": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "cosmos_denoise_nsigma": 2.0,
+        "cosmos_hlr_max": 0.6,
+        "cosmos_hlr_min": 0.15,
+        "cosmos_mag_max": 22.5,
+        "cosmos_root": "data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample",
+        "double_poisson": true,
+        "einstein_radius_convention": "deeplensesim",
+        "lens_e1": 0.1,
+        "lens_e2": 0.0,
+        "lens_e_sigma": 0.0,
+        "log10_axion_mass_range": [
+          -24.0,
+          -22.0
+        ],
+        "log10_exp_time_range": [
+          3.0,
+          3.5
+        ],
+        "main_halo_log10_mass_sigma": 0.0,
+        "main_halo_mass": 1000000000000.0,
+        "n_sub": 25,
+        "n_sub_poisson": false,
+        "noise": true,
+        "num_pix": 150,
+        "pix_scale": 0.05,
+        "psf_fwhm": 0.087,
+        "psf_truncation": 3.0,
+        "pyhalo_c_host": null,
+        "pyhalo_cone_arcsec": null,
+        "pyhalo_log_m_host": null,
+        "pyhalo_log_mhigh": 10.0,
+        "pyhalo_log_mlow": 7.0,
+        "pyhalo_los_normalization": 0.0,
+        "pyhalo_shmf_log_slope": -1.9,
+        "pyhalo_sigma_sub": 0.025,
+        "shear_gamma1": 0.05,
+        "shear_gamma2": 0.0,
+        "shear_sigma": 0.0,
+        "source_amp": 20.0,
+        "source_e1": -0.1,
+        "source_e2": 0.1,
+        "source_knot_amp": 40.0,
+        "source_knot_r_sersic": 0.03,
+        "source_knot_spread": 0.15,
+        "source_knots": 0,
+        "source_model": "sersic",
+        "source_n_sersic": 1.0,
+        "source_offset_max": 0.35,
+        "source_r_sersic": 0.25,
+        "sub_m_max": 10000000000.0,
+        "sub_m_min": 1000000.0,
+        "sub_r_max": 2.0,
+        "sub_r_min": 0.25,
+        "sub_slope": -0.9,
+        "substructure_model": "deeplensesim_point_masses",
+        "supersampling": 1,
+        "vortex_mass": 30000000000.0,
+        "vortex_n": 100,
+        "z_lens": 0.5,
+        "z_source": 1.0
+      },
+      "splits_disjoint_by_content_hash": true,
+      "target": {
+        "path": "/kaggle/input/datasets/srijeetbanerjee/lenser-p6-dann-target/dann_target.npz",
+        "sha256": "c7a7bb27f504517e5a19b5768050148a5bf89dba375e28207c1e63370f81ac4d"
+      },
+      "target_n_diagnostic": 3000,
+      "target_n_train": 30000
+    },
+    "device": {
+      "name": "Tesla T4",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "type": "cuda"
+    }
+  },
+  "schema": "lenser.results/v1"
+}
