@@ -983,3 +983,27 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - **Clipping (audit note):** fix 1 takes logs of pooled probabilities clipped at 1e-12, fix 5 at 1e-300 (`scripts/p6_fix5.py`). The fit and the application of fix 5 use the same clipping, so fix 5 is internally consistent. An exploratory refit with fix 1's clipping (not a committed result) changed the fitted coefficients only slightly and left the temperature at R0 conditions below 1 for all three ensembles. If the paper discusses this, the final P6 audit adds a committed sensitivity script.
 - **Srijeet's decision (2026-11-24):** "Okay, we will wait for the Kaggle weekly reset, no issue." Fix 3 runs on Kaggle after the reset, as D-125 recommended.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the independent checker recomputed every finished result of the repairs and found no error. It caught three sentences that said a little more than the data: repair 5 hurts the main score on every non-blur, non-noise test but not every secondary score; the DANN check shows the network got much worse at telling the two kinds of image apart, not that it became unable to; and two practical reasons for the GPU choice are not measured results. These are now corrected.
+
+### D-127 | 2026-11-24 | P6 | Research on the fixes; stage-1 reading repairs; a second, registered stage
+- **Srijeet's request (2026-11-24):** "do proper research and whatever exists and how we can improve ... find if there are any fixes can be done. Do major fixes if needed ... do the major tasks on the Kaggle GPU."
+- **Research:** three independent agents, summarised in `docs/research/P6_stage2_research.md`. Every paper there is a lead, not a citation, until it passes the scripted literature route (rule 5).
+- **Principle (binding):** a registered fix that came out badly is a finding, not a flaw. No stage-1 fix, metric or test is changed after its results. Changing them would be the major flaw (rule 2). Improvements are tested in a separate stage with its own pre-registration.
+- **Stage 1, reading repairs (post hoc, labelled; before any of C019-C021 is used):** a committed script `scripts/p6_posthoc.py` will compute, from the existing logits only, the items of §2 of the research note:
+  1. Brier score and the uniform-predictor reference beside every fix;
+  2. a collapse table (per-member predicted shares and confidence);
+  3. NLL clip sensitivity;
+  4. fix 1 in both orders (pool then scale, registered; scale then pool);
+  5. a seed-level bootstrap beside the image bootstrap;
+  6. fix 4's domain separation as |AUC - 0.5|;
+  7. a feature-space check of the pyHalo rung;
+  8. an instrument-rung pixel/flux diagnostic.
+
+  C019-C021 are set to UNCLEAR until then. Their current wording does not show, for example, that C020's NLL part is guaranteed by convexity, or that C019's pattern is the sign of T - 1 on collapsed rungs.
+- **Stage 2 (decided; plan to be written and tagged `prereg-v2` before any stage-2 evaluation):**
+  - **Design:** methods designed on training and validation data only. They are evaluated once on a FRESH sealed ladder with new seeds and new held-out real galaxies, whose seals are committed before the tag. The v1 sealed sets become a declared development set.
+  - **Candidates:**
+    - post hoc, CPU: feature-space abstention, last-layer Laplace, a guarded condition temperature, pool-vs-member calibration, test-time batch-norm statistics (ResNets only);
+    - training, GPU: a domain-randomised simulator with whole shift families held out, its 5-seed ensemble, shortcut control, in-domain ceilings, and a pyHalo-trained separability check.
+  - **Metrics:** Brier and NLL with a stated clip and the uniform reference, a seed-level bootstrap, and risk-coverage curves.
+- **Scope:** stage 2 answers the same question ("can they be made to know when they are wrong?"), so it belongs to this paper; it runs before P7. Stage-1 fix 3 still runs as registered after the GPU reset.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the research confirms our repairs failed in the ways the wider field would predict, which makes them believable findings. It also showed that a few of our statements need fairer measures before they go in a paper. Some "wins" are guaranteed by maths, and on fully collapsed tests one score cannot move at all. Those fixes come first. Then a second, separately locked stage tests better repairs on brand-new test images. Any good result there will be real and not tuned to tests we have already seen.
