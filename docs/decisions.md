@@ -1007,3 +1007,19 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - **Metrics:** Brier and NLL with a stated clip and the uniform reference, a seed-level bootstrap, and risk-coverage curves.
 - **Scope:** stage 2 answers the same question ("can they be made to know when they are wrong?"), so it belongs to this paper; it runs before P7. Stage-1 fix 3 still runs as registered after the GPU reset.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the research confirms our repairs failed in the ways the wider field would predict, which makes them believable findings. It also showed that a few of our statements need fairer measures before they go in a paper. Some "wins" are guaranteed by maths, and on fully collapsed tests one score cannot move at all. Those fixes come first. Then a second, separately locked stage tests better repairs on brand-new test images. Any good result there will be real and not tuned to tests we have already seen.
+
+### D-128 | 2026-11-24 | P6 | Post-hoc re-reading of fixes 1, 2 and 5 (D-127 item 1)
+- **File:** `results/p6/posthoc_v1.json` (clean, from eb049fd, `scripts/p6_posthoc.py`). It is post hoc: none of it is a registered test.
+- **What it shows (wording in C019-C022, all awaiting the final P6 audit):**
+  1. **The headline:** on all but one or two of the twenty shifted rungs, every uncorrected ensemble's Brier score is at or above a uniform guess. On the collapsed rungs it sits near the value of one confident answer for every image. Read: under almost every shift, the models' probabilities are worse than saying "I don't know".
+  2. **Fix 1:**
+     - In the registered order (pool, then scale), the NLL changes are large on shifted rungs but Brier barely moves, because the NLL is carried by images near the probability floor.
+     - The other order (scale each member, then pool) lowers NLL on every shifted rung for all three units. So the scratch ResNet's backfire is a consequence of the registered order, which pools under-confident members on R0.
+     - The seed-and-image bootstrap agrees in direction with the image-only S5.
+  3. **Fix 2:** the ensemble beats its members in both NLL and Brier on every rung, as convexity guarantees. The gain is zero where all members collapse to the same answer.
+  4. **Fix 5:**
+     - The Brier gains on F1/F2 come from moving towards the uniform guess.
+     - In Brier, the F3, F4 and F6 losses are small but their seed-and-image intervals exclude zero, and F5 is unchanged or nearly so.
+     - In exact NLL the F3-F6 losses are large.
+- **Binding for the paper:** report Brier and exact NLL beside the registered S5 metrics, with the uniform reference. State that fix 2's direction and fix 1's direction on collapsed rungs are mathematically determined. Report fix 1 in both orders, the registered one first. ECE rows on collapsed rungs are ceiling effects and must not be read as "no change". Still to do from D-127 (they need new forward passes through the seal API): the feature-space check of the pyHalo rung, the instrument-rung pixel/flux diagnostic, and fix 4's |AUC - 0.5|.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** measured fairly, the models' probabilities on almost every changed test are worse than a model that always answers "one third each". So they are not just sometimes wrong; their confidence is actively misleading. The confidence-rescaling repair looks better or worse mostly because of how a handful of hopeless images are scored. Averaging five models always helps a little, as maths guarantees. The blur-and-noise repair mainly teaches the models to say "I don't know" on blurry images.
