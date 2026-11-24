@@ -122,3 +122,14 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Energy score / Mahalanobis score** (P5, U11): two out-of-distribution scores. Energy uses all three logits (higher = less familiar); Mahalanobis measures how far an image's internal features lie from the training classes' feature clouds. *How strange a face looks to someone who has only met one family.*
 - **Cohen's kappa vs raw agreement** (P5, U11): raw agreement is the share of images where two models give the same class; kappa subtracts the agreement expected from their class shares alone. When both models give almost every image the same class, kappa can be near 0 or undefined (0/0) although agreement is near 100%, so both are reported.
 - **Mutual information (ensemble)** (P5, U11): how much the five seeds of one architecture disagree with each other on an image; 0 for a single model by construction.
+
+## P6 terms (fixes)
+
+- **Temperature scaling** (P6 fix 1): dividing a model's raw scores by one number T before turning them into probabilities. T > 1 makes the model less sure, T < 1 more sure. T is fitted on clean validation images only. *Turning down the volume of an overexcited speaker by a fixed amount.*
+- **Deep ensemble** (P6 fix 2): averaging the probabilities of several copies of the same network trained from different random starts. Their disagreements soften overconfident answers. *Asking five doctors and averaging their opinions.*
+- **Realism augmentation** (P6 fix 3): training on images whose blur and noise are drawn at random for each image, so the network has seen bad observing conditions before the test.
+- **DANN, domain-adversarial training** (P6 fix 4): a second small network (the domain head) tries to tell training simulations from unlabelled realistic images by looking at the main network's features. A gradient-reversal layer pushes the main network to make that impossible, so its features look alike for both kinds of image. The realistic images' true classes are never used.
+- **Gradient reversal** (P6 fix 4): a layer that passes values forward unchanged and flips the sign of the learning signal on the way back, so one part of a network learns to defeat another.
+- **Condition-aware temperature** (P6 fix 5): a temperature that depends on the observing conditions known for each image: log T = a + b ln(PSF/0.087) + c ln(noise/0.01). It is fitted on practice images at known blur and noise levels. It can only respond to shifts in those conditions.
+- **Leave-one-condition-out check** (P6 fix 5): fit the rule on all conditions but one, then test it on the one left out, to see whether it carries over to a condition it was not fitted on.
+- **Same-seed baseline** (P6, D-124): a repaired ensemble is compared with the original ensemble built from the same random starts and the same number of members, so that "more models" is not mistaken for "a better repair".
