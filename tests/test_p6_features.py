@@ -38,3 +38,11 @@ def test_pixel_stats_per_class():
     X = np.stack([np.full((4, 4), v, np.float16) for v in (0.1, 0.2, 0.9, 0.8)])
     s = pf.pixel_stats(X, np.array([0, 0, 1, 1]))
     assert s["mean"][0] == pytest.approx(0.15, abs=1e-3) and s["median"][1] == pytest.approx(0.85, abs=1e-3)
+
+
+def test_dann_probe_auc_detects_a_shift_and_not_its_absence():
+    pr = load_module("scripts/p6_dann_probe.py", "p6_dann_probe_t")
+    rng = np.random.default_rng(2)
+    a, b = rng.normal(0, 1, (300, 6)), rng.normal(0, 1, (300, 6))
+    assert abs(pr.probe_auc(a, b) - 0.5) < 0.1
+    assert pr.probe_auc(a, b + np.r_[2.0, np.zeros(5)]) > 0.9

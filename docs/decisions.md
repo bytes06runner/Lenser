@@ -1050,3 +1050,11 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - K2 (pyHalo separability) stays essential.
 - **Not yet done:** fix 4's domain separation as |AUC - 0.5| (D-127 item 6), which needs the unfrozen fix-4 models on non-sealed data only.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** looking inside the networks shows that realistic dark-matter images look to them like images without dark matter, so their own confidence can never warn about them. A simple "how unfamiliar is this image?" measure on the network's internal features does pick them out, at least for the ResNets. That makes "abstain when unfamiliar" a strong candidate repair for stage 2. The telescope-style images fail for a different, more mundane reason: after the standard brightness scaling they look much more contrasty than the training images.
+
+### D-131 | 2026-11-24 | P6 | Fix 4 domain-separation probe (post hoc, non-sealed data)
+- `scripts/p6_dann_probe.py` (D-127 item 6) runs on the final R0 validation split and the DANN target's held-out diagnostic images only; no sealed set and no target label is read. The fix-4 models are checked against the hashes their run recorded; they are not yet frozen, which A5 allows because no sealed set is involved. It reports:
+  - for each DANN seed, the domain head's AUROC and |AUC - 0.5|;
+  - for each DANN seed and, for comparison, each original frozen resnet18_pt with the same seed, the 5-fold cross-validated AUROC of a fresh logistic probe on the penultimate features.
+
+  Together these show how much DANN reduced the domain information in the features, compared with no adaptation.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** this checks fairly whether the domain-adaptation repair really made clean and realistic images look alike inside the network. A fresh simple detector tries to tell them apart, in both the repaired and the original networks.
