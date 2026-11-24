@@ -1,119 +1,211 @@
-# Stage 2 pre-registration (DRAFT, not tagged)
+# Stage 2 pre-registration (DRAFT v0.2, not tagged)
 
-Status: DRAFT, written 2026-11-24 (D-127). It becomes binding only when committed in final form and tagged
-`prereg-v2`, together with the `SEAL.json` files of the fresh v2 ladder, before any stage-2 method is evaluated on
-any v2 image. Until then everything here may change, and every change is recorded in `docs/decisions.md`.
+Status: DRAFT v0.2, 2026-11-24 (D-127, D-133). It becomes binding only when committed in final form and tagged
+`prereg-v2`, together with: the `SEAL.json` files of the fresh v2 ladder; the content hashes of every stage-2 training
+and validation set; the power file `results/p6/power_v2.json`; and the frozen M1-M4 settings' results on the v1
+development set (§9). All of these must exist before any stage-2 method or model is evaluated on any v2 image. Until
+then everything here may change, and every change is recorded in `docs/decisions.md`. Draft v0.1 was reviewed by an
+independent reviewer; its findings and the changes they caused are in D-133.
 
-## 0. Why there is a stage 2, and what it may claim
+## 0. Question and status of the claims
 
-Stage 1 (`prereg-v1`) answered "do these classifiers know when they are wrong under realistic shifts?" with a
-registered "mostly no", and tested five registered repairs. Several repairs failed in ways the literature predicts
-(`docs/research/P6_stage2_research.md`). Stage 2 asks the follow-up question:
+Stage 1 (`prereg-v1`) found that these classifiers do not know when they are wrong under realistic shifts, and that
+its five registered repairs mostly did not change that (D-115 to D-132). Stage 2 asks:
 
-> **Q2.** Can a classifier of this kind be made to give useful probabilities and to abstain when it should, on
-> realistic shifts it has NOT seen, and which kind of method does it: post-hoc methods on the frozen models, or
-> retraining on a broader simulator?
+> **Q2.** On fresh images of shifts the models were not trained on, can a classifier of this kind give useful
+> probabilities and abstain when it should, and does a post-hoc method on the frozen models or retraining on a broader
+> simulator do it? (The shift DEFINITIONS were seen during development: §8. Only the images are new, plus a small
+> family of novel shifts, §2.)
 
-Stage-2 methods were chosen AFTER the stage-1 results were known. That is legitimate only because:
-(a) the stage-1 sealed sets are declared a DEVELOPMENT set for stage 2 (every choice made by looking at them is
-listed in §8), (b) the confirmatory evaluation uses a FRESH ladder (§2) that no person or model has seen, sealed
-before the tag, and (c) every method is fully specified here before that evaluation.
+Outcome labels, the only ones the abstract may use, per method and architecture: **fixes**, **helps but does not fix**,
+**no detectable effect**, **harms** (§5).
 
-## 1. Units and methods
+## 1. Units, methods and checks
 
-Baseline **M0**: the 15 frozen stage-1 models, as 5-seed ensembles per architecture, uncorrected.
+- **M0 baseline:** the 15 frozen stage-1 models as 5-seed ensembles per architecture (resnet18_scratch, resnet18_pt,
+  vit_tiny), uncorrected. On v2 it also serves as a registered REPLICATION of the stage-1 headline (C022): on most
+  shifted rungs its overall Brier is at or above the uniform reference.
 
-Post-hoc methods on the frozen models (no new training; CPU):
-- **M1 feature-gated abstention.** Relative Mahalanobis score on penultimate features, Gaussians fitted on the final
-  R0 training features; the model abstains when the score exceeds the threshold that keeps 80% of R0-validation
-  images (the stage-1 coverage target). Evaluated as selective risk at that coverage and as risk-coverage curves.
-- **M2 last-layer Laplace.** Gaussian posterior over the last layer (generalised Gauss-Newton), prior precision
-  chosen by R0-validation NLL, probit predictive.
-- **M3 guarded condition temperature.** log T = log T_val + softplus(b' ln(psf/0.087)) + softplus(c' ln(sigma/0.01)),
-  T_val the R0-validation temperature, so T >= T_val always and T grows monotonically with blur and noise. Fitted on
-  a FRESH val_shift split (new split id), not the stage-1 val_shift images.
-- **M4 calibrate then pool.** Each member scaled by its own R0-validation temperature, then pooled.
+Post-hoc methods (frozen models, CPU):
+- **M1 feature-gated abstention.**
+  - Features: penultimate, after global pooling (ResNet 512-d before `fc`; ViT timm pre-logits, 192-d), float32,
+    eval mode.
+  - Fit: class Gaussians with one tied covariance, plus a background Gaussian over all features, fitted on the FINAL
+    R0 TRAINING split (p4_final_v1 split 0, re-rendered and hash-checked). Ridge 1e-6 * tr(Sigma)/d on each
+    covariance.
+  - Member score: min over classes of (class Mahalanobis distance minus background distance).
+  - Ensemble score: the mean over members of each member's score converted to its rank among the R0-validation
+    scores (split 1).
+  - The probabilities are M0's. M1 changes only which images are answered.
+- **M2 last-layer Laplace.**
+  - Last layer only, full generalised Gauss-Newton on the final R0 training split.
+  - Isotropic prior precision chosen from 41 log-spaced values in [1e-4, 1e4] by R0-validation NLL; probit
+    predictive.
+  - Applied per member, then pooled. Library and version pinned in the stage-2 config (implementation from
+    `laplace-torch` or an in-repo equivalent, tested against a closed-form case).
+- **M4 calibrate then pool.** Each member scaled by its own R0-validation temperature (the stage-1 fix-1
+  temperatures), then pooled.
+- **M3 guarded condition temperature (secondary, descriptive; no confirmatory family).**
+  - Form: log T = log T_val + softplus(beta) * max(0, ln(psf/0.087)) + softplus(gamma) * max(0, ln(sigma/0.01)),
+    with T_val per member as in M4, pooled after scaling.
+  - Fit: beta and gamma per member by L-BFGS-B from 0, gtol 1e-8, at most 500 iterations, on mean NLL with each of
+    the 7 conditions weighted equally. Data: a FRESH val_shift set (stage-2 split 3, 3,000 per class, the stage-1
+    conditions).
+  - Scope: applies to the R0-grid rungs. On F3-F6, M3 equals M4 by construction; F1/F2 are "fitted at the rung's own
+    condition". So M3 has no unseen-shift evidence and is reported descriptively only.
 
-Retrained models (GPU; Kaggle T4):
-- **M5 domain-randomised training.** resnet18_pt, recipe unchanged, 5 seeds, trained on a simulator that draws per
-  image: PSF width, noise level, the lens population (main-halo mass, ellipticity, shear) over ranges wider than the
-  F1-F3 rungs, AND the source brightness (so the image contrast after min-max scaling varies; D-130 found a contrast
-  mismatch on the instrument rungs). Real galaxies, realistic subhalo populations, line of sight and instrument grids
-  are NOT in its training, so F4-F7 and R4 stay unseen shifts for M5. F1-F3 are labelled "covered by
-  randomisation". Registered hypothesis H-M5c: contrast randomisation alone lifts M5 above the uniform reference on
-  the instrument rungs (F7, R4a) although it never saw an instrument grid.
-- **M6 = M5 + M1** (feature-gated abstention on the domain-randomised ensemble).
+Retrained models (Kaggle T4 GPU):
+- **M5 domain-randomised training.** resnet18_pt with the recipe of `configs/p4_final_models_v1.yaml` unchanged, 5
+  seeds, 30,000 training + 3,000 validation images per class (stage-2 splits 0 and 1). Per image:
+  - PSF FWHM: keep 0.087" with probability 0.25, else log-uniform on [0.06", 0.8"].
+  - Background rms: keep 0.01 with probability 0.25, else log-uniform on [0.005, 0.16].
+  - Source amplitude (sets the contrast after min-max scaling, D-130): keep 20 with probability 0.25, else
+    log-uniform on [5, A_hi]. Amplitudes on the instrument grids are in other units, so the range is defined by the
+    contrast it produces. The statistic is the median over images of the per-image median of the min-max-scaled
+    pixels. A_hi is the R0-grid amplitude at which this statistic equals half of the smallest instrument-rung value
+    in the v1 development pixel statistics (`results/p6/features_v1.json`, F7_hst_f160w). It is found by bisection
+    on design split 5 with a committed script before the tag (§8 item 6).
+  - Lens population (drawn per image by the simulator): main-halo log10-mass sigma 0.3, ellipticity sigma 0.3,
+    shear sigma 0.12, all wider than F3_lens_large.
+  - Sources: smooth Sérsic only.
 
-Checks that are not repairs:
-- **K1 in-domain ceiling.** One resnet18_pt per key rung family (F1, F2, F3, F4, F5, R4a), trained on fresh renders
-  of that rung's own distribution: the best accuracy and Brier a network of this kind reaches when the shift is
-  seen. It turns "the information is there" into an empirical statement.
-- **K2 pyHalo separability.** A resnet18_pt trained on no_sub vs realistic-CDM (pyHalo) images at R0 conditions.
-  If its cdm-vs-no_sub AUC on fresh images is not above chance (§5), the stage-1 F5 failure is reported as "not
-  separable at this image quality": low confidence is then the correct behaviour, not a repair target.
+  Checkpoint: best NLL on the randomised validation split. Families "covered by randomisation": F1, F2, F3. Families
+  "contrast-covered": F7, R4a. Unseen families for M5: F4, F5, F6, R4b, and the novel family N.
+- **M6 = M5 + M1** (M1's procedure on the M5 models; its Gaussians fitted on M5's own training split).
+
+Checks that are not repairs (descriptive unless stated):
+- **K1 achieved in-domain reference.** One resnet18_pt per family at its most severe rung (F1_psf_0.6, F2_noise_x8,
+  F3_lens_large, F4_cosmos with galaxies from buckets 0-7, R4a with galaxies from buckets 0-7), trained on 30,000 per
+  class of that rung's own distribution with the M5 recipe, 1 seed. It is a lower bound on what a network of this
+  kind can reach when the shift is seen, not a ceiling.
+- **K2 realistic-CDM separability.** resnet18_pt trained 3-class at F5_pyhalo_0.025 conditions (no_sub, pyHalo CDM,
+  vortex), 30,000 per class, 3 seeds. Statistic: the cdm-vs-no_sub AUROC on fresh images (2,500 per class) of the
+  pooled 3 seeds, with a seed-and-image bootstrap interval. "Separated by this network" if the lower bound is
+  above 0.65; "not separated by this network" if the upper bound is below 0.55; "inconclusive" otherwise.
 
 ## 2. Test data: the fresh ladder v2
 
-- The rung definitions of `configs/p4_ladder_v1.yaml` unchanged, with a new `base_seed` and new split ids
-  (registered in the dataset registry before rendering), 2,500 lenses per class per rung as in v1.
-- Real galaxies for F4/R4 from COSMOS hash bucket 8, which no stage-1 test used (bucket 9 was the v1 test pool;
-  buckets 0-7 are training galaxies). Bucket 8 was used only in a P4 design run (`configs/p4_design_r4_v1.yaml`); it
-  is then no longer available for validation.
-- Control rungs (to be fixed after the development diagnostics, D-129): R0 images rendered on the Euclid pixel grid
-  and resampled back (separates resampling from the instrument's noise and PSF), and an instrument rung with S/N
-  matched to R0.
-- Every v2 set is sealed (`SEAL.json`), leakage-checked against all training, validation and v1 sets by content
-  hash and galaxy id, and its seals are committed before `prereg-v2`.
+- Every rung of `configs/p4_ladder_v1.yaml` unchanged in definition, rendered from the stage-2 base seed 20261301,
+  split 4, 2,500 lenses per class. Splits are registered in `configs/split_registry.yaml` before rendering.
+- **Real galaxies** for F4/R4 come from COSMOS hash bucket 8. No stage-1 test used it; it was the validation pool,
+  used only in a model-free P4 design run. No stage-2 component may use bucket 8 for training or validation.
+- **Novel family N** (never examined in any form before this plan):
+  - N1: a lumpy source (`source_knots: 4`, the simulator's compact-knot source). Physically important because source
+    structure can mimic substructure.
+  - N2: combined blur and noise (psf 0.3", background rms 0.03), a combination present in no fit or training set.
+- **Control rungs** (a mechanism family, M0 only; procedures run on design split 5 and committed before the tag):
+  - C1: R0's PSF and source on the Euclid VIS pixel grid, with noise added on that grid at the rms that gives R0's
+    rms after resampling to the R0 grid (`lenser.sim.resample`). It isolates resampling.
+  - C2: F7_euclid_vis with the background rms raised until the median, over images, of the per-image median of the
+    min-max-scaled pixels equals R0's (bisection on the design split). It isolates contrast.
+- Every v2 set is sealed (`SEAL.json`) and leakage-checked by content hash and galaxy id against: all stage-1
+  training, validation, fix and test sets; and all stage-2 training, validation and design sets (M5, K1, K2, the
+  fresh val_shift). All hashes are recorded before the tag.
 
 ## 3. Metrics
 
-- **Primary: Brier score** (proper, bounded, not dominated by a few confident errors), with the uniform-guess
-  reference 2/3 shown on every rung.
-- Secondary: NLL computed exactly in log space (and with the stage-1 floor, for continuity); selective risk at 80%
-  coverage and the area under the risk-coverage curve (for M1, M6 and the softmax-confidence baseline); top-label
-  ECE (15 equal-mass bins) reported only with the share of collapsed members beside it.
-- Accuracy and the lensing-blind floor beside every result.
+- **Primary: worst-class Brier**, the largest over the three true classes of the class-mean Brier score. It cannot
+  be met by softening one class's errors while the other two are untouched (the F5/F6 trap of overall Brier).
+- Secondary: overall Brier with the uniform reference 2/3 and the lensing-blind floor's Brier; exact NLL and NLL
+  with the stage-1 floor; accuracy; confident-error rate (share of errors with confidence > 0.9); top-label ECE (15
+  equal-mass bins) with the share of collapsed members beside it.
+- **Abstention (M1, M6):** primary AUGRC (area under the generalised risk-coverage curve, the stage-1 abstention
+  metric) against M0's (M6: M5's) ensemble softmax max-probability. Beside it: realised coverage and selective risk
+  at the R0-validation 80% threshold; selective risk at matched realised coverage per rung; predictive entropy and
+  ensemble mutual information as further comparators.
+- Descriptive: split-conformal APS prediction sets at 90%, fitted on R0 validation (coverage and mean set size per
+  rung), to show what coverage guarantees do under these shifts.
 
 ## 4. Statistics
 
-- Each method against M0 (same architecture, same seeds), per rung, two-sided paired bootstrap resampling BOTH the
-  seeds and the images (stratified by true class), 10,000 resamples, Holm within each method's family.
-- Confirmatory families (primary metric only; secondary metrics are reported without tests):
-  M2, M3, M4: Brier, 3 architectures x 23 rungs (21 ladder rungs + 2 control rungs) = 69 tests each.
-  M1: selective risk at 80% coverage, against softmax-confidence abstention at the same coverage, 69 tests.
-  M5, M6: Brier (M6: selective risk), resnet18_pt only, 23 tests each.
-  The smallest attainable two-sided p with 10,000 resamples (about 2e-4) is below 0.05/69, so every family can reject
-  (the A1/A5 lesson).
+- **Comparisons:**
+  - M1, M2 and M4 each against M0 (same architecture and seeds).
+  - M5 against M0 resnet18_pt; M6 against M5 (abstention).
+  - **Head-to-head:** M5 against the post-hoc method ranked best on resnet18_pt by mean worst-class Brier (AUGRC for
+    M1) over the 20 shifted rungs of the v1 DEVELOPMENT set, computed and committed before the tag (§9).
+- **Test:** two-sided paired bootstrap over images, stratified by true class, and clustered by source galaxy on the
+  F4 and R4 rungs. Same image indices in both arms; models fixed; B = 20,000 resamples.
+- **Seed rule (replaces the seed bootstrap; 5 seeds give too few distinct multisets):** a "helps" or "harms" verdict
+  also requires the same direction for at least 4 of 5 members, comparing member i of the method with member i of
+  the comparator. For M5 against M0 the pairing is by seed index; it is arbitrary but fixed here.
+- **Families and multiplicity:**
+  - Each method's family is 20 shifted rungs x its architectures: 60 tests for M1, M2 and M4; 20 for M5, M6 and the
+    head-to-head. The novel family N (2 rungs) is added to every family.
+  - Holm at alpha = 0.05/3 within each of M1, M2 and M4, and at alpha = 0.05/3 within each of M5, M6 and the
+    head-to-head.
+  - Control family: 2 tests x 3 architectures, Holm at 0.05.
+  - The smallest attainable two-sided p, 2/20,001 (about 1e-4), is below 0.0167/62 (about 2.7e-4).
+- **No harm on R0 (non-inferiority, every method):** the upper 95% bound of the R0 worst-class Brier change is below
+  +0.01, and the upper bound of the R0 accuracy drop is below 1.0 percentage point.
+- Secondary metrics are reported without tests and cannot support a claim. K1 is descriptive. K2 uses its own
+  registered reading (§1).
 
-## 5. Success criteria (to be finalised)
+## 5. Success criteria
 
-- A method "helps on a rung" if its Brier is significantly lower than M0's after Holm. It "fixes" a rung if, in
-  addition, its Brier is below the uniform reference with the whole 95% interval below it.
-- Q2 is answered "yes, post hoc" if a post-hoc method fixes at least half of the unseen-shift rungs for every
-  architecture without significantly hurting R0; "yes, by retraining" likewise for M5/M6 on rungs it did not see;
-  "no" otherwise. Partial outcomes are reported as such.
-- K2: separable if the AUC's 95% interval lies above 0.6 (threshold to be justified before the tag).
+- A method **helps** on a rung if its worst-class Brier (AUGRC for M1/M6) is significantly lower than its
+  comparator's after Holm and the seed rule holds. It **fixes** the rung if, in addition, its worst-class Brier is
+  below 0.60 (a Brier skill of at least 0.10 against the uniform guess) by a one-sided test of the same family size.
+  M1/M6 fix a rung if their selective risk at the R0 80% threshold is below that of an oracle that abstains on a
+  random 20%, minus 0.05.
+- **Families:** a factor family (F1 ... F7, R4a, R4b, N; 10 families) is fixed if a majority of its severities are
+  fixed.
+- **Verdict:**
+  - "Yes, post hoc": one named post-hoc method fixes at least 5 of the 10 families on resnet18_pt and at least 3 on
+    each other architecture, and passes the R0 rule.
+  - "Yes, by retraining": M5 or M6 fixes at least 3 of its 5 unseen families (F4, F5, F6, R4b, N) and passes the R0
+    rule. Fixes on F1-F3, F7 and R4a are reported separately as covered.
+  - "Which kind": decided by the head-to-head.
+  - Anything else is reported with the per-rung labels.
+- **H-M5c:** on F7_euclid_vis and R4a, M5's worst-class Brier is below 0.60 and significantly lower than that of
+  the stage-1 fix-3 ensemble (PSF and noise randomisation only; same architecture, seeds, recipe and data size),
+  evaluated on v2. The mechanism (contrast or the other axes) is read from the control family, not from H-M5c.
 
-## 6. Compute plan (projections)
+## 6. Order of events
 
-Fresh ladder and fresh val_shift: CPU (Mac and Kaggle CPU sessions). M1-M4: CPU. M5: about one Kaggle GPU session
-(5 seeds). K1: a few GPU-hours. K2: about one GPU-hour plus pyHalo rendering on CPU. Stage-1 fix 3 (registered) runs
-first, in its own session.
+1. Final plan, configs, the data registry entries, and the hashes and leakage checks of every stage-2 training,
+   validation and design set are committed. The power file `results/p6/power_v2.json` is committed: the smallest
+   detectable worst-class-Brier change under this test and Holm, with seed spreads from the v1 development set.
+   The frozen M1-M4 settings' development results on v1 are committed (§9). The v2 ladder is rendered and sealed.
+   The seal API is extended and tested for `prereg-v2` and `models-frozen-v2`.
+2. Tag `prereg-v2` and push it.
+3. Train M5, K1 and K2 (and stage-1 fix 3, which is independent). Write `models/FROZEN_MANIFEST_v2.json`, commit it,
+   then tag `models-frozen-v2` on a strictly later commit.
+4. Only then evaluate any method on any v2 image, through the extended seal API.
 
-## 7. Post-hoc rules
+## 7. Compute plan and cut rule (projections)
 
-Anything not listed here is labelled post hoc. No method, threshold or metric is changed after any v2 result.
+- **GPU:** M5 about 6.5 T4-hours (5 seeds); K1 about 6 (5 rungs, 1 seed); K2 about 3.6 (3 seeds); stage-1 fix 3
+  about 6.3. Total about 22, within one weekly quota only if nothing fails.
+- **Cut rule if the quota forces a cut:** K1 shrinks to F3_lens_large, F4_cosmos and R4a. Then K2 drops to 1 seed,
+  which makes it "inconclusive" by definition. M5 always keeps 5 seeds.
+- **CPU (Mac and Kaggle CPU):** the v2 ladder (about the v1 generation cost), the stage-2 training sets (realistic-CDM
+  and real-galaxy renders are the slowest), M1-M4, the evaluation.
 
 ## 8. What was chosen by looking at the stage-1 (development) results
 
 Every item below was chosen AFTER seeing stage-1 sealed results (decisions in brackets):
-1. Brier as the primary metric, exact NLL beside the clipped one, and the uniform reference (collapse and clip
-   effects, D-127, D-128).
-2. The seed-and-image bootstrap (seed variance ignored in S5, D-127).
-3. M3's guard T >= T_val and its monotone form (fix 5 sharpened clean-looking images, D-122, D-126).
-4. M4, calibrate then pool (fix 1's order effect, D-128).
-5. M1 and M6, feature-gated abstention, and the expectation that it helps the ResNets more than the ViT (D-130).
-6. The contrast axis in M5's randomisation, H-M5c and the control rungs (instrument contrast mismatch, D-130).
-7. K2 (realistic-CDM images sit nearest the no_sub class in feature space, D-130).
-8. Not choosing DANN for stage 2 (its features stayed fully separable, D-132).
-None of these choices used a v2 image; the v2 ladder is rendered and sealed only after this plan is final.
+1. Worst-class Brier as primary, overall Brier with the uniform reference, exact NLL beside the clipped one (collapse,
+   clip and F5/F6 effects; D-127, D-128, D-133).
+2. The image bootstrap with a 4-of-5 seed rule (seed variance ignored in S5; D-127, D-133).
+3. M3's guard and monotone form (fix 5 sharpened clean-looking images; D-122, D-126).
+4. M4, calibrate then pool (fix 1's order effect; D-128).
+5. M1 and M6, feature-gated abstention (D-130).
+6. M5's contrast axis, its source-amplitude range, H-M5c and the control rungs (instrument contrast mismatch; D-130).
+7. K2 (realistic-CDM images lie nearest the no_sub class in feature space; D-130).
+8. Not taking DANN, test-time batch-norm statistics, TENT, SWAD or a shortcut-control model into stage 2. DANN's
+   features stayed fully separable (D-132). TENT sharpens, the wrong direction here. BN statistics are transductive
+   and ResNet-only. SWAD and shortcut control were dropped for scope; they go to `docs/later.md`.
+9. The timing of stage-1 fix 3: it is trained in the same GPU window as M5, after `prereg-v2`, and its v1 sealed
+   evaluation follows its own A5 procedure; none of its results can inform this plan.
+
+None of these choices used a v2 image.
+
+## 9. Development results committed before the tag
+
+The frozen settings of M1, M2 and M4 (and M3, descriptively) are run once on the v1 development set and committed
+before the tag. Any later change to a setting is then visible in git and is listed in §8.
+
+## 10. Exploratory (labelled exploratory, not confirmatory)
+
+M1 and M5 on the U11 real images under amendment A3's protocol (label-free). An M5 variant without contrast
+randomisation, and M5 on vit_tiny, are left to `docs/later.md` unless GPU time remains after §7.

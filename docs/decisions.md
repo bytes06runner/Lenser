@@ -1063,3 +1063,24 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - **File:** `results/p6/dann_probe_v1.json` (clean, from ee6fa56).
 - **Reading:** the kept domain head of every DANN seed is close to chance at telling the target from the source. But a fresh linear probe on the same penultimate features separates them essentially perfectly, as it does for the original, unadapted models with the same seeds. DANN fooled its own adversary without removing the domain information from the features. Fix 4's adaptation is therefore expected to be weak. Its sealed evaluation (after `fixes-frozen-v1`) still runs exactly as registered. The paper states this probe result beside it, labelled post hoc. Correction to D-125's diagnostic wording, beyond D-126: "domain separation falls" holds only for the domain head, not for the features.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the repair's own built-in checker can no longer tell clean from realistic images. But a new, simple checker tells them apart perfectly, just as it can in the unrepaired networks. The repair hid the difference from one particular checker instead of removing it.
+
+### D-133 | 2026-11-24 | P6 | Independent review of the stage-2 draft; draft v0.2
+- **Review of draft v0.1** (independent reviewer, report in this session; its main points are recorded here). The design is sound: a declared development set, a fresh sealed ladder, and an honest list of development-informed choices. But it was not taggable:
+  1. M3's formula was wrong: softplus(0) = ln 2, so it would have set T = 4 T_val at R0.
+  2. The bar "Brier below 2/3" is nearly trivial on F5/F6, where only one class changes, and on collapsed rungs.
+  3. About a dozen settings were open, each a forking path.
+  4. "Without hurting R0" needs a non-inferiority margin.
+  5. Multiplicity across methods was ignored.
+  6. A 5-seed bootstrap gives few distinct multisets and biased ensembles.
+  7. The abstention comparison at "the same coverage" was ambiguous.
+  8. Contrast randomisation makes F7/R4a contrast-covered for M5, and "contrast alone" cannot be attributed.
+  9. No power analysis, no novel shift, no order of events for the stage-2 models.
+- **Draft v0.2** (`docs/preregistration_v2_draft.md`) takes up every must-fix and most should-fixes:
+  - **Corrected M3:** a max(0, ln) guard, per member, reported descriptively because it has no unseen-shift evidence.
+  - **Metrics:** worst-class Brier is primary, with a "fixes" bar of 0.60 (Brier skill 0.10) and a "helps" bar of significance plus a 4-of-5 seed rule; an R0 non-inferiority rule; per-family verdicts with fixed outcome labels; a head-to-head M5 vs the best post-hoc method chosen on the development set.
+  - **Statistics:** M1 is judged by AUGRC against softmax, entropy and mutual information; Holm at 0.05/3 per method group with B = 20,000; galaxy-clustered resampling on F4/R4.
+  - **Settings fixed:** every setting of M1, M2, M5, K1 and K2; K2's three-way reading.
+  - **Data and checks:** a novel family N (lumpy source; combined blur and noise); defined control rungs C1 (resampling) and C2 (contrast); M5's source-amplitude range defined by the contrast it produces.
+  - **Order and budget:** the order of events with `models-frozen-v2`; a power file and development results before the tag; a GPU cut rule.
+- **Still open before the tag:** the stage-2 code (M1, M2, M4 and M3 implementations; extended conditions for the source amplitude; the v2 seal API; power and design scripts), the registry entries, the renders and their hashes, and a second review of the final draft.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** a tough reviewer found real holes in the first draft of the stage-2 plan: one wrong formula, a pass mark that was too easy, and many settings that could have been tuned later. All of these are now pinned down before anything runs, so whatever stage 2 finds will be hard to argue with.
