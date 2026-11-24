@@ -1095,3 +1095,31 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - M2, an in-repo last-layer Laplace: full GGN, isotropic prior, probit predictive, prior chosen on a grid by validation NLL. It is tested against a finite-difference Hessian of the cross-entropy and against the MAP limit, so no new dependency is needed.
 - **A property to state in the plan:** the relative Mahalanobis score flags points that are unfamiliar to every class but typical of the data overall, such as images "between" classes. A point far out in every direction is far from the background too, and the subtraction cancels much of its score. This is the score's design (Ren et al., a lead), and the development results (D-130) show it flags the realistic-CDM errors for the ResNets. The plain class Mahalanobis distance is added to the plan as a descriptive comparator, with no test.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the simulator can now vary the source galaxy's brightness per image, without changing any image the earlier repair was registered with. The four no-retraining repairs and the main stage-2 score are written and checked against answers known in advance.
+
+### D-135 | 2026-11-24 | P6 | Stage-2 code, part 2: data splits, the v2 ladder config, control rungs, design script
+- **Registry** (`configs/split_registry.yaml`, appended; validated by `check_registry`): stage-2 base seed 20261301, with
+  - M5 train/val (splits 0, 1);
+  - the fresh val_shift (3);
+  - the design split (5);
+  - K1 train/val per family (10-14, 20-24);
+  - K2 train/val/test (15, 25, 26);
+  - the v2 ladder (4; R0 a plain test split, every other rung a pairing of it);
+  - its timing split (6).
+
+  Registered before any stage-2 image exists.
+- **`configs/p6_ladder_v2.yaml`:**
+  - the 21 v1 rung definitions unchanged, except that the real galaxies come from COSMOS bucket 8;
+  - the novel family N1 (lumpy source, `source_knots: 4`) and N2 (psf 0.3", rms 0.03);
+  - the control rung C1 (resampling only);
+  - C2, added only after its noise rms is computed by the design script.
+- **Control rungs** (`lenser.ladder`, optional key `control`; tests `tests/test_ladder_controls.py`). Applied on the R0 grid:
+  - `resample_via_pix_scale` resamples each image onto a grid of that pixel scale and back, isolating the resampling step of the instrument rungs. This is simpler than the draft's "R0 rendered on the Euclid grid", which would also change the per-pixel flux and noise; the draft is updated.
+  - `extra_noise_rms` adds Gaussian noise from the image's own new `control_noise` stream, appended to the stream list, so no existing stream changes.
+
+  Without the key the v1 path is unchanged. Re-rendered v1 images of R0, F7_euclid_vis and R4a reproduce their sealed hashes.
+- **`scripts/p6_stage2_design.py`:** on design split 5 only, it computes:
+  - M5's upper source amplitude `a_hi`: where the contrast statistic is half its F7_hst_f160w value;
+  - C2's extra noise rms: where F7_euclid_vis's contrast statistic equals R0's.
+
+  Both are found by bisection. The draft defined `a_hi` from the v1 development pixel statistics. It is now computed on design images rendered the same way, which keeps it self-contained; the draft is updated.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the fresh test sets and training sets are now booked under a new random seed, so they cannot overlap anything used before. The two control tests are simple image operations that separate "the image was resampled" from "the image looks more contrasty". A small design script fixes their settings on practice images, never on test images.

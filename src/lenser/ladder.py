@@ -41,6 +41,10 @@ class Rung:
     target_num_pix: int              # the R0 grid the stored images are on
     target_pix_scale: float
     overrides: dict                  # the rung's own entries, as written in the config
+    control: dict | None = None      # stage-2 control-rung processing (D-135), applied in to_model_input
+
+
+CONTROL_KEYS = ("resample_via_pix_scale", "extra_noise_rms")
 
 
 def set_name(ladder: dict, rung: str) -> str:
@@ -98,18 +102,41 @@ def rung(cfg: dict, name: str) -> Rung:
     own = dict(cfg["rungs"][name] or {})
     merged = {**(cfg.get("overrides") or {}), **own}
     instrument = merged.pop("instrument", None)
+    control = merged.pop("control", None)
+    if control is not None:
+        bad = set(control) - set(CONTROL_KEYS)
+        if bad or not control or any(float(v) <= 0 for v in control.values()):
+            raise ValueError(f"rung {name}: control must set positive values of {CONTROL_KEYS}, got {control}")
+        control = {k: float(v) for k, v in control.items()}
     base = SimSettings.from_dict(merged, base=PRESETS[cfg["preset"]])
     settings, record = (instrument_rung_settings(str(instrument), base) if instrument else (base, None))
-    return Rung(name, settings, instrument, record, int(base.num_pix), float(base.pix_scale), own)
+    return Rung(name, settings, instrument, record, int(base.num_pix), float(base.pix_scale), own, control)
 
 
-def to_model_input(img: np.ndarray, rung_: Rung) -> np.ndarray:
-    """The noisy image as the models see it: on the R0 grid (resampled for instrument rungs), still unscaled."""
-    from lenser.sim.resample import resample_to_grid
+def to_model_input(img: np.ndarray, rung_: Rung, seed=None) -> np.ndarray:
+    """The noisy image as the models see it: on the R0 grid (resampled for instrument rungs), still unscaled.
+
+    Stage-2 control rungs (D-135) then apply, on the R0 grid: `resample_via_pix_scale` resamples the image onto a grid
+    of that pixel scale over the same field and back (isolating the resampling step of the instrument rungs), and
+    `extra_noise_rms` adds Gaussian noise of that rms from the image's own `control_noise` stream (`seed`, the
+    image's SeedSequence, is then required)."""
+    from lenser.sim.resample import fov_num_pix, resample_to_grid
 
     img = np.asarray(img, dtype=np.float64)
     if rung_.instrument:
         img = resample_to_grid(img, rung_.settings.pix_scale, rung_.target_num_pix, rung_.target_pix_scale)
+    c = rung_.control or {}
+    if "resample_via_pix_scale" in c:
+        via = c["resample_via_pix_scale"]
+        n_via = fov_num_pix(rung_.target_num_pix, rung_.target_pix_scale, via)
+        mid = resample_to_grid(img, rung_.target_pix_scale, n_via, via)
+        img = resample_to_grid(mid, via, rung_.target_num_pix, rung_.target_pix_scale)
+    if "extra_noise_rms" in c:
+        if seed is None:
+            raise ValueError("extra_noise_rms needs the image's seed")
+        from lenser.sim.deeplense_like import component_rng
+
+        img = img + component_rng(seed, "control_noise").normal(0.0, c["extra_noise_rms"], img.shape)
     return img.astype(np.float32)
 
 
@@ -141,8 +168,9 @@ def render_block(args: tuple[int, int, int, int]) -> dict:
     w = _WORKER
     imgs, hashes, meta = [], [], []
     for i in range(start, stop):
-        img, params = w["sim"].simulate(CLASSES[class_id], image_seed(w["cfg"]["base_seed"], split_id, class_id, i))
-        x = to_model_input(img, w["rung"])
+        seed = image_seed(w["cfg"]["base_seed"], split_id, class_id, i)
+        img, params = w["sim"].simulate(CLASSES[class_id], seed)
+        x = to_model_input(img, w["rung"], seed)
         hashes.append(array_sha256(x))
         imgs.append(minmax(x).astype(np.float16))
         meta.append({"index": i, **scalar_params(params)})

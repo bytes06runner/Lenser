@@ -74,3 +74,48 @@ entries:
   - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_c, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
   - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_d, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
   - {base_seed: 20261201, split_id: 4, dataset: p4_info_sealed_v1_e, split: test, role: test, pairs_with: p4_ladder_v1_R0/test}
+  # D-135: stage 2 (docs/preregistration_v2_draft.md), base seed 20261301. Registered before any stage-2 image is rendered.
+  - {base_seed: 20261301, split_id: 0, dataset: p6_stage2_m5, split: train, role: train}
+  - {base_seed: 20261301, split_id: 1, dataset: p6_stage2_m5, split: val, role: val}
+  - {base_seed: 20261301, split_id: 3, dataset: p6_stage2_val_shift, split: val_shift, role: val}
+  - {base_seed: 20261301, split_id: 5, dataset: p6_stage2_design, split: design, role: sanity}
+  - {base_seed: 20261301, split_id: 10, dataset: p6_stage2_k1_F1, split: train, role: train}
+  - {base_seed: 20261301, split_id: 20, dataset: p6_stage2_k1_F1, split: val, role: val}
+  - {base_seed: 20261301, split_id: 11, dataset: p6_stage2_k1_F2, split: train, role: train}
+  - {base_seed: 20261301, split_id: 21, dataset: p6_stage2_k1_F2, split: val, role: val}
+  - {base_seed: 20261301, split_id: 12, dataset: p6_stage2_k1_F3, split: train, role: train}
+  - {base_seed: 20261301, split_id: 22, dataset: p6_stage2_k1_F3, split: val, role: val}
+  - {base_seed: 20261301, split_id: 13, dataset: p6_stage2_k1_F4, split: train, role: train}
+  - {base_seed: 20261301, split_id: 23, dataset: p6_stage2_k1_F4, split: val, role: val}
+  - {base_seed: 20261301, split_id: 14, dataset: p6_stage2_k1_R4a, split: train, role: train}
+  - {base_seed: 20261301, split_id: 24, dataset: p6_stage2_k1_R4a, split: val, role: val}
+  - {base_seed: 20261301, split_id: 15, dataset: p6_stage2_k2, split: train, role: train}
+  - {base_seed: 20261301, split_id: 25, dataset: p6_stage2_k2, split: val, role: val}
+  - {base_seed: 20261301, split_id: 26, dataset: p6_stage2_k2, split: test, role: test}
+  # the fresh sealed ladder v2: every rung re-renders the same v2 test lenses (pairings of its R0)
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_R0, split: test, role: test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F1_psf_0.2, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F1_psf_0.45, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F1_psf_0.6, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F2_noise_x2, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F2_noise_x4, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F2_noise_x8, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F3_lens_small, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F3_lens_medium, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F3_lens_large, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F4_cosmos_twin, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F4_cosmos, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F5_pyhalo_0.025, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F5_pyhalo_0.05, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F5_pyhalo_0.1, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F6_los_0.5, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F6_los_1, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F7_euclid_vis, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_F7_hst_f160w, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_R4a, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_R4b, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_N1_lumpy_source, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_N2_psf_0.3_noise_x3, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_C1_resample_euclid, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_C2_euclid_contrast, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
+  - {base_seed: 20261301, split_id: 6, dataset: p6_ladder_v2_timing, split: design, role: sanity}

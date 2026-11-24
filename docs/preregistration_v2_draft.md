@@ -64,9 +64,8 @@ Retrained models (Kaggle T4 GPU):
   - Source amplitude (sets the contrast after min-max scaling, D-130): keep 20 with probability 0.25, else
     log-uniform on [5, A_hi]. Amplitudes on the instrument grids are in other units, so the range is defined by the
     contrast it produces. The statistic is the median over images of the per-image median of the min-max-scaled
-    pixels. A_hi is the R0-grid amplitude at which this statistic equals half of the smallest instrument-rung value
-    in the v1 development pixel statistics (`results/p6/features_v1.json`, F7_hst_f160w). It is found by bisection
-    on design split 5 with a committed script before the tag (§8 item 6).
+    pixels. A_hi is the R0-grid amplitude at which this statistic equals half its value on F7_hst_f160w images of
+    the same design split, found by bisection on design split 5 (`scripts/p6_stage2_design.py`, D-135; §8 item 6).
   - Lens population (drawn per image by the simulator): main-halo log10-mass sigma 0.3, ellipticity sigma 0.3,
     shear sigma 0.12, all wider than F3_lens_large.
   - Sources: smooth Sérsic only.
@@ -96,10 +95,11 @@ Checks that are not repairs (descriptive unless stated):
     structure can mimic substructure.
   - N2: combined blur and noise (psf 0.3", background rms 0.03), a combination present in no fit or training set.
 - **Control rungs** (a mechanism family, M0 only; procedures run on design split 5 and committed before the tag):
-  - C1: R0's PSF and source on the Euclid VIS pixel grid, with noise added on that grid at the rms that gives R0's
-    rms after resampling to the R0 grid (`lenser.sim.resample`). It isolates resampling.
-  - C2: F7_euclid_vis with the background rms raised until the median, over images, of the per-image median of the
-    min-max-scaled pixels equals R0's (bisection on the design split). It isolates contrast.
+  - C1: each R0 image resampled onto the Euclid VIS pixel grid (0.101") and back to the R0 grid with the instrument
+    rungs' code (`lenser.sim.resample`). It isolates the resampling step (D-135).
+  - C2: F7_euclid_vis with extra Gaussian noise added after resampling, at the rms where the contrast statistic (the
+    median over images of the per-image median of the min-max-scaled pixels) equals R0's, found by bisection on design
+    split 5 (`scripts/p6_stage2_design.py`). It isolates contrast.
 - Every v2 set is sealed (`SEAL.json`) and leakage-checked by content hash and galaxy id against: all stage-1
   training, validation, fix and test sets; and all stage-2 training, validation and design sets (M5, K1, K2, the
   fresh val_shift). All hashes are recorded before the tag.
