@@ -1123,3 +1123,18 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 
   Both are found by bisection. The draft defined `a_hi` from the v1 development pixel statistics. It is now computed on design images rendered the same way, which keeps it self-contained; the draft is updated.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the fresh test sets and training sets are now booked under a new random seed, so they cannot overlap anything used before. The two control tests are simple image operations that separate "the image was resampled" from "the image looks more contrasty". A small design script fixes their settings on practice images, never on test images.
+
+### D-136 | 2026-11-24 | P6 | Stage-2 design numbers and the machine-form config
+- **`results/p6/stage2_design_v1.json`** (clean, design split 5 only). The first run's C2 bracket was too narrow, because the images are in counts and F7 images peak near 10^3-10^4; the bracket was fixed and committed before the recorded run. It gives:
+  - M5's upper source amplitude `a_hi`;
+  - C2's extra noise rms.
+
+  Both are now in the configs, and tests check that they equal the file.
+- **`configs/p6_stage2_v1.yaml`:** every setting of the plan in machine form:
+  - the data of M5, val_shift, K1 and K2, with their registered splits;
+  - the settings of M1-M4;
+  - metrics, statistics and families;
+  - the verdict thresholds and the GPU cut rule.
+
+  `tests/test_stage2_config.py` ties it to the design results, the registry, the v2 ladder, the stage-1 conditions and the plan's numbers. It also checks that every Holm family can reject with 20,000 resamples, and that bucket 8 is used only by the v2 test rungs.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** every number the stage-2 plan needs is now written in one checked file, so nothing can be adjusted quietly later.

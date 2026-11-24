@@ -1,0 +1,98 @@
+# Stage 2 in machine form (docs/preregistration_v2_draft.md; D-127 to D-136). Every value here is the one the plan
+# states; tests/test_stage2_config.py ties them together. Binding only from the prereg-v2 tag on; never edit after it.
+name: p6_stage2_v1
+plan: docs/preregistration_v2_draft.md
+ladder: configs/p6_ladder_v2.yaml
+design_results: results/p6/stage2_design_v1.json
+base_seed: 20261301
+preset: deeplensesim_model_I
+classes: [no_sub, cdm, axion]
+seeds: [0, 1, 2, 3, 4]
+
+# ------------------------------------------------------------------ data the stage-2 models are trained / fitted on
+data:
+  m5:
+    registry: p6_stage2_m5
+    splits: {train: {split_id: 0, n_per_class: 30000}, val: {split_id: 1, n_per_class: 3000}}
+    overrides: {main_halo_log10_mass_sigma: 0.3, lens_e_sigma: 0.3, shear_sigma: 0.12}
+    conditions:
+      psf_fwhm: {keep_probability: 0.25, log_uniform: [0.06, 0.8]}
+      background_rms: {keep_probability: 0.25, log_uniform: [0.005, 0.16]}
+      source_amp: {keep_probability: 0.25, log_uniform: [5.0, 407.90530952578473]}   # a_hi of results/p6/stage2_design_v1.json
+  val_shift:
+    registry: p6_stage2_val_shift
+    split: val_shift
+    split_id: 3
+    n_per_class: 3000
+    conditions:                     # the stage-1 val_shift conditions (configs/p4_fix_data_v1.yaml), fresh lenses
+      R0: {}
+      F1_psf_0.2: {psf_fwhm: 0.2}
+      F1_psf_0.45: {psf_fwhm: 0.45}
+      F1_psf_0.6: {psf_fwhm: 0.6}
+      F2_noise_x2: {background_rms: 0.02}
+      F2_noise_x4: {background_rms: 0.04}
+      F2_noise_x8: {background_rms: 0.08}
+  k1:                               # one family each, at its most severe rung; galaxies from training buckets 0-7
+    F1: {registry: p6_stage2_k1_F1, rung: {psf_fwhm: 0.6}, train_split_id: 10, val_split_id: 20}
+    F2: {registry: p6_stage2_k1_F2, rung: {background_rms: 0.08}, train_split_id: 11, val_split_id: 21}
+    F3: {registry: p6_stage2_k1_F3, rung: {main_halo_log10_mass_sigma: 0.2, lens_e_sigma: 0.2, shear_sigma: 0.08},
+         train_split_id: 12, val_split_id: 22}
+    F4: {registry: p6_stage2_k1_F4, rung: {source_model: cosmos, cosmos_buckets: [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]},
+         train_split_id: 13, val_split_id: 23}
+    R4a: {registry: p6_stage2_k1_R4a, rung: {instrument: euclid_vis, source_model: cosmos,
+                                             cosmos_buckets: [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0],
+                                             main_halo_log10_mass_sigma: 0.1, lens_e_sigma: 0.1, shear_sigma: 0.04},
+          train_split_id: 14, val_split_id: 24}
+  k1_sizes: {train_n_per_class: 30000, val_n_per_class: 3000}
+  k2:
+    registry: p6_stage2_k2
+    rung: {substructure_model: pyhalo_cdm, pyhalo_log_mlow: 7.0, pyhalo_sigma_sub: 0.025}
+    splits: {train: {split_id: 15, n_per_class: 30000}, val: {split_id: 25, n_per_class: 3000},
+             test: {split_id: 26, n_per_class: 2500}}
+  m1_fit: {dataset: p4_final_v1, split: train, split_id: 0, reference: {split: val, split_id: 1}}
+
+# ------------------------------------------------------------------ methods
+recipe: {model: resnet18_pt, from: configs/p4_final_models_v1.yaml}
+m5_seeds: [0, 1, 2, 3, 4]
+k1_seeds: [0]
+k2_seeds: [0, 1, 2]
+m1: {features: penultimate_after_pooling, covariance: tied, background: true, ridge_scale: 1.0e-6,
+     ensemble: mean_of_member_ranks_on_r0_val, coverage: 0.8}
+m2: {layer: last, curvature: full_ggn, prior: isotropic, prior_grid: {log10_min: -4, log10_max: 4, n: 41},
+     select_by: r0_val_nll, predictive: probit, order: per_member_then_pool}
+m3: {form: guarded, t_val: per_member_r0_val, optimizer: {method: L-BFGS-B, start: [0.0, 0.0], gtol: 1.0e-8, max_iter: 500},
+     weights: equal_per_condition, confirmatory: false}
+m4: {t_val: per_member_r0_val, order: per_member_then_pool}
+
+# ------------------------------------------------------------------ evaluation
+metrics:
+  primary: worst_class_brier
+  fix_bar: 0.60
+  uniform_brier: 0.6666666666666666
+  abstention_primary: augrc
+  confident_error_threshold: 0.9
+  conformal: {method: aps, coverage: 0.9, fit_on: r0_val, descriptive: true}
+statistics:
+  bootstrap_resamples: 20000
+  resample: images_stratified_by_class
+  cluster_by_galaxy_on: [F4_cosmos_twin, F4_cosmos, R4a, R4b]
+  seed_rule: {min_members_same_direction: 4, of: 5}
+  holm_alpha: {posthoc_each: 0.016666666666666666, retraining_each: 0.016666666666666666, controls: 0.05}
+  r0_noninferiority: {max_worst_class_brier_increase: 0.01, max_accuracy_drop: 0.01}
+  k2_reading: {separated_lower_above: 0.65, not_separated_upper_below: 0.55}
+families:
+  shifted_rungs: [F1_psf_0.2, F1_psf_0.45, F1_psf_0.6, F2_noise_x2, F2_noise_x4, F2_noise_x8, F3_lens_small,
+                  F3_lens_medium, F3_lens_large, F4_cosmos_twin, F4_cosmos, F5_pyhalo_0.025, F5_pyhalo_0.05,
+                  F5_pyhalo_0.1, F6_los_0.5, F6_los_1, F7_euclid_vis, F7_hst_f160w, R4a, R4b,
+                  N1_lumpy_source, N2_psf_0.3_noise_x3]
+  factor_families: {F1: [F1_psf_0.2, F1_psf_0.45, F1_psf_0.6], F2: [F2_noise_x2, F2_noise_x4, F2_noise_x8],
+                    F3: [F3_lens_small, F3_lens_medium, F3_lens_large], F4: [F4_cosmos_twin, F4_cosmos],
+                    F5: [F5_pyhalo_0.025, F5_pyhalo_0.05, F5_pyhalo_0.1], F6: [F6_los_0.5, F6_los_1],
+                    F7: [F7_euclid_vis, F7_hst_f160w], R4a: [R4a], R4b: [R4b], N: [N1_lumpy_source, N2_psf_0.3_noise_x3]}
+  m5_unseen: [F4, F5, F6, R4b, N]
+  m5_covered: [F1, F2, F3]
+  m5_contrast_covered: [F7, R4a]
+  controls: {C1_resample_euclid: R0, C2_euclid_contrast: F7_euclid_vis}
+  verdict: {posthoc: {resnet18_pt_min_families: 5, other_architectures_min_families: 3},
+            retraining: {min_unseen_families: 3}}
+gpu_cut_rule: {k1_keep: [F3, F4, R4a], k2_seeds_if_cut: [0]}
