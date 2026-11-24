@@ -205,3 +205,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-24 11:38 IST | Account A | Phase P6 (waiting for the GPU reset) | after e52f261
 - Fix 4 (DANN) trained: 3 seeds, clean (D-125). Partial P6 audit: no FAIL; corrections to D-122/D-125 in D-126; claims C019-C021 PASS.
 - Fix 3 waits for the Kaggle weekly GPU reset (Srijeet's choice); then freeze, sealed predictions, S5 for fixes 3-4, final audit.
+
+## 2026-11-24 15:46 IST | Account A | Phase P6 (stage 2 design) | after 0678f01
+- Post-hoc re-reading of stage 1 (C022: Brier at or above a uniform guess on nearly every shift); feature and pixel diagnostics; DANN probe.
+- Stage 2 decided (D-127); its draft was independently reviewed and rewritten (v0.2, D-133). Next: stage-2 code, data renders, second review, then tag prereg-v2.

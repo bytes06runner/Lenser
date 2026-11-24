@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-24 11:38 IST | Account: A | Phase: P6 in progress (fixes 1, 2, 5 complete and audited; fix 4 trained; fix 3 waits for the Kaggle weekly GPU reset, Srijeet's choice) | Last commit: see `git log -1`
+Updated: 2026-11-24 15:46 IST | Account: A | Phase: P6 in progress (stage-1 fixes 1, 2, 5 done and re-read post hoc; fix 4 trained; fix 3 waits for the Kaggle GPU reset; stage 2 decided, draft v0.2 reviewed, not tagged) | Last commit: see `git log -1`
 
 ## Done this session (23 Nov; P5 approved by Srijeet: "Approve, start P6"; GPU approved: "Okay, go ahead, use the GPU and keep continuing.")
 - **Amendment A5** (tag `prereg-v1-a5`): S5 uses 10,000 resamples; fix-3/4 models frozen in `models/FIXES_MANIFEST.json` + tag `fixes-frozen-v1` before any sealed evaluation (D-117).
@@ -11,14 +11,26 @@ Updated: 2026-11-24 11:38 IST | Account: A | Phase: P6 in progress (fixes 1, 2, 
 - `make test`: 646 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- Nothing running. **Fix 4 is trained** (3 seeds, clean): `results/kaggle/p6_fix4_dann_v1/v1/results.json`; weights in `models/p6_fix4/models/` (gitignored; full kernel output in `data/cache/p6_fix4/v1/`). Not frozen yet (A5 freezes fixes 3 and 4 together).
-- **Fix 3 not trained:** Kaggle GPU quota is 0 until the weekly reset. Srijeet chose to wait for it (D-125, D-126). Colab and the Mac were ruled out (D-125).
-- Partial P6 audit done: `docs/audits/P6_audit_partial.md` (no FAIL; corrections in D-126). Claims C019-C021 (fixes 1, 2, 5) PASS.
+- Nothing running. Since the last handoff (24 Nov):
+  - D-127: research on the fixes; stage 2 decided.
+  - D-128: stage-1 post-hoc re-reading (`results/p6/posthoc_v1.json`). Headline (C022): the ensembles' Brier is at or above a uniform guess on nearly every shifted rung.
+  - D-129/D-130: feature-space and pixel diagnostics (`results/p6/features_v1.json`). Realistic-CDM images lie nearest the no_sub class; the ResNets' relative Mahalanobis score flags their errors; the instrument rungs show a contrast mismatch.
+  - D-131/D-132: the DANN probe (`results/p6/dann_probe_v1.json`). DANN fooled its own head, but its features stay fully separable.
+  - D-133: an independent review of the stage-2 draft, and draft v0.2 (`docs/preregistration_v2_draft.md`).
+- Claims C019-C022 are UNCLEAR until the final P6 audit re-checks `results/p6/posthoc_v1.json`.
 
 ## Next 3 steps (concrete commands)
-1. After the reset: `uvx --with six kaggle kernels push -p kaggle/jobs/p6_fix3_aug_v1_s1` (pinned to 8e7a8db, unchanged; the `lenser-src` bundle already contains it). It takes about 6 h on one T4. Then `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p6-fix3-aug-v1-s1 -p data/cache/p6_fix3/v1`, commit its `results.json` under `results/kaggle/p6_fix3_aug_v1/v1/`, and copy its `models/` to `models/p6_fix3/models/`.
-2. `python scripts/p6_freeze_fixes.py --fix3 results/kaggle/p6_fix3_aug_v1/v1/results.json models/p6_fix3 --fix4 results/kaggle/p6_fix4_dann_v1/v1/results.json models/p6_fix4 --write`; commit `models/FIXES_MANIFEST.json`. Then, on a LATER commit, `git tag fixes-frozen-v1` and push it. Then `python scripts/p6_predict_fixes.py configs/p4_ladder_v1.yaml data/cache/p6_fix_logits results/p6/predict_fixes_v1.json`.
-3. `python scripts/p6_s5.py --predict results/p5/predict_v1.json --training results/kaggle/p4_final_v1/v1/p4_final_models_v1/results.json --info <the six info files, as for fix 5> --fixes fix3_augmentation fix4_dann --fix-predict results/p6/predict_fixes_v1.json --out results/p6/s5_fix3_fix4_v1.json`. Then the final P6 audit, claims, `docs/learning/P6_explained.md`, and P6 approval. P7 starts only after that approval.
+1. **Stage-2 code**, each piece with tests:
+   - M1 (Mahalanobis abstention), M2 (last-layer Laplace), M4 (calibrate then pool), M3 (descriptive);
+   - the source-amplitude condition key in `lenser.sim.deeplense_like` (`CONDITION_KEYS`, `with_conditions`);
+   - the novel rungs N1/N2 and the control rungs C1/C2 (design-split scripts);
+   - the v2 seal API (`prereg-v2`, `models-frozen-v2`);
+   - `results/p6/power_v2.json`;
+   - the development results of M1-M4 on v1 (§9).
+
+   Then a second independent review of the final draft.
+2. **Data:** register the stage-2 splits (base seed 20261301) and render and hash the M5/K1/K2/val_shift training sets and the v2 ladder (CPU: Mac or Kaggle CPU). Seal v2 and run the leakage checks. Then tag `prereg-v2`.
+3. **GPU, after the reset:** stage-1 fix 3 (`kaggle/jobs/p6_fix3_aug_v1_s1`, pinned 8e7a8db, unchanged), then M5, K1 and K2. Then freeze (`fixes-frozen-v1` for fixes 3-4; `models-frozen-v2` for stage 2) and evaluate. The commands for fix 3 are in git history of this file (handoff 633f627).
 
 ## Open questions for Srijeet
 1. When does the Kaggle GPU quota reset (shown on the Kaggle quota page)? Fix 3 starts then.
