@@ -1023,3 +1023,16 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
      - In exact NLL the F3-F6 losses are large.
 - **Binding for the paper:** report Brier and exact NLL beside the registered S5 metrics, with the uniform reference. State that fix 2's direction and fix 1's direction on collapsed rungs are mathematically determined. Report fix 1 in both orders, the registered one first. ECE rows on collapsed rungs are ceiling effects and must not be read as "no change". Still to do from D-127 (they need new forward passes through the seal API): the feature-space check of the pyHalo rung, the instrument-rung pixel/flux diagnostic, and fix 4's |AUC - 0.5|.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** measured fairly, the models' probabilities on almost every changed test are worse than a model that always answers "one third each". So they are not just sometimes wrong; their confidence is actively misleading. The confidence-rescaling repair looks better or worse mostly because of how a handful of hopeless images are scored. Averaging five models always helps a little, as maths guarantees. The blur-and-noise repair mainly teaches the models to say "I don't know" on blurry images.
+
+### D-129 | 2026-11-24 | P6 | Feature-space and pixel diagnostics on the v1 ladder (post hoc)
+- `scripts/p6_features.py` (tests `tests/test_p6_features.py`) implements D-127 items 7 and 8. For each frozen model:
+  - penultimate features, with class Gaussians and a background Gaussian fitted on the final R0 validation split (re-rendered and checked against the recorded hashes);
+  - per sealed rung, opened through the seal API: how well the relative Mahalanobis score tells the rung from R0, how well it and the softmax confidence rank the model's own errors, and where each true class falls among the feature-space class means;
+  - pixel statistics of the images as the models see them.
+- **Purpose:**
+  1. Answer whether realistic-CDM images sit in the no-substructure feature cluster. If they do, no post-hoc method can flag them.
+  2. Look for a pixel or flux mismatch on the instrument rungs, whose S/N is high but where the networks collapse.
+  3. Give stage 2 a development baseline for feature-space abstention.
+
+  The v1 sealed sets serve here as stage 2's declared development set (D-127). Nothing here is a registered test, and no result here will be used to choose a stage-2 method without being stated as such.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** this looks inside the networks to see whether realistic dark-matter images look, to them, just like clean images without dark matter, and whether the telescope-style images are odd at the pixel level. That tells us which repairs could work at all.
