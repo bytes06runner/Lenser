@@ -35,10 +35,13 @@ Post-hoc methods on the frozen models (no new training; CPU):
 - **M4 calibrate then pool.** Each member scaled by its own R0-validation temperature, then pooled.
 
 Retrained models (GPU; Kaggle T4):
-- **M5 domain-randomised training.** resnet18_pt, recipe unchanged, 5 seeds, trained on a simulator that draws PSF
-  width, noise level and the lens population (main-halo mass, ellipticity, shear) per image over ranges wider than
-  the F1-F3 rungs. Real galaxies, realistic subhalo populations, line of sight and instrument grids are NOT in its
-  training, so F4-F7 and R4 stay unseen shifts for M5. F1-F3 are labelled "covered by randomisation".
+- **M5 domain-randomised training.** resnet18_pt, recipe unchanged, 5 seeds, trained on a simulator that draws per
+  image: PSF width, noise level, the lens population (main-halo mass, ellipticity, shear) over ranges wider than the
+  F1-F3 rungs, AND the source brightness (so the image contrast after min-max scaling varies; D-130 found a contrast
+  mismatch on the instrument rungs). Real galaxies, realistic subhalo populations, line of sight and instrument grids
+  are NOT in its training, so F4-F7 and R4 stay unseen shifts for M5. F1-F3 are labelled "covered by
+  randomisation". Registered hypothesis H-M5c: contrast randomisation alone lifts M5 above the uniform reference on
+  the instrument rungs (F7, R4a) although it never saw an instrument grid.
 - **M6 = M5 + M1** (feature-gated abstention on the domain-randomised ensemble).
 
 Checks that are not repairs:
@@ -75,7 +78,12 @@ Checks that are not repairs:
 
 - Each method against M0 (same architecture, same seeds), per rung, two-sided paired bootstrap resampling BOTH the
   seeds and the images (stratified by true class), 10,000 resamples, Holm within each method's family.
-- Families and sizes to be listed exactly in the final version (method x architecture x rung x metric).
+- Confirmatory families (primary metric only; secondary metrics are reported without tests):
+  M2, M3, M4: Brier, 3 architectures x 23 rungs (21 ladder rungs + 2 control rungs) = 69 tests each.
+  M1: selective risk at 80% coverage, against softmax-confidence abstention at the same coverage, 69 tests.
+  M5, M6: Brier (M6: selective risk), resnet18_pt only, 23 tests each.
+  The smallest attainable two-sided p with 10,000 resamples (about 2e-4) is below 0.05/69, so every family can reject
+  (the A1/A5 lesson).
 
 ## 5. Success criteria (to be finalised)
 
@@ -98,5 +106,14 @@ Anything not listed here is labelled post hoc. No method, threshold or metric is
 
 ## 8. What was chosen by looking at the stage-1 (development) results
 
-To be completed before the tag: every design choice above that was informed by stage-1 sealed results (for example
-Brier as primary, the guard in M3, the control rungs), so a reader can judge how much the design was shaped by them.
+Every item below was chosen AFTER seeing stage-1 sealed results (decisions in brackets):
+1. Brier as the primary metric, exact NLL beside the clipped one, and the uniform reference (collapse and clip
+   effects, D-127, D-128).
+2. The seed-and-image bootstrap (seed variance ignored in S5, D-127).
+3. M3's guard T >= T_val and its monotone form (fix 5 sharpened clean-looking images, D-122, D-126).
+4. M4, calibrate then pool (fix 1's order effect, D-128).
+5. M1 and M6, feature-gated abstention, and the expectation that it helps the ResNets more than the ViT (D-130).
+6. The contrast axis in M5's randomisation, H-M5c and the control rungs (instrument contrast mismatch, D-130).
+7. K2 (realistic-CDM images sit nearest the no_sub class in feature space, D-130).
+8. Not choosing DANN for stage 2 (its features stayed fully separable, D-132).
+None of these choices used a v2 image; the v2 ladder is rendered and sealed only after this plan is final.
