@@ -201,3 +201,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-11-23 22:14 IST | Account A | Phase P6 (in progress) | after dc04ad1
 - P5 approved; amendment A5; fixes 1, 2 and 5 computed (S5 clean). Fix 5 helps on blur/noise and hurts every other shift (D-122).
 - Fix-3/4 GPU code reviewed and launched; GPU quota short (6.5 h left): fix 4 running, fix 3 after the weekly reset (D-123). Freeze and evaluation code for fixes 3-4 ready (D-124).
+
+## 2026-11-24 11:38 IST | Account A | Phase P6 (waiting for the GPU reset) | after e52f261
+- Fix 4 (DANN) trained: 3 seeds, clean (D-125). Partial P6 audit: no FAIL; corrections to D-122/D-125 in D-126; claims C019-C021 PASS.
+- Fix 3 waits for the Kaggle weekly GPU reset (Srijeet's choice); then freeze, sealed predictions, S5 for fixes 3-4, final audit.

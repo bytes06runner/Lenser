@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-23 22:14 IST | Account: A | Phase: P6 in progress (fixes 1, 2, 5 complete; fix 4 training on Kaggle GPU; fix 3 waits for the weekly GPU quota reset) | Last commit: see `git log -1`
+Updated: 2026-11-24 11:38 IST | Account: A | Phase: P6 in progress (fixes 1, 2, 5 complete and audited; fix 4 trained; fix 3 waits for the Kaggle weekly GPU reset, Srijeet's choice) | Last commit: see `git log -1`
 
 ## Done this session (23 Nov; P5 approved by Srijeet: "Approve, start P6"; GPU approved: "Okay, go ahead, use the GPU and keep continuing.")
 - **Amendment A5** (tag `prereg-v1-a5`): S5 uses 10,000 resamples; fix-3/4 models frozen in `models/FIXES_MANIFEST.json` + tag `fixes-frozen-v1` before any sealed evaluation (D-117).
@@ -11,21 +11,22 @@ Updated: 2026-11-23 22:14 IST | Account: A | Phase: P6 in progress (fixes 1, 2, 
 - `make test`: 646 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- **Kaggle `srijeetbanerjee/lenser-p6-fix4-dann-v1-s1`** (GPU) RUNNING since 21:26 IST 23 Nov, from `8e7a8db`. Only about 6.5 h of weekly GPU quota were left at 22:05 (Srijeet's report), against about 7.5 h estimated: seeds 0 and 1 should finish (about 00:15 and 02:45 IST), seed 2 is likely cut off by the quota (D-123).
-- **Fix 3:** its queued Kaggle kernel was deleted on Srijeet's yes (it would have halved the quota for both). Re-push `kaggle/jobs/p6_fix3_aug_v1_s1` after the quota resets.
+- Nothing running. **Fix 4 is trained** (3 seeds, clean): `results/kaggle/p6_fix4_dann_v1/v1/results.json`; weights in `models/p6_fix4/models/` (gitignored; full kernel output in `data/cache/p6_fix4/v1/`). Not frozen yet (A5 freezes fixes 3 and 4 together).
+- **Fix 3 not trained:** Kaggle GPU quota is 0 until the weekly reset. Srijeet chose to wait for it (D-125, D-126). Colab and the Mac were ruled out (D-125).
+- Partial P6 audit done: `docs/audits/P6_audit_partial.md` (no FAIL; corrections in D-126). Claims C019-C021 (fixes 1, 2, 5) PASS.
 
 ## Next 3 steps (concrete commands)
-1. When fix 4 stops: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p6-fix4-dann-v1-s1 -p data/cache/p6_fix4/v1` and inspect the checkpoints. If seed 2 is missing: zip the output folder into a private dataset (keep the folder), add it to the kernel's `dataset_sources` and push again after the reset. **Keep PINNED_COMMIT 8e7a8db** (the chunk stamp includes the commit, so a new commit would not restore the finished seeds).
-2. After the reset: push `kaggle/jobs/p6_fix3_aug_v1_s1` (also pinned to 8e7a8db; the lenser-src bundle already contains it). Run at most 2 GPU sessions at once.
-3. Then: copy each run's `models/` under `models/p6_fix3/` and `models/p6_fix4/`, run `scripts/p6_freeze_fixes.py --fix3 ... --fix4 ... --write`, commit, tag `fixes-frozen-v1` on a LATER commit and push it, run `scripts/p6_predict_fixes.py`, then `scripts/p6_s5.py --fixes fix3_augmentation fix4_dann --fix-predict ...`. Then the P6 audit, claims, learning note, glossary.
+1. After the reset: `uvx --with six kaggle kernels push -p kaggle/jobs/p6_fix3_aug_v1_s1` (pinned to 8e7a8db, unchanged; the `lenser-src` bundle already contains it). It takes about 6 h on one T4. Then `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p6-fix3-aug-v1-s1 -p data/cache/p6_fix3/v1`, commit its `results.json` under `results/kaggle/p6_fix3_aug_v1/v1/`, and copy its `models/` to `models/p6_fix3/models/`.
+2. `python scripts/p6_freeze_fixes.py --fix3 results/kaggle/p6_fix3_aug_v1/v1/results.json models/p6_fix3 --fix4 results/kaggle/p6_fix4_dann_v1/v1/results.json models/p6_fix4 --write`; commit `models/FIXES_MANIFEST.json`. Then, on a LATER commit, `git tag fixes-frozen-v1` and push it. Then `python scripts/p6_predict_fixes.py configs/p4_ladder_v1.yaml data/cache/p6_fix_logits results/p6/predict_fixes_v1.json`.
+3. `python scripts/p6_s5.py --predict results/p5/predict_v1.json --training results/kaggle/p4_final_v1/v1/p4_final_models_v1/results.json --info <the six info files, as for fix 5> --fixes fix3_augmentation fix4_dann --fix-predict results/p6/predict_fixes_v1.json --out results/p6/s5_fix3_fix4_v1.json`. Then the final P6 audit, claims, `docs/learning/P6_explained.md`, and P6 approval. P7 starts only after that approval.
 
 ## Open questions for Srijeet
-1. When does the Kaggle GPU quota reset (shown on the Kaggle quota page)?
+1. When does the Kaggle GPU quota reset (shown on the Kaggle quota page)? Fix 3 starts then.
 2. Plain-language explanations in `docs/decisions.md` were drafted at your request, not in your own words; read them before defending the plan.
 3. Carried: D-019, second-mirror check, rotate the Kaggle token pasted in chat earlier; EMAIL-002 got no reply.
 
 ## Kaggle jobs (name, status, where outputs go)
-- `lenser-p6-fix4-dann-v1-s1` (GPU): RUNNING (see above); attaches `srijeetbanerjee/lenser-src` and `srijeetbanerjee/lenser-p6-dann-target` (the DANN target, file SHA-256 in `results/p6/fix_data_render_v1.json`).
+- `lenser-p6-fix4-dann-v1-s1` (GPU): COMPLETE 24 Nov, all 3 seeds; output downloaded to `data/cache/p6_fix4/v1/`; attaches `srijeetbanerjee/lenser-src` and `srijeetbanerjee/lenser-p6-dann-target` (the DANN target, file SHA-256 in `results/p6/fix_data_render_v1.json`).
 - `lenser-p6-fix3-aug-v1-s1` (GPU): deleted while queued, never ran; to be pushed again after the reset.
 - Code bundle `srijeetbanerjee/lenser-src`: main at `0104192` with all tags (contains the pinned `8e7a8db`).
 - Earlier jobs (P4/P5): all complete; see git history of this file.
