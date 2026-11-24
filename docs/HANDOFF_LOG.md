@@ -212,3 +212,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-24 16:49 IST | Account A | Phase P6 (stage 2 build) | after 0f9b14d
 - Stage-2 code D-134 to D-138 committed and tested. Fresh data hash records committed. Dev run of the post-hoc methods running on the Mac; four Kaggle CPU jobs render the slow training sets and the v2 ladder.
+
+## 2026-11-24 17:31 IST | Account A | Phase P6 (stage 2 build) | after 1fdedec
+- The session ended and stopped the Mac jobs. Three v2 real-galaxy rungs are sealed and committed; R4b, the dev run and the gen_a download need restarting (exact commands in HANDOFF.md). K2 and gen_b keep running on Kaggle; K1 needs the COSMOS fix (dataset uploaded).
