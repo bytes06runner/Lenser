@@ -1036,3 +1036,17 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 
   The v1 sealed sets serve here as stage 2's declared development set (D-127). Nothing here is a registered test, and no result here will be used to choose a stage-2 method without being stated as such.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** this looks inside the networks to see whether realistic dark-matter images look, to them, just like clean images without dark matter, and whether the telescope-style images are odd at the pixel level. That tells us which repairs could work at all.
+
+### D-130 | 2026-11-24 | P6 | Reading of the feature and pixel diagnostics (post hoc, development set for stage 2)
+- **File:** `results/p6/features_v1.json` (clean, from 79fa460); per-image scores in `data/cache/p6_features/` (gitignored, hashes in the file). Post hoc; v1 sealed sets used as stage 2's declared development set (D-127).
+- **Findings (to be worded as claims only after the final P6 audit):**
+  1. **The realistic-subhalo (F5) and line-of-sight (F6) rungs:** for every model, the true cdm images lie nearest to the no_sub class mean in feature space. To the networks they look like smooth lenses, which explains the collapse of D-115 rule 5 (C018). For both ResNet units, the relative Mahalanobis score ranks the models' errors on these rungs far better than the softmax confidence does, which ranks them worse than chance. The images sit near the no_sub cluster but are less familiar than R0 images. For vit_tiny this feature signal is weak.
+  2. **Shift detection:** the relative Mahalanobis score separates most rungs' images from R0's well (shift AUROC per model and rung in the file). On F5/F6 it is low, partly because only the cdm third of those rungs differs from R0.
+  3. **Instrument rungs:** after the per-image min-max scaling the models use, F7/R4 images have a darker background and brighter extremes than R0 images (pixel medians and 99th percentiles in the file). The instrument rungs' higher S/N changes the images' contrast as the models see it. This is a candidate explanation for the collapse there (high S/N, yet confidently wrong): a preprocessing mismatch, not harder physics. A stage-2 control rung tests it.
+- **Consequences for the stage-2 draft (`docs/preregistration_v2_draft.md`; §8 must list them as choices informed by development results):**
+  - M1 (feature-gated abstention) is the most promising post-hoc method, especially for the ResNets.
+  - The control rungs (R0 resampled through the Euclid grid; an instrument rung with R0-matched S/N or contrast) stay.
+  - M5's domain randomisation should include the contrast/S/N axis, i.e. draw the source brightness.
+  - K2 (pyHalo separability) stays essential.
+- **Not yet done:** fix 4's domain separation as |AUC - 0.5| (D-127 item 6), which needs the unfrozen fix-4 models on non-sealed data only.
+- **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** looking inside the networks shows that realistic dark-matter images look to them like images without dark matter, so their own confidence can never warn about them. A simple "how unfamiliar is this image?" measure on the network's internal features does pick them out, at least for the ResNets. That makes "abstain when unfamiliar" a strong candidate repair for stage 2. The telescope-style images fail for a different, more mundane reason: after the standard brightness scaling they look much more contrasty than the training images.
