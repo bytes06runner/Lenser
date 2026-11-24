@@ -1,0 +1,213 @@
+{
+  "provenance": {
+    "config": {
+      "ladder": {
+        "base_seed": 20261301,
+        "block": 250,
+        "budget": {
+          "disk_gb": 40,
+          "generation_cpu_hours": 200,
+          "information_cpu_hours": 0
+        },
+        "design": {
+          "dataset": "p6_stage2_design",
+          "split": "design",
+          "split_id": 5
+        },
+        "information": {
+          "all_images": [],
+          "first_n_per_class": 0,
+          "los_samples": 0,
+          "nuisance_image_source": [],
+          "refit_max_nfev": 0
+        },
+        "n_per_class": 2500,
+        "name": "p6_ladder_v2",
+        "overrides": {},
+        "preset": "deeplensesim_model_I",
+        "rungs": {
+          "C1_resample_euclid": {
+            "control": {
+              "resample_via_pix_scale": 0.101
+            }
+          },
+          "F1_psf_0.2": {
+            "psf_fwhm": 0.2
+          },
+          "F1_psf_0.45": {
+            "psf_fwhm": 0.45
+          },
+          "F1_psf_0.6": {
+            "psf_fwhm": 0.6
+          },
+          "F2_noise_x2": {
+            "background_rms": 0.02
+          },
+          "F2_noise_x4": {
+            "background_rms": 0.04
+          },
+          "F2_noise_x8": {
+            "background_rms": 0.08
+          },
+          "F3_lens_large": {
+            "lens_e_sigma": 0.2,
+            "main_halo_log10_mass_sigma": 0.2,
+            "shear_sigma": 0.08
+          },
+          "F3_lens_medium": {
+            "lens_e_sigma": 0.1,
+            "main_halo_log10_mass_sigma": 0.1,
+            "shear_sigma": 0.04
+          },
+          "F3_lens_small": {
+            "lens_e_sigma": 0.05,
+            "main_halo_log10_mass_sigma": 0.05,
+            "shear_sigma": 0.02
+          },
+          "F4_cosmos": {
+            "cosmos_buckets": [
+              8.0
+            ],
+            "source_model": "cosmos"
+          },
+          "F4_cosmos_twin": {
+            "cosmos_buckets": [
+              8.0
+            ],
+            "source_model": "cosmos_twin"
+          },
+          "F5_pyhalo_0.025": {
+            "pyhalo_log_mlow": 7.0,
+            "pyhalo_sigma_sub": 0.025,
+            "substructure_model": "pyhalo_cdm"
+          },
+          "F5_pyhalo_0.05": {
+            "pyhalo_log_mlow": 7.0,
+            "pyhalo_sigma_sub": 0.05,
+            "substructure_model": "pyhalo_cdm"
+          },
+          "F5_pyhalo_0.1": {
+            "pyhalo_log_mlow": 7.0,
+            "pyhalo_sigma_sub": 0.1,
+            "substructure_model": "pyhalo_cdm"
+          },
+          "F6_los_0.5": {
+            "pyhalo_log_mlow": 7.0,
+            "pyhalo_los_normalization": 0.5,
+            "pyhalo_sigma_sub": 0.025,
+            "substructure_model": "pyhalo_cdm"
+          },
+          "F6_los_1": {
+            "pyhalo_log_mlow": 7.0,
+            "pyhalo_los_normalization": 1.0,
+            "pyhalo_sigma_sub": 0.025,
+            "substructure_model": "pyhalo_cdm"
+          },
+          "F7_euclid_vis": {
+            "instrument": "euclid_vis"
+          },
+          "F7_hst_f160w": {
+            "instrument": "hst_wfc3_f160w"
+          },
+          "N1_lumpy_source": {
+            "source_knots": 4
+          },
+          "N2_psf_0.3_noise_x3": {
+            "background_rms": 0.03,
+            "psf_fwhm": 0.3
+          },
+          "R0": {},
+          "R4a": {
+            "cosmos_buckets": [
+              8.0
+            ],
+            "instrument": "euclid_vis",
+            "lens_e_sigma": 0.1,
+            "main_halo_log10_mass_sigma": 0.1,
+            "shear_sigma": 0.04,
+            "source_model": "cosmos"
+          },
+          "R4b": {
+            "cosmos_buckets": [
+              8.0
+            ],
+            "instrument": "euclid_vis",
+            "lens_e_sigma": 0.1,
+            "main_halo_log10_mass_sigma": 0.1,
+            "pyhalo_log_mlow": 7.0,
+            "pyhalo_los_normalization": 1.0,
+            "pyhalo_sigma_sub": 0.025,
+            "shear_sigma": 0.04,
+            "source_model": "cosmos",
+            "substructure_model": "pyhalo_cdm"
+          }
+        },
+        "split": "test",
+        "split_id": 4,
+        "timing": {
+          "information_n": 3,
+          "n_per_class": 3,
+          "split": "design",
+          "split_id": 6
+        }
+      },
+      "n": 100
+    },
+    "config_sha256": "7d1d0d44c6544d78b3285be6a78875963a29ad8b7a84d341c86463d88c778be2",
+    "created_utc": "2026-11-24T10:49:35+00:00",
+    "dataset_version": "p6_stage2_design design split",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_stage2_design.py",
+      "sha256": "cabd3f3bfc6bdb03fb0963bb1554c38ff88bb308efa1101cbefd36ee27daf845",
+      "tracked": true
+    },
+    "git_commit": "873392c972298b098007aaaec6f18e9787434baa",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261301
+  },
+  "results": {
+    "a_hi": {
+      "bracket": [
+        20.0,
+        20000.0
+      ],
+      "f_at_bracket": [
+        0.008183306083083153,
+        5.5715143389534205e-05
+      ],
+      "f_at_value": 0.0010808208025991917,
+      "target": 0.001081647351384163,
+      "value": 407.90530952578473
+    },
+    "c2_extra_noise_rms": {
+      "bracket": [
+        0.01,
+        1000.0
+      ],
+      "f_at_bracket": [
+        0.0040144710801541805,
+        0.36722332239151
+      ],
+      "f_at_value": 0.008183306083083153,
+      "target": 0.008183306083083153,
+      "value": 8.779575471585616
+    },
+    "contrast_F7_hst_f160w": 0.002163294702768326,
+    "contrast_R0": 0.008183306083083153,
+    "design_split_id": 5,
+    "n_per_class": 100
+  },
+  "schema": "lenser.results/v1"
+}

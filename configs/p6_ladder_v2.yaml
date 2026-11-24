@@ -47,3 +47,5 @@ rungs:
   N1_lumpy_source: {source_knots: 4}
   N2_psf_0.3_noise_x3: {psf_fwhm: 0.3, background_rms: 0.03}
   C1_resample_euclid: {control: {resample_via_pix_scale: 0.101}}
+  # C2: rms from results/p6/stage2_design_v1.json (c2_extra_noise_rms), design split 5
+  C2_euclid_contrast: {instrument: euclid_vis, control: {extra_noise_rms: 8.779575471585616}}
