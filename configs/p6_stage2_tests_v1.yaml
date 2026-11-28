@@ -21,3 +21,45 @@ h_m5c:
   comparator_models: /p6_fix3/          # path fragment of the fix-3 entries in models/FROZEN_MANIFEST_v2.json
   alpha: 0.05                            # Holm within the two H-M5c tests
   supported_if: every rung labelled fixes
+
+# ------------------------------------------------------------------ added before the tag after the independent review
+# (docs/audits/P6_prereg_v2_review.md; D-148). None of these used a v2 image.
+
+m5_family_rungs:
+  # N2 (psf 0.3", background rms 0.03) lies inside M5's randomised PSF and noise ranges, so for M5 and M6 the unseen
+  # family N is N1 only; N2 is reported with the covered rungs. The post-hoc methods keep N = {N1, N2}.
+  N: [N1_lumpy_source]
+
+augrc_ties: expected_over_random_order   # lenser.stage2_stats.augrc_tied, for M1/M6 and the softmax comparator
+
+m1_fix:
+  # M1/M6 "fixes" a rung if the realised coverage at the reference 80% threshold is at least min_coverage AND the
+  # one-sided upper bound (family-wide alpha / family size) of (selective risk - overall error rate) is below -margin.
+  min_coverage: 0.10
+  margin: 0.05
+
+m6:
+  reference: M5 randomised validation split (ranks and the 80% threshold), Gaussians on M5's training split
+  r0_rule: inherited from M5          # M6 uses M5's probabilities unchanged
+
+which_kind:
+  # If both "yes, post hoc" and "yes, by retraining" hold: retraining if the head-to-head has more rungs where M5 is
+  # significantly better than worse, post hoc if the reverse, else "no detectable difference".
+  rule: head_to_head_majority
+
+control_reading:
+  # Mechanism reading, M0 only, Holm 0.05 over the 6 control tests. "Supported" if at least min_units of the 3
+  # architectures show a Holm-significant change in the stated direction.
+  C1_resample_euclid: {direction: higher, min_units: 2, meaning: "resampling onto the Euclid grid alone raises the worst-class Brier"}
+  C2_euclid_contrast: {direction: lower, min_units: 2, meaning: "restoring R0's contrast lowers the worst-class Brier on F7_euclid_vis"}
+
+m0_replication:
+  # Registered replication of C022 on v2 (descriptive point estimates, as C022): on each architecture, M0's pooled
+  # overall Brier is at or above the uniform reference on a strict majority of the 20 stage-1-defined shifted rungs
+  # (the N rungs excluded). "Replicated" if this holds on every architecture.
+  reference: 0.6666666666666666
+  rungs: [F1_psf_0.2, F1_psf_0.45, F1_psf_0.6, F2_noise_x2, F2_noise_x4, F2_noise_x8, F3_lens_small, F3_lens_medium,
+          F3_lens_large, F4_cosmos_twin, F4_cosmos, F5_pyhalo_0.025, F5_pyhalo_0.05, F5_pyhalo_0.1, F6_los_0.5,
+          F6_los_1, F7_euclid_vis, F7_hst_f160w, R4a, R4b]
+
+secondary_descriptive: [brier, worst_class_brier, nll, accuracy, confident_error_rate, ece_15_equal_mass, collapse]

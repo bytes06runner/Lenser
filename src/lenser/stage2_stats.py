@@ -114,15 +114,31 @@ def wcb_of(p, labels):
     return stat
 
 
-def augrc_change(probs, labels, conf_method, conf_comp):
-    """rows -> AUGRC(method's confidence) - AUGRC(comparator's confidence), same probabilities (M1 vs softmax)."""
-    from lenser.uncertainty import augrc
+def augrc_tied(probs, labels, confidence) -> float:
+    """AUGRC (lenser.uncertainty.augrc) with tied confidences resolved by their EXPECTATION over random orders (D-148):
+    within each block of equal confidences the error indicators are replaced by the block's error rate. AUGRC is
+    linear in the ordered error indicators, so this is the exact expected value; without ties it equals augrc.
+    Without this rule a saturated score (every image ranked above every reference image) would be ordered by the
+    input order, which is by class."""
+    p, y = np.asarray(probs), np.asarray(labels).astype(int)
+    c = np.asarray(confidence, np.float64)
+    wrong = (p.argmax(axis=1) != y).astype(np.float64)
+    order = np.argsort(-c, kind="mergesort")
+    cs, es = c[order], wrong[order]
+    starts = np.flatnonzero(np.r_[True, cs[1:] != cs[:-1]])
+    sizes = np.diff(np.r_[starts, len(es)])
+    es = np.repeat(np.add.reduceat(es, starts) / sizes, sizes)
+    return float(np.mean(np.cumsum(es) / len(es)))
 
+
+def augrc_change(probs, labels, conf_method, conf_comp):
+    """rows -> AUGRC(method's confidence) - AUGRC(comparator's confidence), same probabilities (M1 vs softmax),
+    ties by expectation (augrc_tied)."""
     p, y = np.asarray(probs), np.asarray(labels).astype(int)
     a, b = np.asarray(conf_method, float), np.asarray(conf_comp, float)
 
     def stat(rows):
-        return augrc(p[rows], y[rows], a[rows]) - augrc(p[rows], y[rows], b[rows])
+        return augrc_tied(p[rows], y[rows], a[rows]) - augrc_tied(p[rows], y[rows], b[rows])
 
     return stat
 
@@ -145,7 +161,8 @@ def label_row(test: dict, member_changes: list[float], alpha_holm_rejected: bool
 
 
 def family_verdict(row_labels: dict, factor_families: dict) -> dict:
-    """A factor family is fixed if a majority of its severities are labelled 'fixes'."""
+    """A factor family is fixed if a strict majority of its severities are labelled 'fixes' (a 2-rung family needs
+    both, a 1-rung family its one rung)."""
     out = {}
     for fam, rungs in factor_families.items():
         n = sum(row_labels.get(r) == "fixes" for r in rungs)
@@ -154,7 +171,7 @@ def family_verdict(row_labels: dict, factor_families: dict) -> dict:
 
 
 def r0_noninferior(d_wcb_boot: np.ndarray, d_acc_boot: np.ndarray, max_wcb: float, max_acc_drop: float) -> dict:
-    """Upper 95% bounds of the R0 worst-class-Brier increase and of the accuracy drop under the margins."""
+    """ONE-sided upper 95% bounds of the R0 worst-class-Brier increase and of the accuracy drop under the margins."""
     ub_wcb = upper_bound(d_wcb_boot, 0.05)
     ub_drop = upper_bound(-np.asarray(d_acc_boot), 0.05)
     return {"wcb_increase_upper95": ub_wcb, "accuracy_drop_upper95": ub_drop,

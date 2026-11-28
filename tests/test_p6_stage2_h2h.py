@@ -27,6 +27,7 @@ def _set(prefix, arrays, rank=False):
                 m[f"{r}__{k}"] = GOOD if r == "R0" else v
             if rank:
                 m[f"{r}__rank"] = np.where(Y == 2, 0.1, 0.9)
+        m["R4a__galaxy"] = np.arange(N) // 2                     # R4a is resampled by source galaxy
         out[f"{prefix}__s{s}"] = m
     return out
 
@@ -92,7 +93,8 @@ def test_label_order_mismatch_is_refused():
 
 
 def test_confirm_stats_need_pick_and_fix3(tmp_path, monkeypatch):
-    docs = {"c.json": {"provenance": {"git_dirty": False}, "results": {"stage": "confirm", "files": {}, "m1_thresholds": {}}},
+    docs = {"c.json": {"provenance": {"git_dirty": False}, "results": {"stage": "confirm", "files": {}, "m1_thresholds": {},
+                                                                       "ladder": "configs/p6_ladder_v2.yaml"}},
             "m5.json": {"provenance": {"git_dirty": False}, "results": {"stage": "confirm", "files": {}, "m1_thresholds": {"m5": 0.5}}},
             "dev.json": {"provenance": {"git_dirty": False}, "results": {"stage": "confirm"}}}
     monkeypatch.setattr("lenser.results_io.read_results", lambda p: docs[p.name])
@@ -145,6 +147,7 @@ def _all_jobs(tmp, monkeypatch, k2_seeds=(0, 1, 2), skip=()):
         docs[f"{name}.json"] = doc
         runs.append((tmp / f"{name}.json", d))
     monkeypatch.setattr(fz, "read_results", lambda p: docs[p.name])
+    monkeypatch.setattr(fz, "config_at_tag", lambda rel, repo: yaml.safe_load((REPO_ROOT / rel).read_text()))
     fix = {f"models/p6_fix3/models/resnet18_pt__s{s}.pt": "a" * 64 for s in range(5)}
     fix["models/p6_fix4/models/dann_resnet18_pt__s0.pt"] = "b" * 64
     return runs, fix, docs
@@ -165,7 +168,18 @@ def test_freeze_v2_refuses_missing_runs_unless_the_cut_rule_allows(tmp_path, mon
     with pytest.raises(SystemExit):
         fz.manifest(runs, tmp_path, fix, descends=lambda c: True)
     m = fz.manifest(runs, tmp_path, fix, descends=lambda c: True, cut=CFG["gpu_cut_rule"])
-    assert m["gpu_cut_rule_applied"] and len(m["models"]) == 5 + 3 + 1 + 5
+    assert m["gpu_cut_rule_applied"] and m["gpu_cut_level"] == "k1+k2" and len(m["models"]) == 5 + 3 + 1 + 5
+    with pytest.raises(SystemExit, match="differ from the config"):               # K1-only cut keeps 3 K2 seeds
+        fz.manifest(runs, tmp_path, fix, descends=lambda c: True, cut={**CFG["gpu_cut_rule"], "k2": False})
+
+
+def test_freeze_v2_reads_the_config_at_the_tag(tmp_path, monkeypatch):
+    runs, fix, docs = _all_jobs(tmp_path, monkeypatch)
+    changed = lambda rel: {**yaml.safe_load((REPO_ROOT / rel).read_text()), "seeds": [9]}   # noqa: E731
+    with pytest.raises(SystemExit, match="not the registered"):
+        fz.manifest(runs, tmp_path, fix, descends=lambda c: True, registered=changed)
+    src = (REPO_ROOT / "scripts/p6_freeze_v2.py").read_text()
+    assert "refs/tags/{PREREG_V2_TAG}:{rel}" in src
 
 
 def test_freeze_v2_refuses_dirty_or_changed_weights(tmp_path, monkeypatch):

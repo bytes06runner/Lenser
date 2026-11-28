@@ -4,7 +4,7 @@
 As scripts/p6_freeze_fixes.py does for fixes 3 and 4. Every registered stage-2 training run (M5, the five K1
 families, K2) must be:
 - clean (its results file not marked dirty);
-- from its registered job config;
+- from its registered job config, as committed at the `prereg-v2` tag;
 - complete (every registered model and seed);
 - trained from a commit that descends from the `prereg-v2` tag (trained after the plan was locked).
 Every weights file must be under `models/<run name>/` with exactly the SHA-256 its run recorded.
@@ -38,7 +38,20 @@ JOBS = {"p6_m5_v1": "configs/p6_m5_v1.yaml", "p6_k1_F1_v1": "configs/p6_k1_F1_v1
 FIX3_FRAGMENT = "/p6_fix3/"
 
 
-def entries(results_path: Path, models_dir: Path, repo: Path, descends=None, cut: dict | None = None) -> tuple[str, dict, dict]:
+def config_at_tag(rel: str, repo: Path) -> dict:
+    """The job config as committed at `prereg-v2` (D-148): a config edited after the tag cannot pass."""
+    import subprocess
+
+    from lenser.seal import PREREG_V2_TAG
+
+    shown = subprocess.run(["git", "-C", str(repo), "show", f"refs/tags/{PREREG_V2_TAG}:{rel}"], capture_output=True, text=True)
+    if shown.returncode != 0:
+        raise SystemExit(f"{rel} is not in the {PREREG_V2_TAG} commit")
+    return yaml.safe_load(shown.stdout)
+
+
+def entries(results_path: Path, models_dir: Path, repo: Path, descends=None, cut: dict | None = None,
+            registered=None) -> tuple[str, dict, dict]:
     from lenser.seal import PREREG_V2_TAG, _commit_of, _ref, is_ancestor
 
     doc = read_results(results_path)
@@ -48,7 +61,7 @@ def entries(results_path: Path, models_dir: Path, repo: Path, descends=None, cut
     name = prov["config"].get("name")
     if name not in JOBS:
         raise SystemExit(f"{results_path}: {name!r} is not a registered stage-2 run")
-    cfg = yaml.safe_load((repo / JOBS[name]).read_text())
+    cfg = (registered or (lambda rel: config_at_tag(rel, repo)))(JOBS[name])
     if prov["config"] != cfg:
         raise SystemExit(f"{results_path}: not the registered {name} job ({JOBS[name]})")
     if descends is None:
@@ -56,7 +69,7 @@ def entries(results_path: Path, models_dir: Path, repo: Path, descends=None, cut
         descends = lambda c: is_ancestor(p2, c, repo)                                   # noqa: E731
     if not descends(prov["git_commit"]):
         raise SystemExit(f"{results_path}: trained from {prov['git_commit'][:7]}, which does not descend from prereg-v2")
-    seeds = cut["k2_seeds_if_cut"] if cut and name == "p6_k2_v1" else cfg["seeds"]
+    seeds = cut["k2_seeds_if_cut"] if cut and cut.get("k2", True) and name == "p6_k2_v1" else cfg["seeds"]
     want = {(m, int(s)) for m in cfg["models"] for s in seeds}
     got = {(c["model"], int(c["seed"])) for c in res["chunks"]}
     if got != want:
@@ -75,12 +88,14 @@ def entries(results_path: Path, models_dir: Path, repo: Path, descends=None, cut
 
 
 def manifest(runs: list[tuple[Path, Path]], repo: Path, fix_models: dict[str, str], descends=None,
-             cut: dict | None = None) -> dict:
+             cut: dict | None = None, registered=None) -> dict:
     """`cut`: the registered GPU cut rule (configs/p6_stage2_v1.yaml gpu_cut_rule), applied only when the quota
-    forced it: K1 keeps only its listed families, K2 only its listed seeds. M5 always keeps every seed."""
+    forced it, in its registered order (plan §7; D-148): first K1 keeps only its listed families; only if that is not
+    enough, also K2 keeps only its listed seeds (`cut["k2"]` true). M5 always keeps every seed.
+    `registered(rel)`: the job config as registered (default: the copy at `prereg-v2`)."""
     models, training = {}, {}
     for res, mdir in runs:
-        name, m, t = entries(res, mdir, repo, descends, cut)
+        name, m, t = entries(res, mdir, repo, descends, cut, registered)
         if name in training:
             raise SystemExit(f"{name} given twice")
         models.update(m)
@@ -97,7 +112,9 @@ def manifest(runs: list[tuple[Path, Path]], repo: Path, fix_models: dict[str, st
         raise SystemExit("fix-3 model paths collide with a stage-2 run")
     models.update(fix3)
     training["fix3_comparator"] = {"from": "models/FIXES_MANIFEST.json at fixes-frozen-v1", "role": "H-M5c comparator"}
-    return {"models": dict(sorted(models.items())), "training": training, "gpu_cut_rule_applied": bool(cut)}
+    applied = None if not cut else ("k1+k2" if cut.get("k2", True) else "k1")
+    return {"models": dict(sorted(models.items())), "training": training, "gpu_cut_rule_applied": bool(cut),
+            "gpu_cut_level": applied}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -106,7 +123,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", nargs=2, action="append", metavar=("RESULTS", "MODELS_DIR"), required=True)
     ap.add_argument("--repo", default=".")
-    ap.add_argument("--cut", action="store_true", help="apply the registered GPU cut rule (only if the quota forced it)")
+    ap.add_argument("--cut", choices=["k1", "k1+k2"], default=None,
+                    help="apply the registered GPU cut rule (only if the quota forced it): K1 first, then also K2")
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)
     repo = Path(args.repo)
@@ -114,7 +132,9 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"{MANIFEST} exists: the stage-2 models are frozen once")
     if not tag_exists(PREREG_V2_TAG, repo):
         raise SystemExit("the prereg-v2 tag does not exist")
-    cut = yaml.safe_load((repo / "configs/p6_stage2_v1.yaml").read_text())["gpu_cut_rule"] if args.cut else None
+    cut = None
+    if args.cut:
+        cut = {**yaml.safe_load((repo / "configs/p6_stage2_v1.yaml").read_text())["gpu_cut_rule"], "k2": args.cut == "k1+k2"}
     m = manifest([(Path(r), Path(d)) for r, d in args.run], repo, require_fix_models(repo), cut=cut)
     print(f"{len(m['models'])} stage-2 model files verified")
     if args.write:

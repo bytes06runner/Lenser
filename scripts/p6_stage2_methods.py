@@ -137,9 +137,9 @@ def run_fix3(repo: Path, ladder_path: Path, device_name: str = "auto", log=print
             model, mean, std, recorded = pm.load_frozen(stage2_model_path(rel, opened, repo), device)
             if recorded != name or name != "resnet18_pt":
                 raise ValueError(f"{rel}: checkpoint says {recorded!r}")
-            m = members.setdefault(f"fix3__s{seed}", {"rel": rel, "arrays": {"labels": y}})
-            if not np.array_equal(m["arrays"]["labels"], y):
-                raise ValueError(f"{r}: labels differ in order from {rungs[0]}")
+            m = members.setdefault(f"fix3__s{seed}", {"rel": rel, "arrays": {"labels": y, "lens": np.asarray(data["lens"])}})
+            if not np.array_equal(m["arrays"]["labels"], y) or not np.array_equal(m["arrays"]["lens"], data["lens"]):
+                raise ValueError(f"{r}: labels or lens ids differ in order from {rungs[0]}")
             m["arrays"][f"{r}__p0"] = S.softmax(predict_logits(model, data["images"], mean, std, device)).astype(np.float32)
             if r in galaxy_rungs:
                 m["arrays"][f"{r}__galaxy"] = np.asarray(data["meta"]["source_galaxy"]).astype(np.int64)

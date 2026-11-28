@@ -46,6 +46,10 @@ def run(ladder_path: Path, repo: Path, out_dir: Path, device_name: str = "auto",
     from lenser.seal import fix_model_path, open_sealed_set_for_fixes
     from lenser.train import pick_device, predict_logits
 
+    from lenser.seal import PREREG_V2_TAG, tag_exists
+
+    if not tag_exists(PREREG_V2_TAG, repo):            # plan v2 §8 item 9, D-146, enforced in code (D-148)
+        raise SystemExit(f"fix-3 and fix-4 models see no sealed set before the {PREREG_V2_TAG} tag exists")
     pm = _predict_module()
     ladder = yaml.safe_load((repo / ladder_path).read_text())
     device = pick_device(device_name)

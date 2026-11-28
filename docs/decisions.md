@@ -1254,3 +1254,36 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - `scripts/p6_freeze_fixes.py` verified all 8 fix model files (5 fix-3, 3 fix-4) against the hashes their training runs recorded. It then wrote `models/FIXES_MANIFEST.json`, committed here. The tag `fixes-frozen-v1` goes on a LATER commit and is pushed at once (A5).
 - As D-146 binds, no fix-3 or fix-4 model is shown any sealed set before `prereg-v2` exists. Nothing from the fix-3 run has been read beyond what the freeze checks (completeness, cleanliness, hashes).
 - **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** the last stage-1 repair has finished training and both retrained repairs are now locked by fingerprint. They will sit untested until the stage-2 plan is locked.
+
+### D-148 | 2026-11-28 | P6 | Second independent review of the stage-2 plan; every blocking item resolved before the tag
+- **Review** (`docs/audits/P6_prereg_v2_review.md`, independent reviewer given only the repo, the goal and a checklist; no v2 image or stage-2 model was used). The order-of-events gate was sound, but 11 items blocked the tag. They are resolved as follows, all before `prereg-v2` and none informed by a v2 image:
+  1. **N2 was not unseen for M5:** its psf and noise lie inside M5's (and fix 3's) randomised ranges. For M5 and M6 the unseen family N is now N1 only; N2 is reported with the covered rungs (`m5_family_rungs` in `configs/p6_stage2_tests_v1.yaml`). The plan's sentence about N2 is corrected.
+  2. **AUGRC ties:** where every image of a rung ranks above every reference image (shift AUROC 1.0 on several development rungs), M1's ensemble score is constant and the stable sort would have ordered images by class. Ties are now resolved by their exact expectation over random orders (`lenser.stage2_stats.augrc_tied`), for M1, M6 and the softmax comparator. The registered score itself is unchanged, so the development run in progress stays valid; a non-saturating score goes to `docs/later.md`.
+  3. **M1/M6 "fixes":** now needs a realised coverage of at least 0.10 and a one-sided bootstrap bound (family-wide level) on the selective-risk gap below -0.05, not a point estimate.
+  4. **Missing decision rules, now registered and coded:** "which kind" from the head-to-head; the control-family reading (2 of 3 architectures, Holm-significant, stated direction); M0's replication of C022 (overall Brier at or above 2/3 on a strict majority of the 20 stage-1-defined rungs, on every architecture).
+  5. **Promised but not implemented:** M3 and several secondary metrics are dropped (`docs/later.md`). Kept and coded as descriptive: overall Brier, worst-class Brier, exact NLL, accuracy, confident-error rate, 15-bin equal-mass ECE, member collapse.
+  6. **M6:** its reference and threshold are M5's randomised validation split, stated; it inherits M5's R0 result.
+  7. **Wrong copies:** `scripts/p6_freeze_v2.py` now compares each run's config with the copy at `prereg-v2`. At the confirm stage `scripts/p6_stage2_stats.py` requires the `--pick` file to be committed at `prereg-v2` with the same bytes, and the methods file to be on `configs/p6_ladder_v2.yaml`.
+  8. **Plan file:** final at `docs/preregistration_v2.md`; `docs/preregistration_v2_draft.md` is now a pointer, so the never-edit config's `plan:` key still leads to it.
+  9. **§8 completeness:** items 10-17 added (the 0.60 bar, the R0 margins, the relative score, M2/M5 and the covered/unseen split, the pick, N2 and M1's settings, D-135's design changes, this decision's rules).
+  10. **Design split 5:** not hash-recorded (it trains and tests nothing, its images were not stored, and the registry makes it seed-disjoint); the plan now says so instead of promising a check.
+  11. **Preconditions:** the last v2 rung, the leakage, development, statistics, power and GPU-projection files are committed before the tag (§6).
+- **Also fixed (should-fix list):**
+  - `scripts/p6_predict_fixes.py` refuses until `prereg-v2` exists, so plan §8 item 9 is enforced in code.
+  - Statistics:
+    - 5 members are required in each arm;
+    - a cluster rung without galaxy ids is refused;
+    - lens ids are compared (`--models fix3` now stores them);
+    - bootstrap draws are generated one at a time (memory).
+  - The GPU cut is staged (K1 first, then K2; `--cut k1|k1+k2`), and `scripts/p6_stage2_checks.py` follows the recorded level, with K2 reported "inconclusive" at 1 seed.
+  - The stage-2 GPU projection comes from a script (`scripts/p6_gpu_estimate_v2.py`), not typed numbers.
+  - Wording: the family sizes are 66 and 22; the R0 bound is one-sided; the Mahalanobis distances are squared; the Laplace implementation is named; M4 re-fits its temperatures; the clusters are resampled within each class; a 2-rung family needs both rungs.
+  - Tests: `tests/test_p6_stage2_review.py`; updated `tests/test_p6_stage2_h2h.py`.
+- **Not changed:** the K2 test set stays an unsealed file (hash-committed, never uploaded, read only behind `require_stage2`); this is stated in the plan.
+- **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** a second outside check of the stage-2 plan found weak spots before it was locked:
+  - one "new" test the retrained model had actually practised on;
+  - a scoring tie that would have sorted images by class instead of by the method;
+  - a pass mark that was too easy;
+  - several promises with no code behind them.
+
+  Each is now either fixed and tested or openly dropped, so the locked plan says exactly what the code will do.
