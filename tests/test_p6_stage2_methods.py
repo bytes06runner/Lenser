@@ -57,3 +57,31 @@ def test_render_sessions_cover_the_slow_sets():
         text = (REPO_ROOT / "kaggle/jobs" / name / "launch.py").read_text()
         got += re.search(r'"--sets", "([^"]+)"', text).group(1).split(",")
     assert set(got) <= set(specs) and {"k2_train", "k1_R4a_train", "k1_F4_train"} <= set(got)
+
+
+def test_cosmos_link_checks_every_file(tmp_path):
+    job = load_module("kaggle/jobs/p6_stage2_render/job.py", "p6_stage2_render_job_t")
+    repo, inputs = tmp_path / "repo", tmp_path / "in" / "COSMOS_23.5_training_sample"
+    (repo / "data/manifests").mkdir(parents=True)
+    inputs.mkdir(parents=True)
+    import hashlib
+
+    files = {"real_galaxy_catalog_23.5.fits": b"cat", "x.fits": b"x"}
+    lines = []
+    for n, b in files.items():
+        (inputs / n).write_bytes(b)
+        lines.append(f"{hashlib.sha256(b).hexdigest()}  {len(b)}  {n}")
+    (repo / "data/manifests/cosmos_23.5.sha256").write_text("\n".join(lines) + "\n")
+    assert job.link_cosmos(repo, tmp_path / "in")
+    assert (repo / job.COSMOS_REL / "x.fits").read_bytes() == b"x"
+    assert not job.link_cosmos(repo, tmp_path / "nothing")
+    (inputs / "x.fits").write_bytes(b"changed")
+    import pytest as _pt
+
+    with _pt.raises(SystemExit, match="differs"):
+        job.link_cosmos(tmp_path / "repo", tmp_path / "in")
+
+
+def test_k1_render_attaches_cosmos():
+    meta = json.loads((REPO_ROOT / "kaggle/jobs/p6_stage2_render_k1/kernel-metadata.json").read_text())
+    assert "srijeetbanerjee/lenser-cosmos-23-5" in meta["dataset_sources"]

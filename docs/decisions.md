@@ -1176,3 +1176,10 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 
   Tests check the guards and that every rung and every slow set is covered exactly once.
 - **In plain words (drafted 2026-11-24 at Srijeet's request, not his own words):** the lock for the fresh test sets is built. No method, old or new, can open them until both the new plan and all new models are locked. The slow images are handed to Kaggle's free CPU machines, and the script that measures the no-retraining repairs is ready for a dry run on the old test sets.
+
+### D-139 | 2026-11-28 | P6 | Kaggle GPU quota reset; fix 3 launched; COSMOS on Kaggle for the K1 render
+- **Srijeet (2026-11-28):** "Now my Kaggle GPU limit has been reset. Now continue with the work as we were doing." Stage-1 fix 3 was pushed at once, unchanged: kernel `lenser-p6-fix3-aug-v1-s1`, pinned 8e7a8db as registered (D-120, D-125).
+- **The K1 render failed** because the COSMOS catalogue was only on the Mac. The 23.5 sample is now the private Kaggle dataset `srijeetbanerjee/lenser-cosmos-23-5` (CC-BY-4.0, recorded in `docs/data_cards.md`). `kaggle/jobs/p6_stage2_render/job.py` links it where the simulator expects it, after checking every file against `data/manifests/cosmos_23.5.sha256` (test in `tests/test_p6_stage2_methods.py`).
+- **The v2 ladder's real-galaxy rungs** were rendered and sealed on the Mac, as in v1: F4_cosmos_twin, F4_cosmos and R4a are committed (1fdedec); R4b resumes.
+- **`AGENTS.md`** (untracked, dated 27 Nov) is a copy of the working rules for another assistant tool. It was not made in this session and is left untouched and uncommitted.
+- **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** with the free GPU hours back, the last registered stage-1 repair started training straight away, exactly as locked. The real-galaxy catalogue is now on Kaggle too, checked file by file, so the remaining slow images can be drawn there.

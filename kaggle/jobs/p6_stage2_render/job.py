@@ -12,6 +12,37 @@ from pathlib import Path
 
 CONFIG = "configs/p6_stage2_v1.yaml"
 WORKERS = 4
+COSMOS_REL = Path("data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample")
+COSMOS_MANIFEST = Path("data/manifests/cosmos_23.5.sha256")
+
+
+def link_cosmos(repo: Path, inputs: Path) -> bool:
+    """If the private COSMOS 23.5 dataset (srijeetbanerjee/lenser-cosmos-23-5, CC-BY-4.0) is attached, link it where
+    the simulator expects it and check every file against the committed manifest (D-139). Returns True if linked."""
+    import hashlib
+
+    found = sorted(p for p in inputs.rglob("real_galaxy_catalog_23.5.fits"))
+    if not found:
+        return False
+    src = found[0].parent
+    want = {}
+    for line in (repo / COSMOS_MANIFEST).read_text().splitlines():
+        if line.strip():
+            sha, _size, name = line.split(None, 2)
+            want[name] = sha
+    for name, sha in want.items():
+        h = hashlib.sha256()
+        with open(src / name, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 22), b""):
+                h.update(chunk)
+        if h.hexdigest() != sha:
+            raise SystemExit(f"COSMOS file {name} differs from {COSMOS_MANIFEST}")
+    dest = repo / COSMOS_REL
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if not dest.exists():
+        dest.symlink_to(src, target_is_directory=True)
+    print(f"COSMOS linked from {src}; {len(want)} files match the manifest", flush=True)
+    return True
 
 
 def main(argv=None) -> int:
@@ -25,6 +56,8 @@ def main(argv=None) -> int:
     repo, out = Path(args.repo), Path(args.out) / "stage2"
     out.mkdir(parents=True, exist_ok=True)
     sets = [s for s in args.sets.split(",") if s]
+    if args.restore_from:
+        link_cosmos(repo, Path(args.restore_from))
     rec = repo / "results/p6" / args.record
     rc = subprocess.run([sys.executable, str(repo / "scripts/p6_stage2_data.py"), CONFIG, str(rec), "--sets", *sets,
                          "--store", "--workers", str(WORKERS)], cwd=repo).returncode
