@@ -1,0 +1,89 @@
+{
+  "provenance": {
+    "config": {
+      "fix3": "results/kaggle/p6_fix3_aug_v1/v1/results.json",
+      "jobs": {
+        "p6_k1_F1_v1": "configs/p6_k1_F1_v1.yaml",
+        "p6_k1_F2_v1": "configs/p6_k1_F2_v1.yaml",
+        "p6_k1_F3_v1": "configs/p6_k1_F3_v1.yaml",
+        "p6_k1_F4_v1": "configs/p6_k1_F4_v1.yaml",
+        "p6_k1_R4a_v1": "configs/p6_k1_R4a_v1.yaml",
+        "p6_k2_v1": "configs/p6_k2_v1.yaml",
+        "p6_m5_v1": "configs/p6_m5_v1.yaml"
+      },
+      "name": "p6_gpu_estimate_v2"
+    },
+    "config_sha256": "4f30e0ea20ab42ae7d54c5289410f1cffa08b5024fbfd0af31e3cc30fca65a75",
+    "created_utc": "2026-11-28T14:01:25+00:00",
+    "dataset_version": "fix-3 Kaggle timings",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_gpu_estimate_v2.py",
+      "sha256": "3ca354b081bc2f419caad75e36f6b05f6bf223e1d895af97603e1cb4f95c7c23",
+      "tracked": true
+    },
+    "git_commit": "283fc1f7c109c0e37e9cd8e80df2633e0b8658dd",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "jobs": {
+      "p6_k1_F1_v1": {
+        "dataset": "sim",
+        "gpu_hours": 1.4551954106622274,
+        "models": 1,
+        "sessions": 1
+      },
+      "p6_k1_F2_v1": {
+        "dataset": "sim",
+        "gpu_hours": 1.4551954106622274,
+        "models": 1,
+        "sessions": 1
+      },
+      "p6_k1_F3_v1": {
+        "dataset": "sim",
+        "gpu_hours": 1.4551954106622274,
+        "models": 1,
+        "sessions": 1
+      },
+      "p6_k1_F4_v1": {
+        "dataset": "npz",
+        "gpu_hours": 1.204490755279859,
+        "models": 1,
+        "sessions": 1
+      },
+      "p6_k1_R4a_v1": {
+        "dataset": "npz",
+        "gpu_hours": 1.204490755279859,
+        "models": 1,
+        "sessions": 1
+      },
+      "p6_k2_v1": {
+        "dataset": "npz",
+        "gpu_hours": 3.6134722658395773,
+        "models": 3,
+        "sessions": 1
+      },
+      "p6_m5_v1": {
+        "dataset": "sim",
+        "gpu_hours": 6.273158431781662,
+        "models": 5,
+        "sessions": 1
+      }
+    },
+    "render_seconds_fix3": 902.5367593765259,
+    "seconds_per_model_fix3": 4336.166719007492,
+    "source": "results/kaggle/p6_fix3_aug_v1/v1/results.json",
+    "total_gpu_hours": 16.66119844016764
+  },
+  "schema": "lenser.results/v1"
+}
