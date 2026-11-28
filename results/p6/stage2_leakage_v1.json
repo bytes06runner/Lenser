@@ -1,0 +1,81 @@
+{
+  "provenance": {
+    "config": {
+      "decision": "D-142",
+      "name": "p6_stage2_leakage_v1"
+    },
+    "config_sha256": "66914af302c9cdd35259f11af5e021a46bedd138d78436d3b8a52b3869f28693",
+    "created_utc": "2026-11-28T16:57:07+00:00",
+    "dataset_version": "all stage-1 and stage-2 sets",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_stage2_leakage.py",
+      "sha256": "230527e9de0a429f126a445d8d8b9909b93fb0295be464bf6279e9c993137993",
+      "tracked": true
+    },
+    "git_commit": "6024ac7642503fe05d61786c58fb5fd8904fa591",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "disjoint": true,
+    "galaxies": {
+      "stage1_dann_target": 10866,
+      "stage1_ladder_v1_test": 1372,
+      "stage2_k1_F4_train": 11497,
+      "stage2_k1_F4_val": 6263,
+      "stage2_k1_R4a_train": 11494,
+      "stage2_k1_R4a_val": 6229,
+      "stage2_ladder_v2_test": 1402
+    },
+    "groups": {
+      "stage1_final_train": 157560,
+      "stage1_final_val": 15731,
+      "stage1_fix_dann_target": 33000,
+      "stage1_fix_val_shift": 63000,
+      "stage1_ladder_v1": 142500,
+      "stage2_k1_F1_train": 90000,
+      "stage2_k1_F1_val": 9000,
+      "stage2_k1_F2_train": 90000,
+      "stage2_k1_F2_val": 9000,
+      "stage2_k1_F3_train": 90000,
+      "stage2_k1_F3_val": 9000,
+      "stage2_k1_F4_train": 90000,
+      "stage2_k1_F4_val": 9000,
+      "stage2_k1_R4a_train": 90000,
+      "stage2_k1_R4a_val": 9000,
+      "stage2_k2_test": 7500,
+      "stage2_k2_train": 90000,
+      "stage2_k2_val": 9000,
+      "stage2_ladder_v2": 172500,
+      "stage2_m5_train": 90000,
+      "stage2_m5_val": 9000,
+      "stage2_val_shift": 63000
+    },
+    "ladder_sets_verified": {
+      "p4_ladder_v1": 21,
+      "p6_ladder_v2": 25
+    },
+    "records": {
+      "dann_render": "results/p6/fix_data_render_v1.json",
+      "final": "results/p4/final_data_hashes_v1.json",
+      "fix": "results/p4/fix_data_hashes_v1.json",
+      "stage2": [
+        "results/p6/stage2_data_mac_hashes_v1.json",
+        "results/p6/stage2_data_val_shift_v1.json",
+        "results/p6/stage2_data_k2_v1.json",
+        "results/p6/stage2_data_k1_real_v1.json"
+      ]
+    }
+  },
+  "schema": "lenser.results/v1"
+}
