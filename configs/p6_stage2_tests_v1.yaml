@@ -1,0 +1,23 @@
+# Stage 2: the head-to-head comparison and hypothesis H-M5c in machine form (docs/preregistration_v2.md §4-§5; D-146).
+# A separate file because configs/p6_stage2_v1.yaml has committed results that used it and is never edited.
+# Read by scripts/p6_stage2_stats.py (and, for the H-M5c rungs, scripts/p6_stage2_methods.py --models fix3).
+name: p6_stage2_tests_v1
+
+head_to_head:
+  # M5 against the probability-changing post-hoc method with the LOWER mean worst-class Brier (pooled 5-member
+  # ensemble) on this unit over the shifted rungs of the v1 DEVELOPMENT run. The pick is computed by
+  # scripts/p6_stage2_stats.py on the development methods file and committed before the prereg-v2 tag.
+  candidates: {M2: p2, M4: p4}          # method -> its per-member probability array in the methods files
+  unit: resnet18_pt
+  tie_break: M4                          # if the two means are exactly equal (the simpler method)
+  alpha: 0.016666666666666666            # Holm within the head-to-head family (plan §4: 0.05/3)
+
+h_m5c:
+  # On these rungs, M5's worst-class Brier is significantly lower than that of the stage-1 fix-3 ensemble
+  # (resnet18_pt, 5 seeds, PSF and noise randomisation only) AND its one-sided upper bound at alpha/2 lies below the
+  # fix bar. Paired bootstrap as every stage-2 test; the 4-of-5 seed rule (pairing by seed index).
+  rungs: [F7_euclid_vis, R4a]
+  comparator: fix3
+  comparator_models: /p6_fix3/          # path fragment of the fix-3 entries in models/FROZEN_MANIFEST_v2.json
+  alpha: 0.05                            # Holm within the two H-M5c tests
+  supported_if: every rung labelled fixes

@@ -21,9 +21,15 @@ lenser.seal.stage2_model_path): M5's own probabilities (method M5) and M1's proc
 Gaussians fitted on M5's own training split and the references on its validation split (both re-rendered and checked
 against the recorded hashes). M2 and M4 are not computed for M5.
 
+With `--models fix3` (confirm stage only; D-146): the stage-1 fix-3 models, listed again in
+models/FROZEN_MANIFEST_v2.json and loaded through lenser.seal.stage2_model_path, give their softmax probabilities on
+the H-M5c rungs of configs/p6_stage2_tests_v1.yaml (the comparator of hypothesis H-M5c). Nothing is fitted.
+
 On the real-galaxy rungs each image's source galaxy id is stored as well (for the galaxy-clustered bootstrap).
 
 Usage: python scripts/p6_stage2_methods.py --ladder configs/p4_ladder_v1.yaml --out results/p6/stage2_dev_v1.json
+       python scripts/p6_stage2_methods.py --ladder configs/p6_ladder_v2.yaml --stage confirm --models fix3 \
+         --out results/p6/stage2_confirm_fix3_v1.json
 """
 
 from __future__ import annotations
@@ -51,6 +57,7 @@ def _module(name: str):
 
 
 M5_CONFIG = Path("configs/p6_m5_v1.yaml")
+TESTS = Path("configs/p6_stage2_tests_v1.yaml")
 GALAXY_RUNGS_KEY = "cluster_by_galaxy_on"
 
 
@@ -95,6 +102,57 @@ def ensemble_scores(member_probs: list[np.ndarray], member_ranks: list[np.ndarra
             "augrc_m1": float(augrc(p, y, confidence=-unf)), "augrc_msp": float(augrc(p, y)),
             "augrc_entropy": float(augrc(p, y, confidence=-entropy(p))), "augrc_mutual_information": float(augrc(p, y, confidence=-mi)),
             "m1_at_threshold": S.selective_risk(p, y, answer)}
+
+
+def run_fix3(repo: Path, ladder_path: Path, device_name: str = "auto", log=print) -> dict:
+    """H-M5c's comparator: the fix-3 ensemble's probabilities on the H-M5c rungs of the sealed v2 ladder."""
+    from lenser import evaluate as E
+    from lenser import ladder as L
+    from lenser import stage2 as S
+    from lenser.hashing import file_sha256
+    from lenser.seal import open_sealed_set_stage2, stage2_model_path
+    from lenser.train import predict_logits, pick_device
+
+    pm = _module("p5_predict")
+    s2 = yaml.safe_load((repo / STAGE2).read_text())
+    hm = yaml.safe_load((repo / TESTS).read_text())["h_m5c"]
+    ladder = yaml.safe_load((repo / ladder_path).read_text())
+    rungs = [r for r in ladder["rungs"] if r in hm["rungs"]]
+    if sorted(rungs) != sorted(hm["rungs"]):
+        raise SystemExit(f"the ladder lacks the H-M5c rungs {hm['rungs']}")
+    device = pick_device(device_name)
+    galaxy_rungs = set(s2["statistics"][GALAXY_RUNGS_KEY])
+    first = repo / "data" / "sealed" / L.set_name(ladder, rungs[0])
+    manifest = {k: v for k, v in open_sealed_set_stage2(first, repo)["stage2_models"].items() if hm["comparator_models"] in k}
+    if len(manifest) != 5:
+        raise SystemExit(f"expected the 5 fix-3 models in the stage-2 manifest, found {sorted(manifest)}")
+    members = {}
+    for r in rungs:
+        d = repo / "data" / "sealed" / L.set_name(ladder, r)
+        opened = open_sealed_set_stage2(d, repo)
+        data = E.load_sealed_rung(d, ladder, opened, meta_keys=("source_galaxy",) if r in galaxy_rungs else ())
+        y = np.asarray(data["labels"]).astype(int)
+        for rel in sorted(manifest):
+            name, seed = pm.parse_model_file(rel)
+            model, mean, std, recorded = pm.load_frozen(stage2_model_path(rel, opened, repo), device)
+            if recorded != name or name != "resnet18_pt":
+                raise ValueError(f"{rel}: checkpoint says {recorded!r}")
+            m = members.setdefault(f"fix3__s{seed}", {"rel": rel, "arrays": {"labels": y}})
+            if not np.array_equal(m["arrays"]["labels"], y):
+                raise ValueError(f"{r}: labels differ in order from {rungs[0]}")
+            m["arrays"][f"{r}__p0"] = S.softmax(predict_logits(model, data["images"], mean, std, device)).astype(np.float32)
+            if r in galaxy_rungs:
+                m["arrays"][f"{r}__galaxy"] = np.asarray(data["meta"]["source_galaxy"]).astype(np.int64)
+        log(f"{r}: fix-3 members done")
+    out = {"stage": "confirm", "ladder": str(ladder_path), "models": "fix3", "rungs_evaluated": rungs, "files": {}}
+    cache = repo / "data/cache/p6_stage2_methods" / (ladder["name"] + "__fix3")
+    cache.mkdir(parents=True, exist_ok=True)
+    for key, m in sorted(members.items()):
+        f = cache / f"{key}.npz"
+        np.savez_compressed(f, **m["arrays"])
+        out["files"][key] = {"path": str(f.relative_to(repo)), "sha256": file_sha256(f), "model_sha256": manifest[m["rel"]]}
+    out["device"] = str(device)
+    return out
 
 
 def run(repo: Path, ladder_path: Path, stage: str, device_name: str = "auto", log=print, models: str = "stage1") -> dict:
@@ -224,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ladder", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--stage", choices=["dev", "confirm"], default="dev")
-    ap.add_argument("--models", choices=["stage1", "m5"], default="stage1")
+    ap.add_argument("--models", choices=["stage1", "m5", "fix3"], default="stage1")
     ap.add_argument("--repo", default=".")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--allow-dirty", action="store_true")
@@ -237,7 +295,12 @@ def main(argv: list[str] | None = None) -> int:
                               dataset_version=f"{args.ladder} ({args.stage})", entry_point=__file__, repo_root=repo,
                               packages=(*provenance.DEFAULT_PACKAGES, "torchvision", "timm", "astropy", "scipy"))
     code_at_start = provenance.code_fingerprint(repo)
-    res = run(repo, Path(args.ladder), args.stage, args.device, models=args.models)
+    if args.models == "fix3":
+        if args.stage != "confirm":
+            raise SystemExit("the fix-3 models are evaluated on v2 only at the confirm stage")
+        res = run_fix3(repo, Path(args.ladder), args.device)
+    else:
+        res = run(repo, Path(args.ladder), args.stage, args.device, models=args.models)
     if provenance.code_fingerprint(repo) != code_at_start:
         prov["git_dirty"] = True
         print("WARNING: code changed during the run; the result is written but marked dirty")

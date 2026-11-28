@@ -8,7 +8,11 @@ Families (each with Holm at the config's alpha; B resamples, stratified by class
 real-galaxy rungs; a verdict also needs the 4-of-5 seed rule):
 - M1 vs M0 softmax (AUGRC), M2 vs M0 and M4 vs M0 (worst-class Brier): every shifted rung x 3 architectures;
 - with M5: M5 vs M0 resnet18_pt and the head-to-head (worst-class Brier), M6 vs M5 softmax (AUGRC), 1 architecture;
-- controls (v2 only): M0's worst-class Brier on C1 vs R0 and on C2 vs F7_euclid_vis, 3 architectures, Holm 0.05.
+- controls (v2 only): M0's worst-class Brier on C1 vs R0 and on C2 vs F7_euclid_vis, 3 architectures, Holm 0.05;
+- head-to-head (configs/p6_stage2_tests_v1.yaml, D-146): every run records which of M2 and M4 has the lower mean
+  worst-class Brier on resnet18_pt over the shifted rungs; the DEVELOPMENT run's pick is the registered one. With M5,
+  `--pick <development statistics file>` gives it, and M5 is compared with that method (worst-class Brier);
+- H-M5c (with `--fix3 <fix-3 methods file>`): M5 vs the stage-1 fix-3 ensemble on F7_euclid_vis and R4a.
 Per method: R0 non-inferiority. Per (method, architecture, rung): a label (fixes / helps / harms / no detectable
 effect); per factor family: fixed or not; and the registered verdict.
 
@@ -26,6 +30,7 @@ import numpy as np
 import yaml
 
 STAGE2 = Path("configs/p6_stage2_v1.yaml")
+TESTS = Path("configs/p6_stage2_tests_v1.yaml")
 
 
 def load_members(doc: dict, repo: Path) -> dict:
@@ -93,7 +98,24 @@ def m1_fixed(ms: list[dict], rung: str, y, thr: float) -> bool:
     return bool(ans.any() and np.mean(wrong[ans]) < np.mean(wrong) - 0.05)
 
 
-def run(stage1: dict, cfg: dict, m5: dict | None, thresholds: dict, log=print) -> dict:
+def head_to_head_pick(stage1: dict, shifted: list[str], y, tests: dict) -> dict:
+    """Mean worst-class Brier of each candidate's pooled ensemble on the head-to-head unit over the shifted rungs, and
+    the method with the lower mean (tie: the config's tie_break)."""
+    from lenser import stage2_stats as T
+
+    h = tests["head_to_head"]
+    ms = unit_members(stage1, h["unit"])
+    every = np.arange(len(y))
+    means = {meth: float(np.mean([T.wcb_of(pooled(ms, f"{r}__{arr}"), y)(every) for r in shifted]))
+             for meth, arr in h["candidates"].items()}
+    lo = min(means.values())
+    tied = [m for m, v in means.items() if v == lo]
+    return {"unit": h["unit"], "mean_worst_class_brier": means, "rungs": list(shifted),
+            "pick": h["tie_break"] if len(tied) > 1 else tied[0]}
+
+
+def run(stage1: dict, cfg: dict, m5: dict | None, thresholds: dict, log=print, tests: dict | None = None,
+        pick: str | None = None, fix3: dict | None = None) -> dict:
     from lenser import stage2_stats as T
     from lenser.confirmatory import derive_seed
 
@@ -105,20 +127,37 @@ def run(stage1: dict, cfg: dict, m5: dict | None, thresholds: dict, log=print) -
     units = sorted({k.split("__s")[0] for k in stage1})
     clusters_of = lambda r: (any_m.get(f"{r}__galaxy") if r in st["cluster_by_galaxy_on"] else None)   # noqa: E731
     out = {"families": {}, "r0_noninferiority": {}, "labels": {}, "family_verdicts": {}, "rungs": shifted}
-    plans = []
+    if tests is not None:
+        out["head_to_head_pick"] = head_to_head_pick(stage1, shifted, y, tests)
+    plans = []          # (method, kind, array of a, units, a_of, b_of, array of b, Holm alpha, rungs, verdicts)
     for meth, kind, arr in (("M1", "augrc", None), ("M2", "wcb", "p2"), ("M4", "wcb", "p4")):
         plans.append((meth, kind, arr, units, lambda u: unit_members(stage1, u), lambda u: unit_members(stage1, u),
-                      "p0", st["holm_alpha"]["posthoc_each"]))
+                      "p0", st["holm_alpha"]["posthoc_each"], shifted, True))
     if m5 is not None:
+        if any(not np.array_equal(m["labels"], y) for m in m5.values()):
+            raise SystemExit("the M5 labels differ in order from the stage-1 methods file's")
         plans.append(("M5", "wcb", "p0", ["resnet18_pt"], lambda u: unit_members(m5, "m5"),
-                      lambda u: unit_members(stage1, "resnet18_pt"), "p0", st["holm_alpha"]["retraining_each"]))
+                      lambda u: unit_members(stage1, "resnet18_pt"), "p0", st["holm_alpha"]["retraining_each"], shifted, True))
         plans.append(("M6", "augrc", None, ["resnet18_pt"], lambda u: unit_members(m5, "m5"),
-                      lambda u: unit_members(m5, "m5"), "p0", st["holm_alpha"]["retraining_each"]))
-    for meth, kind, arr, us, a_of, b_of, b_arr, alpha in plans:
-        cfg["_alpha_fix"] = alpha / (len(us) * len(shifted))      # one-sided "fixes" bound at the family-wide level
+                      lambda u: unit_members(m5, "m5"), "p0", st["holm_alpha"]["retraining_each"], shifted, True))
+        if pick is not None:
+            h = tests["head_to_head"]
+            plans.append(("H2H", "wcb", "p0", [h["unit"]], lambda u: unit_members(m5, "m5"),
+                          lambda u: unit_members(stage1, u), h["candidates"][pick], float(h["alpha"]), shifted, False))
+        if fix3 is not None:
+            hm = tests["h_m5c"]
+            missing = [r for r in hm["rungs"] if r not in rungs_avail]
+            if missing:
+                raise SystemExit(f"H-M5c rungs missing from the methods files: {missing}")
+            if any(not np.array_equal(m["labels"], y) for m in fix3.values()):
+                raise SystemExit("the fix-3 labels differ in order from the stage-1 methods file's")
+            plans.append(("H-M5c", "wcb", "p0", ["resnet18_pt"], lambda u: unit_members(m5, "m5"),
+                          lambda u: unit_members(fix3, "fix3"), "p0", float(hm["alpha"]), list(hm["rungs"]), False))
+    for meth, kind, arr, us, a_of, b_of, b_arr, alpha, rungs_m, verdicts in plans:
+        cfg["_alpha_fix"] = alpha / (len(us) * len(rungs_m))      # one-sided "fixes" bound at the family-wide level
         rows = []
         for u in us:
-            for r in shifted:
+            for r in rungs_m:
                 seed = derive_seed("stage2", meth, u, r)
                 c = compare(kind, a_of(u), b_of(u), r, y, cfg, seed, clusters_of(r), a_arr=arr or "p0", b_arr=b_arr)
                 rows.append({"method": meth, "unit": u, "rung": r, **c})
@@ -135,6 +174,8 @@ def run(stage1: dict, cfg: dict, m5: dict | None, thresholds: dict, log=print) -
         for u in us:
             lab = {row["rung"]: row["label"] for row in rows if row["unit"] == u}
             out["labels"][f"{meth}/{u}"] = lab
+            if not verdicts:            # the head-to-head and H-M5c have their own readings (below), no R0 test
+                continue
             out["family_verdicts"][f"{meth}/{u}"] = T.family_verdict(lab, fam_cfg["factor_families"])
             if kind == "wcb" and "R0" in rungs_avail:
                 pa, pb = pooled(a_of(u), f"R0__{arr}"), pooled(b_of(u), "R0__p0")
@@ -177,6 +218,13 @@ def run(stage1: dict, cfg: dict, m5: dict | None, thresholds: dict, log=print) -
             r0_ok = out["r0_noninferiority"].get(f"{meth}/resnet18_pt", {"noninferior": True})["noninferior"]
             ret[meth] = {"unseen_families_fixed": n, "r0_ok": r0_ok, "yes": bool(r0_ok and n >= vt["retraining"]["min_unseen_families"])}
         out["verdict_retraining"] = ret
+        if "H2H" in out["families"]:
+            lab = out["labels"][f"H2H/{tests['head_to_head']['unit']}"]
+            out["head_to_head"] = {"against": pick, "m5_better": sum(v in ("fixes", "helps") for v in lab.values()),
+                                   "m5_worse": sum(v == "harms" for v in lab.values()), "n_rungs": len(lab)}
+        if "H-M5c" in out["families"]:
+            lab = out["labels"]["H-M5c/resnet18_pt"]
+            out["h_m5c"] = {"labels": lab, "supported": all(v == "fixes" for v in lab.values())}
     return out
 
 
@@ -187,6 +235,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--methods", required=True)
     ap.add_argument("--m5", default=None)
+    ap.add_argument("--pick", default=None, help="with --m5: the clean DEVELOPMENT statistics file (head-to-head pick)")
+    ap.add_argument("--fix3", default=None, help="with --m5: the fix-3 methods file (H-M5c)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--n-boot", type=int, default=None, help="development runs only; the confirm run uses the config")
     ap.add_argument("--repo", default=".")
@@ -203,8 +253,23 @@ def main(argv: list[str] | None = None) -> int:
         if doc["results"]["stage"] == "confirm":
             raise SystemExit("--n-boot may not change the registered resamples of the confirm run")
         cfg["statistics"]["bootstrap_resamples"] = int(args.n_boot)
-    m5 = None
+    tests = yaml.safe_load((repo / TESTS).read_text())
+    m5, pick, fix3 = None, None, None
+    if (args.pick or args.fix3) and not args.m5:
+        raise SystemExit("--pick and --fix3 go with --m5")
     if args.m5:
+        if doc["results"]["stage"] == "confirm" and not (args.pick and args.fix3):
+            raise SystemExit("the confirm run with M5 needs --pick (development statistics) and --fix3 (H-M5c)")
+        if args.pick:
+            dp = read_results(Path(args.pick))
+            if dp["provenance"].get("git_dirty") or dp["results"]["stage"] != "dev":
+                raise SystemExit("--pick must be a clean DEVELOPMENT statistics file")
+            pick = dp["results"]["head_to_head_pick"]["pick"]
+        if args.fix3:
+            d3 = read_results(Path(args.fix3))
+            if d3["provenance"].get("git_dirty") or d3["results"]["stage"] != doc["results"]["stage"]:
+                raise SystemExit("--fix3 must be a clean methods file of the same stage")
+            fix3 = load_members(d3, repo)
         d5 = read_results(Path(args.m5))
         if d5["provenance"].get("git_dirty"):
             raise SystemExit(f"{args.m5} is marked dirty")
@@ -212,12 +277,13 @@ def main(argv: list[str] | None = None) -> int:
         thresholds = {**doc["results"]["m1_thresholds"], "m5": d5["results"]["m1_thresholds"]["m5"]}
     else:
         thresholds = doc["results"]["m1_thresholds"]
-    prov = provenance.collect(seed=0, config={"stage2": cfg, "methods": args.methods, "m5": args.m5},
+    prov = provenance.collect(seed=0, config={"stage2": cfg, "tests": tests, "methods": args.methods, "m5": args.m5,
+                                              "pick": args.pick, "fix3": args.fix3},
                               dataset_version=f"stage-2 methods outputs ({doc['results']['stage']})",
                               entry_point=__file__, repo_root=repo)
     code_at_start = provenance.code_fingerprint(repo)
     res = {"stage": doc["results"]["stage"], "bootstrap_resamples": int(cfg["statistics"]["bootstrap_resamples"]),
-           **run(load_members(doc, repo), cfg, m5, thresholds)}
+           **run(load_members(doc, repo), cfg, m5, thresholds, tests=tests, pick=pick, fix3=fix3)}
     if provenance.code_fingerprint(repo) != code_at_start:
         prov["git_dirty"] = True
         print("WARNING: code changed during the run; the result is written but marked dirty")

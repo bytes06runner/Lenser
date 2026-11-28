@@ -14,7 +14,7 @@ Updated: 2026-11-28 11:38 IST | Account: A | Phase: P6 in progress (fix 3 on Kag
 - **Kaggle GPU:** `lenser-p6-fix3-aug-v1-s1` (stage-1 fix 3, pinned 8e7a8db), started 28 Nov, about 6 h. When it is COMPLETE:
   1. Download its output, commit `results.json` under `results/kaggle/p6_fix3_aug_v1/v1/`, and copy `models/` to `models/p6_fix3/models/`.
   2. `scripts/p6_freeze_fixes.py --fix3 ... models/p6_fix3 --fix4 results/kaggle/p6_fix4_dann_v1/v1/results.json models/p6_fix4 --write`. Commit, then tag `fixes-frozen-v1` on a LATER commit and push it.
-  3. `scripts/p6_predict_fixes.py`, then `scripts/p6_s5.py --fixes fix3_augmentation fix4_dann --fix-predict ...`.
+  3. ONLY AFTER `prereg-v2` exists (D-146): `scripts/p6_predict_fixes.py`, then `scripts/p6_s5.py --fixes fix3_augmentation fix4_dann --fix-predict ...`.
 - **Mac queue 3** (`~/Desktop/Lenser_runs/logs/mac_queue3.sh`, started with nohup so it survives a session ending; output in `logs/mac_queue3.out`) in the frozen clone `~/Desktop/Lenser_runs` (log in its `logs/`, results in its `results/p6/`), in order:
   1. K2 render (stored);
   2. clone updated to origin/main;
@@ -30,11 +30,11 @@ Updated: 2026-11-28 11:38 IST | Account: A | Phase: P6 in progress (fix 3 on Kag
    - `scripts/p6_stage2_leakage.py results/p6/stage2_leakage_v1.json`;
    - `scripts/p6_stage2_stats.py --methods results/p6/stage2_dev_v1.json --out results/p6/stage2_stats_dev_v1.json --n-boot 2000`;
    - `scripts/p6_power_v2.py results/p6/stage2_stats_dev_v1.json results/p6/power_v2.json`;
-   - the head-to-head pick (M2 or M4, lower mean worst-class Brier on resnet18_pt in the dev stats).
+   - the head-to-head pick is written by the stats script into `stage2_stats_dev_v1.json` (`head_to_head_pick`, D-146).
 
    Then commit everything.
 2. Upload the stored K1-real and K2 npz files as the private datasets `srijeetbanerjee/lenser-p6-stage2-k1-real` and `-k2` (zip folder mode). Finalise `docs/preregistration_v2_draft.md`: rename it to `docs/preregistration_v2.md`, fill in §8 and §9, and run a second independent review. Then tag `prereg-v2` and push it.
-3. GPU, after the tag: pin and push `kaggle/jobs/p6_m5_v1_s1`, `p6_k1_v1_s1` and `p6_k2_v1_s1` (at most 2 at a time). Then `models/FROZEN_MANIFEST_v2.json`, tag `models-frozen-v2`, `scripts/p6_stage2_methods.py --stage confirm` (stage-1 and `--models m5`), `scripts/p6_stage2_stats.py`, `scripts/p6_stage2_checks.py`, and the final P6 audit.
+3. GPU, after the tag: pin and push `kaggle/jobs/p6_m5_v1_s1`, `p6_k1_v1_s1` and `p6_k2_v1_s1` (at most 2 at a time). Then `scripts/p6_freeze_v2.py --run ... --write` (adds the fix-3 comparator), commit, tag `models-frozen-v2` on a later commit. Then `scripts/p6_stage2_methods.py --stage confirm` (stage-1, `--models m5`, `--models fix3`), `scripts/p6_stage2_stats.py --m5 ... --pick results/p6/stage2_stats_dev_v1.json --fix3 ...`, `scripts/p6_stage2_checks.py`, and the final P6 audit.
 
 ## Open questions for Srijeet
 1. When does the Kaggle GPU quota reset (shown on the Kaggle quota page)? Fix 3 starts then.

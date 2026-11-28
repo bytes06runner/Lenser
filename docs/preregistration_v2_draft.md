@@ -125,7 +125,15 @@ Checks that are not repairs (descriptive unless stated):
   - M5 against M0 resnet18_pt; M6 against M5 (abstention).
   - **Head-to-head:** M5 against the probability-changing post-hoc method (M2 or M4) with the lower mean worst-class
     Brier on resnet18_pt over the shifted rungs of the v1 DEVELOPMENT set, computed and committed before the tag (§9).
+    The pick is computed by `scripts/p6_stage2_stats.py` on the development methods file (`head_to_head_pick`; an
+    exact tie goes to M4, the simpler method); the confirm run reads it from that committed file (`--pick`). Settings
+    in `configs/p6_stage2_tests_v1.yaml` (D-146). Its per-rung labels say where M5 is better or worse; it has no
+    family verdict and no R0 test of its own (M5's R0 test is against M0).
     M1 does not change probabilities; its counterpart is M6 (M1's procedure on M5), compared with M5 on AUGRC.
+  - **H-M5c (§5):** M5 against the stage-1 fix-3 ensemble (same architecture, seeds and recipe) on F7_euclid_vis and
+    R4a, worst-class Brier, its own family of 2 tests with Holm at 0.05; the "fixes" bound at 0.05/2 (one-sided). The
+    fix-3 models enter `models/FROZEN_MANIFEST_v2.json` as the comparator (taken from `models/FIXES_MANIFEST.json` at
+    `fixes-frozen-v1`) and are run on v2 by `scripts/p6_stage2_methods.py --models fix3` (D-146).
 - **Test:** two-sided paired bootstrap over images, stratified by true class, and clustered by source galaxy on the
   F4 and R4 rungs. Same image indices in both arms; models fixed; B = 20,000 resamples.
 - **Seed rule (replaces the seed bootstrap; 5 seeds give too few distinct multisets):** a "helps" or "harms" verdict
@@ -162,7 +170,8 @@ Checks that are not repairs (descriptive unless stated):
   - Anything else is reported with the per-rung labels.
 - **H-M5c:** on F7_euclid_vis and R4a, M5's worst-class Brier is below 0.60 and significantly lower than that of
   the stage-1 fix-3 ensemble (PSF and noise randomisation only; same architecture, seeds, recipe and data size),
-  evaluated on v2. The mechanism (contrast or the other axes) is read from the control family, not from H-M5c.
+  evaluated on v2. Supported if BOTH rungs are labelled "fixes" in the H-M5c family (§4); otherwise the two labels
+  are reported. The mechanism (contrast or the other axes) is read from the control family, not from H-M5c.
 
 ## 6. Order of events
 
@@ -172,8 +181,9 @@ Checks that are not repairs (descriptive unless stated):
    The frozen M1-M4 settings' development results on v1 are committed (§9). The v2 ladder is rendered and sealed.
    The seal API is extended and tested for `prereg-v2` and `models-frozen-v2`.
 2. Tag `prereg-v2` and push it.
-3. Train M5, K1 and K2 (and stage-1 fix 3, which is independent). Write `models/FROZEN_MANIFEST_v2.json`, commit it,
-   then tag `models-frozen-v2` on a strictly later commit.
+3. Train M5, K1 and K2. Write `models/FROZEN_MANIFEST_v2.json` with `scripts/p6_freeze_v2.py` (every run clean,
+   from its registered config, complete, and trained from a commit descending from `prereg-v2`; plus the five
+   fix-3 models as H-M5c's comparator), commit it, then tag `models-frozen-v2` on a strictly later commit.
 4. Only then evaluate any method on any v2 image, through the extended seal API.
 
 ## 7. Compute plan and cut rule (projections)
@@ -199,8 +209,10 @@ Every item below was chosen AFTER seeing stage-1 sealed results (decisions in br
 8. Not taking DANN, test-time batch-norm statistics, TENT, SWAD or a shortcut-control model into stage 2. DANN's
    features stayed fully separable (D-132). TENT sharpens, the wrong direction here. BN statistics are transductive
    and ResNet-only. SWAD and shortcut control were dropped for scope; they go to `docs/later.md`.
-9. The timing of stage-1 fix 3: it is trained in the same GPU window as M5, after `prereg-v2`, and its v1 sealed
-   evaluation follows its own A5 procedure; none of its results can inform this plan.
+9. The timing of stage-1 fix 3: the GPU quota allowed it to be trained before `prereg-v2` (D-139), as registered in
+   stage 1. It is frozen (`models/FIXES_MANIFEST.json`, tag `fixes-frozen-v1`) as soon as it finishes, but no fix-3
+   or fix-4 model is shown any sealed set (v1 or v2) before `prereg-v2` exists. So none of their sealed results can
+   inform this plan (D-146). Their v1 sealed evaluation then follows A5 unchanged.
 
 None of these choices used a v2 image.
 
