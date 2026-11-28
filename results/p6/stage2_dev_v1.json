@@ -1,0 +1,4535 @@
+{
+  "provenance": {
+    "config": {
+      "ladder": "configs/p4_ladder_v1.yaml",
+      "models": "stage1",
+      "stage": "dev",
+      "stage2": {
+        "base_seed": 20261301,
+        "classes": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "data": {
+          "k1": {
+            "F1": {
+              "registry": "p6_stage2_k1_F1",
+              "rung": {
+                "psf_fwhm": 0.6
+              },
+              "train_split_id": 10,
+              "val_split_id": 20
+            },
+            "F2": {
+              "registry": "p6_stage2_k1_F2",
+              "rung": {
+                "background_rms": 0.08
+              },
+              "train_split_id": 11,
+              "val_split_id": 21
+            },
+            "F3": {
+              "registry": "p6_stage2_k1_F3",
+              "rung": {
+                "lens_e_sigma": 0.2,
+                "main_halo_log10_mass_sigma": 0.2,
+                "shear_sigma": 0.08
+              },
+              "train_split_id": 12,
+              "val_split_id": 22
+            },
+            "F4": {
+              "registry": "p6_stage2_k1_F4",
+              "rung": {
+                "cosmos_buckets": [
+                  0.0,
+                  1.0,
+                  2.0,
+                  3.0,
+                  4.0,
+                  5.0,
+                  6.0,
+                  7.0
+                ],
+                "source_model": "cosmos"
+              },
+              "train_split_id": 13,
+              "val_split_id": 23
+            },
+            "R4a": {
+              "registry": "p6_stage2_k1_R4a",
+              "rung": {
+                "cosmos_buckets": [
+                  0.0,
+                  1.0,
+                  2.0,
+                  3.0,
+                  4.0,
+                  5.0,
+                  6.0,
+                  7.0
+                ],
+                "instrument": "euclid_vis",
+                "lens_e_sigma": 0.1,
+                "main_halo_log10_mass_sigma": 0.1,
+                "shear_sigma": 0.04,
+                "source_model": "cosmos"
+              },
+              "train_split_id": 14,
+              "val_split_id": 24
+            }
+          },
+          "k1_sizes": {
+            "train_n_per_class": 30000,
+            "val_n_per_class": 3000
+          },
+          "k2": {
+            "registry": "p6_stage2_k2",
+            "rung": {
+              "pyhalo_log_mlow": 7.0,
+              "pyhalo_sigma_sub": 0.025,
+              "substructure_model": "pyhalo_cdm"
+            },
+            "splits": {
+              "test": {
+                "n_per_class": 2500,
+                "split_id": 26
+              },
+              "train": {
+                "n_per_class": 30000,
+                "split_id": 15
+              },
+              "val": {
+                "n_per_class": 3000,
+                "split_id": 25
+              }
+            }
+          },
+          "m1_fit": {
+            "dataset": "p4_final_v1",
+            "reference": {
+              "split": "val",
+              "split_id": 1
+            },
+            "split": "train",
+            "split_id": 0
+          },
+          "m5": {
+            "conditions": {
+              "background_rms": {
+                "keep_probability": 0.25,
+                "log_uniform": [
+                  0.005,
+                  0.16
+                ]
+              },
+              "psf_fwhm": {
+                "keep_probability": 0.25,
+                "log_uniform": [
+                  0.06,
+                  0.8
+                ]
+              },
+              "source_amp": {
+                "keep_probability": 0.25,
+                "log_uniform": [
+                  5.0,
+                  407.90530952578473
+                ]
+              }
+            },
+            "overrides": {
+              "lens_e_sigma": 0.3,
+              "main_halo_log10_mass_sigma": 0.3,
+              "shear_sigma": 0.12
+            },
+            "registry": "p6_stage2_m5",
+            "splits": {
+              "train": {
+                "n_per_class": 30000,
+                "split_id": 0
+              },
+              "val": {
+                "n_per_class": 3000,
+                "split_id": 1
+              }
+            }
+          },
+          "val_shift": {
+            "conditions": {
+              "F1_psf_0.2": {
+                "psf_fwhm": 0.2
+              },
+              "F1_psf_0.45": {
+                "psf_fwhm": 0.45
+              },
+              "F1_psf_0.6": {
+                "psf_fwhm": 0.6
+              },
+              "F2_noise_x2": {
+                "background_rms": 0.02
+              },
+              "F2_noise_x4": {
+                "background_rms": 0.04
+              },
+              "F2_noise_x8": {
+                "background_rms": 0.08
+              },
+              "R0": {}
+            },
+            "n_per_class": 3000,
+            "registry": "p6_stage2_val_shift",
+            "split": "val_shift",
+            "split_id": 3
+          }
+        },
+        "design_results": "results/p6/stage2_design_v1.json",
+        "families": {
+          "controls": {
+            "C1_resample_euclid": "R0",
+            "C2_euclid_contrast": "F7_euclid_vis"
+          },
+          "factor_families": {
+            "F1": [
+              "F1_psf_0.2",
+              "F1_psf_0.45",
+              "F1_psf_0.6"
+            ],
+            "F2": [
+              "F2_noise_x2",
+              "F2_noise_x4",
+              "F2_noise_x8"
+            ],
+            "F3": [
+              "F3_lens_small",
+              "F3_lens_medium",
+              "F3_lens_large"
+            ],
+            "F4": [
+              "F4_cosmos_twin",
+              "F4_cosmos"
+            ],
+            "F5": [
+              "F5_pyhalo_0.025",
+              "F5_pyhalo_0.05",
+              "F5_pyhalo_0.1"
+            ],
+            "F6": [
+              "F6_los_0.5",
+              "F6_los_1"
+            ],
+            "F7": [
+              "F7_euclid_vis",
+              "F7_hst_f160w"
+            ],
+            "N": [
+              "N1_lumpy_source",
+              "N2_psf_0.3_noise_x3"
+            ],
+            "R4a": [
+              "R4a"
+            ],
+            "R4b": [
+              "R4b"
+            ]
+          },
+          "m5_contrast_covered": [
+            "F7",
+            "R4a"
+          ],
+          "m5_covered": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "m5_unseen": [
+            "F4",
+            "F5",
+            "F6",
+            "R4b",
+            "N"
+          ],
+          "shifted_rungs": [
+            "F1_psf_0.2",
+            "F1_psf_0.45",
+            "F1_psf_0.6",
+            "F2_noise_x2",
+            "F2_noise_x4",
+            "F2_noise_x8",
+            "F3_lens_small",
+            "F3_lens_medium",
+            "F3_lens_large",
+            "F4_cosmos_twin",
+            "F4_cosmos",
+            "F5_pyhalo_0.025",
+            "F5_pyhalo_0.05",
+            "F5_pyhalo_0.1",
+            "F6_los_0.5",
+            "F6_los_1",
+            "F7_euclid_vis",
+            "F7_hst_f160w",
+            "R4a",
+            "R4b",
+            "N1_lumpy_source",
+            "N2_psf_0.3_noise_x3"
+          ],
+          "verdict": {
+            "posthoc": {
+              "other_architectures_min_families": 3,
+              "resnet18_pt_min_families": 5
+            },
+            "retraining": {
+              "min_unseen_families": 3
+            }
+          }
+        },
+        "gpu_cut_rule": {
+          "k1_keep": [
+            "F3",
+            "F4",
+            "R4a"
+          ],
+          "k2_seeds_if_cut": [
+            0
+          ]
+        },
+        "k1_seeds": [
+          0
+        ],
+        "k2_seeds": [
+          0,
+          1,
+          2
+        ],
+        "ladder": "configs/p6_ladder_v2.yaml",
+        "m1": {
+          "background": true,
+          "covariance": "tied",
+          "coverage": 0.8,
+          "ensemble": "mean_of_member_ranks_on_r0_val",
+          "features": "penultimate_after_pooling",
+          "ridge_scale": 1e-06
+        },
+        "m2": {
+          "curvature": "full_ggn",
+          "layer": "last",
+          "order": "per_member_then_pool",
+          "predictive": "probit",
+          "prior": "isotropic",
+          "prior_grid": {
+            "log10_max": 4,
+            "log10_min": -4,
+            "n": 41
+          },
+          "select_by": "r0_val_nll"
+        },
+        "m3": {
+          "confirmatory": false,
+          "form": "guarded",
+          "optimizer": {
+            "gtol": 1e-08,
+            "max_iter": 500,
+            "method": "L-BFGS-B",
+            "start": [
+              0.0,
+              0.0
+            ]
+          },
+          "t_val": "per_member_r0_val",
+          "weights": "equal_per_condition"
+        },
+        "m4": {
+          "order": "per_member_then_pool",
+          "t_val": "per_member_r0_val"
+        },
+        "m5_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "metrics": {
+          "abstention_primary": "augrc",
+          "confident_error_threshold": 0.9,
+          "conformal": {
+            "coverage": 0.9,
+            "descriptive": true,
+            "fit_on": "r0_val",
+            "method": "aps"
+          },
+          "fix_bar": 0.6,
+          "primary": "worst_class_brier",
+          "uniform_brier": 0.6666666666666666
+        },
+        "name": "p6_stage2_v1",
+        "plan": "docs/preregistration_v2_draft.md",
+        "preset": "deeplensesim_model_I",
+        "recipe": {
+          "from": "configs/p4_final_models_v1.yaml",
+          "model": "resnet18_pt"
+        },
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "statistics": {
+          "bootstrap_resamples": 20000,
+          "cluster_by_galaxy_on": [
+            "F4_cosmos_twin",
+            "F4_cosmos",
+            "R4a",
+            "R4b"
+          ],
+          "holm_alpha": {
+            "controls": 0.05,
+            "posthoc_each": 0.016666666666666666,
+            "retraining_each": 0.016666666666666666
+          },
+          "k2_reading": {
+            "not_separated_upper_below": 0.55,
+            "separated_lower_above": 0.65
+          },
+          "r0_noninferiority": {
+            "max_accuracy_drop": 0.01,
+            "max_worst_class_brier_increase": 0.01
+          },
+          "resample": "images_stratified_by_class",
+          "seed_rule": {
+            "min_members_same_direction": 4,
+            "of": 5
+          }
+        }
+      }
+    },
+    "config_sha256": "01a109d46c2bc6e31c0e1dcf33e6f6c6e13399adddd9edbc21a66d5ca56631a1",
+    "created_utc": "2026-11-28T17:26:47+00:00",
+    "dataset_version": "configs/p4_ladder_v1.yaml (dev)",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_stage2_methods.py",
+      "sha256": "11782fca31270d5a4a65d9afe43c8b6a0bca2aac3abcdc89fff58245b3d4f2bd",
+      "tracked": true
+    },
+    "git_commit": "41c9ef7610d9032d4a5b17e9295b10d490101336",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "timm": "1.0.31",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "device": "mps",
+    "files": {
+      "resnet18_pt__s0": {
+        "model_sha256": "3679c5d465e98c6154fc04f9b47439dce5f0eb33bb356a0c1bea44d6d03232de",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_pt__s0.npz",
+        "sha256": "d0f0296c1a66a1e644eb4ad64dc9ab8506ff0bafc4e5d1e9fc9d8038e7d3257e"
+      },
+      "resnet18_pt__s1": {
+        "model_sha256": "ef0bd69b99250ddcc8a197a1c7ba8403c51561566b816b0cfbfcc8234c8a5a64",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_pt__s1.npz",
+        "sha256": "4115082e4409409f93e872d3f68c5e9c86b8e8c76f44a98457bb2a4718d0306c"
+      },
+      "resnet18_pt__s2": {
+        "model_sha256": "866067756cc1224fd06c13ca8cd131af6ec14aa4cebc8f0057df5c20b1d8c131",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_pt__s2.npz",
+        "sha256": "2b6061392f35417bd2e3c2ca8f8e6c2ae4c787b32316f944d1666fcacc95d78e"
+      },
+      "resnet18_pt__s3": {
+        "model_sha256": "3a31803fd40119e7d40436cd0ae1a118c527759f6e2dd24e4921d4d19b8d7830",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_pt__s3.npz",
+        "sha256": "1cd2e80bc39d57b5bda94be45bba909021197dbc79a3cea7530c5a732bed164c"
+      },
+      "resnet18_pt__s4": {
+        "model_sha256": "5233b3d52c1228d19b13dcfbaf107569463210fa47f7f2fdbce031cd5ae16c22",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_pt__s4.npz",
+        "sha256": "6eeb6438c24b67737694980eea102c832df8e61202dd134dca1d1eb6b1b18e36"
+      },
+      "resnet18_scratch__s0": {
+        "model_sha256": "084f95c7db2e0b23fdcfa7ae93d34b8085c526a138ef80f48e17b9eb2322fe57",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_scratch__s0.npz",
+        "sha256": "791ba0911ffc46a7dbba80ff12770a66d1375562b271013724ace8b61bfbd9d5"
+      },
+      "resnet18_scratch__s1": {
+        "model_sha256": "9e9a5d929d9f2fbff79e0f3f5ba5c7d168fe1a49ae08775d7b1c24f4d06cc734",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_scratch__s1.npz",
+        "sha256": "32f934164791aa1fc37280a90661f9ef548afa9337d1d8f51b70947ba53b3d22"
+      },
+      "resnet18_scratch__s2": {
+        "model_sha256": "700e82ed1a82c23775e18a6ca9aa5cd34e39bb0dd457f986ba18104110dd96f4",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_scratch__s2.npz",
+        "sha256": "680185ee0c1e22f70dd37bd38a97285bbf8fae64f2bc6783f234ac002a037225"
+      },
+      "resnet18_scratch__s3": {
+        "model_sha256": "d8bc4f965c3ae8b33d65a63ba4559b783d608bd367c9441009ece88de979a62a",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_scratch__s3.npz",
+        "sha256": "1dead3a21367f1f1151249cc8e411c77b5e690ad417d0a6739910e5841f43579"
+      },
+      "resnet18_scratch__s4": {
+        "model_sha256": "ae26be643da6c1f71dee44e05053054e0152c9183de4fc0064ef9d3bc027b6f4",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/resnet18_scratch__s4.npz",
+        "sha256": "9f1ea933d450a701081a704d5c58c3799bf48370123f313ac5de153f66b2d8a1"
+      },
+      "vit_tiny__s0": {
+        "model_sha256": "5f749148f494a629318e3fedb06f409662b5b8fddc613395f9b15467c4d0b619",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/vit_tiny__s0.npz",
+        "sha256": "673188acaece89517847f5676603c7bed6928f62dbd7b5db582ef2fea7a74955"
+      },
+      "vit_tiny__s1": {
+        "model_sha256": "ac075f63be520eac45ce27b4641eddf4d81097a957fd1069610333b2d5636309",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/vit_tiny__s1.npz",
+        "sha256": "8aee2c56e9efc5ed9548cb6436f5df53fcb1bddbbba2c222e9cf0e598e6ef1c9"
+      },
+      "vit_tiny__s2": {
+        "model_sha256": "2a7805f4c729cffe05036d7f7414a504d02f4a9ede0719509ee78074b9e2b527",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/vit_tiny__s2.npz",
+        "sha256": "a27633b13b03cae514ef2ad26ee130b0d74aa77d500620d726b008d447d048cb"
+      },
+      "vit_tiny__s3": {
+        "model_sha256": "baa37a9dd264153df0717cc59559a6c9cb093d2cb1050f077b2f2715c752d238",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/vit_tiny__s3.npz",
+        "sha256": "d972cc5524a9685f8f6cf993e3519990a55b862c37b53b41aeffce782ccd102a"
+      },
+      "vit_tiny__s4": {
+        "model_sha256": "575b95156f8cc84544b62ebb8db1502d7b0d14a8787f90c03fa4732cd03300ef",
+        "path": "data/cache/p6_stage2_methods/p4_ladder_v1/vit_tiny__s4.npz",
+        "sha256": "355325b1cf80ed0b88a9fe14d3e2adeef0e221c27bbac67e3a448169bb75f377"
+      }
+    },
+    "ladder": "configs/p4_ladder_v1.yaml",
+    "m1_thresholds": {
+      "resnet18_pt": 0.7807533333333333,
+      "resnet18_scratch": 0.7217933333333334,
+      "vit_tiny": 0.6827800000000002
+    },
+    "members": {
+      "resnet18_pt__s0": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.2148051697722893
+      },
+      "resnet18_pt__s1": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.2236691358135863
+      },
+      "resnet18_pt__s2": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.212377514517715
+      },
+      "resnet18_pt__s3": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.2357005684398505
+      },
+      "resnet18_pt__s4": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.2230617009348004
+      },
+      "resnet18_scratch__s0": {
+        "prior_precision": 63.09573444801943,
+        "temperature": 1.0339959630064228
+      },
+      "resnet18_scratch__s1": {
+        "prior_precision": 10000.0,
+        "temperature": 0.9915818709026158
+      },
+      "resnet18_scratch__s2": {
+        "prior_precision": 25.11886431509582,
+        "temperature": 1.0610864114923524
+      },
+      "resnet18_scratch__s3": {
+        "prior_precision": 100.0,
+        "temperature": 1.0316738689994933
+      },
+      "resnet18_scratch__s4": {
+        "prior_precision": 63.09573444801943,
+        "temperature": 1.0374245003401732
+      },
+      "vit_tiny__s0": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.5978875372461279
+      },
+      "vit_tiny__s1": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.6055800783276999
+      },
+      "vit_tiny__s2": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.548223505920092
+      },
+      "vit_tiny__s3": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.5499602429124988
+      },
+      "vit_tiny__s4": {
+        "prior_precision": 158.48931924611142,
+        "temperature": 1.5785795721394558
+      }
+    },
+    "rungs": {
+      "F1_psf_0.2": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.5548,
+            "augrc_entropy": 0.17400723555555556,
+            "augrc_m1": 0.2065559022222216,
+            "augrc_msp": 0.17399518222222224,
+            "augrc_mutual_information": 0.1732939022222222,
+            "brier": 0.7387405281955183,
+            "class_brier": {
+              "0": 0.6854888535675729,
+              "1": 0.011527785993860082,
+              "2": 1.5192049450251215
+            },
+            "confident_error_rate": 0.6253369272237197,
+            "m1_at_threshold": {
+              "coverage": 0.012666666666666666,
+              "selective_risk": 0.17894736842105263
+            },
+            "nll_exact": 1.6818594640022309,
+            "worst_class_brier": 1.5192049450251215
+          },
+          "M2": {
+            "accuracy": 0.5512,
+            "augrc_entropy": 0.17736215111111112,
+            "augrc_m1": 0.20697427555555525,
+            "augrc_msp": 0.177344,
+            "augrc_mutual_information": 0.17500051555555557,
+            "brier": 0.7283874258814188,
+            "class_brier": {
+              "0": 0.6776436696972171,
+              "1": 0.01185207857329196,
+              "2": 1.4956665293737474
+            },
+            "confident_error_rate": 0.5834818775995247,
+            "m1_at_threshold": {
+              "coverage": 0.012666666666666666,
+              "selective_risk": 0.17894736842105263
+            },
+            "nll_exact": 1.5056942282818768,
+            "worst_class_brier": 1.4956665293737474
+          },
+          "M4": {
+            "accuracy": 0.5544,
+            "augrc_entropy": 0.17418186666666663,
+            "augrc_m1": 0.2066424266666659,
+            "augrc_msp": 0.17415456,
+            "augrc_mutual_information": 0.17377854222222222,
+            "brier": 0.7175978943448614,
+            "class_brier": {
+              "0": 0.6677359958526299,
+              "1": 0.012454281156719071,
+              "2": 1.4726034060252355
+            },
+            "confident_error_rate": 0.5727109515260322,
+            "m1_at_threshold": {
+              "coverage": 0.012666666666666666,
+              "selective_risk": 0.17894736842105263
+            },
+            "nll_exact": 1.4484967152145085,
+            "worst_class_brier": 1.4726034060252355
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.5678666666666666,
+            "augrc_entropy": 0.1717355733333333,
+            "augrc_m1": 0.20653026666666716,
+            "augrc_msp": 0.17174595555555555,
+            "augrc_mutual_information": 0.17199507555555552,
+            "brier": 0.6990689611706408,
+            "class_brier": {
+              "0": 0.5100679462742593,
+              "1": 0.017706218307461243,
+              "2": 1.5694327189302013
+            },
+            "confident_error_rate": 0.5757482258562172,
+            "m1_at_threshold": {
+              "coverage": 0.05053333333333333,
+              "selective_risk": 0.20844327176781002
+            },
+            "nll_exact": 1.389786260152043,
+            "worst_class_brier": 1.5694327189302013
+          },
+          "M2": {
+            "accuracy": 0.5681333333333334,
+            "augrc_entropy": 0.17143066666666665,
+            "augrc_m1": 0.20653899555555608,
+            "augrc_msp": 0.17144296888888888,
+            "augrc_mutual_information": 0.17212056888888888,
+            "brier": 0.6946853776994875,
+            "class_brier": {
+              "0": 0.5091022268842594,
+              "1": 0.01814736294223931,
+              "2": 1.5568065432719635
+            },
+            "confident_error_rate": 0.5668416177832664,
+            "m1_at_threshold": {
+              "coverage": 0.05053333333333333,
+              "selective_risk": 0.20844327176781002
+            },
+            "nll_exact": 1.3450577137185495,
+            "worst_class_brier": 1.5568065432719635
+          },
+          "M4": {
+            "accuracy": 0.5678666666666666,
+            "augrc_entropy": 0.17173799111111113,
+            "augrc_m1": 0.20663859555555614,
+            "augrc_msp": 0.17174892444444445,
+            "augrc_mutual_information": 0.17203180444444446,
+            "brier": 0.6956476974731474,
+            "class_brier": {
+              "0": 0.5087241196242192,
+              "1": 0.018129132146656447,
+              "2": 1.5600898406485666
+            },
+            "confident_error_rate": 0.5671089170009257,
+            "m1_at_threshold": {
+              "coverage": 0.05053333333333333,
+              "selective_risk": 0.20844327176781002
+            },
+            "nll_exact": 1.3586002802038686,
+            "worst_class_brier": 1.5600898406485666
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.7705333333333333,
+            "augrc_entropy": 0.06857281777777778,
+            "augrc_m1": 0.07882402666666666,
+            "augrc_msp": 0.06857299555555556,
+            "augrc_mutual_information": 0.07189699555555555,
+            "brier": 0.343287965918976,
+            "class_brier": {
+              "0": 0.1125205451130642,
+              "1": 0.028463687268263572,
+              "2": 0.8888796653756003
+            },
+            "confident_error_rate": 0.3718768158047646,
+            "m1_at_threshold": {
+              "coverage": 0.30373333333333336,
+              "selective_risk": 0.07111501316944688
+            },
+            "nll_exact": 0.6381178930922956,
+            "worst_class_brier": 0.8888796653756003
+          },
+          "M2": {
+            "accuracy": 0.7702666666666667,
+            "augrc_entropy": 0.06893918222222221,
+            "augrc_m1": 0.07875436444444446,
+            "augrc_msp": 0.06888766222222222,
+            "augrc_mutual_information": 0.07424538666666668,
+            "brier": 0.32948472256119676,
+            "class_brier": {
+              "0": 0.1193907169804248,
+              "1": 0.030759240052135716,
+              "2": 0.83830421065103
+            },
+            "confident_error_rate": 0.273360417875798,
+            "m1_at_threshold": {
+              "coverage": 0.30373333333333336,
+              "selective_risk": 0.07111501316944688
+            },
+            "nll_exact": 0.5291549395988443,
+            "worst_class_brier": 0.83830421065103
+          },
+          "M4": {
+            "accuracy": 0.7694666666666666,
+            "augrc_entropy": 0.06839100444444444,
+            "augrc_m1": 0.07896909333333335,
+            "augrc_msp": 0.06832161777777779,
+            "augrc_mutual_information": 0.07318595555555554,
+            "brier": 0.3280906503575107,
+            "class_brier": {
+              "0": 0.11653351375930451,
+              "1": 0.030978594254681614,
+              "2": 0.836759843058546
+            },
+            "confident_error_rate": 0.2654713707345286,
+            "m1_at_threshold": {
+              "coverage": 0.30373333333333336,
+              "selective_risk": 0.07111501316944688
+            },
+            "nll_exact": 0.5283053471277683,
+            "worst_class_brier": 0.836759843058546
+          }
+        }
+      },
+      "F1_psf_0.45": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3059447288888889,
+            "augrc_m1": 0.30336195555555723,
+            "augrc_msp": 0.30599505777777775,
+            "augrc_mutual_information": 0.3057117688888889,
+            "brier": 1.332949920517304,
+            "class_brier": {
+              "0": 1.998917616107676,
+              "1": 3.934648256772472e-07,
+              "2": 1.9999317519794106
+            },
+            "confident_error_rate": 0.9998,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 11.602139230332897,
+            "worst_class_brier": 1.9999317519794106
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.30143537777777785,
+            "augrc_m1": 0.30336195555555723,
+            "augrc_msp": 0.30159836444444443,
+            "augrc_mutual_information": 0.3032138133333333,
+            "brier": 1.33232616846472,
+            "class_brier": {
+              "0": 1.9972849645662878,
+              "1": 1.0984736302171911e-06,
+              "2": 1.999692442354242
+            },
+            "confident_error_rate": 0.9996,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 7.565397690726166,
+            "worst_class_brier": 1.999692442354242
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.30595765333333336,
+            "augrc_m1": 0.30336195555555723,
+            "augrc_msp": 0.30603888,
+            "augrc_mutual_information": 0.30565536000000004,
+            "brier": 1.3326782122937006,
+            "class_brier": {
+              "0": 1.9982516160061365,
+              "1": 8.494496988445814e-07,
+              "2": 1.9997821714252673
+            },
+            "confident_error_rate": 0.9998,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.687258016449434,
+            "worst_class_brier": 1.9997821714252673
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.3586666666666667,
+            "augrc_entropy": 0.2767687822222223,
+            "augrc_m1": 0.3016982933333505,
+            "augrc_msp": 0.2767023111111111,
+            "augrc_mutual_information": 0.27759788444444444,
+            "brier": 1.22606756495765,
+            "class_brier": {
+              "0": 1.6769132917274685,
+              "1": 0.0013949941247337488,
+              "2": 1.9998944090207476
+            },
+            "confident_error_rate": 0.9012474012474012,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 7.044211583545882,
+            "worst_class_brier": 1.9998944090207476
+          },
+          "M2": {
+            "accuracy": 0.35786666666666667,
+            "augrc_entropy": 0.2749478222222222,
+            "augrc_m1": 0.30188161777777484,
+            "augrc_msp": 0.2748373155555556,
+            "augrc_mutual_information": 0.2761181511111111,
+            "brier": 1.2259650996495532,
+            "class_brier": {
+              "0": 1.6766305427121886,
+              "1": 0.0013873226041943173,
+              "2": 1.999877433632277
+            },
+            "confident_error_rate": 0.8997093023255813,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 6.601048324628296,
+            "worst_class_brier": 1.999877433632277
+          },
+          "M4": {
+            "accuracy": 0.3584,
+            "augrc_entropy": 0.2767475555555555,
+            "augrc_m1": 0.3017458133333308,
+            "augrc_msp": 0.2766713244444444,
+            "augrc_mutual_information": 0.2776018488888889,
+            "brier": 1.2255326790852767,
+            "class_brier": {
+              "0": 1.6753147248502072,
+              "1": 0.0014005946541585277,
+              "2": 1.9998827177514642
+            },
+            "confident_error_rate": 0.9004571903574398,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 6.846043986521779,
+            "worst_class_brier": 1.9998827177514642
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3190225422222222,
+            "augrc_m1": 0.31511873777777766,
+            "augrc_msp": 0.31884263111111116,
+            "augrc_mutual_information": 0.3261970488888889,
+            "brier": 1.3333061346797592,
+            "class_brier": {
+              "0": 1.9999498528126816,
+              "1": 2.322924932024746e-10,
+              "2": 1.9999685509943033
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.4388,
+              "selective_risk": 0.6150106350653297
+            },
+            "nll_exact": 7.963114270395615,
+            "worst_class_brier": 1.9999685509943033
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3217420444444444,
+            "augrc_m1": 0.31511873777777766,
+            "augrc_msp": 0.32154275555555556,
+            "augrc_mutual_information": 0.3268950577777778,
+            "brier": 1.3276628177321768,
+            "class_brier": {
+              "0": 1.9902071788898772,
+              "1": 1.0559831250713997e-05,
+              "2": 1.992770714475402
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.4388,
+              "selective_risk": 0.6150106350653297
+            },
+            "nll_exact": 4.354048893348295,
+            "worst_class_brier": 1.992770714475402
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3204185066666667,
+            "augrc_m1": 0.31511873777777766,
+            "augrc_msp": 0.3201646755555555,
+            "augrc_mutual_information": 0.3271583822222222,
+            "brier": 1.3314316152592351,
+            "class_brier": {
+              "0": 1.996748542642054,
+              "1": 1.1625836217177561e-06,
+              "2": 1.9975451405520304
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.4388,
+              "selective_risk": 0.6150106350653297
+            },
+            "nll_exact": 5.0812152100455785,
+            "worst_class_brier": 1.9975451405520304
+          }
+        }
+      },
+      "F1_psf_0.6": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.31456684444444444,
+            "augrc_m1": 0.3077141688888897,
+            "augrc_msp": 0.31458723555555546,
+            "augrc_mutual_information": 0.31449063111111114,
+            "brier": 1.3333291957605886,
+            "class_brier": {
+              "0": 1.999993259454707,
+              "1": 1.7570901561535218e-10,
+              "2": 1.9999943276513499
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 17.151515894790936,
+            "worst_class_brier": 1.9999943276513499
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3122456711111111,
+            "augrc_m1": 0.3077141688888897,
+            "augrc_msp": 0.3123289955555556,
+            "augrc_mutual_information": 0.3127016888888889,
+            "brier": 1.3332872749535891,
+            "class_brier": {
+              "0": 1.9999065928237163,
+              "1": 1.0959624474498971e-08,
+              "2": 1.9999552210774265
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.104104985487442,
+            "worst_class_brier": 1.9999552210774265
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3145297955555555,
+            "augrc_m1": 0.3077141688888897,
+            "augrc_msp": 0.31454629333333334,
+            "augrc_mutual_information": 0.31443180444444446,
+            "brier": 1.3333199203511623,
+            "class_brier": {
+              "0": 1.9999788950256279,
+              "1": 2.245424689704923e-09,
+              "2": 1.9999808637824334
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 14.27748552549437,
+            "worst_class_brier": 1.9999808637824334
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.33786666666666665,
+            "augrc_entropy": 0.2952647288888889,
+            "augrc_m1": 0.3344822577778124,
+            "augrc_msp": 0.29524992,
+            "augrc_mutual_information": 0.29505333333333333,
+            "brier": 1.2592892220002028,
+            "class_brier": {
+              "0": 1.7764954421690062,
+              "1": 0.001964453371949688,
+              "2": 1.9994077704596522
+            },
+            "confident_error_rate": 0.8954893274265001,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 8.578023903151369,
+            "worst_class_brier": 1.9994077704596522
+          },
+          "M2": {
+            "accuracy": 0.3376,
+            "augrc_entropy": 0.2965370666666667,
+            "augrc_m1": 0.33459114666666634,
+            "augrc_msp": 0.2965672888888889,
+            "augrc_mutual_information": 0.2954320177777778,
+            "brier": 1.259100281444097,
+            "class_brier": {
+              "0": 1.7759978469642244,
+              "1": 0.0019200246787407372,
+              "2": 1.9993829726893266
+            },
+            "confident_error_rate": 0.895330112721417,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 8.02314670909818,
+            "worst_class_brier": 1.9993829726893266
+          },
+          "M4": {
+            "accuracy": 0.33786666666666665,
+            "augrc_entropy": 0.29529952,
+            "augrc_m1": 0.3344822577778124,
+            "augrc_msp": 0.29528352,
+            "augrc_mutual_information": 0.29508394666666665,
+            "brier": 1.2588064575155877,
+            "class_brier": {
+              "0": 1.7750676799197864,
+              "1": 0.001961554813186559,
+              "2": 1.9993901378137897
+            },
+            "confident_error_rate": 0.8952879581151832,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 8.342863894938825,
+            "worst_class_brier": 1.9993901378137897
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3343838222222222,
+            "augrc_m1": 0.33357789333333293,
+            "augrc_msp": 0.33438001777777776,
+            "augrc_mutual_information": 0.3348487111111111,
+            "brier": 1.3333110189559545,
+            "class_brier": {
+              "0": 1.9999644458175303,
+              "1": 2.077042188122653e-10,
+              "2": 1.999968610842629
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.3394666666666667,
+              "selective_risk": 0.6661429693637078
+            },
+            "nll_exact": 8.121462676548672,
+            "worst_class_brier": 1.999968610842629
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.33467743999999994,
+            "augrc_m1": 0.33357789333333293,
+            "augrc_msp": 0.33464753777777784,
+            "augrc_mutual_information": 0.3352254222222222,
+            "brier": 1.3280476635574965,
+            "class_brier": {
+              "0": 1.9916013204784242,
+              "1": 1.0864791818295444e-05,
+              "2": 1.9925308054022466
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.3394666666666667,
+              "selective_risk": 0.6661429693637078
+            },
+            "nll_exact": 4.433635146721693,
+            "worst_class_brier": 1.9925308054022466
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3344961422222222,
+            "augrc_m1": 0.33357789333333293,
+            "augrc_msp": 0.3344819377777778,
+            "augrc_mutual_information": 0.33515061333333335,
+            "brier": 1.3315921554707526,
+            "class_brier": {
+              "0": 1.9972883265422887,
+              "1": 1.1773865429662738e-06,
+              "2": 1.9974869624834268
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.3394666666666667,
+              "selective_risk": 0.6661429693637078
+            },
+            "nll_exact": 5.17625576030379,
+            "worst_class_brier": 1.9974869624834268
+          }
+        }
+      },
+      "F2_noise_x2": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.6676,
+            "augrc_entropy": 0.11234778666666667,
+            "augrc_m1": 0.16365000888887515,
+            "augrc_msp": 0.11277959111111112,
+            "augrc_mutual_information": 0.11320158222222224,
+            "brier": 0.567104565346004,
+            "class_brier": {
+              "0": 0.010556031369157915,
+              "1": 0.22741425775282714,
+              "2": 1.463343406916027
+            },
+            "confident_error_rate": 0.6085038106698757,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 2.1658816597715633,
+            "worst_class_brier": 1.463343406916027
+          },
+          "M2": {
+            "accuracy": 0.6697333333333333,
+            "augrc_entropy": 0.12365230222222222,
+            "augrc_m1": 0.16269734222223198,
+            "augrc_msp": 0.12501061333333333,
+            "augrc_mutual_information": 0.12344933333333333,
+            "brier": 0.5525036633992906,
+            "class_brier": {
+              "0": 0.0170957443589109,
+              "1": 0.21070386112935893,
+              "2": 1.4297113847096024
+            },
+            "confident_error_rate": 0.5446104158255956,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 1.7700186819266563,
+            "worst_class_brier": 1.4297113847096024
+          },
+          "M4": {
+            "accuracy": 0.6672,
+            "augrc_entropy": 0.11163921777777779,
+            "augrc_m1": 0.1639048977777751,
+            "augrc_msp": 0.11238647111111112,
+            "augrc_mutual_information": 0.11314616888888888,
+            "brier": 0.5588288187355037,
+            "class_brier": {
+              "0": 0.011235480324558981,
+              "1": 0.22409373463684878,
+              "2": 1.4411572412451032
+            },
+            "confident_error_rate": 0.5737179487179488,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 1.8590004008854029,
+            "worst_class_brier": 1.4411572412451032
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.6478666666666667,
+            "augrc_entropy": 0.12429084444444444,
+            "augrc_m1": 0.17119093333333485,
+            "augrc_msp": 0.12582650666666667,
+            "augrc_mutual_information": 0.13421194666666666,
+            "brier": 0.6218950578095381,
+            "class_brier": {
+              "0": 0.07160549799750993,
+              "1": 0.06960006535666874,
+              "2": 1.724479610074436
+            },
+            "confident_error_rate": 0.6679288148428625,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 1.8247556993372194,
+            "worst_class_brier": 1.724479610074436
+          },
+          "M2": {
+            "accuracy": 0.6474666666666666,
+            "augrc_entropy": 0.12547205333333333,
+            "augrc_m1": 0.17121444444444367,
+            "augrc_msp": 0.1271855111111111,
+            "augrc_mutual_information": 0.13626997333333332,
+            "brier": 0.6199166555210536,
+            "class_brier": {
+              "0": 0.07432202545318173,
+              "1": 0.06924521720618339,
+              "2": 1.7161827239037957
+            },
+            "confident_error_rate": 0.6577155824508321,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 1.763408372847273,
+            "worst_class_brier": 1.7161827239037957
+          },
+          "M4": {
+            "accuracy": 0.648,
+            "augrc_entropy": 0.12398369777777776,
+            "augrc_m1": 0.17114749333333432,
+            "augrc_msp": 0.12561322666666666,
+            "augrc_mutual_information": 0.13467523555555555,
+            "brier": 0.6199116093533643,
+            "class_brier": {
+              "0": 0.0718170692271305,
+              "1": 0.06958640129360667,
+              "2": 1.7183313575393564
+            },
+            "confident_error_rate": 0.6606060606060606,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 1.7765028717821536,
+            "worst_class_brier": 1.7183313575393564
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.7189333333333333,
+            "augrc_entropy": 0.09535765333333333,
+            "augrc_m1": 0.09769580444444449,
+            "augrc_msp": 0.09549406222222222,
+            "augrc_mutual_information": 0.09938156444444445,
+            "brier": 0.4189117401196631,
+            "class_brier": {
+              "0": 0.258230800184906,
+              "1": 0.08203806567491446,
+              "2": 0.9164663544991688
+            },
+            "confident_error_rate": 0.3719165085388994,
+            "m1_at_threshold": {
+              "coverage": 0.1384,
+              "selective_risk": 0.04046242774566474
+            },
+            "nll_exact": 0.7744510098783154,
+            "worst_class_brier": 0.9164663544991688
+          },
+          "M2": {
+            "accuracy": 0.7181333333333333,
+            "augrc_entropy": 0.09514234666666667,
+            "augrc_m1": 0.0976408355555556,
+            "augrc_msp": 0.09541912888888888,
+            "augrc_mutual_information": 0.10191948444444446,
+            "brier": 0.40191163105200495,
+            "class_brier": {
+              "0": 0.2569299953701522,
+              "1": 0.08179011099933671,
+              "2": 0.867014786786526
+            },
+            "confident_error_rate": 0.2771996215704825,
+            "m1_at_threshold": {
+              "coverage": 0.1384,
+              "selective_risk": 0.04046242774566474
+            },
+            "nll_exact": 0.6503026028435095,
+            "worst_class_brier": 0.867014786786526
+          },
+          "M4": {
+            "accuracy": 0.7192,
+            "augrc_entropy": 0.09370531555555554,
+            "augrc_m1": 0.09765824888888892,
+            "augrc_msp": 0.09417658666666666,
+            "augrc_mutual_information": 0.10106193777777778,
+            "brier": 0.3969795987311932,
+            "class_brier": {
+              "0": 0.2504912290051019,
+              "1": 0.08313532289193809,
+              "2": 0.8573122442965396
+            },
+            "confident_error_rate": 0.25783475783475784,
+            "m1_at_threshold": {
+              "coverage": 0.1384,
+              "selective_risk": 0.04046242774566474
+            },
+            "nll_exact": 0.637036030385789,
+            "worst_class_brier": 0.8573122442965396
+          }
+        }
+      },
+      "F2_noise_x4": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.36773333333333336,
+            "augrc_entropy": 0.3140689955555556,
+            "augrc_m1": 0.3162245155555816,
+            "augrc_msp": 0.31406899555555556,
+            "augrc_mutual_information": 0.3176115911111111,
+            "brier": 0.9881801699222111,
+            "class_brier": {
+              "0": 1.0580006003168423,
+              "1": 0.14807505168196658,
+              "2": 1.7584648577678246
+            },
+            "confident_error_rate": 0.34711092366090257,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 11.638358448914456,
+            "worst_class_brier": 1.7584648577678246
+          },
+          "M2": {
+            "accuracy": 0.3510666666666667,
+            "augrc_entropy": 0.3171593422222222,
+            "augrc_m1": 0.3245567377777864,
+            "augrc_msp": 0.3171593066666667,
+            "augrc_mutual_information": 0.31914220444444447,
+            "brier": 0.9937593791407353,
+            "class_brier": {
+              "0": 1.113045460017765,
+              "1": 0.1171953643254255,
+              "2": 1.7510373130790162
+            },
+            "confident_error_rate": 0.29648654201767,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 7.247093711681427,
+            "worst_class_brier": 1.7510373130790162
+          },
+          "M4": {
+            "accuracy": 0.36466666666666664,
+            "augrc_entropy": 0.31473185777777773,
+            "augrc_m1": 0.3177576444444578,
+            "augrc_msp": 0.31473194666666665,
+            "augrc_mutual_information": 0.3178541688888889,
+            "brier": 0.9818765706730093,
+            "class_brier": {
+              "0": 1.0498868941140973,
+              "1": 0.14588133548984183,
+              "2": 1.7498614824150882
+            },
+            "confident_error_rate": 0.3246589716684155,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.702930940356604,
+            "worst_class_brier": 1.7498614824150882
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.33586666666666665,
+            "augrc_entropy": 0.30262305777777776,
+            "augrc_m1": 0.30262382222222145,
+            "augrc_msp": 0.30263664,
+            "augrc_mutual_information": 0.3029529066666667,
+            "brier": 1.1909435362451823,
+            "class_brier": {
+              "0": 1.576002950566257,
+              "1": 0.009221802495764118,
+              "2": 1.9876058556735257
+            },
+            "confident_error_rate": 0.7273639831359164,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 10.089055025804633,
+            "worst_class_brier": 1.9876058556735257
+          },
+          "M2": {
+            "accuracy": 0.33586666666666665,
+            "augrc_entropy": 0.3039577955555556,
+            "augrc_m1": 0.30262382222222145,
+            "augrc_msp": 0.30397248,
+            "augrc_mutual_information": 0.30419477333333333,
+            "brier": 1.1931082252128653,
+            "class_brier": {
+              "0": 1.5837456484751007,
+              "1": 0.00838884316012069,
+              "2": 1.9871901840033748
+            },
+            "confident_error_rate": 0.7361975506926319,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 8.651306697980791,
+            "worst_class_brier": 1.9871901840033748
+          },
+          "M4": {
+            "accuracy": 0.33586666666666665,
+            "augrc_entropy": 0.3026907377777778,
+            "augrc_m1": 0.30262382222222145,
+            "augrc_msp": 0.3027046755555555,
+            "augrc_mutual_information": 0.3030634844444445,
+            "brier": 1.190665595325993,
+            "class_brier": {
+              "0": 1.5753373192726303,
+              "1": 0.009186767254310875,
+              "2": 1.9874726994510377
+            },
+            "confident_error_rate": 0.7273639831359164,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.749866465555789,
+            "worst_class_brier": 1.9874726994510377
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.3334666666666667,
+            "augrc_entropy": 0.2971593244444445,
+            "augrc_m1": 0.3040091288888885,
+            "augrc_msp": 0.29720245333333334,
+            "augrc_mutual_information": 0.2979976177777778,
+            "brier": 1.3029519601042545,
+            "class_brier": {
+              "0": 1.9180181733915895,
+              "1": 0.000263948078379864,
+              "2": 1.9905737588427939
+            },
+            "confident_error_rate": 0.9525905181036208,
+            "m1_at_threshold": {
+              "coverage": 0.0028,
+              "selective_risk": 0.5238095238095238
+            },
+            "nll_exact": 5.5033447657463475,
+            "worst_class_brier": 1.9905737588427939
+          },
+          "M2": {
+            "accuracy": 0.3334666666666667,
+            "augrc_entropy": 0.29683873777777775,
+            "augrc_m1": 0.3040091288888885,
+            "augrc_msp": 0.29686892444444446,
+            "augrc_mutual_information": 0.29859925333333326,
+            "brier": 1.280726935837931,
+            "class_brier": {
+              "0": 1.8817387300417694,
+              "1": 0.0006046955324892116,
+              "2": 1.9598373819395347
+            },
+            "confident_error_rate": 0.9451890378075616,
+            "m1_at_threshold": {
+              "coverage": 0.0028,
+              "selective_risk": 0.5238095238095238
+            },
+            "nll_exact": 3.3962811983000596,
+            "worst_class_brier": 1.9598373819395347
+          },
+          "M4": {
+            "accuracy": 0.3334666666666667,
+            "augrc_entropy": 0.29704469333333333,
+            "augrc_m1": 0.3040091288888885,
+            "augrc_msp": 0.2970640711111111,
+            "augrc_mutual_information": 0.2984826488888889,
+            "brier": 1.2843038379347038,
+            "class_brier": {
+              "0": 1.8868202385062043,
+              "1": 0.0005946447909509305,
+              "2": 1.9654966305069568
+            },
+            "confident_error_rate": 0.9431886377275456,
+            "m1_at_threshold": {
+              "coverage": 0.0028,
+              "selective_risk": 0.5238095238095238
+            },
+            "nll_exact": 3.657489664601969,
+            "worst_class_brier": 1.9654966305069568
+          }
+        }
+      },
+      "F2_noise_x8": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3470666666666667,
+            "augrc_entropy": 0.32517968,
+            "augrc_m1": 0.32651019555554667,
+            "augrc_msp": 0.32517968,
+            "augrc_mutual_information": 0.32605230222222226,
+            "brier": 0.8539781929764386,
+            "class_brier": {
+              "0": 0.5497424221766459,
+              "1": 0.4877288763641898,
+              "2": 1.5244632803884801
+            },
+            "confident_error_rate": 0.006534613028384725,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 11.718621123152195,
+            "worst_class_brier": 1.5244632803884801
+          },
+          "M2": {
+            "accuracy": 0.3412,
+            "augrc_entropy": 0.3276045688888889,
+            "augrc_m1": 0.3294439200000197,
+            "augrc_msp": 0.3276085866666667,
+            "augrc_mutual_information": 0.3277570844444444,
+            "brier": 0.8572828943085944,
+            "class_brier": {
+              "0": 0.6486964016370557,
+              "1": 0.3974965130621041,
+              "2": 1.5256557682266234
+            },
+            "confident_error_rate": 0.0040477636106051405,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 6.238758815258295,
+            "worst_class_brier": 1.5256557682266234
+          },
+          "M4": {
+            "accuracy": 0.3468,
+            "augrc_entropy": 0.3249332622222223,
+            "augrc_m1": 0.32664354666668816,
+            "augrc_msp": 0.3249332622222223,
+            "augrc_mutual_information": 0.3264424533333333,
+            "brier": 0.8529615423672764,
+            "class_brier": {
+              "0": 0.566131217548972,
+              "1": 0.4696638234095171,
+              "2": 1.5230895861433398
+            },
+            "confident_error_rate": 0.005103082261686058,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.775642377038416,
+            "worst_class_brier": 1.5230895861433398
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3190050844444445,
+            "augrc_m1": 0.33206860444442704,
+            "augrc_msp": 0.31900512888888893,
+            "augrc_mutual_information": 0.3197036266666667,
+            "brier": 1.206869384970761,
+            "class_brier": {
+              "0": 1.6683675032555154,
+              "1": 0.019137770363716118,
+              "2": 1.9331028812930504
+            },
+            "confident_error_rate": 0.6766000000000001,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 13.157832728474563,
+            "worst_class_brier": 1.9331028812930504
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.31911608888888887,
+            "augrc_m1": 0.33206860444442704,
+            "augrc_msp": 0.31911608888888887,
+            "augrc_mutual_information": 0.3195128177777778,
+            "brier": 1.209595916045382,
+            "class_brier": {
+              "0": 1.678532280615196,
+              "1": 0.016709265436374295,
+              "2": 1.9335462020845764
+            },
+            "confident_error_rate": 0.6928,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 10.777726751634125,
+            "worst_class_brier": 1.9335462020845764
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.31901921777777775,
+            "augrc_m1": 0.33206860444442704,
+            "augrc_msp": 0.31901928888888886,
+            "augrc_mutual_information": 0.31972862222222226,
+            "brier": 1.20668667022717,
+            "class_brier": {
+              "0": 1.6680190660044103,
+              "1": 0.019072857869096425,
+              "2": 1.9329680868080028
+            },
+            "confident_error_rate": 0.6766000000000001,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 12.745816860294829,
+            "worst_class_brier": 1.9329680868080028
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3217772622222222,
+            "augrc_m1": 0.32374656000000046,
+            "augrc_msp": 0.32181262222222223,
+            "augrc_mutual_information": 0.3221597688888889,
+            "brier": 1.3332250831054295,
+            "class_brier": {
+              "0": 1.999869701986421,
+              "1": 5.3190037799122e-08,
+              "2": 1.9998054941398296
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 7.363230787268481,
+            "worst_class_brier": 1.999869701986421
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3220425244444445,
+            "augrc_m1": 0.32374656000000046,
+            "augrc_msp": 0.3220505066666667,
+            "augrc_mutual_information": 0.3216992888888889,
+            "brier": 1.3240949153377486,
+            "class_brier": {
+              "0": 1.9865347250640233,
+              "1": 3.418184694181256e-05,
+              "2": 1.98571583910228
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 4.078864907289175,
+            "worst_class_brier": 1.9865347250640233
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3217507555555556,
+            "augrc_m1": 0.32374656000000046,
+            "augrc_msp": 0.32178026666666665,
+            "augrc_mutual_information": 0.32294149333333333,
+            "brier": 1.329481945094264,
+            "class_brier": {
+              "0": 1.9947062386338257,
+              "1": 7.944394487487924e-06,
+              "2": 1.9937316522544795
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 4.714335210384947,
+            "worst_class_brier": 1.9947062386338257
+          }
+        }
+      },
+      "F3_lens_large": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3988,
+            "augrc_entropy": 0.3088000711111111,
+            "augrc_m1": 0.2828705066666795,
+            "augrc_msp": 0.3079260622222166,
+            "augrc_mutual_information": 0.30824078222222223,
+            "brier": 1.1295948141811794,
+            "class_brier": {
+              "0": 1.131894110243524,
+              "1": 0.4782577588277467,
+              "2": 1.7786325734722668
+            },
+            "confident_error_rate": 0.8081614548680418,
+            "m1_at_threshold": {
+              "coverage": 0.0032,
+              "selective_risk": 0.125
+            },
+            "nll_exact": 38.23708085325182,
+            "worst_class_brier": 1.7786325734722668
+          },
+          "M2": {
+            "accuracy": 0.4016,
+            "augrc_entropy": 0.30136896,
+            "augrc_m1": 0.2822917688888898,
+            "augrc_msp": 0.30143804444444444,
+            "augrc_mutual_information": 0.2999086222222222,
+            "brier": 1.1122086665469044,
+            "class_brier": {
+              "0": 1.1317201302831688,
+              "1": 0.4382963054556345,
+              "2": 1.7666095639019106
+            },
+            "confident_error_rate": 0.7901069518716577,
+            "m1_at_threshold": {
+              "coverage": 0.0032,
+              "selective_risk": 0.125
+            },
+            "nll_exact": 8.218282584923944,
+            "worst_class_brier": 1.7666095639019106
+          },
+          "M4": {
+            "accuracy": 0.3989333333333333,
+            "augrc_entropy": 0.30881552,
+            "augrc_m1": 0.2828440355555462,
+            "augrc_msp": 0.30807477333333,
+            "augrc_mutual_information": 0.3079535822222222,
+            "brier": 1.1253596729720952,
+            "class_brier": {
+              "0": 1.1275707725325053,
+              "1": 0.474063819261159,
+              "2": 1.774444427122621
+            },
+            "confident_error_rate": 0.8014640638864242,
+            "m1_at_threshold": {
+              "coverage": 0.0032,
+              "selective_risk": 0.125
+            },
+            "nll_exact": 31.45645654259158,
+            "worst_class_brier": 1.774444427122621
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.4105333333333333,
+            "augrc_entropy": 0.28567720888888887,
+            "augrc_m1": 0.27764432000000305,
+            "augrc_msp": 0.28572903111111064,
+            "augrc_mutual_information": 0.2857354311111111,
+            "brier": 1.0494597975433038,
+            "class_brier": {
+              "0": 1.3432857332196475,
+              "1": 0.33885294196156973,
+              "2": 1.4662407174486942
+            },
+            "confident_error_rate": 0.6559601900022619,
+            "m1_at_threshold": {
+              "coverage": 0.01,
+              "selective_risk": 0.06666666666666667
+            },
+            "nll_exact": 11.711184482667708,
+            "worst_class_brier": 1.4662407174486942
+          },
+          "M2": {
+            "accuracy": 0.4109333333333333,
+            "augrc_entropy": 0.2831809777777778,
+            "augrc_m1": 0.27752464888889466,
+            "augrc_msp": 0.2834342222222222,
+            "augrc_mutual_information": 0.2831010666666667,
+            "brier": 1.0468297860205744,
+            "class_brier": {
+              "0": 1.3415898744805783,
+              "1": 0.33513108004642095,
+              "2": 1.4637684035347236
+            },
+            "confident_error_rate": 0.6525577184246266,
+            "m1_at_threshold": {
+              "coverage": 0.01,
+              "selective_risk": 0.06666666666666667
+            },
+            "nll_exact": 7.907488413631164,
+            "worst_class_brier": 1.4637684035347236
+          },
+          "M4": {
+            "accuracy": 0.4104,
+            "augrc_entropy": 0.2856468088888889,
+            "augrc_m1": 0.27771491555555883,
+            "augrc_msp": 0.2857554400000003,
+            "augrc_mutual_information": 0.28568732444444445,
+            "brier": 1.0483237927901647,
+            "class_brier": {
+              "0": 1.3419808922417098,
+              "1": 0.3383126017147671,
+              "2": 1.4646778844140178
+            },
+            "confident_error_rate": 0.6537765716870194,
+            "m1_at_threshold": {
+              "coverage": 0.01,
+              "selective_risk": 0.06666666666666667
+            },
+            "nll_exact": 11.362706242437788,
+            "worst_class_brier": 1.4646778844140178
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.36546666666666666,
+            "augrc_entropy": 0.27149587555555554,
+            "augrc_m1": 0.27829950222222205,
+            "augrc_msp": 0.2717725333333334,
+            "augrc_mutual_information": 0.27153562666666664,
+            "brier": 1.1289847697661073,
+            "class_brier": {
+              "0": 1.674824999938556,
+              "1": 0.06260262860962983,
+              "2": 1.6495266807501356
+            },
+            "confident_error_rate": 0.6606429922252575,
+            "m1_at_threshold": {
+              "coverage": 0.16426666666666667,
+              "selective_risk": 0.3068181818181818
+            },
+            "nll_exact": 5.043312544737048,
+            "worst_class_brier": 1.674824999938556
+          },
+          "M2": {
+            "accuracy": 0.36506666666666665,
+            "augrc_entropy": 0.2716045511111111,
+            "augrc_m1": 0.27824564444444416,
+            "augrc_msp": 0.27209692444444444,
+            "augrc_mutual_information": 0.2713710577777778,
+            "brier": 1.1038069209602948,
+            "class_brier": {
+              "0": 1.6405113964591924,
+              "1": 0.06212302441954682,
+              "2": 1.6087863420021455
+            },
+            "confident_error_rate": 0.6220075598488031,
+            "m1_at_threshold": {
+              "coverage": 0.16426666666666667,
+              "selective_risk": 0.3068181818181818
+            },
+            "nll_exact": 3.131521642991585,
+            "worst_class_brier": 1.6405113964591924
+          },
+          "M4": {
+            "accuracy": 0.3656,
+            "augrc_entropy": 0.27107059555555557,
+            "augrc_m1": 0.2782155377777775,
+            "augrc_msp": 0.2715273777777778,
+            "augrc_mutual_information": 0.27119743999999996,
+            "brier": 1.1070921488960648,
+            "class_brier": {
+              "0": 1.6453150581996794,
+              "1": 0.06257433797027348,
+              "2": 1.6133870505182413
+            },
+            "confident_error_rate": 0.6235813366960908,
+            "m1_at_threshold": {
+              "coverage": 0.16426666666666667,
+              "selective_risk": 0.3068181818181818
+            },
+            "nll_exact": 3.4168248626844315,
+            "worst_class_brier": 1.6453150581996794
+          }
+        }
+      },
+      "F3_lens_medium": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.42106666666666664,
+            "augrc_entropy": 0.30315335111111114,
+            "augrc_m1": 0.26819093333334776,
+            "augrc_msp": 0.3005926933333385,
+            "augrc_mutual_information": 0.3027640177777778,
+            "brier": 1.113214010273822,
+            "class_brier": {
+              "0": 0.9657929574894534,
+              "1": 0.5775041554219706,
+              "2": 1.796344917910041
+            },
+            "confident_error_rate": 0.8843850760018426,
+            "m1_at_threshold": {
+              "coverage": 0.02493333333333333,
+              "selective_risk": 0.27807486631016043
+            },
+            "nll_exact": 41.247500709434306,
+            "worst_class_brier": 1.796344917910041
+          },
+          "M2": {
+            "accuracy": 0.4236,
+            "augrc_entropy": 0.2880472711111111,
+            "augrc_m1": 0.26756848888887014,
+            "augrc_msp": 0.28806334222222224,
+            "augrc_mutual_information": 0.2871446222222222,
+            "brier": 1.0974146971402627,
+            "class_brier": {
+              "0": 0.9640023147487161,
+              "1": 0.5368808125155853,
+              "2": 1.7913609641564867
+            },
+            "confident_error_rate": 0.8697663659495719,
+            "m1_at_threshold": {
+              "coverage": 0.02493333333333333,
+              "selective_risk": 0.27807486631016043
+            },
+            "nll_exact": 8.134792479022,
+            "worst_class_brier": 1.7913609641564867
+          },
+          "M4": {
+            "accuracy": 0.42106666666666664,
+            "augrc_entropy": 0.3031708977777778,
+            "augrc_m1": 0.26817907555557047,
+            "augrc_msp": 0.3015781244444417,
+            "augrc_mutual_information": 0.3025833777777778,
+            "brier": 1.109794769740284,
+            "class_brier": {
+              "0": 0.9620291494096324,
+              "1": 0.5741908505230982,
+              "2": 1.793164309288121
+            },
+            "confident_error_rate": 0.8758636573007831,
+            "m1_at_threshold": {
+              "coverage": 0.02493333333333333,
+              "selective_risk": 0.27807486631016043
+            },
+            "nll_exact": 33.84167061346697,
+            "worst_class_brier": 1.793164309288121
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.41546666666666665,
+            "augrc_entropy": 0.29697649777777774,
+            "augrc_m1": 0.27351615999999546,
+            "augrc_msp": 0.2961385511111079,
+            "augrc_mutual_information": 0.29781452444444445,
+            "brier": 1.0809455479558054,
+            "class_brier": {
+              "0": 1.1830605578862095,
+              "1": 0.3905427353432893,
+              "2": 1.6692333506379178
+            },
+            "confident_error_rate": 0.7559306569343066,
+            "m1_at_threshold": {
+              "coverage": 0.0356,
+              "selective_risk": 0.2209737827715356
+            },
+            "nll_exact": 16.34866788584962,
+            "worst_class_brier": 1.6692333506379178
+          },
+          "M2": {
+            "accuracy": 0.41586666666666666,
+            "augrc_entropy": 0.2892387377777777,
+            "augrc_m1": 0.27345992000000374,
+            "augrc_msp": 0.28943827555555557,
+            "augrc_mutual_information": 0.2898820622222222,
+            "brier": 1.078786202635526,
+            "class_brier": {
+              "0": 1.1818632104802005,
+              "1": 0.38705683323776596,
+              "2": 1.6674385641886107
+            },
+            "confident_error_rate": 0.751198356539603,
+            "m1_at_threshold": {
+              "coverage": 0.0356,
+              "selective_risk": 0.2209737827715356
+            },
+            "nll_exact": 9.599594916756324,
+            "worst_class_brier": 1.6674385641886107
+          },
+          "M4": {
+            "accuracy": 0.41533333333333333,
+            "augrc_entropy": 0.2969409066666667,
+            "augrc_m1": 0.27361173333332883,
+            "augrc_msp": 0.29618298666666765,
+            "augrc_mutual_information": 0.2977430044444444,
+            "brier": 1.080007389818158,
+            "class_brier": {
+              "0": 1.1819193766805,
+              "1": 0.39010631470890667,
+              "2": 1.667996478065067
+            },
+            "confident_error_rate": 0.7530216647662485,
+            "m1_at_threshold": {
+              "coverage": 0.0356,
+              "selective_risk": 0.2209737827715356
+            },
+            "nll_exact": 15.835029515031064,
+            "worst_class_brier": 1.667996478065067
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.40066666666666667,
+            "augrc_entropy": 0.24791338666666665,
+            "augrc_m1": 0.25332416888888865,
+            "augrc_msp": 0.24853276444444444,
+            "augrc_mutual_information": 0.24678876444444445,
+            "brier": 1.0137765252249111,
+            "class_brier": {
+              "0": 1.4634088883610514,
+              "1": 0.13255118067679872,
+              "2": 1.445369506636883
+            },
+            "confident_error_rate": 0.5276974416017797,
+            "m1_at_threshold": {
+              "coverage": 0.19333333333333333,
+              "selective_risk": 0.23379310344827586
+            },
+            "nll_exact": 4.33316900736635,
+            "worst_class_brier": 1.4634088883610514
+          },
+          "M2": {
+            "accuracy": 0.4,
+            "augrc_entropy": 0.24775751111111113,
+            "augrc_m1": 0.2537334666666664,
+            "augrc_msp": 0.24875895111111113,
+            "augrc_mutual_information": 0.24628321777777779,
+            "brier": 0.9904429627520973,
+            "class_brier": {
+              "0": 1.432298206727466,
+              "1": 0.1284170352599889,
+              "2": 1.410613646268837
+            },
+            "confident_error_rate": 0.4886666666666667,
+            "m1_at_threshold": {
+              "coverage": 0.19333333333333333,
+              "selective_risk": 0.23379310344827586
+            },
+            "nll_exact": 2.790790074324841,
+            "worst_class_brier": 1.432298206727466
+          },
+          "M4": {
+            "accuracy": 0.39973333333333333,
+            "augrc_entropy": 0.24757144888888888,
+            "augrc_m1": 0.2537255644444442,
+            "augrc_msp": 0.24845722666666667,
+            "augrc_mutual_information": 0.24630924444444444,
+            "brier": 0.9922979229504626,
+            "class_brier": {
+              "0": 1.434324206803326,
+              "1": 0.1291617387115436,
+              "2": 1.4134078233365182
+            },
+            "confident_error_rate": 0.4873389604620169,
+            "m1_at_threshold": {
+              "coverage": 0.19333333333333333,
+              "selective_risk": 0.23379310344827586
+            },
+            "nll_exact": 2.9830026824303078,
+            "worst_class_brier": 1.434324206803326
+          }
+        }
+      },
+      "F3_lens_small": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.454,
+            "augrc_entropy": 0.27458842666666666,
+            "augrc_m1": 0.2540506666666715,
+            "augrc_msp": 0.2697503199999927,
+            "augrc_mutual_information": 0.2742684266666667,
+            "brier": 1.046149063595897,
+            "class_brier": {
+              "0": 0.9083120665262366,
+              "1": 0.4914967672643018,
+              "2": 1.7386383569971526
+            },
+            "confident_error_rate": 0.872039072039072,
+            "m1_at_threshold": {
+              "coverage": 0.08826666666666666,
+              "selective_risk": 0.32628398791540786
+            },
+            "nll_exact": 29.351802508547138,
+            "worst_class_brier": 1.7386383569971526
+          },
+          "M2": {
+            "accuracy": 0.456,
+            "augrc_entropy": 0.25851105777777783,
+            "augrc_m1": 0.25357727111110584,
+            "augrc_msp": 0.25857884444444446,
+            "augrc_mutual_information": 0.2588812622222222,
+            "brier": 1.0337972472907742,
+            "class_brier": {
+              "0": 0.9053611603522568,
+              "1": 0.4631173140072354,
+              "2": 1.7329132675128298
+            },
+            "confident_error_rate": 0.8556372549019606,
+            "m1_at_threshold": {
+              "coverage": 0.08826666666666666,
+              "selective_risk": 0.32628398791540786
+            },
+            "nll_exact": 7.163658872630876,
+            "worst_class_brier": 1.7329132675128298
+          },
+          "M4": {
+            "accuracy": 0.45386666666666664,
+            "augrc_entropy": 0.27457804444444445,
+            "augrc_m1": 0.2541820088888937,
+            "augrc_msp": 0.2737254400000023,
+            "augrc_mutual_information": 0.27459276444444447,
+            "brier": 1.0412472681655975,
+            "class_brier": {
+              "0": 0.9020512471950244,
+              "1": 0.4886534390178747,
+              "2": 1.7330371182838935
+            },
+            "confident_error_rate": 0.8540039062499999,
+            "m1_at_threshold": {
+              "coverage": 0.08826666666666666,
+              "selective_risk": 0.32628398791540786
+            },
+            "nll_exact": 24.06802445032747,
+            "worst_class_brier": 1.7330371182838935
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.4494666666666667,
+            "augrc_entropy": 0.27258067555555554,
+            "augrc_m1": 0.25955663111111316,
+            "augrc_msp": 0.2720893422222226,
+            "augrc_mutual_information": 0.27361989333333336,
+            "brier": 1.0209138621943972,
+            "class_brier": {
+              "0": 0.9279532017383925,
+              "1": 0.49388917534829163,
+              "2": 1.6408992094965074
+            },
+            "confident_error_rate": 0.7687091305400824,
+            "m1_at_threshold": {
+              "coverage": 0.09906666666666666,
+              "selective_risk": 0.3041722745625841
+            },
+            "nll_exact": 14.54645322862668,
+            "worst_class_brier": 1.6408992094965074
+          },
+          "M2": {
+            "accuracy": 0.45013333333333333,
+            "augrc_entropy": 0.26347354666666667,
+            "augrc_m1": 0.25934475555555686,
+            "augrc_msp": 0.2636659733333333,
+            "augrc_mutual_information": 0.2663732088888889,
+            "brier": 1.018526875227748,
+            "class_brier": {
+              "0": 0.9268045069837179,
+              "1": 0.49017023470695065,
+              "2": 1.6386058839925757
+            },
+            "confident_error_rate": 0.76454898157129,
+            "m1_at_threshold": {
+              "coverage": 0.09906666666666666,
+              "selective_risk": 0.3041722745625841
+            },
+            "nll_exact": 9.059577039487559,
+            "worst_class_brier": 1.6386058839925757
+          },
+          "M4": {
+            "accuracy": 0.4494666666666667,
+            "augrc_entropy": 0.2725560533333333,
+            "augrc_m1": 0.25955663111111316,
+            "augrc_msp": 0.2721916977777775,
+            "augrc_mutual_information": 0.2738002133333333,
+            "brier": 1.01974151725171,
+            "class_brier": {
+              "0": 0.926718820592996,
+              "1": 0.49334283574831816,
+              "2": 1.6391628954138155
+            },
+            "confident_error_rate": 0.7648341002664083,
+            "m1_at_threshold": {
+              "coverage": 0.09906666666666666,
+              "selective_risk": 0.3041722745625841
+            },
+            "nll_exact": 14.077752107418087,
+            "worst_class_brier": 1.6391628954138155
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.4468,
+            "augrc_entropy": 0.23501495111111115,
+            "augrc_m1": 0.24022343111111105,
+            "augrc_msp": 0.23517288888888888,
+            "augrc_mutual_information": 0.23497290666666668,
+            "brier": 0.9669707628128799,
+            "class_brier": {
+              "0": 1.2038623459626794,
+              "1": 0.2520168521351406,
+              "2": 1.44503309034082
+            },
+            "confident_error_rate": 0.6056881176187033,
+            "m1_at_threshold": {
+              "coverage": 0.3041333333333333,
+              "selective_risk": 0.34765453748355984
+            },
+            "nll_exact": 4.545804713021143,
+            "worst_class_brier": 1.44503309034082
+          },
+          "M2": {
+            "accuracy": 0.44626666666666664,
+            "augrc_entropy": 0.23468140444444446,
+            "augrc_m1": 0.2402965777777777,
+            "augrc_msp": 0.2351956088888889,
+            "augrc_mutual_information": 0.2340844088888889,
+            "brier": 0.9487866722436216,
+            "class_brier": {
+              "0": 1.1825778236817197,
+              "1": 0.24551836857476086,
+              "2": 1.4182638244743841
+            },
+            "confident_error_rate": 0.5723573320491212,
+            "m1_at_threshold": {
+              "coverage": 0.3041333333333333,
+              "selective_risk": 0.34765453748355984
+            },
+            "nll_exact": 2.889169128394858,
+            "worst_class_brier": 1.4182638244743841
+          },
+          "M4": {
+            "accuracy": 0.4461333333333333,
+            "augrc_entropy": 0.2345218488888889,
+            "augrc_m1": 0.2403350577777777,
+            "augrc_msp": 0.23491978666666666,
+            "augrc_mutual_information": 0.23457937777777776,
+            "brier": 0.950013008205464,
+            "class_brier": {
+              "0": 1.1827127415340575,
+              "1": 0.2468006683658471,
+              "2": 1.4205256147164873
+            },
+            "confident_error_rate": 0.5707751564756861,
+            "m1_at_threshold": {
+              "coverage": 0.3041333333333333,
+              "selective_risk": 0.34765453748355984
+            },
+            "nll_exact": 3.0778832035640864,
+            "worst_class_brier": 1.4205256147164873
+          }
+        }
+      },
+      "F4_cosmos": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.39226666666666665,
+            "augrc_entropy": 0.29446705777777776,
+            "augrc_m1": 0.2765286933333348,
+            "augrc_msp": 0.2944546755555556,
+            "augrc_mutual_information": 0.29279475555555556,
+            "brier": 1.1557321780145764,
+            "class_brier": {
+              "0": 1.6734086589604402,
+              "1": 0.015100332862489421,
+              "2": 1.7786875422207995
+            },
+            "confident_error_rate": 0.8859148749451513,
+            "m1_at_threshold": {
+              "coverage": 0.0148,
+              "selective_risk": 0.3153153153153153
+            },
+            "nll_exact": 9.016753528457407,
+            "worst_class_brier": 1.7786875422207995
+          },
+          "M2": {
+            "accuracy": 0.39186666666666664,
+            "augrc_entropy": 0.2885851022222222,
+            "augrc_m1": 0.27677878222222585,
+            "augrc_msp": 0.28856284444444447,
+            "augrc_mutual_information": 0.2863511644444445,
+            "brier": 1.1513746788491315,
+            "class_brier": {
+              "0": 1.6650893140390806,
+              "1": 0.01468823934408657,
+              "2": 1.7743464831642275
+            },
+            "confident_error_rate": 0.8776584082438061,
+            "m1_at_threshold": {
+              "coverage": 0.0148,
+              "selective_risk": 0.3153153153153153
+            },
+            "nll_exact": 5.851682719121068,
+            "worst_class_brier": 1.7743464831642275
+          },
+          "M4": {
+            "accuracy": 0.3924,
+            "augrc_entropy": 0.2948451377777778,
+            "augrc_m1": 0.2764637511111127,
+            "augrc_msp": 0.29482368,
+            "augrc_mutual_information": 0.29261023999999997,
+            "brier": 1.1494843877929024,
+            "class_brier": {
+              "0": 1.6628551652991388,
+              "1": 0.015068886758322844,
+              "2": 1.7705291113212465
+            },
+            "confident_error_rate": 0.8742593811718236,
+            "m1_at_threshold": {
+              "coverage": 0.0148,
+              "selective_risk": 0.3153153153153153
+            },
+            "nll_exact": 7.514570917649589,
+            "worst_class_brier": 1.7705291113212465
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.3801333333333333,
+            "augrc_entropy": 0.2997157688888889,
+            "augrc_m1": 0.27494115555555376,
+            "augrc_msp": 0.2997169333333333,
+            "augrc_mutual_information": 0.2981806933333333,
+            "brier": 1.1851314796285322,
+            "class_brier": {
+              "0": 1.716957421105602,
+              "1": 0.015764223809011275,
+              "2": 1.8226727939709828
+            },
+            "confident_error_rate": 0.898902989890299,
+            "m1_at_threshold": {
+              "coverage": 0.0864,
+              "selective_risk": 0.5138888888888888
+            },
+            "nll_exact": 9.567138363149317,
+            "worst_class_brier": 1.8226727939709828
+          },
+          "M2": {
+            "accuracy": 0.38,
+            "augrc_entropy": 0.29531770666666673,
+            "augrc_m1": 0.274993777777776,
+            "augrc_msp": 0.29529834666666666,
+            "augrc_mutual_information": 0.2936772266666667,
+            "brier": 1.1844573751939411,
+            "class_brier": {
+              "0": 1.7156328788631232,
+              "1": 0.015769139178856577,
+              "2": 1.8219701075398431
+            },
+            "confident_error_rate": 0.8976344086021505,
+            "m1_at_threshold": {
+              "coverage": 0.0864,
+              "selective_risk": 0.5138888888888888
+            },
+            "nll_exact": 7.897458870262544,
+            "worst_class_brier": 1.8219701075398431
+          },
+          "M4": {
+            "accuracy": 0.38,
+            "augrc_entropy": 0.29966913777777776,
+            "augrc_m1": 0.274993777777776,
+            "augrc_msp": 0.2996620622222222,
+            "augrc_mutual_information": 0.29820517333333335,
+            "brier": 1.1845417504012479,
+            "class_brier": {
+              "0": 1.7158975518864743,
+              "1": 0.015790773220451363,
+              "2": 1.821936926096818
+            },
+            "confident_error_rate": 0.8980645161290322,
+            "m1_at_threshold": {
+              "coverage": 0.0864,
+              "selective_risk": 0.5138888888888888
+            },
+            "nll_exact": 9.22238157126036,
+            "worst_class_brier": 1.821936926096818
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.4236,
+            "augrc_entropy": 0.28272362666666667,
+            "augrc_m1": 0.27338383999999993,
+            "augrc_msp": 0.2829,
+            "augrc_mutual_information": 0.28199880888888895,
+            "brier": 1.0837462559942574,
+            "class_brier": {
+              "0": 1.5687595491382202,
+              "1": 0.034960736784887016,
+              "2": 1.647518482059665
+            },
+            "confident_error_rate": 0.849178811010872,
+            "m1_at_threshold": {
+              "coverage": 0.4769333333333333,
+              "selective_risk": 0.5303326810176126
+            },
+            "nll_exact": 5.435961530463029,
+            "worst_class_brier": 1.647518482059665
+          },
+          "M2": {
+            "accuracy": 0.42186666666666667,
+            "augrc_entropy": 0.2803223466666667,
+            "augrc_m1": 0.27353759999999994,
+            "augrc_msp": 0.2805914844444445,
+            "augrc_mutual_information": 0.28255619555555556,
+            "brier": 1.069220423278864,
+            "class_brier": {
+              "0": 1.5478920606101332,
+              "1": 0.03409020059432134,
+              "2": 1.6256790086321375
+            },
+            "confident_error_rate": 0.8233394833948339,
+            "m1_at_threshold": {
+              "coverage": 0.4769333333333333,
+              "selective_risk": 0.5303326810176126
+            },
+            "nll_exact": 3.145752887069529,
+            "worst_class_brier": 1.6256790086321375
+          },
+          "M4": {
+            "accuracy": 0.42293333333333333,
+            "augrc_entropy": 0.2824095466666667,
+            "augrc_m1": 0.2734687911111111,
+            "augrc_msp": 0.28272119111111116,
+            "augrc_mutual_information": 0.2820425777777778,
+            "brier": 1.0702857677290356,
+            "class_brier": {
+              "0": 1.5497439976941167,
+              "1": 0.033928012618881155,
+              "2": 1.627185292874109
+            },
+            "confident_error_rate": 0.8225508317929761,
+            "m1_at_threshold": {
+              "coverage": 0.4769333333333333,
+              "selective_risk": 0.5303326810176126
+            },
+            "nll_exact": 3.5485870114182525,
+            "worst_class_brier": 1.627185292874109
+          }
+        }
+      },
+      "F4_cosmos_twin": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3488,
+            "augrc_entropy": 0.31634632888888886,
+            "augrc_m1": 0.31377590222222,
+            "augrc_msp": 0.3163484177777778,
+            "augrc_mutual_information": 0.31570108444444445,
+            "brier": 1.267259525718605,
+            "class_brier": {
+              "0": 1.8925162013873753,
+              "1": 0.0021518927685483624,
+              "2": 1.9071104829998908
+            },
+            "confident_error_rate": 0.9746109746109747,
+            "m1_at_threshold": {
+              "coverage": 0.0076,
+              "selective_risk": 0.2807017543859649
+            },
+            "nll_exact": 10.293179698866904,
+            "worst_class_brier": 1.9071104829998908
+          },
+          "M2": {
+            "accuracy": 0.3486666666666667,
+            "augrc_entropy": 0.3140813688888889,
+            "augrc_m1": 0.31387069333333095,
+            "augrc_msp": 0.31411020444444443,
+            "augrc_mutual_information": 0.31199173333333335,
+            "brier": 1.259612740683444,
+            "class_brier": {
+              "0": 1.8771711770393598,
+              "1": 0.00262362763978668,
+              "2": 1.8990434173711859
+            },
+            "confident_error_rate": 0.9733879222108496,
+            "m1_at_threshold": {
+              "coverage": 0.0076,
+              "selective_risk": 0.2807017543859649
+            },
+            "nll_exact": 6.5046967963460585,
+            "worst_class_brier": 1.8990434173711859
+          },
+          "M4": {
+            "accuracy": 0.3486666666666667,
+            "augrc_entropy": 0.31643664,
+            "augrc_m1": 0.31387069333333095,
+            "augrc_msp": 0.31644228444444444,
+            "augrc_mutual_information": 0.31558090666666666,
+            "brier": 1.2600251025371947,
+            "class_brier": {
+              "0": 1.8789285836785297,
+              "1": 0.0025514507605961913,
+              "2": 1.898595273172459
+            },
+            "confident_error_rate": 0.9723643807574206,
+            "m1_at_threshold": {
+              "coverage": 0.0076,
+              "selective_risk": 0.2807017543859649
+            },
+            "nll_exact": 8.60321412861067,
+            "worst_class_brier": 1.898595273172459
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.3476,
+            "augrc_entropy": 0.30674224,
+            "augrc_m1": 0.295821253333332,
+            "augrc_msp": 0.30671340444444445,
+            "augrc_mutual_information": 0.3060600177777778,
+            "brier": 1.268975995040802,
+            "class_brier": {
+              "0": 1.8862860188882375,
+              "1": 0.0035037546521757604,
+              "2": 1.9171382115819924
+            },
+            "confident_error_rate": 0.9386879215205397,
+            "m1_at_threshold": {
+              "coverage": 0.0484,
+              "selective_risk": 0.46831955922865015
+            },
+            "nll_exact": 8.694390781979678,
+            "worst_class_brier": 1.9171382115819924
+          },
+          "M2": {
+            "accuracy": 0.3473333333333333,
+            "augrc_entropy": 0.3051118399999999,
+            "augrc_m1": 0.2959595822222192,
+            "augrc_msp": 0.30505893333333334,
+            "augrc_mutual_information": 0.30456604444444446,
+            "brier": 1.268433299209014,
+            "class_brier": {
+              "0": 1.8853638822489822,
+              "1": 0.00351909852140149,
+              "2": 1.9164169168566578
+            },
+            "confident_error_rate": 0.9376915219611849,
+            "m1_at_threshold": {
+              "coverage": 0.0484,
+              "selective_risk": 0.47107438016528924
+            },
+            "nll_exact": 7.787936149668628,
+            "worst_class_brier": 1.9164169168566578
+          },
+          "M4": {
+            "accuracy": 0.3476,
+            "augrc_entropy": 0.3067976355555555,
+            "augrc_m1": 0.2958304444444431,
+            "augrc_msp": 0.3067668266666667,
+            "augrc_mutual_information": 0.30614149333333335,
+            "brier": 1.2684692763285639,
+            "class_brier": {
+              "0": 1.885482558806656,
+              "1": 0.0035260674403203916,
+              "2": 1.9163992027387153
+            },
+            "confident_error_rate": 0.9382791743306764,
+            "m1_at_threshold": {
+              "coverage": 0.0484,
+              "selective_risk": 0.47107438016528924
+            },
+            "nll_exact": 8.432432255474232,
+            "worst_class_brier": 1.9163992027387153
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.356,
+            "augrc_entropy": 0.3030362488888889,
+            "augrc_m1": 0.29879536888888875,
+            "augrc_msp": 0.30306099555555555,
+            "augrc_mutual_information": 0.3031182222222222,
+            "brier": 1.2601971640689285,
+            "class_brier": {
+              "0": 1.881113022027108,
+              "1": 0.006030917518687612,
+              "2": 1.893447552660989
+            },
+            "confident_error_rate": 0.9478260869565218,
+            "m1_at_threshold": {
+              "coverage": 0.2356,
+              "selective_risk": 0.48500282965478214
+            },
+            "nll_exact": 6.496533235505794,
+            "worst_class_brier": 1.893447552660989
+          },
+          "M2": {
+            "accuracy": 0.3556,
+            "augrc_entropy": 0.3041648711111111,
+            "augrc_m1": 0.29883588444444437,
+            "augrc_msp": 0.30408755555555556,
+            "augrc_mutual_information": 0.3033053333333333,
+            "brier": 1.2441991280468572,
+            "class_brier": {
+              "0": 1.8537673781935853,
+              "1": 0.006214201002546409,
+              "2": 1.8726158049444401
+            },
+            "confident_error_rate": 0.9385474860335196,
+            "m1_at_threshold": {
+              "coverage": 0.2356,
+              "selective_risk": 0.48500282965478214
+            },
+            "nll_exact": 3.7096185478585633,
+            "worst_class_brier": 1.8726158049444401
+          },
+          "M4": {
+            "accuracy": 0.35586666666666666,
+            "augrc_entropy": 0.30342832,
+            "augrc_m1": 0.29879682666666657,
+            "augrc_msp": 0.3034067555555555,
+            "augrc_mutual_information": 0.30351008,
+            "brier": 1.2497030967099596,
+            "class_brier": {
+              "0": 1.8635334108213355,
+              "1": 0.006117108531818949,
+              "2": 1.8794587707767247
+            },
+            "confident_error_rate": 0.9403850134547713,
+            "m1_at_threshold": {
+              "coverage": 0.2356,
+              "selective_risk": 0.48500282965478214
+            },
+            "nll_exact": 4.2335909610735145,
+            "worst_class_brier": 1.8794587707767247
+          }
+        }
+      },
+      "F5_pyhalo_0.025": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.27763480888888886,
+            "augrc_m1": 0.058061333333333354,
+            "augrc_msp": 0.27763480888888886,
+            "augrc_mutual_information": 0.2775381866666667,
+            "brier": 0.6747199238498404,
+            "class_brier": {
+              "0": 0.00201184872771358,
+              "1": 1.9999995705257436,
+              "2": 0.022148352296064128
+            },
+            "confident_error_rate": 0.9877904686884599,
+            "m1_at_threshold": {
+              "coverage": 0.6166666666666667,
+              "selective_risk": 0.0017297297297297297
+            },
+            "nll_exact": 9.886732576219604,
+            "worst_class_brier": 1.9999995705257436
+          },
+          "M2": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.2122970488888889,
+            "augrc_m1": 0.058061333333333354,
+            "augrc_msp": 0.21229719111111112,
+            "augrc_mutual_information": 0.14373932444444446,
+            "brier": 0.6738623126906,
+            "class_brier": {
+              "0": 0.002158560112506226,
+              "1": 1.9969400690018906,
+              "2": 0.022488308957403075
+            },
+            "confident_error_rate": 0.9873966128397006,
+            "m1_at_threshold": {
+              "coverage": 0.6166666666666667,
+              "selective_risk": 0.0017297297297297297
+            },
+            "nll_exact": 2.415884639609882,
+            "worst_class_brier": 1.9969400690018906
+          },
+          "M4": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.27763649777777777,
+            "augrc_m1": 0.058061333333333354,
+            "augrc_msp": 0.27763667555555555,
+            "augrc_mutual_information": 0.27749022222222225,
+            "brier": 0.6749752198267631,
+            "class_brier": {
+              "0": 0.002318731977343381,
+              "1": 1.9999971454036143,
+              "2": 0.02260978209933167
+            },
+            "confident_error_rate": 0.9870027569909413,
+            "m1_at_threshold": {
+              "coverage": 0.6166666666666667,
+              "selective_risk": 0.0017297297297297297
+            },
+            "nll_exact": 8.099040199103275,
+            "worst_class_brier": 1.9999971454036143
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.2779727466666666,
+            "augrc_m1": 0.06073617777777777,
+            "augrc_msp": 0.27797311999999996,
+            "augrc_mutual_information": 0.2780606222222222,
+            "brier": 0.6856658665607327,
+            "class_brier": {
+              "0": 0.0015800625224626455,
+              "1": 1.999999823859326,
+              "2": 0.05541771330040924
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 8.480914782582593,
+            "worst_class_brier": 1.999999823859326
+          },
+          "M2": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.27797393777777774,
+            "augrc_m1": 0.06073617777777777,
+            "augrc_msp": 0.27797411555555557,
+            "augrc_mutual_information": 0.2780664711111111,
+            "brier": 0.6858289060083279,
+            "class_brier": {
+              "0": 0.0016206465118413732,
+              "1": 1.9999994942782826,
+              "2": 0.05586657723485962
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 6.271872225582557,
+            "worst_class_brier": 1.9999994942782826
+          },
+          "M4": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.27797491555555554,
+            "augrc_m1": 0.06073617777777777,
+            "augrc_msp": 0.2779751466666667,
+            "augrc_mutual_information": 0.2780777422222222,
+            "brier": 0.6858458185611659,
+            "class_brier": {
+              "0": 0.0016324909900443509,
+              "1": 1.9999997460600463,
+              "2": 0.05590521863340725
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 8.222577608076987,
+            "worst_class_brier": 1.9999997460600463
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.6582666666666667,
+            "augrc_entropy": 0.2744682133333333,
+            "augrc_m1": 0.17596365333333336,
+            "augrc_msp": 0.2744668088888889,
+            "augrc_mutual_information": 0.27132124444444444,
+            "brier": 0.6798692629274693,
+            "class_brier": {
+              "0": 0.0013260507595680932,
+              "1": 1.9999586236214462,
+              "2": 0.03832311440139381
+            },
+            "confident_error_rate": 0.9785407725321887,
+            "m1_at_threshold": {
+              "coverage": 0.8842666666666666,
+              "selective_risk": 0.3623341375150784
+            },
+            "nll_exact": 4.228224843423556,
+            "worst_class_brier": 1.9999586236214462
+          },
+          "M2": {
+            "accuracy": 0.6584,
+            "augrc_entropy": 0.27456716444444446,
+            "augrc_m1": 0.17595550222222223,
+            "augrc_msp": 0.2745680711111111,
+            "augrc_mutual_information": 0.26740273777777773,
+            "brier": 0.6798805624181081,
+            "class_brier": {
+              "0": 0.0018946184209310871,
+              "1": 1.997795300430368,
+              "2": 0.0399517684030254
+            },
+            "confident_error_rate": 0.9769711163153786,
+            "m1_at_threshold": {
+              "coverage": 0.8842666666666666,
+              "selective_risk": 0.3623341375150784
+            },
+            "nll_exact": 2.598187511544465,
+            "worst_class_brier": 1.997795300430368
+          },
+          "M4": {
+            "accuracy": 0.6584,
+            "augrc_entropy": 0.2748110933333333,
+            "augrc_m1": 0.17595550222222223,
+            "augrc_msp": 0.2748150933333333,
+            "augrc_mutual_information": 0.26884844444444445,
+            "brier": 0.680296429016711,
+            "class_brier": {
+              "0": 0.0019458506548936647,
+              "1": 1.9983063662705929,
+              "2": 0.04063707012464599
+            },
+            "confident_error_rate": 0.9761904761904762,
+            "m1_at_threshold": {
+              "coverage": 0.8842666666666666,
+              "selective_risk": 0.3623341375150784
+            },
+            "nll_exact": 2.7127335519789204,
+            "worst_class_brier": 1.9983063662705929
+          }
+        }
+      },
+      "F5_pyhalo_0.05": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.27787872,
+            "augrc_m1": 0.057470097777777805,
+            "augrc_msp": 0.27787872,
+            "augrc_mutual_information": 0.27789295999999997,
+            "brier": 0.6747200668652714,
+            "class_brier": {
+              "0": 0.00201184872771358,
+              "1": 1.999999999572037,
+              "2": 0.022148352296064128
+            },
+            "confident_error_rate": 0.9877904686884599,
+            "m1_at_threshold": {
+              "coverage": 0.6164,
+              "selective_risk": 0.0012978585334198572
+            },
+            "nll_exact": 12.759795042212215,
+            "worst_class_brier": 1.999999999572037
+          },
+          "M2": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.19462008888888885,
+            "augrc_m1": 0.057470097777777805,
+            "augrc_msp": 0.19461996444444446,
+            "augrc_mutual_information": 0.12775340444444444,
+            "brier": 0.6734951994741615,
+            "class_brier": {
+              "0": 0.002158560112506226,
+              "1": 1.9958387293525752,
+              "2": 0.022488308957403075
+            },
+            "confident_error_rate": 0.9873966128397006,
+            "m1_at_threshold": {
+              "coverage": 0.6164,
+              "selective_risk": 0.0012978585334198572
+            },
+            "nll_exact": 2.312634202391181,
+            "worst_class_brier": 1.9958387293525752
+          },
+          "M4": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.2778802133333333,
+            "augrc_m1": 0.057470097777777805,
+            "augrc_msp": 0.27788039111111107,
+            "augrc_mutual_information": 0.2779055644444444,
+            "brier": 0.6749761680864085,
+            "class_brier": {
+              "0": 0.002318731977343381,
+              "1": 1.9999999901825507,
+              "2": 0.02260978209933167
+            },
+            "confident_error_rate": 0.9870027569909413,
+            "m1_at_threshold": {
+              "coverage": 0.6164,
+              "selective_risk": 0.0012978585334198572
+            },
+            "nll_exact": 10.42799486719317,
+            "worst_class_brier": 1.9999999901825507
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.27805392,
+            "augrc_m1": 0.06019361777777777,
+            "augrc_msp": 0.27805429333333337,
+            "augrc_mutual_information": 0.2781758755555555,
+            "brier": 0.6856659137639782,
+            "class_brier": {
+              "0": 0.0015800625224626455,
+              "1": 1.999999965469063,
+              "2": 0.05541771330040924
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 10.459078970501631,
+            "worst_class_brier": 1.999999965469063
+          },
+          "M2": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.2780534222222222,
+            "augrc_m1": 0.06019361777777777,
+            "augrc_msp": 0.2780535822222222,
+            "augrc_mutual_information": 0.27818003555555554,
+            "brier": 0.6858290403644168,
+            "class_brier": {
+              "0": 0.0016206465118413732,
+              "1": 1.9999998973465496,
+              "2": 0.05586657723485962
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 6.889875210998769,
+            "worst_class_brier": 1.9999998973465496
+          },
+          "M4": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.27805457777777776,
+            "augrc_m1": 0.06019361777777777,
+            "augrc_msp": 0.2780548088888889,
+            "augrc_mutual_information": 0.27819048888888886,
+            "brier": 0.6858458870765588,
+            "class_brier": {
+              "0": 0.0016324909900443509,
+              "1": 1.9999999516062246,
+              "2": 0.05590521863340725
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 10.140120870997027,
+            "worst_class_brier": 1.9999999516062246
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.6582666666666667,
+            "augrc_entropy": 0.2730018488888889,
+            "augrc_m1": 0.12657945777777777,
+            "augrc_msp": 0.27300083555555554,
+            "augrc_mutual_information": 0.2671676622222222,
+            "brier": 0.6798324021259958,
+            "class_brier": {
+              "0": 0.0013260507595680932,
+              "1": 1.9998480412170254,
+              "2": 0.03832311440139381
+            },
+            "confident_error_rate": 0.9785407725321887,
+            "m1_at_threshold": {
+              "coverage": 0.8049333333333333,
+              "selective_risk": 0.2994864999171774
+            },
+            "nll_exact": 4.230733288609098,
+            "worst_class_brier": 1.9998480412170254
+          },
+          "M2": {
+            "accuracy": 0.6584,
+            "augrc_entropy": 0.27230282666666666,
+            "augrc_m1": 0.12656798222222224,
+            "augrc_msp": 0.2723292444444444,
+            "augrc_mutual_information": 0.2588128,
+            "brier": 0.6797251216170191,
+            "class_brier": {
+              "0": 0.0018946184209310871,
+              "1": 1.9973289780271013,
+              "2": 0.0399517684030254
+            },
+            "confident_error_rate": 0.9769711163153786,
+            "m1_at_threshold": {
+              "coverage": 0.8049333333333333,
+              "selective_risk": 0.2994864999171774
+            },
+            "nll_exact": 2.5855663022577966,
+            "worst_class_brier": 1.9973289780271013
+          },
+          "M4": {
+            "accuracy": 0.6584,
+            "augrc_entropy": 0.2738248533333333,
+            "augrc_m1": 0.12656798222222224,
+            "augrc_msp": 0.2738412977777777,
+            "augrc_mutual_information": 0.2623856533333333,
+            "brier": 0.6802178761436257,
+            "class_brier": {
+              "0": 0.0019458506548936647,
+              "1": 1.9980707076513373,
+              "2": 0.04063707012464599
+            },
+            "confident_error_rate": 0.9761904761904762,
+            "m1_at_threshold": {
+              "coverage": 0.8049333333333333,
+              "selective_risk": 0.2994864999171774
+            },
+            "nll_exact": 2.7236691087480063,
+            "worst_class_brier": 1.9980707076513373
+          }
+        }
+      },
+      "F5_pyhalo_0.1": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.2778818311111111,
+            "augrc_m1": 0.05742003555555556,
+            "augrc_msp": 0.2778818311111111,
+            "augrc_mutual_information": 0.2778989866666666,
+            "brier": 0.6747200670069267,
+            "class_brier": {
+              "0": 0.00201184872771358,
+              "1": 1.9999999999970024,
+              "2": 0.022148352296064128
+            },
+            "confident_error_rate": 0.9877904686884599,
+            "m1_at_threshold": {
+              "coverage": 0.6164,
+              "selective_risk": 0.0012978585334198572
+            },
+            "nll_exact": 14.88397773278393,
+            "worst_class_brier": 1.9999999999970024
+          },
+          "M2": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.1806264,
+            "augrc_m1": 0.05742003555555556,
+            "augrc_msp": 0.18062648888888888,
+            "augrc_mutual_information": 0.11644067555555554,
+            "brier": 0.6731142466730641,
+            "class_brier": {
+              "0": 0.002158560112506226,
+              "1": 1.9946958709492828,
+              "2": 0.022488308957403075
+            },
+            "confident_error_rate": 0.9873966128397006,
+            "m1_at_threshold": {
+              "coverage": 0.6164,
+              "selective_risk": 0.0012978585334198572
+            },
+            "nll_exact": 2.2315731639067424,
+            "worst_class_brier": 1.9946958709492828
+          },
+          "M4": {
+            "accuracy": 0.6614666666666666,
+            "augrc_entropy": 0.2778833777777777,
+            "augrc_m1": 0.05742003555555556,
+            "augrc_msp": 0.27788355555555555,
+            "augrc_mutual_information": 0.2779138844444444,
+            "brier": 0.6749761713145791,
+            "class_brier": {
+              "0": 0.002318731977343381,
+              "1": 1.9999999998670617,
+              "2": 0.02260978209933167
+            },
+            "confident_error_rate": 0.9870027569909413,
+            "m1_at_threshold": {
+              "coverage": 0.6164,
+              "selective_risk": 0.0012978585334198572
+            },
+            "nll_exact": 12.15107038542076,
+            "worst_class_brier": 1.9999999998670617
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.27806272,
+            "augrc_m1": 0.060182071111111096,
+            "augrc_msp": 0.27806309333333334,
+            "augrc_mutual_information": 0.27819552,
+            "brier": 0.6856659248595351,
+            "class_brier": {
+              "0": 0.0015800625224626455,
+              "1": 1.9999999987557333,
+              "2": 0.05541771330040924
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 11.234005202611582,
+            "worst_class_brier": 1.9999999987557333
+          },
+          "M2": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.27806401777777773,
+            "augrc_m1": 0.060182071111111096,
+            "augrc_msp": 0.27806417777777775,
+            "augrc_mutual_information": 0.2782047822222222,
+            "brier": 0.6858290711085708,
+            "class_brier": {
+              "0": 0.0016206465118413732,
+              "1": 1.9999999895790113,
+              "2": 0.05586657723485962
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 7.126656685148077,
+            "worst_class_brier": 1.9999999895790113
+          },
+          "M4": {
+            "accuracy": 0.6562666666666667,
+            "augrc_entropy": 0.27806319999999995,
+            "augrc_m1": 0.060182071111111096,
+            "augrc_msp": 0.2780634311111111,
+            "augrc_mutual_information": 0.27821103999999997,
+            "brier": 0.685845902533815,
+            "class_brier": {
+              "0": 0.0016324909900443509,
+              "1": 1.9999999979779932,
+              "2": 0.05590521863340725
+            },
+            "confident_error_rate": 0.9712955779674165,
+            "m1_at_threshold": {
+              "coverage": 0.5664,
+              "selective_risk": 0.007297551789077213
+            },
+            "nll_exact": 10.87591492986948,
+            "worst_class_brier": 1.9999999979779932
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.6584,
+            "augrc_entropy": 0.22918560000000002,
+            "augrc_m1": 0.0898948711111111,
+            "augrc_msp": 0.2291963911111111,
+            "augrc_mutual_information": 0.21506961777777778,
+            "brier": 0.667135105198969,
+            "class_brier": {
+              "0": 0.0013260507595680932,
+              "1": 1.961756150435945,
+              "2": 0.03832311440139381
+            },
+            "confident_error_rate": 0.9328649492583918,
+            "m1_at_threshold": {
+              "coverage": 0.6802666666666667,
+              "selective_risk": 0.171109368874951
+            },
+            "nll_exact": 3.4224078848116237,
+            "worst_class_brier": 1.961756150435945
+          },
+          "M2": {
+            "accuracy": 0.6585333333333333,
+            "augrc_entropy": 0.22432608,
+            "augrc_m1": 0.08986967111111112,
+            "augrc_msp": 0.22448341333333333,
+            "augrc_mutual_information": 0.19658593777777778,
+            "brier": 0.6620070657015664,
+            "class_brier": {
+              "0": 0.0018946184209310871,
+              "1": 1.9441748102807426,
+              "2": 0.0399517684030254
+            },
+            "confident_error_rate": 0.9238578680203047,
+            "m1_at_threshold": {
+              "coverage": 0.6802666666666667,
+              "selective_risk": 0.171109368874951
+            },
+            "nll_exact": 2.127222766001214,
+            "worst_class_brier": 1.9441748102807426
+          },
+          "M4": {
+            "accuracy": 0.6585333333333333,
+            "augrc_entropy": 0.2326877688888889,
+            "augrc_m1": 0.08986967111111112,
+            "augrc_msp": 0.2327960711111111,
+            "augrc_mutual_information": 0.20452940444444445,
+            "brier": 0.6642818553010397,
+            "class_brier": {
+              "0": 0.0019458506548936647,
+              "1": 1.9502626451235796,
+              "2": 0.04063707012464599
+            },
+            "confident_error_rate": 0.9258102303787583,
+            "m1_at_threshold": {
+              "coverage": 0.6802666666666667,
+              "selective_risk": 0.171109368874951
+            },
+            "nll_exact": 2.2535585114077277,
+            "worst_class_brier": 1.9502626451235796
+          }
+        }
+      },
+      "F6_los_0.5": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.6306666666666667,
+            "augrc_entropy": 0.28047139555555556,
+            "augrc_m1": 0.0738346755555555,
+            "augrc_msp": 0.2804938133333333,
+            "augrc_mutual_information": 0.2802870933333333,
+            "brier": 0.7260732553304915,
+            "class_brier": {
+              "0": 0.10724336348283076,
+              "1": 1.9999716423646154,
+              "2": 0.07100476014402829
+            },
+            "confident_error_rate": 0.9534296028880866,
+            "m1_at_threshold": {
+              "coverage": 0.5596,
+              "selective_risk": 0.019776030497974745
+            },
+            "nll_exact": 9.67285202559497,
+            "worst_class_brier": 1.9999716423646154
+          },
+          "M2": {
+            "accuracy": 0.6305333333333333,
+            "augrc_entropy": 0.22761317333333334,
+            "augrc_m1": 0.07383506666666662,
+            "augrc_msp": 0.22765397333333334,
+            "augrc_mutual_information": 0.17501048888888887,
+            "brier": 0.7243579381841574,
+            "class_brier": {
+              "0": 0.10625950140584642,
+              "1": 1.9969824837030232,
+              "2": 0.06983182944360287
+            },
+            "confident_error_rate": 0.9451461566221581,
+            "m1_at_threshold": {
+              "coverage": 0.5596,
+              "selective_risk": 0.019776030497974745
+            },
+            "nll_exact": 2.531167459848392,
+            "worst_class_brier": 1.9969824837030232
+          },
+          "M4": {
+            "accuracy": 0.6308,
+            "augrc_entropy": 0.2804321066666667,
+            "augrc_m1": 0.07379266666666663,
+            "augrc_msp": 0.2804720711111111,
+            "augrc_mutual_information": 0.2801998933333333,
+            "brier": 0.7251014896132787,
+            "class_brier": {
+              "0": 0.1044911883483167,
+              "1": 1.999931142043539,
+              "2": 0.07088213844798048
+            },
+            "confident_error_rate": 0.9451065366558324,
+            "m1_at_threshold": {
+              "coverage": 0.5596,
+              "selective_risk": 0.019776030497974745
+            },
+            "nll_exact": 7.931338703088666,
+            "worst_class_brier": 1.999931142043539
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.6244,
+            "augrc_entropy": 0.2811625777777778,
+            "augrc_m1": 0.07647474666666669,
+            "augrc_msp": 0.2812557866666667,
+            "augrc_mutual_information": 0.28127034666666667,
+            "brier": 0.7365724676875286,
+            "class_brier": {
+              "0": 0.10649996720546757,
+              "1": 1.99992827455647,
+              "2": 0.10328916130064854
+            },
+            "confident_error_rate": 0.9247426340078098,
+            "m1_at_threshold": {
+              "coverage": 0.51,
+              "selective_risk": 0.021176470588235293
+            },
+            "nll_exact": 8.346525082695258,
+            "worst_class_brier": 1.99992827455647
+          },
+          "M2": {
+            "accuracy": 0.6241333333333333,
+            "augrc_entropy": 0.2810842311111111,
+            "augrc_m1": 0.07659085333333336,
+            "augrc_msp": 0.2811867733333333,
+            "augrc_mutual_information": 0.2812344533333333,
+            "brier": 0.7363810569322927,
+            "class_brier": {
+              "0": 0.10620813020440396,
+              "1": 1.9999215273002018,
+              "2": 0.10301351329227267
+            },
+            "confident_error_rate": 0.9230223483504788,
+            "m1_at_threshold": {
+              "coverage": 0.51,
+              "selective_risk": 0.021176470588235293
+            },
+            "nll_exact": 6.259123868602496,
+            "worst_class_brier": 1.9999215273002018
+          },
+          "M4": {
+            "accuracy": 0.6244,
+            "augrc_entropy": 0.28115283555555554,
+            "augrc_m1": 0.07647474666666669,
+            "augrc_msp": 0.28125671111111117,
+            "augrc_mutual_information": 0.2813067022222222,
+            "brier": 0.736489135040797,
+            "class_brier": {
+              "0": 0.10597613389729497,
+              "1": 1.9999193462731102,
+              "2": 0.1035719249519861
+            },
+            "confident_error_rate": 0.9233226837060703,
+            "m1_at_threshold": {
+              "coverage": 0.51,
+              "selective_risk": 0.021176470588235293
+            },
+            "nll_exact": 8.093762524888719,
+            "worst_class_brier": 1.9999193462731102
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.6338666666666667,
+            "augrc_entropy": 0.2755919288888889,
+            "augrc_m1": 0.19595342222222226,
+            "augrc_msp": 0.27561717333333335,
+            "augrc_mutual_information": 0.27242490666666663,
+            "brier": 0.7161801247651325,
+            "class_brier": {
+              "0": 0.08479003511450026,
+              "1": 1.9998573995348412,
+              "2": 0.06389293964605608
+            },
+            "confident_error_rate": 0.9351784413692644,
+            "m1_at_threshold": {
+              "coverage": 0.8118666666666666,
+              "selective_risk": 0.3962883888980128
+            },
+            "nll_exact": 4.271499850890796,
+            "worst_class_brier": 1.9998573995348412
+          },
+          "M2": {
+            "accuracy": 0.634,
+            "augrc_entropy": 0.2756750044444444,
+            "augrc_m1": 0.19593349333333338,
+            "augrc_msp": 0.27575610666666667,
+            "augrc_mutual_information": 0.26873984,
+            "brier": 0.7159461584886747,
+            "class_brier": {
+              "0": 0.08456941533217818,
+              "1": 1.9974509912339513,
+              "2": 0.06581806889989479
+            },
+            "confident_error_rate": 0.9326047358834244,
+            "m1_at_threshold": {
+              "coverage": 0.8118666666666666,
+              "selective_risk": 0.3962883888980128
+            },
+            "nll_exact": 2.646895986846533,
+            "worst_class_brier": 1.9974509912339513
+          },
+          "M4": {
+            "accuracy": 0.6344,
+            "augrc_entropy": 0.27582782222222224,
+            "augrc_m1": 0.1959202666666667,
+            "augrc_msp": 0.2759332444444445,
+            "augrc_mutual_information": 0.26996771555555554,
+            "brier": 0.7159958283996333,
+            "class_brier": {
+              "0": 0.0832267372921347,
+              "1": 1.9979189722349344,
+              "2": 0.06684177567183082
+            },
+            "confident_error_rate": 0.9321663019693655,
+            "m1_at_threshold": {
+              "coverage": 0.8118666666666666,
+              "selective_risk": 0.3962883888980128
+            },
+            "nll_exact": 2.7558812325002005,
+            "worst_class_brier": 1.9979189722349344
+          }
+        }
+      },
+      "F6_los_1": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.5888,
+            "augrc_entropy": 0.2881339022222222,
+            "augrc_m1": 0.09778753777777796,
+            "augrc_msp": 0.28819802666666666,
+            "augrc_mutual_information": 0.28775660444444445,
+            "brier": 0.7947902688647411,
+            "class_brier": {
+              "0": 0.22235986655804899,
+              "1": 1.9969248152323762,
+              "2": 0.16508612480379872
+            },
+            "confident_error_rate": 0.9163424124513619,
+            "m1_at_threshold": {
+              "coverage": 0.5050666666666667,
+              "selective_risk": 0.051214361140443504
+            },
+            "nll_exact": 9.562072826726796,
+            "worst_class_brier": 1.9969248152323762
+          },
+          "M2": {
+            "accuracy": 0.5888,
+            "augrc_entropy": 0.24529191111111112,
+            "augrc_m1": 0.09778753777777796,
+            "augrc_msp": 0.24540880000000004,
+            "augrc_mutual_information": 0.20260458666666667,
+            "brier": 0.7910652143963928,
+            "class_brier": {
+              "0": 0.22077198510309645,
+              "1": 1.9939695617531845,
+              "2": 0.15845409633289734
+            },
+            "confident_error_rate": 0.9088845654993514,
+            "m1_at_threshold": {
+              "coverage": 0.5050666666666667,
+              "selective_risk": 0.051214361140443504
+            },
+            "nll_exact": 2.707271845499879,
+            "worst_class_brier": 1.9939695617531845
+          },
+          "M4": {
+            "accuracy": 0.5888,
+            "augrc_entropy": 0.28801736888888896,
+            "augrc_m1": 0.09778753777777796,
+            "augrc_msp": 0.28813713777777783,
+            "augrc_mutual_information": 0.28754837333333333,
+            "brier": 0.7922278934901309,
+            "class_brier": {
+              "0": 0.21722685109114487,
+              "1": 1.9967774007279397,
+              "2": 0.16267942865130808
+            },
+            "confident_error_rate": 0.9095330739299611,
+            "m1_at_threshold": {
+              "coverage": 0.5050666666666667,
+              "selective_risk": 0.051214361140443504
+            },
+            "nll_exact": 7.849067376248879,
+            "worst_class_brier": 1.9967774007279397
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.5802666666666667,
+            "augrc_entropy": 0.28904993777777777,
+            "augrc_m1": 0.10195117333333337,
+            "augrc_msp": 0.2892602844444444,
+            "augrc_mutual_information": 0.2893291377777778,
+            "brier": 0.8038742435420448,
+            "class_brier": {
+              "0": 0.2242544268367028,
+              "1": 1.9970114467499818,
+              "2": 0.19035685703944982
+            },
+            "confident_error_rate": 0.8757941550190597,
+            "m1_at_threshold": {
+              "coverage": 0.46026666666666666,
+              "selective_risk": 0.04866743916570104
+            },
+            "nll_exact": 8.253192447545613,
+            "worst_class_brier": 1.9970114467499818
+          },
+          "M2": {
+            "accuracy": 0.5805333333333333,
+            "augrc_entropy": 0.2886775111111111,
+            "augrc_m1": 0.1018368533333334,
+            "augrc_msp": 0.28890963555555554,
+            "augrc_mutual_information": 0.289024,
+            "brier": 0.8031307886971697,
+            "class_brier": {
+              "0": 0.22355174368787148,
+              "1": 1.9969941705034449,
+              "2": 0.18884645190019278
+            },
+            "confident_error_rate": 0.8738080101716466,
+            "m1_at_threshold": {
+              "coverage": 0.46026666666666666,
+              "selective_risk": 0.048377752027809966
+            },
+            "nll_exact": 6.284773463994712,
+            "worst_class_brier": 1.9969941705034449
+          },
+          "M4": {
+            "accuracy": 0.5804,
+            "augrc_entropy": 0.2890102222222222,
+            "augrc_m1": 0.1018774755555556,
+            "augrc_msp": 0.2892444444444444,
+            "augrc_mutual_information": 0.28933772444444444,
+            "brier": 0.803447401128459,
+            "class_brier": {
+              "0": 0.22304730697502329,
+              "1": 1.9969933191278961,
+              "2": 0.1903015772824579
+            },
+            "confident_error_rate": 0.8732125834127742,
+            "m1_at_threshold": {
+              "coverage": 0.46026666666666666,
+              "selective_risk": 0.048377752027809966
+            },
+            "nll_exact": 8.003714664394309,
+            "worst_class_brier": 1.9969933191278961
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.6065333333333334,
+            "augrc_entropy": 0.28075891555555554,
+            "augrc_m1": 0.2145997155555556,
+            "augrc_msp": 0.2808272711111111,
+            "augrc_mutual_information": 0.2779321777777778,
+            "brier": 0.7671522425764078,
+            "class_brier": {
+              "0": 0.1835708936952255,
+              "1": 1.9968185202025044,
+              "2": 0.12106731383149345
+            },
+            "confident_error_rate": 0.9190105049135885,
+            "m1_at_threshold": {
+              "coverage": 0.7577333333333334,
+              "selective_risk": 0.43005454865388
+            },
+            "nll_exact": 4.386183610019256,
+            "worst_class_brier": 1.9968185202025044
+          },
+          "M2": {
+            "accuracy": 0.6058666666666667,
+            "augrc_entropy": 0.2806141688888889,
+            "augrc_m1": 0.21461887111111114,
+            "augrc_msp": 0.2808420622222222,
+            "augrc_mutual_information": 0.2749807822222222,
+            "brier": 0.7654304358573153,
+            "class_brier": {
+              "0": 0.18052215131084612,
+              "1": 1.9940411888776748,
+              "2": 0.12172796738342478
+            },
+            "confident_error_rate": 0.9046008119079837,
+            "m1_at_threshold": {
+              "coverage": 0.7577333333333334,
+              "selective_risk": 0.43005454865388
+            },
+            "nll_exact": 2.73877368469283,
+            "worst_class_brier": 1.9940411888776748
+          },
+          "M4": {
+            "accuracy": 0.6061333333333333,
+            "augrc_entropy": 0.2808272711111111,
+            "augrc_m1": 0.21461496000000008,
+            "augrc_msp": 0.2810778311111111,
+            "augrc_mutual_information": 0.27573914666666666,
+            "brier": 0.7651884105682303,
+            "class_brier": {
+              "0": 0.17804170235799496,
+              "1": 1.9944827725701968,
+              "2": 0.1230407567764993
+            },
+            "confident_error_rate": 0.9038591740013541,
+            "m1_at_threshold": {
+              "coverage": 0.7577333333333334,
+              "selective_risk": 0.43005454865388
+            },
+            "nll_exact": 2.8425538362094347,
+            "worst_class_brier": 1.9944827725701968
+          }
+        }
+      },
+      "F7_euclid_vis": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3315356266666667,
+            "augrc_m1": 0.3209777777777836,
+            "augrc_msp": 0.3315721599999994,
+            "augrc_mutual_information": 0.33152673777777775,
+            "brier": 1.3333333332947455,
+            "class_brier": {
+              "0": 1.9999999999041624,
+              "1": 1.2635000658350435e-16,
+              "2": 1.9999999999800733
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 21.322646268735905,
+            "worst_class_brier": 1.9999999999800733
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3628907555555556,
+            "augrc_m1": 0.3209777777777836,
+            "augrc_msp": 0.3614528533333333,
+            "augrc_mutual_information": 0.31562527999999995,
+            "brier": 1.3333305113731277,
+            "class_brier": {
+              "0": 1.9999942089896257,
+              "1": 5.722507207788389e-12,
+              "2": 1.9999973251240357
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.949206826711663,
+            "worst_class_brier": 1.9999973251240357
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3313478577777778,
+            "augrc_m1": 0.3209777777777836,
+            "augrc_msp": 0.3313841777777778,
+            "augrc_mutual_information": 0.33142056888888893,
+            "brier": 1.3333333321324825,
+            "class_brier": {
+              "0": 1.9999999971571423,
+              "1": 1.6966373673071e-14,
+              "2": 1.9999999992402888
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 17.737345866113856,
+            "worst_class_brier": 1.9999999992402888
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.30745367111111105,
+            "augrc_m1": 0.31217820444443783,
+            "augrc_msp": 0.3074488177777777,
+            "augrc_mutual_information": 0.3074987377777778,
+            "brier": 1.3333333062419885,
+            "class_brier": {
+              "0": 1.9999999198129101,
+              "1": 1.0358037742825495e-16,
+              "2": 1.9999999989130548
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 16.456891896136995,
+            "worst_class_brier": 1.9999999989130548
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.30746737777777783,
+            "augrc_m1": 0.31217820444443783,
+            "augrc_msp": 0.30743501333333334,
+            "augrc_mutual_information": 0.30805514666666667,
+            "brier": 1.3333332553726631,
+            "class_brier": {
+              "0": 1.9999997730223387,
+              "1": 1.0558437935412452e-15,
+              "2": 1.9999999930956491
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 13.88514157872232,
+            "worst_class_brier": 1.9999999930956491
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3074248177777778,
+            "augrc_m1": 0.31217820444443783,
+            "augrc_msp": 0.30742043555555554,
+            "augrc_mutual_information": 0.3074546844444445,
+            "brier": 1.333333290029123,
+            "class_brier": {
+              "0": 1.9999998719729188,
+              "1": 2.726230884123389e-16,
+              "2": 1.99999999811445
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 15.943029081716622,
+            "worst_class_brier": 1.99999999811445
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.36306666666666665,
+            "augrc_entropy": 0.24729391999999997,
+            "augrc_m1": 0.26119039999999977,
+            "augrc_msp": 0.24714183111111113,
+            "augrc_mutual_information": 0.25790353777777775,
+            "brier": 1.1618846392642852,
+            "class_brier": {
+              "0": 1.4874344355415547,
+              "1": 0.001186832488503024,
+              "2": 1.9970326497627982
+            },
+            "confident_error_rate": 0.7986183797362362,
+            "m1_at_threshold": {
+              "coverage": 0.0010666666666666667,
+              "selective_risk": 0.0
+            },
+            "nll_exact": 4.256206513986649,
+            "worst_class_brier": 1.9970326497627982
+          },
+          "M2": {
+            "accuracy": 0.36186666666666667,
+            "augrc_entropy": 0.24626876444444443,
+            "augrc_m1": 0.26127671999999974,
+            "augrc_msp": 0.24575957333333331,
+            "augrc_mutual_information": 0.2645606933333333,
+            "brier": 1.135310260461081,
+            "class_brier": {
+              "0": 1.4431077390844498,
+              "1": 0.0013205743451220257,
+              "2": 1.9615024679536706
+            },
+            "confident_error_rate": 0.7868783953196824,
+            "m1_at_threshold": {
+              "coverage": 0.0010666666666666667,
+              "selective_risk": 0.0
+            },
+            "nll_exact": 2.5397757142799646,
+            "worst_class_brier": 1.9615024679536706
+          },
+          "M4": {
+            "accuracy": 0.36346666666666666,
+            "augrc_entropy": 0.24656431999999998,
+            "augrc_m1": 0.26121520888888866,
+            "augrc_msp": 0.24620611555555555,
+            "augrc_mutual_information": 0.26529546666666665,
+            "brier": 1.1454624987903144,
+            "class_brier": {
+              "0": 1.4549731262122578,
+              "1": 0.001252936308589363,
+              "2": 1.9801614338500964
+            },
+            "confident_error_rate": 0.7919983242563888,
+            "m1_at_threshold": {
+              "coverage": 0.0010666666666666667,
+              "selective_risk": 0.0
+            },
+            "nll_exact": 2.88519622601695,
+            "worst_class_brier": 1.9801614338500964
+          }
+        }
+      },
+      "F7_hst_f160w": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.33797768888888896,
+            "augrc_m1": 0.33337777777776695,
+            "augrc_msp": 0.3380648355555554,
+            "augrc_mutual_information": 0.33892234666666665,
+            "brier": 1.3333333319565803,
+            "class_brier": {
+              "0": 1.9999999967706796,
+              "1": 1.2471826684181174e-13,
+              "2": 1.9999999990989359
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 19.50273704593179,
+            "worst_class_brier": 1.9999999990989359
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.39370106666666665,
+            "augrc_m1": 0.33337777777776695,
+            "augrc_msp": 0.3931777422222223,
+            "augrc_mutual_information": 0.2997906666666667,
+            "brier": 1.3333299304828687,
+            "class_brier": {
+              "0": 1.9999925219385164,
+              "1": 2.1458730347754662e-10,
+              "2": 1.9999972692955024
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.900042109379557,
+            "worst_class_brier": 1.9999972692955024
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.33666661333333336,
+            "augrc_m1": 0.33337777777776695,
+            "augrc_msp": 0.33681773333333337,
+            "augrc_mutual_information": 0.33876885333333334,
+            "brier": 1.3333333135139571,
+            "class_brier": {
+              "0": 1.9999999527960544,
+              "1": 4.977776912468365e-12,
+              "2": 1.999999987740839
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 16.204844859224426,
+            "worst_class_brier": 1.999999987740839
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.28227759999999996,
+            "augrc_m1": 0.23519701333333384,
+            "augrc_msp": 0.28227594666666667,
+            "augrc_mutual_information": 0.28088126222222226,
+            "brier": 1.33331901704343,
+            "class_brier": {
+              "0": 1.9999655725701835,
+              "1": 2.0753219299185913e-09,
+              "2": 1.9999914764847844
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 11.279895725371388,
+            "worst_class_brier": 1.9999914764847844
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.2794567288888889,
+            "augrc_m1": 0.23519701333333384,
+            "augrc_msp": 0.2793718755555555,
+            "augrc_mutual_information": 0.2790145777777778,
+            "brier": 1.3333075146328497,
+            "class_brier": {
+              "0": 1.999940607937528,
+              "1": 6.557991376728188e-09,
+              "2": 1.9999819294030299
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 10.342615915655815,
+            "worst_class_brier": 1.9999819294030299
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.28201674666666665,
+            "augrc_m1": 0.23519701333333384,
+            "augrc_msp": 0.28201418666666667,
+            "augrc_mutual_information": 0.28043943111111114,
+            "brier": 1.3333135002616152,
+            "class_brier": {
+              "0": 1.999952140396455,
+              "1": 3.4976821887878105e-09,
+              "2": 1.9999883568907084
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 10.914602255678503,
+            "worst_class_brier": 1.9999883568907084
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.42746666666666666,
+            "augrc_entropy": 0.21103344000000002,
+            "augrc_m1": 0.2203394755555554,
+            "augrc_msp": 0.21120314666666667,
+            "augrc_mutual_information": 0.21065614222222223,
+            "brier": 0.9810884209343247,
+            "class_brier": {
+              "0": 1.1282774120287467,
+              "1": 0.0019273091587881357,
+              "2": 1.813060541615439
+            },
+            "confident_error_rate": 0.7298556124825337,
+            "m1_at_threshold": {
+              "coverage": 0.03746666666666667,
+              "selective_risk": 0.0
+            },
+            "nll_exact": 2.184340956889383,
+            "worst_class_brier": 1.813060541615439
+          },
+          "M2": {
+            "accuracy": 0.4236,
+            "augrc_entropy": 0.21001726222222222,
+            "augrc_m1": 0.2211756533333331,
+            "augrc_msp": 0.21132131555555556,
+            "augrc_mutual_information": 0.21128119111111113,
+            "brier": 0.9219523755511628,
+            "class_brier": {
+              "0": 1.0805333750190982,
+              "1": 0.002437013121636279,
+              "2": 1.6828867385127542
+            },
+            "confident_error_rate": 0.5979643765903307,
+            "m1_at_threshold": {
+              "coverage": 0.03746666666666667,
+              "selective_risk": 0.0
+            },
+            "nll_exact": 1.5554903691405628,
+            "worst_class_brier": 1.6828867385127542
+          },
+          "M4": {
+            "accuracy": 0.4262666666666667,
+            "augrc_entropy": 0.20957806222222222,
+            "augrc_m1": 0.22077808888888872,
+            "augrc_msp": 0.21055228444444443,
+            "augrc_mutual_information": 0.21027530666666666,
+            "brier": 0.9293385855169244,
+            "class_brier": {
+              "0": 1.079534174685938,
+              "1": 0.0023569935258223457,
+              "2": 1.7061245883390133
+            },
+            "confident_error_rate": 0.6235184754822217,
+            "m1_at_threshold": {
+              "coverage": 0.03746666666666667,
+              "selective_risk": 0.0
+            },
+            "nll_exact": 1.6365692290419518,
+            "worst_class_brier": 1.7061245883390133
+          }
+        }
+      },
+      "R0": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.9848,
+            "augrc_entropy": 0.0007602666666666666,
+            "augrc_m1": 0.002237937777777778,
+            "augrc_msp": 0.00076016,
+            "augrc_mutual_information": 0.0008714844444444444,
+            "brier": 0.022947170375122474,
+            "class_brier": {
+              "0": 0.00201184872771358,
+              "1": 0.04468131010158971,
+              "2": 0.022148352296064128
+            },
+            "confident_error_rate": 0.3157894736842105,
+            "m1_at_threshold": {
+              "coverage": 0.7978666666666666,
+              "selective_risk": 0.004846256684491979
+            },
+            "nll_exact": 0.04486879093823913,
+            "worst_class_brier": 0.04468131010158971
+          },
+          "M2": {
+            "accuracy": 0.9848,
+            "augrc_entropy": 0.000784568888888889,
+            "augrc_m1": 0.002237937777777778,
+            "augrc_msp": 0.0007847111111111111,
+            "augrc_mutual_information": 0.00090464,
+            "brier": 0.023019813550092316,
+            "class_brier": {
+              "0": 0.002158560112506226,
+              "1": 0.04441257158036765,
+              "2": 0.022488308957403075
+            },
+            "confident_error_rate": 0.29824561403508776,
+            "m1_at_threshold": {
+              "coverage": 0.7978666666666666,
+              "selective_risk": 0.004846256684491979
+            },
+            "nll_exact": 0.04462121004551913,
+            "worst_class_brier": 0.04441257158036765
+          },
+          "M4": {
+            "accuracy": 0.9848,
+            "augrc_entropy": 0.0007618488888888888,
+            "augrc_m1": 0.002237937777777778,
+            "augrc_msp": 0.0007618488888888888,
+            "augrc_mutual_information": 0.0009338666666666667,
+            "brier": 0.023170685503658646,
+            "class_brier": {
+              "0": 0.002318731977343381,
+              "1": 0.0445835424343009,
+              "2": 0.02260978209933167
+            },
+            "confident_error_rate": 0.28070175438596495,
+            "m1_at_threshold": {
+              "coverage": 0.7978666666666666,
+              "selective_risk": 0.004846256684491979
+            },
+            "nll_exact": 0.04469349452163637,
+            "worst_class_brier": 0.0445835424343009
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.9664,
+            "augrc_entropy": 0.002300195555555556,
+            "augrc_m1": 0.009399893333333334,
+            "augrc_msp": 0.0022937066666666667,
+            "augrc_mutual_information": 0.0034178311111111104,
+            "brier": 0.05071283599958818,
+            "class_brier": {
+              "0": 0.0015800625224626455,
+              "1": 0.09514073217589265,
+              "2": 0.05541771330040924
+            },
+            "confident_error_rate": 0.126984126984127,
+            "m1_at_threshold": {
+              "coverage": 0.7890666666666667,
+              "selective_risk": 0.023656640757012504
+            },
+            "nll_exact": 0.0863927574487631,
+            "worst_class_brier": 0.09514073217589265
+          },
+          "M2": {
+            "accuracy": 0.9664,
+            "augrc_entropy": 0.0022932088888888884,
+            "augrc_m1": 0.009399893333333334,
+            "augrc_msp": 0.0022858844444444445,
+            "augrc_mutual_information": 0.003452426666666666,
+            "brier": 0.05080556399206424,
+            "class_brier": {
+              "0": 0.0016206465118413732,
+              "1": 0.09492946822949172,
+              "2": 0.05586657723485962
+            },
+            "confident_error_rate": 0.126984126984127,
+            "m1_at_threshold": {
+              "coverage": 0.7890666666666667,
+              "selective_risk": 0.023656640757012504
+            },
+            "nll_exact": 0.08643251443792575,
+            "worst_class_brier": 0.09492946822949172
+          },
+          "M4": {
+            "accuracy": 0.9664,
+            "augrc_entropy": 0.0022991644444444446,
+            "augrc_m1": 0.009399893333333334,
+            "augrc_msp": 0.002291466666666667,
+            "augrc_mutual_information": 0.0034869155555555553,
+            "brier": 0.05083054320582252,
+            "class_brier": {
+              "0": 0.0016324909900443509,
+              "1": 0.09495391999401598,
+              "2": 0.05590521863340725
+            },
+            "confident_error_rate": 0.11904761904761905,
+            "m1_at_threshold": {
+              "coverage": 0.7890666666666667,
+              "selective_risk": 0.023656640757012504
+            },
+            "nll_exact": 0.08660866872488915,
+            "worst_class_brier": 0.09495391999401598
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.976,
+            "augrc_entropy": 0.0016853155555555557,
+            "augrc_m1": 0.002171057777777778,
+            "augrc_msp": 0.0016857955555555557,
+            "augrc_mutual_information": 0.0020534933333333336,
+            "brier": 0.03784491404084061,
+            "class_brier": {
+              "0": 0.0013260507595680932,
+              "1": 0.07388557696155995,
+              "2": 0.03832311440139381
+            },
+            "confident_error_rate": 0.21666666666666665,
+            "m1_at_threshold": {
+              "coverage": 0.8001333333333334,
+              "selective_risk": 0.002999500083319447
+            },
+            "nll_exact": 0.07140616321915383,
+            "worst_class_brier": 0.07388557696155995
+          },
+          "M2": {
+            "accuracy": 0.9765333333333334,
+            "augrc_entropy": 0.0016610666666666666,
+            "augrc_m1": 0.0021374844444444446,
+            "augrc_msp": 0.0016639466666666669,
+            "augrc_mutual_information": 0.0022386488888888885,
+            "brier": 0.03846449231469403,
+            "class_brier": {
+              "0": 0.0018946184209310871,
+              "1": 0.07354709012012559,
+              "2": 0.0399517684030254
+            },
+            "confident_error_rate": 0.17045454545454547,
+            "m1_at_threshold": {
+              "coverage": 0.8001333333333334,
+              "selective_risk": 0.002999500083319447
+            },
+            "nll_exact": 0.07349133972996642,
+            "worst_class_brier": 0.07354709012012559
+          },
+          "M4": {
+            "accuracy": 0.9765333333333334,
+            "augrc_entropy": 0.0016103644444444448,
+            "augrc_m1": 0.0021365244444444447,
+            "augrc_msp": 0.0016152533333333337,
+            "augrc_mutual_information": 0.0023108444444444446,
+            "brier": 0.03875023710013829,
+            "class_brier": {
+              "0": 0.0019458506548936647,
+              "1": 0.07366779052087523,
+              "2": 0.04063707012464599
+            },
+            "confident_error_rate": 0.1534090909090909,
+            "m1_at_threshold": {
+              "coverage": 0.8001333333333334,
+              "selective_risk": 0.002999500083319447
+            },
+            "nll_exact": 0.07407301098681963,
+            "worst_class_brier": 0.07366779052087523
+          }
+        }
+      },
+      "R4a": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.33958266666666664,
+            "augrc_m1": 0.3317951911111261,
+            "augrc_msp": 0.3387982933333386,
+            "augrc_mutual_information": 0.33978432,
+            "brier": 1.3330851058412994,
+            "class_brier": {
+              "0": 1.9994517088814348,
+              "1": 5.636766916705585e-06,
+              "2": 1.999797971875546
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 28.47407932211283,
+            "worst_class_brier": 1.999797971875546
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.33593792,
+            "augrc_m1": 0.3317951911111261,
+            "augrc_msp": 0.33586588444444443,
+            "augrc_mutual_information": 0.33326394666666664,
+            "brier": 1.332792867570676,
+            "class_brier": {
+              "0": 1.9988522308201135,
+              "1": 1.3431978741375439e-05,
+              "2": 1.9995129399131721
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.790048984353799,
+            "worst_class_brier": 1.9995129399131721
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3395647644444444,
+            "augrc_m1": 0.3317951911111261,
+            "augrc_msp": 0.3391982666666715,
+            "augrc_mutual_information": 0.3396199644444445,
+            "brier": 1.3329264534419185,
+            "class_brier": {
+              "0": 1.9991236254577038,
+              "1": 1.0993221304530131e-05,
+              "2": 1.999644741646747
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 23.606029752901026,
+            "worst_class_brier": 1.999644741646747
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.3390666666666667,
+            "augrc_entropy": 0.3330527288888889,
+            "augrc_m1": 0.3258904622221965,
+            "augrc_msp": 0.3328340266666692,
+            "augrc_mutual_information": 0.33294650666666664,
+            "brier": 1.2931484507672717,
+            "class_brier": {
+              "0": 1.8774640184003977,
+              "1": 0.036235510705370885,
+              "2": 1.9657458231960474
+            },
+            "confident_error_rate": 0.9312083921726851,
+            "m1_at_threshold": {
+              "coverage": 0.0014666666666666667,
+              "selective_risk": 0.5454545454545454
+            },
+            "nll_exact": 19.225649588771166,
+            "worst_class_brier": 1.9657458231960474
+          },
+          "M2": {
+            "accuracy": 0.3393333333333333,
+            "augrc_entropy": 0.3324620266666667,
+            "augrc_m1": 0.32581399999998994,
+            "augrc_msp": 0.3324652977777778,
+            "augrc_mutual_information": 0.3322990577777778,
+            "brier": 1.2929172654907752,
+            "class_brier": {
+              "0": 1.878232926996414,
+              "1": 0.035028060251744875,
+              "2": 1.965490809224167
+            },
+            "confident_error_rate": 0.9317860746720485,
+            "m1_at_threshold": {
+              "coverage": 0.0014666666666666667,
+              "selective_risk": 0.5454545454545454
+            },
+            "nll_exact": 13.253935461613512,
+            "worst_class_brier": 1.965490809224167
+          },
+          "M4": {
+            "accuracy": 0.3390666666666667,
+            "augrc_entropy": 0.33304442666666667,
+            "augrc_m1": 0.3258904622221965,
+            "augrc_msp": 0.3328583288888896,
+            "augrc_mutual_information": 0.33293802666666666,
+            "brier": 1.2929600429332126,
+            "class_brier": {
+              "0": 1.8771973725212385,
+              "1": 0.036194169683126956,
+              "2": 1.9654885865952731
+            },
+            "confident_error_rate": 0.9308049223320556,
+            "m1_at_threshold": {
+              "coverage": 0.0014666666666666667,
+              "selective_risk": 0.5454545454545454
+            },
+            "nll_exact": 18.64407979135176,
+            "worst_class_brier": 1.9654885865952731
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.3364,
+            "augrc_entropy": 0.3198012266666666,
+            "augrc_m1": 0.32196573333333317,
+            "augrc_msp": 0.3197879111111111,
+            "augrc_mutual_information": 0.3202706311111111,
+            "brier": 1.2705154053037253,
+            "class_brier": {
+              "0": 1.8927941415148504,
+              "1": 0.017445990066515937,
+              "2": 1.9013060843298095
+            },
+            "confident_error_rate": 0.8698010849909585,
+            "m1_at_threshold": {
+              "coverage": 0.1224,
+              "selective_risk": 0.6361655773420479
+            },
+            "nll_exact": 6.120801036071443,
+            "worst_class_brier": 1.9013060843298095
+          },
+          "M2": {
+            "accuracy": 0.3356,
+            "augrc_entropy": 0.3193994133333333,
+            "augrc_m1": 0.32204212444444424,
+            "augrc_msp": 0.31939548444444443,
+            "augrc_mutual_information": 0.32066373333333337,
+            "brier": 1.246080032282368,
+            "class_brier": {
+              "0": 1.8556836118583124,
+              "1": 0.019137549443582053,
+              "2": 1.8634189355452093
+            },
+            "confident_error_rate": 0.8370459562512543,
+            "m1_at_threshold": {
+              "coverage": 0.1224,
+              "selective_risk": 0.6361655773420479
+            },
+            "nll_exact": 3.5051381296808986,
+            "worst_class_brier": 1.8634189355452093
+          },
+          "M4": {
+            "accuracy": 0.33586666666666665,
+            "augrc_entropy": 0.31954595555555554,
+            "augrc_m1": 0.32200367111111095,
+            "augrc_msp": 0.31953777777777775,
+            "augrc_mutual_information": 0.3203500266666667,
+            "brier": 1.2545112468708337,
+            "class_brier": {
+              "0": 1.8686467844490653,
+              "1": 0.018929956566399845,
+              "2": 1.8759569995970364
+            },
+            "confident_error_rate": 0.8446095161614132,
+            "m1_at_threshold": {
+              "coverage": 0.1224,
+              "selective_risk": 0.6361655773420479
+            },
+            "nll_exact": 4.024403132018291,
+            "worst_class_brier": 1.8759569995970364
+          }
+        }
+      },
+      "R4b": {
+        "resnet18_pt": {
+          "M0": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.34336784000000004,
+            "augrc_m1": 0.33394311999999526,
+            "augrc_msp": 0.34159193777776065,
+            "augrc_mutual_information": 0.3434578311111111,
+            "brier": 1.333087103301697,
+            "class_brier": {
+              "0": 1.9994641323186924,
+              "1": 7.108796408443925e-06,
+              "2": 1.9997900687899905
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 28.57321428068589,
+            "worst_class_brier": 1.9997900687899905
+          },
+          "M2": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.3413227555555556,
+            "augrc_m1": 0.33394311999999526,
+            "augrc_msp": 0.3413226133333333,
+            "augrc_mutual_information": 0.3385084977777778,
+            "brier": 1.3327966813110208,
+            "class_brier": {
+              "0": 1.9988722176464202,
+              "1": 1.668398499341205e-05,
+              "2": 1.9995011423016495
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 9.788794780513166,
+            "worst_class_brier": 1.9995011423016495
+          },
+          "M4": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.34333799111111113,
+            "augrc_m1": 0.33394311999999526,
+            "augrc_msp": 0.3426688444444482,
+            "augrc_mutual_information": 0.34333130666666667,
+            "brier": 1.3329297335713424,
+            "class_brier": {
+              "0": 1.9991419943927677,
+              "1": 1.369063658414915e-05,
+              "2": 1.9996335156846747
+            },
+            "confident_error_rate": 1.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 23.687672194344767,
+            "worst_class_brier": 1.9996335156846747
+          }
+        },
+        "resnet18_scratch": {
+          "M0": {
+            "accuracy": 0.3324,
+            "augrc_entropy": 0.3475247822222222,
+            "augrc_m1": 0.32980401777777196,
+            "augrc_msp": 0.3473675022222209,
+            "augrc_mutual_information": 0.34768970666666665,
+            "brier": 1.3038332578946696,
+            "class_brier": {
+              "0": 1.8779625214781055,
+              "1": 0.06775116098610752,
+              "2": 1.965786091219796
+            },
+            "confident_error_rate": 0.9275014979029359,
+            "m1_at_threshold": {
+              "coverage": 0.0008,
+              "selective_risk": 1.0
+            },
+            "nll_exact": 19.310859680911342,
+            "worst_class_brier": 1.965786091219796
+          },
+          "M2": {
+            "accuracy": 0.33253333333333335,
+            "augrc_entropy": 0.3466787911111111,
+            "augrc_m1": 0.32976564444443274,
+            "augrc_msp": 0.34667429333333327,
+            "augrc_mutual_information": 0.3468369066666666,
+            "brier": 1.3033428071210196,
+            "class_brier": {
+              "0": 1.8786859043513315,
+              "1": 0.06581249695759361,
+              "2": 1.9655300200541332
+            },
+            "confident_error_rate": 0.928086296444267,
+            "m1_at_threshold": {
+              "coverage": 0.0008,
+              "selective_risk": 1.0
+            },
+            "nll_exact": 13.2963844468349,
+            "worst_class_brier": 1.9655300200541332
+          },
+          "M4": {
+            "accuracy": 0.3324,
+            "augrc_entropy": 0.3475068622222222,
+            "augrc_m1": 0.32980401777777196,
+            "augrc_msp": 0.3472814577777766,
+            "augrc_mutual_information": 0.3475323555555556,
+            "brier": 1.3036217616023278,
+            "class_brier": {
+              "0": 1.877672517080457,
+              "1": 0.06765497921723304,
+              "2": 1.9655377885092933
+            },
+            "confident_error_rate": 0.927102057120032,
+            "m1_at_threshold": {
+              "coverage": 0.0008,
+              "selective_risk": 1.0
+            },
+            "nll_exact": 18.726977176992634,
+            "worst_class_brier": 1.9655377885092933
+          }
+        },
+        "vit_tiny": {
+          "M0": {
+            "accuracy": 0.33386666666666664,
+            "augrc_entropy": 0.3365160355555556,
+            "augrc_m1": 0.3356635644444443,
+            "augrc_msp": 0.33649064888888885,
+            "augrc_mutual_information": 0.33672352000000005,
+            "brier": 1.275365035209249,
+            "class_brier": {
+              "0": 1.8927543015270676,
+              "1": 0.03418151713849741,
+              "2": 1.8991592869621818
+            },
+            "confident_error_rate": 0.8656925540432345,
+            "m1_at_threshold": {
+              "coverage": 0.11426666666666667,
+              "selective_risk": 0.691948658109685
+            },
+            "nll_exact": 6.1326101726744255,
+            "worst_class_brier": 1.8991592869621818
+          },
+          "M2": {
+            "accuracy": 0.3337333333333333,
+            "augrc_entropy": 0.3362146311111111,
+            "augrc_m1": 0.335657191111111,
+            "augrc_msp": 0.3361972266666666,
+            "augrc_mutual_information": 0.33642823111111114,
+            "brier": 1.2512976897065426,
+            "class_brier": {
+              "0": 1.8554775605256377,
+              "1": 0.03633166983400265,
+              "2": 1.8620838387599874
+            },
+            "confident_error_rate": 0.8355013007804682,
+            "m1_at_threshold": {
+              "coverage": 0.11426666666666667,
+              "selective_risk": 0.691948658109685
+            },
+            "nll_exact": 3.515802767900914,
+            "worst_class_brier": 1.8620838387599874
+          },
+          "M4": {
+            "accuracy": 0.3336,
+            "augrc_entropy": 0.33634128,
+            "augrc_m1": 0.33565669333333314,
+            "augrc_msp": 0.33631994666666665,
+            "augrc_mutual_information": 0.33664272,
+            "brier": 1.259728612731696,
+            "class_brier": {
+              "0": 1.868490610197752,
+              "1": 0.03613146432260034,
+              "2": 1.8745637636747357
+            },
+            "confident_error_rate": 0.8425370148059224,
+            "m1_at_threshold": {
+              "coverage": 0.11426666666666667,
+              "selective_risk": 0.691948658109685
+            },
+            "nll_exact": 4.035511246770114,
+            "worst_class_brier": 1.8745637636747357
+          }
+        }
+      }
+    },
+    "stage": "dev"
+  },
+  "schema": "lenser.results/v1"
+}
