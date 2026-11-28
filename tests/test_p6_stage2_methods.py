@@ -25,7 +25,8 @@ def test_ensemble_scores_known_answers():
     assert sm.ensemble_scores([u, u], ranks, y, 0.8)["nll_exact"] == pytest.approx(np.log(3))
 
 
-CPU_JOBS = ["p6_stage2_render_k1", "p6_stage2_render_k2", "p6_ladder_v2_gen_a", "p6_ladder_v2_gen_b"]
+CPU_JOBS = ["p6_stage2_render_k1", "p6_stage2_render_k2", "p6_ladder_v2_gen_a", "p6_ladder_v2_gen_b",
+            "p6_ladder_v2_gen_c", "p6_ladder_v2_gen_d", "p6_ladder_v2_gen_e"]
 
 
 @pytest.mark.parametrize("name", CPU_JOBS)
@@ -42,7 +43,7 @@ def test_ladder_v2_sessions_cover_every_rung_once():
 
     rungs = set(yaml.safe_load((REPO_ROOT / "configs/p6_ladder_v2.yaml").read_text())["rungs"])
     got = []
-    for name in ("p6_ladder_v2_gen_a", "p6_ladder_v2_gen_b"):
+    for name in ("p6_ladder_v2_gen_a", "p6_ladder_v2_gen_b"):   # gen_c-e re-run gen_b's unfinished rungs (D-145)
         text = (REPO_ROOT / "kaggle/jobs" / name / "launch.py").read_text()
         got += re.search(r'"--rungs", "([^"]+)"', text).group(1).split(",")
     assert sorted(got) == sorted(rungs)
