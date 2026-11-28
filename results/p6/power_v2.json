@@ -1,0 +1,1139 @@
+{
+  "provenance": {
+    "config": {
+      "name": "p6_power_v2",
+      "stats": "results/p6/stage2_stats_dev_v1.json"
+    },
+    "config_sha256": "c06766766063743c26f11e90e98eb4f60f2065a812ccd90674b96b575b940c0a",
+    "created_utc": "2026-11-28T21:45:10+00:00",
+    "dataset_version": "v1 development",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_power_v2.py",
+      "sha256": "41c81a47c53285ab5bfd59e943d7f5ac089d3200e3097999f877e4ff12d91618",
+      "tracked": true
+    },
+    "git_commit": "43111180592db99c8f1f0b1431753640985823fe",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "M1": {
+      "alpha": 0.016666666666666666,
+      "family_size": 60,
+      "mde_max": 0.015066437308822454,
+      "mde_median": 0.006201172496633573,
+      "metric": "AUGRC",
+      "rows": [
+        {
+          "mde": 0.006377875843316934,
+          "member_change_sd": 0.013391356998053163,
+          "rung": "F1_psf_0.2",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.007524244110770393,
+          "member_change_sd": 0.0097084420704502,
+          "rung": "F1_psf_0.45",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.006241289024700627,
+          "member_change_sd": 0.009243507379597771,
+          "rung": "F1_psf_0.6",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0062089247015826,
+          "member_change_sd": 0.014873376990883303,
+          "rung": "F2_noise_x2",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.006971297227946601,
+          "member_change_sd": 0.004913081711882114,
+          "rung": "F2_noise_x4",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.006858914556734214,
+          "member_change_sd": 0.003454673418316141,
+          "rung": "F2_noise_x8",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.010956645503795649,
+          "member_change_sd": 0.002428161120612538,
+          "rung": "F3_lens_small",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.01071051315527242,
+          "member_change_sd": 0.0016572402000822053,
+          "rung": "F3_lens_medium",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.010947579290454425,
+          "member_change_sd": 0.0014132981994912054,
+          "rung": "F3_lens_large",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.010841919901770341,
+          "member_change_sd": 0.002129933896498191,
+          "rung": "F4_cosmos_twin",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.012941753341781626,
+          "member_change_sd": 0.004469002264027352,
+          "rung": "F4_cosmos",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.001496523884696781,
+          "member_change_sd": 0.0005170869479817081,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.001369253518309752,
+          "member_change_sd": 0.0002872257195659852,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0013645334938419747,
+          "member_change_sd": 0.0002562327322003641,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.003458882816491557,
+          "member_change_sd": 0.001284957080971046,
+          "rung": "F6_los_0.5",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.004866766022141899,
+          "member_change_sd": 0.0021576600357847936,
+          "rung": "F6_los_1",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0039344111970499454,
+          "member_change_sd": 0.005503453461230876,
+          "rung": "F7_euclid_vis",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0011166959166119188,
+          "member_change_sd": 0.0012165425158586704,
+          "rung": "F7_hst_f160w",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.00671903401275731,
+          "member_change_sd": 0.001381164216785972,
+          "rung": "R4a",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.006697428123606003,
+          "member_change_sd": 0.0016326159412246384,
+          "rung": "R4b",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.008170004521463199,
+          "member_change_sd": 0.025902203678544927,
+          "rung": "F1_psf_0.2",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.007661835184485802,
+          "member_change_sd": 0.011095306948030527,
+          "rung": "F1_psf_0.45",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.005773362223546734,
+          "member_change_sd": 0.008381405659149086,
+          "rung": "F1_psf_0.6",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.006818215702829425,
+          "member_change_sd": 0.013139193013300802,
+          "rung": "F2_noise_x2",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.004425550833875195,
+          "member_change_sd": 0.011127448935941156,
+          "rung": "F2_noise_x4",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.006836142811663283,
+          "member_change_sd": 0.004743585958376116,
+          "rung": "F2_noise_x8",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.011702739554459453,
+          "member_change_sd": 0.005774376208429353,
+          "rung": "F3_lens_small",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.011664075097588971,
+          "member_change_sd": 0.003937559930073599,
+          "rung": "F3_lens_medium",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.01123754431707989,
+          "member_change_sd": 0.0016438228755143104,
+          "rung": "F3_lens_large",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.015066437308822454,
+          "member_change_sd": 0.0051044268814282945,
+          "rung": "F4_cosmos_twin",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.011596290550312877,
+          "member_change_sd": 0.006014415251054949,
+          "rung": "F4_cosmos",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0022844499707733524,
+          "member_change_sd": 0.001458880902012188,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.002252972143301744,
+          "member_change_sd": 0.0010641589791469805,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.002220410116191214,
+          "member_change_sd": 0.0010737958900473923,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.003608263292146927,
+          "member_change_sd": 0.003029717303007797,
+          "rung": "F6_los_0.5",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.005127465272721782,
+          "member_change_sd": 0.00406120049724801,
+          "rung": "F6_los_1",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0072187845720987145,
+          "member_change_sd": 0.03339824415636044,
+          "rung": "F7_euclid_vis",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.005133009359975828,
+          "member_change_sd": 0.00917136955111506,
+          "rung": "F7_hst_f160w",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.012154632033318048,
+          "member_change_sd": 0.0009384124710523733,
+          "rung": "R4a",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.012226977423349458,
+          "member_change_sd": 0.002249466925746677,
+          "rung": "R4b",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0035443414508422445,
+          "member_change_sd": 0.009236660290255818,
+          "rung": "F1_psf_0.2",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.007113415951763751,
+          "member_change_sd": 0.00857664270340008,
+          "rung": "F1_psf_0.45",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.009084403051740315,
+          "member_change_sd": 0.0024490909609114647,
+          "rung": "F1_psf_0.6",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00484780242665457,
+          "member_change_sd": 0.014876941885329778,
+          "rung": "F2_noise_x2",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006412464907507306,
+          "member_change_sd": 0.01730717854135723,
+          "rung": "F2_noise_x4",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.005473815532034022,
+          "member_change_sd": 0.0021220073424074713,
+          "rung": "F2_noise_x8",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.004852624729325461,
+          "member_change_sd": 0.005289003739456441,
+          "rung": "F3_lens_small",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.004994571382169095,
+          "member_change_sd": 0.0038943105645538384,
+          "rung": "F3_lens_medium",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00486908162077251,
+          "member_change_sd": 0.005005683305224549,
+          "rung": "F3_lens_large",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006327334295943295,
+          "member_change_sd": 0.005873574831423953,
+          "rung": "F4_cosmos_twin",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006009031429357449,
+          "member_change_sd": 0.006553918531603921,
+          "rung": "F4_cosmos",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006687862778240018,
+          "member_change_sd": 0.011754434460471034,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006160895571996523,
+          "member_change_sd": 0.016051661483545254,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0061016465498417265,
+          "member_change_sd": 0.013272317448115871,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006193420291684546,
+          "member_change_sd": 0.009121839469448277,
+          "rung": "F6_los_0.5",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.005644919084112635,
+          "member_change_sd": 0.008076665248983945,
+          "rung": "F6_los_1",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.004559782208502891,
+          "member_change_sd": 0.022659180870447562,
+          "rung": "F7_euclid_vis",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.003656940606626462,
+          "member_change_sd": 0.022779106335522357,
+          "rung": "F7_hst_f160w",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.004993296452902488,
+          "member_change_sd": 0.004690090447122304,
+          "rung": "R4a",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.004627990227353494,
+          "member_change_sd": 0.0016711143998740126,
+          "rung": "R4b",
+          "unit": "vit_tiny"
+        }
+      ]
+    },
+    "M2": {
+      "alpha": 0.016666666666666666,
+      "family_size": 60,
+      "mde_max": 0.009796159584817455,
+      "mde_median": 0.0005067282967025796,
+      "metric": "worst-class Brier",
+      "rows": [
+        {
+          "mde": 0.002089829761563294,
+          "member_change_sd": 0.003143708772400813,
+          "rung": "F1_psf_0.2",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 9.273730139203006e-05,
+          "member_change_sd": 0.00027477748272937663,
+          "rung": "F1_psf_0.45",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 3.564824223203339e-05,
+          "member_change_sd": 4.031457861856694e-05,
+          "rung": "F1_psf_0.6",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0040833328382809154,
+          "member_change_sd": 0.012339288350027107,
+          "rung": "F2_noise_x2",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0027203321928482545,
+          "member_change_sd": 0.04308213911665467,
+          "rung": "F2_noise_x4",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.001133973142486644,
+          "member_change_sd": 0.07144862669797192,
+          "rung": "F2_noise_x8",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0019426029131141048,
+          "member_change_sd": 0.0010631871683801863,
+          "rung": "F3_lens_small",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.001503661385737072,
+          "member_change_sd": 0.002684656334072089,
+          "rung": "F3_lens_medium",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.002255541491177899,
+          "member_change_sd": 0.004738542509713118,
+          "rung": "F3_lens_large",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.008760704880440211,
+          "member_change_sd": 0.008351795957081793,
+          "rung": "F4_cosmos_twin",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0014370971837501946,
+          "member_change_sd": 0.0013382697305414472,
+          "rung": "F4_cosmos",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 5.5584983208341845e-05,
+          "member_change_sd": 0.0027848838985967874,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 7.094616703290629e-05,
+          "member_change_sd": 0.004161247442847269,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 8.956359921112155e-05,
+          "member_change_sd": 0.005712162146862157,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 7.621307513908592e-05,
+          "member_change_sd": 0.0026793471324617173,
+          "rung": "F6_los_0.5",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.00012343875663962226,
+          "member_change_sd": 0.0025644253007745797,
+          "rung": "F6_los_1",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 1.9416736580084257e-08,
+          "member_change_sd": 1.4380900244365077e-06,
+          "rung": "F7_euclid_vis",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 1.7149950392827489e-07,
+          "member_change_sd": 1.3303703671120677e-06,
+          "rung": "F7_hst_f160w",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0001985486133063305,
+          "member_change_sd": 0.0005426481455537676,
+          "rung": "R4a",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.00020318025822938662,
+          "member_change_sd": 0.0005488190578848598,
+          "rung": "R4b",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0008243298353045317,
+          "member_change_sd": 0.009195634474826117,
+          "rung": "F1_psf_0.2",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 1.4861370280695005e-05,
+          "member_change_sd": 1.1829778971852213e-05,
+          "rung": "F1_psf_0.45",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 2.3813554104748742e-05,
+          "member_change_sd": 3.064109846559871e-05,
+          "rung": "F1_psf_0.6",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.000822383400590622,
+          "member_change_sd": 0.009213671177487608,
+          "rung": "F2_noise_x2",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0005611082176711839,
+          "member_change_sd": 0.003263625983832548,
+          "rung": "F2_noise_x4",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0015854093425261742,
+          "member_change_sd": 0.016203538142465557,
+          "rung": "F2_noise_x8",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0007276913988461427,
+          "member_change_sd": 0.0022359323953111848,
+          "rung": "F3_lens_small",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0007485192656366463,
+          "member_change_sd": 0.0018949212405331125,
+          "rung": "F3_lens_medium",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0007315680538557658,
+          "member_change_sd": 0.0034845268425045027,
+          "rung": "F3_lens_large",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00031499604359079184,
+          "member_change_sd": 0.0006724036872187371,
+          "rung": "F4_cosmos_twin",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00031432134613973434,
+          "member_change_sd": 0.0007638340846460244,
+          "rung": "F4_cosmos",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 3.4081752611603994e-07,
+          "member_change_sd": 3.271680639779812e-07,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 1.9444903166977339e-07,
+          "member_change_sd": 1.260492619684571e-07,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 1.6477766274313726e-08,
+          "member_change_sd": 1.1632822594119084e-08,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 1.5127437155072474e-05,
+          "member_change_sd": 6.480151204471111e-06,
+          "rung": "F6_los_0.5",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 2.341265850790282e-05,
+          "member_change_sd": 1.7687087404677092e-05,
+          "rung": "F6_los_1",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 1.78036037319047e-09,
+          "member_change_sd": 7.1493545958673334e-09,
+          "rung": "F7_euclid_vis",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 7.315439870285517e-06,
+          "member_change_sd": 5.4945774205964956e-06,
+          "rung": "F7_hst_f160w",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00045504491357048547,
+          "member_change_sd": 0.001113385141536091,
+          "rung": "R4a",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00041413011756922315,
+          "member_change_sd": 0.0010608867931030507,
+          "rung": "R4b",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.007115316001676358,
+          "member_change_sd": 0.02059672400258711,
+          "rung": "F1_psf_0.2",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 9.911745405039686e-05,
+          "member_change_sd": 0.0029672765500108485,
+          "rung": "F1_psf_0.45",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 9.250816619712997e-05,
+          "member_change_sd": 0.0025421705965657255,
+          "rung": "F1_psf_0.6",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006889325310784591,
+          "member_change_sd": 0.02956116108835303,
+          "rung": "F2_noise_x2",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0026951528596029,
+          "member_change_sd": 0.017934947525234127,
+          "rung": "F2_noise_x4",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0003319088996431179,
+          "member_change_sd": 0.005084898446906867,
+          "rung": "F2_noise_x8",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.003900340549498493,
+          "member_change_sd": 0.0076870236816400615,
+          "rung": "F3_lens_small",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.007288090692488273,
+          "member_change_sd": 0.010554869543583218,
+          "rung": "F3_lens_medium",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006182517522020745,
+          "member_change_sd": 0.016723944611175573,
+          "rung": "F3_lens_large",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.009796159584817455,
+          "member_change_sd": 0.00692488909941739,
+          "rung": "F4_cosmos_twin",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00506688345708448,
+          "member_change_sd": 0.005354092859358061,
+          "rung": "F4_cosmos",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0001753816126378152,
+          "member_change_sd": 0.000510731854885136,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00029321092027431294,
+          "member_change_sd": 0.0011086885054662895,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.003131429806649262,
+          "member_change_sd": 0.004056728191297562,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00030420050034034204,
+          "member_change_sd": 0.0005131493858819815,
+          "rung": "F6_los_0.5",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0005584116798346738,
+          "member_change_sd": 0.0006157331972502853,
+          "rung": "F6_los_1",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0015711864762512112,
+          "member_change_sd": 0.009882316365399532,
+          "rung": "F7_euclid_vis",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006197896260884397,
+          "member_change_sd": 0.07477494956984745,
+          "rung": "F7_hst_f160w",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.005636990110245731,
+          "member_change_sd": 0.011920736007838474,
+          "rung": "R4a",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.005313030120937892,
+          "member_change_sd": 0.012095879226562604,
+          "rung": "R4b",
+          "unit": "vit_tiny"
+        }
+      ]
+    },
+    "M4": {
+      "alpha": 0.016666666666666666,
+      "family_size": 60,
+      "mde_max": 0.008367727465677191,
+      "mde_median": 0.0002611735612595787,
+      "metric": "worst-class Brier",
+      "rows": [
+        {
+          "mde": 0.00424595473829032,
+          "member_change_sd": 0.001503102698880812,
+          "rung": "F1_psf_0.2",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 7.108219602708342e-05,
+          "member_change_sd": 0.00014449953728599288,
+          "rung": "F1_psf_0.45",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 1.5100618586703371e-05,
+          "member_change_sd": 6.689138699566322e-06,
+          "rung": "F1_psf_0.6",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0023231991746642494,
+          "member_change_sd": 0.005317508985416992,
+          "rung": "F2_noise_x2",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0010069220724915392,
+          "member_change_sd": 0.014643258803566622,
+          "rung": "F2_noise_x4",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0003082636778848183,
+          "member_change_sd": 0.01817164314097173,
+          "rung": "F2_noise_x8",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0018547268553727625,
+          "member_change_sd": 0.0004658253199175545,
+          "rung": "F3_lens_small",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0014314553385602617,
+          "member_change_sd": 0.0003822096785252344,
+          "rung": "F3_lens_medium",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0012494418611654543,
+          "member_change_sd": 0.0006529986074912334,
+          "rung": "F3_lens_large",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0066034792195878295,
+          "member_change_sd": 0.006988334041877814,
+          "rung": "F4_cosmos_twin",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0022966235704174405,
+          "member_change_sd": 0.0009180329104994573,
+          "rung": "F4_cosmos",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 3.5867362128108345e-06,
+          "member_change_sd": 1.5573174005826044e-06,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 1.4796905571783488e-08,
+          "member_change_sd": 1.3391425269918431e-08,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 1.7191575527020578e-10,
+          "member_change_sd": 2.3691241227797915e-10,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 9.936072038492608e-05,
+          "member_change_sd": 1.492427023238977e-05,
+          "rung": "F6_los_0.5",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.00021021086411560045,
+          "member_change_sd": 1.3587554491477867e-05,
+          "rung": "F6_los_1",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 1.655487328356797e-11,
+          "member_change_sd": 1.336350208434982e-09,
+          "rung": "F7_euclid_vis",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 1.843249086351831e-08,
+          "member_change_sd": 2.2542524046955244e-08,
+          "rung": "F7_hst_f160w",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.00012484705339476523,
+          "member_change_sd": 0.00029145013654682626,
+          "rung": "R4a",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.00012907983029394277,
+          "member_change_sd": 0.000296388802820787,
+          "rung": "R4b",
+          "unit": "resnet18_pt"
+        },
+        {
+          "mde": 0.0006463527574619713,
+          "member_change_sd": 0.007173409884758983,
+          "rung": "F1_psf_0.2",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 1.0937324460641279e-05,
+          "member_change_sd": 1.1509961879053654e-05,
+          "rung": "F1_psf_0.45",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 1.6665037828930496e-05,
+          "member_change_sd": 2.443748211037786e-05,
+          "rung": "F1_psf_0.6",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0005256134624957048,
+          "member_change_sd": 0.006476317052270353,
+          "rung": "F2_noise_x2",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 7.32332202547825e-05,
+          "member_change_sd": 0.00040536935214469257,
+          "rung": "F2_noise_x4",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00010126212354992495,
+          "member_change_sd": 0.0008443797850760814,
+          "rung": "F2_noise_x8",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.0004625899348154209,
+          "member_change_sd": 0.001781934663515099,
+          "rung": "F3_lens_small",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00038989506568193284,
+          "member_change_sd": 0.0014905744995090836,
+          "rung": "F3_lens_medium",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00036995427093797857,
+          "member_change_sd": 0.002266310660134149,
+          "rung": "F3_lens_large",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00023482428517711162,
+          "member_change_sd": 0.0007821279327819451,
+          "rung": "F4_cosmos_twin",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00025964709346006695,
+          "member_change_sd": 0.0008069315952916056,
+          "rung": "F4_cosmos",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 9.080231471801515e-08,
+          "member_change_sd": 8.340882736571705e-08,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 4.58009935109236e-08,
+          "member_change_sd": 3.057037642791843e-08,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 2.3542432854857225e-09,
+          "member_change_sd": 1.7288235494275802e-09,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 2.386707392655399e-05,
+          "member_change_sd": 8.645073506607786e-06,
+          "rung": "F6_los_0.5",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 3.094743938133953e-05,
+          "member_change_sd": 1.7707683977501032e-05,
+          "rung": "F6_los_1",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 5.324728616805901e-10,
+          "member_change_sd": 1.563852273315125e-09,
+          "rung": "F7_euclid_vis",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 2.545732787384616e-06,
+          "member_change_sd": 2.867028960576921e-06,
+          "rung": "F7_hst_f160w",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00013395873053071044,
+          "member_change_sd": 0.00029043476796137294,
+          "rung": "R4a",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.00012814054862636743,
+          "member_change_sd": 0.0002823701994857991,
+          "rung": "R4b",
+          "unit": "resnet18_scratch"
+        },
+        {
+          "mde": 0.008367727465677191,
+          "member_change_sd": 0.012210619872616494,
+          "rung": "F1_psf_0.2",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 3.531413464652886e-05,
+          "member_change_sd": 0.0016759248072018207,
+          "rung": "F1_psf_0.45",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 3.269035939897016e-05,
+          "member_change_sd": 0.0014643857215221104,
+          "rung": "F1_psf_0.6",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00802139492213578,
+          "member_change_sd": 0.018355936048902524,
+          "rung": "F2_noise_x2",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.002826303291486672,
+          "member_change_sd": 0.015156349898723824,
+          "rung": "F2_noise_x4",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00024957908276620924,
+          "member_change_sd": 0.0016446942472326425,
+          "rung": "F2_noise_x8",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.004364458951026626,
+          "member_change_sd": 0.005695370829862847,
+          "rung": "F3_lens_small",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006431723802116721,
+          "member_change_sd": 0.006263473549454799,
+          "rung": "F3_lens_medium",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.005985445949330536,
+          "member_change_sd": 0.011353016390108961,
+          "rung": "F3_lens_large",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0062824375848138485,
+          "member_change_sd": 0.005649779251187542,
+          "rung": "F4_cosmos_twin",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0054623145014619755,
+          "member_change_sd": 0.001572190245730822,
+          "rung": "F4_cosmos",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00017914067348539391,
+          "member_change_sd": 0.00034490661355994425,
+          "rung": "F5_pyhalo_0.025",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0002627000290590904,
+          "member_change_sd": 0.0007420918669833396,
+          "rung": "F5_pyhalo_0.05",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0021332597619729346,
+          "member_change_sd": 0.0029835828582052398,
+          "rung": "F5_pyhalo_0.1",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00039278335332978406,
+          "member_change_sd": 0.0003851831509828848,
+          "rung": "F6_los_0.5",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.0006638566120536831,
+          "member_change_sd": 0.000503006361610714,
+          "rung": "F6_los_1",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.00118030311247552,
+          "member_change_sd": 0.0035922027284852488,
+          "rung": "F7_euclid_vis",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.006163789646521558,
+          "member_change_sd": 0.06682953721190285,
+          "rung": "F7_hst_f160w",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.005412663912250773,
+          "member_change_sd": 0.008978831299311424,
+          "rung": "R4a",
+          "unit": "vit_tiny"
+        },
+        {
+          "mde": 0.004676737531214749,
+          "member_change_sd": 0.009112513415543136,
+          "rung": "R4b",
+          "unit": "vit_tiny"
+        }
+      ]
+    }
+  },
+  "schema": "lenser.results/v1"
+}
