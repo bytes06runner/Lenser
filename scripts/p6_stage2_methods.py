@@ -86,7 +86,7 @@ def entropy(p):
 def ensemble_scores(member_probs: list[np.ndarray], member_ranks: list[np.ndarray], y, thr_rank: float) -> dict:
     """Metrics of the pooled members' probabilities, and abstention by M1 and by the softmax family."""
     from lenser import stage2 as S
-    from lenser.uncertainty import augrc
+    from lenser.stage2_stats import augrc_tied as augrc          # ties by expectation, as the statistics (D-148)
 
     p = np.mean(member_probs, axis=0)
     idx = np.arange(len(y))
@@ -99,8 +99,8 @@ def ensemble_scores(member_probs: list[np.ndarray], member_ranks: list[np.ndarra
             "brier": float(S.brier_per_image(p, y).mean()),
             "nll_exact": float(-np.mean(np.log(np.clip(p[idx, y], 1e-300, None)))),
             "accuracy": float(np.mean(~wrong)), "confident_error_rate": float(np.mean(wrong & (conf > 0.9)) / max(np.mean(wrong), 1e-12)),
-            "augrc_m1": float(augrc(p, y, confidence=-unf)), "augrc_msp": float(augrc(p, y)),
-            "augrc_entropy": float(augrc(p, y, confidence=-entropy(p))), "augrc_mutual_information": float(augrc(p, y, confidence=-mi)),
+            "augrc_m1": float(augrc(p, y, -unf)), "augrc_msp": float(augrc(p, y, conf)),
+            "augrc_entropy": float(augrc(p, y, -entropy(p))), "augrc_mutual_information": float(augrc(p, y, -mi)),
             "m1_at_threshold": S.selective_risk(p, y, answer)}
 
 

@@ -65,6 +65,8 @@ def test_relative_mahalanobis_and_ranks():
     assert np.mean(np.arange(100.0) <= thr) == pytest.approx(0.8, abs=0.01)
     sr = S.selective_risk(np.eye(3)[[0, 1, 2, 0]], np.array([0, 1, 0, 0]), np.array([1, 1, 1, 0], bool))
     assert sr == {"coverage": 0.75, "selective_risk": pytest.approx(1 / 3)}
+    none = S.selective_risk(np.eye(3)[[0, 1]], np.array([0, 1]), np.zeros(2, bool))       # D-149: nothing answered
+    assert none == {"coverage": 0.0, "selective_risk": None}
 
 
 def _ll_setup(seed=2, n=600, d=4):

@@ -25,6 +25,16 @@ def test_ensemble_scores_known_answers():
     assert sm.ensemble_scores([u, u], ranks, y, 0.8)["nll_exact"] == pytest.approx(np.log(3))
 
 
+def test_ensemble_scores_when_every_image_is_refused_can_be_written():
+    """D-149: a rung that lies wholly outside the reference (every rank 1.0) answers nothing; the summary must still
+    be valid JSON (the development run of 2026-11-28 failed at the write for this reason)."""
+    y = np.array([0, 1, 2, 0])
+    p = np.eye(3)[[0, 1, 2, 1]] * 0.97 + 0.01
+    r = sm.ensemble_scores([p, p], [np.ones(4)] * 2, y, thr_rank=0.8)
+    assert r["m1_at_threshold"] == {"coverage": 0.0, "selective_risk": None}
+    json.dumps(r, allow_nan=False)
+
+
 CPU_JOBS = ["p6_stage2_render_k1", "p6_stage2_render_k2", "p6_ladder_v2_gen_a", "p6_ladder_v2_gen_b",
             "p6_ladder_v2_gen_c", "p6_ladder_v2_gen_d", "p6_ladder_v2_gen_e"]
 

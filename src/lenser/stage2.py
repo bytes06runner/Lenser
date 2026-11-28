@@ -155,10 +155,12 @@ def threshold_for_coverage(reference_scores, coverage: float) -> float:
 
 
 def selective_risk(probs, labels, answer: np.ndarray) -> dict:
-    """Error rate among the answered images, and the realised coverage."""
+    """Error rate among the answered images, and the realised coverage. If nothing is answered (every image less
+    familiar than the threshold, as on rungs that lie wholly outside the reference) the risk is undefined: None,
+    which the results file can store (NaN is refused there; D-149)."""
     p, y, a = np.asarray(probs), np.asarray(labels).astype(int), np.asarray(answer, bool)
     return {"coverage": float(a.mean()),
-            "selective_risk": float(np.mean(p[a].argmax(axis=1) != y[a])) if a.any() else float("nan")}
+            "selective_risk": float(np.mean(p[a].argmax(axis=1) != y[a])) if a.any() else None}
 
 
 # ------------------------------------------------------------------ M2

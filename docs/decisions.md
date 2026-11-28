@@ -1287,3 +1287,9 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - several promises with no code behind them.
 
   Each is now either fixed and tested or openly dropped, so the locked plan says exactly what the code will do.
+
+### D-149 | 2026-11-28 | P6 | The development run failed at its last step (NaN); fixed and re-run
+- `scripts/p6_stage2_methods.py --stage dev` (Mac clone at ac4dd4b) computed every rung, then failed while writing its results file. On rungs where every image ranks above every R0-validation image, M1 answers nothing at the 80% threshold, and `lenser.stage2.selective_risk` returned NaN, which `write_results` refuses. No results file was written, and no number from the run was read.
+- **Fix:** with nothing answered, the selective risk is now None (undefined), not NaN. The methods file's descriptive AUGRC values now use the tie rule of D-148 (`augrc_tied`), the same as the statistics. Tests: `tests/test_stage2.py`, and `tests/test_p6_stage2_methods.py` (a rung where every image is refused must give valid JSON).
+- The registered method settings are unchanged. The development run is repeated from the commit with this fix.
+- **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** on some practice exams the abstention method refused every image, and "error rate among answered images" became 0/0. That crashed the file writer at the very end. It now records "no answer", and the run is repeated.
