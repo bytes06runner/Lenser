@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 JOB = "kaggle/jobs/p6_stage2_render/job.py"
-PINNED_COMMIT = "0897d0f3423a780797dad57fc4b06e0cf45737c8"
+PINNED_COMMIT = "00892c474346a0a7cb1ec1c6d8afa53ab77f7766"
 EXPECTED_PREREG = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"
 PIP_PINS: list[str] = ["astropy==8.0.3", "scipy==1.16.3", "colossus==1.4.0", "mcfit==0.0.22"]
 EXTRAS = "[sim,halo]"
