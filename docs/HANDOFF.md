@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-28 11:38 IST | Account: A | Phase: P6 in progress (fix 3 on Kaggle GPU; last stage-2 renders running; all stage-2 analysis code committed) | Last commit: see `git log -1`
+Updated: 2026-11-28 15:41 IST | Account: A | Phase: P6 in progress (fixes 3-4 frozen, tag fixes-frozen-v1; last stage-2 renders running; head-to-head/H-M5c coded, D-146) | Last commit: see `git log -1`
 
 ## Done this session (23 Nov; P5 approved by Srijeet: "Approve, start P6"; GPU approved: "Okay, go ahead, use the GPU and keep continuing.")
 - **Amendment A5** (tag `prereg-v1-a5`): S5 uses 10,000 resamples; fix-3/4 models frozen in `models/FIXES_MANIFEST.json` + tag `fixes-frozen-v1` before any sealed evaluation (D-117).
@@ -11,10 +11,7 @@ Updated: 2026-11-28 11:38 IST | Account: A | Phase: P6 in progress (fix 3 on Kag
 - `make test`: 646 passed, 1 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- **Kaggle GPU:** `lenser-p6-fix3-aug-v1-s1` (stage-1 fix 3, pinned 8e7a8db), started 28 Nov, about 6 h. When it is COMPLETE:
-  1. Download its output, commit `results.json` under `results/kaggle/p6_fix3_aug_v1/v1/`, and copy `models/` to `models/p6_fix3/models/`.
-  2. `scripts/p6_freeze_fixes.py --fix3 ... models/p6_fix3 --fix4 results/kaggle/p6_fix4_dann_v1/v1/results.json models/p6_fix4 --write`. Commit, then tag `fixes-frozen-v1` on a LATER commit and push it.
-  3. ONLY AFTER `prereg-v2` exists (D-146): `scripts/p6_predict_fixes.py`, then `scripts/p6_s5.py --fixes fix3_augmentation fix4_dann --fix-predict ...`.
+- **Fix 3 DONE and frozen (D-147):** results `results/kaggle/p6_fix3_aug_v1/v1/results.json`, weights `models/p6_fix3/models/` (raw output in `data/cache/p6_fix3/v1/`), `models/FIXES_MANIFEST.json` committed, tag `fixes-frozen-v1` on the next commit (pushed). ONLY AFTER `prereg-v2` exists (D-146): `scripts/p6_predict_fixes.py configs/p4_ladder_v1.yaml data/cache/p6_fix_logits results/p6/predict_fixes_v1.json`, then `scripts/p6_s5.py --fixes fix3_augmentation fix4_dann --fix-predict ...` (same --predict/--training/--info args as the fix-1/2 run).
 - **Mac queue 3** (`~/Desktop/Lenser_runs/logs/mac_queue3.sh`, started with nohup so it survives a session ending; output in `logs/mac_queue3.out`) in the frozen clone `~/Desktop/Lenser_runs` (log in its `logs/`, results in its `results/p6/`), in order:
   1. K2 render (stored);
   2. clone updated to origin/main;

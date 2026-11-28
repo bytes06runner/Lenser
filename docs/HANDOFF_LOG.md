@@ -221,3 +221,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-28 11:38 IST | Account A | Phase P6 (stage 2 build) | after 6909c9c
 - Session restart: the K2 render survived; the Mac queue was restarted detached (nohup). gen_e failed on a transient colossus cache error and was re-pushed. Fix 3 is still training.
+
+## 2026-11-28 15:41 IST | Account A | P6
+- Fix 3 COMPLETE (clean, 5 seeds); fixes 3-4 frozen (FIXES_MANIFEST, D-147), tag fixes-frozen-v1. No fix model sees a sealed set before prereg-v2 (D-146).
+- D-146: head-to-head pick/test and H-M5c (M5 vs fix 3) coded and tested before the tag; scripts/p6_freeze_v2.py; dev-run dry run and early leakage check pass. P6 learning note drafted.
+- Running: K2 render (Mac queue 3, then K1-real, then dev run); v2 rungs gen_c/d/e on Kaggle CPU.
