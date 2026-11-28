@@ -123,8 +123,9 @@ Checks that are not repairs (descriptive unless stated):
 - **Comparisons:**
   - M1, M2 and M4 each against M0 (same architecture and seeds).
   - M5 against M0 resnet18_pt; M6 against M5 (abstention).
-  - **Head-to-head:** M5 against the post-hoc method ranked best on resnet18_pt by mean worst-class Brier (AUGRC for
-    M1) over the 20 shifted rungs of the v1 DEVELOPMENT set, computed and committed before the tag (§9).
+  - **Head-to-head:** M5 against the probability-changing post-hoc method (M2 or M4) with the lower mean worst-class
+    Brier on resnet18_pt over the shifted rungs of the v1 DEVELOPMENT set, computed and committed before the tag (§9).
+    M1 does not change probabilities; its counterpart is M6 (M1's procedure on M5), compared with M5 on AUGRC.
 - **Test:** two-sided paired bootstrap over images, stratified by true class, and clustered by source galaxy on the
   F4 and R4 rungs. Same image indices in both arms; models fixed; B = 20,000 resamples.
 - **Seed rule (replaces the seed bootstrap; 5 seeds give too few distinct multisets):** a "helps" or "harms" verdict
@@ -146,9 +147,10 @@ Checks that are not repairs (descriptive unless stated):
 
 - A method **helps** on a rung if its worst-class Brier (AUGRC for M1/M6) is significantly lower than its
   comparator's after Holm and the seed rule holds. It **fixes** the rung if, in addition, its worst-class Brier is
-  below 0.60 (a Brier skill of at least 0.10 against the uniform guess) by a one-sided test of the same family size.
-  M1/M6 fix a rung if their selective risk at the R0 80% threshold is below that of an oracle that abstains on a
-  random 20%, minus 0.05.
+  below 0.60 (a Brier skill of at least 0.10 against the uniform guess): the one-sided upper bootstrap bound at level
+  alpha/m (the family's alpha divided by its size; conservative) lies below 0.60. M1/M6 fix a rung if their selective
+  risk at the R0 80% threshold is below that of an abstainer that drops a random 20% (the overall error rate), minus
+  0.05. M1 and M6 do not change probabilities, so they have no R0 Brier test; their R0 rule is not applicable.
 - **Families:** a factor family (F1 ... F7, R4a, R4b, N; 10 families) is fixed if a majority of its severities are
   fixed.
 - **Verdict:**
