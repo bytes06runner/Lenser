@@ -1194,3 +1194,17 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - Jobs `kaggle/jobs/p6_m5_v1`, `p6_k1_v1` (all five K1 families in one session) and `p6_k2_v1`, with launchers `_s1` that refuse unless `prereg-v2` exists and the pinned commit descends from it.
   - The first re-rendered images of M5 and of K1 F1/F2/F3 reproduce the Mac-recorded hashes (test).
 - **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** Kaggle's free CPUs turned out too slow for the realistic dark-matter images, so the Mac draws them in a separate frozen copy of the project. The training jobs for stage 2 are written and checked, and they physically refuse to start before the stage-2 plan is locked.
+
+### D-141 | 2026-11-28 | P6 | Stage-2 statistics code; the methods script stores galaxy ids and handles M5/M6
+- **`lenser.stage2_stats`** (tests `tests/test_stage2_stats.py`):
+  - paired bootstrap over images, stratified by true class, with optional resampling of whole source-galaxy clusters (built once per test);
+  - the two-sided doubled-tail p-value of stage 1;
+  - Holm;
+  - worst-class-Brier and AUGRC changes;
+  - the 4-of-5 seed rule;
+  - the per-row label (fixes / helps / harms / no detectable effect), the per-family majority rule and R0 non-inferiority.
+- **`scripts/p6_stage2_stats.py`** (end-to-end toy test `tests/test_p6_stage2_stats.py`) runs the registered families (M1, M2, M4; with M5: M5, M6) on every shifted rung present, the control family on v2, R0 non-inferiority and the verdicts. `--n-boot` is allowed only for development runs; the confirm run refuses it.
+  - Two details fixed here, before any stage-2 result: the "fixes" bound is one-sided at the family-wide level alpha/m (conservative). M1 and M6, which do not change probabilities, are judged on AUGRC and on the plan's selective-risk criterion, and have no R0 Brier test.
+  - Timing check: 20,000 resamples take about 5 s per Brier test, about 20 s with galaxy clusters and about 45 s per AUGRC test, so the whole analysis runs in about an hour on the Mac.
+- **`scripts/p6_stage2_methods.py`**: stores each image's source-galaxy id on the real-galaxy rungs (for the clustered bootstrap). `--models m5` (confirm stage only) gives M5's probabilities and M6's scores, with Gaussians on M5's own training split. Both splits are re-rendered and hash-checked; a test checks that a mismatched split is refused. The §9 dev run will use this version (the earlier queue was stopped before reaching it; the K2 render continued untouched).
+- **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** the code that will decide whether each stage-2 repair "fixes", "helps", "harms" or "does nothing" is written and tested before any stage-2 result exists, so the yardstick cannot be bent afterwards.

@@ -1,6 +1,7 @@
 """scripts/p6_stage2_methods.py (D-138): ensemble scoring and the stage-2 Kaggle CPU launchers."""
 
 import json
+from pathlib import Path
 import re
 
 import numpy as np
@@ -85,3 +86,19 @@ def test_cosmos_link_checks_every_file(tmp_path):
 def test_k1_render_attaches_cosmos():
     meta = json.loads((REPO_ROOT / "kaggle/jobs/p6_stage2_render_k1/kernel-metadata.json").read_text())
     assert "srijeetbanerjee/lenser-cosmos-23-5" in meta["dataset_sources"]
+
+
+def test_final_split_reads_stage2_records_and_refuses_a_mismatch(tmp_path):
+    """The M5 branch reads the stage-2 record (key `sets`, renamed splits) and refuses images that differ."""
+    import shutil
+
+    import yaml
+
+    cfg = yaml.safe_load((REPO_ROOT / "configs/p6_m5_v1.yaml").read_text())
+    cfg["sim"]["splits"]["val"]["n_per_class"] = 2                         # a different split than recorded
+    (tmp_path / "configs").mkdir()
+    (tmp_path / "configs/m5_small.yaml").write_text(yaml.safe_dump(cfg))
+    (tmp_path / "results/p6").mkdir(parents=True)
+    shutil.copy(REPO_ROOT / cfg["sim"]["expected_hashes"], tmp_path / cfg["sim"]["expected_hashes"])
+    with pytest.raises(SystemExit, match="differs from the recorded"):
+        sm.final_split(tmp_path, "val", log=lambda *_: None, config=Path("configs/m5_small.yaml"))

@@ -16,6 +16,13 @@ max-probability, entropy and mutual information; realised coverage and selective
 threshold. Per-image arrays go to data/cache/p6_stage2_methods/<ladder name>/<unit>__s<seed>.npz (hashes recorded),
 for the statistics script.
 
+With `--models m5` (confirm stage only), the same is done for the stage-2 M5 models (loaded through
+lenser.seal.stage2_model_path): M5's own probabilities (method M5) and M1's procedure on them (method M6), with the
+Gaussians fitted on M5's own training split and the references on its validation split (both re-rendered and checked
+against the recorded hashes). M2 and M4 are not computed for M5.
+
+On the real-galaxy rungs each image's source galaxy id is stored as well (for the galaxy-clustered bootstrap).
+
 Usage: python scripts/p6_stage2_methods.py --ladder configs/p4_ladder_v1.yaml --out results/p6/stage2_dev_v1.json
 """
 
@@ -43,15 +50,22 @@ def _module(name: str):
     return mod
 
 
-def final_split(repo: Path, split: str, log=print):
-    """A final-model split (train or val), re-rendered and checked against results/p4/final_data_hashes_v1.json."""
-    from lenser.baselines import prepare_sim
-    from lenser.data import digest
-    from lenser.results_io import read_results
+M5_CONFIG = Path("configs/p6_m5_v1.yaml")
+GALAXY_RUNGS_KEY = "cluster_by_galaxy_on"
 
-    cfg = yaml.safe_load((repo / FINAL).read_text())
-    rec = read_results(repo / cfg["sim"]["expected_hashes"])["results"]["splits"][split]
+
+def final_split(repo: Path, split: str, log=print, config: Path = FINAL):
+    """A training-config split (train or val), re-rendered and checked against the hashes that config records
+    (stage 1: results/p4/final_data_hashes_v1.json; M5: results/p6/stage2_data_mac_hashes_v1.json)."""
+    from lenser.baselines import _recorded_splits, prepare_sim
+    from lenser.data import digest
+
+    cfg = yaml.safe_load((repo / config).read_text())
+    sc_full = {**cfg["sim"], "expected_hashes": str(repo / cfg["sim"]["expected_hashes"])}
+    rec = _recorded_splits(sc_full, Path(sc_full["expected_hashes"]))[split]
     sc = {**cfg["sim"], "splits": {split: cfg["sim"]["splits"][split]}, "expected_hashes": None}
+    if "expected_hash_names" in sc:
+        sc.pop("expected_hash_names")
     data, info = prepare_sim({"name": cfg["name"], "sim": sc}, log=log, keep_hashes=True)
     if digest(info["hashes"][split]) != rec["digest"] or info["hashes"][split] != rec["hashes"]:
         raise SystemExit(f"the re-rendered {split} split differs from the recorded hashes")
@@ -83,7 +97,7 @@ def ensemble_scores(member_probs: list[np.ndarray], member_ranks: list[np.ndarra
             "m1_at_threshold": S.selective_risk(p, y, answer)}
 
 
-def run(repo: Path, ladder_path: Path, stage: str, device_name: str = "auto", log=print) -> dict:
+def run(repo: Path, ladder_path: Path, stage: str, device_name: str = "auto", log=print, models: str = "stage1") -> dict:
     import torch
 
     from lenser import evaluate as E
@@ -107,16 +121,28 @@ def run(repo: Path, ladder_path: Path, stage: str, device_name: str = "auto", lo
 
         def opener(d):
             return open_sealed_set_stage2(d, repo_root=repo)
+    if models == "m5" and stage != "confirm":
+        raise SystemExit("the M5 models are evaluated only at the confirm stage")
     rungs = list(ladder["rungs"])
     first = repo / "data" / "sealed" / L.set_name(ladder, rungs[0])
-    manifest = opener(first)["frozen_models"]
-    Xtr, ytr = final_split(repo, "train", log=log)
-    Xv, yv = final_split(repo, "val", log=log)
+    if models == "m5":
+        from lenser.seal import stage2_model_path
+
+        manifest = {k: v for k, v in opener(first)["stage2_models"].items() if "/p6_m5_v1/" in k}
+        model_path = lambda rel, opened: stage2_model_path(rel, opened, repo)            # noqa: E731
+        Xtr, ytr = final_split(repo, "train", log=log, config=M5_CONFIG)
+        Xv, yv = final_split(repo, "val", log=log, config=M5_CONFIG)
+    else:
+        manifest = opener(first)["frozen_models"]
+        model_path = lambda rel, opened: frozen_model_path(rel, opened, repo)            # noqa: E731
+        Xtr, ytr = final_split(repo, "train", log=log)
+        Xv, yv = final_split(repo, "val", log=log)
+    galaxy_rungs = set(s2["statistics"][GALAXY_RUNGS_KEY])
     grid = np.logspace(s2["m2"]["prior_grid"]["log10_min"], s2["m2"]["prior_grid"]["log10_max"], s2["m2"]["prior_grid"]["n"])
     members, t0 = {}, time.time()
     for rel in sorted(manifest):
         name, seed = pm.parse_model_file(rel)
-        model, mean, std, recorded = pm.load_frozen(frozen_model_path(rel, opener(first), repo), device)
+        model, mean, std, recorded = pm.load_frozen(model_path(rel, opener(first)), device)
         if recorded != name:
             raise ValueError(f"{rel}: checkpoint says {recorded!r}")
         Ftr, _ = pf.features(model, Xtr, mean, std, device)
@@ -125,14 +151,17 @@ def run(repo: Path, ladder_path: Path, stage: str, device_name: str = "auto", lo
         ref = rmd.score(Fv)
         head = model.vit.get_classifier() if hasattr(model, "vit") else model.fc
         W, b = head.weight.detach().float().cpu().numpy(), head.bias.detach().float().cpu().numpy()
-        la = S.LastLayerLaplace(W, b, Ftr)
-        sel = la.select_prior(Fv, yv, grid=grid)
+        if models == "m5":
+            la, sel = None, {"tau": None}
+        else:
+            la = S.LastLayerLaplace(W, b, Ftr)
+            sel = la.select_prior(Fv, yv, grid=grid)
         T = fit_temperature(Zv, yv)
-        key = f"{UNIT_OF_MODEL[name]}__s{seed}"
+        key = f"{'m5' if models == 'm5' else UNIT_OF_MODEL[name]}__s{seed}"
         members[key] = {"model": model, "mean": mean, "std": std, "rmd": rmd, "ref": ref, "laplace": la,
                         "prior": sel["tau"], "T": float(T), "rel": rel, "arrays": {}}
         del Ftr
-        log(f"{key}: fitted (tau {sel['tau']:.3g}, T {T:.3f}), {time.time() - t0:.0f} s")
+        log(f"{key}: fitted (tau {sel['tau']}, T {T:.3f}), {time.time() - t0:.0f} s")
     del Xtr
     # M1's threshold: the coverage quantile of the ENSEMBLE score (mean of member ranks) on R0 validation
     thresholds = {}
@@ -145,15 +174,15 @@ def run(repo: Path, ladder_path: Path, stage: str, device_name: str = "auto", lo
     for r in rungs:
         d = repo / "data" / "sealed" / L.set_name(ladder, r)
         opened = opener(d)
-        data = E.load_sealed_rung(d, ladder, opened)
+        data = E.load_sealed_rung(d, ladder, opened, meta_keys=("source_galaxy",) if r in galaxy_rungs else ())
         y = np.asarray(data["labels"]).astype(int)
         per = {}
         for key, m in members.items():
-            frozen_model_path(m["rel"], opened, repo)
+            model_path(m["rel"], opened)                                  # re-hashed for this rung
             F, Z = pf.features(m["model"], data["images"], m["mean"], m["std"], device)
             p0 = S.softmax(Z)
             p4 = S.softmax(Z / m["T"])
-            p2 = m["laplace"].predict(F)
+            p2 = m["laplace"].predict(F) if m["laplace"] is not None else p0
             rk = S.rank_against(m["rmd"].score(F), m["ref"])
             per[key] = (p0, p4, p2, rk)
             m["arrays"].update({f"{r}__p0": p0.astype(np.float32), f"{r}__p4": p4.astype(np.float32),
@@ -161,18 +190,23 @@ def run(repo: Path, ladder_path: Path, stage: str, device_name: str = "auto", lo
             if r == rungs[0]:
                 m["arrays"]["lens"] = np.asarray(data["lens"])
                 m["arrays"]["labels"] = y
+            if r in galaxy_rungs:
+                m["arrays"][f"{r}__galaxy"] = np.asarray(data["meta"]["source_galaxy"]).astype(np.int64)
         res = {}
         for u in sorted({k.split("__s")[0] for k in members}):
             ks = [k for k in sorted(per) if k.startswith(u + "__")]
             thr = thresholds[u]
             ranks = [per[k][3] for k in ks]
-            res[u] = {"M0": ensemble_scores([per[k][0] for k in ks], ranks, y, thr),
-                      "M4": ensemble_scores([per[k][1] for k in ks], ranks, y, thr),
-                      "M2": ensemble_scores([per[k][2] for k in ks], ranks, y, thr)}
+            if models == "m5":
+                res[u] = {"M5": ensemble_scores([per[k][0] for k in ks], ranks, y, thr)}
+            else:
+                res[u] = {"M0": ensemble_scores([per[k][0] for k in ks], ranks, y, thr),
+                          "M4": ensemble_scores([per[k][1] for k in ks], ranks, y, thr),
+                          "M2": ensemble_scores([per[k][2] for k in ks], ranks, y, thr)}
         out["rungs"][r] = res
         log(f"{r}: done, {time.time() - t0:.0f} s")
         del data
-    cache = repo / "data/cache/p6_stage2_methods" / ladder["name"]
+    cache = repo / "data/cache/p6_stage2_methods" / (ladder["name"] + ("__m5" if models == "m5" else ""))
     cache.mkdir(parents=True, exist_ok=True)
     for key, m in members.items():
         f = cache / f"{key}.npz"
@@ -190,6 +224,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ladder", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--stage", choices=["dev", "confirm"], default="dev")
+    ap.add_argument("--models", choices=["stage1", "m5"], default="stage1")
     ap.add_argument("--repo", default=".")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--allow-dirty", action="store_true")
@@ -198,11 +233,11 @@ def main(argv: list[str] | None = None) -> int:
     if out.exists():
         raise SystemExit(f"{out} exists: results are never overwritten")
     s2 = yaml.safe_load((repo / STAGE2).read_text())
-    prov = provenance.collect(seed=0, config={"stage2": s2, "ladder": args.ladder, "stage": args.stage},
+    prov = provenance.collect(seed=0, config={"stage2": s2, "ladder": args.ladder, "stage": args.stage, "models": args.models},
                               dataset_version=f"{args.ladder} ({args.stage})", entry_point=__file__, repo_root=repo,
                               packages=(*provenance.DEFAULT_PACKAGES, "torchvision", "timm", "astropy", "scipy"))
     code_at_start = provenance.code_fingerprint(repo)
-    res = run(repo, Path(args.ladder), args.stage, args.device)
+    res = run(repo, Path(args.ladder), args.stage, args.device, models=args.models)
     if provenance.code_fingerprint(repo) != code_at_start:
         prov["git_dirty"] = True
         print("WARNING: code changed during the run; the result is written but marked dirty")

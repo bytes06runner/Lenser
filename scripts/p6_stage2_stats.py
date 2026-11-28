@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Stage-2 confirmatory statistics (docs/preregistration_v2_draft.md §4-§5; configs/p6_stage2_v1.yaml; D-141).
+
+Inputs: the per-member arrays written by scripts/p6_stage2_methods.py (each file re-hashed against its results file):
+the stage-1 models (M0, M2, M4, M1) and, at the confirm stage, the M5 models (M5, M6).
+
+Families (each with Holm at the config's alpha; B resamples, stratified by class, clustered by source galaxy on the
+real-galaxy rungs; a verdict also needs the 4-of-5 seed rule):
+- M1 vs M0 softmax (AUGRC), M2 vs M0 and M4 vs M0 (worst-class Brier): every shifted rung x 3 architectures;
+- with M5: M5 vs M0 resnet18_pt and the head-to-head (worst-class Brier), M6 vs M5 softmax (AUGRC), 1 architecture;
+- controls (v2 only): M0's worst-class Brier on C1 vs R0 and on C2 vs F7_euclid_vis, 3 architectures, Holm 0.05.
+Per method: R0 non-inferiority. Per (method, architecture, rung): a label (fixes / helps / harms / no detectable
+effect); per factor family: fixed or not; and the registered verdict.
+
+Usage: python scripts/p6_stage2_stats.py --methods results/p6/stage2_<stage>_v1.json [--m5 <m5 methods file>] \
+         --out results/p6/stage2_stats_<stage>_v1.json [--n-boot N (development runs only)]
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+STAGE2 = Path("configs/p6_stage2_v1.yaml")
+
+
+def load_members(doc: dict, repo: Path) -> dict:
+    from lenser.hashing import file_sha256
+
+    out = {}
+    for key, f in doc["results"]["files"].items():
+        p = repo / f["path"]
+        if file_sha256(p) != f["sha256"]:
+            raise SystemExit(f"{p}: differs from its results file")
+        with np.load(p) as z:
+            out[key] = {k: z[k] for k in z.files}
+    return out
+
+
+def unit_members(members: dict, unit: str) -> list[dict]:
+    ks = sorted(k for k in members if k.split("__s")[0] == unit)
+    return [members[k] for k in ks]
+
+
+def pooled(ms: list[dict], arr: str) -> np.ndarray:
+    return np.mean([m[arr] for m in ms], axis=0)
+
+
+def m1_scores(ms: list[dict], rung: str) -> np.ndarray:
+    return np.mean([m[f"{rung}__rank"] for m in ms], axis=0)
+
+
+def compare(kind: str, a_ms, b_ms, rung, y, cfg, seed, clusters, a_arr="p0", b_arr="p0") -> dict:
+    """kind 'wcb': worst-class Brier of pooled a vs pooled b; 'augrc': M1 unfamiliarity (a) vs softmax max-prob (b)
+    on the same (pooled b) probabilities. Returns the test, the member-level changes and the fix bound inputs."""
+    from lenser import stage2_stats as T
+    from lenser.uncertainty import augrc
+
+    B = int(cfg["statistics"]["bootstrap_resamples"])
+    if kind == "wcb":
+        pa, pb = pooled(a_ms, f"{rung}__{a_arr}"), pooled(b_ms, f"{rung}__{b_arr}")
+        test = T.paired_bootstrap(T.wcb_change(pa, pb, y), B, y, seed, clusters)
+        mem = [T.wcb_change(a[f"{rung}__{a_arr}"], b[f"{rung}__{b_arr}"], y)(np.arange(len(y)))
+               for a, b in zip(a_ms, b_ms)]
+        fix_boot = np.array([T.wcb_of(pa, y)(r) for r in _draws(y, B, seed + 7, clusters)])
+        return {"test": test, "members": mem, "value": float(T.wcb_of(pa, y)(np.arange(len(y)))),
+                "fix_upper": T.upper_bound(fix_boot, cfg["_alpha_fix"])}
+    p = pooled(b_ms, f"{rung}__{b_arr}")
+    unf = m1_scores(a_ms, rung)
+    test = T.paired_bootstrap(T.augrc_change(p, y, -unf, p.max(1)), B, y, seed, clusters)
+    mem = [T.augrc_change(b[f"{rung}__{b_arr}"], y, -a[f"{rung}__rank"], b[f"{rung}__{b_arr}"].max(1))(np.arange(len(y)))
+           for a, b in zip(a_ms, b_ms)]
+    return {"test": test, "members": mem, "value": float(augrc(p, y, -unf))}
+
+
+def _draws(y, n, seed, clusters):
+    from lenser import stage2_stats as T
+
+    rng, rs = np.random.default_rng(seed), T.Resampler(y, clusters)
+    return [rs.draw(rng) for _ in range(n)]
+
+
+def m1_fixed(ms: list[dict], rung: str, y, thr: float) -> bool:
+    """M1 fixes a rung if its selective risk at the R0-validation 80% threshold is below the overall error rate
+    (an abstainer that drops a random 20%) minus 0.05."""
+    p = pooled(ms, f"{rung}__p0")
+    wrong = p.argmax(1) != y
+    ans = m1_scores(ms, rung) <= thr
+    return bool(ans.any() and np.mean(wrong[ans]) < np.mean(wrong) - 0.05)
+
+
+def run(stage1: dict, cfg: dict, m5: dict | None, thresholds: dict, log=print) -> dict:
+    from lenser import stage2_stats as T
+    from lenser.confirmatory import derive_seed
+
+    fam_cfg, st = cfg["families"], cfg["statistics"]
+    any_m = next(iter(stage1.values()))
+    rungs_avail = {k.split("__")[0] for k in any_m if k.endswith("__p0")}
+    shifted = [r for r in fam_cfg["shifted_rungs"] if r in rungs_avail]
+    y = any_m["labels"].astype(int)
+    units = sorted({k.split("__s")[0] for k in stage1})
+    clusters_of = lambda r: (any_m.get(f"{r}__galaxy") if r in st["cluster_by_galaxy_on"] else None)   # noqa: E731
+    out = {"families": {}, "r0_noninferiority": {}, "labels": {}, "family_verdicts": {}, "rungs": shifted}
+    plans = []
+    for meth, kind, arr in (("M1", "augrc", None), ("M2", "wcb", "p2"), ("M4", "wcb", "p4")):
+        plans.append((meth, kind, arr, units, lambda u: unit_members(stage1, u), lambda u: unit_members(stage1, u),
+                      "p0", st["holm_alpha"]["posthoc_each"]))
+    if m5 is not None:
+        plans.append(("M5", "wcb", "p0", ["resnet18_pt"], lambda u: unit_members(m5, "m5"),
+                      lambda u: unit_members(stage1, "resnet18_pt"), "p0", st["holm_alpha"]["retraining_each"]))
+        plans.append(("M6", "augrc", None, ["resnet18_pt"], lambda u: unit_members(m5, "m5"),
+                      lambda u: unit_members(m5, "m5"), "p0", st["holm_alpha"]["retraining_each"]))
+    for meth, kind, arr, us, a_of, b_of, b_arr, alpha in plans:
+        cfg["_alpha_fix"] = alpha / (len(us) * len(shifted))      # one-sided "fixes" bound at the family-wide level
+        rows = []
+        for u in us:
+            for r in shifted:
+                seed = derive_seed("stage2", meth, u, r)
+                c = compare(kind, a_of(u), b_of(u), r, y, cfg, seed, clusters_of(r), a_arr=arr or "p0", b_arr=b_arr)
+                rows.append({"method": meth, "unit": u, "rung": r, **c})
+        rej = T.holm([row["test"]["p_value"] for row in rows], alpha)
+        for row, rj in zip(rows, rej):
+            if kind == "wcb":
+                fixed = row["fix_upper"] < float(cfg["metrics"]["fix_bar"])
+            else:
+                fixed = m1_fixed(a_of(row["unit"]), row["rung"], y, thresholds[row["unit"] if meth == "M1" else "m5"])
+            row["holm_rejected"] = bool(rj)
+            row["label"] = T.label_row(row["test"], row["members"], rj, fixed, st["seed_rule"]["min_members_same_direction"])
+            row["test"] = {k: v for k, v in row["test"].items() if k != "boot"}
+        out["families"][meth] = rows
+        for u in us:
+            lab = {row["rung"]: row["label"] for row in rows if row["unit"] == u}
+            out["labels"][f"{meth}/{u}"] = lab
+            out["family_verdicts"][f"{meth}/{u}"] = T.family_verdict(lab, fam_cfg["factor_families"])
+            if kind == "wcb" and "R0" in rungs_avail:
+                pa, pb = pooled(a_of(u), f"R0__{arr}"), pooled(b_of(u), "R0__p0")
+                draws = _draws(y, int(st["bootstrap_resamples"]), derive_seed("stage2-r0", meth, u), None)
+                wa, wb = T.wcb_of(pa, y), T.wcb_of(pb, y)
+                d_w = np.array([wa(r) - wb(r) for r in draws])
+                d_a = np.array([np.mean(pa[r].argmax(1) == y[r]) - np.mean(pb[r].argmax(1) == y[r]) for r in draws])
+                out["r0_noninferiority"][f"{meth}/{u}"] = T.r0_noninferior(
+                    d_w, d_a, st["r0_noninferiority"]["max_worst_class_brier_increase"],
+                    st["r0_noninferiority"]["max_accuracy_drop"])
+        log(f"{meth}: {sum(r['holm_rejected'] for r in rows)} of {len(rows)} significant after Holm")
+    if {"C1_resample_euclid", "C2_euclid_contrast"} <= rungs_avail:
+        rows = []
+        for u in units:
+            ms = unit_members(stage1, u)
+            for ctl, ref in fam_cfg["controls"].items():
+                pc, pr = pooled(ms, f"{ctl}__p0"), pooled(ms, f"{ref}__p0")
+                test = T.paired_bootstrap(T.wcb_change(pc, pr, y), int(st["bootstrap_resamples"]), y,
+                                          derive_seed("stage2-control", u, ctl), None)
+                rows.append({"unit": u, "control": ctl, "reference": ref, "test": {k: v for k, v in test.items() if k != "boot"}})
+        for row, rj in zip(rows, T.holm([r["test"]["p_value"] for r in rows], st["holm_alpha"]["controls"])):
+            row["holm_rejected"] = bool(rj)
+        out["controls"] = rows
+    vt = fam_cfg["verdict"]
+    post = {}
+    for meth in ("M1", "M2", "M4"):
+        n_fixed = {u: sum(v["fixed"] for v in out["family_verdicts"][f"{meth}/{u}"].values()) for u in units}
+        r0_ok = all(out["r0_noninferiority"].get(f"{meth}/{u}", {"noninferior": True})["noninferior"] for u in units)
+        post[meth] = {"families_fixed": n_fixed, "r0_ok": r0_ok,
+                      "yes": bool(r0_ok and n_fixed.get("resnet18_pt", 0) >= vt["posthoc"]["resnet18_pt_min_families"]
+                                  and all(n >= vt["posthoc"]["other_architectures_min_families"]
+                                          for u, n in n_fixed.items() if u != "resnet18_pt"))}
+    out["verdict_posthoc"] = post
+    if m5 is not None:
+        unseen = fam_cfg["m5_unseen"]
+        ret = {}
+        for meth in ("M5", "M6"):
+            fv = out["family_verdicts"][f"{meth}/resnet18_pt"]
+            n = sum(fv[f]["fixed"] for f in unseen if f in fv)
+            r0_ok = out["r0_noninferiority"].get(f"{meth}/resnet18_pt", {"noninferior": True})["noninferior"]
+            ret[meth] = {"unseen_families_fixed": n, "r0_ok": r0_ok, "yes": bool(r0_ok and n >= vt["retraining"]["min_unseen_families"])}
+        out["verdict_retraining"] = ret
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    from lenser import provenance
+    from lenser.results_io import read_results, write_results
+
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--methods", required=True)
+    ap.add_argument("--m5", default=None)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--n-boot", type=int, default=None, help="development runs only; the confirm run uses the config")
+    ap.add_argument("--repo", default=".")
+    ap.add_argument("--allow-dirty", action="store_true")
+    args = ap.parse_args(argv)
+    repo, out = Path(args.repo), Path(args.out)
+    if out.exists():
+        raise SystemExit(f"{out} exists: results are never overwritten")
+    cfg = yaml.safe_load((repo / STAGE2).read_text())
+    doc = read_results(Path(args.methods))
+    if doc["provenance"].get("git_dirty"):
+        raise SystemExit(f"{args.methods} is marked dirty")
+    if args.n_boot is not None:
+        if doc["results"]["stage"] == "confirm":
+            raise SystemExit("--n-boot may not change the registered resamples of the confirm run")
+        cfg["statistics"]["bootstrap_resamples"] = int(args.n_boot)
+    m5 = None
+    if args.m5:
+        d5 = read_results(Path(args.m5))
+        if d5["provenance"].get("git_dirty"):
+            raise SystemExit(f"{args.m5} is marked dirty")
+        m5 = load_members(d5, repo)
+        thresholds = {**doc["results"]["m1_thresholds"], "m5": d5["results"]["m1_thresholds"]["m5"]}
+    else:
+        thresholds = doc["results"]["m1_thresholds"]
+    prov = provenance.collect(seed=0, config={"stage2": cfg, "methods": args.methods, "m5": args.m5},
+                              dataset_version=f"stage-2 methods outputs ({doc['results']['stage']})",
+                              entry_point=__file__, repo_root=repo)
+    code_at_start = provenance.code_fingerprint(repo)
+    res = {"stage": doc["results"]["stage"], "bootstrap_resamples": int(cfg["statistics"]["bootstrap_resamples"]),
+           **run(load_members(doc, repo), cfg, m5, thresholds)}
+    if provenance.code_fingerprint(repo) != code_at_start:
+        prov["git_dirty"] = True
+        print("WARNING: code changed during the run; the result is written but marked dirty")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_results(out, results=res, provenance=prov, allow_dirty=args.allow_dirty or prov["git_dirty"])
+    print(f"p6_stage2_stats: wrote {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
