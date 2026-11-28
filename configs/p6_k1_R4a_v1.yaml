@@ -1,0 +1,19 @@
+# Stage 2 K1 (R4a): the achieved in-domain reference (docs/preregistration_v2_draft.md §1; D-140). resnet18_pt with the M5
+# recipe, 1 seed, on 30,000 per class of the family's most severe rung with galaxies from the training buckets 0-7.
+# Descriptive. The images were rendered and stored beforehand (scripts/p6_stage2_data.py --store; record
+# results/p6/stage2_data_k1_real_v1.json, committed before prereg-v2); the job checks each file's SHA-256 and every
+# image hash against that record (lenser.baselines.prepare_npz). Never edit after its committed run.
+name: p6_k1_R4a_v1
+dataset: npz
+npz:
+  search_roots: [/kaggle/input]
+  splits:
+    train: {set: k1_R4a_train, record: results/p6/stage2_data_k1_real_v1.json}
+    val:   {set: k1_R4a_val, record: results/p6/stage2_data_k1_real_v1.json}
+models: [resnet18_pt]
+seeds: [0]
+pretrained: true
+train:
+  resnet18_pt: {epochs: 50, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, decay_norm_and_bias: false, augment: true, amp: true}
+comparisons: []
+max_seconds: 39600

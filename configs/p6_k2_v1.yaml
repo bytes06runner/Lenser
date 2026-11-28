@@ -1,0 +1,19 @@
+# Stage 2 K2: realistic-CDM separability (docs/preregistration_v2_draft.md §1; D-140). resnet18_pt with the M5 recipe,
+# 3 seeds, trained 3-class at F5_pyhalo_0.025 conditions (no_sub, pyHalo CDM, vortex), 30,000 per class. Its fresh test
+# set (k2_test, 2,500 per class) is evaluated only after models-frozen-v2. Images stored beforehand (record
+# results/p6/stage2_data_k2_v1.json, committed before prereg-v2) and checked by lenser.baselines.prepare_npz.
+# Never edit after its committed run.
+name: p6_k2_v1
+dataset: npz
+npz:
+  search_roots: [/kaggle/input]
+  splits:
+    train: {set: k2_train, record: results/p6/stage2_data_k2_v1.json}
+    val:   {set: k2_val, record: results/p6/stage2_data_k2_v1.json}
+models: [resnet18_pt]
+seeds: [0, 1, 2]
+pretrained: true
+train:
+  resnet18_pt: {epochs: 50, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, decay_norm_and_bias: false, augment: true, amp: true}
+comparisons: []
+max_seconds: 39600

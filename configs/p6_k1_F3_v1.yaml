@@ -1,0 +1,23 @@
+# Stage 2 K1 (F3): the achieved in-domain reference (docs/preregistration_v2_draft.md §1; D-140). resnet18_pt with the M5
+# recipe, 1 seed, trained on 30,000 per class of the family's most severe rung. Descriptive. Images re-rendered by the
+# job and checked against results/p6/stage2_data_mac_hashes_v1.json. Never edit after its committed run.
+name: p6_k1_F3_v1
+dataset: sim
+sim:
+  registry_name: p6_stage2_k1_F3
+  preset: deeplensesim_model_I
+  overrides: {main_halo_log10_mass_sigma: 0.2, lens_e_sigma: 0.2, shear_sigma: 0.08}
+  base_seed: 20261301
+  splits:
+    train: {split_id: 12, n_per_class: 30000}
+    val:   {split_id: 22, n_per_class: 3000}
+  workers: 4
+  expected_hashes: results/p6/stage2_data_mac_hashes_v1.json
+  expected_hash_names: {train: k1_F3_train, val: k1_F3_val}
+models: [resnet18_pt]
+seeds: [0]
+pretrained: true
+train:
+  resnet18_pt: {epochs: 50, batch_size: 128, lr: 3.0e-4, weight_decay: 0.05, warmup_epochs: 2, decay_norm_and_bias: false, augment: true, amp: true}
+comparisons: []
+max_seconds: 39600

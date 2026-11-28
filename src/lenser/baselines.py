@@ -121,7 +121,8 @@ def _recorded_splits(sc: dict, recorded_path: Path) -> dict:
     """The recorded entry of each of the config's splits (renamed through expected_hash_names if given)."""
     from lenser.results_io import read_results
 
-    rec = read_results(recorded_path)["results"]["splits"]
+    res = read_results(recorded_path)["results"]
+    rec = res["splits"] if "splits" in res else res["sets"]      # stage-1 records use "splits", stage 2 "sets" (D-140)
     names = sc.get("expected_hash_names") or {k: k for k in sc["splits"]}
     if set(names) != set(sc["splits"]):
         raise SystemExit(f"expected_hash_names {sorted(names)} must name exactly the splits {sorted(sc['splits'])}")
@@ -152,6 +153,42 @@ def precheck_recorded_hashes(settings: dict, sc: dict, recorded_path: Path, cond
         if h != want:
             raise SystemExit(f"{split}: the first images do not reproduce the recorded hashes in {recorded_path} "
                              "(package versions differ from the render probe?)")
+
+
+def prepare_npz(cfg: dict, repo: Path, search_roots: list, log=print) -> tuple[dict, dict]:
+    """Pre-rendered splits (stage 2, D-140): each split names a stored set of scripts/p6_stage2_data.py and its
+    committed record. The file is found under `search_roots`, its SHA-256 must equal the record's, and its image
+    hashes must equal the recorded list; the record must come from a clean run. Splits must be disjoint by hash."""
+    from lenser.hashing import assert_disjoint, file_sha256
+    from lenser.results_io import read_results
+
+    data, hashes, files = {}, {}, {}
+    for split, spec in cfg["npz"]["splits"].items():
+        doc = read_results(repo / spec["record"])
+        if doc["provenance"].get("git_dirty"):
+            raise SystemExit(f"{spec['record']} is marked dirty")
+        rec = doc["results"]["sets"][spec["set"]]
+        name = f"{spec['set']}.npz"
+        found = [p for r in search_roots if Path(r).exists() for p in Path(r).rglob(name)]
+        if len(found) != 1:
+            raise SystemExit(f"expected exactly one {name} under {search_roots}, found {[str(p) for p in found]}")
+        sha = file_sha256(found[0])
+        if sha != rec["file"]["sha256"]:
+            raise SystemExit(f"{found[0]}: SHA-256 differs from {spec['record']}")
+        with np.load(found[0]) as z:
+            h = [str(x) for x in z["hashes"]]
+            if h != rec["hashes"] or digest(h) != rec["digest"]:
+                raise SystemExit(f"{found[0]}: image hashes differ from {spec['record']}")
+            data[split] = (z["images"], z["labels"].astype(np.int64))
+        hashes[split], files[split] = h, {"path": str(found[0]), "sha256": sha, "record": spec["record"]}
+        log(f"loaded {split}: {len(h)} images from {found[0].name}")
+    assert_disjoint(hashes)
+    d = digest([f"{k}:{x}" for k in sorted(hashes) for x in hashes[k]])
+    info = {"files": files, "image_hash_digest": d, "splits_disjoint_by_content_hash": True,
+            "dataset_version": f"npz:{cfg['name']}:{d[:16]}",
+            "counts": {k: np.bincount(v[1], minlength=3).tolist() for k, v in data.items()},
+            "matches_recorded_hashes": True}
+    return data, info
 
 
 def check_recorded_hashes(hashes: dict[str, list[str]], sc: dict, recorded_path: Path) -> str:
@@ -381,6 +418,9 @@ def run_job(config_path: str, repo: Path, out: Path, entry_point: Path, restore_
         if cfg["sim"].get("expected_hashes"):
             cfg_s["sim"]["expected_hashes"] = str(repo / cfg["sim"]["expected_hashes"])
         data, info = prepare_sim(cfg_s, log=log)
+    elif cfg["dataset"] == "npz":
+        data, info = prepare_npz(cfg, repo, [r if Path(r).is_absolute() else str(repo / r) for r in cfg["npz"]["search_roots"]],
+                                 log=log)
     else:
         raise ValueError(f"unknown dataset {cfg['dataset']!r}")
     stamp = make_stamp(config_sha256=provenance.config_sha256(cfg), seed=int(cfg["seeds"][0]),

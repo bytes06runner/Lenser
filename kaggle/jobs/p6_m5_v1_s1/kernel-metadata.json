@@ -1,0 +1,17 @@
+{
+  "id": "srijeetbanerjee/lenser-p6-m5-v1-s1",
+  "title": "lenser-p6-m5-v1-s1",
+  "code_file": "launch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "srijeetbanerjee/lenser-src"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
