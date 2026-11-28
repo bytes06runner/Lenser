@@ -1,13 +1,16 @@
 # Stage 2 pre-registration (v1.0, final)
 
-Status: v1.0, final, 2026-11-29 (D-127, D-133, D-148). Binding from the commit tagged `prereg-v2`. That commit also
+Status: v1.0, final, 2026-11-29 (D-127, D-133, D-148 to D-151). Binding from the commit tagged `prereg-v2`. That commit also
 holds: the `SEAL.json` files of the fresh v2 ladder; the content hashes of every stage-2 training and validation set
 and the leakage check over them; the power file `results/p6/power_v2.json`; the GPU projection
 `results/p6/gpu_estimate_v2.json`; and the frozen M1, M2 and M4 settings' results on the v1 development set (§9). No
 stage-2 method or model is evaluated on any v2 image before this tag (the code refuses, §6). Machine form:
 `configs/p6_stage2_v1.yaml` and `configs/p6_stage2_tests_v1.yaml` (the second holds the head-to-head, H-M5c and the
-rules added after the second review, D-146 and D-148). Draft v0.1 was reviewed independently (D-133). The final draft
-was reviewed again (`docs/audits/P6_prereg_v2_review.md`); every blocking item was resolved before the tag (D-148).
+rules added after the second review, D-146, D-148 and D-151). Where the two configs differ, this plan and the tests
+config win: the keys `m3` and `metrics.conformal` of the never-edit `configs/p6_stage2_v1.yaml` are unused (§1, §3).
+Draft v0.1 was reviewed independently (D-133). The final draft was reviewed again
+(`docs/audits/P6_prereg_v2_review.md`; blocking items resolved in D-148) and re-checked
+(`docs/audits/P6_prereg_v2_recheck.md`; its two blocking items resolved in D-151).
 Any change after the tag is an amendment, recorded in `docs/decisions.md` and labelled in every result it touches.
 
 ## 0. Question and status of the claims
@@ -21,7 +24,7 @@ its five registered repairs mostly did not change that (D-115 to D-132). Stage 2
 > family of novel shifts, §2.)
 
 Outcome labels, the only ones the abstract may use, per method and architecture: **fixes**, **helps but does not fix**,
-**no detectable effect**, **harms** (§5).
+**negligible change** (significant but below the minimum effect, D-151), **no detectable effect**, **harms** (§5).
 
 ## 1. Units, methods and checks
 
@@ -88,7 +91,10 @@ Checks that are not repairs (descriptive unless stated):
 - **K2 realistic-CDM separability.** resnet18_pt trained 3-class at F5_pyhalo_0.025 conditions (no_sub, pyHalo CDM,
   vortex), 30,000 per class, 3 seeds. Statistic: the cdm-vs-no_sub AUROC on fresh images (2,500 per class) of the
   pooled 3 seeds, with a seed-and-image bootstrap interval. "Separated by this network" if the lower bound is
-  above 0.65; "not separated by this network" if the upper bound is below 0.55; "inconclusive" otherwise.
+  above 0.65; "not separated by this network" if the upper bound is below 0.55; "inconclusive" otherwise. With 3
+  seeds the seed resampling has only 10 distinct multisets, so the interval is coarse in the seed direction; the
+  image resampling carries most of it. Only `k2_train` and `k2_val` are uploaded to Kaggle (dataset
+  `lenser-p6-stage2-k2`); `k2_test` never leaves the Mac.
 
 ## 2. Test data: the fresh ladder v2
 
@@ -180,6 +186,10 @@ Checks that are not repairs (descriptive unless stated):
   coverage at the reference 80% threshold is at least 0.10 and (b) the one-sided upper bootstrap bound, at the same
   level alpha/m, of (selective risk minus the overall error rate, the risk of an abstainer that drops images at
   random) lies below -0.05 (D-148). M1 changes no probabilities, so it has no R0 Brier test; M6 inherits M5's.
+- **Minimum effect (D-151):** a change that passes the test and the seed rule but is smaller in size than 0.01
+  worst-class Brier (the R0 non-inferiority margin, i.e. a change already treated as negligible), or for M1/M6
+  smaller than 10% of the comparator's AUGRC on that rung, is labelled "negligible change", in either direction. It
+  is neither "helps", "fixes" nor "harms". Every label is reported with its effect size and interval.
 - **Families:** a factor family (F1 ... F7, R4a, R4b, N; 10 families) is fixed if a strict majority of its
   severities are fixed (a 2-rung family needs both).
 - **Verdict:**
@@ -189,7 +199,9 @@ Checks that are not repairs (descriptive unless stated):
     passes the R0 rule. Fixes on F1-F3, N2, F7 and R4a are reported separately as covered.
   - "Which kind": if only one kind is "yes", that kind. If both: retraining if the head-to-head has more rungs where
     M5 is significantly better (fixes or helps) than where it is worse (harms); post hoc if the reverse; otherwise
-    "no detectable difference" (D-148).
+    "no detectable difference" (D-148). The head-to-head PICK (M2 or M4) only chooses the comparator; its
+    development margin is tiny (`results/p6/stage2_stats_dev_v2.json`), so it says nothing about which post-hoc
+    method is better.
   - Anything else is reported with the per-rung labels.
 - **H-M5c:** on F7_euclid_vis and R4a, M5's worst-class Brier is below 0.60 and significantly lower than that of
   the stage-1 fix-3 ensemble (PSF and noise randomisation only; same architecture, seeds, recipe and data size),
@@ -268,6 +280,9 @@ Every item below was chosen AFTER seeing stage-1 sealed results (decisions in br
     coverage and bound; N = N1 only for M5 and M6; M6's reference split and inherited R0 rule; the "which kind",
     control-family and M0-replication rules; the secondary metrics kept and those dropped; M3 dropped.
 
+18. The minimum effect for "helps", "fixes" and "harms" (D-151), after seeing that on the development set M2 and M4
+    pass the significance test on almost every rung with changes too small to matter.
+
 None of these choices used a v2 image.
 
 ## 9. Development results committed before the tag
@@ -275,9 +290,12 @@ None of these choices used a v2 image.
 The frozen settings of M1, M2 and M4 are run once on the v1 development set and committed before the tag:
 - `results/p6/stage2_dev_v1.json` (`scripts/p6_stage2_methods.py --stage dev`, the 15 stage-1 models on the v1
   ladder), with its per-member arrays;
-- `results/p6/stage2_stats_dev_v1.json` (`scripts/p6_stage2_stats.py`, B = 2,000 as allowed for development), which
-  holds the head-to-head pick read by the confirm run;
-- `results/p6/power_v2.json` (`scripts/p6_power_v2.py`). It covers M1, M2 and M4 on the 20 stage-1-defined rungs
+- `results/p6/stage2_stats_dev_v2.json` (`scripts/p6_stage2_stats.py`, the registered B = 20,000, with every rule of
+  this plan including D-151's minimum effect), which holds the head-to-head pick read by the confirm run
+  (`--pick`). The earlier `results/p6/stage2_stats_dev_v1.json` (same B, before D-151) is kept; its pick is the same,
+  because the pick depends only on mean worst-class Brier, not on labels;
+- `results/p6/power_v2.json` (`scripts/p6_power_v2.py`, from `stage2_stats_dev_v1.json`; it uses only the
+  bootstrap intervals, which D-151 does not change). It covers M1, M2 and M4 on the 20 stage-1-defined rungs
   (family size 60 on v1, against 66 on v2). It says nothing about M5, M6, the head-to-head or H-M5c, which have no
   development models.
 

@@ -284,7 +284,11 @@ def run(stage1: dict, cfg: dict, m5: dict | None, thresholds: dict, log=print, t
                 out["m1_fix"][f"{meth}/{row['unit']}/{row['rung']}"] = mf
                 fixed = mf["fixed"]
             row["holm_rejected"] = bool(rj)
-            row["label"] = T.label_row(row["test"], row["members"], rj, fixed, st["seed_rule"]["min_members_same_direction"])
+            me = tests["min_effect"]
+            row["min_effect"] = (float(me["worst_class_brier"]) if kind == "wcb"
+                                 else float(me["augrc_relative"]) * row["value_softmax"])               # D-151
+            row["label"] = T.label_row(row["test"], row["members"], rj, fixed, st["seed_rule"]["min_members_same_direction"],
+                                       row["min_effect"])
             row["test"] = {k: v for k, v in row["test"].items() if k != "boot"}
         out["families"][meth] = rows
         for u in us:
@@ -399,8 +403,11 @@ def main(argv: list[str] | None = None) -> int:
     doc = read_results(Path(args.methods))
     if doc["provenance"].get("git_dirty"):
         raise SystemExit(f"{args.methods} is marked dirty")
-    if doc["results"]["stage"] == "confirm" and Path(doc["results"]["ladder"]).as_posix() != CONFIRM_LADDER:
-        raise SystemExit(f"the confirm run is on {CONFIRM_LADDER}, not {doc['results']['ladder']}")
+    def on_confirm_ladder(d: dict, what: str) -> None:
+        if d["results"]["stage"] == "confirm" and Path(d["results"].get("ladder", "")).as_posix() != CONFIRM_LADDER:
+            raise SystemExit(f"{what}: the confirm run is on {CONFIRM_LADDER}, not {d['results'].get('ladder')}")
+
+    on_confirm_ladder(doc, "--methods")
     if args.n_boot is not None:
         if doc["results"]["stage"] == "confirm":
             raise SystemExit("--n-boot may not change the registered resamples of the confirm run")
@@ -423,10 +430,14 @@ def main(argv: list[str] | None = None) -> int:
             d3 = read_results(Path(args.fix3))
             if d3["provenance"].get("git_dirty") or d3["results"]["stage"] != doc["results"]["stage"]:
                 raise SystemExit("--fix3 must be a clean methods file of the same stage")
+            on_confirm_ladder(d3, "--fix3")
             fix3 = load_members(d3, repo)
         d5 = read_results(Path(args.m5))
         if d5["provenance"].get("git_dirty"):
             raise SystemExit(f"{args.m5} is marked dirty")
+        if d5["results"]["stage"] != doc["results"]["stage"]:
+            raise SystemExit("--m5 must be a methods file of the same stage")
+        on_confirm_ladder(d5, "--m5")
         m5 = load_members(d5, repo)
         thresholds = {**doc["results"]["m1_thresholds"], "m5": d5["results"]["m1_thresholds"]["m5"]}
     else:

@@ -1305,3 +1305,21 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - **M5 and the simulated K1 families:** already pre-checked by the job itself (2 images per class re-rendered against the recorded hashes before any rendering) and by `tests/test_stage2_jobs.py`. Stage-1 fix 3 used the same check on Kaggle and matched the Mac's hashes.
 - **Development statistics at the registered B = 20,000, not 2,000.** At B = 2,000 the smallest attainable p is about 1e-3, above every Holm step for 60 tests (about 2.8e-4). So a development run at 2,000 could label nothing, and its labels would be uninformative. The head-to-head pick and the power file do not depend on this.
 - **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** before each remaining long step, a quick rehearsal was run on real-sized data. It caught two more bugs that would have crashed at the very end, and confirmed that the uploaded training files load and train correctly.
+
+### D-151 | 2026-11-29 | P6 | Re-check of the stage-2 plan: two blocking items fixed; minimum effect for the labels; GPU approval
+- **Re-check** (`docs/audits/P6_prereg_v2_recheck.md`, independent reviewer). All 11 blocking items of the first review are resolved in code and plan. The §6 preconditions pass, and the reviewer recomputed the head-to-head pick independently and got the same answer. Two new blocking items:
+  1. **Plan §9 said B = 2,000** for the development statistics; they used 20,000 (D-150). Corrected.
+  2. **The confirm-ladder guard checked only the stage-1 methods file.** Now `scripts/p6_stage2_stats.py` also refuses an M5 or fix-3 file that is not on `configs/p6_ladder_v2.yaml` (or not of the same stage). `scripts/p6_stage2_methods.py` refuses the confirm stage on any ladder other than v2, and the development stage on any ladder other than v1. Tests: `tests/test_p6_stage2_review.py`, `tests/test_p6_stage2_h2h.py`.
+- **Minimum effect (taken from the re-check's suggestions, chosen after seeing the development statistics; plan §5, §8 item 18):** on the development set M2 and M4 passed the significance test on almost every rung, some with changes near 1e-5, because every image moves the same way. So a Holm-significant change that passes the seed rule is labelled **"negligible change"**, not helps, fixes or harms, if it is smaller than:
+  - 0.01 in worst-class Brier (the R0 non-inferiority margin, a change the plan already treats as negligible);
+  - for M1/M6, 10% of the comparator's AUGRC on the rung.
+
+  Settings: `min_effect` in `configs/p6_stage2_tests_v1.yaml`. The development statistics are re-run with this rule as `results/p6/stage2_stats_dev_v2.json`, whose pick the confirm run reads. `stage2_stats_dev_v1.json` is kept; its pick is the same, because the pick depends only on means.
+- **Also from the re-check:**
+  - The plan states that it and the tests config win over the never-edit config's unused `m3` and `metrics.conformal` keys.
+  - It states that the pick's development margin is tiny, so the pick says nothing about which post-hoc method is better.
+  - It states that K2's 3 seeds give only 10 seed multisets.
+  - It states that only `k2_train` and `k2_val` are uploaded (dataset `lenser-p6-stage2-k2` holds exactly these two files, listed 2026-11-28).
+  - Not changed: `lenser.seal.open_sealed_set_for_fixes` keeps its stage-1 behaviour (its fixture tests have no `prereg-v2`); the guard is in `scripts/p6_predict_fixes.py`, the only caller.
+- **GPU (rule 9):** the projection `results/p6/gpu_estimate_v2.json` (M5, K1 and K2; within one weekly quota) is approved by Srijeet's message of 2026-11-29: "Use Kaggle GPU, use whatever, use my CPU, anything you want". At most two sessions run at a time. If the quota forces a cut, the registered cut rule applies in its order.
+- **In plain words (drafted 2026-11-29 at Srijeet's request, not his own words):** the second check of the final plan found one wrong number in the text and one missing safety check, both fixed. A tiny but consistent improvement no longer counts as "helps": it must be at least as large as the change we already call negligible.

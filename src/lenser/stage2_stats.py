@@ -151,12 +151,13 @@ def seed_rule(member_changes: list[float], sign: int, k: int = 4) -> bool:
 # ------------------------------------------------------------------ verdicts
 
 
-def label_row(test: dict, member_changes: list[float], alpha_holm_rejected: bool, fixed: bool, k: int = 4) -> str:
-    """'fixes' | 'helps' | 'harms' | 'no detectable effect' for one (method, architecture, rung)."""
-    if alpha_holm_rejected and test["estimate"] < 0 and seed_rule(member_changes, -1, k):
-        return "fixes" if fixed else "helps"
-    if alpha_holm_rejected and test["estimate"] > 0 and seed_rule(member_changes, +1, k):
-        return "harms"
+def label_row(test: dict, member_changes: list[float], alpha_holm_rejected: bool, fixed: bool, k: int = 4,
+              min_effect: float = 0.0) -> str:
+    """'fixes' | 'helps' | 'harms' | 'negligible change' | 'no detectable effect' for one (method, architecture, rung).
+    A significant change smaller than `min_effect` in size (D-151) is 'negligible change', in either direction."""
+    for sign, label in ((-1, "fixes" if fixed else "helps"), (+1, "harms")):
+        if alpha_holm_rejected and np.sign(test["estimate"]) == sign and seed_rule(member_changes, sign, k):
+            return label if abs(test["estimate"]) >= min_effect else "negligible change"
     return "no detectable effect"
 
 

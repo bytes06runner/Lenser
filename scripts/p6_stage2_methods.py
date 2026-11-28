@@ -290,6 +290,9 @@ def main(argv: list[str] | None = None) -> int:
     repo, out = Path(args.repo), Path(args.out)
     if out.exists():
         raise SystemExit(f"{out} exists: results are never overwritten")
+    want = {"confirm": "configs/p6_ladder_v2.yaml", "dev": "configs/p4_ladder_v1.yaml"}[args.stage]
+    if Path(args.ladder).as_posix() != want:                                                       # D-151
+        raise SystemExit(f"the {args.stage} stage runs on {want}, not {args.ladder}")
     s2 = yaml.safe_load((repo / STAGE2).read_text())
     prov = provenance.collect(seed=0, config={"stage2": s2, "ladder": args.ladder, "stage": args.stage, "models": args.models},
                               dataset_version=f"{args.ladder} ({args.stage})", entry_point=__file__, repo_root=repo,

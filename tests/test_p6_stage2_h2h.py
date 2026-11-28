@@ -109,8 +109,14 @@ def test_confirm_stats_need_pick_and_fix3(tmp_path, monkeypatch):
 
 def test_methods_fix3_mode_only_at_confirm(tmp_path):
     mt = load_module("scripts/p6_stage2_methods.py", "p6_stage2_methods_h2h")
-    with pytest.raises(SystemExit, match="confirm stage"):
+    with pytest.raises(SystemExit, match="dev stage runs on configs/p4_ladder_v1.yaml"):     # D-151
         mt.main(["--ladder", "configs/p6_ladder_v2.yaml", "--out", str(tmp_path / "x.json"), "--models", "fix3",
+                 "--repo", str(REPO_ROOT)])
+    with pytest.raises(SystemExit, match="confirm stage"):
+        mt.main(["--ladder", "configs/p4_ladder_v1.yaml", "--out", str(tmp_path / "x.json"), "--models", "fix3",
+                 "--repo", str(REPO_ROOT)])
+    with pytest.raises(SystemExit, match="confirm stage runs on configs/p6_ladder_v2.yaml"):
+        mt.main(["--ladder", "configs/p4_ladder_v1.yaml", "--stage", "confirm", "--out", str(tmp_path / "x.json"),
                  "--repo", str(REPO_ROOT)])
     text = (REPO_ROOT / "scripts/p6_stage2_methods.py").read_text()
     body = text.split("def run_fix3", 1)[1].split("\ndef ", 1)[0]

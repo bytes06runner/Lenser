@@ -196,7 +196,7 @@ def test_stats_and_power_main_write_their_files_end_to_end(tmp_path, monkeypatch
         np.savez(f, **m)
         files[k] = {"path": str(f), "sha256": file_sha256(f)}
     prov = provenance.collect(seed=0, config={"name": "toy"}, dataset_version="toy",
-                              entry_point=str(REPO_ROOT / "scripts/p6_stage2_methods.py"),
+                              entry_point=str(REPO_ROOT / "scripts/verify_bib.py"),        # any committed, rarely edited script
                               repo_root=REPO_ROOT)
     prov["git_dirty"] = False
     write_results(tmp_path / "m.json", results={"stage": "dev", "ladder": "configs/p4_ladder_v1.yaml", "files": files,
@@ -214,3 +214,31 @@ def test_stats_and_power_main_write_their_files_end_to_end(tmp_path, monkeypatch
     monkeypatch.setattr(rio, "read_results", lambda p: clean if Path(p).name == "s.json" else real(p))
     pw.main([str(tmp_path / "s.json"), str(tmp_path / "p.json"), "--repo", str(REPO_ROOT), "--allow-dirty"])
     assert real(tmp_path / "p.json")["results"]["M2"]["family_size"] == 3 * 3
+
+
+def test_negligible_changes_are_not_labelled_helps_or_harms():
+    t = {"estimate": -0.004}
+    assert T.label_row(t, [-1e-3] * 5, True, False, 4, 0.01) == "negligible change"
+    assert T.label_row(t, [-1e-3] * 5, True, True, 4, 0.01) == "negligible change"
+    assert T.label_row({"estimate": -0.02}, [-1e-2] * 5, True, False, 4, 0.01) == "helps"
+    assert T.label_row({"estimate": 0.004}, [1e-3] * 5, True, False, 4, 0.01) == "negligible change"
+    assert T.label_row({"estimate": 0.02}, [1e-2] * 5, True, False, 4, 0.01) == "harms"
+    assert T.label_row(t, [-1e-3] * 5, False, False, 4, 0.01) == "no detectable effect"
+    assert TESTS["min_effect"] == {"worst_class_brier": 0.01, "augrc_relative": 0.10}
+
+
+def test_confirm_stats_refuse_m5_or_fix3_files_from_another_ladder(tmp_path, monkeypatch):
+    base = {"provenance": {"git_dirty": False}, "results": {"stage": "confirm", "files": {}, "m1_thresholds": {"m5": 0.5},
+                                                              "ladder": "configs/p6_ladder_v2.yaml"}}
+    bad = {"provenance": {"git_dirty": False}, "results": {**base["results"], "ladder": "configs/p4_ladder_v1.yaml"}}
+    docs = {"c.json": base, "m5.json": bad, "f3.json": bad, "dev.json": {"provenance": {"git_dirty": False},
+                                                                          "results": {"stage": "dev", "head_to_head_pick": {"pick": "M2"}}}}
+    monkeypatch.setattr("lenser.results_io.read_results", lambda p: docs[p.name])
+    monkeypatch.setattr(st, "committed_at_tag", lambda p, r: None)
+    with pytest.raises(SystemExit, match="--fix3: the confirm run is on"):
+        st.main(["--methods", str(tmp_path / "c.json"), "--m5", str(tmp_path / "m5.json"), "--pick", str(tmp_path / "dev.json"),
+                 "--fix3", str(tmp_path / "f3.json"), "--out", str(tmp_path / "o.json"), "--repo", str(REPO_ROOT)])
+    docs["f3.json"] = base
+    with pytest.raises(SystemExit, match="--m5: the confirm run is on"):
+        st.main(["--methods", str(tmp_path / "c.json"), "--m5", str(tmp_path / "m5.json"), "--pick", str(tmp_path / "dev.json"),
+                 "--fix3", str(tmp_path / "f3.json"), "--out", str(tmp_path / "o.json"), "--repo", str(REPO_ROOT)])

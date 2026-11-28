@@ -63,3 +63,10 @@ m0_replication:
           F6_los_1, F7_euclid_vis, F7_hst_f160w, R4a, R4b]
 
 secondary_descriptive: [brier, worst_class_brier, nll, accuracy, confident_error_rate, ece_15_equal_mass, collapse]
+
+min_effect:
+  # D-151 (after the re-check, docs/audits/P6_prereg_v2_recheck.md): a Holm-significant change that passes the seed
+  # rule but is smaller than this in size is labelled "negligible change", not "helps", "fixes" or "harms". Chosen
+  # after seeing that on the development set M2 and M4 pass the tests with changes far too small to matter.
+  worst_class_brier: 0.01      # the R0 non-inferiority margin: a change we already treat as negligible on R0
+  augrc_relative: 0.10         # 10% of the comparator's (softmax) AUGRC on the rung
