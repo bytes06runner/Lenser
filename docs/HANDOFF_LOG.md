@@ -215,3 +215,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-24 17:31 IST | Account A | Phase P6 (stage 2 build) | after 1fdedec
 - The session ended and stopped the Mac jobs. Three v2 real-galaxy rungs are sealed and committed; R4b, the dev run and the gen_a download need restarting (exact commands in HANDOFF.md). K2 and gen_b keep running on Kaggle; K1 needs the COSMOS fix (dataset uploaded).
+
+## 2026-11-28 10:09 IST | Account A | Phase P6 (stage 2 build) | after 0c11d56
+- GPU quota reset: fix 3 training. All stage-2 analysis code committed (D-139 to D-144). v2 ladder 22/25 sealed. Mac queue (frozen clone) renders K2, K1-real, the last 3 v2 rungs, then the dev run.
