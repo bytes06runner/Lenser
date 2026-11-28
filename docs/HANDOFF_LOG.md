@@ -218,3 +218,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-28 10:09 IST | Account A | Phase P6 (stage 2 build) | after 0c11d56
 - GPU quota reset: fix 3 training. All stage-2 analysis code committed (D-139 to D-144). v2 ladder 22/25 sealed. Mac queue (frozen clone) renders K2, K1-real, the last 3 v2 rungs, then the dev run.
+
+## 2026-11-28 11:38 IST | Account A | Phase P6 (stage 2 build) | after 6909c9c
+- Session restart: the K2 render survived; the Mac queue was restarted detached (nohup). gen_e failed on a transient colossus cache error and was re-pushed. Fix 3 is still training.
