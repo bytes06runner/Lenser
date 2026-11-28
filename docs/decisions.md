@@ -1220,3 +1220,9 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 
   Real-galaxy ids must keep the v2 test pool (bucket 8) away from every training or validation set and from the v1 test pool, and keep the v1 test pool away from every training set. It reads the committed records and the verified sealed sidecars. It runs once the K2 and K1-real records exist.
 - **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** 22 of the 25 fresh test sets are drawn and sealed; the last three, all with realistic dark matter, are being drawn on the Mac. A final check will prove that no stage-2 image or real galaxy was used anywhere else before the plan is locked.
+
+### D-143 | 2026-11-28 | P6 | Stage-2 checks K1 and K2: analysis code
+- `scripts/p6_stage2_checks.py` (tests in `tests/test_p6_stage2_stats.py`) runs only after `models-frozen-v2`, through `require_stage2`, `stage2_model_path` and `open_sealed_set_stage2`.
+  - **K2:** the 3 K2 models on the registered fresh K2 test split (stored; file and image hashes checked against the committed record). It reports the AUROC of pooled p(cdm) for cdm vs no_sub, with a seed-and-image bootstrap interval (20,000 resamples), read with the registered three-way rule.
+  - **K1:** each family's model on that family's most severe v2 rung (worst-class Brier, Brier and accuracy), beside M0 resnet18_pt. Descriptive.
+- **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** the code that answers "could any network of this kind see realistic dark matter at all?" and "how well does a network do when it has seen the shift?" is written and tested now, before any of those networks exists.

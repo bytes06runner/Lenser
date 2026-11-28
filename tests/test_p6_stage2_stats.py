@@ -38,3 +38,18 @@ def test_toy_analysis_labels_m4_as_fixing_and_m2_as_no_effect():
     assert out["family_verdicts"]["M4/resnet18_pt"]["F1"]["n_fixed"] == 2
     assert all(r["label"] in ("fixes", "helps") for r in out["families"]["M1"])     # the score ranks errors last
     assert "R0" not in out["rungs"] and "M4/resnet18_pt" in out["r0_noninferiority"]
+
+
+def test_k2_auc_interval_and_reading():
+    ck = load_module("scripts/p6_stage2_checks.py", "p6_stage2_checks_t")
+    rng = np.random.default_rng(5)
+    y = np.repeat(np.arange(3), 200)
+    sep = [np.c_[1 - (y == 1) * 0.8 - 0.1, (y == 1) * 0.8 + 0.1, np.zeros(600)] + rng.uniform(0, 0.05, (600, 3)) for _ in range(3)]
+    sep = [p / p.sum(1, keepdims=True) for p in sep]
+    r = ck.k2_auc_interval(sep, y, 300, 1)
+    assert r["auc"] > 0.95 and ck.k2_reading(r["ci95"], CFG) == "separated by this network"
+    noise = [rng.dirichlet(np.ones(3), 600) for _ in range(3)]
+    r2 = ck.k2_auc_interval(noise, y, 300, 1)
+    assert ck.k2_reading(r2["ci95"], CFG) in ("not separated by this network", "inconclusive")
+    assert ck.k2_reading([0.40, 0.54], CFG) == "not separated by this network"
+    assert ck.k2_reading([0.50, 0.70], CFG) == "inconclusive"
