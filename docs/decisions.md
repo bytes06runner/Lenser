@@ -1208,3 +1208,15 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - Timing check: 20,000 resamples take about 5 s per Brier test, about 20 s with galaxy clusters and about 45 s per AUGRC test, so the whole analysis runs in about an hour on the Mac.
 - **`scripts/p6_stage2_methods.py`**: stores each image's source-galaxy id on the real-galaxy rungs (for the clustered bootstrap). `--models m5` (confirm stage only) gives M5's probabilities and M6's scores, with Gaussians on M5's own training split. Both splits are re-rendered and hash-checked; a test checks that a mismatched split is refused. The §9 dev run will use this version (the earlier queue was stopped before reaching it; the K2 render continued untouched).
 - **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** the code that will decide whether each stage-2 repair "fixes", "helps", "harms" or "does nothing" is written and tested before any stage-2 result exists, so the yardstick cannot be bent afterwards.
+
+### D-142 | 2026-11-28 | P6 | v2 ladder status; the stage-2 leakage check
+- **v2 ladder:** 22 of 25 rungs are generated, sealed and committed, and every seal verifies. 18 come from Kaggle CPU (0897d0f) and 4 real-galaxy rungs from the Mac. gen_b ran out of its 12-hour session after F5_pyhalo_0.025 and 0.05. F5_pyhalo_0.1, F6_los_0.5 and F6_los_1 are rendered on the Mac in the frozen clone; partial Kaggle blocks are not mixed in, because their stamps record another environment.
+- **`scripts/p6_stage2_leakage.py`:** before the tag, content hashes of every stage-1 and stage-2 set must be pairwise disjoint between groups. The groups:
+  - the final train and val splits, merged with fix 3's augmented re-renders of the same lenses (identical images there are by design);
+  - the fix data;
+  - the v1 ladder;
+  - M5 train and val, the fresh val_shift, K1 per family and split, K2 train, val and test;
+  - the v2 ladder.
+
+  Real-galaxy ids must keep the v2 test pool (bucket 8) away from every training or validation set and from the v1 test pool, and keep the v1 test pool away from every training set. It reads the committed records and the verified sealed sidecars. It runs once the K2 and K1-real records exist.
+- **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** 22 of the 25 fresh test sets are drawn and sealed; the last three, all with realistic dark matter, are being drawn on the Mac. A final check will prove that no stage-2 image or real galaxy was used anywhere else before the plan is locked.
