@@ -138,10 +138,11 @@ def m1_fix(ms: list[dict], rung: str, y, thr: float, n_boot: int, seed: int, clu
     vals = np.array([gap(r) for r in _draws(y, n_boot, seed + 11, clusters)])
     vals = vals[np.isfinite(vals)]
     cov = float(ans.mean())
-    ub = T.upper_bound(vals, alpha) if len(vals) else float("nan")
+    ub = T.upper_bound(vals, alpha) if len(vals) else None          # None: nothing answered in any resample (D-149)
     return {"coverage": cov, "selective_risk": float(wrong[ans].mean()) if ans.any() else None,
             "error_rate": float(wrong.mean()), "gap": float(gap(every)) if ans.any() else None, "gap_upper": ub,
-            "fixed": bool(cov >= float(rule["min_coverage"]) and np.isfinite(ub) and ub < -float(rule["margin"]))}
+            "n_resamples_answered": int(len(vals)),
+            "fixed": bool(cov >= float(rule["min_coverage"]) and ub is not None and ub < -float(rule["margin"]))}
 
 
 def descriptive(p: np.ndarray, y: np.ndarray, cfg: dict) -> dict:
@@ -216,6 +217,9 @@ def run(stage1: dict, cfg: dict, m5: dict | None, thresholds: dict, log=print, t
     from lenser import stage2_stats as T
     from lenser.confirmatory import derive_seed
 
+    import copy
+
+    cfg = copy.deepcopy(cfg)        # never change the caller's dict: its hash is in the provenance (D-149)
     if tests is None:
         tests = yaml.safe_load((Path(__file__).resolve().parents[1] / TESTS).read_text())
     fam_cfg, st = cfg["families"], cfg["statistics"]

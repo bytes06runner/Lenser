@@ -1,6 +1,8 @@
 """D-148: the rules added to the stage-2 analysis before the prereg-v2 tag, after the independent review
 (docs/audits/P6_prereg_v2_review.md)."""
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 import yaml
@@ -175,3 +177,40 @@ def test_gpu_estimate_v2_counts_models_and_sessions():
     r = ge.estimate(fix3, jobs)
     assert r["jobs"]["a"]["sessions"] == 2 and r["jobs"]["a"]["gpu_hours"] == pytest.approx(5 + 2 * 600 / 3600)
     assert r["jobs"]["b"]["gpu_hours"] == pytest.approx(1.0) and r["total_gpu_hours"] == pytest.approx(6 + 1200 / 3600)
+
+
+def test_stats_and_power_main_write_their_files_end_to_end(tmp_path, monkeypatch):
+    """D-149: the real entry points, through write_results, on a toy development set that includes a rung where
+    every image is refused (all ranks 1.0). Catches non-finite values and provenance mismatches at the write."""
+    from lenser import provenance
+    from lenser.hashing import file_sha256
+    from lenser.results_io import read_results, write_results
+
+    pw = load_module("scripts/p6_power_v2.py", "p6_power_v2_e2e")
+    rungs = ["R0", "F1_psf_0.2", "F2_noise_x8", "R4a"]
+    s1 = _stage1(rungs)
+    files = {}
+    for k, m in s1.items():
+        m["F2_noise_x8__rank"] = np.ones(N)                           # saturated: M1 answers nothing
+        f = tmp_path / f"{k}.npz"
+        np.savez(f, **m)
+        files[k] = {"path": str(f), "sha256": file_sha256(f)}
+    prov = provenance.collect(seed=0, config={"name": "toy"}, dataset_version="toy",
+                              entry_point=str(REPO_ROOT / "scripts/p6_stage2_methods.py"),
+                              repo_root=REPO_ROOT)
+    prov["git_dirty"] = False
+    write_results(tmp_path / "m.json", results={"stage": "dev", "ladder": "configs/p4_ladder_v1.yaml", "files": files,
+                  "m1_thresholds": {u: 0.5 for u in ("resnet18_pt", "resnet18_scratch", "vit_tiny")}},
+                  provenance=prov, allow_dirty=True)
+    st.main(["--methods", str(tmp_path / "m.json"), "--out", str(tmp_path / "s.json"), "--n-boot", "99",
+             "--repo", str(REPO_ROOT), "--allow-dirty"])
+    doc = read_results(tmp_path / "s.json")
+    assert doc["results"]["m1_fix"]["M1/resnet18_pt/F2_noise_x8"]["gap_upper"] is None
+    assert "head_to_head_pick" in doc["results"]
+    clean = {**doc, "provenance": {**doc["provenance"], "git_dirty": False}}      # dirty only while code is edited
+    import lenser.results_io as rio
+
+    real = rio.read_results
+    monkeypatch.setattr(rio, "read_results", lambda p: clean if Path(p).name == "s.json" else real(p))
+    pw.main([str(tmp_path / "s.json"), str(tmp_path / "p.json"), "--repo", str(REPO_ROOT), "--allow-dirty"])
+    assert real(tmp_path / "p.json")["results"]["M2"]["family_size"] == 3 * 3

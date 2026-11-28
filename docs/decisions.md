@@ -1293,3 +1293,15 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - **Fix:** with nothing answered, the selective risk is now None (undefined), not NaN. The methods file's descriptive AUGRC values now use the tie rule of D-148 (`augrc_tied`), the same as the statistics. Tests: `tests/test_stage2.py`, and `tests/test_p6_stage2_methods.py` (a rung where every image is refused must give valid JSON).
 - The registered method settings are unchanged. The development run is repeated from the commit with this fix.
 - **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** on some practice exams the abstention method refused every image, and "error rate among answered images" became 0/0. That crashed the file writer at the very end. It now records "no answer", and the run is repeated.
+
+### D-150 | 2026-11-28 | P6 | Pre-flight of every remaining stage-2 step before the long runs
+- **Why:** D-149 lost a 4-hour run at its final write. Each remaining step was therefore run end to end on real-sized data before it is run for real. All of these were scratch runs whose outputs are not results.
+- **Statistics and power:** `scripts/p6_stage2_stats.py` and `scripts/p6_power_v2.py` were run on the per-member arrays that the failed development run left on disk (scratch output only). This found two more write-time failures:
+  1. M1's bound was NaN when no resample answered any image. It is now None, with the number of answering resamples recorded.
+  2. The run changed its config dict after the provenance had hashed it, so `write_results` would have refused the file. `run` now works on a copy.
+
+  New test `tests/test_p6_stage2_review.py::test_stats_and_power_main_write_their_files_end_to_end` runs both entry points through the writer, on a toy set with a fully refused rung.
+- **K1 and K2 GPU path:** `lenser.baselines.prepare_npz` was run on the real stored files (`k2_train/val`, `k1_F4_train/val`, `k1_R4a_train/val`). The file hashes and image hashes match the committed records. One epoch of `run_one` on 120 images trained on the Mac CPU.
+- **M5 and the simulated K1 families:** already pre-checked by the job itself (2 images per class re-rendered against the recorded hashes before any rendering) and by `tests/test_stage2_jobs.py`. Stage-1 fix 3 used the same check on Kaggle and matched the Mac's hashes.
+- **Development statistics at the registered B = 20,000, not 2,000.** At B = 2,000 the smallest attainable p is about 1e-3, above every Holm step for 60 tests (about 2.8e-4). So a development run at 2,000 could label nothing, and its labels would be uninformative. The head-to-head pick and the power file do not depend on this.
+- **In plain words (drafted 2026-11-28 at Srijeet's request, not his own words):** before each remaining long step, a quick rehearsal was run on real-sized data. It caught two more bugs that would have crashed at the very end, and confirmed that the uploaded training files load and train correctly.
