@@ -1,6 +1,7 @@
 """scripts/p6_stage2_stats.py (D-141): the whole stage-2 analysis on a toy set of member outputs."""
 
 import numpy as np
+import pytest
 import yaml
 
 from conftest import REPO_ROOT, load_module
@@ -53,3 +54,15 @@ def test_k2_auc_interval_and_reading():
     assert ck.k2_reading(r2["ci95"], CFG) in ("not separated by this network", "inconclusive")
     assert ck.k2_reading([0.40, 0.54], CFG) == "not separated by this network"
     assert ck.k2_reading([0.50, 0.70], CFG) == "inconclusive"
+
+
+def test_power_mde():
+    pw = load_module("scripts/p6_power_v2.py", "p6_power_v2_t")
+    from scipy.stats import norm
+
+    # half-width 1.96 -> SE 1; one test at alpha 0.05: z 1.96 + 0.84
+    assert pw.mde(1.959963984540054, 0.05, 1) == pytest.approx(norm.ppf(0.975) + norm.ppf(0.8))
+    assert pw.mde(0.1, 0.0167, 66) > pw.mde(0.1, 0.0167, 1)
+    stats = {"families": {"M4": [{"unit": "u", "rung": "r", "test": {"ci95": [-0.2, 0.0]}, "members": [-0.1, -0.12, -0.09, -0.1, -0.11]}]}}
+    r = pw.run(stats, CFG)
+    assert r["M4"]["family_size"] == 1 and r["M4"]["metric"] == "worst-class Brier" and r["M4"]["rows"][0]["member_change_sd"] > 0
