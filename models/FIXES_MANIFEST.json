@@ -1,0 +1,24 @@
+{
+  "models": {
+    "models/p6_fix3/models/resnet18_pt__s0.pt": "bff273f5a7d5e9a329d0375c435e414f29d564ad088cbcef38db3d7e6ac234be",
+    "models/p6_fix3/models/resnet18_pt__s1.pt": "f5c5cdf5684d85be7a5c2b0f3ad07c038b20a8356c8ba5dcb050ef6d4a249c42",
+    "models/p6_fix3/models/resnet18_pt__s2.pt": "f07c4c7e1db68345ada4678aa79c351079d17de5774a63bc4028b96d430a2a4c",
+    "models/p6_fix3/models/resnet18_pt__s3.pt": "3e7ce3f56449477f4568e428180ba7f3915ff44c2427facde4c04f767f344668",
+    "models/p6_fix3/models/resnet18_pt__s4.pt": "02bad527e44317d45b6e178e424366f60b0bf60a186d18420c03f17bb305d54e",
+    "models/p6_fix4/models/dann_resnet18_pt__s0.pt": "a74247256333d59a86bf2529457e1f12c050b30e2764c552e5b38645c9454d47",
+    "models/p6_fix4/models/dann_resnet18_pt__s1.pt": "3f33caa92b6f82d555f67629e94225f3c05e065033205778102cd68e31b8d25e",
+    "models/p6_fix4/models/dann_resnet18_pt__s2.pt": "2b7f23735124b938a6e48158a70634656fd71face8aa7d80b72a8651168f5085"
+  },
+  "training": {
+    "fix3": {
+      "commit": "8e7a8db4ed10aceaf66bd5e1d0afb9e360ff0b17",
+      "config": "configs/p6_fix3_aug_v1.yaml",
+      "results": "results/kaggle/p6_fix3_aug_v1/v1/results.json"
+    },
+    "fix4": {
+      "commit": "8e7a8db4ed10aceaf66bd5e1d0afb9e360ff0b17",
+      "config": "configs/p6_fix4_dann_v1.yaml",
+      "results": "results/kaggle/p6_fix4_dann_v1/v1/results.json"
+    }
+  }
+}
