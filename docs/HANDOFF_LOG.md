@@ -226,3 +226,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Fix 3 COMPLETE (clean, 5 seeds); fixes 3-4 frozen (FIXES_MANIFEST, D-147), tag fixes-frozen-v1. No fix model sees a sealed set before prereg-v2 (D-146).
 - D-146: head-to-head pick/test and H-M5c (M5 vs fix 3) coded and tested before the tag; scripts/p6_freeze_v2.py; dev-run dry run and early leakage check pass. P6 learning note drafted.
 - Running: K2 render (Mac queue 3, then K1-real, then dev run); v2 rungs gen_c/d/e on Kaggle CPU.
+
+## 2026-11-29 03:29 IST | Account A | P6
+- v2 ladder complete (25/25 sealed), leakage check clean, K1/K2 data rendered and uploaded. Two independent reviews of the stage-2 plan; all blocking items fixed (D-148 to D-151). Development run (after a NaN write failure, D-149), statistics (B = 20,000) and power committed. Tag `prereg-v2` on the commit that holds this entry. Next: GPU training (M5, K1, K2) and the fix-3/4 sealed v1 evaluation.
