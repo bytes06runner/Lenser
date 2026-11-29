@@ -1,0 +1,489 @@
+{
+  "provenance": {
+    "config": {
+      "inputs": [
+        "results/p6/stage2_stats_confirm_v1.json",
+        "results/p6/stage2_checks_v1.json",
+        "configs/p6_m5_v1.yaml"
+      ],
+      "unit": "resnet18_pt"
+    },
+    "config_sha256": "e72c09c64eec093e8c084be46f6e2701dda39180a74f569b02454c895022889f",
+    "created_utc": "2026-11-29T17:23:14+00:00",
+    "dataset_version": "v2 confirm",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_diagnosis.py",
+      "sha256": "0d5318f63def91e7ce676dd6f4d0759dd893f0115f6b2c1512383312d1028bc3",
+      "tracked": true
+    },
+    "git_commit": "aa77dc459bebbefd3d4b74bd2febc6c79ab5a03d",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "inputs": [
+      "results/p6/stage2_stats_confirm_v1.json",
+      "results/p6/stage2_checks_v1.json",
+      "configs/p6_m5_v1.yaml"
+    ],
+    "k2": {
+      "auc": 0.99999952,
+      "ci95": [
+        0.99999744,
+        1.0
+      ],
+      "n_boot": 20000,
+      "reading": "separated by this network",
+      "worst_class_brier": 0.0006432158056154912
+    },
+    "m5_clean_training_share": 0.015625,
+    "m5_keep_probabilities": [
+      0.25,
+      0.25,
+      0.25
+    ],
+    "m5_labels_by_coverage": {
+      "contrast-covered": {
+        "fixes": 1,
+        "helps": 2
+      },
+      "covered": {
+        "fixes": 5,
+        "helps": 5
+      },
+      "unseen": {
+        "helps": 9
+      }
+    },
+    "m5_r0": {
+      "accuracy_drop_upper95": 0.17226666666666668,
+      "noninferior": false,
+      "wcb_increase_upper95": 0.3416798191313526
+    },
+    "rows": [
+      {
+        "family": "F1",
+        "m0": {
+          "accuracy": 0.5578666666666666,
+          "confident_error_rate": 0.6151990349819059,
+          "worst_class_brier": 1.5065411195580298
+        },
+        "m5": {
+          "accuracy": 0.7081333333333333,
+          "confident_error_rate": 0.00867976244860667,
+          "worst_class_brier": 0.4586406496425756
+        },
+        "m5_coverage": "covered",
+        "m5_label": "fixes",
+        "m5_missing": null,
+        "rung": "F1_psf_0.2"
+      },
+      {
+        "family": "F1",
+        "m0": {
+          "accuracy": 0.3333333333333333,
+          "confident_error_rate": 0.9998,
+          "worst_class_brier": 1.9998872729397306
+        },
+        "m5": {
+          "accuracy": 0.44706666666666667,
+          "confident_error_rate": 0.00024113817217265494,
+          "worst_class_brier": 0.6944185778905491
+        },
+        "m5_coverage": "covered",
+        "m5_label": "helps",
+        "m5_missing": null,
+        "rung": "F1_psf_0.45"
+      },
+      {
+        "family": "F1",
+        "k1": {
+          "accuracy": 0.9101333333333333,
+          "worst_class_brier": 0.21147411651957324
+        },
+        "m0": {
+          "accuracy": 0.3333333333333333,
+          "confident_error_rate": 1.0,
+          "worst_class_brier": 1.9999976953371486
+        },
+        "m5": {
+          "accuracy": 0.3854666666666667,
+          "confident_error_rate": 0.00021696680407897592,
+          "worst_class_brier": 0.7382850379268009
+        },
+        "m5_coverage": "covered",
+        "m5_label": "helps",
+        "m5_missing": null,
+        "rung": "F1_psf_0.6"
+      },
+      {
+        "family": "F2",
+        "m0": {
+          "accuracy": 0.6664,
+          "confident_error_rate": 0.6091127098321343,
+          "worst_class_brier": 1.450408678278316
+        },
+        "m5": {
+          "accuracy": 0.6825333333333333,
+          "confident_error_rate": 0.010919781604367913,
+          "worst_class_brier": 0.5239505933954888
+        },
+        "m5_coverage": "covered",
+        "m5_label": "fixes",
+        "m5_missing": null,
+        "rung": "F2_noise_x2"
+      },
+      {
+        "family": "F2",
+        "m0": {
+          "accuracy": 0.36893333333333334,
+          "confident_error_rate": 0.34396788506232834,
+          "worst_class_brier": 1.7561957413767384
+        },
+        "m5": {
+          "accuracy": 0.522,
+          "confident_error_rate": 0.0011157601115760112,
+          "worst_class_brier": 0.6061119514336398
+        },
+        "m5_coverage": "covered",
+        "m5_label": "helps",
+        "m5_missing": null,
+        "rung": "F2_noise_x4"
+      },
+      {
+        "family": "F2",
+        "k1": {
+          "accuracy": 0.8017333333333333,
+          "worst_class_brier": 0.4728080842605592
+        },
+        "m0": {
+          "accuracy": 0.3373333333333333,
+          "confident_error_rate": 0.005633802816901409,
+          "worst_class_brier": 1.5252332850090207
+        },
+        "m5": {
+          "accuracy": 0.4049333333333333,
+          "confident_error_rate": 0.0,
+          "worst_class_brier": 0.6588954775489616
+        },
+        "m5_coverage": "covered",
+        "m5_label": "helps",
+        "m5_missing": null,
+        "rung": "F2_noise_x8"
+      },
+      {
+        "family": "F3",
+        "k1": {
+          "accuracy": 0.842,
+          "worst_class_brier": 0.28882203113890886
+        },
+        "m0": {
+          "accuracy": 0.4069333333333333,
+          "confident_error_rate": 0.8014838129496403,
+          "worst_class_brier": 1.7782621433967918
+        },
+        "m5": {
+          "accuracy": 0.7697333333333334,
+          "confident_error_rate": 0.017371163867979156,
+          "worst_class_brier": 0.3586580189842249
+        },
+        "m5_coverage": "covered",
+        "m5_label": "fixes",
+        "m5_missing": null,
+        "rung": "F3_lens_large"
+      },
+      {
+        "family": "F3",
+        "m0": {
+          "accuracy": 0.4248,
+          "confident_error_rate": 0.8773759851645805,
+          "worst_class_brier": 1.8253737631855773
+        },
+        "m5": {
+          "accuracy": 0.8126666666666666,
+          "confident_error_rate": 0.03131672597864769,
+          "worst_class_brier": 0.3439729190702087
+        },
+        "m5_coverage": "covered",
+        "m5_label": "fixes",
+        "m5_missing": null,
+        "rung": "F3_lens_medium"
+      },
+      {
+        "family": "F3",
+        "m0": {
+          "accuracy": 0.4610666666666667,
+          "confident_error_rate": 0.8706086095992083,
+          "worst_class_brier": 1.757008736237955
+        },
+        "m5": {
+          "accuracy": 0.8148,
+          "confident_error_rate": 0.03455723542116631,
+          "worst_class_brier": 0.36433562143993015
+        },
+        "m5_coverage": "covered",
+        "m5_label": "fixes",
+        "m5_missing": null,
+        "rung": "F3_lens_small"
+      },
+      {
+        "family": "F4",
+        "k1": {
+          "accuracy": 0.9329333333333333,
+          "worst_class_brier": 0.15127572716709778
+        },
+        "m0": {
+          "accuracy": 0.39426666666666665,
+          "confident_error_rate": 0.8921417565485362,
+          "worst_class_brier": 1.7845279817636133
+        },
+        "m5": {
+          "accuracy": 0.38533333333333336,
+          "confident_error_rate": 0.547939262472885,
+          "worst_class_brier": 1.623088137288133
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "real galaxy sources (M5 used smooth Sersic sources only)",
+        "rung": "F4_cosmos"
+      },
+      {
+        "family": "F4",
+        "m0": {
+          "accuracy": 0.3512,
+          "confident_error_rate": 0.9767776407727086,
+          "worst_class_brier": 1.9096456289132429
+        },
+        "m5": {
+          "accuracy": 0.4272,
+          "confident_error_rate": 0.21764432029795158,
+          "worst_class_brier": 1.2978739577743854
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "real galaxy sources (M5 used smooth Sersic sources only)",
+        "rung": "F4_cosmos_twin"
+      },
+      {
+        "family": "F5",
+        "m0": {
+          "accuracy": 0.662,
+          "confident_error_rate": 0.988560157790927,
+          "worst_class_brier": 1.999999911635907
+        },
+        "m5": {
+          "accuracy": 0.5497333333333333,
+          "confident_error_rate": 0.06100088836245188,
+          "worst_class_brier": 1.359266197413854
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "realistic CDM subhalo populations (pyHalo)",
+        "rung": "F5_pyhalo_0.025"
+      },
+      {
+        "family": "F5",
+        "m0": {
+          "accuracy": 0.662,
+          "confident_error_rate": 0.988560157790927,
+          "worst_class_brier": 1.9999999999439446
+        },
+        "m5": {
+          "accuracy": 0.5498666666666666,
+          "confident_error_rate": 0.08530805687203792,
+          "worst_class_brier": 1.3972783202018537
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "realistic CDM subhalo populations (pyHalo)",
+        "rung": "F5_pyhalo_0.05"
+      },
+      {
+        "family": "F5",
+        "m0": {
+          "accuracy": 0.662,
+          "confident_error_rate": 0.988560157790927,
+          "worst_class_brier": 1.9999999999996252
+        },
+        "m5": {
+          "accuracy": 0.5464,
+          "confident_error_rate": 0.22369194591416813,
+          "worst_class_brier": 1.5551038202641156
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "realistic CDM subhalo populations (pyHalo)",
+        "rung": "F5_pyhalo_0.1"
+      },
+      {
+        "family": "F6",
+        "m0": {
+          "accuracy": 0.6328,
+          "confident_error_rate": 0.9484386347131445,
+          "worst_class_brier": 1.9992096407081181
+        },
+        "m5": {
+          "accuracy": 0.5530666666666667,
+          "confident_error_rate": 0.05369928400954654,
+          "worst_class_brier": 1.3618967273493083
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "line-of-sight halos",
+        "rung": "F6_los_0.5"
+      },
+      {
+        "family": "F6",
+        "m0": {
+          "accuracy": 0.5917333333333333,
+          "confident_error_rate": 0.922273024167211,
+          "worst_class_brier": 1.9978901569581775
+        },
+        "m5": {
+          "accuracy": 0.5512,
+          "confident_error_rate": 0.05525846702317291,
+          "worst_class_brier": 1.364786500605801
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "line-of-sight halos",
+        "rung": "F6_los_1"
+      },
+      {
+        "family": "F7",
+        "m0": {
+          "accuracy": 0.3333333333333333,
+          "confident_error_rate": 1.0,
+          "worst_class_brier": 1.9999999999993634
+        },
+        "m5": {
+          "accuracy": 0.72,
+          "confident_error_rate": 0.6471428571428571,
+          "worst_class_brier": 1.4360844290226042
+        },
+        "m5_coverage": "contrast-covered",
+        "m5_label": "helps",
+        "m5_missing": "instrument pixel grids (contrast only was randomised)",
+        "rung": "F7_euclid_vis"
+      },
+      {
+        "family": "F7",
+        "m0": {
+          "accuracy": 0.3333333333333333,
+          "confident_error_rate": 1.0,
+          "worst_class_brier": 1.999999999999258
+        },
+        "m5": {
+          "accuracy": 0.9085333333333333,
+          "confident_error_rate": 0.1151603498542274,
+          "worst_class_brier": 0.36313735064252955
+        },
+        "m5_coverage": "contrast-covered",
+        "m5_label": "fixes",
+        "m5_missing": "instrument pixel grids (contrast only was randomised)",
+        "rung": "F7_hst_f160w"
+      },
+      {
+        "family": "N1",
+        "m0": {
+          "accuracy": 0.35706666666666664,
+          "confident_error_rate": 0.9386146827042721,
+          "worst_class_brier": 1.940951271962242
+        },
+        "m5": {
+          "accuracy": 0.4724,
+          "confident_error_rate": 0.4450341167551175,
+          "worst_class_brier": 1.7694716079855455
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "structured (lumpy) sources",
+        "rung": "N1_lumpy_source"
+      },
+      {
+        "family": "N2",
+        "m0": {
+          "accuracy": 0.33426666666666666,
+          "confident_error_rate": 0.9591427999198878,
+          "worst_class_brier": 1.9875210892210686
+        },
+        "m5": {
+          "accuracy": 0.41933333333333334,
+          "confident_error_rate": 0.0,
+          "worst_class_brier": 0.6876963376703683
+        },
+        "m5_coverage": "covered",
+        "m5_label": "helps",
+        "m5_missing": null,
+        "rung": "N2_psf_0.3_noise_x3"
+      },
+      {
+        "family": "R0",
+        "m0": {
+          "accuracy": 0.9841333333333333,
+          "confident_error_rate": 0.3277310924369748,
+          "worst_class_brier": 0.052369615898211486
+        },
+        "m5": {
+          "accuracy": 0.8190666666666667,
+          "confident_error_rate": 0.040530582166543844,
+          "worst_class_brier": 0.37837266919968726
+        },
+        "m5_coverage": "in training (R0)",
+        "m5_label": null,
+        "m5_missing": null,
+        "rung": "R0"
+      },
+      {
+        "family": "R4a",
+        "k1": {
+          "accuracy": 0.8858666666666667,
+          "worst_class_brier": 0.17700081809925727
+        },
+        "m0": {
+          "accuracy": 0.3333333333333333,
+          "confident_error_rate": 1.0,
+          "worst_class_brier": 1.9997544764829458
+        },
+        "m5": {
+          "accuracy": 0.34946666666666665,
+          "confident_error_rate": 0.6722689075630253,
+          "worst_class_brier": 1.6986834608654433
+        },
+        "m5_coverage": "contrast-covered",
+        "m5_label": "helps",
+        "m5_missing": "real galaxy sources on a real instrument grid (contrast only was randomised)",
+        "rung": "R4a"
+      },
+      {
+        "family": "R4b",
+        "m0": {
+          "accuracy": 0.3333333333333333,
+          "confident_error_rate": 1.0,
+          "worst_class_brier": 1.9997562869805938
+        },
+        "m5": {
+          "accuracy": 0.3352,
+          "confident_error_rate": 0.6610509426393902,
+          "worst_class_brier": 1.698634493503432
+        },
+        "m5_coverage": "unseen",
+        "m5_label": "helps",
+        "m5_missing": "real galaxy sources on a real instrument grid",
+        "rung": "R4b"
+      }
+    ],
+    "unit": "resnet18_pt"
+  },
+  "schema": "lenser.results/v1"
+}
