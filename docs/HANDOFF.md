@@ -10,7 +10,7 @@ Updated: 2026-11-29 14:45 IST | Account: A | Phase: P6 in progress (stage-2 mode
 - `make test`: 755 passed, 2 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- **Confirm run** in the run clone `~/Desktop/Lenser_runs` (detached at f6d5c50 = `models-frozen-v2`, clean), script `confirm_run.sh` in the session scratchpad: step 1 `p6_stage2_methods.py --stage confirm` -> `results/p6/stage2_confirm_v1.json`; step 2 `--models m5` -> `stage2_confirm_m5_v1.json` and `--models fix3` -> `stage2_confirm_fix3_v1.json` in parallel; step 3 `p6_stage2_stats.py` -> `stage2_stats_confirm_v1.json`; step 4 `p6_stage2_checks.py` -> `stage2_checks_v1.json`. Logs: `~/Desktop/Lenser_runs/logs/p6_confirm_*.log`. Expected about 6-8 h.
+- **Confirm run** in the run clone `~/Desktop/Lenser_runs` (detached at f6d5c50 = `models-frozen-v2`, clean), started 14:44 IST DETACHED with nohup (survives closing the app or switching accounts): script `~/Desktop/Lenser_runs/logs/confirm_run.sh`, progress in `~/Desktop/Lenser_runs/logs/p6_confirm_run.out` (ends with `FINISHED rc=0` on success). Step 1 `p6_stage2_methods.py --stage confirm` -> `results/p6/stage2_confirm_v1.json`; step 2 `--models m5` -> `stage2_confirm_m5_v1.json` and `--models fix3` -> `stage2_confirm_fix3_v1.json` in parallel; step 3 `p6_stage2_stats.py` -> `stage2_stats_confirm_v1.json`; step 4 `p6_stage2_checks.py` -> `stage2_checks_v1.json`. Logs: `~/Desktop/Lenser_runs/logs/p6_confirm_*.log`. Expected about 6-8 h.
 - The clone needed the v2 sealed image files copied from the main repo (only SEAL.json was there; the seal refused, as designed). All 25 v2 seals verify in the clone.
 
 ## Next 3 steps (concrete commands)
@@ -43,5 +43,5 @@ git pull
 git config user.name bytes06runner && git config user.email cybrobasics@gmail.com
 make setup && uv pip install --python .venv/bin/python -e ".[dev,lit,sim,ml,halo]"
 make test
-tail -3 ~/Desktop/Lenser_runs/logs/p6_confirm_*.log
+cat ~/Desktop/Lenser_runs/logs/p6_confirm_run.out; tail -3 ~/Desktop/Lenser_runs/logs/p6_confirm_*.log
 ```
