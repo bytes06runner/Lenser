@@ -132,3 +132,7 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 - Image shape, dtype, value range: 0.04"/pixel e-/s; lens light removed with our own Sersic fit (`lenser.u11.fit_sersic_light`, annulus around the Einstein radius masked), cut to 7.5", resampled to 150 x 150 at 0.05", min-max scaled (variants: light kept; clipped).
 - Split used here: evaluation only (amendment A3).
 - Known issues: no PSF in the cutouts (a 0.1" FWHM Gaussian is assumed for the light fit); sky-cell overlaps give several candidate members per target (D-104); lens-light subtraction residuals remain.
+
+### Stage-2 K1 real-galaxy check sets (F4 and R4a conditions; D-156)
+- Source: rendered on the Mac from COSMOS galaxies (buckets 0-7) with the registered configs; records `results/p6/stage2_data_k1_real_v1.json`; uploaded only as the private Kaggle dataset `lenser-p6-stage2-k1-real` (training and validation files).
+- Known issue (P6 audit row 4.4): the training and validation splits of each K1 real-galaxy set share almost all their source galaxies (registered that way; image content hashes are disjoint). This affects only K1's checkpoint choice (best validation NLL), which may be optimistic. K1's test images use held-out galaxies (COSMOS bucket 8, the v2 test bucket), so K1's reported test numbers are on unseen galaxies. K1 is descriptive.

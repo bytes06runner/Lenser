@@ -15,8 +15,8 @@ written, including the ones that came out badly. A fix that fails as registered 
 |---|---|---|
 | 1. Temperature scaling | divide the logits by one number T, chosen on clean validation images, so confidence matches accuracy there | `results/p6/s5_fix1_fix2_v1.json`, `posthoc_v1.json`. Helps the pretrained ResNet and the ViT; makes the scratch ResNet worse, because its pooled T is below 1 (it sharpens instead of softening) |
 | 2. Deep ensemble | average five networks trained from different seeds | same files. Always better than the average member, but convexity guarantees that, so only the size of the gain says anything |
-| 3. Augmentation | train on images with random blur, noise and lens changes | Kaggle GPU run `lenser-p6-fix3-aug-v1-s1`; results after `fixes-frozen-v1` |
-| 4. Domain adaptation (DANN) | train the network so a "which domain is this?" detector cannot tell clean from realistic images | `results/kaggle/p6_fix4_dann_v1/v1/results.json`, `results/p6/dann_probe_v1.json`. The built-in detector is fooled, but a fresh simple detector still tells the domains apart perfectly: the information was hidden, not removed |
+| 3. Augmentation | train on images with random blur, noise and lens changes | Kaggle GPU run `lenser-p6-fix3-aug-v1-s1` (frozen, `fixes-frozen-v1`); S5 on the sealed v1 ladder after `prereg-v2`: `results/p6/s5_fix3_fix4_v1.json` |
+| 4. Domain adaptation (DANN) | train the network so a "which domain is this?" detector cannot tell clean from realistic images | `results/kaggle/p6_fix4_dann_v1/v1/results.json`, `results/p6/dann_probe_v1.json`, S5: `results/p6/s5_fix3_fix4_v1.json`. The built-in detector is fooled, but a fresh simple detector still tells the domains apart perfectly: the information was hidden, not removed |
 | 5. Condition-aware temperature | a temperature that depends on the known blur width and noise level | `results/p6/s5_fix5_v1.json`. Helps on blur and noise rungs (mostly by moving towards "one third each"), hurts on the lens, source, dark-matter and line-of-sight rungs |
 
 **The headline (C022, post hoc):** on almost every shifted exam, every uncorrected ensemble's Brier score is at or
@@ -54,9 +54,9 @@ seen, set before the students study.
 | Name | Idea | Plain words |
 |---|---|---|
 | M0 | baseline | the frozen stage-1 ensembles, unchanged |
-| M1 | feature-gated abstention | measure how unfamiliar each image is in the network's features (relative Mahalanobis: distance to the nearest class group minus distance to a broad "everything" group). Refuse to answer the least familiar fifth of images; score the rest |
+| M1 | feature-gated abstention | measure how unfamiliar each image is in the network's features (relative Mahalanobis: distance to the nearest class group minus distance to a broad "everything" group). Refuse any image less familiar than 80% of clean validation images; score the rest. How many images it refuses depends on the exam: on clean images about a fifth, on far-shifted exams most or all of them |
 | M2 | last-layer Laplace | treat the last layer's weights as uncertain (a bell curve around the trained values), so predictions get less sure far from the training data |
-| M3 | guarded temperature | a condition temperature that cannot go below 1 (cannot sharpen). Descriptive only |
+| M3 | guarded temperature | dropped before the tag (D-148): it had no confirmatory test. Listed only so the numbering makes sense |
 | M4 | calibrate-then-pool | scale each member's temperature first, then average (the order that worked better in stage 1) |
 | M5 | domain-randomised training | retrain the pretrained ResNet on images with randomly varied blur, noise, lens population and source brightness, with whole shift families held out to test true generalisation |
 | M6 | M5 + M1 | both together |
@@ -70,6 +70,8 @@ from looking good by softening one class's mistakes while the other two stay bro
 - It **helps** on an exam if it is significantly better than its comparator: a paired bootstrap test, Holm-corrected
   for the many exams, with images resampled in whole galaxies where real galaxies are reused. At least 4 of the 5
   seeds must also point the same way.
+- A significant change smaller than a pre-set minimum (0.01 in worst-class Brier, or 10% of the comparator's
+  AUGRC for M1/M6) is labelled **negligible change**, not helps (D-151).
 - It **fixes** the exam if, in addition, its worst-class Brier is clearly below the pre-set bar of 0.60 (safely
   better than the uniform 2/3).
 - A family (for example "blur") is fixed if most of its severities are fixed.

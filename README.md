@@ -21,10 +21,11 @@ they are wrong.
 | P6 | Fixes: temperature scaling, ensembles, augmentation, domain adaptation; stage 2 (`prereg-v2`) | in progress |
 | P7-P8 | Paper; GSoC proposal and upstream contribution drafts | not started |
 
-P6 stage 2 adds an abstention method, two calibration methods and a domain-randomised retraining, all fixed in
-`docs/preregistration_v2.md` and tagged `prereg-v2` before any of them saw a new test image. Training is done
-except for one check job; then the models are frozen (`models-frozen-v2`) and evaluated once on a fresh sealed
-ladder. Results that have not passed the P6 audit are not shown here. Current state: `docs/HANDOFF.md`.
+P6 stage 2 added an abstention method, two calibration methods and a domain-randomised retraining, all fixed in
+`docs/preregistration_v2.md` and tagged `prereg-v2` before any of them saw a new test image. The models were frozen
+(`models-frozen-v2`) and evaluated once on a fresh sealed ladder; the P6 audit is in `docs/audits/P6_audit.md`.
+Stage-2 results appear here only as audited claims. A post hoc diagnosis of the outcome is in
+`docs/generated/P6_diagnosis.md`. Current state: `docs/HANDOFF.md`.
 
 ## Results so far
 
@@ -123,8 +124,16 @@ Every claim below passed an independent audit (`docs/audits/`). It is copied fro
 - **C016** (PASS (post hoc)): POST HOC: P-6's pooled advantage is a between-class effect; within the cdm class the ensembles' confidence ranks errors better than the prior-aware S/N; within the vortex class the ensembles' confidence ranks errors worse than chance and the S/N does not beat chance; a class-only score beats both pooled.
 - **C017** (PASS (descriptive)): DESCRIPTIVE: a lensing-blind logistic model on brightness statistics (fitted on R0 training statistics only) is far above chance on R0, and on most shifted rungs it is at or near the networks' accuracy; on the mildest noise rung (F2 noise x2) the networks keep more.
 - **C018** (PASS (post hoc)): POST HOC: on the realistic-CDM rung F5_pyhalo_0.025, all three ensembles call every true cdm lens "no substructure" with near-certain confidence, while the approximate (linear-Gaussian) prior-aware S/N and the oracle S/N of those lenses are high and only the refit S/N is low.
+- **C019** (PASS (secondary, post hoc)): SECONDARY (S5, fix 1, registered order: pool the members, then one R0-validation temperature): it significantly lowers NLL on every shifted rung for resnet18_pt and vit_tiny and raises it on every shifted rung for resnet18_scratch, whose pooled temperature is below 1. Because most shifted images are confidently wrong, the direction follows the sign of T - 1 and the size is dominated by images near the probability floor; Brier changes are small on every rung. POST HOC: scaling each member by its own temperature and then pooling lowers NLL on every shifted rung for all three units, so the scratch backfire depends on the registered order.
+- **C020** (PASS (secondary)): SECONDARY (S5, fix 2): the 5-seed ensemble has lower NLL and lower Brier than the mean of its members on every rung. Both are guaranteed by convexity (Jensen), so only the sizes are informative; the change is zero where every member collapses to the same answer. ECE: significantly lower on many rungs, higher on a few.
+- **C022** (PASS (post hoc, descriptive)): POST HOC, DESCRIPTIVE: on every shifted rung except F2_noise_x2 (and, for vit_tiny, F1_psf_0.2), every uncorrected 5-seed ensemble has a Brier score at or above that of a uniform guess (2/3); on the rungs where every member gives one class to nearly every image with near-certain confidence, Brier is near its value for a single confident answer (4/3).
+- **C023** (PASS): As pre-registered (prereg-v2, sealed v2 ladder, Holm, 20,000 resamples): no post-hoc method (M1 abstention, M2 last-layer Laplace, M4 calibrate-then-pool) met the "yes, post hoc" bar, and neither M5 (domain-randomised retraining) nor M6 met the "yes, by retraining" bar: M5 and M6 fixed none of their unseen families and M5 failed the R0 non-inferiority rule. M1's family fixes (F5, F6 on both ResNets) come from abstaining on the true cdm images, not from detecting realistic CDM.
+- **C024** (PASS): As pre-registered: the stage-1 finding (C022) replicates on the fresh sealed v2 ladder for every architecture: the uncorrected ensembles' Brier is at or above that of a uniform guess on almost every shifted rung.
+- **C025** (PASS (descriptive)): DESCRIPTIVE (K1): a network trained on the hardest rung of a family (blur, noise, lens, real sources, real instrument with real sources) reaches far higher accuracy and far lower worst-class Brier there than the frozen stage-1 model, so on those rungs the collapse is not an information limit. K1's real-galaxy training and validation splits share source galaxies (registered; affects only its checkpoint choice; test galaxies are held out).
+- **C026** (PASS): As pre-registered (K2): a network trained at realistic-CDM conditions separates cdm from no-substructure lenses on fresh images ("separated by this network"). The benchmark's lens is fixed at F5, so the network may use exact knowledge of the lens.
+- **C027** (PASS): As pre-registered (controls): resampling onto the Euclid VIS grid alone raises the worst-class Brier for every architecture (C1 supported); restoring R0's contrast on F7_euclid_vis does not lower it (C2 not supported), so the contrast mechanism of D-130 is not supported.
 
-Not yet verified, so not reported here: C019, C020, C021, C022 (see `docs/claims.md`).
+Not yet verified, so not reported here: C021, C028, C029 (see `docs/claims.md`).
 
 <!-- END GENERATED -->
 
