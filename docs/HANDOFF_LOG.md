@@ -235,3 +235,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-29 23:59 IST | Account A | P6
 - Stage-2 confirm run complete; statistics re-run after a writer crash (D-154). P6 audit (44 PASS, 3 FAIL, 3 UNCLEAR) and re-check: all resolved (D-156, D-157); claims C019-C029 PASS; README regenerated. Post hoc diagnosis (D-155). Stage-3 proposal written (D-158), waiting for Srijeet's approval.
+
+## 2026-11-29 23:08 IST | Account A | P6
+- Correction: the previous entry's time should read 23:07 IST, not 23:59.
