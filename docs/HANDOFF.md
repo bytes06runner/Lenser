@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-11-29 21:45 IST | Account: A | Phase: P6 in progress (stage-2 models frozen, tag `models-frozen-v2`; confirm statistics re-running on the Mac) | Last commit: see `git log -1`
+Updated: 2026-11-29 23:59 IST | Account: A | Phase: P6 (stages 1-2 done and audited; stage-3 proposal awaiting approval) | Last commit: see `git log -1`
 
 ## Done this session (29 Nov)
 - **Fix-3/4 on the sealed v1 ladder:** `results/p6/predict_fixes_v1.json` (168 files hash-verified) and S5 `results/p6/s5_fix3_fix4_v1.json` (clean, 292b431).
@@ -10,13 +10,13 @@ Updated: 2026-11-29 21:45 IST | Account: A | Phase: P6 in progress (stage-2 mode
 - `make test`: 755 passed, 2 skipped.
 
 ## In progress (exact files/functions, what is half-finished)
-- **Confirm run done except the statistics.** Committed in 72b6fe0 (all clean at f6d5c50 = `models-frozen-v2`): `results/p6/stage2_confirm_v1.json`, `stage2_confirm_m5_v1.json`, `stage2_confirm_fix3_v1.json`, `stage2_checks_v1.json`.
-- **Statistics re-run (D-154)** started 21:43 IST, DETACHED, in the run clone at 72b6fe0 (the first attempt crashed at the write on a numpy bool; fixed in `lenser.results_io`). Script `~/Desktop/Lenser_runs/logs/stats_run.sh`; progress `~/Desktop/Lenser_runs/logs/p6_stats_run.out` (ends `FINISHED rc=0`); output `results/p6/stage2_stats_confirm_v1.json` in the clone. About 1 hour.
+- Nothing running. Stage 2 is complete and audited: confirm results and statistics committed (2ab2ad9), audit `docs/audits/P6_audit.md` + re-check `P6_recheck.md` (all items resolved; claims C019-C029 PASS), post hoc diagnosis `docs/generated/P6_diagnosis.md` (D-155 as corrected by D-157).
+- **Stage-3 proposal waiting for Srijeet's approval:** `docs/research/P6_stage3_plan.md` (D-158), literature `docs/research/P6_stage3_research.md`. No stage-3 code exists yet.
 
 ## Next 3 steps (concrete commands)
-1. When the statistics finish: check `git_dirty: false` (commit 72b6fe0), copy `results/p6/stage2_stats_confirm_v1.json` into the main repo, commit and push. If it failed, read `logs/p6_confirm_stats_rerun.log`; never overwrite a results file.
-2. P6 audit: independent reviewer (repo path, phase goal, checklist only) writes `docs/audits/P6_audit.md` covering stage 1 (C019-C022) and stage 2; update `docs/claims.md`.
-3. Fill `docs/learning/P6_explained.md` §5, glossary terms, `make readme` (adds only PASS claims), handoff; ask Srijeet for P6 approval.
+1. If Srijeet approves the stage-3 proposal: build in separate coding sessions (sources, dark-matter populations and multipoles, instrument bank, input and conditioning, recipe, abstention), each with tests and an independent code check; development only on v1/v2 and design data.
+2. Then `docs/preregistration_v3.md`, independent review, render and seal the v3 ladder, leakage check, power and scripted GPU projection (Srijeet approves), tag `prereg-v3`.
+3. Also pending for P6 itself: `docs/learning/P6_explained.md` §5 (stage-2 results in plain words from the PASS claims), glossary terms; then ask Srijeet to approve the P6 gate.
 
 ## Open questions for Srijeet
 1. Plain-language explanations in `docs/decisions.md` were drafted at your request, not in your own words; read them before defending the plan.

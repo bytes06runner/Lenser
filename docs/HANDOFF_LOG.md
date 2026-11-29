@@ -232,3 +232,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-29 14:45 IST | Account A | P6
 - Fix-3/4 S5 on sealed v1 committed. Stage-2 GPU training complete (M5, K1, K2; no cut); manifest committed and tag `models-frozen-v2` on f6d5c50 (D-153). README rebuilt from verified results by script (D-152). Confirm run started on the Mac in the run clone.
+
+## 2026-11-29 23:59 IST | Account A | P6
+- Stage-2 confirm run complete; statistics re-run after a writer crash (D-154). P6 audit (44 PASS, 3 FAIL, 3 UNCLEAR) and re-check: all resolved (D-156, D-157); claims C019-C029 PASS; README regenerated. Post hoc diagnosis (D-155). Stage-3 proposal written (D-158), waiting for Srijeet's approval.
