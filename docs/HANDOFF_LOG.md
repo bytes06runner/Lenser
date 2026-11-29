@@ -229,3 +229,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-29 03:29 IST | Account A | P6
 - v2 ladder complete (25/25 sealed), leakage check clean, K1/K2 data rendered and uploaded. Two independent reviews of the stage-2 plan; all blocking items fixed (D-148 to D-151). Development run (after a NaN write failure, D-149), statistics (B = 20,000) and power committed. Tag `prereg-v2` on the commit that holds this entry. Next: GPU training (M5, K1, K2) and the fix-3/4 sealed v1 evaluation.
+
+## 2026-11-29 14:45 IST | Account A | P6
+- Fix-3/4 S5 on sealed v1 committed. Stage-2 GPU training complete (M5, K1, K2; no cut); manifest committed and tag `models-frozen-v2` on f6d5c50 (D-153). README rebuilt from verified results by script (D-152). Confirm run started on the Mac in the run clone.
