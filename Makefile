@@ -4,7 +4,7 @@ PY ?= .venv/bin/python
 PYTHON_VERSION := 3.11
 CLONE_DIR := .clean_clone
 
-.PHONY: help setup test test-network paper macros verify-bib verify-bib-online check-language clean-clone-test clean
+.PHONY: help setup test test-network paper macros verify-bib verify-bib-online check-language readme clean-clone-test clean
 
 help:
 	@echo "make setup             create .venv (Python $(PYTHON_VERSION), via uv) and install lenser[dev]"
@@ -12,6 +12,7 @@ help:
 	@echo "make test-network      also run tests that call arXiv/Crossref"
 	@echo "make paper             macros -> language check -> bib check -> PDF (if LaTeX is installed)"
 	@echo "make verify-bib-online check every reference against arXiv/Crossref"
+	@echo "make readme            rebuild the README results section and figures from results files"
 	@echo "make clean-clone-test  P0 gate: fresh clone of HEAD into $(CLONE_DIR)/, setup, test"
 
 setup:
@@ -30,6 +31,9 @@ macros:
 
 check-language:
 	$(PY) scripts/check_language.py
+
+readme:
+	$(PY) scripts/make_readme.py
 
 verify-bib:
 	$(PY) scripts/verify_bib.py paper/refs.bib

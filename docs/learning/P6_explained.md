@@ -82,6 +82,11 @@ from looking good by softening one class's mistakes while the other two stay bro
 
 Placeholder. Filled in from `results/p6/stage2_confirm_*.json`, `stage2_stats_*.json` and `stage2_checks_v1.json`.
 
+**How the README shows results (D-152).** `scripts/make_readme.py` reads the committed results files and the
+claims register and rewrites one marked section of `README.md`, plus two figures. Think of it like the paper's
+auto-generated macros: nobody types a number into the README, and `tests/test_readme.py` fails if the section and
+the files disagree. Only claims whose audit says PASS are written out in full.
+
 ## 6. Questions (answers at the bottom)
 
 1. Why is a fix that made things worse still reported, unchanged?
