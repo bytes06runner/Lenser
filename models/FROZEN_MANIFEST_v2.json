@@ -1,0 +1,65 @@
+{
+  "gpu_cut_level": null,
+  "gpu_cut_rule_applied": false,
+  "models": {
+    "models/p6_fix3/models/resnet18_pt__s0.pt": "bff273f5a7d5e9a329d0375c435e414f29d564ad088cbcef38db3d7e6ac234be",
+    "models/p6_fix3/models/resnet18_pt__s1.pt": "f5c5cdf5684d85be7a5c2b0f3ad07c038b20a8356c8ba5dcb050ef6d4a249c42",
+    "models/p6_fix3/models/resnet18_pt__s2.pt": "f07c4c7e1db68345ada4678aa79c351079d17de5774a63bc4028b96d430a2a4c",
+    "models/p6_fix3/models/resnet18_pt__s3.pt": "3e7ce3f56449477f4568e428180ba7f3915ff44c2427facde4c04f767f344668",
+    "models/p6_fix3/models/resnet18_pt__s4.pt": "02bad527e44317d45b6e178e424366f60b0bf60a186d18420c03f17bb305d54e",
+    "models/p6_stage2/p6_k1_F1_v1/models/resnet18_pt__s0.pt": "c3f94e35703ec027f0226c1b89917b50003daf8d8c9bf9feecf164c08c42ac42",
+    "models/p6_stage2/p6_k1_F2_v1/models/resnet18_pt__s0.pt": "e588059dd6a384a8fc2c5e0d1b05b6a4c3273568e20181a13852f1830df3b913",
+    "models/p6_stage2/p6_k1_F3_v1/models/resnet18_pt__s0.pt": "a03def1ba455c3be21925d3443a7496d57f208323f7e72306e056bb88ff481fc",
+    "models/p6_stage2/p6_k1_F4_v1/models/resnet18_pt__s0.pt": "2ec2d031036ab9709f0f03baf8cfe3191bce6cfe8cde1625e3931d456708ff64",
+    "models/p6_stage2/p6_k1_R4a_v1/models/resnet18_pt__s0.pt": "4ef1c698de4a3ce2c03e6917aef869d7ec2058560419eff7c3373030a7c62d15",
+    "models/p6_stage2/p6_k2_v1/models/resnet18_pt__s0.pt": "9fda9032b005dc8c3e20c4e5f24884fed58ce223f80427537fee0e1376c45190",
+    "models/p6_stage2/p6_k2_v1/models/resnet18_pt__s1.pt": "27de7e70b960e46a500076c8424a4beb1816cae1d2d574fd13096c902138727a",
+    "models/p6_stage2/p6_k2_v1/models/resnet18_pt__s2.pt": "1c14a8050b7da447846d7e53225e6fa7a699851f2cb406d091a2508e0e9cf84c",
+    "models/p6_stage2/p6_m5_v1/models/resnet18_pt__s0.pt": "b6303843e07764ad20d3ad972cb1b5a84e76f70a1d1db6eec8d504c932397c94",
+    "models/p6_stage2/p6_m5_v1/models/resnet18_pt__s1.pt": "61cf60bd36f8c22a50f01285321ec33a0420c5124a3a0ad65e5a52baf62ae34f",
+    "models/p6_stage2/p6_m5_v1/models/resnet18_pt__s2.pt": "0291623817d8865b42f926eea89790587c7ede381943fc7dfd857834be2589f3",
+    "models/p6_stage2/p6_m5_v1/models/resnet18_pt__s3.pt": "746dac766aad1d3e3a194973c3f666c4b1ff62044ce84d2c76deda6392ad9bf3",
+    "models/p6_stage2/p6_m5_v1/models/resnet18_pt__s4.pt": "99c7adc12ad867b9d07ce2e0520c4976b9ec54b60fe8007e249de55197240055"
+  },
+  "training": {
+    "fix3_comparator": {
+      "from": "models/FIXES_MANIFEST.json at fixes-frozen-v1",
+      "role": "H-M5c comparator"
+    },
+    "p6_k1_F1_v1": {
+      "commit": "8c1f70581912cb92de36abc794df1a23a1a9429a",
+      "config": "configs/p6_k1_F1_v1.yaml",
+      "results": "results/kaggle/p6_k1_v1/v1/p6_k1_F1_v1/results.json"
+    },
+    "p6_k1_F2_v1": {
+      "commit": "8c1f70581912cb92de36abc794df1a23a1a9429a",
+      "config": "configs/p6_k1_F2_v1.yaml",
+      "results": "results/kaggle/p6_k1_v1/v1/p6_k1_F2_v1/results.json"
+    },
+    "p6_k1_F3_v1": {
+      "commit": "8c1f70581912cb92de36abc794df1a23a1a9429a",
+      "config": "configs/p6_k1_F3_v1.yaml",
+      "results": "results/kaggle/p6_k1_v1/v1/p6_k1_F3_v1/results.json"
+    },
+    "p6_k1_F4_v1": {
+      "commit": "8c1f70581912cb92de36abc794df1a23a1a9429a",
+      "config": "configs/p6_k1_F4_v1.yaml",
+      "results": "results/kaggle/p6_k1_v1/v1/p6_k1_F4_v1/results.json"
+    },
+    "p6_k1_R4a_v1": {
+      "commit": "8c1f70581912cb92de36abc794df1a23a1a9429a",
+      "config": "configs/p6_k1_R4a_v1.yaml",
+      "results": "results/kaggle/p6_k1_v1/v1/p6_k1_R4a_v1/results.json"
+    },
+    "p6_k2_v1": {
+      "commit": "8c1f70581912cb92de36abc794df1a23a1a9429a",
+      "config": "configs/p6_k2_v1.yaml",
+      "results": "results/kaggle/p6_k2_v1/v1/results.json"
+    },
+    "p6_m5_v1": {
+      "commit": "8c1f70581912cb92de36abc794df1a23a1a9429a",
+      "config": "configs/p6_m5_v1.yaml",
+      "results": "results/kaggle/p6_m5_v1/v1/results.json"
+    }
+  }
+}
