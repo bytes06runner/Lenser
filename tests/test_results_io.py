@@ -66,3 +66,23 @@ def test_read_rejects_schema_copy_with_placeholder_provenance(tmp_path):
     (tmp_path / "fake.json").write_text(json.dumps(fake))
     with pytest.raises(ResultsError, match="invalid"):
         read_results(tmp_path / "fake.json")
+
+
+def test_numpy_scalars_are_written_as_plain_values(tmp_repo, entry, tmp_path):
+    """D-154: the stage-2 confirm statistics crashed at the write on a numpy bool nested in the results."""
+    import numpy as np
+
+    res = {"a": {"b": {"c": {"fixed": np.bool_(True), "n": np.int64(3), "x": np.float64(0.25)}}}}
+    doc = read_results(write_results(tmp_path / "r.json", results=res, provenance=_prov(tmp_repo, entry)))
+    assert doc["results"]["a"]["b"]["c"] == {"fixed": True, "n": 3, "x": 0.25}
+    assert type(doc["results"]["a"]["b"]["c"]["fixed"]) is bool
+
+
+def test_numpy_nan_and_arrays_are_still_refused(tmp_repo, entry, tmp_path):
+    import numpy as np
+
+    with pytest.raises(ValueError):
+        write_results(tmp_path / "r.json", results={"x": np.float64("nan")}, provenance=_prov(tmp_repo, entry))
+    with pytest.raises(TypeError):
+        write_results(tmp_path / "r.json", results={"x": np.zeros(2)}, provenance=_prov(tmp_repo, entry))
+    assert list(tmp_path.glob("*.json")) == []

@@ -50,6 +50,14 @@ def _validate(doc: Mapping[str, Any]) -> None:
         raise ResultsError("macros must be a mapping")
 
 
+def _plain(o: Any) -> Any:
+    """json.dumps fallback: a numpy scalar (numpy.bool, numpy.float64, numpy.int64, ...) becomes the same plain
+    Python value (D-154). Anything else is refused as before. A NaN still fails, because allow_nan=False."""
+    if type(o).__module__ == "numpy" and hasattr(o, "item") and getattr(o, "ndim", None) == 0:
+        return o.item()
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+
+
 def write_results(
     path: str | os.PathLike[str],
     *,
@@ -80,7 +88,7 @@ def write_results(
 
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(doc, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    text = json.dumps(doc, indent=2, sort_keys=True, allow_nan=False, default=_plain) + "\n"
     # Write to a temp file in the same folder, then rename: a crash can never
     # leave a half-written results file behind.
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp_", suffix=".json")

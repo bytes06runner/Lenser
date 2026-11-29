@@ -1,0 +1,101 @@
+{
+  "provenance": {
+    "config": {
+      "methods": "results/p6/stage2_confirm_v1.json",
+      "name": "p6_stage2_checks_v1"
+    },
+    "config_sha256": "170cb04e68baa7a46158013cc2c7d4deaed15495618429757923cdf4d0a7f92d",
+    "created_utc": "2026-11-29T15:33:48+00:00",
+    "dataset_version": "v2 ladder + K2 test split",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_stage2_checks.py",
+      "sha256": "c846e1f9740ec2eecaf7d76958e98c94731fac1c9adca4fb39c9e85f1db9b143",
+      "tracked": true
+    },
+    "git_commit": "f6d5c50198d4f99d7cbdf99f6da7537c39466b5d",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "gpu_cut_level": null,
+    "k1": {
+      "F1": {
+        "accuracy": 0.9101333333333333,
+        "brier": 0.1304644530393494,
+        "m0_resnet18_pt": {
+          "accuracy": 0.3333333333333333,
+          "brier": 1.3333278272154343,
+          "worst_class_brier": 1.9999976921311198
+        },
+        "rung": "F1_psf_0.6",
+        "worst_class_brier": 0.21147411651957324
+      },
+      "F2": {
+        "accuracy": 0.8017333333333333,
+        "brier": 0.280189832475507,
+        "m0_resnet18_pt": {
+          "accuracy": 0.3373333333333333,
+          "brier": 0.8538190480925987,
+          "worst_class_brier": 1.5252332859239115
+        },
+        "rung": "F2_noise_x8",
+        "worst_class_brier": 0.4728080842605592
+      },
+      "F3": {
+        "accuracy": 0.842,
+        "brier": 0.22934704297473346,
+        "m0_resnet18_pt": {
+          "accuracy": 0.4069333333333333,
+          "brier": 1.110915435344839,
+          "worst_class_brier": 1.7782621421679037
+        },
+        "rung": "F3_lens_large",
+        "worst_class_brier": 0.28882203113890886
+      },
+      "F4": {
+        "accuracy": 0.9329333333333333,
+        "brier": 0.09783279924993364,
+        "m0_resnet18_pt": {
+          "accuracy": 0.39426666666666665,
+          "brier": 1.1562432328393488,
+          "worst_class_brier": 1.7845279769365074
+        },
+        "rung": "F4_cosmos",
+        "worst_class_brier": 0.15127572716709778
+      },
+      "R4a": {
+        "accuracy": 0.8858666666666667,
+        "brier": 0.1683275983460653,
+        "m0_resnet18_pt": {
+          "accuracy": 0.3333333333333333,
+          "brier": 1.3331455122526759,
+          "worst_class_brier": 1.9997544742764177
+        },
+        "rung": "R4a",
+        "worst_class_brier": 0.17700081809925727
+      }
+    },
+    "k2": {
+      "auc": 0.99999952,
+      "ci95": [
+        0.99999744,
+        1.0
+      ],
+      "n_boot": 20000,
+      "reading": "separated by this network",
+      "worst_class_brier": 0.0006432158056154912
+    }
+  },
+  "schema": "lenser.results/v1"
+}

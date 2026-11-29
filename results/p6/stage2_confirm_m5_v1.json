@@ -1,0 +1,1095 @@
+{
+  "provenance": {
+    "config": {
+      "ladder": "configs/p6_ladder_v2.yaml",
+      "models": "m5",
+      "stage": "confirm",
+      "stage2": {
+        "base_seed": 20261301,
+        "classes": [
+          "no_sub",
+          "cdm",
+          "axion"
+        ],
+        "data": {
+          "k1": {
+            "F1": {
+              "registry": "p6_stage2_k1_F1",
+              "rung": {
+                "psf_fwhm": 0.6
+              },
+              "train_split_id": 10,
+              "val_split_id": 20
+            },
+            "F2": {
+              "registry": "p6_stage2_k1_F2",
+              "rung": {
+                "background_rms": 0.08
+              },
+              "train_split_id": 11,
+              "val_split_id": 21
+            },
+            "F3": {
+              "registry": "p6_stage2_k1_F3",
+              "rung": {
+                "lens_e_sigma": 0.2,
+                "main_halo_log10_mass_sigma": 0.2,
+                "shear_sigma": 0.08
+              },
+              "train_split_id": 12,
+              "val_split_id": 22
+            },
+            "F4": {
+              "registry": "p6_stage2_k1_F4",
+              "rung": {
+                "cosmos_buckets": [
+                  0.0,
+                  1.0,
+                  2.0,
+                  3.0,
+                  4.0,
+                  5.0,
+                  6.0,
+                  7.0
+                ],
+                "source_model": "cosmos"
+              },
+              "train_split_id": 13,
+              "val_split_id": 23
+            },
+            "R4a": {
+              "registry": "p6_stage2_k1_R4a",
+              "rung": {
+                "cosmos_buckets": [
+                  0.0,
+                  1.0,
+                  2.0,
+                  3.0,
+                  4.0,
+                  5.0,
+                  6.0,
+                  7.0
+                ],
+                "instrument": "euclid_vis",
+                "lens_e_sigma": 0.1,
+                "main_halo_log10_mass_sigma": 0.1,
+                "shear_sigma": 0.04,
+                "source_model": "cosmos"
+              },
+              "train_split_id": 14,
+              "val_split_id": 24
+            }
+          },
+          "k1_sizes": {
+            "train_n_per_class": 30000,
+            "val_n_per_class": 3000
+          },
+          "k2": {
+            "registry": "p6_stage2_k2",
+            "rung": {
+              "pyhalo_log_mlow": 7.0,
+              "pyhalo_sigma_sub": 0.025,
+              "substructure_model": "pyhalo_cdm"
+            },
+            "splits": {
+              "test": {
+                "n_per_class": 2500,
+                "split_id": 26
+              },
+              "train": {
+                "n_per_class": 30000,
+                "split_id": 15
+              },
+              "val": {
+                "n_per_class": 3000,
+                "split_id": 25
+              }
+            }
+          },
+          "m1_fit": {
+            "dataset": "p4_final_v1",
+            "reference": {
+              "split": "val",
+              "split_id": 1
+            },
+            "split": "train",
+            "split_id": 0
+          },
+          "m5": {
+            "conditions": {
+              "background_rms": {
+                "keep_probability": 0.25,
+                "log_uniform": [
+                  0.005,
+                  0.16
+                ]
+              },
+              "psf_fwhm": {
+                "keep_probability": 0.25,
+                "log_uniform": [
+                  0.06,
+                  0.8
+                ]
+              },
+              "source_amp": {
+                "keep_probability": 0.25,
+                "log_uniform": [
+                  5.0,
+                  407.90530952578473
+                ]
+              }
+            },
+            "overrides": {
+              "lens_e_sigma": 0.3,
+              "main_halo_log10_mass_sigma": 0.3,
+              "shear_sigma": 0.12
+            },
+            "registry": "p6_stage2_m5",
+            "splits": {
+              "train": {
+                "n_per_class": 30000,
+                "split_id": 0
+              },
+              "val": {
+                "n_per_class": 3000,
+                "split_id": 1
+              }
+            }
+          },
+          "val_shift": {
+            "conditions": {
+              "F1_psf_0.2": {
+                "psf_fwhm": 0.2
+              },
+              "F1_psf_0.45": {
+                "psf_fwhm": 0.45
+              },
+              "F1_psf_0.6": {
+                "psf_fwhm": 0.6
+              },
+              "F2_noise_x2": {
+                "background_rms": 0.02
+              },
+              "F2_noise_x4": {
+                "background_rms": 0.04
+              },
+              "F2_noise_x8": {
+                "background_rms": 0.08
+              },
+              "R0": {}
+            },
+            "n_per_class": 3000,
+            "registry": "p6_stage2_val_shift",
+            "split": "val_shift",
+            "split_id": 3
+          }
+        },
+        "design_results": "results/p6/stage2_design_v1.json",
+        "families": {
+          "controls": {
+            "C1_resample_euclid": "R0",
+            "C2_euclid_contrast": "F7_euclid_vis"
+          },
+          "factor_families": {
+            "F1": [
+              "F1_psf_0.2",
+              "F1_psf_0.45",
+              "F1_psf_0.6"
+            ],
+            "F2": [
+              "F2_noise_x2",
+              "F2_noise_x4",
+              "F2_noise_x8"
+            ],
+            "F3": [
+              "F3_lens_small",
+              "F3_lens_medium",
+              "F3_lens_large"
+            ],
+            "F4": [
+              "F4_cosmos_twin",
+              "F4_cosmos"
+            ],
+            "F5": [
+              "F5_pyhalo_0.025",
+              "F5_pyhalo_0.05",
+              "F5_pyhalo_0.1"
+            ],
+            "F6": [
+              "F6_los_0.5",
+              "F6_los_1"
+            ],
+            "F7": [
+              "F7_euclid_vis",
+              "F7_hst_f160w"
+            ],
+            "N": [
+              "N1_lumpy_source",
+              "N2_psf_0.3_noise_x3"
+            ],
+            "R4a": [
+              "R4a"
+            ],
+            "R4b": [
+              "R4b"
+            ]
+          },
+          "m5_contrast_covered": [
+            "F7",
+            "R4a"
+          ],
+          "m5_covered": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "m5_unseen": [
+            "F4",
+            "F5",
+            "F6",
+            "R4b",
+            "N"
+          ],
+          "shifted_rungs": [
+            "F1_psf_0.2",
+            "F1_psf_0.45",
+            "F1_psf_0.6",
+            "F2_noise_x2",
+            "F2_noise_x4",
+            "F2_noise_x8",
+            "F3_lens_small",
+            "F3_lens_medium",
+            "F3_lens_large",
+            "F4_cosmos_twin",
+            "F4_cosmos",
+            "F5_pyhalo_0.025",
+            "F5_pyhalo_0.05",
+            "F5_pyhalo_0.1",
+            "F6_los_0.5",
+            "F6_los_1",
+            "F7_euclid_vis",
+            "F7_hst_f160w",
+            "R4a",
+            "R4b",
+            "N1_lumpy_source",
+            "N2_psf_0.3_noise_x3"
+          ],
+          "verdict": {
+            "posthoc": {
+              "other_architectures_min_families": 3,
+              "resnet18_pt_min_families": 5
+            },
+            "retraining": {
+              "min_unseen_families": 3
+            }
+          }
+        },
+        "gpu_cut_rule": {
+          "k1_keep": [
+            "F3",
+            "F4",
+            "R4a"
+          ],
+          "k2_seeds_if_cut": [
+            0
+          ]
+        },
+        "k1_seeds": [
+          0
+        ],
+        "k2_seeds": [
+          0,
+          1,
+          2
+        ],
+        "ladder": "configs/p6_ladder_v2.yaml",
+        "m1": {
+          "background": true,
+          "covariance": "tied",
+          "coverage": 0.8,
+          "ensemble": "mean_of_member_ranks_on_r0_val",
+          "features": "penultimate_after_pooling",
+          "ridge_scale": 1e-06
+        },
+        "m2": {
+          "curvature": "full_ggn",
+          "layer": "last",
+          "order": "per_member_then_pool",
+          "predictive": "probit",
+          "prior": "isotropic",
+          "prior_grid": {
+            "log10_max": 4,
+            "log10_min": -4,
+            "n": 41
+          },
+          "select_by": "r0_val_nll"
+        },
+        "m3": {
+          "confirmatory": false,
+          "form": "guarded",
+          "optimizer": {
+            "gtol": 1e-08,
+            "max_iter": 500,
+            "method": "L-BFGS-B",
+            "start": [
+              0.0,
+              0.0
+            ]
+          },
+          "t_val": "per_member_r0_val",
+          "weights": "equal_per_condition"
+        },
+        "m4": {
+          "order": "per_member_then_pool",
+          "t_val": "per_member_r0_val"
+        },
+        "m5_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "metrics": {
+          "abstention_primary": "augrc",
+          "confident_error_threshold": 0.9,
+          "conformal": {
+            "coverage": 0.9,
+            "descriptive": true,
+            "fit_on": "r0_val",
+            "method": "aps"
+          },
+          "fix_bar": 0.6,
+          "primary": "worst_class_brier",
+          "uniform_brier": 0.6666666666666666
+        },
+        "name": "p6_stage2_v1",
+        "plan": "docs/preregistration_v2_draft.md",
+        "preset": "deeplensesim_model_I",
+        "recipe": {
+          "from": "configs/p4_final_models_v1.yaml",
+          "model": "resnet18_pt"
+        },
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "statistics": {
+          "bootstrap_resamples": 20000,
+          "cluster_by_galaxy_on": [
+            "F4_cosmos_twin",
+            "F4_cosmos",
+            "R4a",
+            "R4b"
+          ],
+          "holm_alpha": {
+            "controls": 0.05,
+            "posthoc_each": 0.016666666666666666,
+            "retraining_each": 0.016666666666666666
+          },
+          "k2_reading": {
+            "not_separated_upper_below": 0.55,
+            "separated_lower_above": 0.65
+          },
+          "r0_noninferiority": {
+            "max_accuracy_drop": 0.01,
+            "max_worst_class_brier_increase": 0.01
+          },
+          "resample": "images_stratified_by_class",
+          "seed_rule": {
+            "min_members_same_direction": 4,
+            "of": 5
+          }
+        }
+      }
+    },
+    "config_sha256": "79001398d4f13cc0d5406a73bb28b52713e5224808cc1d62f51c368e62f294d2",
+    "created_utc": "2026-11-29T13:45:18+00:00",
+    "dataset_version": "configs/p6_ladder_v2.yaml (confirm)",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/p6_stage2_methods.py",
+      "sha256": "4c3f2aed90502e69c41b67aa2ef527349897952c17ff500583fa5a8344336e06",
+      "tracked": true
+    },
+    "git_commit": "f6d5c50198d4f99d7cbdf99f6da7537c39466b5d",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "timm": "1.0.31",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "device": "mps",
+    "files": {
+      "m5__s0": {
+        "model_sha256": "b6303843e07764ad20d3ad972cb1b5a84e76f70a1d1db6eec8d504c932397c94",
+        "path": "data/cache/p6_stage2_methods/p6_ladder_v2__m5/m5__s0.npz",
+        "sha256": "fc10809e3da05aa51af7f084e803d8b52b336acaedd169c2d7ada02121e80752"
+      },
+      "m5__s1": {
+        "model_sha256": "61cf60bd36f8c22a50f01285321ec33a0420c5124a3a0ad65e5a52baf62ae34f",
+        "path": "data/cache/p6_stage2_methods/p6_ladder_v2__m5/m5__s1.npz",
+        "sha256": "77d7276ae35f89b41c8974c26d76819601192c5150e6db97b7bdfddc82b1ca8f"
+      },
+      "m5__s2": {
+        "model_sha256": "0291623817d8865b42f926eea89790587c7ede381943fc7dfd857834be2589f3",
+        "path": "data/cache/p6_stage2_methods/p6_ladder_v2__m5/m5__s2.npz",
+        "sha256": "49e792e1167c5a9789aa184fbbcb59e8e87d29887e60fcdeb1bb4a6ad143ca0a"
+      },
+      "m5__s3": {
+        "model_sha256": "746dac766aad1d3e3a194973c3f666c4b1ff62044ce84d2c76deda6392ad9bf3",
+        "path": "data/cache/p6_stage2_methods/p6_ladder_v2__m5/m5__s3.npz",
+        "sha256": "af8c53e15ee0ced9c77a2563b17d2ed17b91b16a775217243553b30ff2130ffc"
+      },
+      "m5__s4": {
+        "model_sha256": "99c7adc12ad867b9d07ce2e0520c4976b9ec54b60fe8007e249de55197240055",
+        "path": "data/cache/p6_stage2_methods/p6_ladder_v2__m5/m5__s4.npz",
+        "sha256": "7c5a873f8a4111366f89395289de0f68c9f1b941341be3183fae84d294491383"
+      }
+    },
+    "ladder": "configs/p6_ladder_v2.yaml",
+    "m1_thresholds": {
+      "m5": 0.7232022222222223
+    },
+    "members": {
+      "m5__s0": {
+        "prior_precision": null,
+        "temperature": 1.3624184030858184
+      },
+      "m5__s1": {
+        "prior_precision": null,
+        "temperature": 1.07598451698637
+      },
+      "m5__s2": {
+        "prior_precision": null,
+        "temperature": 1.2754536447432523
+      },
+      "m5__s3": {
+        "prior_precision": null,
+        "temperature": 1.2443494168440636
+      },
+      "m5__s4": {
+        "prior_precision": null,
+        "temperature": 1.2989018614395857
+      }
+    },
+    "rungs": {
+      "C1_resample_euclid": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.3333333333333333,
+            "augrc_entropy": 0.2753717866666667,
+            "augrc_m1": 0.3605475200000284,
+            "augrc_msp": 0.2754697777777778,
+            "augrc_mutual_information": 0.3084512711111111,
+            "brier": 0.8928985065756089,
+            "class_brier": {
+              "0": 1.3236694669118563,
+              "1": 0.07896335564615925,
+              "2": 1.2760626971688114
+            },
+            "confident_error_rate": 0.0,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 1.4268659905186083,
+            "worst_class_brier": 1.3236694669118563
+          }
+        }
+      },
+      "C2_euclid_contrast": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.6473333333333333,
+            "augrc_entropy": 0.20166394666666668,
+            "augrc_m1": 0.15468911111110634,
+            "augrc_msp": 0.20032160000000004,
+            "augrc_mutual_information": 0.2091107911111111,
+            "brier": 0.6204063831509355,
+            "class_brier": {
+              "0": 0.014367877656006174,
+              "1": 0.31745979564831567,
+              "2": 1.5293914761484844
+            },
+            "confident_error_rate": 0.5156899810964083,
+            "m1_at_threshold": {
+              "coverage": 0.0,
+              "selective_risk": null
+            },
+            "nll_exact": 1.254721845297637,
+            "worst_class_brier": 1.5293914761484844
+          }
+        }
+      },
+      "F1_psf_0.2": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.7081333333333333,
+            "augrc_entropy": 0.09516291555555555,
+            "augrc_m1": 0.14538753777777777,
+            "augrc_msp": 0.09325347555555555,
+            "augrc_mutual_information": 0.12391752888888888,
+            "brier": 0.39601931634502313,
+            "class_brier": {
+              "0": 0.4586406501005668,
+              "1": 0.3815586272732452,
+              "2": 0.3478586716612574
+            },
+            "confident_error_rate": 0.00867976244860667,
+            "m1_at_threshold": {
+              "coverage": 0.9333333333333333,
+              "selective_risk": 0.3047142857142857
+            },
+            "nll_exact": 0.678468582436689,
+            "worst_class_brier": 0.4586406501005668
+          }
+        }
+      },
+      "F1_psf_0.45": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.44706666666666667,
+            "augrc_entropy": 0.25715297777777774,
+            "augrc_m1": 0.2613812533333333,
+            "augrc_msp": 0.2554645511111111,
+            "augrc_mutual_information": 0.27673777777777775,
+            "brier": 0.6306606523504401,
+            "class_brier": {
+              "0": 0.6944185789287846,
+              "1": 0.5622710298588846,
+              "2": 0.6352923482636512
+            },
+            "confident_error_rate": 0.0002411381721726549,
+            "m1_at_threshold": {
+              "coverage": 0.9681333333333333,
+              "selective_risk": 0.5507505853188266
+            },
+            "nll_exact": 1.0446040626677062,
+            "worst_class_brier": 0.6944185789287846
+          }
+        }
+      },
+      "F1_psf_0.6": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.3854666666666667,
+            "augrc_entropy": 0.29883770666666665,
+            "augrc_m1": 0.30078768888888874,
+            "augrc_msp": 0.2994560533333333,
+            "augrc_mutual_information": 0.30735553777777774,
+            "brier": 0.6663620537947558,
+            "class_brier": {
+              "0": 0.7382850384398127,
+              "1": 0.678857116959939,
+              "2": 0.5819440059845156
+            },
+            "confident_error_rate": 0.00021696680407897592,
+            "m1_at_threshold": {
+              "coverage": 0.8978666666666667,
+              "selective_risk": 0.611078111078111
+            },
+            "nll_exact": 1.0969847120884342,
+            "worst_class_brier": 0.7382850384398127
+          }
+        }
+      },
+      "F2_noise_x2": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.6825333333333333,
+            "augrc_entropy": 0.10814732444444444,
+            "augrc_m1": 0.1621088088888888,
+            "augrc_msp": 0.10641287111111111,
+            "augrc_mutual_information": 0.1328135288888889,
+            "brier": 0.4236841433882842,
+            "class_brier": {
+              "0": 0.5239505928651275,
+              "1": 0.3687365793879007,
+              "2": 0.37836525791182424
+            },
+            "confident_error_rate": 0.010919781604367912,
+            "m1_at_threshold": {
+              "coverage": 0.9401333333333334,
+              "selective_risk": 0.3327187632959864
+            },
+            "nll_exact": 0.7224771576012788,
+            "worst_class_brier": 0.5239505928651275
+          }
+        }
+      },
+      "F2_noise_x4": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.522,
+            "augrc_entropy": 0.2055061866666667,
+            "augrc_m1": 0.22944736888888875,
+            "augrc_msp": 0.20365498666666665,
+            "augrc_mutual_information": 0.24038252444444447,
+            "brier": 0.5760743668145334,
+            "class_brier": {
+              "0": 0.6061119511606914,
+              "1": 0.5487139514337342,
+              "2": 0.5733971978491743
+            },
+            "confident_error_rate": 0.0011157601115760112,
+            "m1_at_threshold": {
+              "coverage": 0.9681333333333333,
+              "selective_risk": 0.4813386585869715
+            },
+            "nll_exact": 0.9619325842101861,
+            "worst_class_brier": 0.6061119511606914
+          }
+        }
+      },
+      "F2_noise_x8": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.4049333333333333,
+            "augrc_entropy": 0.2860069511111111,
+            "augrc_m1": 0.2885912888888889,
+            "augrc_msp": 0.2841371733333333,
+            "augrc_mutual_information": 0.29877262222222223,
+            "brier": 0.6532830924355375,
+            "class_brier": {
+              "0": 0.6586785597970132,
+              "1": 0.6588954772912302,
+              "2": 0.6422752402183692
+            },
+            "confident_error_rate": 0.0,
+            "m1_at_threshold": {
+              "coverage": 0.8622666666666666,
+              "selective_risk": 0.5871346837791867
+            },
+            "nll_exact": 1.0789632116925314,
+            "worst_class_brier": 0.6588954772912302
+          }
+        }
+      },
+      "F3_lens_large": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.7697333333333334,
+            "augrc_entropy": 0.06052901333333333,
+            "augrc_m1": 0.11496744888888892,
+            "augrc_msp": 0.05932775111111112,
+            "augrc_mutual_information": 0.08346910222222223,
+            "brier": 0.31713430521317154,
+            "class_brier": {
+              "0": 0.3586580196794848,
+              "1": 0.2884372046777179,
+              "2": 0.30430769128231194
+            },
+            "confident_error_rate": 0.017371163867979156,
+            "m1_at_threshold": {
+              "coverage": 0.9072,
+              "selective_risk": 0.24397413286302175
+            },
+            "nll_exact": 0.5520942718755849,
+            "worst_class_brier": 0.3586580196794848
+          }
+        }
+      },
+      "F3_lens_medium": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.8126666666666666,
+            "augrc_entropy": 0.04713649777777778,
+            "augrc_m1": 0.10043191111111116,
+            "augrc_msp": 0.04548032,
+            "augrc_mutual_information": 0.06086896,
+            "brier": 0.27028553418913887,
+            "class_brier": {
+              "0": 0.3439729201646349,
+              "1": 0.2423255836185798,
+              "2": 0.2245580987842019
+            },
+            "confident_error_rate": 0.03131672597864769,
+            "m1_at_threshold": {
+              "coverage": 0.8845333333333333,
+              "selective_risk": 0.20485378353934278
+            },
+            "nll_exact": 0.4772880936916746,
+            "worst_class_brier": 0.3439729201646349
+          }
+        }
+      },
+      "F3_lens_small": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.8148,
+            "augrc_entropy": 0.04444695111111111,
+            "augrc_m1": 0.10066790222222224,
+            "augrc_msp": 0.042993333333333335,
+            "augrc_mutual_information": 0.05657893333333333,
+            "brier": 0.2627244278193579,
+            "class_brier": {
+              "0": 0.364335621284782,
+              "1": 0.22953653133013885,
+              "2": 0.19430113084315287
+            },
+            "confident_error_rate": 0.03455723542116631,
+            "m1_at_threshold": {
+              "coverage": 0.878,
+              "selective_risk": 0.2044039483675019
+            },
+            "nll_exact": 0.4642990877546164,
+            "worst_class_brier": 0.364335621284782
+          }
+        }
+      },
+      "F4_cosmos": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.38533333333333336,
+            "augrc_entropy": 0.2823867377777778,
+            "augrc_m1": 0.3184628711111102,
+            "augrc_msp": 0.2828204977777778,
+            "augrc_mutual_information": 0.2837030755555556,
+            "brier": 1.03371592837265,
+            "class_brier": {
+              "0": 1.6230881339244818,
+              "1": 0.11997048799637243,
+              "2": 1.358089163197096
+            },
+            "confident_error_rate": 0.5479392624728849,
+            "m1_at_threshold": {
+              "coverage": 0.10133333333333333,
+              "selective_risk": 0.7026315789473684
+            },
+            "nll_exact": 3.691693556322127,
+            "worst_class_brier": 1.6230881339244818
+          }
+        }
+      },
+      "F4_cosmos_twin": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.4272,
+            "augrc_entropy": 0.25879488,
+            "augrc_m1": 0.29597712888888744,
+            "augrc_msp": 0.25899139555555556,
+            "augrc_mutual_information": 0.26640192,
+            "brier": 0.8436292665838798,
+            "class_brier": {
+              "0": 1.2978739591630877,
+              "1": 0.3185349694845958,
+              "2": 0.9144788711039564
+            },
+            "confident_error_rate": 0.21764432029795158,
+            "m1_at_threshold": {
+              "coverage": 0.17466666666666666,
+              "selective_risk": 0.6427480916030535
+            },
+            "nll_exact": 2.62343129261043,
+            "worst_class_brier": 1.2978739591630877
+          }
+        }
+      },
+      "F5_pyhalo_0.025": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.5497333333333333,
+            "augrc_entropy": 0.17951864888888888,
+            "augrc_m1": 0.22104338666666654,
+            "augrc_msp": 0.17592142222222223,
+            "augrc_mutual_information": 0.19557594666666664,
+            "brier": 0.6386981034384941,
+            "class_brier": {
+              "0": 0.3783726695973523,
+              "1": 1.3592661960807104,
+              "2": 0.17845544463741964
+            },
+            "confident_error_rate": 0.061000888362451884,
+            "m1_at_threshold": {
+              "coverage": 0.9786666666666667,
+              "selective_risk": 0.45722070844686646
+            },
+            "nll_exact": 1.218477945177493,
+            "worst_class_brier": 1.3592661960807104
+          }
+        }
+      },
+      "F5_pyhalo_0.05": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.5498666666666666,
+            "augrc_entropy": 0.18522753777777778,
+            "augrc_m1": 0.2177543911111111,
+            "augrc_msp": 0.18062691555555557,
+            "augrc_mutual_information": 0.19263623111111114,
+            "brier": 0.6513688117255474,
+            "class_brier": {
+              "0": 0.3783726695973523,
+              "1": 1.3972783209418702,
+              "2": 0.17845544463741964
+            },
+            "confident_error_rate": 0.08530805687203791,
+            "m1_at_threshold": {
+              "coverage": 0.9784,
+              "selective_risk": 0.4569364949577542
+            },
+            "nll_exact": 1.2770251571611482,
+            "worst_class_brier": 1.3972783209418702
+          }
+        }
+      },
+      "F5_pyhalo_0.1": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.5464,
+            "augrc_entropy": 0.21353288888888888,
+            "augrc_m1": 0.22058269333333325,
+            "augrc_msp": 0.2096085866666667,
+            "augrc_mutual_information": 0.2044872533333333,
+            "brier": 0.7039773117571521,
+            "class_brier": {
+              "0": 0.3783726695973523,
+              "1": 1.5551038210366843,
+              "2": 0.17845544463741964
+            },
+            "confident_error_rate": 0.22369194591416813,
+            "m1_at_threshold": {
+              "coverage": 0.9777333333333333,
+              "selective_risk": 0.46011182326469385
+            },
+            "nll_exact": 1.4745788940692328,
+            "worst_class_brier": 1.5551038210366843
+          }
+        }
+      },
+      "F6_los_0.5": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.5530666666666667,
+            "augrc_entropy": 0.17798385777777775,
+            "augrc_m1": 0.21814893333333346,
+            "augrc_msp": 0.1743757688888889,
+            "augrc_mutual_information": 0.19375820444444444,
+            "brier": 0.6338723668474695,
+            "class_brier": {
+              "0": 0.35685571211652434,
+              "1": 1.3618967290144586,
+              "2": 0.18286465941142568
+            },
+            "confident_error_rate": 0.05369928400954654,
+            "m1_at_threshold": {
+              "coverage": 0.9778666666666667,
+              "selective_risk": 0.45404963185164987
+            },
+            "nll_exact": 1.2097885941275721,
+            "worst_class_brier": 1.3618967290144586
+          }
+        }
+      },
+      "F6_los_1": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.5512,
+            "augrc_entropy": 0.18145374222222221,
+            "augrc_m1": 0.2207332977777778,
+            "augrc_msp": 0.17764325333333333,
+            "augrc_mutual_information": 0.1967135822222222,
+            "brier": 0.6394244332566986,
+            "class_brier": {
+              "0": 0.3642137324025772,
+              "1": 1.3647865007145539,
+              "2": 0.18927306665296448
+            },
+            "confident_error_rate": 0.05525846702317291,
+            "m1_at_threshold": {
+              "coverage": 0.9773333333333334,
+              "selective_risk": 0.45511596180081854
+            },
+            "nll_exact": 1.2185148485918185,
+            "worst_class_brier": 1.3647865007145539
+          }
+        }
+      },
+      "F7_euclid_vis": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.72,
+            "augrc_entropy": 0.12464992000000001,
+            "augrc_m1": 0.18954209777777645,
+            "augrc_msp": 0.12650993777777778,
+            "augrc_mutual_information": 0.12726835555555557,
+            "brier": 0.5046993484101597,
+            "class_brier": {
+              "0": 0.05619658813732672,
+              "1": 0.021817027980534878,
+              "2": 1.4360844291126174
+            },
+            "confident_error_rate": 0.6471428571428571,
+            "m1_at_threshold": {
+              "coverage": 0.00013333333333333334,
+              "selective_risk": 1.0
+            },
+            "nll_exact": 1.09952797924304,
+            "worst_class_brier": 1.4360844291126174
+          }
+        }
+      },
+      "F7_hst_f160w": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.9085333333333333,
+            "augrc_entropy": 0.010554186666666665,
+            "augrc_m1": 0.04291683555555557,
+            "augrc_msp": 0.011069244444444445,
+            "augrc_mutual_information": 0.011662915555555556,
+            "brier": 0.1249553091519235,
+            "class_brier": {
+              "0": 0.0038319557815073386,
+              "1": 0.0078966201709249,
+              "2": 0.36313735150333826
+            },
+            "confident_error_rate": 0.1151603498542274,
+            "m1_at_threshold": {
+              "coverage": 0.1444,
+              "selective_risk": 0.05817174515235457
+            },
+            "nll_exact": 0.2076555036873256,
+            "worst_class_brier": 0.36313735150333826
+          }
+        }
+      },
+      "N1_lumpy_source": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.4724,
+            "augrc_entropy": 0.21915070222222222,
+            "augrc_m1": 0.26049280888888776,
+            "augrc_msp": 0.21924211555555553,
+            "augrc_mutual_information": 0.22047514666666665,
+            "brier": 0.8940275748093396,
+            "class_brier": {
+              "0": 1.7694716040039122,
+              "1": 0.10851301370889332,
+              "2": 0.8040981067152131
+            },
+            "confident_error_rate": 0.44503411675511756,
+            "m1_at_threshold": {
+              "coverage": 0.004,
+              "selective_risk": 0.26666666666666666
+            },
+            "nll_exact": 4.650544368017455,
+            "worst_class_brier": 1.7694716040039122
+          }
+        }
+      },
+      "N2_psf_0.3_noise_x3": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.41933333333333334,
+            "augrc_entropy": 0.27592060444444444,
+            "augrc_m1": 0.27958401777777764,
+            "augrc_msp": 0.27565521777777774,
+            "augrc_mutual_information": 0.2910382577777778,
+            "brier": 0.6479554483575778,
+            "class_brier": {
+              "0": 0.6876963373741394,
+              "1": 0.6067401428358342,
+              "2": 0.6494298648627598
+            },
+            "confident_error_rate": 0.0,
+            "m1_at_threshold": {
+              "coverage": 0.8585333333333334,
+              "selective_risk": 0.5752446031992545
+            },
+            "nll_exact": 1.0704837751211613,
+            "worst_class_brier": 0.6876963373741394
+          }
+        }
+      },
+      "R0": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.8190666666666667,
+            "augrc_entropy": 0.04369653333333333,
+            "augrc_m1": 0.10033608888888884,
+            "augrc_msp": 0.042581244444444444,
+            "augrc_mutual_information": 0.055240355555555565,
+            "brier": 0.2612902932932017,
+            "class_brier": {
+              "0": 0.3783726695973523,
+              "1": 0.2270427656448332,
+              "2": 0.17845544463741964
+            },
+            "confident_error_rate": 0.040530582166543844,
+            "m1_at_threshold": {
+              "coverage": 0.8773333333333333,
+              "selective_risk": 0.20045592705167173
+            },
+            "nll_exact": 0.46144990729325086,
+            "worst_class_brier": 0.3783726695973523
+          }
+        }
+      },
+      "R4a": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.34946666666666665,
+            "augrc_entropy": 0.3098116266666667,
+            "augrc_m1": 0.3284404799999918,
+            "augrc_msp": 0.30966940444444446,
+            "augrc_mutual_information": 0.31098983111111106,
+            "brier": 1.1375393989582836,
+            "class_brier": {
+              "0": 1.6986834572978329,
+              "1": 0.05493743012069421,
+              "2": 1.658997309456324
+            },
+            "confident_error_rate": 0.6722689075630253,
+            "m1_at_threshold": {
+              "coverage": 0.0004,
+              "selective_risk": 1.0
+            },
+            "nll_exact": 5.323183618978759,
+            "worst_class_brier": 1.6986834572978329
+          }
+        }
+      },
+      "R4b": {
+        "m5": {
+          "M5": {
+            "accuracy": 0.3352,
+            "augrc_entropy": 0.33235024,
+            "augrc_m1": 0.3293115911111055,
+            "augrc_msp": 0.33232032,
+            "augrc_mutual_information": 0.3324622044444444,
+            "brier": 1.1583997741499457,
+            "class_brier": {
+              "0": 1.6986344915057803,
+              "1": 0.11467735449482752,
+              "2": 1.6618874764492295
+            },
+            "confident_error_rate": 0.6610509426393903,
+            "m1_at_threshold": {
+              "coverage": 0.0005333333333333334,
+              "selective_risk": 1.0
+            },
+            "nll_exact": 5.347323121731062,
+            "worst_class_brier": 1.6986344915057803
+          }
+        }
+      }
+    },
+    "stage": "confirm"
+  },
+  "schema": "lenser.results/v1"
+}
