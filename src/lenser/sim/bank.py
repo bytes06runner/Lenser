@@ -89,6 +89,69 @@ def triplet_parts(sim, world_rule: dict, seed, r0_share: float):
     return w, {"no_sub": smooth, "cdm": cdm, "axion": axion}, world, r0
 
 
+ANALYTIC_MACRO = ("theta_E", "lens_e1", "lens_e2", "shear_gamma1", "shear_gamma2", "multipole_a3", "multipole_phi3",
+                  "multipole_a4", "multipole_phi4")
+
+
+def analytic_params(sim, world_rule: dict, seed, r0_share: float) -> dict:
+    """Parameters of the lens components the GPU painter evaluates exactly (lenser.lens_alpha, D-161), recomputed from
+    the lens seed without pyHalo: {"macro": (9,) in ANALYTIC_MACRO order (a_m = 0 without multipoles),
+    "cdm": (K, 3), "axion": (V, 3)} with point masses as (x, y, theta_E). "cdm" is empty when the lens's subhaloes are
+    pyHalo haloes (smooth on pixel scales, so they stay in the interpolated rest). Same streams as triplet_parts
+    (equality tested)."""
+    from lenser.sim import deeplense_like as dl
+
+    r0 = bool(r0_share > 0 and dl.component_rng(seed, "lens_r0").random() < r0_share)
+    world = dl.draw_world(seed, world_rule, sim.s) if (world_rule and not r0) else {}
+    w = dl.with_world(sim, **world) if world else sim
+    _, _, par = w._macro(dl.component_rng(seed, "macro"))
+    if w.s.multipole_a3_sigma > 0 or w.s.multipole_a4_sigma > 0:
+        par.update(w._multipoles(dl.component_rng(seed, "multipole"), par["theta_E"])[2])
+    macro = np.array([float(par.get(k, 0.0)) for k in ANALYTIC_MACRO])
+
+    def pm(kws):
+        return np.array([[k["center_x"], k["center_y"], k["theta_E"]] for k in kws], dtype=float).reshape(-1, 3)
+
+    cdm = np.zeros((0, 3))
+    if w.s.substructure_model != "pyhalo_cdm":
+        cdm = pm(w._cdm(dl.component_rng(seed, "substructure"))[1])
+    axion = pm(w._axion(dl.component_rng(seed, "substructure"))[1])
+    return {"macro": macro, "cdm": cdm, "axion": axion}
+
+
+def analytic_from_parts(parts) -> dict:
+    """{"macro": (9,), "pm": (K, 3)} read from a drawn Parts (main-plane SIE, shear, multipoles, point masses; line-
+    of-sight haloes and pyHalo subhaloes stay in the interpolated rest). For tests and one-off renders; training uses
+    analytic_table, which needs no pyHalo."""
+    k = parts.n_macro
+    names, kws = parts.lens_list, parts.lens_kw
+    main = len(names) - parts.n_line_of_sight
+    macro = [kws[0]["theta_E"], kws[0]["e1"], kws[0]["e2"], kws[1]["gamma1"], kws[1]["gamma2"]]
+    mp = {d["m"]: d for n, d in zip(names[2:k], kws[2:k]) if n == "MULTIPOLE"}
+    for m in (3, 4):
+        macro += [mp[m]["a_m"], mp[m]["phi_m"]] if m in mp else [0.0, 0.0]
+    pm = [[d["center_x"], d["center_y"], d["theta_E"]] for n, d in zip(names[k:main], kws[k:main]) if n == "POINT_MASS"]
+    return {"macro": np.array(macro, dtype=float), "pm": np.array(pm, dtype=float).reshape(-1, 3)}
+
+
+def analytic_table(spec: dict, indices) -> dict:
+    """analytic_params for bank lenses `indices`, padded: {"macro": (N, 9), "cdm": (N, Kmax, 3), "axion": (N, V, 3)}
+    (padding has theta_E = 0, which deflects nothing)."""
+    from lenser.sim import deeplense_like as dl
+
+    sim = dl.DeepLenseLikeSimulator(dl.SimSettings.from_dict(spec["settings"]))
+    rows = [analytic_params(sim, spec["world"], lens_seed(spec["base_seed"], spec["split_id"], int(i)),
+                            float(spec["r0_share"])) for i in indices]
+    out = {"macro": np.stack([r["macro"] for r in rows])}
+    for key in ("cdm", "axion"):
+        k = max([r[key].shape[0] for r in rows] + [1])
+        arr = np.zeros((len(rows), k, 3))
+        for j, r in enumerate(rows):
+            arr[j, :r[key].shape[0]] = r[key]
+        out[key] = arr
+    return out
+
+
 def entry(sim, world_rule: dict, base_seed: int, split_id: int, index: int, r0_share: float = 0.0):
     """Ray maps {class: (2, H, W) float64} and metadata of one lens."""
     from lenser.sim import raymap

@@ -139,3 +139,32 @@ def test_r0_share_and_split_disjointness(tmp_path):
     v = bank.load(bank.build(_spec(n_lenses=2, split_id=1), tmp_path / "v", log=_quiet) and tmp_path / "v")
     assert_disjoint({"train": [array_sha256(x) for x in t["beta_smooth"]],
                      "val": [array_sha256(x) for x in v["beta_smooth"]]})
+
+
+@sim_needed
+def test_analytic_params_equal_the_triplet_lens_kwargs():
+    from lenser.sim import bank
+    from lenser.sim import deeplense_like as dl
+
+    spec = _spec(world={"main_halo_mass": {"log_uniform": [5e11, 2e12]}, "lens_e_sigma": {"uniform": [0.0, 0.3]},
+                        "multipole_a3_sigma": {"uniform": [0.0, 0.02], "keep_probability": 0.4},
+                        "multipole_a4_sigma": {"uniform": [0.0, 0.02]}, "n_sub": {"uniform": [2, 6]}})
+    sim = dl.DeepLenseLikeSimulator(dl.SimSettings.from_dict(spec["settings"]))
+    for i in range(12):
+        seed = bank.lens_seed(11, 0, i)
+        _, parts, _, _ = bank.triplet_parts(sim, spec["world"], seed, 0.3)
+        a = bank.analytic_params(sim, spec["world"], seed, 0.3)
+        k = parts["cdm"].n_macro
+        kw = parts["cdm"].lens_kw
+        want = [kw[0]["theta_E"], kw[0]["e1"], kw[0]["e2"], kw[1]["gamma1"], kw[1]["gamma2"]]
+        mp = {d["m"]: d for d in kw[2:k]}
+        for m in (3, 4):
+            want += [mp[m]["a_m"], mp[m]["phi_m"]] if m in mp else [0.0, 0.0]
+        np.testing.assert_array_equal(a["macro"], want)
+        for c in ("cdm", "axion"):
+            pms = [[d["center_x"], d["center_y"], d["theta_E"]] for n, d in zip(parts[c].lens_list[k:], parts[c].lens_kw[k:])
+                   if n == "POINT_MASS"]
+            np.testing.assert_array_equal(a[c], np.array(pms, dtype=float).reshape(-1, 3))
+    tab = bank.analytic_table(spec, [0, 5, 7])
+    assert tab["macro"].shape == (3, 9) and tab["axion"].shape == (3, 5, 3)
+    np.testing.assert_array_equal(tab["macro"][1], bank.analytic_params(sim, spec["world"], bank.lens_seed(11, 0, 5), spec["r0_share"])["macro"])
