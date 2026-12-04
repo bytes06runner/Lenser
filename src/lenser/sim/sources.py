@@ -296,3 +296,30 @@ class CosmosPool:
         """Pixel scale of galaxy k's stamp, read from the catalogue (audit P3 L11)."""
         cols = self._cat.columns.names
         return float(self._cat["PIXEL_SCALE"][self.index[k]]) if "PIXEL_SCALE" in cols else COSMOS_PIXEL
+
+
+def pack_stamps(pool: "CosmosPool", twins: bool = False, limit: int | None = None) -> dict:
+    """Every usable galaxy of `pool` as arrays for the GPU painter (lenser.gpu_render.interpol_sb, D-159).
+
+    Returns {"stamps": (N, P, P) float32 zero-padded at the bottom/right, "shape": (N, 2) true (rows, cols),
+    "scale": (N,) arcsec per stamp pixel, "flux_per_amp": (N,) lenstronomy INTERPOL total flux at amp = 1,
+    "ident": (N,) COSMOS IDENT}. Galaxies without a matchable smooth twin are skipped in BOTH modes, exactly as
+    the simulator does, so the real and twin packs list the same galaxies in the same order."""
+    keep, imgs = [], []
+    for k in range(len(pool) if limit is None else min(limit, len(pool))):
+        try:
+            tw = pool.twin_stamp(k)
+        except ValueError:
+            continue
+        keep.append(k)
+        imgs.append(np.asarray(tw if twins else pool.stamp(k), dtype=np.float64))
+    if not imgs:
+        raise ValueError("no usable galaxy in the pool")
+    P = max(max(i.shape) for i in imgs)
+    stamps = np.zeros((len(imgs), P, P), dtype=np.float32)
+    for j, im in enumerate(imgs):
+        stamps[j, :im.shape[0], :im.shape[1]] = im
+    scale = np.array([pool.pixel_scale(k) for k in keep], dtype=np.float64)
+    return {"stamps": stamps, "shape": np.array([im.shape for im in imgs], dtype=np.int64), "scale": scale,
+            "flux_per_amp": np.array([float(im.sum()) for im in imgs]) * scale ** 2,
+            "ident": pool.ident[np.asarray(keep, dtype=int)].astype(np.int64)}

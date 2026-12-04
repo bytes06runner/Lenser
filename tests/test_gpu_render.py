@@ -156,3 +156,33 @@ def test_pyhalo_with_line_of_sight_matches_simulator_and_smooth_partner():
     got_s = _paint_torch(sim, smooth, parts)
     assert np.abs(got_s - ref_s).max() <= 1e-6 * np.abs(ref_s).max()
     assert np.abs(ref_s - ref).max() > 0       # the substructure changes the image
+
+
+@sim_needed
+def test_packed_pool_paints_like_the_simulator(tmp_path):
+    """A galaxy taken from the packed pool, painted on the GPU with the simulator's amplitude rule, equals the
+    simulator's own real-source image."""
+    import torch
+    from test_sources import _fake_sample
+
+    from lenser import gpu_render as G
+    from lenser.sim import deeplense_like as dl
+    from lenser.sim import raymap
+    from lenser.sim.sources import pack_stamps
+
+    _fake_sample(tmp_path)
+    sim = _sim(source_model="cosmos", psf_fwhm=None, cosmos_root=str(tmp_path),
+               cosmos_buckets=tuple(float(b) for b in range(10)), cosmos_hlr_min=0.0, cosmos_hlr_max=10.0)
+    pack = pack_stamps(sim._cosmos_pool())
+    parts = sim.draw("no_sub", dl.image_seed(6, 0, 0, 1))
+    j = int(np.flatnonzero(pack["ident"] == parts.params["source_galaxy"])[0])
+    kw = parts.src_kw[0]
+    amp = sim._recipe_source_flux() / pack["flux_per_amp"][j]
+    assert amp == pytest.approx(kw["amp"], rel=1e-6)
+    beta = raymap.ray_map(sim, parts)
+    sb = G.interpol_sb(torch.tensor(beta[0])[None], torch.tensor(beta[1])[None], torch.tensor(pack["stamps"]),
+                       torch.tensor(pack["shape"]), [j], pack["scale"][j], kw["center_x"], kw["center_y"],
+                       kw["phi_G"], amp)
+    ref = sim.render_flux(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw)
+    got = sb[0].numpy() * sim.s.pix_scale ** 2
+    assert np.abs(got - ref).max() <= 1e-6 * np.abs(ref).max()
