@@ -7,7 +7,10 @@ substructure (the counterfactual partner). Sources, PSF, pixel grid and noise ar
 different training images.
 
 Layout of a bank folder:
-  shard_c{class}_{start:07d}.npz   beta (n, 2, H, W) float32, optional beta_smooth, index (n,), class_id
+  shard_c{class}_{start:07d}.npz   beta (n, 2, H, W) float32, index (n,), class_id and, when smooth partners are
+                                   built and the class has substructure, sub_delta = beta - beta_smooth as float16
+                                   (the substructure's own deflection: small, so float16 keeps it to about 1e-3 of
+                                   its size; no_sub lenses ARE their smooth partner and store nothing extra)
   shard_c{class}_{start:07d}.json  per-entry parameters (world settings and drawn lens parameters)
   BANK.json                        the build spec (settings, world rule, seeds, sizes) and per-shard SHA-256
 
@@ -83,13 +86,13 @@ def _build(job: tuple[int, int, int, str]) -> str:
         b, bs, m = entry(sim, spec["world"], spec["base_seed"], spec["split_id"], class_id, i, spec["smooth"],
                          float(spec.get("r0_share", 0.0)))
         betas.append(b.astype(np.float32))
-        if bs is not None:
-            smooths.append(bs.astype(np.float32))
+        if bs is not None and class_id != 0:
+            smooths.append((b - bs).astype(np.float16))
         meta.append(m)
     arrays = {"beta": np.stack(betas), "index": np.arange(start, stop, dtype=np.int64),
               "class_id": np.full(stop - start, class_id, dtype=np.int64)}
     if smooths:
-        arrays["beta_smooth"] = np.stack(smooths)
+        arrays["sub_delta"] = np.stack(smooths)
     name = shard_name(class_id, start)
     out = Path(out)
     _atomic(out / f"{name}.json", json.dumps(_jsonable(meta), sort_keys=True).encode())
@@ -171,8 +174,10 @@ def load(folder: str | os.PathLike[str], verify: bool = True) -> dict:
         with np.load(folder / f"{n}.npz") as z:
             betas.append(z["beta"])
             labels.append(z["class_id"])
-            if "beta_smooth" in z:
-                smooths.append(z["beta_smooth"])
+            if z["class_id"][0] != 0 and "sub_delta" in z:
+                smooths.append(z["beta"] - z["sub_delta"].astype(np.float32))
+            elif z["class_id"][0] == 0 and manifest["spec"].get("smooth"):
+                smooths.append(z["beta"])
         meta.extend(json.loads((folder / f"{n}.json").read_text()))
     out = {"beta": np.concatenate(betas), "label": np.concatenate(labels), "meta": meta, "spec": manifest["spec"]}
     if smooths:

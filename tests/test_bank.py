@@ -37,6 +37,9 @@ def test_bank_matches_simulator_resumes_and_verifies(tmp_path):
     w = dl.with_world(sim, **dl.draw_world(seed, spec["world"], sim.s))
     parts = w.draw("cdm", seed)
     np.testing.assert_array_equal(b["beta"][7], raymap.ray_map(w, parts).astype(np.float32))
+    full, smooth = raymap.ray_map(w, parts), raymap.ray_map(w, parts, smooth=True)
+    tol = 2e-3 * np.abs(full - smooth).max() + 1e-6
+    np.testing.assert_allclose(b["beta_smooth"][7], smooth, atol=tol, rtol=0)
     assert b["meta"][7]["index"] == 2 and b["meta"][7]["world"]["main_halo_mass"] == w.s.main_halo_mass
     # no_sub: the smooth partner IS the lens
     np.testing.assert_array_equal(b["beta"][:5], b["beta_smooth"][:5])
