@@ -247,7 +247,7 @@ def smooth_jacobian(sim, parts, nuisance=DEFAULT_NUISANCE, step_scale: float = 1
     src_list = parts.src_list
     for block, idx, name, _, _ in nuisance:
         target = parts.lens_kw if block == "lens" else parts.src_kw
-        if (block == "lens" and idx >= 2) or idx >= len(target) or name not in target[idx]:
+        if (block == "lens" and idx >= parts.n_macro) or idx >= len(target) or name not in target[idx]:
             raise ValueError(f"nuisance parameter {block}{idx}.{name} does not exist for this image's models "
                              f"({src_list if block == 'source' else lens_list[:2]}); nuisance lens parameters belong "
                              f"to the macro lens (components 0, 1); choose a nuisance set that matches the source "
@@ -305,7 +305,7 @@ def line_of_sight_renders(sim, parts, seed, n_samples: int) -> np.ndarray:
         raise ValueError("n_samples must be at least 2")
     if parts.n_line_of_sight == 0:
         raise ValueError("this image has no line of sight")
-    macro_l, macro_k = list(parts.lens_list[:2]), [dict(k) for k in parts.lens_kw[:2]]
+    macro_l, macro_k = list(parts.lens_list[:parts.n_macro]), [dict(k) for k in parts.lens_kw[:parts.n_macro]]
     z_l = sim.s.z_lens
     renders = []
     for m in range(1, n_samples + 1):

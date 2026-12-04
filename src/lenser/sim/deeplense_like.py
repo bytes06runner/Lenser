@@ -88,6 +88,10 @@ class SimSettings:
     shear_gamma1: float = 0.05
     shear_gamma2: float = 0.0
     shear_sigma: float = 0.0
+    # main-lens angular structure (stage 3, D-159): multipoles m = 3 and m = 4 added to the macro lens when either
+    # sigma > 0; amplitudes a_m = theta_E * sigma * N(0, 1), orientations uniform. 0 = none (every earlier preset)
+    multipole_a3_sigma: float = 0.0
+    multipole_a4_sigma: float = 0.0
     # source (SERSIC_ELLIPSE, DeepLenseSim make_source_light)
     source_amp: float = 20.0
     source_r_sersic: float = 0.25
@@ -267,7 +271,8 @@ def pyhalo_cone_arcsec(s: SimSettings) -> float:
 
 
 COMPONENTS: dict[str, int] = {"source": 0, "exposure": 1, "macro": 2, "substructure": 3, "knots": 4, "noise": 5,
-                              "line_of_sight": 6, "augment": 7, "control_noise": 8}   # only ever appended
+                              "line_of_sight": 6, "augment": 7, "control_noise": 8, "multipole": 9,
+                              "world": 10}   # only ever appended
 
 
 def component_rng(seed: np.random.SeedSequence, component: str) -> np.random.Generator:
@@ -319,6 +324,70 @@ def with_conditions(sim: "DeepLenseLikeSimulator", **conditions) -> "DeepLenseLi
     new = copy.copy(sim)
     new.s = dataclasses.replace(sim.s, **conditions)
     new._build_instrument()
+    return new
+
+
+# Per-lens "world" settings (stage 3, D-159): lens-side physics drawn per image from a registered prior, so one
+# training set covers many lens, substructure and line-of-sight settings. Only settings read when an image is DRAWN
+# (nothing the simulator pre-computes) are allowed. Each key draws exactly three numbers from the image's own `world`
+# stream, in WORLD_KEYS order, whatever the outcome; keys absent from a rule draw nothing.
+WORLD_KEYS = ("main_halo_mass", "main_halo_log10_mass_sigma", "lens_e_sigma", "shear_sigma",
+              "multipole_a3_sigma", "multipole_a4_sigma", "substructure_model", "n_sub", "sub_m_min", "sub_m_max",
+              "sub_slope", "sub_r_max", "pyhalo_sigma_sub", "pyhalo_log_mlow", "pyhalo_shmf_log_slope",
+              "pyhalo_los_normalization", "vortex_mass", "vortex_n")
+_INT_WORLD_KEYS = ("n_sub", "vortex_n")
+
+
+def draw_world(seed: np.random.SeedSequence, rule: dict, base: "SimSettings") -> dict:
+    """Lens-side settings for one image from its own `world` stream. Each entry of `rule` is one of
+    {"choice": [values], "p": [probabilities]} (p optional, default equal), {"uniform": [lo, hi]} or
+    {"log_uniform": [lo, hi]}, optionally with "keep_probability" (keep the base value with that probability).
+    Integer settings are rounded. Returns {setting: value} for the keys in `rule`."""
+    unknown = set(rule) - set(WORLD_KEYS)
+    if unknown:
+        raise ValueError(f"unknown world keys {sorted(unknown)}; allowed {WORLD_KEYS}")
+    rng = component_rng(seed, "world")
+    out = {}
+    for key in WORLD_KEYS:
+        if key not in rule:
+            continue
+        r = dict(rule[key])
+        u_keep, u, _spare = rng.random(3)
+        kinds = [k for k in ("choice", "uniform", "log_uniform") if k in r]
+        if len(kinds) != 1:
+            raise ValueError(f"rule for {key} needs exactly one of choice / uniform / log_uniform: {r}")
+        p_keep = float(r.get("keep_probability", 0.0))
+        if not 0.0 <= p_keep <= 1.0:
+            raise ValueError(f"bad keep_probability for {key}")
+        if u_keep < p_keep:
+            out[key] = getattr(base, key)
+            continue
+        kind = kinds[0]
+        if kind == "choice":
+            vals = list(r["choice"])
+            p = np.asarray(r.get("p", [1.0] * len(vals)), dtype=float)
+            if len(p) != len(vals) or (p < 0).any() or p.sum() <= 0:
+                raise ValueError(f"bad choice probabilities for {key}")
+            v = vals[int(np.searchsorted(np.cumsum(p / p.sum()), u, side="right"))]
+        else:
+            lo, hi = (float(x) for x in r[kind])
+            if not lo <= hi or (kind == "log_uniform" and lo <= 0):
+                raise ValueError(f"bad range for {key}: {r[kind]}")
+            v = lo + u * (hi - lo) if kind == "uniform" else math.exp(math.log(lo) + u * (math.log(hi) - math.log(lo)))
+        out[key] = int(round(v)) if key in _INT_WORLD_KEYS else v
+    return out
+
+
+def with_world(sim: "DeepLenseLikeSimulator", **world) -> "DeepLenseLikeSimulator":
+    """A copy of `sim` drawing with other lens-side settings (keys of WORLD_KEYS only); nothing pre-computed changes
+    (distances, instrument, galaxy pool are shared)."""
+    import copy
+
+    bad = set(world) - set(WORLD_KEYS)
+    if bad:
+        raise ValueError(f"only {WORLD_KEYS} can change per lens, not {sorted(bad)}")
+    new = copy.copy(sim)
+    new.s = dataclasses.replace(sim.s, **world)
     return new
 
 
@@ -381,6 +450,21 @@ class DeepLenseLikeSimulator:
               {"gamma1": g1, "gamma2": g2}]
         return ["SIE", "SHEAR"], kw, {"main_halo_mass": mass, "theta_E": theta, "lens_e1": e1, "lens_e2": e2,
                                       "shear_gamma1": g1, "shear_gamma2": g2}
+
+    def _multipoles(self, rng: np.random.Generator, theta_e: float) -> tuple[list[str], list[dict], dict]:
+        """Multipoles m = 3, 4 of the main lens (stage 3, D-159), from the image's own `multipole` stream, so other
+        ingredients are unchanged when they are switched on. a_m in arcsec (lenstronomy MULTIPOLE convention)."""
+        s = self.s
+        if s.multipole_a3_sigma <= 0 and s.multipole_a4_sigma <= 0:
+            return [], [], {}
+        z = rng.standard_normal(2)
+        phi = rng.uniform(0.0, 2.0 * np.pi, 2)
+        a3, a4 = theta_e * s.multipole_a3_sigma * z[0], theta_e * s.multipole_a4_sigma * z[1]
+        kw = [{"m": 3, "a_m": float(a3), "phi_m": float(phi[0] / 3.0), "center_x": 0.0, "center_y": 0.0},
+              {"m": 4, "a_m": float(a4), "phi_m": float(phi[1] / 4.0), "center_x": 0.0, "center_y": 0.0}]
+        return ["MULTIPOLE", "MULTIPOLE"], kw, {"multipole_a3": float(a3), "multipole_a4": float(a4),
+                                                 "multipole_phi3": float(phi[0] / 3.0),
+                                                 "multipole_phi4": float(phi[1] / 4.0)}
 
     def _cdm(self, rng: np.random.Generator) -> tuple[list[str], list[dict], dict]:
         s = self.s
@@ -548,17 +632,19 @@ class DeepLenseLikeSimulator:
         params: dict
         lens_redshifts: list | None = None   # None = every deflector at the lens redshift (single plane)
         n_line_of_sight: int = 0             # the LAST n entries of lens_list are line-of-sight haloes (and sheets)
+        n_macro: int = 2                     # the FIRST n entries are the macro lens (SIE, shear, any multipoles)
 
         def smooth_lens(self) -> tuple[list, list, list | None]:
             """(lens_list, lens_kw, lens_redshifts) of everything EXCEPT the class's substructure: the macro lens
-            (SIE + shear, always the first two entries) plus any line-of-sight haloes. Line-of-sight haloes are in
-            every class, so they belong to the reference image the substructure is compared with (D-055)."""
-            n = self.n_line_of_sight
+            (SIE + shear and any multipoles: the first n_macro entries) plus any line-of-sight haloes. Line-of-sight
+            haloes are in every class, so they belong to the reference image the substructure is compared with
+            (D-055)."""
+            n, k = self.n_line_of_sight, self.n_macro
             if n == 0:
-                return list(self.lens_list[:2]), [dict(k) for k in self.lens_kw[:2]], None
-            return (list(self.lens_list[:2]) + list(self.lens_list[-n:]),
-                    [dict(k) for k in self.lens_kw[:2]] + [dict(k) for k in self.lens_kw[-n:]],
-                    list(self.lens_redshifts[:2]) + list(self.lens_redshifts[-n:]))
+                return list(self.lens_list[:k]), [dict(x) for x in self.lens_kw[:k]], None
+            return (list(self.lens_list[:k]) + list(self.lens_list[-n:]),
+                    [dict(x) for x in self.lens_kw[:k]] + [dict(x) for x in self.lens_kw[-n:]],
+                    list(self.lens_redshifts[:k]) + list(self.lens_redshifts[-n:]))
 
     def draw(self, label: str, seed: np.random.SeedSequence) -> "DeepLenseLikeSimulator.Parts":
         """Draw all ingredients of one image from its seed (no rendering, no noise)."""
@@ -568,6 +654,11 @@ class DeepLenseLikeSimulator:
         src_list, src_kw, src_par = self._source(component_rng(seed, "source"), component_rng(seed, "knots"))
         exp_time = 10 ** component_rng(seed, "exposure").uniform(*s.log10_exp_time_range)
         lens_list, lens_kw, params = self._macro(component_rng(seed, "macro"))
+        if s.multipole_a3_sigma > 0 or s.multipole_a4_sigma > 0:
+            mp_names, mp_kw, mp_par = self._multipoles(component_rng(seed, "multipole"), params["theta_E"])
+            lens_list, lens_kw = lens_list + mp_names, lens_kw + mp_kw
+            params.update(mp_par)
+        n_macro = len(lens_list)
         sub_rng = component_rng(seed, "substructure")
         redshifts = None
         if label == "cdm" and s.substructure_model == "pyhalo_cdm":
@@ -596,7 +687,7 @@ class DeepLenseLikeSimulator:
         params.update(src_par)
         params.update({"label": label, "exp_time": exp_time,
                        "seed_entropy": int(seed.entropy), "seed_spawn_key": list(seed.spawn_key)})
-        return self.Parts(lens_list, lens_kw, src_list, src_kw, float(exp_time), params, redshifts, n_los)
+        return self.Parts(lens_list, lens_kw, src_list, src_kw, float(exp_time), params, redshifts, n_los, n_macro)
 
     def _lens_model(self, lens_list: list, lens_redshifts: list | None):
         from lenstronomy.LensModel.lens_model import LensModel
