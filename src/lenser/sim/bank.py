@@ -1,22 +1,31 @@
-"""Ray-map bank: the expensive, lens-only half of every stage-3 training image, computed once on CPUs (D-159).
+"""Counterfactual triplet bank: the expensive, lens-only half of every stage-3 training image (D-159, D-160).
 
-A bank entry is one lens: its class, its world settings (lenser.sim.deeplense_like.draw_world), the ray map
-beta(theta) on the base grid (lenser.sim.raymap) and, optionally, the ray map of the same lens without its
-substructure (the counterfactual partner). Sources, PSF, pixel grid and noise are NOT in the bank: the GPU painter
-(lenser.gpu_render) draws them fresh every time an entry is used, so one bank yields an unlimited number of
-different training images.
+A bank entry is ONE lens (main lens with its multipoles, line-of-sight haloes, and per-lens world settings drawn
+from the registered prior, lenser.sim.deeplense_like.draw_world) ray-shot three times:
+
+  no_sub : the lens as it is (its "smooth" ray map)
+  cdm    : the same lens plus subhaloes (pyHalo or point masses, as the world settings say)
+  axion  : the same lens plus a vortex
+
+The three share everything except the substructure, because the simulator draws every ingredient from its own
+random stream (deeplense_like module docstring): drawing the three classes from one seed gives the same macro lens
+and the same line of sight. The line of sight (the slow part) is drawn once and reused. Sources, PSF, pixel grid and
+noise are NOT in the bank: the GPU painter draws them fresh at every use (lenser.s3_stream).
+
+Ray maps are stored on the base grid (pixel centres). The painter interpolates the deflection theta - beta to finer
+sub-pixel positions (supersampling 4, D-160).
 
 Layout of a bank folder:
-  shard_c{class}_{start:07d}.npz   beta (n, 2, H, W) float32, index (n,), class_id and, when smooth partners are
-                                   built and the class has substructure, sub_delta = beta - beta_smooth as float16
-                                   (the substructure's own deflection: small, so float16 keeps it to about 1e-3 of
-                                   its size; no_sub lenses ARE their smooth partner and store nothing extra)
-  shard_c{class}_{start:07d}.json  per-entry parameters (world settings and drawn lens parameters)
-  BANK.json                        the build spec (settings, world rule, seeds, sizes) and per-shard SHA-256
+  shard_{start:07d}.npz    beta_smooth (n, 2, H, W) float32; delta_cdm, delta_axion (n, 2, H, W) float16 with
+                           delta = beta_smooth - beta_class (the substructure's own deflection: small, so float16
+                           keeps it to about 1e-3 of its size); index (n,)
+  shard_{start:07d}.json   per-lens world settings, flags and drawn parameters
+  SPEC.json, BANK.json     the build spec; per-file SHA-256 of every shard
 
-Every entry is re-makeable from (base_seed, split_id, class_id, index) and the spec (rule 7). A shard is written
-atomically, so an interrupted build resumes by skipping complete shards. Different split_ids never share a random
-stream (image_seed), so banks for training and validation are disjoint by construction (rule 4).
+Every lens is re-makeable from (base_seed, split_id, index) and the spec (rule 7). Seeds use the class slot
+TRIPLET_STREAM, never used by any per-class image, and different split_ids never share a stream, so training and
+validation banks are disjoint by construction (rule 4). A shard is written atomically; an interrupted build resumes by
+skipping complete shards; `only` builds a subset of shards (several machines can share one build).
 """
 
 from __future__ import annotations
@@ -29,8 +38,8 @@ from pathlib import Path
 
 import numpy as np
 
-SPEC_KEYS = ("settings", "world", "base_seed", "split_id", "n_per_class", "shard_size", "smooth")
-OPTIONAL_KEYS = {"r0_share": 0.0}   # share of lenses drawn with the plain recipe (no world), from their own stream
+SPEC_KEYS = ("settings", "world", "base_seed", "split_id", "n_lenses", "shard_size", "r0_share")
+TRIPLET_STREAM = 3          # class slot of image_seed used for bank lenses (classes use 0, 1, 2)
 
 
 def _jsonable(o):
@@ -45,27 +54,53 @@ def _jsonable(o):
     return o
 
 
-def shard_name(class_id: int, start: int) -> str:
-    return f"shard_c{class_id}_{start:07d}"
+def shard_name(start: int) -> str:
+    return f"shard_{start:07d}"
 
 
-def entry(sim, world_rule: dict, base_seed: int, split_id: int, class_id: int, index: int, smooth: bool,
-          r0_share: float = 0.0):
-    """(beta, beta_smooth or None, params) of one bank entry. With probability r0_share (decided by the entry's own
-    `lens_r0` stream, so other draws are unchanged) the lens is the plain recipe's: no world settings."""
+def lens_seed(base_seed: int, split_id: int, index: int):
+    from lenser.sim.deeplense_like import image_seed
+
+    return image_seed(base_seed, split_id, TRIPLET_STREAM, index)
+
+
+def triplet_parts(sim, world_rule: dict, seed, r0_share: float):
+    """(simulator with this lens's world, {class: Parts}, world, r0 flag) for one lens. The cdm Parts is drawn once;
+    no_sub is its smooth lens; axion is built from the same macro and line of sight plus the vortex the simulator
+    would draw for this seed (equal to draw("axion", seed), tested)."""
     from lenser.sim import deeplense_like as dl
-    from lenser.sim import raymap
 
-    seed = dl.image_seed(base_seed, split_id, class_id, index)
     r0 = bool(r0_share > 0 and dl.component_rng(seed, "lens_r0").random() < r0_share)
     world = dl.draw_world(seed, world_rule, sim.s) if (world_rule and not r0) else {}
     w = dl.with_world(sim, **world) if world else sim
-    parts = w.draw(dl.CLASSES[class_id], seed)
-    beta = raymap.ray_map(w, parts)
-    beta_s = raymap.ray_map(w, parts, smooth=True) if smooth else None
-    keep = {k: v for k, v in parts.params.items() if not isinstance(v, (list, np.ndarray)) or k == "seed_spawn_key"}
-    return beta, beta_s, {"world": world, "r0_lens": r0, "params": keep, "index": int(index),
-                          "n_lens_components": len(parts.lens_list)}
+    cdm = w.draw("cdm", seed)
+    k, n_los = cdm.n_macro, cdm.n_line_of_sight
+    sl, sk, sz = cdm.smooth_lens()
+    smooth = dl.DeepLenseLikeSimulator.Parts(sl, sk, cdm.src_list, cdm.src_kw, cdm.exp_time, {}, sz, n_los, k)
+    ax_names, ax_kw, ax_par = w._axion(dl.component_rng(seed, "substructure"))
+    los_l = cdm.lens_list[len(cdm.lens_list) - n_los:] if n_los else []
+    los_k = cdm.lens_kw[len(cdm.lens_kw) - n_los:] if n_los else []
+    z = None
+    if cdm.lens_redshifts is not None and n_los:
+        z = [w.s.z_lens] * (k + len(ax_names)) + list(cdm.lens_redshifts[len(cdm.lens_redshifts) - n_los:])
+    axion = dl.DeepLenseLikeSimulator.Parts(cdm.lens_list[:k] + ax_names + los_l,
+                                            [dict(x) for x in cdm.lens_kw[:k]] + ax_kw + [dict(x) for x in los_k],
+                                            cdm.src_list, cdm.src_kw, cdm.exp_time, ax_par, z, n_los, k)
+    return w, {"no_sub": smooth, "cdm": cdm, "axion": axion}, world, r0
+
+
+def entry(sim, world_rule: dict, base_seed: int, split_id: int, index: int, r0_share: float = 0.0):
+    """Ray maps {class: (2, H, W) float64} and metadata of one lens."""
+    from lenser.sim import raymap
+
+    seed = lens_seed(base_seed, split_id, index)
+    w, parts, world, r0 = triplet_parts(sim, world_rule, seed, r0_share)
+    maps = {c: raymap.ray_map(w, p) for c, p in parts.items()}
+    keep = {k: v for k, v in parts["cdm"].params.items()
+            if not isinstance(v, (list, np.ndarray)) or k == "seed_spawn_key"}
+    keep.update({f"axion_{k}": v for k, v in parts["axion"].params.items()})
+    return maps, {"world": world, "r0_lens": r0, "params": keep, "index": int(index),
+                  "n_components": {c: len(p.lens_list) for c, p in parts.items()}}
 
 
 _W: dict = {}
@@ -78,26 +113,22 @@ def _init(spec: dict) -> None:
     _W["spec"] = spec
 
 
-def _build(job: tuple[int, int, int, str]) -> str:
-    class_id, start, stop, out = job
+def _build(job: tuple[int, int, str]) -> str:
+    start, stop, out = job
     spec, sim = _W["spec"], _W["sim"]
-    betas, smooths, meta = [], [], []
+    smooth, d_cdm, d_ax, meta = [], [], [], []
     for i in range(start, stop):
-        b, bs, m = entry(sim, spec["world"], spec["base_seed"], spec["split_id"], class_id, i, spec["smooth"],
-                         float(spec.get("r0_share", 0.0)))
-        betas.append(b.astype(np.float32))
-        if bs is not None and class_id != 0:
-            smooths.append((b - bs).astype(np.float16))
+        maps, m = entry(sim, spec["world"], spec["base_seed"], spec["split_id"], i, float(spec["r0_share"]))
+        smooth.append(maps["no_sub"].astype(np.float32))
+        d_cdm.append((maps["no_sub"] - maps["cdm"]).astype(np.float16))
+        d_ax.append((maps["no_sub"] - maps["axion"]).astype(np.float16))
         meta.append(m)
-    arrays = {"beta": np.stack(betas), "index": np.arange(start, stop, dtype=np.int64),
-              "class_id": np.full(stop - start, class_id, dtype=np.int64)}
-    if smooths:
-        arrays["sub_delta"] = np.stack(smooths)
-    name = shard_name(class_id, start)
+    name = shard_name(start)
     out = Path(out)
     _atomic(out / f"{name}.json", json.dumps(_jsonable(meta), sort_keys=True).encode())
     buf = out / f".tmp_{name}.npz"
-    np.savez(buf, **arrays)
+    np.savez(buf, beta_smooth=np.stack(smooth), delta_cdm=np.stack(d_cdm), delta_axion=np.stack(d_ax),
+             index=np.arange(start, stop, dtype=np.int64))
     os.replace(buf, out / f"{name}.npz")      # the .npz appears last: its presence marks a complete shard
     return name
 
@@ -109,22 +140,15 @@ def _atomic(path: Path, data: bytes) -> None:
     os.replace(tmp, path)
 
 
-def jobs(spec: dict, out: Path) -> list[tuple[int, int, int, str]]:
-    from lenser.sim.deeplense_like import CLASSES
-
-    n, size = int(spec["n_per_class"]), int(spec["shard_size"])
-    todo = []
-    for c in range(len(CLASSES)):
-        for s in range(0, n, size):
-            if not (out / f"{shard_name(c, s)}.npz").exists():
-                todo.append((c, s, min(s + size, n), str(out)))
-    return todo
+def all_jobs(spec: dict) -> list[tuple[int, int]]:
+    n, size = int(spec["n_lenses"]), int(spec["shard_size"])
+    return [(s, min(s + size, n)) for s in range(0, n, size)]
 
 
-def build(spec: dict, out: str | os.PathLike[str], workers: int = 1, log=print) -> dict:
-    """Build (or resume) a bank. Refuses to resume into a folder built from a different spec."""
-    from lenser.hashing import file_sha256
-
+def build(spec: dict, out: str | os.PathLike[str], workers: int = 1, only: tuple[int, int] | None = None,
+          log=print) -> dict:
+    """Build (or resume) a bank. `only` = (k, m): build only shards j with j % m == k (split one build across m
+    machines; copy the folders together afterwards). Refuses to resume into a folder built from another spec."""
     missing = [k for k in SPEC_KEYS if k not in spec]
     if missing:
         raise ValueError(f"bank spec is missing {missing}")
@@ -136,7 +160,8 @@ def build(spec: dict, out: str | os.PathLike[str], workers: int = 1, log=print) 
         raise ValueError(f"{out} holds a bank built from another spec; use a new folder")
     if not spec_path.exists():
         _atomic(spec_path, text.encode())
-    todo = jobs(spec, out)
+    todo = [(s, e, str(out)) for j, (s, e) in enumerate(all_jobs(spec))
+            if (only is None or j % only[1] == only[0]) and not (out / f"{shard_name(s)}.npz").exists()]
     log(f"bank {out}: {len(todo)} shard(s) to build")
     if todo:
         if workers <= 1:
@@ -150,36 +175,53 @@ def build(spec: dict, out: str | os.PathLike[str], workers: int = 1, log=print) 
             with ProcessPoolExecutor(max_workers=workers, initializer=_init, initargs=(spec,)) as ex:
                 for name in ex.map(_build, todo):
                     log(f"  wrote {name}")
+    return write_manifest(out)
+
+
+def write_manifest(out: str | os.PathLike[str]) -> dict:
+    """BANK.json for whatever complete shards the folder holds (call after merging folders from several machines)."""
+    from lenser.hashing import file_sha256
+
+    out = Path(out)
+    spec = json.loads((out / "SPEC.json").read_text())
     shards = sorted(p.stem for p in out.glob("shard_*.npz"))
-    manifest = {"spec": _jsonable(spec), "n_shards": len(shards),
+    expected = len(all_jobs(spec))
+    manifest = {"spec": spec, "n_shards": len(shards), "complete": len(shards) == expected,
                 "files": {f"{s}{ext}": file_sha256(out / f"{s}{ext}") for s in shards for ext in (".npz", ".json")}}
     _atomic(out / "BANK.json", json.dumps(manifest, sort_keys=True, indent=2).encode())
     return manifest
 
 
-def load(folder: str | os.PathLike[str], verify: bool = True) -> dict:
-    """All entries of a bank: {"beta": (N, 2, H, W) float32, "beta_smooth" (if built), "label": (N,), "meta": list}.
+def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: bool = True) -> dict:
+    """{"beta_smooth": (N, 2, H, W) float32, "delta_cdm", "delta_axion": float16, "index", "meta", "spec"}.
     With verify=True every file's SHA-256 is checked against BANK.json."""
     from lenser.hashing import file_sha256
 
     folder = Path(folder)
     manifest = json.loads((folder / "BANK.json").read_text())
+    if require_complete and not manifest["complete"]:
+        raise ValueError(f"{folder} is an incomplete bank")
     if verify:
         bad = [f for f, h in manifest["files"].items() if file_sha256(folder / f) != h]
         if bad:
             raise ValueError(f"bank files do not match BANK.json: {bad[:5]}")
     names = sorted({f.rsplit(".", 1)[0] for f in manifest["files"]})
-    betas, smooths, labels, meta = [], [], [], []
+    arrs: dict[str, list] = {"beta_smooth": [], "delta_cdm": [], "delta_axion": [], "index": []}
+    meta = []
     for n in names:
         with np.load(folder / f"{n}.npz") as z:
-            betas.append(z["beta"])
-            labels.append(z["class_id"])
-            if z["class_id"][0] != 0 and "sub_delta" in z:
-                smooths.append(z["beta"] - z["sub_delta"].astype(np.float32))
-            elif z["class_id"][0] == 0 and manifest["spec"].get("smooth"):
-                smooths.append(z["beta"])
+            for k in arrs:
+                arrs[k].append(z[k])
         meta.extend(json.loads((folder / f"{n}.json").read_text()))
-    out = {"beta": np.concatenate(betas), "label": np.concatenate(labels), "meta": meta, "spec": manifest["spec"]}
-    if smooths:
-        out["beta_smooth"] = np.concatenate(smooths)
+    out = {k: np.concatenate(v) for k, v in arrs.items()}
+    out.update({"meta": meta, "spec": manifest["spec"]})
     return out
+
+
+def class_map(bank: dict, i, label: int) -> np.ndarray:
+    """beta of lens i (or an index array) for class label 0 (no_sub), 1 (cdm) or 2 (axion), as float32."""
+    b = bank["beta_smooth"][i]
+    if label == 0:
+        return b
+    d = bank["delta_cdm" if label == 1 else "delta_axion"][i].astype(np.float32)
+    return b - d
