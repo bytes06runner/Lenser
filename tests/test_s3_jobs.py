@@ -36,3 +36,20 @@ def test_bank_launchers_share_commit_and_pins_and_cover_every_shard_once():
         meta = json.loads((ROOT / "kaggle/jobs" / j / "kernel-metadata.json").read_text())
         assert meta["id"] == "srijeetbanerjee/lenser-" + j.replace("_", "-") and meta["enable_gpu"] is False
         assert meta["code_file"] == "launch.py" and meta["is_private"] is True
+
+
+FG = [f"p6_s3_fg_v2_t{k}" for k in range(2)]
+
+
+def test_foreground_launchers_cover_every_shard_once():
+    ref = _consts(ROOT / "kaggle/jobs/p6_stage2_render_k1/launch.py")
+    consts = [_consts(ROOT / "kaggle/jobs" / j / "launch.py") for j in FG]
+    assert len({c["PINNED_COMMIT"] for c in consts}) == 1
+    for c in consts:
+        assert c["JOB"] == "kaggle/jobs/p6_s3_bank_v2/job.py" and c["PIP_PINS"] == ref["PIP_PINS"]
+        a = c["JOB_ARGS"]
+        assert a[a.index("--kind") + 1] == "foreground" and a[a.index("--part") + 1] == "train"
+    assert sorted(c["JOB_ARGS"][c["JOB_ARGS"].index("--only") + 1] for c in consts) == ["0/2", "1/2"]
+    for j in FG:
+        meta = __import__("json").loads((ROOT / "kaggle/jobs" / j / "kernel-metadata.json").read_text())
+        assert meta["id"] == "srijeetbanerjee/lenser-" + j.replace("_", "-") and meta["enable_gpu"] is False
