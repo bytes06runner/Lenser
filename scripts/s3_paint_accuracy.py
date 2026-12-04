@@ -9,7 +9,9 @@ point masses plus the interpolated rest (D-161) and (b) with interpolation only 
 compared with lenstronomy's own renders at supersampling 4 and 8 (8 = the reference). Errors are reported as the
 largest per-pixel difference in units of that pixel's noise standard deviation, sqrt((background x t)^2 + counts),
 with t = 10^3.25 s (the middle of Model I's exposure range). `--los` uses pyHalo subhaloes with line-of-sight haloes
-(normalisation 1), where the multi-plane part of the deflection is interpolated.
+(normalisation 1), where the multi-plane part of the deflection is interpolated. `--pm-window` sets how point masses
+are made exact (0: everywhere, as in results v1; > 0: only near each one, the painter's default since D-161's
+amendment).
 
 Rule 1: the numbers in the decision log come from the results file this writes.
 """
@@ -33,6 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=4)
     ap.add_argument("--los", action="store_true")
+    ap.add_argument("--pm-window", type=float, default=None,
+                    help="point-mass window half-width in arcsec (default: lenser.s3_stream.PM_WINDOW; 0 = exact "
+                         "everywhere)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     out = Path(args.out)
@@ -51,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.los:
         base = dl.with_world(base, substructure_model="pyhalo_cdm", pyhalo_los_normalization=1.0)
     rec = S.Recipe.from_settings(base.s)
+    window = S.PM_WINDOW if args.pm_window is None else float(args.pm_window)
     ref_sims = {ss: dl.DeepLenseLikeSimulator(dataclasses.replace(base.s, supersampling=ss)) for ss in (4, 8)}
     rows = []
     for label in dl.CLASSES:
@@ -69,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
                  "d4": np.zeros(1, int)}
             beta = torch.tensor(raymap.ray_map(base, parts))[None]
             a = bank.analytic_from_parts(parts)
-            an = {"macro": torch.tensor(a["macro"])[None], "pm": torch.tensor(a["pm"])[None]}
+            an = {"macro": torch.tensor(a["macro"])[None], "pm": torch.tensor(a["pm"])[None], "pm_window": window}
             hybrid = S.paint(beta, d, None, rec, base.s.num_pix, noise=False, analytic=an)[0].numpy()
             interp = S.paint(beta, d, None, rec, base.s.num_pix, noise=False)[0].numpy()
             refs = {ss: EXPOSURE * sim.render_flux(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw,
@@ -87,10 +93,12 @@ def main(argv: list[str] | None = None) -> int:
     summary = {k: {c: max(r[k] for r in rows if r["label"] == c) for c in dl.CLASSES}
                for k in ("hybrid_vs_ss8", "interp_only_vs_ss8", "lenstronomy_ss4_vs_ss8", "hybrid_vs_ss4")}
     res = {"rows": rows, "max_by_class": summary, "exposure_s": EXPOSURE, "background_rms": BACKGROUND,
+           "pm_window_arcsec": window,
            "line_of_sight": bool(args.los),
            "note": "max over pixels of |painter - lenstronomy| / per-pixel noise sigma; few lenses, so a check of the "
                    "method, not a population estimate"}
-    prov = provenance.collect(seed=4, config={"n": args.n, "los": bool(args.los), "preset": "deeplensesim_model_I"},
+    prov = provenance.collect(seed=4, config={"n": args.n, "los": bool(args.los), "pm_window": window,
+                                                      "preset": "deeplensesim_model_I"},
                               dataset_version="stage-3 painter accuracy", entry_point=__file__, repo_root=ROOT)
     write_results(out, results=res, provenance=prov)
     print(f"s3_paint_accuracy: wrote {out}")

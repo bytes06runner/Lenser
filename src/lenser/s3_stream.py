@@ -31,6 +31,7 @@ from lenser import gpu_render as G
 SOURCE_FAMILIES = ("real", "clumpy", "sersic")
 PSF_FAMILIES = ("gaussian", "moffat")
 MAX_CLUMPS = 5
+PM_WINDOW = 0.25         # arcsec: point masses are exact within this half-width (D-161)
 PIXEL_QUANTUM = 0.005    # instrument pixel scales are drawn on this grid (arcsec) so a batch has few distinct grids
 
 
@@ -171,10 +172,12 @@ def interp_deflection(beta: torch.Tensor, base_pix: float, x: torch.Tensor, y: t
     images) and beta = theta - alpha(theta - shift). `shift` (B, 2) moves the lens by a sub-pixel amount. Positions
     beyond the outermost base pixel centres use the edge value (only the outer half pixel is affected).
 
-    `analytic` = {"macro": (B, 9), "pm": (B, K, 3)} (lenser.sim.bank.analytic_table): the main lens, shear,
-    multipoles and point masses are then evaluated exactly at (x, y) (lenser.lens_alpha) and only the rest of the
-    deflection (pyHalo subhaloes, line of sight, multi-plane coupling) is interpolated (D-161). Without it, the
-    deflection near the singular lens centre and near point masses is interpolated across a kink."""
+    `analytic` = {"macro": (B, 9), "pm": (B, K, 3)} (lenser.sim.bank.analytic_table): the main lens, shear and
+    multipoles are then evaluated exactly at (x, y) (lenser.lens_alpha) and only the rest of the deflection (pyHalo
+    subhaloes, line of sight, multi-plane coupling) is interpolated (D-161). Point masses are made exact within
+    analytic["pm_window"] arcsec of each one (default PM_WINDOW; lens_alpha.point_mass_window_correction), which
+    costs B x K x window instead of B x K x image; pm_window = 0 evaluates them exactly everywhere instead. Without
+    `analytic`, the deflection near the singular lens centre and near point masses is interpolated across a kink."""
     B, _, N, _ = beta.shape
     gx0, gy0 = raymap_theta(N, base_pix, beta.device, beta.dtype)
     alpha = torch.stack([gx0 - beta[:, 0], gy0 - beta[:, 1]], 1)
@@ -184,25 +187,30 @@ def interp_deflection(beta: torch.Tensor, base_pix: float, x: torch.Tensor, y: t
         xs, ys = xx - shift[:, 0, None, None], yy - shift[:, 1, None, None]
     else:
         xs, ys = xx, yy
+    window = analytic is not None and analytic.get("pm_window", PM_WINDOW) > 0
     if analytic is not None:
         from lenser import lens_alpha as LA
 
         gx, gy = gx0.unsqueeze(0).expand(B, -1, -1), gy0.unsqueeze(0).expand(B, -1, -1)
-        ex, ey = _exact(LA, gx, gy, analytic)
+        ex, ey = _exact(LA, gx, gy, analytic, point_masses=not window)
         alpha = alpha - torch.stack([ex, ey], 1)
     half = base_pix * (N - 1) / 2.0
     grid = torch.stack([xs / half, ys / half], -1).to(beta.dtype)
     a = torch.nn.functional.grid_sample(alpha, grid, mode="bicubic", padding_mode="border", align_corners=True)
     ax, ay = a[:, 0], a[:, 1]
     if analytic is not None:
-        ex, ey = _exact(LA, xs, ys, analytic)
+        ex, ey = _exact(LA, xs, ys, analytic, point_masses=not window)
         ax, ay = ax + ex, ay + ey
+        if window and analytic.get("pm") is not None and analytic["pm"].shape[1]:
+            cx, cy = LA.point_mass_window_correction(x[0], y[:, 0], shift, analytic["pm"], base_pix, N,
+                                                     radius=analytic.get("pm_window", PM_WINDOW))
+            ax, ay = ax + cx, ay + cy
     return xx - ax, yy - ay
 
 
-def _exact(LA, x, y, analytic: dict):
+def _exact(LA, x, y, analytic: dict, point_masses: bool = True):
     ax, ay = LA.alpha_macro(x, y, analytic["macro"])
-    if analytic.get("pm") is not None and analytic["pm"].shape[1]:
+    if point_masses and analytic.get("pm") is not None and analytic["pm"].shape[1]:
         px, py = LA.alpha_point_masses(x, y, analytic["pm"])
         ax, ay = ax + px, ay + py
     return ax, ay
@@ -297,7 +305,7 @@ def paint(beta: torch.Tensor, d: dict, pool: dict | None, recipe: Recipe, base_n
         n = fov_num_pix(base_num_pix, recipe.pix_scale, float(p))
         x, y = subpixel_positions(n, float(p), supersampling, dev, dt)
         shift = torch.as_tensor(d["shift"][ii], device=dev, dtype=dt)
-        an = None if analytic is None else {k: v[ti] for k, v in analytic.items()}
+        an = None if analytic is None else {k: (v[ti] if torch.is_tensor(v) else v) for k, v in analytic.items()}
         bx, by = interp_deflection(beta[ti], recipe.pix_scale, x, y, shift, an)
         sb = source_sb(bx, by, d, ii, pool) * (float(p) / supersampling) ** 2
         f = torch.nn.functional.avg_pool2d(sb.unsqueeze(1), supersampling)[:, 0] * supersampling ** 2

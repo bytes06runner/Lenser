@@ -94,7 +94,8 @@ def test_clean_images_equal_the_simulator_recipe():
 @sim_needed
 @pytest.mark.parametrize("pix", [0.1, 0.13])
 @pytest.mark.parametrize("label", ["no_sub", "cdm", "axion"])
-def test_supersampled_paint_matches_lenstronomy_supersampling(pix, label):
+@pytest.mark.parametrize("window", [0.0, None])
+def test_supersampled_paint_matches_lenstronomy_supersampling(pix, label, window):
     """Painting at 4x sub-pixels (exact main lens and point masses, interpolated rest) reproduces lenstronomy's own
     supersampling-4 render on the instrument grid (then resampled to the base grid by the ladder's rule)."""
     import torch
@@ -116,7 +117,8 @@ def test_supersampled_paint_matches_lenstronomy_supersampling(pix, label):
     from lenser.sim.bank import analytic_from_parts
 
     a = analytic_from_parts(parts)
-    an = {"macro": torch.tensor(a["macro"])[None], "pm": torch.tensor(a["pm"])[None]}
+    an = {"macro": torch.tensor(a["macro"])[None], "pm": torch.tensor(a["pm"])[None],
+          "pm_window": S.PM_WINDOW if window is None else window}
     got = S.paint(torch.tensor(raymap.ray_map(base, parts))[None], d, None, rec, 40, noise=False, analytic=an)[0].numpy()
     n = fov_num_pix(40, 0.1, pix)
     inst = dl.DeepLenseLikeSimulator(dataclasses.replace(base.s, num_pix=n, pix_scale=pix, psf_fwhm=0.2,
@@ -126,9 +128,11 @@ def test_supersampled_paint_matches_lenstronomy_supersampling(pix, label):
     ref_inst = 1000.0 * inst.render_flux(parts.lens_list, parts.lens_kw, ["SERSIC_ELLIPSE"], src)
     ref = resample_to_grid(ref_inst, pix, 40, 0.1)
     err = np.abs(got - ref)
-    # the main lens and point masses are exact (D-161); with no other lens components the interpolated rest is zero,
-    # so the painter equals lenstronomy's own supersampling-4 render up to rounding
-    assert err.max() <= 1e-6 * np.abs(ref).max(), err.max() / np.abs(ref).max()
+    # the main lens is exact (D-161). With window 0 the point masses are exact everywhere, the interpolated rest is
+    # zero, and the painter equals lenstronomy's own supersampling-4 render up to rounding. With the default window
+    # they are exact near each point mass and interpolated farther out (a coarse 0.1" base grid here)
+    bound = 1e-6 if window == 0.0 else 2e-3
+    assert err.max() <= bound * np.abs(ref).max(), err.max() / np.abs(ref).max()
 
 
 @sim_needed

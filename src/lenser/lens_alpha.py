@@ -22,6 +22,7 @@ has no multipoles); point masses (K, 3) = x, y, theta_E, padded with theta_E = 0
 
 from __future__ import annotations
 
+import numpy as np
 import torch
 
 S_SCALE = 1e-10
@@ -86,3 +87,89 @@ def alpha_point_masses(x: torch.Tensor, y: torch.Tensor, pm: torch.Tensor):
         f = _col(te) ** 2 / r ** 2
         ax, ay = ax + f * dx, ay + f * dy
     return ax, ay
+
+
+# ----------------------------------------------------------------------------- point masses near their centres only
+
+BICUBIC_A = -0.75          # torch's cubic-convolution constant (grid_sample mode="bicubic")
+
+
+def bicubic_weights(t: torch.Tensor) -> torch.Tensor:
+    """Weights of taps -1, 0, 1, 2 for fractional offset t in [0, 1), as torch's grid_sample computes them."""
+    A = BICUBIC_A
+
+    def c1(x):
+        return ((A + 2) * x - (A + 3)) * x * x + 1
+
+    def c2(x):
+        return ((A * x - 5 * A) * x + 8 * A) * x - 4 * A
+
+    return torch.stack([c2(t + 1), c1(t), c1(1 - t), c2(2 - t)], -1)
+
+
+def _pm_alpha(x, y, cx, cy, te):
+    dx, dy = x - cx, y - cy
+    r = torch.sqrt(dx ** 2 + dy ** 2).clamp_min(POINT_MASS_RMIN)
+    f = te ** 2 / r ** 2
+    return f * dx, f * dy
+
+
+def point_mass_window_correction(xg: torch.Tensor, yg: torch.Tensor, shift: torch.Tensor | None, pm: torch.Tensor,
+                                 base_pix: float, N: int, radius: float, chunk: int = 16):
+    """Correction (B, H', W') x 2 that turns a bicubic interpolation of point-mass deflections sampled on the base grid
+    into their exact values, applied only within `radius` (arcsec, a square window) of each point mass.
+
+    The painter interpolates the deflection rest INCLUDING the point masses (lenser.s3_stream.interp_deflection); near a
+    point mass that interpolation is poor (its deflection grows as 1/distance), farther out it is accurate. So for
+    each point mass k and each sub-pixel within the window: correction = alpha_k(x) - bicubic[alpha_k on grid](x),
+    with exactly torch's bicubic taps (A = -0.75, border clamping), so the two cancel to rounding and the result is
+    the exact point-mass deflection inside the window. Cost: B x K x window, not B x K x image.
+
+    xg (W',), yg (H',): the sub-pixel sky positions (shared); shift (B, 2) the lens shift (sky = lens + shift);
+    pm (B, K, 3) = x, y, theta_E (theta_E = 0 for padding); the base grid has N x N pixels of base_pix."""
+    B, K = pm.shape[0], pm.shape[1]
+    H, W = yg.shape[0], xg.shape[0]
+    dev, dt = pm.device, xg.dtype
+    out_x = torch.zeros(B * H * W, device=dev, dtype=dt)
+    out_y = torch.zeros(B * H * W, device=dev, dtype=dt)
+    if K == 0:
+        return out_x.view(B, H, W), out_y.view(B, H, W)
+    hx = float(xg[1] - xg[0]) if W > 1 else 1.0
+    hy = float(yg[1] - yg[0]) if H > 1 else 1.0
+    wx, wy = int(np.ceil(radius / hx)), int(np.ceil(radius / hy))
+    sx = shift[:, 0] if shift is not None else torch.zeros(B, device=dev, dtype=dt)
+    sy = shift[:, 1] if shift is not None else torch.zeros(B, device=dev, dtype=dt)
+    off_x = torch.arange(-wx, wx + 1, device=dev)
+    off_y = torch.arange(-wy, wy + 1, device=dev)
+    half = (N - 1) / 2.0
+    b_index = torch.arange(B, device=dev).view(B, 1, 1, 1)
+    for k0 in range(0, K, chunk):
+        p = pm[:, k0:k0 + chunk].to(dt)                                        # (B, k, 3)
+        cx, cy, te = p[..., 0], p[..., 1], p[..., 2]
+        # sub-pixel index nearest to each point mass (sky position = lens position + shift)
+        jx = torch.round((cx + sx[:, None] - xg[0]) / hx).long()
+        jy = torch.round((cy + sy[:, None] - yg[0]) / hy).long()
+        ix = jx[..., None] + off_x                                             # (B, k, wx)
+        iy = jy[..., None] + off_y                                             # (B, k, wy)
+        ok = ((ix >= 0) & (ix < W))[..., None, :] & ((iy >= 0) & (iy < H))[..., :, None] & (te != 0)[..., None, None]
+        ixc, iyc = ix.clamp(0, W - 1), iy.clamp(0, H - 1)
+        X = (xg[ixc] - sx[:, None, None])[..., None, :]                         # lens-frame positions (B, k, 1, wx)
+        Y = (yg[iyc] - sy[:, None, None])[..., :, None]                         # (B, k, wy, 1)
+        shape = (X.shape[0], X.shape[1], Y.shape[2], X.shape[3])
+        X, Y = X.expand(shape), Y.expand(shape)
+        c = (cx[..., None, None], cy[..., None, None], te[..., None, None])
+        ex, ey = _pm_alpha(X, Y, *c)
+        # bicubic interpolation of the same point mass sampled on the base grid (torch's taps and clamping)
+        u, v = X / base_pix + half, Y / base_pix + half
+        u0, v0 = torch.floor(u), torch.floor(v)
+        wu, wv = bicubic_weights(u - u0), bicubic_weights(v - v0)              # (..., 4)
+        ia = torch.arange(-1, 3, device=dev, dtype=dt)
+        nu = ((u0[..., None] + ia).clamp(0, N - 1) - half) * base_pix          # node x (..., 4)
+        nv = ((v0[..., None] + ia).clamp(0, N - 1) - half) * base_pix          # node y (..., 4)
+        fx, fy = _pm_alpha(nu[..., None, :], nv[..., :, None], *(t[..., None, None] for t in c))   # (..., 4, 4)
+        w2 = wv[..., :, None] * wu[..., None, :]
+        bx, by = (w2 * fx).sum((-1, -2)), (w2 * fy).sum((-1, -2))
+        flat = b_index * (H * W) + iyc[..., :, None] * W + ixc[..., None, :]
+        out_x.index_add_(0, flat[ok], (ex - bx)[ok])
+        out_y.index_add_(0, flat[ok], (ey - by)[ok])
+    return out_x.view(B, H, W), out_y.view(B, H, W)
