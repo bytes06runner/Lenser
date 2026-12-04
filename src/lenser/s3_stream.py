@@ -177,7 +177,10 @@ def interp_deflection(beta: torch.Tensor, base_pix: float, x: torch.Tensor, y: t
     subhaloes, line of sight, multi-plane coupling) is interpolated (D-161). Point masses are made exact within
     analytic["pm_window"] arcsec of each one (default PM_WINDOW; lens_alpha.point_mass_window_correction), which
     costs B x K x window instead of B x K x image; pm_window = 0 evaluates them exactly everywhere instead. Without
-    `analytic`, the deflection near the singular lens centre and near point masses is interpolated across a kink."""
+    `analytic`, the deflection near the singular lens centre and near point masses is interpolated across a kink.
+    analytic["fg"] (B, 2, N, N), when given, is the foreground displacement theta - theta_L on the base grid
+    (lenser.sim.bank fg maps): with line-of-sight haloes in front of the main lens, a ray reaches the main-lens plane
+    at theta_L, not theta, and the exact components are evaluated there (D-161 amendment 2)."""
     B, _, N, _ = beta.shape
     gx0, gy0 = raymap_theta(N, base_pix, beta.device, beta.dtype)
     alpha = torch.stack([gx0 - beta[:, 0], gy0 - beta[:, 1]], 1)
@@ -188,10 +191,15 @@ def interp_deflection(beta: torch.Tensor, base_pix: float, x: torch.Tensor, y: t
     else:
         xs, ys = xx, yy
     window = analytic is not None and analytic.get("pm_window", PM_WINDOW) > 0
+    fg = None if analytic is None else analytic.get("fg")
+    if fg is not None:
+        fg = fg.to(beta.dtype)
     if analytic is not None:
         from lenser import lens_alpha as LA
 
         gx, gy = gx0.unsqueeze(0).expand(B, -1, -1), gy0.unsqueeze(0).expand(B, -1, -1)
+        if fg is not None:
+            gx, gy = gx - fg[:, 0], gy - fg[:, 1]
         ex, ey = _exact(LA, gx, gy, analytic, point_masses=not window)
         alpha = alpha - torch.stack([ex, ey], 1)
     half = base_pix * (N - 1) / 2.0
@@ -199,11 +207,15 @@ def interp_deflection(beta: torch.Tensor, base_pix: float, x: torch.Tensor, y: t
     a = torch.nn.functional.grid_sample(alpha, grid, mode="bicubic", padding_mode="border", align_corners=True)
     ax, ay = a[:, 0], a[:, 1]
     if analytic is not None:
-        ex, ey = _exact(LA, xs, ys, analytic, point_masses=not window)
+        xl, yl = xs, ys
+        if fg is not None:
+            dfg = torch.nn.functional.grid_sample(fg, grid, mode="bicubic", padding_mode="border", align_corners=True)
+            xl, yl = xs - dfg[:, 0], ys - dfg[:, 1]
+        ex, ey = _exact(LA, xl, yl, analytic, point_masses=not window)
         ax, ay = ax + ex, ay + ey
         if window and analytic.get("pm") is not None and analytic["pm"].shape[1]:
             cx, cy = LA.point_mass_window_correction(x[0], y[:, 0], shift, analytic["pm"], base_pix, N,
-                                                     radius=analytic.get("pm_window", PM_WINDOW))
+                                                     radius=analytic.get("pm_window", PM_WINDOW), fg=fg)
             ax, ay = ax + cx, ay + cy
     return xx - ax, yy - ay
 

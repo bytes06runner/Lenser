@@ -168,3 +168,63 @@ def test_analytic_params_equal_the_triplet_lens_kwargs():
     tab = bank.analytic_table(spec, [0, 5, 7])
     assert tab["macro"].shape == (3, 9) and tab["axion"].shape == (3, 5, 3)
     np.testing.assert_array_equal(tab["macro"][1], bank.analytic_params(sim, spec["world"], bank.lens_seed(11, 0, 5), spec["r0_share"])["macro"])
+
+
+@sim_needed
+@pytest.mark.skipif(importlib.util.find_spec("pyHalo") is None, reason="needs the halo extra")
+def test_foreground_map_and_painter_with_line_of_sight_match_lenstronomy(tmp_path):
+    """The foreground bank draws the same line of sight as the triplet; with its displacement the painter reproduces
+    lenstronomy's supersampling-4 render of a multi-plane lens with a vortex (D-161 amendment 2)."""
+    import dataclasses
+
+    import torch
+
+    from lenser import s3_stream as S
+    from lenser.sim import bank
+    from lenser.sim import deeplense_like as dl
+    from lenser.sim import raymap
+
+    settings = {"num_pix": 40, "pix_scale": 0.1, "vortex_n": 30, "noise": False, "psf_fwhm": 0.15,
+                "substructure_model": "pyhalo_cdm", "pyhalo_los_normalization": 1.0}
+    sim = dl.DeepLenseLikeSimulator(dl.SimSettings.from_dict(settings))
+    seed = bank.lens_seed(5, 0, 1)
+    w, parts, _, _ = bank.triplet_parts(sim, {}, seed, 0.0)
+    fg = bank.foreground_map(sim, {}, seed, 0.0)
+    assert fg is not None and np.abs(fg).max() > 0
+    ax = parts["axion"]
+    n = ax.n_line_of_sight
+    los_z = ax.lens_redshifts[len(ax.lens_redshifts) - n:]
+    assert any(z < sim.s.z_lens for z in los_z)
+    rec = S.Recipe.from_settings(sim.s)
+    d = S.draw_paint(np.random.default_rng(0), np.zeros(1, bool),
+                     {"source_shares": {"real": 0, "clumpy": 0, "sersic": 1}, "flux_factor_log_uniform": [1, 1],
+                      "sersic_r_log_uniform": [0.15, 0.15], "sersic_n_uniform": [1, 1], "sersic_e_max": 0.1,
+                      "clumps_count": [1, 1], "clumps_flux_share": [0.1, 0.1], "clumps_r_log_uniform": [0.05, 0.05],
+                      "clumps_spread": [0.5, 0.5], "psf_shares": {"gaussian": 1, "moffat": 0},
+                      "psf_fwhm_log_uniform": [0.15, 0.15], "moffat_beta_uniform": [3, 3],
+                      "pixel_scale": {"keep_probability": 1, "uniform": [0.1, 0.1]},
+                      "background_rms_log_uniform": [0.01, 0.01], "log10_exp_time_uniform": [3, 3],
+                      "double_poisson_probability": 0}, rec, 0)
+    d.update(offset=np.array([[0.05, -0.04]]), exp_time=np.array([1000.0]), shift=np.zeros((1, 2)), d4=np.zeros(1, int))
+    src = [{"amp": float(d["flux"][0] / S.sersic_total_flux(1.0, d["R"][0], d["n"][0])), "R_sersic": float(d["R"][0]),
+            "n_sersic": float(d["n"][0]), "e1": float(d["e1"][0]), "e2": float(d["e2"][0]), "center_x": 0.05,
+            "center_y": -0.04}]
+    ss4 = dl.DeepLenseLikeSimulator(dataclasses.replace(w.s, supersampling=4))
+    ref = 1000.0 * ss4.render_flux(ax.lens_list, ax.lens_kw, ["SERSIC_ELLIPSE"], src, ax.lens_redshifts)
+    a = bank.analytic_from_parts(ax)
+    beta = torch.tensor(raymap.ray_map(w, ax))[None]
+    errs = []
+    for use_fg in (False, True):
+        an = {"macro": torch.tensor(a["macro"])[None], "pm": torch.tensor(a["pm"])[None]}
+        if use_fg:
+            an["fg"] = torch.tensor(fg)[None]
+        got = S.paint(beta, d, None, rec, 40, noise=False, analytic=an)[0].numpy()
+        errs.append(np.abs(got - ref).max() / np.abs(ref).max())
+    assert errs[1] < 2e-3 and errs[1] < errs[0], errs
+    # the foreground bank stores the same maps (float16)
+    spec = {"settings": settings, "world": {}, "base_seed": 5, "split_id": 0, "n_lenses": 2, "shard_size": 2,
+            "r0_share": 0.0, "kind": "foreground"}
+    bank.build(spec, tmp_path / "fg", log=lambda *_: None)
+    fb = bank.load(tmp_path / "fg")
+    assert fb["delta_fg"].dtype == np.float16 and fb["has_los"].all()
+    np.testing.assert_allclose(fb["delta_fg"][1].astype(float), fg, atol=1e-5)

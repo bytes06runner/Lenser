@@ -195,3 +195,27 @@ def test_train_step_runs_and_learns_on_cpu(tiny):
         r = T.train_step(student, opt, amp, batch, dro, ts, teacher=teacher)
         assert np.isfinite(r["loss"])
     assert abs(float(dro.w.sum()) - 1.0) < 1e-9
+
+
+@needed
+@pytest.mark.skipif(importlib.util.find_spec("pyHalo") is None, reason="needs the halo extra")
+def test_bank_with_line_of_sight_needs_and_uses_its_foreground_bank(tmp_path):
+    import torch
+
+    from lenser import s3_train as T
+    from lenser.sim import bank
+
+    settings = {"num_pix": 16, "pix_scale": 0.2, "vortex_n": 4, "n_sub": 3, "noise": False, "psf_fwhm": 0.2,
+                "pyhalo_los_normalization": 1.0}
+    spec = {"settings": settings, "world": {}, "base_seed": 9, "split_id": 0, "n_lenses": 2, "shard_size": 2,
+            "r0_share": 0.0}
+    bank.build(spec, tmp_path / "t", log=lambda *_: None)
+    with pytest.raises(ValueError):
+        T.Bank.from_folder(tmp_path / "t")
+    bank.build(dict(spec, kind="foreground"), tmp_path / "f", log=lambda *_: None)
+    bank.build(dict(spec, kind="foreground", base_seed=10), tmp_path / "f2", log=lambda *_: None)
+    with pytest.raises(ValueError):
+        T.Bank.from_folder(tmp_path / "t", fg_folder=tmp_path / "f2")
+    B = T.Bank.from_folder(tmp_path / "t", fg_folder=tmp_path / "f")
+    _, an = B.maps(np.array([0, 1]), np.array([2, 0]), torch.device("cpu"))
+    assert an["fg"].shape == (2, 2, 16, 16) and an["fg"].abs().max() > 0

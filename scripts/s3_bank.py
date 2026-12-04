@@ -45,11 +45,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--time", type=int, default=0, help="time this many lenses instead of building")
     ap.add_argument("--only", default=None, help="k/m: build shards j with j %% m == k")
     ap.add_argument("--manifest", action="store_true", help="only rewrite BANK.json (after merging folders)")
+    ap.add_argument("--kind", default="triplet", choices=["triplet", "foreground"],
+                    help="foreground: the line-of-sight displacement maps (lenser.sim.bank.foreground_map)")
     args = ap.parse_args(argv)
     if args.workers > 4:
         raise SystemExit("at most 4 workers on the Mac (working rule)")
     cfg = yaml.safe_load(Path(args.config).read_text())
     spec = spec_from_config(cfg, args.part)
+    if args.kind == "foreground":
+        spec["kind"] = "foreground"          # absent for triplet banks, so their SPEC.json is unchanged
 
     from lenser.sim import bank
 
@@ -73,13 +77,18 @@ def main(argv: list[str] | None = None) -> int:
     secs, worlds, r0 = [], [], []
     for i in range(args.time):
         t = time.perf_counter()
-        _, meta = bank.entry(sim, spec["world"], spec["base_seed"], spec["split_id"], i, spec["r0_share"])
+        if args.kind == "foreground":
+            bank.foreground_map(sim, spec["world"], bank.lens_seed(spec["base_seed"], spec["split_id"], i),
+                                spec["r0_share"])
+            meta = {"world": None, "r0_lens": None}
+        else:
+            _, meta = bank.entry(sim, spec["world"], spec["base_seed"], spec["split_id"], i, spec["r0_share"])
         secs.append(time.perf_counter() - t)
         worlds.append(meta["world"])
         r0.append(meta["r0_lens"])
     mean = sum(secs) / len(secs)
     total = mean * spec["n_lenses"]
-    res = {"part": args.part, "n_timed": args.time, "seconds_per_lens": secs, "mean_seconds_per_lens": mean,
+    res = {"part": args.part, "kind": args.kind, "n_timed": args.time, "seconds_per_lens": secs, "mean_seconds_per_lens": mean,
            "projected_cpu_seconds_one_core": total, "projected_hours_4_workers": total / 4 / 3600,
            "worlds_timed": worlds, "r0_lens_timed": r0,
            "note": "one lens = three ray maps (no_sub, cdm, axion); single core of the machine that ran it; a "

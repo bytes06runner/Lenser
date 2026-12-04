@@ -3,7 +3,8 @@
 Pieces, each tested in tests/test_s3_train.py:
 
 - `Bank`: a counterfactual triplet bank (lenser.sim.bank) in memory with each lens's exact-component parameters
-  (bank.analytic_table). `Bank.maps` gives ray maps and those parameters for any (lens, class) pairs.
+  (bank.analytic_table) and, with line-of-sight haloes, its foreground displacement maps (a foreground bank).
+  `Bank.maps` gives ray maps and those parameters for any (lens, class) pairs.
 - `make_batch`: one training batch. A share `clean_share` of the images is the plain R0 recipe on plain-recipe lenses
   (bank r0 lenses); a share `paired_share` is counterfactual triplets: one lens painted as no_sub, cdm and axion with
   the same source, conditions AND noise realisation, so the three images differ only in substructure; the rest are
@@ -53,7 +54,7 @@ class Bank:
     """A loaded triplet bank plus analytic parameters, on the CPU (tensors are moved to the device per batch)."""
 
     def __init__(self, beta_smooth: np.ndarray, delta_cdm: np.ndarray, delta_axion: np.ndarray, table: dict,
-                 r0: np.ndarray, base_pix: float, index: np.ndarray | None = None):
+                 r0: np.ndarray, base_pix: float, index: np.ndarray | None = None, fg: np.ndarray | None = None):
         self.beta = torch.from_numpy(np.ascontiguousarray(beta_smooth, dtype=np.float32))
         self.delta = torch.from_numpy(np.ascontiguousarray(np.stack([delta_cdm, delta_axion], 1), dtype=np.float16))
         self.macro = torch.from_numpy(table["macro"].astype(np.float32))
@@ -67,20 +68,36 @@ class Bank:
         self.base_pix = float(base_pix)
         self.num_pix = int(beta_smooth.shape[-1])
         self.index = np.arange(len(beta_smooth)) if index is None else np.asarray(index)
+        # foreground displacement (lenser.sim.bank.foreground_map), float16; None = no line of sight anywhere
+        self.fg = None if fg is None else torch.from_numpy(np.ascontiguousarray(fg, dtype=np.float16))
 
     def __len__(self) -> int:
         return self.beta.shape[0]
 
     @classmethod
-    def from_folder(cls, folder, verify: bool = True, limit: int | None = None) -> "Bank":
+    def from_folder(cls, folder, fg_folder=None, verify: bool = True, limit: int | None = None) -> "Bank":
+        """A triplet bank and (if the lenses have line-of-sight haloes) its foreground bank, which must have been
+        built from the same spec (checked) and cover the same lenses."""
         from lenser.sim import bank as B
 
         b = B.load(folder, verify=verify)
         n = len(b["index"]) if limit is None else min(int(limit), len(b["index"]))
         table = B.analytic_table(b["spec"], b["index"][:n])
         r0 = np.array([m["r0_lens"] for m in b["meta"][:n]], dtype=bool)
+        fg = None
+        if fg_folder is not None:
+            f = B.load(fg_folder, verify=verify)
+            same = {k: v for k, v in f["spec"].items() if k != "kind"}
+            if same != b["spec"] or f["spec"].get("kind") != "foreground":
+                raise ValueError("the foreground bank was built from another spec")
+            if not np.array_equal(f["index"][:n], b["index"][:n]):
+                raise ValueError("the foreground bank covers other lenses")
+            fg = f["delta_fg"][:n]
+        elif b["spec"]["settings"].get("pyhalo_los_normalization", 0) > 0 or \
+                "pyhalo_los_normalization" in b["spec"].get("world", {}):
+            raise ValueError("this bank has line-of-sight haloes: pass its foreground bank (fg_folder)")
         return cls(b["beta_smooth"][:n], b["delta_cdm"][:n], b["delta_axion"][:n], table, r0,
-                   b["spec"]["settings"]["pix_scale"], b["index"][:n])
+                   b["spec"]["settings"]["pix_scale"], b["index"][:n], fg=fg)
 
     def maps(self, lens: np.ndarray, label: np.ndarray, device, dtype=torch.float32):
         """(beta (B, 2, N, N), analytic {"macro", "pm"}) for lenses `lens` (bank rows) and classes `label`."""
@@ -91,7 +108,10 @@ class Bank:
         if bool(sub.any()):
             d = self.delta[li[sub], lab[sub] - 1].to(device, dtype)
             beta[sub.to(device)] = beta[sub.to(device)] - d
-        return beta, {"macro": self.macro[li].to(device, dtype), "pm": self.pm[li, lab].to(device, dtype)}
+        an = {"macro": self.macro[li].to(device, dtype), "pm": self.pm[li, lab].to(device, dtype)}
+        if self.fg is not None:
+            an["fg"] = self.fg[li].to(device, dtype)
+        return beta, an
 
 
 # ----------------------------------------------------------------------------- inputs

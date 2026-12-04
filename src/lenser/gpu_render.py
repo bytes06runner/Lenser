@@ -93,15 +93,33 @@ def gaussian_kernels(fwhm, pixel_size: float, truncation: float = 3.0, dtype=tor
     return torch.stack(ks)
 
 
-def convolve(img: torch.Tensor, kernels: torch.Tensor) -> torch.Tensor:
+FFT_MIN_KERNEL = 17      # kernels at least this wide are applied by FFT (same result; cost independent of K)
+
+
+def convolve(img: torch.Tensor, kernels: torch.Tensor, method: str = "auto") -> torch.Tensor:
     """'Same'-size convolution of each image (B, H, W) with its own kernel (B, K, K), edges extended by repeating
-    the border pixels (scipy mode "nearest", as the simulator)."""
+    the border pixels (scipy mode "nearest", as the simulator). method "auto" uses the FFT for wide kernels
+    (FFT_MIN_KERNEL), "direct" or "fft" force one; both give the same result up to rounding (tested)."""
     B, H, W = img.shape
     K = kernels.shape[-1]
+    if method == "fft" or (method == "auto" and K >= FFT_MIN_KERNEL):
+        return convolve_fft(img, kernels)
     p = K // 2
     x = F.pad(img.unsqueeze(0), (p, p, p, p), mode="replicate") if p else img.unsqueeze(0)
     w = kernels.flip(-2, -1).unsqueeze(1).to(img.dtype)
     return F.conv2d(x, w, groups=B)[0]
+
+
+def convolve_fft(img: torch.Tensor, kernels: torch.Tensor) -> torch.Tensor:
+    """convolve() by FFT: pad by repeating border pixels, take the full linear convolution (FFT size large enough
+    that nothing wraps around), keep the part a direct 'valid' convolution of the padded image would give."""
+    B, H, W = img.shape
+    K = kernels.shape[-1]
+    p = K // 2
+    x = F.pad(img.unsqueeze(0), (p, p, p, p), mode="replicate")[0] if p else img
+    sh, sw = x.shape[-2] + K - 1, x.shape[-1] + K - 1
+    y = torch.fft.irfft2(torch.fft.rfft2(x, s=(sh, sw)) * torch.fft.rfft2(kernels.to(x.dtype), s=(sh, sw)), s=(sh, sw))
+    return y[:, K - 1:K - 1 + H, K - 1:K - 1 + W]
 
 
 def add_noise(flux: torch.Tensor, exp_time, background_rms, double_poisson: bool,

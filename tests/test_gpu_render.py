@@ -213,3 +213,19 @@ def test_area_binning_keeps_flux_and_bilinear_matches_resample(inst):
     back = G.separable(torch.tensor(binned), R).numpy() * (0.05 / inst) ** 2
     for k in range(2):
         np.testing.assert_allclose(back[k], resample_to_grid(binned[k], inst, 150, 0.05), rtol=1e-10, atol=1e-12)
+
+
+@sim_needed
+def test_fft_convolution_equals_direct():
+    import torch
+
+    from lenser import gpu_render as G
+
+    g = torch.Generator().manual_seed(0)
+    img = torch.rand((3, 37, 41), generator=g, dtype=torch.float64)
+    for K in (3, 17, 31, 61):
+        ker = torch.rand((3, K, K), generator=g, dtype=torch.float64)
+        ker = ker / ker.sum((1, 2), keepdim=True)
+        a = G.convolve(img, ker, method="direct")
+        b = G.convolve(img, ker, method="fft")
+        torch.testing.assert_close(a, b, rtol=1e-10, atol=1e-12)

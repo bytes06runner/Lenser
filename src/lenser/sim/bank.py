@@ -22,6 +22,11 @@ Layout of a bank folder:
   shard_{start:07d}.json   per-lens world settings, flags and drawn parameters
   SPEC.json, BANK.json     the build spec; per-file SHA-256 of every shard
 
+A FOREGROUND bank (spec "kind": "foreground"; same seeds, world and r0 rule) stores, per lens, the displacement
+theta - theta_L caused by line-of-sight haloes in front of the main lens (foreground_map): shards hold delta_fg
+(n, 2, H, W) float16, has_los and index, without a json sidecar. It is a separate, cheaper pass, so a triplet bank
+built before it existed stays valid (D-161 amendment 2).
+
 Every lens is re-makeable from (base_seed, split_id, index) and the spec (rule 7). Seeds use the class slot
 TRIPLET_STREAM, never used by any per-class image, and different split_ids never share a stream, so training and
 validation banks are disjoint by construction (rule 4). A shard is written atomically; an interrupted build resumes by
@@ -166,6 +171,36 @@ def entry(sim, world_rule: dict, base_seed: int, split_id: int, index: int, r0_s
                   "n_components": {c: len(p.lens_list) for c, p in parts.items()}}
 
 
+def foreground_map(sim, world_rule: dict, seed, r0_share: float) -> np.ndarray | None:
+    """theta - theta_L on the pixel grid (2, H, W), where theta_L is where each ray crosses the main-lens plane:
+    the displacement caused by line-of-sight haloes IN FRONT of the main lens (redshift below z_lens). None when the
+    lens has no line of sight. Draws only the macro lens (for theta_E) and the line of sight, from the same streams
+    as triplet_parts, so it is cheap next to a triplet (no subhaloes). The painter evaluates the exact components at
+    theta_L (D-161 amendment 2)."""
+    from astropy.cosmology import FlatLambdaCDM
+    from lenstronomy.LensModel.lens_model import LensModel
+
+    from lenser.sim import deeplense_like as dl
+    from lenser.sim import raymap
+
+    r0 = bool(r0_share > 0 and dl.component_rng(seed, "lens_r0").random() < r0_share)
+    world = dl.draw_world(seed, world_rule, sim.s) if (world_rule and not r0) else {}
+    w = dl.with_world(sim, **world) if world else sim
+    if w.s.pyhalo_los_normalization <= 0:
+        return None
+    _, _, par = w._macro(dl.component_rng(seed, "macro"))
+    names, kws, _, zs = w._line_of_sight(dl.component_rng(seed, "line_of_sight"), par["theta_E"])
+    keep = [i for i, z in enumerate(zs) if z < w.s.z_lens]
+    x, y = raymap.pixel_grid(w)
+    if not keep:
+        return np.zeros((2,) + x.shape)
+    cosmo = FlatLambdaCDM(H0=w.s.H0, Om0=w.s.Om0, Ob0=w.s.Ob0)
+    lm = LensModel([names[i] for i in keep], z_source=w.s.z_lens, z_source_convention=w.s.z_source,
+                   lens_redshift_list=[zs[i] for i in keep], multi_plane=True, cosmo=cosmo)
+    bx, by = lm.ray_shooting(x.ravel(), y.ravel(), [kws[i] for i in keep])
+    return np.stack([x - np.asarray(bx).reshape(x.shape), y - np.asarray(by).reshape(x.shape)]).astype(np.float64)
+
+
 _W: dict = {}
 
 
@@ -179,6 +214,8 @@ def _init(spec: dict) -> None:
 def _build(job: tuple[int, int, str]) -> str:
     start, stop, out = job
     spec, sim = _W["spec"], _W["sim"]
+    if spec.get("kind", "triplet") == "foreground":
+        return _build_foreground(start, stop, Path(out), spec, sim)
     smooth, d_cdm, d_ax, meta = [], [], [], []
     for i in range(start, stop):
         maps, m = entry(sim, spec["world"], spec["base_seed"], spec["split_id"], i, float(spec["r0_share"]))
@@ -193,6 +230,19 @@ def _build(job: tuple[int, int, str]) -> str:
     np.savez(buf, beta_smooth=np.stack(smooth), delta_cdm=np.stack(d_cdm), delta_axion=np.stack(d_ax),
              index=np.arange(start, stop, dtype=np.int64))
     os.replace(buf, out / f"{name}.npz")      # the .npz appears last: its presence marks a complete shard
+    return name
+
+
+def _build_foreground(start: int, stop: int, out: Path, spec: dict, sim) -> str:
+    maps, has = [], []
+    for i in range(start, stop):
+        m = foreground_map(sim, spec["world"], lens_seed(spec["base_seed"], spec["split_id"], i), float(spec["r0_share"]))
+        has.append(m is not None)
+        maps.append(np.zeros((2, sim.s.num_pix, sim.s.num_pix)) if m is None else m)
+    name = shard_name(start)
+    buf = out / f".tmp_{name}.npz"
+    np.savez(buf, delta_fg=np.stack(maps).astype(np.float16), has_los=np.array(has), index=np.arange(start, stop))
+    os.replace(buf, out / f"{name}.npz")
     return name
 
 
@@ -250,14 +300,16 @@ def write_manifest(out: str | os.PathLike[str]) -> dict:
     shards = sorted(p.stem for p in out.glob("shard_*.npz"))
     expected = len(all_jobs(spec))
     manifest = {"spec": spec, "n_shards": len(shards), "complete": len(shards) == expected,
-                "files": {f"{s}{ext}": file_sha256(out / f"{s}{ext}") for s in shards for ext in (".npz", ".json")}}
+                "files": {f"{s}{ext}": file_sha256(out / f"{s}{ext}") for s in shards
+                          for ext in ((".npz",) if spec.get("kind") == "foreground" else (".npz", ".json"))}}
     _atomic(out / "BANK.json", json.dumps(manifest, sort_keys=True, indent=2).encode())
     return manifest
 
 
 def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: bool = True) -> dict:
-    """{"beta_smooth": (N, 2, H, W) float32, "delta_cdm", "delta_axion": float16, "index", "meta", "spec"}.
-    With verify=True every file's SHA-256 is checked against BANK.json."""
+    """{"beta_smooth": (N, 2, H, W) float32, "delta_cdm", "delta_axion": float16, "index", "meta", "spec"}; for a
+    foreground bank (spec kind "foreground") {"delta_fg": (N, 2, H, W) float16, "has_los", "index", "meta": [],
+    "spec"}. With verify=True every file's SHA-256 is checked against BANK.json."""
     from lenser.hashing import file_sha256
 
     folder = Path(folder)
@@ -269,13 +321,16 @@ def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: 
         if bad:
             raise ValueError(f"bank files do not match BANK.json: {bad[:5]}")
     names = sorted({f.rsplit(".", 1)[0] for f in manifest["files"]})
-    arrs: dict[str, list] = {"beta_smooth": [], "delta_cdm": [], "delta_axion": [], "index": []}
+    fgk = manifest["spec"].get("kind") == "foreground"
+    keys = ("delta_fg", "has_los", "index") if fgk else ("beta_smooth", "delta_cdm", "delta_axion", "index")
+    arrs: dict[str, list] = {k: [] for k in keys}
     meta = []
     for n in names:
         with np.load(folder / f"{n}.npz") as z:
             for k in arrs:
                 arrs[k].append(z[k])
-        meta.extend(json.loads((folder / f"{n}.json").read_text()))
+        if not fgk:
+            meta.extend(json.loads((folder / f"{n}.json").read_text()))
     out = {k: np.concatenate(v) for k, v in arrs.items()}
     out.update({"meta": meta, "spec": manifest["spec"]})
     return out

@@ -115,7 +115,8 @@ def _pm_alpha(x, y, cx, cy, te):
 
 
 def point_mass_window_correction(xg: torch.Tensor, yg: torch.Tensor, shift: torch.Tensor | None, pm: torch.Tensor,
-                                 base_pix: float, N: int, radius: float, chunk: int = 16):
+                                 base_pix: float, N: int, radius: float, chunk: int = 16,
+                                 fg: torch.Tensor | None = None):
     """Correction (B, H', W') x 2 that turns a bicubic interpolation of point-mass deflections sampled on the base grid
     into their exact values, applied only within `radius` (arcsec, a square window) of each point mass.
 
@@ -126,7 +127,12 @@ def point_mass_window_correction(xg: torch.Tensor, yg: torch.Tensor, shift: torc
     the exact point-mass deflection inside the window. Cost: B x K x window, not B x K x image.
 
     xg (W',), yg (H',): the sub-pixel sky positions (shared); shift (B, 2) the lens shift (sky = lens + shift);
-    pm (B, K, 3) = x, y, theta_E (theta_E = 0 for padding); the base grid has N x N pixels of base_pix."""
+    pm (B, K, 3) = x, y, theta_E (theta_E = 0 for padding); the base grid has N x N pixels of base_pix.
+
+    fg (B, 2, N, N): the foreground displacement on the base grid (theta - theta_L, where theta_L is where the ray
+    crosses the main-lens plane; lenser.sim.bank fg maps). Point masses sit on that plane, so each is evaluated at
+    theta_L: at the window points from the bicubic interpolation of fg, at the grid nodes from fg itself (exactly
+    what the bank's ray maps used)."""
     B, K = pm.shape[0], pm.shape[1]
     H, W = yg.shape[0], xg.shape[0]
     dev, dt = pm.device, xg.dtype
@@ -146,9 +152,13 @@ def point_mass_window_correction(xg: torch.Tensor, yg: torch.Tensor, shift: torc
     for k0 in range(0, K, chunk):
         p = pm[:, k0:k0 + chunk].to(dt)                                        # (B, k, 3)
         cx, cy, te = p[..., 0], p[..., 1], p[..., 2]
-        # sub-pixel index nearest to each point mass (sky position = lens position + shift)
-        jx = torch.round((cx + sx[:, None] - xg[0]) / hx).long()
-        jy = torch.round((cy + sy[:, None] - yg[0]) / hy).long()
+        # sub-pixel index nearest to each point mass (sky position = lens position + shift [+ foreground offset])
+        ox, oy = cx, cy
+        if fg is not None:
+            d = _sample(fg, cx[:, :, None], cy[:, :, None], base_pix, N)        # (B, 2, k, 1)
+            ox, oy = cx + d[:, 0, :, 0], cy + d[:, 1, :, 0]
+        jx = torch.round((ox + sx[:, None] - xg[0]) / hx).long()
+        jy = torch.round((oy + sy[:, None] - yg[0]) / hy).long()
         ix = jx[..., None] + off_x                                             # (B, k, wx)
         iy = jy[..., None] + off_y                                             # (B, k, wy)
         ok = ((ix >= 0) & (ix < W))[..., None, :] & ((iy >= 0) & (iy < H))[..., :, None] & (te != 0)[..., None, None]
@@ -158,18 +168,38 @@ def point_mass_window_correction(xg: torch.Tensor, yg: torch.Tensor, shift: torc
         shape = (X.shape[0], X.shape[1], Y.shape[2], X.shape[3])
         X, Y = X.expand(shape), Y.expand(shape)
         c = (cx[..., None, None], cy[..., None, None], te[..., None, None])
-        ex, ey = _pm_alpha(X, Y, *c)
+        if fg is not None:
+            kk, wyy, wxx = X.shape[1:]
+            d = _sample(fg, X.reshape(B, kk * wyy, wxx), Y.reshape(B, kk * wyy, wxx), base_pix, N)
+            ex, ey = _pm_alpha(X - d[:, 0].reshape(X.shape), Y - d[:, 1].reshape(Y.shape), *c)
+        else:
+            ex, ey = _pm_alpha(X, Y, *c)
         # bicubic interpolation of the same point mass sampled on the base grid (torch's taps and clamping)
         u, v = X / base_pix + half, Y / base_pix + half
         u0, v0 = torch.floor(u), torch.floor(v)
         wu, wv = bicubic_weights(u - u0), bicubic_weights(v - v0)              # (..., 4)
         ia = torch.arange(-1, 3, device=dev, dtype=dt)
-        nu = ((u0[..., None] + ia).clamp(0, N - 1) - half) * base_pix          # node x (..., 4)
-        nv = ((v0[..., None] + ia).clamp(0, N - 1) - half) * base_pix          # node y (..., 4)
-        fx, fy = _pm_alpha(nu[..., None, :], nv[..., :, None], *(t[..., None, None] for t in c))   # (..., 4, 4)
+        iu = (u0[..., None] + ia).clamp(0, N - 1)
+        iv = (v0[..., None] + ia).clamp(0, N - 1)
+        nu = ((iu - half) * base_pix)[..., None, :]                             # node x (..., 1, 4)
+        nv = ((iv - half) * base_pix)[..., :, None]                             # node y (..., 4, 1)
+        if fg is not None:
+            iul, ivl = iu.long()[..., None, :], iv.long()[..., :, None]
+            bsel = torch.arange(B, device=dev).view(B, *([1] * (iul.dim() - 1)))
+            nu = nu - fg[bsel, 0, ivl, iul]
+            nv = nv - fg[bsel, 1, ivl, iul]
+        fx, fy = _pm_alpha(nu, nv, *(t[..., None, None] for t in c))           # (..., 4, 4)
         w2 = wv[..., :, None] * wu[..., None, :]
         bx, by = (w2 * fx).sum((-1, -2)), (w2 * fy).sum((-1, -2))
         flat = b_index * (H * W) + iyc[..., :, None] * W + ixc[..., None, :]
         out_x.index_add_(0, flat[ok], (ex - bx)[ok])
         out_y.index_add_(0, flat[ok], (ey - by)[ok])
     return out_x.view(B, H, W), out_y.view(B, H, W)
+
+
+def _sample(field: torch.Tensor, x: torch.Tensor, y: torch.Tensor, base_pix: float, N: int) -> torch.Tensor:
+    """Bicubic samples (B, C, *x.shape[1:]) of a base-grid field (B, C, N, N) at lens-frame positions x, y (B, h, w),
+    with border clamping (as the painter interpolates)."""
+    half = base_pix * (N - 1) / 2.0
+    g = torch.stack([x / half, y / half], -1).to(field.dtype)
+    return torch.nn.functional.grid_sample(field, g, mode="bicubic", padding_mode="border", align_corners=True)
