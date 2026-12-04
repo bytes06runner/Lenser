@@ -1,0 +1,329 @@
+{
+  "provenance": {
+    "config": {
+      "config": "configs/p6_s3_bank_v2.yaml",
+      "spec": {
+        "base_seed": 20261206,
+        "n_lenses": 30000,
+        "r0_share": 0.3,
+        "settings": {
+          "H0": 70.0,
+          "Ob0": 0.05,
+          "Om0": 0.3,
+          "background_rms": 0.01,
+          "cosmos_buckets": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "cosmos_denoise_nsigma": 2.0,
+          "cosmos_hlr_max": 0.6,
+          "cosmos_hlr_min": 0.15,
+          "cosmos_mag_max": 22.5,
+          "cosmos_root": "data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample",
+          "double_poisson": true,
+          "einstein_radius_convention": "deeplensesim",
+          "lens_e1": 0.1,
+          "lens_e2": 0.0,
+          "lens_e_sigma": 0.0,
+          "log10_axion_mass_range": [
+            -24.0,
+            -22.0
+          ],
+          "log10_exp_time_range": [
+            3.0,
+            3.5
+          ],
+          "main_halo_log10_mass_sigma": 0.0,
+          "main_halo_mass": 1000000000000.0,
+          "multipole_a3_sigma": 0.0,
+          "multipole_a4_sigma": 0.0,
+          "n_sub": 25,
+          "n_sub_poisson": false,
+          "noise": true,
+          "num_pix": 150,
+          "pix_scale": 0.05,
+          "psf_fwhm": 0.087,
+          "psf_truncation": 3.0,
+          "pyhalo_c_host": null,
+          "pyhalo_cone_arcsec": null,
+          "pyhalo_log_m_host": null,
+          "pyhalo_log_mhigh": 10.0,
+          "pyhalo_log_mlow": 7.0,
+          "pyhalo_los_normalization": 0.0,
+          "pyhalo_shmf_log_slope": -1.9,
+          "pyhalo_sigma_sub": 0.025,
+          "shear_gamma1": 0.05,
+          "shear_gamma2": 0.0,
+          "shear_sigma": 0.0,
+          "source_amp": 20.0,
+          "source_e1": -0.1,
+          "source_e2": 0.1,
+          "source_knot_amp": 40.0,
+          "source_knot_r_sersic": 0.03,
+          "source_knot_spread": 0.15,
+          "source_knots": 0,
+          "source_model": "sersic",
+          "source_n_sersic": 1.0,
+          "source_offset_max": 0.35,
+          "source_r_sersic": 0.25,
+          "sub_m_max": 10000000000.0,
+          "sub_m_min": 1000000.0,
+          "sub_r_max": 2.0,
+          "sub_r_min": 0.25,
+          "sub_slope": -0.9,
+          "substructure_model": "deeplensesim_point_masses",
+          "supersampling": 1,
+          "vortex_mass": 30000000000.0,
+          "vortex_n": 100,
+          "z_lens": 0.5,
+          "z_source": 1.0
+        },
+        "shard_size": 50,
+        "split_id": 0,
+        "world": {
+          "lens_e_sigma": {
+            "uniform": [
+              0.0,
+              0.3
+            ]
+          },
+          "main_halo_log10_mass_sigma": {
+            "uniform": [
+              0.0,
+              0.3
+            ]
+          },
+          "multipole_a3_sigma": {
+            "keep_probability": 0.3,
+            "uniform": [
+              0.0,
+              0.01
+            ]
+          },
+          "multipole_a4_sigma": {
+            "keep_probability": 0.3,
+            "uniform": [
+              0.0,
+              0.01
+            ]
+          },
+          "n_sub": {
+            "uniform": [
+              5,
+              50
+            ]
+          },
+          "pyhalo_log_mlow": {
+            "uniform": [
+              6.7,
+              7.5
+            ]
+          },
+          "pyhalo_los_normalization": {
+            "keep_probability": 0.35,
+            "uniform": [
+              0.5,
+              1.5
+            ]
+          },
+          "pyhalo_shmf_log_slope": {
+            "uniform": [
+              -1.95,
+              -1.85
+            ]
+          },
+          "pyhalo_sigma_sub": {
+            "log_uniform": [
+              0.01,
+              0.1
+            ]
+          },
+          "shear_sigma": {
+            "uniform": [
+              0.0,
+              0.12
+            ]
+          },
+          "sub_slope": {
+            "uniform": [
+              -1.95,
+              -0.85
+            ]
+          },
+          "substructure_model": {
+            "choice": [
+              "deeplensesim_point_masses",
+              "pyhalo_cdm"
+            ],
+            "p": [
+              0.3,
+              0.7
+            ]
+          },
+          "vortex_mass": {
+            "log_uniform": [
+              "1.5e10",
+              "6.0e10"
+            ]
+          }
+        }
+      }
+    },
+    "config_sha256": "d7e5a1590c5d9051479dc2d60ee771b26c20dccf4875e16bef281d5ef9849812",
+    "created_utc": "2026-12-04T21:38:16+00:00",
+    "dataset_version": "stage-3 bank timing",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_bank.py",
+      "sha256": "73f7541e2c906a630556d53b218a00f473c35f7c6c21e534320de769bb63ca2e",
+      "tracked": true
+    },
+    "git_commit": "d41e84c9603138251ccf6c1259bda7a12d558709",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261206
+  },
+  "results": {
+    "mean_seconds_per_lens": 1.7615670791987212,
+    "n_timed": 10,
+    "note": "one lens = three ray maps (no_sub, cdm, axion); single core of the machine that ran it; a projection from a small sample, not a guarantee",
+    "part": "train",
+    "projected_cpu_seconds_one_core": 52847.01237596164,
+    "projected_hours_4_workers": 3.669931414997336,
+    "r0_lens_timed": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "seconds_per_lens": [
+      0.18083370800013654,
+      1.3186535830027424,
+      3.567706709000049,
+      6.822049750000588,
+      0.01505866700608749,
+      1.3150060420011869,
+      2.041967291996116,
+      2.3301032499875873,
+      0.012153874995419756,
+      0.012137915997300297
+    ],
+    "worlds_timed": [
+      {},
+      {
+        "lens_e_sigma": 0.25285446395348093,
+        "main_halo_log10_mass_sigma": 0.21998474789469685,
+        "multipole_a3_sigma": 3.249950724046213e-05,
+        "multipole_a4_sigma": 0.006374595090403465,
+        "n_sub": 39,
+        "pyhalo_log_mlow": 7.352469836134575,
+        "pyhalo_los_normalization": 0.6700875680515885,
+        "pyhalo_shmf_log_slope": -1.9445905832470676,
+        "pyhalo_sigma_sub": 0.014483187013044366,
+        "shear_sigma": 0.11585141844216863,
+        "sub_slope": -1.0385433963441977,
+        "substructure_model": "pyhalo_cdm",
+        "vortex_mass": 17429441716.983852
+      },
+      {
+        "lens_e_sigma": 0.10354074953959101,
+        "main_halo_log10_mass_sigma": 0.00554288337904778,
+        "multipole_a3_sigma": 0.005723421038459098,
+        "multipole_a4_sigma": 0.006498633286252228,
+        "n_sub": 39,
+        "pyhalo_log_mlow": 7.3208998983611995,
+        "pyhalo_los_normalization": 1.3119724750563426,
+        "pyhalo_shmf_log_slope": -1.9095388517569019,
+        "pyhalo_sigma_sub": 0.0520120450841815,
+        "shear_sigma": 0.014242016232340315,
+        "sub_slope": -1.7957327249037887,
+        "substructure_model": "pyhalo_cdm",
+        "vortex_mass": 21803261503.559685
+      },
+      {
+        "lens_e_sigma": 0.2147498688669368,
+        "main_halo_log10_mass_sigma": 0.05289030957638423,
+        "multipole_a3_sigma": 0.0,
+        "multipole_a4_sigma": 0.004799687820451022,
+        "n_sub": 22,
+        "pyhalo_log_mlow": 6.98402362673502,
+        "pyhalo_los_normalization": 0.5778019506400515,
+        "pyhalo_shmf_log_slope": -1.8920114637694354,
+        "pyhalo_sigma_sub": 0.043351057202365255,
+        "shear_sigma": 0.016077933401271963,
+        "sub_slope": -1.6682600567619708,
+        "substructure_model": "pyhalo_cdm",
+        "vortex_mass": 25559117773.77147
+      },
+      {},
+      {
+        "lens_e_sigma": 0.21082620460804996,
+        "main_halo_log10_mass_sigma": 0.03691044234231217,
+        "multipole_a3_sigma": 0.0,
+        "multipole_a4_sigma": 0.005006669152426182,
+        "n_sub": 5,
+        "pyhalo_log_mlow": 7.043606782279507,
+        "pyhalo_los_normalization": 0.0,
+        "pyhalo_shmf_log_slope": -1.929186288006897,
+        "pyhalo_sigma_sub": 0.015022341018672824,
+        "shear_sigma": 0.11901774463620104,
+        "sub_slope": -1.458301596603017,
+        "substructure_model": "pyhalo_cdm",
+        "vortex_mass": 34585071843.885414
+      },
+      {
+        "lens_e_sigma": 0.28813858244628154,
+        "main_halo_log10_mass_sigma": 0.21443499877092562,
+        "multipole_a3_sigma": 0.007866082485463426,
+        "multipole_a4_sigma": 0.0,
+        "n_sub": 49,
+        "pyhalo_log_mlow": 6.90079459269828,
+        "pyhalo_los_normalization": 0.9645036100098637,
+        "pyhalo_shmf_log_slope": -1.928213003408458,
+        "pyhalo_sigma_sub": 0.06203937923799846,
+        "shear_sigma": 0.0910004777885671,
+        "sub_slope": -1.1167730338764885,
+        "substructure_model": "deeplensesim_point_masses",
+        "vortex_mass": 42114212476.07333
+      },
+      {
+        "lens_e_sigma": 0.01855916105929205,
+        "main_halo_log10_mass_sigma": 0.09601740706293173,
+        "multipole_a3_sigma": 0.001823345763570784,
+        "multipole_a4_sigma": 0.0024364618115831804,
+        "n_sub": 48,
+        "pyhalo_log_mlow": 7.03938235402501,
+        "pyhalo_los_normalization": 1.0358593051427385,
+        "pyhalo_shmf_log_slope": -1.8829711659395085,
+        "pyhalo_sigma_sub": 0.01273591095503179,
+        "shear_sigma": 0.05242797023784177,
+        "sub_slope": -1.937197448359836,
+        "substructure_model": "pyhalo_cdm",
+        "vortex_mass": 21271359892.964943
+      },
+      {},
+      {}
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
