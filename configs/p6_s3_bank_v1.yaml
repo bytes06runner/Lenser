@@ -1,0 +1,29 @@
+# Stage 3 (D-159, D-160): lens-side training prior for the ray-map bank. The CPU computes one lens per entry; the GPU
+# painter adds source, PSF, pixel grid and noise. Covered by this prior: every v1/v2 lens, CDM, LOS and vortex rung
+# (development data only). Deliberately NOT covered (reserved for held-out v3 groups, fixed in prereg-v3):
+# pyHalo normalisation above 0.1, LOS amplitude above 1.5, multipole amplitudes above 0.01 theta_E, other
+# concentration-mass or truncation models, vortex mass outside [1.5e10, 6e10].
+# Never edit after a committed bank or result used it; make a v2.
+preset: deeplensesim_model_I
+settings: {}
+base_seed: 20261205
+shard_size: 50
+smooth: true            # also store each lens without its substructure (counterfactual pairs, D-160)
+r0_share: 0.3           # lenses drawn with the plain R0 recipe (clean-image protection, plan change 5)
+world:
+  main_halo_log10_mass_sigma: {uniform: [0.0, 0.3]}
+  lens_e_sigma: {uniform: [0.0, 0.3]}
+  shear_sigma: {uniform: [0.0, 0.12]}
+  multipole_a3_sigma: {uniform: [0.0, 0.01], keep_probability: 0.3}
+  multipole_a4_sigma: {uniform: [0.0, 0.01], keep_probability: 0.3}
+  substructure_model: {choice: [deeplensesim_point_masses, pyhalo_cdm], p: [0.3, 0.7]}
+  n_sub: {uniform: [5, 50]}
+  sub_slope: {uniform: [-1.95, -0.85]}
+  pyhalo_sigma_sub: {log_uniform: [0.01, 0.1]}
+  pyhalo_log_mlow: {uniform: [6.7, 7.5]}
+  pyhalo_shmf_log_slope: {uniform: [-1.95, -1.85]}
+  pyhalo_los_normalization: {uniform: [0.5, 1.5], keep_probability: 0.35}
+  vortex_mass: {log_uniform: [1.5e10, 6.0e10]}
+parts:
+  train: {split_id: 0, n_per_class: 10000}
+  val:   {split_id: 1, n_per_class: 1000}

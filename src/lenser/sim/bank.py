@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 SPEC_KEYS = ("settings", "world", "base_seed", "split_id", "n_per_class", "shard_size", "smooth")
+OPTIONAL_KEYS = {"r0_share": 0.0}   # share of lenses drawn with the plain recipe (no world), from their own stream
 
 
 def _jsonable(o):
@@ -45,19 +46,23 @@ def shard_name(class_id: int, start: int) -> str:
     return f"shard_c{class_id}_{start:07d}"
 
 
-def entry(sim, world_rule: dict, base_seed: int, split_id: int, class_id: int, index: int, smooth: bool):
-    """(beta, beta_smooth or None, params) of one bank entry."""
+def entry(sim, world_rule: dict, base_seed: int, split_id: int, class_id: int, index: int, smooth: bool,
+          r0_share: float = 0.0):
+    """(beta, beta_smooth or None, params) of one bank entry. With probability r0_share (decided by the entry's own
+    `lens_r0` stream, so other draws are unchanged) the lens is the plain recipe's: no world settings."""
     from lenser.sim import deeplense_like as dl
     from lenser.sim import raymap
 
     seed = dl.image_seed(base_seed, split_id, class_id, index)
-    world = dl.draw_world(seed, world_rule, sim.s) if world_rule else {}
+    r0 = bool(r0_share > 0 and dl.component_rng(seed, "lens_r0").random() < r0_share)
+    world = dl.draw_world(seed, world_rule, sim.s) if (world_rule and not r0) else {}
     w = dl.with_world(sim, **world) if world else sim
     parts = w.draw(dl.CLASSES[class_id], seed)
     beta = raymap.ray_map(w, parts)
     beta_s = raymap.ray_map(w, parts, smooth=True) if smooth else None
     keep = {k: v for k, v in parts.params.items() if not isinstance(v, (list, np.ndarray)) or k == "seed_spawn_key"}
-    return beta, beta_s, {"world": world, "params": keep, "index": int(index), "n_lens_components": len(parts.lens_list)}
+    return beta, beta_s, {"world": world, "r0_lens": r0, "params": keep, "index": int(index),
+                          "n_lens_components": len(parts.lens_list)}
 
 
 _W: dict = {}
@@ -75,7 +80,8 @@ def _build(job: tuple[int, int, int, str]) -> str:
     spec, sim = _W["spec"], _W["sim"]
     betas, smooths, meta = [], [], []
     for i in range(start, stop):
-        b, bs, m = entry(sim, spec["world"], spec["base_seed"], spec["split_id"], class_id, i, spec["smooth"])
+        b, bs, m = entry(sim, spec["world"], spec["base_seed"], spec["split_id"], class_id, i, spec["smooth"],
+                         float(spec.get("r0_share", 0.0)))
         betas.append(b.astype(np.float32))
         if bs is not None:
             smooths.append(bs.astype(np.float32))

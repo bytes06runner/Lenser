@@ -272,7 +272,7 @@ def pyhalo_cone_arcsec(s: SimSettings) -> float:
 
 COMPONENTS: dict[str, int] = {"source": 0, "exposure": 1, "macro": 2, "substructure": 3, "knots": 4, "noise": 5,
                               "line_of_sight": 6, "augment": 7, "control_noise": 8, "multipole": 9,
-                              "world": 10}   # only ever appended
+                              "world": 10, "lens_r0": 11}   # only ever appended
 
 
 def component_rng(seed: np.random.SeedSequence, component: str) -> np.random.Generator:

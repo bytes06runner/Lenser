@@ -67,3 +67,22 @@ def test_train_and_validation_banks_are_disjoint(tmp_path):
     a = bank.load(bank.build(_spec(n_per_class=2), tmp_path / "t", log=lambda *_: None) and tmp_path / "t")
     v = bank.load(bank.build(_spec(n_per_class=2, split_id=1), tmp_path / "v", log=lambda *_: None) and tmp_path / "v")
     assert_disjoint({"train": [array_sha256(x) for x in a["beta"]], "val": [array_sha256(x) for x in v["beta"]]})
+
+
+@sim_needed
+def test_r0_share_gives_plain_recipe_lenses_without_changing_others(tmp_path):
+    from lenser.sim import bank
+    from lenser.sim import deeplense_like as dl
+
+    spec = _spec(n_per_class=40)
+    sim = dl.DeepLenseLikeSimulator(dl.SimSettings.from_dict(spec["settings"]))
+    flags, same = [], []
+    for i in range(40):
+        a = bank.entry(sim, spec["world"], 11, 0, 1, i, False, r0_share=0.3)
+        b = bank.entry(sim, spec["world"], 11, 0, 1, i, False, r0_share=0.0)
+        flags.append(a[2]["r0_lens"])
+        if a[2]["r0_lens"]:
+            assert a[2]["world"] == {} and a[2]["params"]["main_halo_mass"] == sim.s.main_halo_mass
+        else:
+            same.append(np.array_equal(a[0], b[0]))
+    assert 4 <= sum(flags) <= 22 and all(same)
