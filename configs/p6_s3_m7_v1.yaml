@@ -1,0 +1,75 @@
+# Stage-3 M7 training (D-160, D-162). Development configuration: used for the timing run, the teacher, the
+# bank-size pilot and the M7 candidates. Never edit once a committed result uses it; copy to _v2.
+#
+# Ranges of observing conditions cover the v2 ladder's (stage 2's domain randomisation, configs/p6_stage2_v1.yaml:
+# PSF FWHM 0.06-0.8", background rms 0.005-0.16, source amplitude up to ~20x the recipe) and add a continuous
+# instrument pixel scale. Held-out v3 rungs are chosen outside these source and halo ranges in prereg-v3.
+
+bank_config: configs/p6_s3_bank_v2.yaml
+recipe_preset: deeplensesim_model_I
+sources:
+  train_record: results/p6/s3_sources_train_v1.json     # COSMOS buckets 0-6
+  val_record: results/p6/s3_sources_val_v1.json         # bucket 7
+
+prior:
+  source_shares: {real: 0.4, clumpy: 0.3, sersic: 0.3}
+  flux_factor_log_uniform: [0.25, 20.0]       # total source flux / the recipe's
+  sersic_r_log_uniform: [0.08, 0.6]           # arcsec
+  sersic_n_uniform: [0.5, 4.0]
+  sersic_e_max: 0.5
+  clumps_count: [1, 5]                        # 6-10 clumps are kept out of training (a held-out source family)
+  clumps_flux_share: [0.1, 0.6]
+  clumps_r_log_uniform: [0.02, 0.1]
+  clumps_spread: [0.3, 1.5]
+  psf_shares: {gaussian: 0.5, moffat: 0.5}
+  psf_fwhm_log_uniform: [0.06, 0.8]
+  moffat_beta_uniform: [2.0, 5.0]
+  pixel_scale: {keep_probability: 0.3, uniform: [0.03, 0.15]}
+  background_rms_log_uniform: [0.005, 0.16]
+  log10_exp_time_uniform: [3.0, 3.5]          # the recipe's range; noise level is varied by background_rms
+  double_poisson_probability: 0.5
+
+batch:
+  batch_size: 128
+  clean_share: 0.30
+  paired_share: 0.36
+  supersampling: 4
+  cond_jitter: 0.02
+
+train:
+  steps: 21000                 # about 30 passes over 30k lenses x 3 classes at batch 128
+  lr: 0.001
+  weight_decay: 0.001
+  warmup_steps: 500
+  alpha: 0.5
+  dro_eta: 0.01
+  eval_every: 1000
+  amp: true
+
+teacher:
+  steps: 21000
+  lr: 0.001
+  weight_decay: 0.001
+  warmup_steps: 500
+  ece_bound: 0.02              # registered bound on the teacher's ECE on noiseless validation views (D-160)
+
+validation:
+  n_images: 3072               # painted once from the validation bank and bucket-7 galaxies, fixed seed
+  seed: 20261207
+
+pilot:
+  bank_sizes: [5000, 15000, 30000]     # lenses; one seed each (D-160); seen/unseen gap bar 0.01
+  n_gap_images: 3072
+
+model:
+  pretrained: true             # ImageNet ResNet-18 weights, as M0 and M5
+
+timing:
+  steps: 40
+  warmup: 5
+
+plan:                          # GPU runs the projection covers (rule 9); each run = steps x measured s/step
+  teacher: {model: teacher, runs: 1, steps: 21000}
+  pilot: {model: student, runs: 3, steps: 21000}          # 5k, 15k, 30k lenses, seed 0 (30k = M7 seed 0)
+  m7_more_seeds: {model: student, runs: 4, steps: 21000}  # seeds 1-4 at the chosen bank size
+  ablations: {model: student, runs: 3, steps: 21000}      # A, B, C, one seed each
