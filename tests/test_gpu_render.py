@@ -186,3 +186,30 @@ def test_packed_pool_paints_like_the_simulator(tmp_path):
     ref = sim.render_flux(parts.lens_list, parts.lens_kw, parts.src_list, parts.src_kw)
     got = sb[0].numpy() * sim.s.pix_scale ** 2
     assert np.abs(got - ref).max() <= 1e-6 * np.abs(ref).max()
+
+
+@sim_needed
+@pytest.mark.parametrize("inst", [0.05, 0.08, 0.101, 0.13])
+def test_area_binning_keeps_flux_and_bilinear_matches_resample(inst):
+    import torch
+
+    from lenser import gpu_render as G
+    from lenser.sim.resample import resample_to_grid
+
+    rng = np.random.default_rng(3)
+    img = rng.random((2, 150, 150))
+    n = G.instrument_num_pix(150, 0.05, inst)
+    A = torch.tensor(G.area_matrix(150, 0.05, n, inst))
+    binned = G.separable(torch.tensor(img), A).numpy()
+    half = n * inst / 2
+    inside = np.abs(G._centres(150, 0.05)) + 0.025 <= half + 1e-12
+    if inst == 0.05:
+        np.testing.assert_allclose(binned, img, atol=1e-12)
+    for k in range(2):
+        # every base pixel fully inside the instrument field contributes its whole flux
+        assert binned[k].sum() >= img[k][np.ix_(inside, inside)].sum() - 1e-9
+        assert binned[k].sum() <= img[k].sum() + 1e-9
+    R = torch.tensor(G.bilinear_matrix(n, inst, 150, 0.05))
+    back = G.separable(torch.tensor(binned), R).numpy() * (0.05 / inst) ** 2
+    for k in range(2):
+        np.testing.assert_allclose(back[k], resample_to_grid(binned[k], inst, 150, 0.05), rtol=1e-10, atol=1e-12)

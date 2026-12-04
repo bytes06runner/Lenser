@@ -115,3 +115,60 @@ def add_noise(flux: torch.Tensor, exp_time, background_rms, double_poisson: bool
     if double_poisson:
         counts = torch.poisson(counts.clamp_min(0.0), generator=generator)
     return counts
+
+
+# ----------------------------------------------------------------------------- other pixel grids (instruments)
+
+def _centres(n: int, scale: float) -> "np.ndarray":
+    import numpy as np
+
+    return (np.arange(n) - (n - 1) / 2.0) * scale
+
+
+def instrument_num_pix(base_num_pix: int, base_scale: float, inst_scale: float) -> int:
+    """Instrument pixels (same parity as the base grid) whose whole area lies inside the base field of view."""
+    n = int((base_num_pix * base_scale) / inst_scale + 1e-9)
+    if n % 2 != base_num_pix % 2:
+        n -= 1
+    if n < 2:
+        raise ValueError("instrument pixels larger than the field of view")
+    return n
+
+
+def area_matrix(base_num_pix: int, base_scale: float, inst_num_pix: int, inst_scale: float):
+    """1-D overlap weights A (inst x base): A[i, j] = share of base pixel j that falls inside instrument pixel i.
+    Counts on the instrument grid are A @ counts @ A.T (pixel integration of a piecewise-constant image; total
+    flux inside the instrument field is kept exactly). Both grids are centred on the same sky position."""
+    import numpy as np
+
+    b0 = _centres(base_num_pix, base_scale) - base_scale / 2
+    i0 = _centres(inst_num_pix, inst_scale) - inst_scale / 2
+    lo = np.maximum(i0[:, None], b0[None, :])
+    hi = np.minimum(i0[:, None] + inst_scale, b0[None, :] + base_scale)
+    return np.clip(hi - lo, 0.0, None) / base_scale
+
+
+def bilinear_matrix(src_num_pix: int, src_scale: float, dst_num_pix: int, dst_scale: float, tol: float = 1e-6):
+    """1-D linear-interpolation weights R (dst x src) reproducing lenser.sim.resample.resample_to_grid (order 1,
+    fill 0 outside the source pixel centres, same edge snapping). Images resample as R @ img @ R.T, times the
+    pixel-area ratio (dst/src)^2 to keep counts per area."""
+    import numpy as np
+
+    idx = _centres(dst_num_pix, dst_scale) / src_scale + (src_num_pix - 1) / 2.0
+    idx = np.where((idx < 0) & (idx > -tol), 0.0, idx)
+    idx = np.where((idx > src_num_pix - 1) & (idx < src_num_pix - 1 + tol), float(src_num_pix - 1), idx)
+    R = np.zeros((dst_num_pix, src_num_pix))
+    for r, x in enumerate(idx):
+        if x < 0 or x > src_num_pix - 1:
+            continue
+        j = min(int(np.floor(x)), src_num_pix - 2)
+        f = x - j
+        R[r, j] += 1 - f
+        R[r, j + 1] += f
+    return R
+
+
+def separable(img: torch.Tensor, rows: torch.Tensor, cols: torch.Tensor | None = None) -> torch.Tensor:
+    """rows @ img @ cols.T for a batch (B, H, W); cols defaults to rows."""
+    cols = rows if cols is None else cols
+    return rows.to(img.dtype) @ img @ cols.to(img.dtype).T
