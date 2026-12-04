@@ -133,3 +133,14 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Condition-aware temperature** (P6 fix 5): a temperature that depends on the observing conditions known for each image: log T = a + b ln(PSF/0.087) + c ln(noise/0.01). It is fitted on practice images at known blur and noise levels. It can only respond to shifts in those conditions.
 - **Leave-one-condition-out check** (P6 fix 5): fit the rule on all conditions but one, then test it on the one left out, to see whether it carries over to a condition it was not fitted on.
 - **Same-seed baseline** (P6, D-124): a repaired ensemble is compared with the original ensemble built from the same random starts and the same number of members, so that "more models" is not mistaken for "a better repair".
+
+## P6 terms (stage 2)
+
+- **Worst-class Brier** (P6 stage 2): the Brier score computed separately on each true class's images; the largest of the three is reported. A method cannot look good by fixing two classes while the third stays broken. *A school judged by its weakest subject, not its average.*
+- **Fix bar** (P6 stage 2): a shifted exam counts as "fixed" only if the improvement is significant (Holm), consistent across at least 4 of 5 seeds, at least the pre-set minimum size, and the worst-class Brier ends clearly below 0.60 (a uniform guess scores 2/3).
+- **Last-layer Laplace** (M2): treat the final layer's weights as a bell curve around their trained values, not as fixed numbers; predictions become less certain where the features are far from the training data.
+- **Relative Mahalanobis abstention** (M1): refuse an image whose features are less familiar than a chosen share of clean validation images, where familiarity is the distance to the nearest class cloud minus the distance to one broad cloud of all images.
+- **Domain randomisation** (M5): train on images whose observing conditions (blur, noise, brightness) are drawn at random for each image, hoping the network learns to ignore them. *Practising driving in many weathers so no single weather surprises you.*
+- **Covered vs unseen shift** (P6 stage 2 and 3): a shift whose generator was used in training is "covered"; doing well there is not evidence of generalisation. Only "unseen" (held-out) shifts test generalisation.
+- **Non-inferiority on R0** (P6): a new method may not make clean images worse: the one-sided upper 95% bound of its accuracy drop, and of its worst-class Brier increase, must both stay below 0.01.
+- **Separability check, K2** (P6): train a network directly on realistic dark-matter images to see whether the images contain the information at all. If even that network cannot tell the classes apart, no repair could.

@@ -80,9 +80,38 @@ from looking good by softening one class's mistakes while the other two stay bro
   families it never saw in training.
 - Either way, the method must not make clean images (R0) worse beyond a small, pre-set margin.
 
-## 5. Stage-2 results (to be written after the confirm run and the P6 audit)
+## 5. Stage-2 results in plain words (all audited; numbers live in the results files and generated pages)
 
-Placeholder. Filled in from `results/p6/stage2_confirm_*.json`, `stage2_stats_*.json` and `stage2_checks_v1.json`.
+Every sentence below restates a PASS claim from `docs/claims.md` (claim ID in brackets). No number is typed here: the
+figures are in `results/p6/stage2_stats_confirm_v1.json`, `results/p6/stage2_checks_v1.json` and the generated
+diagnosis page `docs/generated/P6_diagnosis.md`.
+
+- **The registered answer is "no" (C023).** None of the after-the-fact repairs (abstention M1, Laplace M2,
+  calibrate-then-pool M4) fixed enough exam families, and neither did retraining on randomised images (M5, M6).
+  M5 also lost accuracy on clean images (R0), which the plan forbids. Analogy: a student drilled on blurry, noisy
+  photos got better at blurry photos, worse at clean ones, and no better at kinds of photo never shown in class.
+- **M1's two "fixes" are a loophole, not a success (C023, post hoc).** On the realistic dark-matter exams, M1
+  refused almost every true cdm image, so the images it did answer were easy. It did not learn to spot realistic dark
+  matter.
+- **The stage-1 finding replicated on brand-new images (C024).** The uncorrected models do no better than a uniform
+  guess, by Brier score, on almost every shifted exam. A finding that survives a fresh sealed test is much stronger
+  than one seen once.
+- **The information is there (C025, C026).** A network trained on one family's hardest shift (K1) does far better on
+  it than the frozen model, and a network trained on realistic dark matter (K2) tells it apart from no dark matter.
+  So the failure is about what the models were trained on, not about a limit of the images. Caveat for K2: its lens
+  is fixed, so it may lean on knowing the lens exactly.
+- **The pixel grid matters (C027).** Simply resampling clean images onto the Euclid pixel grid makes every model
+  worse; restoring the clean images' contrast does not undo this. So the earlier "it's the contrast" idea is not
+  supported.
+- **M5 helps where it trained, and only there (C028, C029, post hoc).** On the shift families in its training it
+  is labelled fixes or helps and almost never makes confident errors; on families it never saw it only helps. H-M5c
+  (that M5 beats the earlier augmentation fix-3) is not supported. On the Euclid exam M5 looks worse than fix-3 when
+  the five seeds are pooled, but the seeds disagree, so this is read with care.
+
+**What this means for the next step.** The fair conclusion is narrow: these repairs, trained this way, do not make the
+classifiers trustworthy under realistic shifts. The diagnosis (D-155, corrected by D-157) points at gaps in the
+training data (real and lumpy galaxies, realistic dark-matter populations, line-of-sight halos, instrument grids)
+and at too few clean training images. Those are hypotheses. Stage 3 (D-158) tests them on a new sealed exam.
 
 **How the README shows results (D-152).** `scripts/make_readme.py` reads the committed results files and the
 claims register and rewrites one marked section of `README.md`, plus two figures. Think of it like the paper's
