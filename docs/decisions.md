@@ -1391,3 +1391,48 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
 - **Measured on this Mac (one core, not a results file):** one bank entry costs about 0.8 s (no substructure or vortex, with line-of-sight haloes) and about 2.3-6.7 s (pyHalo CDM, with line-of-sight haloes); painting costs well under a millisecond. The projection for the real bank is recomputed by a committed timing script before any large build.
 - **Galaxy pools (COSMOS 23.5 sample, existing hash buckets):** 0-6 for stage-3 training sources (11,800 usable galaxies after the standing selection), 7 for training-side validation (1,589). Buckets 8 and 9 were the v2 and v1 test pools. Test galaxies for the v3 ladder must be new to every earlier set; how (a different catalogue or a held-out family) is fixed in `prereg-v3`.
 - **In plain words (drafted 2026-12-05, not Srijeet's own words):** the slow part of making a realistic lens image is working out how the dark matter bends light. We now do that once per lens and save it as a "lens map". The GPU then paints any galaxy through that map in a fraction of a millisecond, with any blur and noise. One expensive map becomes thousands of different training pictures, and we checked that the painted pictures equal the slow simulator's.
+
+### D-160 | 2026-12-05 | P6 | Stage-3 method after research round 2: what M7 is, and what was rejected
+- **Inputs:** `docs/research/P6_stage3_research_r2_formulations.md` (statistical formulations) and `docs/research/P6_stage3_research_r2_physics.md` (physics inputs, simulation scale), written by two independent research sub-agents and read in full before deciding. Neither may be cited (rule 5); their scratch measurements guide design only.
+- **The organising argument (formulations note §0, a derivation, not a result):** changing the training prior of a nuisance moves the ideal classifier's log-odds by a term that depends on the image only through the nuisance. Three cases follow.
+  - (A) A nuisance read the same way under every class (PSF width): the prior does not matter, and a failure there is a learning shortfall.
+  - (B) A nuisance confusable with the class (source clumps versus subhaloes): no post-hoc calibration can repair it, which is why stage-2's temperature, Laplace and pooling could not.
+  - (C) A test outside the training range: no guarantee exists.
+  Consequences: give the network the observed conditions; cover the confusable nuisances in training; spend effort on how the training set is allocated, not on more post-hoc calibration. The registered bar of 0.60 is below a uniform guess (2/3), so honest hedging can only "help", never "fix".
+- **Rendering correction (physics note §2.3, scratch measurement to be re-measured by a committed test):** the recipe samples each pixel at its centre (supersampling 1). For compact sources this misses 12-24% of the substructure signal, up to several noise sigmas in single pixels: an unphysical cue that changes with source compactness.
+  - Decision: stage-3 randomised training images and every v3 rung except R0 are painted at supersampling 4, from deflections interpolated bicubically from the stored native-grid ray maps. Instruments are painted at their own sub-pixel positions.
+  - R0 (and the clean share of training) stays the exact recipe at supersampling 1, because the R0 non-inferiority rule compares with M0 on R0 as registered.
+  - Pass rule for the painter: against lenstronomy at supersampling 4, maximum error below 0.05 noise sigma on a committed test set.
+- **M7, as decided (replaces the change list of D-158 where they differ):**
+  1. **Data: counterfactual triplets, streamed.**
+     - Each bank lens (macro, multipoles, line of sight, world settings drawn per lens) is ray-shot three times: smooth, with pyHalo or point-mass subhaloes, and with a vortex. This is cheaper than independent lenses, because the slow line-of-sight halos are drawn once.
+     - Every time a lens is used it gets a fresh source (real COSMOS from buckets 0-6, clumpy, or Sersic, independent of class), fresh observing conditions, a D4 rotation or flip, and a sub-pixel shift.
+     - About half of each batch is triplets painted with the same source and noise, so the classes differ only in substructure; the rest are unpaired.
+     - The bank size is fixed by a one-seed pilot at 5k, 15k and 30k lenses per class (development data). A registered diagnostic checks memorisation: the accuracy gap between seen and unseen bank lenses must be at most 0.01.
+  2. **Conditions known to the network:** background-subtracted input divided by the known noise level, with a fixed arcsinh stretch, and FiLM conditioning on PSF width and family, pixel scale, noise level and exposure. Instruments form a continuous family (pixel scale and PSF drawn from ranges, Gaussian and Moffat). A support gate flags images whose conditions fall outside the training range.
+  3. **Clean-image protection:** 30% of each batch is the exact R0 recipe on plain-recipe lenses (bank `r0_share`).
+  4. **Loss:** cross-entropy plus Brier (Brier is the registered score), with group-DRO weights over class x source family x condition tier. The weights are clipped so that a group with no information cannot take over.
+  5. **Privileged-teacher distillation for observing conditions** (replaces D-158's symmetric consistency loss). A teacher network sees the noiseless, unblurred render of the same image. The student learns the teacher's probabilities on the degraded render (one-way, no gradient to the teacher). By the tower property this target equals the honest posterior on the degraded image; a symmetric loss would instead force equal confidence on clean and degraded images.
+     - The teacher's calibration on noiseless validation renders must pass a bound fixed in `prereg-v3` before it is used.
+     - Distillation is never applied across source or halo changes.
+  6. **Honesty at test time:** D4 test-time averaging with a view-disagreement score; a DDU-style feature density; an error predictor fitted on reserved training-side "pseudo-shifted" worlds; and a temperature plus two per-class biases that minimise worst-class Brier on training-side data (the exact minimax fix for that score). Nothing is fitted on a v3 rung.
+- **Ablations (unchanged in spirit):**
+  - A: no change 2.
+  - B: no clean share, no distillation, no triplet pairing.
+  - C: Sersic-only sources.
+  The group-DRO weighting is declared "not separately tested" unless budget allows.
+- **Rejected, with the reason recorded:**
+  - Full simulation-based inference instead of classification: the same estimator for a discrete target, and as fragile under shift.
+  - Learning to pivot, DisCo, DANN on conditions, V-REx and IRM: forcing equal behaviour across information levels caps clean accuracy, and IRM has no reliable gain.
+  - A logit-variance penalty across sources or instruments: proposed by the physics note, but it is the same pivot problem, because information really does depend on the source. Pairing without a penalty keeps its benefit.
+  - Weighted conformal for held-out families: the density ratio is infinite off-support.
+  - Equivariant or larger backbones, self-supervised or foundation-model pretraining, mixup and curriculum: no evidence of robustness gains for this problem.
+  - Classifying reconstructed sources; power spectra of raw images; porting halo rendering to another library.
+  - Composing line-of-sight deflections additively: about 24% error on the line-of-sight signal.
+- **Moved to `docs/later.md`:**
+  - the physics residual channel (strong argument, large build; an oracle-residual ceiling run may be done on development data only if budget allows);
+  - a Sigma_sub regression head;
+  - a prior-diverse ensemble;
+  - vortex-mass matching.
+- **Bank prior:** `configs/p6_s3_bank_v1.yaml` (lens side). It is superseded before any bank is built by a triplet version (v2), because the independent-entry build was stopped after 35 shards and deleted (nothing was used).
+- **In plain words (drafted 2026-12-05, not Srijeet's own words):** two research reports agree on the main idea. Show the network many kinds of realistic galaxies, dark matter and telescopes. Tell it the blur and noise. Let it learn from images that differ only in the dark matter. Make it say "unsure" honestly instead of guessing. We also found that the old simulator drew small, sharp galaxies slightly wrong, so the new images are drawn four times finer inside each pixel. Ideas that sounded clever but have a known flaw were rejected, and the reasons are written down.

@@ -21,3 +21,9 @@ they do not creep into the code. Revisit after P7.
 - **JWST COWLS lenses** (D-068): high-resolution NIRCam lenses; image terms unknown; exploratory at most.
 
 - **Stage-2 items dropped before `prereg-v2`** (D-148; second review `docs/audits/P6_prereg_v2_review.md`): they had no code and would otherwise have been open forks. M3, the guarded condition temperature (descriptive only, no unseen-shift evidence by construction). The plain class-Mahalanobis comparator for M1. Selective risk at matched coverage, entropy and mutual-information comparators. Split-conformal APS sets at 90% under shift. The lensing-blind floor on v2 (it needs an information run). A non-saturating M1 ensemble score (for example the mean of member z-scores), which would rank images within a rung that lies wholly outside the reference. Each would be exploratory if done after the stage-2 results.
+
+## From stage-3 research round 2 (D-160, 2026-12-05)
+- Physics residual channel: classify the residual after a per-image smooth-lens and source fit. Its distribution without substructure does not depend on the source. A large build (macro regressor, pixelated source inversion); an oracle-residual ceiling run on development data is allowed only if budget remains.
+- A coverage-checked Sigma_sub regression head next to the 3-class output.
+- A prior-diverse ensemble (members trained on different source and dark-matter sub-priors) as an uncertainty signal for unverifiable assumptions.
+- Vortex-mass matching (rescale the macro lens so that the enclosed mass matches between classes); it changes the DeepLenseSim class definition.

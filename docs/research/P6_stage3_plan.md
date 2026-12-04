@@ -116,3 +116,14 @@ stage-3 quantity is ever fitted on a v3 rung.
   exists, using only design data.
 - **Change 4 is new for lensing**; it may not help. Ablation A measures that.
 - **A success on covered rungs only** is not a "generalises" verdict, by construction.
+
+## Amendment after research round 2 (D-160, 2026-12-05)
+
+Approved by Srijeet on 2026-12-05. D-160 replaces §1's change list where they differ:
+- counterfactual triplet bank, streamed painting at supersampling 4 (R0 kept at the recipe's supersampling 1);
+- a continuous instrument family with a support gate;
+- CE + Brier loss with group-DRO weights;
+- one-way privileged-teacher distillation in place of the symmetric consistency loss;
+- D4 view disagreement, an error predictor and a minimax class bias for honesty.
+
+The data engine is D-159. The v3 ladder renders every rung except R0 at supersampling 4. Rejected and parked ideas are listed in D-160 and `docs/later.md`.
