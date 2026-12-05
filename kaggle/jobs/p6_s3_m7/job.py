@@ -68,7 +68,9 @@ def build_data(roots: list[Path], data: Path, train_from_val: bool = False) -> d
                 continue
             kind = "fg" if spec.get("kind") == "foreground" else "bank"
             parts = [PARTS[int(spec["split_id"])]]
-            if train_from_val and parts == ["val"]:
+            if train_from_val:
+                if parts == ["train"]:
+                    continue                    # timing only: the validation bank stands in for the training bank
                 parts.append("train")
             for part in parts:
                 link = data / kind / part / f"{n:03d}"

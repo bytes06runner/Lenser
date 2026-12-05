@@ -94,7 +94,8 @@ def test_m7_job_finds_banks_sources_teacher_and_checkpoint_by_content(tmp_path):
     assert {k: len(v) for k, v in s.items()} == {"bank/train": 1, "bank/val": 1, "fg/val": 1}
     assert (data / "fg" / "val").exists() and (data / "sources" / "val_v1.npz").exists()
     s2 = job.build_data(roots, tmp_path / "data2", train_from_val=True)
-    assert {k: len(v) for k, v in s2.items()} == {"bank/train": 2, "bank/val": 1, "fg/val": 1, "fg/train": 1}
+    assert {k: len(v) for k, v in s2.items()} == {"bank/train": 1, "bank/val": 1, "fg/val": 1, "fg/train": 1}
+    assert all("val" in f for f in s2["bank/train"] + s2["fg/train"])     # real training folders are left out
     assert job.run_name("student", 15000, 2, "") == "student_n15000_s2"
     assert job.run_name("teacher", None, 0, "") == "teacher_s0"
     assert job.find_one(roots, "s3train/teacher_s0/teacher.pt") is None
