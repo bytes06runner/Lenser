@@ -241,3 +241,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-12-05 11:20 IST | Account A | P6 stage 3 (M7 build)
 - Stage-3 painter (exact parts, D-161; foreground map, amendment 2), training pipeline and GPU job (D-162) committed and tested; independent code review fixes applied. Foreground banks built on the Mac; triplet train bank on 4 Kaggle CPU sessions; GPU timing run queued. Next: timing projection for Srijeet's approval, then teacher and pilot.
+
+## 2026-12-05 20:48 IST | Account A | P6 stage 3 (M7 build)
+- Train bank complete. Two painter fixes found on the first GPU sessions: float64 SIE for needle lenses and bank folders behind symlinks. Teacher seed 0 complete (no skipped steps, ECE bound passed); results committed. Timing run dropped (the teacher measured the speed). Pilot 5k pushed; 15k and 30k push as GPU slots free.
