@@ -87,7 +87,12 @@ def load_bank(data: Path, part: str, work: Path, limit: int | None = None):
     return T.Bank.from_folder(tb, fg_folder=fb, limit=limit)
 
 
-def load_pool(npz: Path, record: Path, device) -> dict:
+def load_pool(npz: Path, record: Path, device, half: bool | None = None) -> dict:
+    """The packed galaxies on `device`, checked against their record. With half (default: on CUDA) the stamps are
+    kept in float16 to halve GPU memory (the training pack is several GB in float32): each stamp is first divided by
+    its own peak |value| so float16 keeps ~3 significant digits of every galaxy relative to its peak, and its
+    flux_per_amp is divided by the same factor. The painter's amplitude is flux / flux_per_amp and the image is
+    amplitude x stamp, so the factor cancels and the painted image is unchanged up to float16 rounding."""
     import torch
 
     from lenser.hashing import file_sha256
@@ -97,10 +102,20 @@ def load_pool(npz: Path, record: Path, device) -> dict:
         raise ValueError(f"{npz} does not match its record {record}")
     with np.load(npz) as z:
         pool = {k: z[k] for k in z.files}
-    return {"stamps": torch.as_tensor(pool["stamps"], device=device),
+    if half is None:
+        half = torch.device(device).type == "cuda"
+    stamps, fpa = pool["stamps"], np.asarray(pool["flux_per_amp"], dtype=np.float64)
+    if half:
+        peak = np.abs(stamps).reshape(len(stamps), -1).max(axis=1).astype(np.float64)
+        peak[peak == 0] = 1.0
+        out = np.empty(stamps.shape, dtype=np.float16)
+        for j in range(len(stamps)):
+            out[j] = stamps[j] / peak[j]
+        stamps, fpa = out, fpa / peak
+    return {"stamps": torch.as_tensor(stamps, device=device),
             "shape": torch.as_tensor(pool["shape"], device=device),
             "scale": torch.as_tensor(pool["scale"], device=device, dtype=torch.float64),
-            "flux_per_amp": torch.as_tensor(pool["flux_per_amp"], device=device, dtype=torch.float64),
+            "flux_per_amp": torch.as_tensor(fpa, device=device, dtype=torch.float64),
             "ident": pool["ident"]}
 
 
@@ -179,6 +194,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-seconds", type=float, default=None)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--allow-dirty", action="store_true", help="throwaway debug runs only")
+    ap.add_argument("--work", default=None, help="scratch folder for the merged bank links (default OUT/work); "
+                    "a Kaggle job puts it outside the saved output so the links are not copied")
     args = ap.parse_args(argv)
     t_start = time.time()
 
@@ -200,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"{res_path} exists: results are never overwritten")
     device = pick_device(args.device)
     torch.manual_seed(args.seed)
-    work = out / "work"
+    work = Path(args.work) if args.work else out / "work"
 
     # --- data
     train_bank = load_bank(data, "train", work, limit=args.n_lenses)

@@ -84,3 +84,58 @@ def test_teacher_student_and_timing_stages_run_and_resume(tmp_path):
     assert r.returncode == 0, r.stderr[-3000:]
     xres = json.loads((tmp_path / "x" / "results.json").read_text())["results"]
     assert xres["timing"]["student"]["steps_timed"] == 2 and xres["plan_total_hours"] > 0
+
+
+@needed
+def test_half_precision_pool_paints_the_same_images(tmp_path):
+    """load_pool(half=True) stores peak-normalised float16 stamps and rescales flux_per_amp by the same factor, so
+    the painted counts equal those from the float32 pool up to float16 rounding (stamps with COSMOS-like small
+    values would otherwise fall into float16's subnormal range)."""
+    import torch
+
+    from lenser import s3_stream as S
+    from lenser.hashing import file_sha256
+    from lenser.sim import deeplense_like as dl
+
+    spec = importlib.util.spec_from_file_location("s3_train_script", ROOT / "scripts" / "s3_train.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rng = np.random.default_rng(3)
+    n, P = 6, 31
+    yy, xx = np.mgrid[:P, :P]
+    stamps = np.stack([1e-4 * rng.uniform(0.5, 5) * np.exp(-((xx - 15 - rng.normal()) ** 2 + (yy - 15) ** 2)
+                                                         / (2 * rng.uniform(2, 6) ** 2)) for _ in range(n)])
+    stamps = (stamps + 1e-6 * rng.normal(size=stamps.shape)).astype(np.float32)
+    scale = np.full(n, 0.03)
+    npz, rec = tmp_path / "p.npz", tmp_path / "p.json"
+    np.savez_compressed(npz, stamps=stamps, shape=np.full((n, 2), P), scale=scale,
+                        flux_per_amp=stamps.astype(np.float64).sum((1, 2)) * scale ** 2, ident=np.arange(n))
+    rec.write_text(json.dumps({"results": {"npz_sha256": file_sha256(npz)}}))
+    full = mod.load_pool(npz, rec, "cpu", half=False)
+    half = mod.load_pool(npz, rec, "cpu", half=True)
+    assert half["stamps"].dtype == torch.float16 and full["stamps"].dtype == torch.float32
+    assert float(half["stamps"].abs().amax()) == pytest.approx(1.0)
+
+    recipe = S.Recipe.from_settings(dl.SimSettings())
+    N = 40
+    c = (np.arange(N) - (N - 1) / 2) * recipe.pix_scale
+    gx, gy = np.meshgrid(c, c)
+    B = 8
+    beta = torch.tensor(np.broadcast_to(np.stack([gx, gy]), (B, 2, N, N)).copy())
+    d = S.draw_paint(np.random.default_rng(4), np.zeros(B, bool), PRIOR_HALF, recipe, n)
+    d["family"][:] = 0
+    a = S.paint(beta, d, full, recipe, N, noise=False).numpy()
+    b = S.paint(beta, d, half, recipe, N, noise=False).numpy()
+    assert np.abs(a).max() > 0
+    for i in range(B):
+        assert np.abs(a[i] - b[i]).max() <= 2e-3 * np.abs(a[i]).max()
+
+
+PRIOR_HALF = {"source_shares": {"real": 1.0, "clumpy": 0.0, "sersic": 0.0}, "flux_factor_log_uniform": [1.0, 5.0],
+              "sersic_r_log_uniform": [0.1, 0.3], "sersic_n_uniform": [1.0, 2.0], "sersic_e_max": 0.3,
+              "clumps_count": [1, 2], "clumps_flux_share": [0.1, 0.2], "clumps_r_log_uniform": [0.02, 0.05],
+              "clumps_spread": [0.3, 0.6], "psf_shares": {"gaussian": 0.5, "moffat": 0.5},
+              "psf_fwhm_log_uniform": [0.08, 0.3], "moffat_beta_uniform": [2.0, 5.0],
+              "pixel_scale": {"keep_probability": 0.5, "uniform": [0.05, 0.12]},
+              "background_rms_log_uniform": [0.005, 0.05], "log10_exp_time_uniform": [3.0, 3.5],
+              "double_poisson_probability": 0.5}

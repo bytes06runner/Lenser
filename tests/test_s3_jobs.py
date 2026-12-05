@@ -53,3 +53,64 @@ def test_foreground_launchers_cover_every_shard_once():
     for j in FG:
         meta = __import__("json").loads((ROOT / "kaggle/jobs" / j / "kernel-metadata.json").read_text())
         assert meta["id"] == "srijeetbanerjee/lenser-" + j.replace("_", "-") and meta["enable_gpu"] is False
+
+
+def _job():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("m7_job", ROOT / "kaggle/jobs/p6_s3_m7/job.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _bank_dir(d: Path, split_id: int, kind: str | None = None):
+    d.mkdir(parents=True)
+    spec = {"split_id": split_id, "shard_size": 50, "n_lenses": 100}
+    if kind:
+        spec["kind"] = kind
+    (d / "SPEC.json").write_text(json.dumps(spec))
+
+
+def test_m7_job_finds_banks_sources_teacher_and_checkpoint_by_content(tmp_path):
+    import tarfile
+
+    job = _job()
+    inp = tmp_path / "input"
+    _bank_dir(inp / "lenser-p6-s3-bank-v2-t0" / "s3bank" / "train_v2", 0)
+    _bank_dir(inp / "lenser-p6-s3-bank-v2-val" / "s3bank" / "val_v2", 1)
+    staged = tmp_path / "staged" / "val_v2_fg"
+    _bank_dir(staged, 1, "foreground")
+    (inp / "lenser-s3-inputs").mkdir()
+    with tarfile.open(inp / "lenser-s3-inputs" / "val_v2_fg.tar", "w") as t:
+        t.add(staged, arcname="val_v2_fg")
+    for n in ("train_v1.npz", "val_v1.npz"):
+        (inp / "lenser-s3-inputs" / n).write_bytes(b"x")
+    (inp / "lenser-src").mkdir()
+    (inp / "lenser-src" / "lenser.bundle").write_bytes(b"x")
+    roots = [inp] + job.unpack_archives([inp], tmp_path / "scratch")
+    data = tmp_path / "data"
+    s = job.build_data(roots, data)
+    assert {k: len(v) for k, v in s.items()} == {"bank/train": 1, "bank/val": 1, "fg/val": 1}
+    assert (data / "fg" / "val").exists() and (data / "sources" / "val_v1.npz").exists()
+    s2 = job.build_data(roots, tmp_path / "data2", train_from_val=True)
+    assert {k: len(v) for k, v in s2.items()} == {"bank/train": 2, "bank/val": 1, "fg/val": 1, "fg/train": 1}
+    assert job.run_name("student", 15000, 2, "") == "student_n15000_s2"
+    assert job.run_name("teacher", None, 0, "") == "teacher_s0"
+    assert job.find_one(roots, "s3train/teacher_s0/teacher.pt") is None
+    t = inp / "prev" / "s3train" / "teacher_s0"
+    t.mkdir(parents=True)
+    (t / "teacher.pt").write_bytes(b"x")
+    assert job.find_one(roots, "s3train/teacher_s0/teacher.pt") == (t / "teacher.pt").resolve()
+
+
+def test_m7_launchers_use_the_bank_pins_and_a_gpu():
+    ref = _consts(ROOT / "kaggle/jobs/p6_s3_bank_v2_t0/launch.py")
+    for j in sorted(p.name for p in (ROOT / "kaggle/jobs").glob("p6_s3_m7_*")):
+        c = _consts(ROOT / "kaggle/jobs" / j / "launch.py")
+        assert c["JOB"] == "kaggle/jobs/p6_s3_m7/job.py"
+        assert c["PIP_PINS"] == ref["PIP_PINS"] and c["EXTRAS"] == ref["EXTRAS"]
+        assert c["EXPECTED_PREREG"] == ref["EXPECTED_PREREG"]
+        meta = json.loads((ROOT / "kaggle/jobs" / j / "kernel-metadata.json").read_text())
+        assert meta["id"] == "srijeetbanerjee/lenser-" + j.replace("_", "-") and meta["enable_gpu"] is True
+        assert meta["enable_internet"] is True      # ImageNet weights for the pretrained ResNet-18

@@ -1,0 +1,20 @@
+{
+  "id": "srijeetbanerjee/lenser-p6-s3-m7-time",
+  "title": "lenser-p6-s3-m7-time",
+  "code_file": "launch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "srijeetbanerjee/lenser-src",
+    "srijeetbanerjee/lenser-s3-inputs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-val"
+  ],
+  "model_sources": []
+}
