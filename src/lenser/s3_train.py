@@ -436,8 +436,14 @@ def train_step(model, opt, scaler_amp, batch: dict, dro: GroupDRO | None, spec: 
     acc = (logits.argmax(-1) == batch["y"]).float().mean()
     if not torch.isfinite(loss):
         # a non-finite loss (e.g. one degenerate image) is skipped, not applied; train loops count these and stop
-        # if they repeat (scripts/s3_train.py MAX_BAD_STEPS)
-        return {"loss": float("nan"), "accuracy": float(acc), "skipped": True}
+        # if they repeat (scripts/s3_train.py MAX_BAD_STEPS). Where it came from is reported for diagnosis.
+        flat = lambda t: torch.isfinite(t.reshape(len(t), -1)).all(1).cpu().numpy()  # noqa: E731
+        diag = {"bad_input": np.flatnonzero(~flat(batch["x"])).tolist(),
+                "bad_logits": np.flatnonzero(~flat(logits.detach().float())).tolist(),
+                "bad_loss": np.flatnonzero(~torch.isfinite(per.detach()).cpu().numpy()).tolist()}
+        if batch.get("xt") is not None:
+            diag["bad_teacher_input"] = np.flatnonzero(~flat(batch["xt"])).tolist()
+        return {"loss": float("nan"), "accuracy": float(acc), "skipped": True, "diag": diag}
     scaler_amp.scale(loss).backward()
     scaler_amp.step(opt)
     scaler_amp.update()

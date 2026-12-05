@@ -184,6 +184,10 @@ def fixed_set(bank, pool, prior, recipe, spec, scaler, tier_cut, device, n_image
                       "tier": torch.as_tensor(b["tier"], device=device),
                       "family": torch.as_tensor(b["family"], device=device)})
     out = {k: torch.cat([p[k] for p in parts])[:n_images] for k in parts[0]}
+    bad = ~torch.isfinite(out["x"].reshape(len(out["x"]), -1)).all(1)
+    if bool(bad.any()):        # found at start-up, not after hours of training
+        raise ValueError(f"fixed set: {int(bad.sum())} of {len(bad)} images are not finite "
+                         f"(rows {torch.nonzero(bad).flatten().tolist()[:20]})")
     return out
 
 
@@ -391,7 +395,16 @@ def main(argv: list[str] | None = None) -> int:
         r = T.train_step(model, opt, amp, b, dro, ts, teacher=teacher)
         if r["skipped"]:
             state["skipped_steps"] = state.get("skipped_steps", 0) + 1
-            print(f"step {step + 1}: non-finite loss, step skipped ({state['skipped_steps']} so far)", flush=True)
+            dg = r["diag"]
+            imgs = sorted(set(dg["bad_input"]) | set(dg["bad_logits"]) | set(dg["bad_loss"]))
+            info = {"step": step + 1, **dg,
+                    "images": [{"lens_row": int(b["lens"][i]), "bank_index": int(train_bank.index[b["lens"][i]]),
+                                "label": int(b["y"][i]), "family": int(b["family"][i]),
+                                "pixel_scale": float(b["d"]["pixel_scale"][i]), "clean": bool(b["clean"][i])}
+                               for i in imgs[:8]]}
+            state.setdefault("bad_steps", []).append(info)
+            print(f"step {step + 1}: non-finite loss, step skipped ({state['skipped_steps']} so far): "
+                  f"{json.dumps(info)}", flush=True)
             if state["skipped_steps"] > MAX_BAD_STEPS:
                 raise FloatingPointError(f"more than {MAX_BAD_STEPS} non-finite training losses")
         run_loss.append(r["loss"])
@@ -423,7 +436,8 @@ def main(argv: list[str] | None = None) -> int:
     final, logits = evaluate(model, val, ts.amp)
     results = {"steps": ts.steps, "best_step": state["best"]["step"], "val_final": final,
                "history": state["history"], "train_spec": ts.to_dict(), "model_sha256": sha_state(model),
-               "skipped_steps": int(state.get("skipped_steps", 0)), "fingerprint": fingerprint}
+               "skipped_steps": int(state.get("skipped_steps", 0)), "bad_steps": state.get("bad_steps", [])[:200],
+               "fingerprint": fingerprint}
     if is_teacher:
         # temperature fitted on the even-numbered validation views, calibration measured on the odd-numbered ones,
         # so the registered ECE bound is checked on views the temperature did not see

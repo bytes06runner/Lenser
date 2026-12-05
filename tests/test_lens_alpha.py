@@ -100,3 +100,24 @@ def test_point_mass_window_correction_gives_exact_deflection_inside_window():
             assert torch.abs(hx[b][near] - ex[b][near]).max() < 2e-3 * te
         err = torch.hypot(hx[b] - ex[b], hy[b] - ey[b])
         assert err.max() < 1e-3, err.max()          # everywhere: below 1e-3 arcsec (0.02 base pixel)
+
+
+def test_needle_lens_is_finite_in_float32_and_matches_lenstronomy():
+    """|e| >= 1 (lenstronomy caps it at 0.9999, axis ratio 5e-5): float32 inputs must give finite deflections equal
+    to lenstronomy's float64 ones (the bank's priors produce a few such lenses; D-162)."""
+    pytest.importorskip("lenstronomy")
+    import torch
+    from lenstronomy.LensModel.lens_model import LensModel
+
+    from lenser import lens_alpha as L
+
+    x = np.linspace(-3, 3, 121)
+    X, Y = np.meshgrid(x, x)
+    for e1, e2 in ((1.05, 0.4), (0.0, -1.2), (0.7, 0.69)):
+        ax, ay = L.alpha_sie(torch.tensor(X[None], dtype=torch.float32), torch.tensor(Y[None], dtype=torch.float32),
+                             torch.tensor([1.1]), torch.tensor([e1]), torch.tensor([e2]))
+        assert ax.dtype == torch.float32 and torch.isfinite(ax).all() and torch.isfinite(ay).all()
+        rx, ry = LensModel(["SIE"]).alpha(X.astype(np.float32).astype(float), Y.astype(np.float32).astype(float),
+                                          [{"theta_E": 1.1, "e1": e1, "e2": e2, "center_x": 0.0, "center_y": 0.0}])
+        np.testing.assert_allclose(ax[0].numpy(), rx, rtol=1e-5, atol=1e-5)
+        np.testing.assert_allclose(ay[0].numpy(), ry, rtol=1e-5, atol=1e-5)

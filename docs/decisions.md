@@ -1473,5 +1473,12 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   - Group DRO now multiplies every group seen so far by exp(eta x its moving-average loss), so a group missing from one batch keeps its weight instead of losing it.
   - Noise is drawn from a child generator seeded by one draw of the batch generator (`s3_stream._child`). Poisson sampling may use a rate-dependent number of random numbers, so without this the three classes of a triplet, whose rates differ, would get different noise in later pixel-scale groups.
   - `bank.load(stack_deltas=True)` fills the two subhalo maps into one preallocated array, so a full bank is not copied a second time when loading.
+  - **First GPU teacher session (found on Kaggle):**
+    - Some steps had non-finite losses. Cause: the bank's world prior (`lens_e_sigma` up to 0.3 in `configs/p6_s3_bank_v2.yaml`) rarely draws a main-lens ellipticity |e| of 1 or more, which lenstronomy caps at 0.9999 (axis ratio 5e-5).
+    - lenstronomy built the bank in float64, where this is finite. The GPU painter worked in float32, which rounds sqrt(1 - q^2) to exactly 1, so atanh(1) is infinite.
+    - Fix: `lens_alpha.alpha_sie` computes in float64 and returns the input dtype (test `test_needle_lens_is_finite_in_float32_and_matches_lenstronomy`, which fails without the fix).
+    - Two more guards: a non-finite step now reports which images and lenses caused it, and the fixed validation set refuses non-finite images at start-up.
+    - The needle lenses are kept in training (faithful to the simulator). Whether the v3 world prior should cap the ellipticity is decided in `prereg-v3`.
+    - The same session showed that Path.rglob does not follow symlinked folders on Python 3.13, the Kaggle image's version. Bank folders are now found with os.walk(followlinks=True).
   - Known limitation, kept: the memorisation gap's "unseen" lenses are validation lenses, which also choose the checkpoint, so the gap may be slightly underestimated. It is a sizing diagnostic, not a registered result.
 - **In plain words (drafted 2026-12-05, not Srijeet's own words):** the network is told how blurry and noisy each picture is. It is trained to be right and honest about its doubt, with extra attention to whichever kind of picture it is worst at. A "teacher" that sees perfect pictures shows it how sure it should be. The heavy lens maths is done once on CPUs and stored, and the GPU only draws pictures from it and trains.

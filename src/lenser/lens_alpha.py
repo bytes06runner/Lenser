@@ -34,6 +34,17 @@ def _col(t: torch.Tensor) -> torch.Tensor:
 
 
 def alpha_sie(x, y, theta_E, e1, e2):
+    """lenstronomy's SIE (NIE form, core S_SCALE) deflection. Always computed in float64 and returned in x's dtype:
+    for very elongated lenses (|e| near or above 1, which lenstronomy caps at 0.9999, axis ratio 5e-5) float32
+    rounds sqrt(1 - q^2) to exactly 1 and atanh(1) is infinite. The bank's priors produce such lenses rarely
+    (D-162), and lenstronomy, which made the bank, works in float64."""
+    dt = x.dtype
+    x, y, theta_E, e1, e2 = (torch.as_tensor(t, device=x.device).double() for t in (x, y, theta_E, e1, e2))
+    ax, ay = _alpha_sie64(x, y, theta_E, e1, e2)
+    return ax.to(dt), ay.to(dt)
+
+
+def _alpha_sie64(x, y, theta_E, e1, e2):
     phi = 0.5 * torch.atan2(e2, e1)
     c = torch.sqrt(e1 ** 2 + e2 ** 2).clamp(max=0.9999)
     q = (1 - c) / (1 + c)
