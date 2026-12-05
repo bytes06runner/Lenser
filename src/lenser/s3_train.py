@@ -53,10 +53,13 @@ N_GROUPS = N_CLASSES * len(S.SOURCE_FAMILIES) * len(TIERS)
 class Bank:
     """A loaded triplet bank plus analytic parameters, on the CPU (tensors are moved to the device per batch)."""
 
-    def __init__(self, beta_smooth: np.ndarray, delta_cdm: np.ndarray, delta_axion: np.ndarray, table: dict,
+    def __init__(self, beta_smooth: np.ndarray, delta_cdm: np.ndarray, delta_axion: np.ndarray | None, table: dict,
                  r0: np.ndarray, base_pix: float, index: np.ndarray | None = None, fg: np.ndarray | None = None):
+        """delta_axion None: delta_cdm is already the stacked (N, 2, 2, H, W) array (bank.load(stack_deltas=True)),
+        used as it is, so a large bank is not copied a second time."""
         self.beta = torch.from_numpy(np.ascontiguousarray(beta_smooth, dtype=np.float32))
-        self.delta = torch.from_numpy(np.ascontiguousarray(np.stack([delta_cdm, delta_axion], 1), dtype=np.float16))
+        delta = delta_cdm if delta_axion is None else np.stack([delta_cdm, delta_axion], 1)
+        self.delta = torch.from_numpy(np.ascontiguousarray(delta, dtype=np.float16))
         self.macro = torch.from_numpy(table["macro"].astype(np.float32))
         kc, ka = table["cdm"].shape[1], table["axion"].shape[1]
         k = max(kc, ka)
@@ -80,7 +83,7 @@ class Bank:
         built from the same spec (checked) and cover the same lenses."""
         from lenser.sim import bank as B
 
-        b = B.load(folder, verify=verify, limit=limit)
+        b = B.load(folder, verify=verify, limit=limit, stack_deltas=True)
         n = len(b["index"]) if limit is None else min(int(limit), len(b["index"]))
         table = B.analytic_table(b["spec"], b["index"][:n])
         r0 = np.array([m["r0_lens"] for m in b["meta"][:n]], dtype=bool)
@@ -96,7 +99,7 @@ class Bank:
         elif b["spec"]["settings"].get("pyhalo_los_normalization", 0) > 0 or \
                 "pyhalo_los_normalization" in b["spec"].get("world", {}):
             raise ValueError("this bank has line-of-sight haloes: pass its foreground bank (fg_folder)")
-        return cls(b["beta_smooth"][:n], b["delta_cdm"][:n], b["delta_axion"][:n], table, r0,
+        return cls(b["beta_smooth"][:n], b["delta"][:n], None, table, r0,
                    b["spec"]["settings"]["pix_scale"], b["index"][:n], fg=fg)
 
     def maps(self, lens: np.ndarray, label: np.ndarray, device, dtype=torch.float32):
@@ -368,7 +371,7 @@ class GroupDRO:
         self.ema = torch.where(new, mean, torch.where(present, self.decay * self.ema + (1 - self.decay) * mean,
                                                       self.ema))
         self.seen |= present
-        w = self.w * torch.exp(self.eta * self.ema * present.double())
+        w = self.w * torch.exp(self.eta * self.ema * self.seen.double())   # absent groups keep their last estimate
         w = w / w.sum()
         for _ in range(10):                                         # clip, renormalise until stable
             w = w.clamp(self.lo / self.G, self.hi / self.G)
@@ -427,17 +430,20 @@ def train_step(model, opt, scaler_amp, batch: dict, dro: GroupDRO | None, spec: 
     if dro is not None:
         w = dro.weights_for(batch["g"])
         loss = (w * per).sum()
-        dro.update(per, batch["g"])
     else:
         loss = per.mean()
     opt.zero_grad(set_to_none=True)
+    acc = (logits.argmax(-1) == batch["y"]).float().mean()
+    if not torch.isfinite(loss):
+        # a non-finite loss (e.g. one degenerate image) is skipped, not applied; train loops count these and stop
+        # if they repeat (scripts/s3_train.py MAX_BAD_STEPS)
+        return {"loss": float("nan"), "accuracy": float(acc), "skipped": True}
     scaler_amp.scale(loss).backward()
     scaler_amp.step(opt)
     scaler_amp.update()
-    if not torch.isfinite(loss):
-        raise FloatingPointError("training loss is not finite")
-    acc = (logits.argmax(-1) == batch["y"]).float().mean()
-    return {"loss": float(loss.detach()), "accuracy": float(acc)}
+    if dro is not None:
+        dro.update(per, batch["g"])
+    return {"loss": float(loss.detach()), "accuracy": float(acc), "skipped": False}
 
 
 @torch.no_grad()

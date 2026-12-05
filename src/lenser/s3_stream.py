@@ -353,8 +353,20 @@ def _noise(f: torch.Tensor, d: dict, ii: np.ndarray, generator) -> torch.Tensor:
     for flag in (False, True):
         sel = np.flatnonzero(dp == flag)
         if len(sel):
-            out[sel] = G.add_noise(f[sel], t[sel], bkg[sel], double_poisson=flag, generator=generator)
+            out[sel] = G.add_noise(f[sel], t[sel], bkg[sel], double_poisson=flag, generator=_child(generator))
     return out
+
+
+def _child(generator):
+    """A fresh generator seeded from one draw of `generator`. Poisson sampling uses a rate-dependent number of
+    random numbers on some devices, so drawing noise from the parent directly would leave it in a state that depends
+    on the image. Triplets (D-160) restore the parent's state before each class and need every later noise draw to
+    match across the three classes, whose rates differ; with a child per draw the parent always advances by exactly
+    one number."""
+    if generator is None:
+        return None
+    seed = int(torch.randint(0, 2 ** 62, (1,), generator=generator, device=generator.device).item())
+    return torch.Generator(device=generator.device).manual_seed(seed)
 
 
 def condition_vector(d: dict, recipe: Recipe) -> np.ndarray:

@@ -41,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 SAVE_EVERY = 500
+MAX_BAD_STEPS = 50          # non-finite losses skipped before a run stops with an error
 
 # D-160 ablations, applied on top of the config (student stage only). The fixed validation set follows the run's own
 # training setting (the same whitening, prior and batch mix), because it selects the training step on training-side
@@ -345,6 +346,10 @@ def main(argv: list[str] | None = None) -> int:
     dro = None if is_teacher else T.GroupDRO(eta=ts.dro_eta)
     rng = np.random.default_rng([args.seed, 1 if is_teacher else 2])
     gen = torch.Generator(device=device).manual_seed(args.seed * 7919 + (1 if is_teacher else 2))
+    fingerprint = {"commit": provenance.git_commit(ROOT), "config_sha256": hashlib.sha256(
+                       json.dumps(cfg, sort_keys=True).encode()).hexdigest(),
+                   "stage": args.stage, "seed": args.seed, "n_lenses": len(train_bank), "ablation": args.ablation,
+                   "teacher_sha256": common.get("teacher_sha256")}
     ckpt = out / "checkpoint.pt"
     state = {"step": 0, "history": [], "best": {"score": float("inf"), "step": -1}, "best_state": None}
     if ckpt.exists():
@@ -356,13 +361,16 @@ def main(argv: list[str] | None = None) -> int:
             dro.load_state_dict(c["dro"])
         rng.bit_generator.state = c["rng"]
         gen.set_state(c["gen"].cpu() if hasattr(c["gen"], "cpu") else c["gen"])
+        if c.get("fingerprint") != fingerprint:
+            raise SystemExit(f"{ckpt} belongs to another run (commit, config, arguments or teacher differ): "
+                             f"{c.get('fingerprint')} vs {fingerprint}")
         state = c["state"]
         print(f"resumed at step {state['step']}", flush=True)
 
     def save():
         atomic_save({"model": model.state_dict(), "opt": opt.state_dict(), "amp": amp.state_dict(),
                      "dro": None if dro is None else dro.state_dict(), "rng": rng.bit_generator.state,
-                     "gen": gen.get_state(), "state": state}, ckpt)
+                     "gen": gen.get_state(), "state": state, "fingerprint": fingerprint}, ckpt)
 
     run_loss, run_acc, t_log = [], [], time.time()
     while state["step"] < ts.steps:
@@ -374,11 +382,16 @@ def main(argv: list[str] | None = None) -> int:
         if is_teacher:
             b["x"] = b["xt"]
         r = T.train_step(model, opt, amp, b, dro, ts, teacher=teacher)
+        if r["skipped"]:
+            state["skipped_steps"] = state.get("skipped_steps", 0) + 1
+            print(f"step {step + 1}: non-finite loss, step skipped ({state['skipped_steps']} so far)", flush=True)
+            if state["skipped_steps"] > MAX_BAD_STEPS:
+                raise FloatingPointError(f"more than {MAX_BAD_STEPS} non-finite training losses")
         run_loss.append(r["loss"])
         run_acc.append(r["accuracy"])
         state["step"] = step + 1
         if state["step"] % 100 == 0:
-            print(f"step {state['step']}: loss {np.mean(run_loss):.4f} acc {np.mean(run_acc):.3f} "
+            print(f"step {state['step']}: loss {np.nanmean(run_loss):.4f} acc {np.mean(run_acc):.3f} "
                   f"({(time.time() - t_log) / 100:.3f} s/step)", flush=True)
             run_loss, run_acc, t_log = [], [], time.time()
         if state["step"] % ts.eval_every == 0 or state["step"] == ts.steps:
@@ -402,14 +415,20 @@ def main(argv: list[str] | None = None) -> int:
     model.load_state_dict(state["best_state"])
     final, logits = evaluate(model, val, ts.amp)
     results = {"steps": ts.steps, "best_step": state["best"]["step"], "val_final": final,
-               "history": state["history"], "train_spec": ts.to_dict(), "model_sha256": sha_state(model)}
+               "history": state["history"], "train_spec": ts.to_dict(), "model_sha256": sha_state(model),
+               "skipped_steps": int(state.get("skipped_steps", 0)), "fingerprint": fingerprint}
     if is_teacher:
+        # temperature fitted on the even-numbered validation views, calibration measured on the odd-numbered ones,
+        # so the registered ECE bound is checked on views the temperature did not see
         y = val["y"].cpu().numpy()
-        t_fit = float(uncertainty.fit_temperature(logits, y))
-        p_t = metrics.softmax(logits / t_fit)
-        results.update({"temperature": t_fit, "ece_before": float(uncertainty.ece(metrics.softmax(logits), y)),
-                        "ece_after": float(uncertainty.ece(p_t, y)), "ece_bound": bound,
-                        "passes_ece_bound": bool(uncertainty.ece(p_t, y) < bound)})
+        fit, held = np.arange(len(y)) % 2 == 0, np.arange(len(y)) % 2 == 1
+        t_fit = float(uncertainty.fit_temperature(logits[fit], y[fit]))
+        p_t = metrics.softmax(logits[held] / t_fit)
+        ece_after = float(uncertainty.ece(p_t, y[held]))
+        results.update({"temperature": t_fit, "ece_before": float(uncertainty.ece(metrics.softmax(logits[held]),
+                                                                                  y[held])),
+                        "ece_after": ece_after, "ece_bound": bound, "passes_ece_bound": bool(ece_after < bound),
+                        "ece_split": "temperature fitted on even-numbered validation views, ECE on odd-numbered"})
         atomic_save({"state": model.state_dict(), "temperature": t_fit, "sha256": results["model_sha256"]},
                     out / "teacher.pt")
     else:

@@ -307,14 +307,15 @@ def write_manifest(out: str | os.PathLike[str]) -> dict:
 
 
 def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: bool = True,
-         limit: int | None = None) -> dict:
+         limit: int | None = None, stack_deltas: bool = False) -> dict:
     """{"beta_smooth": (N, 2, H, W) float32, "delta_cdm", "delta_axion": float16, "index", "meta", "spec"}; for a
     foreground bank (spec kind "foreground") {"delta_fg": (N, 2, H, W) float16, "has_los", "index", "meta": [],
     "spec"}. With verify=True every file's SHA-256 is checked against BANK.json (all files, also with a limit).
 
     Arrays are filled into preallocated memory shard by shard (no list-then-concatenate copy, which would need
     twice the bank's size at once: several GB for a full training bank). With `limit`, only the shards holding the
-    first `limit` lenses are read."""
+    first `limit` lenses are read. With stack_deltas, a triplet bank's two subhalo maps are returned as one array
+    "delta" (N, 2 = cdm/axion, 2, H, W) float16 instead of "delta_cdm" and "delta_axion" (no second copy later)."""
     from lenser.hashing import file_sha256
 
     folder = Path(folder)
@@ -342,10 +343,18 @@ def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: 
             cap = total if total is not None else m * len(names)
             if limit is not None:
                 cap = min(cap, int(limit))
-            out = {k: np.empty((cap,) + v.shape[1:], dtype=v.dtype) for k, v in part.items()}
+            stacked = stack_deltas and not fgk
+            out = {k: np.empty((cap,) + v.shape[1:], dtype=v.dtype) for k, v in part.items()
+                   if not (stacked and k in ("delta_cdm", "delta_axion"))}
+            if stacked:
+                v = part["delta_cdm"]
+                out["delta"] = np.empty((cap, 2) + v.shape[1:], dtype=v.dtype)
         take = min(m, len(out["index"]) - pos)
         for k in keys:
-            out[k][pos:pos + take] = part[k][:take]
+            if "delta" in out and k in ("delta_cdm", "delta_axion"):
+                out["delta"][pos:pos + take, 0 if k == "delta_cdm" else 1] = part[k][:take]
+            else:
+                out[k][pos:pos + take] = part[k][:take]
         if not fgk:
             meta.extend(json.loads((folder / f"{n}.json").read_text())[:take])
         pos += take

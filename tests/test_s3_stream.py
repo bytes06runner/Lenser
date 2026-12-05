@@ -146,3 +146,24 @@ def test_d4_is_the_dihedral_group():
     assert len({tuple(v.flatten().tolist()) for v in views}) == 8
     assert torch.equal(views[0], img[0])
     assert torch.equal(S.d4(S.d4(img, np.array([1])), np.array([3]))[0], img[0])
+
+
+def test_noise_leaves_the_generator_in_the_same_state_whatever_the_rates():
+    """Triplets restore the generator before each class; the classes' expected counts differ, so later noise draws
+    match across classes only if a noise draw advances the generator by a fixed amount (Poisson sampling may use a
+    rate-dependent number of random numbers)."""
+    import torch
+
+    from lenser import s3_stream as S
+
+    rng = np.random.default_rng(0)
+    d = {"exp_time": np.full(6, 2000.0), "background_rms": np.full(6, 0.02),
+         "double_poisson": np.array([True, True, False, True, False, False])}
+    ii = np.arange(6)
+    states = []
+    for scale in (0.01, 3.0):                       # very different rates
+        f = torch.tensor(rng.uniform(0, scale, (6, 12, 12)))
+        g = torch.Generator().manual_seed(5)
+        S._noise(f, d, ii, g)
+        states.append(g.get_state())
+    assert torch.equal(states[0], states[1])

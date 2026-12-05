@@ -95,6 +95,13 @@ def test_teacher_student_and_timing_stages_run_and_resume(tmp_path):
     assert r.returncode != 0 and "--teacher is needed" in r.stderr
     r = run("--stage", "teacher", "--out", str(tmp_path / "abT"), "--ablation", "A")
     assert r.returncode != 0
+    # a checkpoint of another run is refused (here: other seed in the same folder)
+    r = run("--stage", "student", "--out", str(tmp_path / "fp"), "--teacher", str(tmp_path / "t" / "teacher.pt"),
+            "--max-seconds", "0")
+    assert r.returncode == 3, r.stderr[-3000:]
+    r = run("--stage", "student", "--out", str(tmp_path / "fp"), "--teacher", str(tmp_path / "t" / "teacher.pt"),
+            "--seed", "1")
+    assert r.returncode != 0 and "belongs to another run" in r.stderr
 
 
 @needed
