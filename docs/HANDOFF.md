@@ -1,41 +1,51 @@
 # HANDOFF
-Updated: 2026-11-29 23:07 IST | Account: A | Phase: P6 (stages 1-2 done and audited; stage-3 proposal awaiting approval) | Last commit: see `git log -1`
+Updated: 2026-12-05 11:20 IST | Account: A | Phase: P6 stage 3 (M7 build; development data only; no prereg-v3 yet) | Last commit: see `git log -1`
 
-## Done this session (29 Nov)
-- **Fix-3/4 on the sealed v1 ladder:** `results/p6/predict_fixes_v1.json` (168 files hash-verified) and S5 `results/p6/s5_fix3_fix4_v1.json` (clean, 292b431).
-- **Stage-2 GPU training complete, no cut:** M5 (5 seeds), K1 (F1, F2, F3, F4, R4a, 1 seed each), K2 (3 seeds); all clean at the `prereg-v2` commit. Results: `results/kaggle/p6_m5_v1/v1/`, `results/kaggle/p6_k1_v1/v1/<run>/`, `results/kaggle/p6_k2_v1/v1/`; models in `models/p6_stage2/<run>/models/` (gitignored, hashes in the manifest).
-- **Frozen:** `models/FROZEN_MANIFEST_v2.json` (98cc80c; 18 model files incl. the fix-3 comparators; `gpu_cut_rule_applied: false`). Tag `models-frozen-v2` on f6d5c50 (D-153), pushed.
-- **README rebuilt** from verified results only: `scripts/make_readme.py` (`make readme`), test `tests/test_readme.py`, two P5 figures in `docs/generated/figures/` (D-152).
-- **D-152:** a second Kaggle account was offered and NOT used (Kaggle terms forbid more than one account). Not needed in the end: K2 finished inside the quota.
-- `make test`: 755 passed, 2 skipped.
+## Done this session (5 Dec)
+- Stage 3 approved (D-159). Method decided after research round 2 (D-160). Painter with exact main lens, shear, multipoles and windowed point masses (D-161), plus the foreground map for haloes in front of the main lens (D-161 amendment 2). Training design, compute split and GPU job written up (D-162).
+- Code on main (all tested; `make test` passed at 1733838, and the stage-3 suites pass at HEAD):
+  - `src/lenser/lens_alpha.py`, `s3_stream.py`, `s3_train.py`, `sim/bank.py` (triplet and foreground banks), `gpu_render.py` (FFT convolution);
+  - `scripts/s3_bank.py`, `s3_pack_sources.py`, `s3_paint_accuracy.py` (`--fg`), `s3_train.py` (stages time/teacher/student, `--ablation A|B|C`, resume fingerprint, float16 galaxy stamps);
+  - `kaggle/jobs/p6_s3_m7/job.py` + `p6_s3_m7_time/`.
+- An independent code review of the training pipeline found no label, triplet, distillation or sign errors. Its important items are fixed (D-162 "Independent code review"): resume fingerprint, held-out teacher ECE, skipped non-finite steps, group-DRO absent groups, triplet-noise generator, in-place delta loading.
+- Results committed: painter accuracy `results/p6/s3_paint_accuracy_v1.json`, `_v2.json`, `_los_v1.json`; `s3_fg_timing_v1.json`; galaxy records `s3_sources_train_v1.json`, `s3_sources_val_v1.json`.
+- Learning note `docs/learning/P6_stage3_explained.md`; stage-3 glossary terms.
 
 ## In progress (exact files/functions, what is half-finished)
-- Nothing running. Stage 2 is complete and audited: confirm results and statistics committed (2ab2ad9), audit `docs/audits/P6_audit.md` + re-check `P6_recheck.md` (all items resolved; claims C019-C029 PASS), post hoc diagnosis `docs/generated/P6_diagnosis.md` (D-155 as corrected by D-157).
-- **Stage-3 proposal waiting for Srijeet's approval:** `docs/research/P6_stage3_plan.md` (D-158), literature `docs/research/P6_stage3_research.md`. No stage-3 code exists yet.
+- **Kaggle CPU, triplet training bank:** `lenser-p6-s3-bank-v2-t0..t3` were RUNNING (started about 03:55 IST, expected about 9.3 h each). The validation part `lenser-p6-s3-bank-v2-val` is COMPLETE. If a session times out, rebuild its missing shards on the Mac with `scripts/s3_bank.py --only` (any shard is re-makeable from the seeds).
+- **Kaggle GPU timing:** `lenser-p6-s3-m7-time` (pinned ba150df, `--stage time --train-from-val`) was QUEUED since about 10:36 IST. Its output `s3train/time/results.json` holds seconds per step and `plan_hours`: pull it into `results/kaggle/p6_s3_m7_time/v1/` and show Srijeet the projection (rule 9).
+- **Mac:** `~/Desktop/Lenser_runs` (frozen clone at 93d9b73) is running `scripts/s3_paint_accuracy.py --n 3 --los --fg --out results/p6/s3_paint_accuracy_los_v2.json` (log `logs/s3_acc_los_v2.log`). When done, copy the file into the repo and commit it (D-161 amendment 2 cites it).
+- **Data:** foreground banks built on the Mac: `~/Desktop/Lenser_runs/data/cache/s3bank/{val,train}_v2_fg` (complete). The private Kaggle dataset `srijeetbanerjee/lenser-s3-inputs` was being versioned with `train_v2_fg.tar`, `val_v2_fg.tar` and the galaxy packs (Kaggle unpacks the tars).
+- **Untracked drafts:** `kaggle/jobs/p6_s3_m7_{teacher,pilot5k,pilot15k,pilot30k}/`. Re-pin them to a commit at or after 93d9b73 (older pins lack in-place bank loading and ablations), then commit. Do not push them to Kaggle before Srijeet approves the projection.
 
 ## Next 3 steps (concrete commands)
-1. If Srijeet approves the stage-3 proposal: build in separate coding sessions (sources, dark-matter populations and multipoles, instrument bank, input and conditioning, recipe, abstention), each with tests and an independent code check; development only on v1/v2 and design data.
-2. Then `docs/preregistration_v3.md`, independent review, render and seal the v3 ladder, leakage check, power and scripted GPU projection (Srijeet approves), tag `prereg-v3`.
-3. Also pending for P6 itself: `docs/learning/P6_explained.md` §5 (stage-2 results in plain words from the PASS claims), glossary terms; then ask Srijeet to approve the P6 gate.
+1. Timing results, then ask Srijeet: `uvx --with six kaggle kernels output srijeetbanerjee/lenser-p6-s3-m7-time -p results/kaggle/p6_s3_m7_time/v1`. Read `plan_hours` from the file and ask for approval of the teacher, pilot, seeds and ablations.
+2. After approval, and once the four train-bank kernels are COMPLETE: rebuild the bundle (`git bundle create <dir>/lenser.bundle main --tags`, `kaggle datasets version`), pin the launchers, then push the teacher first (`kaggle kernels push -p kaggle/jobs/p6_s3_m7_teacher`). Students use the teacher output as a kernel source; if a session stops at the time limit, push a new version with its own output attached to resume.
+3. Then `docs/preregistration_v3.md` (rungs held out of the training ranges, metrics, the teacher ECE bound, success criteria), independent review, render and seal the v3 ladder, then the tag `prereg-v3` (explicit yes needed), then freeze models (`models-frozen-v3`).
 
 ## Open questions for Srijeet
-1. Plain-language explanations in `docs/decisions.md` were drafted at your request, not in your own words; read them before defending the plan.
-2. Carried: D-019, second-mirror check, rotate the Kaggle token pasted in chat earlier; EMAIL-002 got no reply.
+1. Approve the GPU-hour projection once the timing file is in (teacher 1, pilot 3, more seeds 4, ablations 3 runs; `configs/p6_s3_m7_v1.yaml` `plan`).
+2. Plain-language paragraphs in D-160 to D-162 were drafted for you; read them before defending the plan.
+3. Carried: D-019, second-mirror check, rotate the Kaggle token pasted in chat earlier; EMAIL-002 got no reply.
 
 ## Kaggle jobs (name, status, where outputs go)
-- `lenser-p6-m5-v1-s1`, `lenser-p6-k1-v1-s1`, `lenser-p6-k2-v1-s1` (GPU): COMPLETE 29 Nov; outputs as above. No GPU job pending.
-- Weekly GPU quota nearly used up (resets about 5 Dec).
+- `lenser-p6-s3-bank-v2-t0..t3` (CPU, pinned 85f420f): RUNNING. Output `s3bank/train_v2/` (partial banks; the GPU job merges them).
+- `lenser-p6-s3-bank-v2-val` (CPU): COMPLETE. Output `s3bank/val_v2/`.
+- `lenser-p6-s3-fg-v2-t0, t1` (CPU): never ran (session limit); replaced by the Mac build.
+- `lenser-p6-s3-m7-time` (GPU, pinned ba150df): QUEUED. Output `s3train/time/`.
+- Datasets: `srijeetbanerjee/lenser-src` (bundle with main, s3-train and tags), `srijeetbanerjee/lenser-s3-inputs` (foreground banks and galaxy packs).
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
-- `docs/audits/P6_prereg_v2_recheck.md`: blocking items fixed (D-151).
-- `docs/audits/P6_audit_partial.md`: stage-1 fixes 1, 2, 5. C019-C022 UNCLEAR until the final P6 audit.
+- Stage 2: `docs/audits/P6_audit.md` and `P6_recheck.md`, all resolved (claims C019-C029 PASS).
+- Stage 3: no audit yet (development phase). The code review was in chat only; its fixes are recorded in D-162.
 
 ## Risks / things the next session must not forget
-- Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test).
+- Commit identity `bytes06runner <cybrobasics@gmail.com>`; no trailers or tool names (hygiene test). `AGENTS.md` is untracked and not ours: never commit it.
 - Never move or re-create any tag (`prereg-v2` on 8c1f705, `models-frozen-v2` on f6d5c50).
-- The confirm run is evaluated once; results files are never overwritten. Anything not in the plan is post hoc.
-- Do not edit code dirs in the clone while the run is in progress (fingerprint check marks it dirty).
-- Mac: at most 4 workers, caffeinate, on power with the lid open (the lid was closed overnight 28-29 Nov and the Mac slept).
+- Result-producing scripts run only from the frozen clone `~/Desktop/Lenser_runs` (`git fetch origin main; git checkout <commit>`), never from a tree being edited (provenance refuses dirty trees).
+- Nothing in stage 3 may read a sealed set; the v3 ladder does not exist yet.
+- Kaggle allows 5 CPU sessions at once; Mac at most 4 workers, caffeinate, lid open.
+- Results files are never overwritten; never edit a config a committed result used (`configs/p6_s3_m7_v1.yaml` is used by the timing run).
 
 ## Resume commands
 ```
@@ -43,5 +53,7 @@ git pull
 git config user.name bytes06runner && git config user.email cybrobasics@gmail.com
 make setup && uv pip install --python .venv/bin/python -e ".[dev,lit,sim,ml,halo]"
 make test
-cat ~/Desktop/Lenser_runs/logs/p6_stats_run.out; tail -3 ~/Desktop/Lenser_runs/logs/p6_confirm_*.log
+for k in t0 t1 t2 t3 val; do uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-bank-v2-$k; done
+uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-time
+tail -3 ~/Desktop/Lenser_runs/logs/s3_acc_los_v2.log
 ```

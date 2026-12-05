@@ -238,3 +238,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-11-29 23:08 IST | Account A | P6
 - Correction: the previous entry's time should read 23:07 IST, not 23:59.
+
+## 2026-12-05 11:20 IST | Account A | P6 stage 3 (M7 build)
+- Stage-3 painter (exact parts, D-161; foreground map, amendment 2), training pipeline and GPU job (D-162) committed and tested; independent code review fixes applied. Foreground banks built on the Mac; triplet train bank on 4 Kaggle CPU sessions; GPU timing run queued. Next: timing projection for Srijeet's approval, then teacher and pilot.
