@@ -115,3 +115,21 @@ def test_m7_launchers_use_the_bank_pins_and_a_gpu():
         meta = json.loads((ROOT / "kaggle/jobs" / j / "kernel-metadata.json").read_text())
         assert meta["id"] == "srijeetbanerjee/lenser-" + j.replace("_", "-") and meta["enable_gpu"] is True
         assert meta["enable_internet"] is True      # ImageNet weights for the pretrained ResNet-18
+
+
+def test_bank_folders_found_through_symlinked_folders(tmp_path):
+    """The job links input folders in as symlinks; finding them must not rely on Path.rglob following symlinks
+    (it does not from Python 3.13 on, the Kaggle image's version)."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("s3_train_script", ROOT / "scripts" / "s3_train.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    real = tmp_path / "input" / "x" / "train_v2"
+    _bank_dir(real, 0)
+    link = tmp_path / "data" / "bank" / "train" / "000"
+    link.parent.mkdir(parents=True)
+    link.symlink_to(real, target_is_directory=True)
+    assert mod.bank_folders(tmp_path / "data", "bank", "train") == [link]
+    job = _job()
+    assert list(job.walk_files(tmp_path / "data", "SPEC.json")) == [link / "SPEC.json"]

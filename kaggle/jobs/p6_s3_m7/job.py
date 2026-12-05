@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -32,11 +33,20 @@ CONFIG = "configs/p6_s3_m7_v1.yaml"
 PARTS = {0: "train", 1: "val"}
 
 
+def walk_files(root: Path, name: str | None = None):
+    """Every file under root (named `name` if given), following symlinked folders (Path.rglob does not from
+    Python 3.13 on, the Kaggle image's version)."""
+    for dirpath, _dirs, files in os.walk(root, followlinks=True):
+        for f in sorted(files):
+            if name is None or f == name:
+                yield Path(dirpath) / f
+
+
 def unpack_archives(roots: list[Path], dest: Path) -> list[Path]:
     """Unpack every .tar / .tar.gz / .zip under roots into dest (each into its own folder); returns the folders."""
     out = []
     for root in roots:
-        for a in sorted(root.rglob("*")):
+        for a in sorted(walk_files(root)):
             if not a.is_file():
                 continue
             name = a.name
@@ -62,7 +72,7 @@ def build_data(roots: list[Path], data: Path, train_from_val: bool = False) -> d
     summary: dict = {}
     n = 0
     for root in roots:
-        for spec_path in sorted(root.rglob("SPEC.json")):
+        for spec_path in sorted(walk_files(root, "SPEC.json")):
             spec = json.loads(spec_path.read_text())
             if "split_id" not in spec or "shard_size" not in spec:
                 continue
@@ -80,7 +90,7 @@ def build_data(roots: list[Path], data: Path, train_from_val: bool = False) -> d
             n += 1
     (data / "sources").mkdir(parents=True, exist_ok=True)
     for name in ("train_v1.npz", "val_v1.npz"):
-        hits = sorted({p.resolve() for r in roots for p in r.rglob(name)})
+        hits = sorted({p.resolve() for r in roots for p in walk_files(r, name)})
         if len(hits) != 1:
             raise SystemExit(f"expected exactly one {name} in the inputs, found {[str(h) for h in hits]}")
         (data / "sources" / name).symlink_to(hits[0])
@@ -88,7 +98,7 @@ def build_data(roots: list[Path], data: Path, train_from_val: bool = False) -> d
 
 
 def find_one(roots: list[Path], rel: str) -> Path | None:
-    hits = sorted({p.resolve() for r in roots for p in r.rglob(rel.split("/")[-1]) if p.as_posix().endswith(rel)})
+    hits = sorted({p.resolve() for r in roots for p in walk_files(r, rel.split("/")[-1]) if p.as_posix().endswith(rel)})
     if len(hits) > 1:
         raise SystemExit(f"more than one {rel} in the inputs: {[str(h) for h in hits]}")
     return hits[0] if hits else None

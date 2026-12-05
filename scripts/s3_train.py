@@ -97,7 +97,14 @@ def merge_bank_folders(folders: list[Path], dest: Path) -> Path:
 
 
 def bank_folders(data: Path, kind: str, part: str) -> list[Path]:
-    return sorted(p.parent for p in (data / kind / part).rglob("SPEC.json"))
+    """Folders under data/kind/part holding a SPEC.json. Walks with followlinks: the Kaggle job links the input
+    folders in as symlinks, and Path.rglob does not descend into symlinked folders from Python 3.13 on."""
+    root = data / kind / part
+    out = []
+    for dirpath, _dirs, files in os.walk(root, followlinks=True):
+        if "SPEC.json" in files:
+            out.append(Path(dirpath))
+    return sorted(out)
 
 
 def load_bank(data: Path, part: str, work: Path, limit: int | None = None):
