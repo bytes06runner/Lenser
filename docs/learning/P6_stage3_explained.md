@@ -1,0 +1,103 @@
+# P6 stage 3 explained: building M7 (D-158 to D-162)
+
+Plain-language companion to decisions D-158 to D-162. No results are quoted here: numbers live in the results
+files named in `docs/decisions.md`. This note explains *what* was built and *why*, so every file can be defended.
+
+## 1. Why a stage 3 at all
+
+Stage 2 tried to make the frozen classifiers honest under realistic observing shifts (blur, noise, different galaxies,
+different dark-matter worlds) and did not reach the registered bar. The research round (D-160) gave one organising
+argument. Changing how often a nuisance appears in training shifts the ideal classifier's answer by an amount that
+depends only on that nuisance. So:
+
+- if the nuisance looks the same under every class (blur), the network just has not learned enough yet;
+- if the nuisance can *imitate* the class (clumpy galaxies look like subhaloes), no after-the-fact calibration can
+  fix it: the training data must contain it;
+- if a test condition lies outside everything seen in training, nothing is guaranteed.
+
+Hence M7: show the network the conditions, cover the confusable things in training, and train it to be honest.
+
+## 2. The data engine: a bank of ray maps, painted on the GPU
+
+Drawing a lens with dark-matter haloes (pyHalo, lenstronomy) takes seconds on a CPU; training needs millions of
+images. The trick (D-159): a lens bends light the same way whatever galaxy sits behind it. So, for each lens, we
+store once *where every pixel's light ray comes from* (the **ray map**). Painting any galaxy behind that lens is
+then just "look up the galaxy's brightness at those points": milliseconds on a GPU.
+
+- **Counterfactual triplets** (D-160): each lens is stored three times: smooth, with CDM subhaloes, with a vortex.
+  Images from a triplet differ *only* in the dark matter, which teaches the network to look at the right thing.
+- Every time a lens is used it gets a fresh galaxy (real COSMOS, clumpy or smooth Sersic), fresh blur, noise, pixel
+  size, a rotation and a small shift. The bank is finite, the images are not.
+- The CPU work runs on Kaggle CPU sessions and the Mac; the GPU only paints and trains (D-162).
+
+## 3. Drawing finer than one point per pixel (D-160, D-161)
+
+The original simulator measured each pixel's brightness at its centre only. For small sharp galaxies this misses part
+of the subhalo signal. Stage-3 images (except the clean R0 share) are drawn at 4 x 4 points inside each pixel.
+
+But the bank only stores rays at pixel centres, so the in-between rays are *interpolated*. Interpolation is a smooth
+guess and fails where the lens is "sharp": the main lens's centre and the point-like clumps. D-161 computes those
+sharp parts from their formulas at every sub-point and interpolates only the gentle remainder. Point masses are
+treated exactly only in a small window around each one (farther away they are smooth), which keeps the cost low.
+
+**Amendment 2 (the foreground map).** Some haloes lie *in front of* the main lens. They nudge each ray before it
+reaches the main lens, so the sharp parts must be evaluated where the ray actually arrives, not where it started.
+A second small bank stores this nudge for every pixel. The accuracy script compares the painter with lenstronomy's
+own fine render, in units of each pixel's noise, with and without this correction.
+
+## 4. How the network is trained (D-162)
+
+- **Input:** the image divided by its own noise level and passed through arcsinh, so faint and bright images share
+  one number range.
+- **Told the conditions (FiLM):** blur, pixel size, noise and exposure are given to the network, which uses them to
+  scale its internal channels. It starts exactly as the ImageNet-pretrained ResNet-18 used by earlier models.
+- **Loss:** cross-entropy plus Brier (the registered score), with **group DRO**: groups of images (class x galaxy type
+  x difficulty) that are currently doing worst get more weight, within limits so a hopeless group cannot take over.
+- **Teacher:** a network that sees perfect images (no blur, no noise) is trained first and calibrated. The student,
+  seeing the degraded image, learns to match the teacher's probabilities. This teaches *how sure it may be*:
+  confident when the evidence survives, unsure when blur and noise erased it.
+- **Batch mix:** part of every batch is the exact clean recipe (so clean accuracy is protected), part is triplets
+  with identical galaxy and noise, the rest single images.
+- **Choosing the checkpoint:** the training step with the lowest worst-group Brier on a fixed validation set made
+  from validation lenses and validation galaxies (never a test set).
+- **Bank size pilot:** 5k, 15k and 30k lenses. If the network does much better on lenses it trained on than on new
+  ones (the memorisation gap), the bank is too small.
+- **Ablations:** A without condition information, B without clean share, teacher and pairing, C with only simple
+  Sersic galaxies. They show which ingredients matter.
+
+## 5. Guard rails that stay in place
+
+- Development runs use only training-side data; the v3 test ladder is generated and sealed *after* the stage-3 plan
+  is pre-registered (`prereg-v3`), and models are frozen after that.
+- Every GPU run starts only after Srijeet approves a GPU-hour projection computed from a measured timing results file.
+- Every results file records the commit, config, seeds and package versions; files from uncommitted code are marked
+  dirty and cannot reach the paper.
+
+## 6. Questions (answers at the bottom)
+
+1. Why can a ray-map bank be reused with any background galaxy?
+2. Why does interpolating the ray map fail near point masses, and how does D-161 fix it cheaply?
+3. What does the foreground map correct, and why is it needed only for lenses with line-of-sight haloes?
+4. Why use a teacher that sees perfect images instead of forcing the network to give the same answer on clean and
+   degraded versions of an image?
+5. What would a large memorisation gap in the bank-size pilot tell us, and what would we do?
+
+---
+
+<details><summary>Answers</summary>
+
+1. Lensing depends only on the mass distribution and geometry, not on the light of the source. The ray map says
+   where each pixel looks in the source plane; any galaxy placed there can be sampled at those points.
+2. A point mass's deflection grows like 1/distance, a spike that a smooth curve through grid points cannot follow.
+   D-161 adds, only inside a small window around each point mass, the exact deflection minus its own interpolation;
+   outside the window the interpolation is already accurate.
+3. Haloes in front of the main lens bend the ray before it reaches the main-lens plane, so the main lens's sharp
+   centre and the clumps are met at a shifted position. Without line-of-sight haloes there is nothing in front, the
+   shift is zero and no map is needed.
+4. Forcing equal answers would make the network as confident on a blurred image as on a sharp one, which is
+   dishonest when blur erased the evidence. The teacher's probabilities, averaged over what the degraded image allows,
+   are exactly the honest target for the degraded image.
+5. That the network recognises the training lenses themselves instead of learning substructure in general: the bank
+   is too small. We would pick a larger bank size (the pilot exists to make this choice before the registered runs).
+
+</details>
