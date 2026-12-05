@@ -84,6 +84,17 @@ def test_teacher_student_and_timing_stages_run_and_resume(tmp_path):
     assert r.returncode == 0, r.stderr[-3000:]
     xres = json.loads((tmp_path / "x" / "results.json").read_text())["results"]
     assert xres["timing"]["student"]["steps_timed"] == 2 and xres["plan_total_hours"] > 0
+    # D-160 ablations: A without conditions (no FiLM inputs, one fixed noise level), B without a teacher, C Sersic only
+    for name, extra in (("A", ["--teacher", str(tmp_path / "t" / "teacher.pt")]), ("B", []),
+                        ("C", ["--teacher", str(tmp_path / "t" / "teacher.pt")])):
+        r = run("--stage", "student", "--out", str(tmp_path / f"ab{name}"), "--ablation", name, *extra)
+        assert r.returncode == 0, (name, r.stderr[-3000:])
+        res = json.loads((tmp_path / f"ab{name}" / "results.json").read_text())["results"]
+        assert res["ablation"] == name and ("teacher_sha256" in res) == (name != "B")
+    r = run("--stage", "student", "--out", str(tmp_path / "noteacher"))
+    assert r.returncode != 0 and "--teacher is needed" in r.stderr
+    r = run("--stage", "teacher", "--out", str(tmp_path / "abT"), "--ablation", "A")
+    assert r.returncode != 0
 
 
 @needed

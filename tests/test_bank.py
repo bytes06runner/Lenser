@@ -115,6 +115,15 @@ def test_split_build_across_machines_merges(tmp_path):
     whole = bank.load(tmp_path / "m0")
     one = bank.load(bank.build(spec, tmp_path / "w", log=_quiet) and tmp_path / "w")
     np.testing.assert_array_equal(whole["beta_smooth"], one["beta_smooth"])
+    # a limit reads only the first lenses and gives the same rows as slicing the whole bank
+    n = len(whole["index"])
+    assert n > 1
+    for lim in (1, n - 1, n, n + 5):
+        part = bank.load(tmp_path / "m0", limit=lim)
+        k = min(lim, n)
+        for key in ("beta_smooth", "delta_cdm", "delta_axion", "index"):
+            np.testing.assert_array_equal(part[key], whole[key][:k])
+        assert part["meta"] == whole["meta"][:k]
 
 
 @sim_needed

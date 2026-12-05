@@ -144,3 +144,18 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Covered vs unseen shift** (P6 stage 2 and 3): a shift whose generator was used in training is "covered"; doing well there is not evidence of generalisation. Only "unseen" (held-out) shifts test generalisation.
 - **Non-inferiority on R0** (P6): a new method may not make clean images worse: the one-sided upper 95% bound of its accuracy drop, and of its worst-class Brier increase, must both stay below 0.01.
 - **Separability check, K2** (P6): train a network directly on realistic dark-matter images to see whether the images contain the information at all. If even that network cannot tell the classes apart, no repair could.
+
+## P6 terms (stage 3)
+
+- **Ray map** (D-159): for every pixel, the point in the source plane where its light ray came from, after all the lensing. Stored once per lens, it lets the GPU paint any source behind that lens in milliseconds. *A map of where each window in a funhouse mirror actually looks.*
+- **Ray-map bank** (D-159, D-160): the stored ray maps for many lenses, computed slowly on CPUs (pyHalo and lenstronomy) and reused by the GPU in every training step.
+- **Counterfactual triplet** (D-160): one lens ray-shot three times, smooth (no_sub), with CDM subhaloes and with a vortex, with everything else the same. Images from a triplet differ only in the dark matter. *The same photo taken three times, changing only one thing.*
+- **Supersampling** (D-160): computing each pixel's brightness at several points inside it (4 x 4 here) and adding them, instead of only at its centre. Small, sharp sources are drawn wrongly at one point per pixel.
+- **Exact parts / hybrid deflection** (D-161): the sharp parts of the lens (main-lens centre, point-like clumps) are computed from their formulas at every sub-pixel; only the gentle remainder is interpolated from the bank.
+- **Foreground map** (D-161 amendment 2): how far haloes in front of the main lens push each ray before it reaches the main lens. The exact parts are evaluated where the ray really arrives.
+- **Arcsinh stretch** (D-162): dividing by the noise level and taking arcsinh, so faint pixels stay about linear and bright arcs are compressed; one number range then suits every image.
+- **FiLM conditioning** (D-162): the network is told the observing conditions (blur, pixel size, noise, exposure) and uses them to scale and shift its internal channels. *A photographer who knows the camera settings before judging the photo.*
+- **Group DRO** (D-162): "distributionally robust" training that keeps a weight for each group of images (class x source type x difficulty) and raises the weight of whichever groups are currently worst, within limits.
+- **Privileged teacher / distillation** (D-160, D-162): a teacher network trained on perfect (noiseless, unblurred) images; the student, seeing the degraded image, learns to match the teacher's probabilities. The student learns how sure it is allowed to be. *A pupil copying the confidence of someone who saw the answer clearly.*
+- **Ablation** (D-160): training again with one ingredient removed (A: no condition information; B: no clean share, teacher or pairing; C: simple Sersic sources only), to see whether that ingredient mattered.
+- **Memorisation gap** (D-160): accuracy on images of lenses the network trained on minus accuracy on new lenses (same kind of galaxies). A large gap means the bank is too small.

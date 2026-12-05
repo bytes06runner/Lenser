@@ -306,10 +306,15 @@ def write_manifest(out: str | os.PathLike[str]) -> dict:
     return manifest
 
 
-def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: bool = True) -> dict:
+def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: bool = True,
+         limit: int | None = None) -> dict:
     """{"beta_smooth": (N, 2, H, W) float32, "delta_cdm", "delta_axion": float16, "index", "meta", "spec"}; for a
     foreground bank (spec kind "foreground") {"delta_fg": (N, 2, H, W) float16, "has_los", "index", "meta": [],
-    "spec"}. With verify=True every file's SHA-256 is checked against BANK.json."""
+    "spec"}. With verify=True every file's SHA-256 is checked against BANK.json (all files, also with a limit).
+
+    Arrays are filled into preallocated memory shard by shard (no list-then-concatenate copy, which would need
+    twice the bank's size at once: several GB for a full training bank). With `limit`, only the shards holding the
+    first `limit` lenses are read."""
     from lenser.hashing import file_sha256
 
     folder = Path(folder)
@@ -320,18 +325,36 @@ def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: 
         bad = [f for f, h in manifest["files"].items() if file_sha256(folder / f) != h]
         if bad:
             raise ValueError(f"bank files do not match BANK.json: {bad[:5]}")
-    names = sorted({f.rsplit(".", 1)[0] for f in manifest["files"]})
+    names = sorted({f.rsplit(".", 1)[0] for f in manifest["files"] if f.endswith(".npz")})
     fgk = manifest["spec"].get("kind") == "foreground"
     keys = ("delta_fg", "has_los", "index") if fgk else ("beta_smooth", "delta_cdm", "delta_axion", "index")
-    arrs: dict[str, list] = {k: [] for k in keys}
-    meta = []
+    total = int(manifest["spec"]["n_lenses"]) if manifest["complete"] else None
+    out: dict = {}
+    meta: list = []
+    pos = 0
     for n in names:
+        if limit is not None and pos >= limit:
+            break
         with np.load(folder / f"{n}.npz") as z:
-            for k in arrs:
-                arrs[k].append(z[k])
+            part = {k: z[k] for k in keys}
+        m = len(part["index"])
+        if not out:
+            cap = total if total is not None else m * len(names)
+            if limit is not None:
+                cap = min(cap, int(limit))
+            out = {k: np.empty((cap,) + v.shape[1:], dtype=v.dtype) for k, v in part.items()}
+        take = min(m, len(out["index"]) - pos)
+        for k in keys:
+            out[k][pos:pos + take] = part[k][:take]
         if not fgk:
-            meta.extend(json.loads((folder / f"{n}.json").read_text()))
-    out = {k: np.concatenate(v) for k, v in arrs.items()}
+            meta.extend(json.loads((folder / f"{n}.json").read_text())[:take])
+        pos += take
+    if not out:
+        raise ValueError(f"{folder} holds no shards")
+    if pos < len(out["index"]):
+        if total is not None and (limit is None or pos < min(limit, total)):
+            raise ValueError(f"{folder}: {pos} lenses read, {len(out['index'])} expected")
+        out = {k: v[:pos] for k, v in out.items()}
     out.update({"meta": meta, "spec": manifest["spec"]})
     return out
 

@@ -42,6 +42,27 @@ sys.path.insert(0, str(ROOT / "src"))
 
 SAVE_EVERY = 500
 
+# D-160 ablations, applied on top of the config (student stage only). The fixed validation set follows the run's own
+# training setting (the same whitening, prior and batch mix), because it selects the training step on training-side
+# data; ablations are compared later on the same evaluation sets.
+ABLATIONS = {
+    "A": {"batch": {"known_noise": False}, "n_cond": 0},                     # no change 2: no condition information
+    "B": {"batch": {"clean_share": 0.0, "paired_share": 0.0}, "train": {"alpha": 0.0}, "teacher": False},
+    "C": {"prior": {"source_shares": {"real": 0.0, "clumpy": 0.0, "sersic": 1.0}}},  # Sersic-only sources
+}
+
+
+def apply_ablation(cfg: dict, name: str | None) -> tuple[dict, int, bool]:
+    """(config with the ablation's overrides, number of condition inputs, whether a teacher is used)."""
+    if not name:
+        return cfg, 6, True
+    a = ABLATIONS[name]
+    cfg = {**cfg}
+    for sec in ("batch", "train", "prior"):
+        if sec in a:
+            cfg[sec] = {**cfg[sec], **a[sec]}
+    return cfg, int(a.get("n_cond", 6)), bool(a.get("teacher", True))
+
 
 # ----------------------------------------------------------------------------- data
 
@@ -189,6 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--teacher", default=None)
     ap.add_argument("--n-lenses", type=int, default=None)
+    ap.add_argument("--ablation", default=None, choices=sorted(ABLATIONS), help="D-160 ablation (student stage)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=None, help="override the config's steps (smoke tests only)")
     ap.add_argument("--max-seconds", type=float, default=None)
@@ -210,6 +232,11 @@ def main(argv: list[str] | None = None) -> int:
 
     cfg_path = Path(args.config)
     cfg = yaml.safe_load(cfg_path.read_text())
+    if args.ablation and args.stage != "student":
+        raise SystemExit("--ablation applies to the student stage only")
+    cfg, n_cond, use_teacher = apply_ablation(cfg, args.ablation)
+    if args.stage == "student" and use_teacher and not args.teacher:
+        raise SystemExit("--teacher is needed for the student stage")
     data, out = Path(args.data), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     res_path = out / "results.json"
@@ -237,7 +264,7 @@ def main(argv: list[str] | None = None) -> int:
     common = {"config": str(cfg_path), "stage": args.stage, "seed": args.seed, "n_lenses": len(train_bank),
               "n_val_lenses": len(val_bank), "device": str(device), "tier_cut": tier_cut,
               "cond_scaler": {"mean": scaler.mean, "std": scaler.std}, "n_galaxies_train": len(pool_tr["ident"]),
-              "n_galaxies_val": len(pool_va["ident"])}
+              "n_galaxies_val": len(pool_va["ident"]), "ablation": args.ablation}
 
     def finish(results: dict) -> int:
         prov = provenance.collect(seed=args.seed, config={"cfg": cfg, "args": vars(args)},
@@ -300,14 +327,16 @@ def main(argv: list[str] | None = None) -> int:
         teacher, temp = None, None
     else:
         bspec_t = bspec
-        model = T.FiLMResNet18(pretrained=pretrained).to(device)
-        ck = torch.load(args.teacher, map_location=device, weights_only=False)
-        teacher = T.FiLMResNet18(n_cond=0, pretrained=False).to(device)
-        teacher.load_state_dict(ck["state"])
-        temp = float(ck["temperature"])
-        teacher = TemperatureScaled(teacher, temp).to(device)
-        common["teacher_sha256"] = ck["sha256"]
-        common["teacher_temperature"] = temp
+        model = T.FiLMResNet18(n_cond=n_cond, pretrained=pretrained).to(device)
+        teacher, temp = None, None
+        if use_teacher:
+            ck = torch.load(args.teacher, map_location=device, weights_only=False)
+            teacher = T.FiLMResNet18(n_cond=0, pretrained=False).to(device)
+            teacher.load_state_dict(ck["state"])
+            temp = float(ck["temperature"])
+            teacher = TemperatureScaled(teacher, temp).to(device)
+            common["teacher_sha256"] = ck["sha256"]
+            common["teacher_temperature"] = temp
 
     val = fixed_set(val_bank, pool_va, prior, recipe, bspec_t, scaler, tier_cut, device, vcfg["n_images"],
                     vcfg["seed"], teacher_views=is_teacher)

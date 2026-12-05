@@ -111,7 +111,8 @@ def main(argv=None) -> int:
     ap.add_argument("--n-lenses", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--teacher-run", default="teacher_s0")
-    ap.add_argument("--tag", default="", help="suffix for the run folder (ablations)")
+    ap.add_argument("--ablation", default=None, choices=["A", "B", "C"], help="D-160 ablation (student stage)")
+    ap.add_argument("--tag", default="", help="suffix for the run folder (default: ablation<name>)")
     ap.add_argument("--max-hours", type=float, default=11.0)
     ap.add_argument("--train-from-val", action="store_true", help="timing only")
     ap.add_argument("--scratch", default="/tmp/s3scratch")
@@ -128,7 +129,8 @@ def main(argv=None) -> int:
     summary = build_data(roots, data, train_from_val=args.train_from_val)
     print("inputs:", json.dumps({k: len(v) for k, v in summary.items()}), flush=True)
 
-    run = run_name(args.stage, args.n_lenses, args.seed, args.tag)
+    tag = args.tag or (f"ablation{args.ablation}" if args.ablation else "")
+    run = run_name(args.stage, args.n_lenses, args.seed, tag)
     out = out_root / "s3train" / run
     out.mkdir(parents=True, exist_ok=True)
     prev = find_one(roots, f"s3train/{run}/checkpoint.pt")
@@ -140,7 +142,9 @@ def main(argv=None) -> int:
            "--max-seconds", str(args.max_hours * 3600 - (time.time() - t0))]
     if args.n_lenses:
         cmd += ["--n-lenses", str(args.n_lenses)]
-    if args.stage == "student":
+    if args.ablation:
+        cmd += ["--ablation", args.ablation]
+    if args.stage == "student" and args.ablation != "B":        # ablation B trains without the teacher
         tp = find_one(roots, f"s3train/{args.teacher_run}/teacher.pt")
         if tp is None:
             raise SystemExit(f"no s3train/{args.teacher_run}/teacher.pt in the inputs")

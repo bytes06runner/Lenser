@@ -80,13 +80,13 @@ class Bank:
         built from the same spec (checked) and cover the same lenses."""
         from lenser.sim import bank as B
 
-        b = B.load(folder, verify=verify)
+        b = B.load(folder, verify=verify, limit=limit)
         n = len(b["index"]) if limit is None else min(int(limit), len(b["index"]))
         table = B.analytic_table(b["spec"], b["index"][:n])
         r0 = np.array([m["r0_lens"] for m in b["meta"][:n]], dtype=bool)
         fg = None
         if fg_folder is not None:
-            f = B.load(fg_folder, verify=verify)
+            f = B.load(fg_folder, verify=verify, limit=limit)
             same = {k: v for k, v in f["spec"].items() if k != "kind"}
             if same != b["spec"] or f["spec"].get("kind") != "foreground":
                 raise ValueError("the foreground bank was built from another spec")
@@ -131,6 +131,12 @@ def background_sigma(d: dict, recipe: S.Recipe, base_num_pix: int) -> np.ndarray
         R = G.bilinear_matrix(n, float(p), base_num_pix, recipe.pix_scale)
         factor[d["pixel_scale"] == p] = (recipe.pix_scale / float(p)) ** 2 * float((R ** 2).sum(1).mean())
     return out * factor
+
+
+def fixed_sigma(recipe: S.Recipe) -> float:
+    """One noise level for every image (ablation A, no condition information): the recipe's background level at the
+    middle of its exposure range, in counts."""
+    return float(recipe.background_rms * 10 ** np.mean(recipe.log10_exp_time_range))
 
 
 def whiten(counts: torch.Tensor, sigma) -> torch.Tensor:
@@ -202,6 +208,7 @@ class BatchSpec:
     paired_share: float = 0.36           # share of images that belong to triplets (rounded to a multiple of 3)
     supersampling: int = 4
     cond_jitter: float = 0.02            # Gaussian error (in standardised units) added to conditions in training
+    known_noise: bool = True             # False (ablation A): divide by one fixed noise level, not each image's own
 
     def counts(self) -> tuple[int, int, int]:
         n_clean = int(round(self.clean_share * self.batch_size))
@@ -257,7 +264,7 @@ def make_batch(bank: Bank, rng: np.random.Generator, gen: torch.Generator, prior
             gen.set_state(state)                                   # same noise realisation for the three classes
             counts[ii] = S.paint(beta[ii], _take(d, ii), pool, recipe, N, gen, spec.supersampling,
                                  analytic={k: v[ii] for k, v in an.items()})
-    sigma = background_sigma(d, recipe, N)
+    sigma = background_sigma(d, recipe, N) if spec.known_noise else np.full(len(lens), fixed_sigma(recipe))
     x = whiten(counts, sigma).unsqueeze(1)
     cond = scaler(S.condition_vector(d, recipe))
     if train and spec.cond_jitter > 0:
