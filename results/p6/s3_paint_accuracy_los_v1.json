@@ -1,0 +1,153 @@
+{
+  "provenance": {
+    "config": {
+      "los": true,
+      "n": 3,
+      "pm_window": 0.25,
+      "preset": "deeplensesim_model_I"
+    },
+    "config_sha256": "d7039cb0ffd1e809964ff26765ca231e13bec4cfbbf389b316d8bd55fdb25082",
+    "created_utc": "2026-12-04T22:49:26+00:00",
+    "dataset_version": "stage-3 painter accuracy",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_paint_accuracy.py",
+      "sha256": "8cf525e9166cf541860b69dc48a4228d7c459667256334b8359affc6b4aa05c3",
+      "tracked": true
+    },
+    "git_commit": "f27f6723b2e2197390fb6bbf982192ad8cc20253",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 4
+  },
+  "results": {
+    "background_rms": 0.01,
+    "exposure_s": 1778.2794100389228,
+    "line_of_sight": true,
+    "max_by_class": {
+      "hybrid_vs_ss4": {
+        "axion": 0.3788273290542835,
+        "cdm": 0.0018660979821044092,
+        "no_sub": 0.0022184462180070324
+      },
+      "hybrid_vs_ss8": {
+        "axion": 0.357977467834072,
+        "cdm": 0.010108733958922323,
+        "no_sub": 0.015563987281564377
+      },
+      "interp_only_vs_ss8": {
+        "axion": 0.4145324293474242,
+        "cdm": 0.26628170812605795,
+        "no_sub": 0.2856295372337603
+      },
+      "lenstronomy_ss4_vs_ss8": {
+        "axion": 0.12330843978477583,
+        "cdm": 0.010545580962496661,
+        "no_sub": 0.015631321248225083
+      }
+    },
+    "note": "max over pixels of |painter - lenstronomy| / per-pixel noise sigma; few lenses, so a check of the method, not a population estimate",
+    "pm_window_arcsec": 0.25,
+    "rows": [
+      {
+        "hybrid_vs_ss4": 0.0009810582095636268,
+        "hybrid_vs_ss8": 0.009698218901232339,
+        "index": 0,
+        "interp_only_vs_ss8": 0.10260076826525981,
+        "label": "no_sub",
+        "lenstronomy_ss4_vs_ss8": 0.009802014096203354,
+        "n_line_of_sight": 875,
+        "n_point_masses": 0
+      },
+      {
+        "hybrid_vs_ss4": 0.0022184462180070324,
+        "hybrid_vs_ss8": 0.009173629868716681,
+        "index": 1,
+        "interp_only_vs_ss8": 0.2856295372337603,
+        "label": "no_sub",
+        "lenstronomy_ss4_vs_ss8": 0.009340807452170143,
+        "n_line_of_sight": 905,
+        "n_point_masses": 0
+      },
+      {
+        "hybrid_vs_ss4": 0.0006163375262060892,
+        "hybrid_vs_ss8": 0.015563987281564377,
+        "index": 2,
+        "interp_only_vs_ss8": 0.15758217839003105,
+        "label": "no_sub",
+        "lenstronomy_ss4_vs_ss8": 0.015631321248225083,
+        "n_line_of_sight": 905,
+        "n_point_masses": 0
+      },
+      {
+        "hybrid_vs_ss4": 0.0006833396446346158,
+        "hybrid_vs_ss8": 0.00840055318560387,
+        "index": 0,
+        "interp_only_vs_ss8": 0.21376947361775367,
+        "label": "cdm",
+        "lenstronomy_ss4_vs_ss8": 0.008678647208256517,
+        "n_line_of_sight": 938,
+        "n_point_masses": 0
+      },
+      {
+        "hybrid_vs_ss4": 0.0006577984697197434,
+        "hybrid_vs_ss8": 0.00881194845952889,
+        "index": 1,
+        "interp_only_vs_ss8": 0.26628170812605795,
+        "label": "cdm",
+        "lenstronomy_ss4_vs_ss8": 0.009084056071380527,
+        "n_line_of_sight": 935,
+        "n_point_masses": 0
+      },
+      {
+        "hybrid_vs_ss4": 0.0018660979821044092,
+        "hybrid_vs_ss8": 0.010108733958922323,
+        "index": 2,
+        "interp_only_vs_ss8": 0.15422070297439697,
+        "label": "cdm",
+        "lenstronomy_ss4_vs_ss8": 0.010545580962496661,
+        "n_line_of_sight": 851,
+        "n_point_masses": 0
+      },
+      {
+        "hybrid_vs_ss4": 0.003648736726755554,
+        "hybrid_vs_ss8": 0.009406082793704309,
+        "index": 0,
+        "interp_only_vs_ss8": 0.3262526140177716,
+        "label": "axion",
+        "lenstronomy_ss4_vs_ss8": 0.011829162637411135,
+        "n_line_of_sight": 888,
+        "n_point_masses": 100
+      },
+      {
+        "hybrid_vs_ss4": 0.3788273290542835,
+        "hybrid_vs_ss8": 0.357977467834072,
+        "index": 1,
+        "interp_only_vs_ss8": 0.4145324293474242,
+        "label": "axion",
+        "lenstronomy_ss4_vs_ss8": 0.12330843978477583,
+        "n_line_of_sight": 951,
+        "n_point_masses": 100
+      },
+      {
+        "hybrid_vs_ss4": 0.0031237312398275773,
+        "hybrid_vs_ss8": 0.01082314091111798,
+        "index": 2,
+        "interp_only_vs_ss8": 0.13266883881631364,
+        "label": "axion",
+        "lenstronomy_ss4_vs_ss8": 0.011066658678437691,
+        "n_line_of_sight": 935,
+        "n_point_masses": 100
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}

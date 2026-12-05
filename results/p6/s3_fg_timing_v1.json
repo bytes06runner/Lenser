@@ -1,0 +1,253 @@
+{
+  "provenance": {
+    "config": {
+      "config": "configs/p6_s3_bank_v2.yaml",
+      "spec": {
+        "base_seed": 20261206,
+        "kind": "foreground",
+        "n_lenses": 30000,
+        "r0_share": 0.3,
+        "settings": {
+          "H0": 70.0,
+          "Ob0": 0.05,
+          "Om0": 0.3,
+          "background_rms": 0.01,
+          "cosmos_buckets": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "cosmos_denoise_nsigma": 2.0,
+          "cosmos_hlr_max": 0.6,
+          "cosmos_hlr_min": 0.15,
+          "cosmos_mag_max": 22.5,
+          "cosmos_root": "data/raw/cosmos_real_galaxy/COSMOS_23.5_training_sample",
+          "double_poisson": true,
+          "einstein_radius_convention": "deeplensesim",
+          "lens_e1": 0.1,
+          "lens_e2": 0.0,
+          "lens_e_sigma": 0.0,
+          "log10_axion_mass_range": [
+            -24.0,
+            -22.0
+          ],
+          "log10_exp_time_range": [
+            3.0,
+            3.5
+          ],
+          "main_halo_log10_mass_sigma": 0.0,
+          "main_halo_mass": 1000000000000.0,
+          "multipole_a3_sigma": 0.0,
+          "multipole_a4_sigma": 0.0,
+          "n_sub": 25,
+          "n_sub_poisson": false,
+          "noise": true,
+          "num_pix": 150,
+          "pix_scale": 0.05,
+          "psf_fwhm": 0.087,
+          "psf_truncation": 3.0,
+          "pyhalo_c_host": null,
+          "pyhalo_cone_arcsec": null,
+          "pyhalo_log_m_host": null,
+          "pyhalo_log_mhigh": 10.0,
+          "pyhalo_log_mlow": 7.0,
+          "pyhalo_los_normalization": 0.0,
+          "pyhalo_shmf_log_slope": -1.9,
+          "pyhalo_sigma_sub": 0.025,
+          "shear_gamma1": 0.05,
+          "shear_gamma2": 0.0,
+          "shear_sigma": 0.0,
+          "source_amp": 20.0,
+          "source_e1": -0.1,
+          "source_e2": 0.1,
+          "source_knot_amp": 40.0,
+          "source_knot_r_sersic": 0.03,
+          "source_knot_spread": 0.15,
+          "source_knots": 0,
+          "source_model": "sersic",
+          "source_n_sersic": 1.0,
+          "source_offset_max": 0.35,
+          "source_r_sersic": 0.25,
+          "sub_m_max": 10000000000.0,
+          "sub_m_min": 1000000.0,
+          "sub_r_max": 2.0,
+          "sub_r_min": 0.25,
+          "sub_slope": -0.9,
+          "substructure_model": "deeplensesim_point_masses",
+          "supersampling": 1,
+          "vortex_mass": 30000000000.0,
+          "vortex_n": 100,
+          "z_lens": 0.5,
+          "z_source": 1.0
+        },
+        "shard_size": 50,
+        "split_id": 0,
+        "world": {
+          "lens_e_sigma": {
+            "uniform": [
+              0.0,
+              0.3
+            ]
+          },
+          "main_halo_log10_mass_sigma": {
+            "uniform": [
+              0.0,
+              0.3
+            ]
+          },
+          "multipole_a3_sigma": {
+            "keep_probability": 0.3,
+            "uniform": [
+              0.0,
+              0.01
+            ]
+          },
+          "multipole_a4_sigma": {
+            "keep_probability": 0.3,
+            "uniform": [
+              0.0,
+              0.01
+            ]
+          },
+          "n_sub": {
+            "uniform": [
+              5,
+              50
+            ]
+          },
+          "pyhalo_log_mlow": {
+            "uniform": [
+              6.7,
+              7.5
+            ]
+          },
+          "pyhalo_los_normalization": {
+            "keep_probability": 0.35,
+            "uniform": [
+              0.5,
+              1.5
+            ]
+          },
+          "pyhalo_shmf_log_slope": {
+            "uniform": [
+              -1.95,
+              -1.85
+            ]
+          },
+          "pyhalo_sigma_sub": {
+            "log_uniform": [
+              0.01,
+              0.1
+            ]
+          },
+          "shear_sigma": {
+            "uniform": [
+              0.0,
+              0.12
+            ]
+          },
+          "sub_slope": {
+            "uniform": [
+              -1.95,
+              -0.85
+            ]
+          },
+          "substructure_model": {
+            "choice": [
+              "deeplensesim_point_masses",
+              "pyhalo_cdm"
+            ],
+            "p": [
+              0.3,
+              0.7
+            ]
+          },
+          "vortex_mass": {
+            "log_uniform": [
+              "1.5e10",
+              "6.0e10"
+            ]
+          }
+        }
+      }
+    },
+    "config_sha256": "c7f00ab3e3e239b7bb90bb2450cb7b6b8611653c576a87583dda470ae96b3f3b",
+    "created_utc": "2026-12-04T22:48:57+00:00",
+    "dataset_version": "stage-3 bank timing",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_bank.py",
+      "sha256": "456fcce175a2cd7030e47b6b39677b72c26bb273f50a1025b20c639e3c312b09",
+      "tracked": true
+    },
+    "git_commit": "936827680d777d2c40eb77ccd1ef70fe842b368c",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261206
+  },
+  "results": {
+    "kind": "foreground",
+    "mean_seconds_per_lens": 0.28505275350107695,
+    "n_timed": 12,
+    "note": "one lens = three ray maps (no_sub, cdm, axion); single core of the machine that ran it; a projection from a small sample, not a guarantee",
+    "part": "train",
+    "projected_cpu_seconds_one_core": 8551.582605032308,
+    "projected_hours_4_workers": 0.5938599031272437,
+    "r0_lens_timed": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "seconds_per_lens": [
+      0.1433450000040466,
+      0.5841132499917876,
+      0.5445801250025397,
+      0.5584776250034338,
+      0.00010045900125987828,
+      0.00015020801220089197,
+      0.878012041997863,
+      0.7115715830004774,
+      8.970800263341516e-05,
+      2.245799987576902e-05,
+      1.720899308566004e-05,
+      0.00015337500371970236
+    ],
+    "worlds_timed": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
