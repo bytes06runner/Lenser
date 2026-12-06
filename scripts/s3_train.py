@@ -107,13 +107,13 @@ def bank_folders(data: Path, kind: str, part: str) -> list[Path]:
     return sorted(out)
 
 
-def load_bank(data: Path, part: str, work: Path, limit: int | None = None):
+def load_bank(data: Path, part: str, work: Path, limit: int | None = None, cache: Path | None = None):
     from lenser import s3_train as T
 
     tb = merge_bank_folders(bank_folders(data, "bank", part), work / f"bank_{part}")
     fgs = bank_folders(data, "fg", part)
     fb = merge_bank_folders(fgs, work / f"fg_{part}") if fgs else None
-    return T.Bank.from_folder(tb, fg_folder=fb, limit=limit)
+    return T.Bank.from_folder(tb, fg_folder=fb, limit=limit, cache=cache)
 
 
 def load_pool(npz: Path, record: Path, device, half: bool | None = None) -> dict:
@@ -230,6 +230,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-dirty", action="store_true", help="throwaway debug runs only")
     ap.add_argument("--work", default=None, help="scratch folder for the merged bank links (default OUT/work); "
                     "a Kaggle job puts it outside the saved output so the links are not copied")
+    ap.add_argument("--bank-cache", default=None, help="folder for a shared memory-mapped copy of the banks "
+                    "(two runs on one machine read one copy; D-162 'Two runs per session')")
     args = ap.parse_args(argv)
     t_start = time.time()
 
@@ -259,8 +261,9 @@ def main(argv: list[str] | None = None) -> int:
     work = Path(args.work) if args.work else out / "work"
 
     # --- data
-    train_bank = load_bank(data, "train", work, limit=args.n_lenses)
-    val_bank = load_bank(data, "val", work)
+    cache = Path(args.bank_cache) if args.bank_cache else None
+    train_bank = load_bank(data, "train", work, limit=args.n_lenses, cache=cache)
+    val_bank = load_bank(data, "val", work, cache=cache)
     settings = SimSettings.from_dict(json.loads((work / "bank_train" / "SPEC.json").read_text())["settings"])
     recipe = S.Recipe.from_settings(settings)
     pool_tr = load_pool(data / "sources" / "train_v1.npz", ROOT / cfg["sources"]["train_record"], device)

@@ -65,6 +65,17 @@ own fine render, in units of each pixel's noise, with and without this correctio
 - **Ablations:** A without condition information, B without clean share, teacher and pairing, C with only simple
   Sersic galaxies. They show which ingredients matter.
 
+## 4b. Two runs per Kaggle session
+
+Each Kaggle GPU session has two graphics cards (T4 x2) and Kaggle counts the whole session against the weekly quota.
+One training run only uses one card. So the job can now start a second run (another seed or an ablation) on the
+second card in the same session: the same price for twice the work.
+
+Two runs would each need the whole lens bank in memory, and two copies do not fit. The bank is therefore written once
+to disk as plain arrays and both runs *memory-map* it: the operating system keeps one copy in RAM and both processes
+read from it, like two people reading the same library book instead of each buying one. Tests check that training
+from this shared copy gives exactly the same numbers as training from the in-memory bank.
+
 ## 5. Guard rails that stay in place
 
 - Development runs use only training-side data; the v3 test ladder is generated and sealed *after* the stage-3 plan
@@ -81,6 +92,7 @@ own fine render, in units of each pixel's noise, with and without this correctio
 4. Why use a teacher that sees perfect images instead of forcing the network to give the same answer on clean and
    degraded versions of an image?
 5. What would a large memorisation gap in the bank-size pilot tell us, and what would we do?
+6. Why does running two seeds in one Kaggle session halve the GPU-hour cost, and why does it need a memory-mapped bank?
 
 ---
 
@@ -99,5 +111,8 @@ own fine render, in units of each pixel's noise, with and without this correctio
    are exactly the honest target for the degraded image.
 5. That the network recognises the training lenses themselves instead of learning substructure in general: the bank
    is too small. We would pick a larger bank size (the pilot exists to make this choice before the registered runs).
+6. Kaggle charges the whole two-GPU session and one run uses one GPU, so a second run on the idle GPU costs nothing
+   extra. Each run would otherwise hold its own copy of the bank in RAM, and two copies do not fit; a memory-mapped
+   file is shared by both processes through the operating system's page cache.
 
 </details>

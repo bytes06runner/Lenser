@@ -78,9 +78,62 @@ class Bank:
         return self.beta.shape[0]
 
     @classmethod
-    def from_folder(cls, folder, fg_folder=None, verify: bool = True, limit: int | None = None) -> "Bank":
+    def _from_cache(cls, folder, fg_folder, verify: bool, limit: int | None, cache) -> "Bank":
+        import fcntl
+        import hashlib
+        import json
+        import warnings
+        from pathlib import Path
+
+        def manifest(f):
+            return None if f is None else json.loads((Path(f) / "BANK.json").read_text())["files"]
+
+        key = hashlib.sha256(json.dumps({"bank": manifest(folder), "fg": manifest(fg_folder), "limit": limit},
+                                        sort_keys=True).encode()).hexdigest()[:16]
+        root = Path(cache)
+        root.mkdir(parents=True, exist_ok=True)
+        d = root / key
+        with open(root / f"{key}.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if not (d / "DONE.json").exists():
+                b = cls.from_folder(folder, fg_folder=fg_folder, verify=verify, limit=limit)
+                d.mkdir(parents=True, exist_ok=True)
+                for name in cls.ARRAYS:
+                    t = getattr(b, name)
+                    if t is not None:
+                        np.save(d / f"{name}.npy", t.numpy())
+                np.save(d / "r0.npy", b.r0)
+                np.save(d / "index.npy", b.index)
+                (d / "DONE.json").write_text(json.dumps({"base_pix": b.base_pix, "n": len(b)}))
+                del b
+            fcntl.flock(lock, fcntl.LOCK_UN)
+        out = cls.__new__(cls)
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", message=".*not writable.*")    # read-only by design: never written
+            for name in cls.ARRAYS:
+                f = d / f"{name}.npy"
+                setattr(out, name, torch.from_numpy(np.load(f, mmap_mode="r")) if f.exists() else None)
+        out.r0 = np.load(d / "r0.npy")
+        out.index = np.load(d / "index.npy")
+        out.base_pix = float(json.loads((d / "DONE.json").read_text())["base_pix"])
+        out.num_pix = int(out.beta.shape[-1])
+        return out
+
+    ARRAYS = ("beta", "delta", "macro", "pm", "fg")
+
+    @classmethod
+    def from_folder(cls, folder, fg_folder=None, verify: bool = True, limit: int | None = None,
+                    cache=None) -> "Bank":
         """A triplet bank and (if the lenses have line-of-sight haloes) its foreground bank, which must have been
-        built from the same spec (checked) and cover the same lenses."""
+        built from the same spec (checked) and cover the same lenses.
+
+        cache (a folder): the loaded arrays are written there once as .npy files and opened memory-mapped, so two
+        training processes on one machine (one per GPU, D-162 "Two runs per session") read one copy of the bank
+        from the page cache instead of holding one copy each. The first process builds the copy under a file lock;
+        the second waits and opens it. The copy's name is a hash of the bank manifests and the limit, so another
+        bank or size never reuses it."""
+        if cache is not None:
+            return cls._from_cache(folder, fg_folder, verify, limit, cache)
         from lenser.sim import bank as B
 
         b = B.load(folder, verify=verify, limit=limit, stack_deltas=True)

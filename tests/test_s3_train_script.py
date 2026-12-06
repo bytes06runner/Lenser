@@ -91,6 +91,13 @@ def test_teacher_student_and_timing_stages_run_and_resume(tmp_path):
         assert r.returncode == 0, (name, r.stderr[-3000:])
         res = json.loads((tmp_path / f"ab{name}" / "results.json").read_text())["results"]
         assert res["ablation"] == name and ("teacher_sha256" in res) == (name != "B")
+    # D-162 "Two runs per session": the shared memory-mapped bank copy trains exactly as the in-memory bank
+    r = run("--stage", "student", "--out", str(tmp_path / "abB_cache"), "--ablation", "B",
+            "--bank-cache", str(tmp_path / "cache"))
+    assert r.returncode == 0, r.stderr[-3000:]
+    hc = json.loads((tmp_path / "abB_cache" / "results.json").read_text())["results"]["history"]
+    hb = json.loads((tmp_path / "abB" / "results.json").read_text())["results"]["history"]
+    assert hc == hb and len(list((tmp_path / "cache").glob("*/DONE.json"))) == 2     # train and val banks
     r = run("--stage", "student", "--out", str(tmp_path / "noteacher"))
     assert r.returncode != 0 and "--teacher is needed" in r.stderr
     r = run("--stage", "teacher", "--out", str(tmp_path / "abT"), "--ablation", "A")

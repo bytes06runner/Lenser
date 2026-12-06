@@ -4,6 +4,8 @@ import ast
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 BANK = [f"p6_s3_bank_v2_t{k}" for k in range(4)] + ["p6_s3_bank_v2_val"]
 
@@ -133,3 +135,36 @@ def test_bank_folders_found_through_symlinked_folders(tmp_path):
     assert mod.bank_folders(tmp_path / "data", "bank", "train") == [link]
     job = _job()
     assert list(job.walk_files(tmp_path / "data", "SPEC.json")) == [link / "SPEC.json"]
+
+
+def test_m7_job_pair_mode_builds_two_runs_on_two_gpus(tmp_path, monkeypatch):
+    """D-162 'Two runs per session': --also overrides only the keys it names, refuses a no-op or unknown key, and
+    the two commands differ only in their run settings and share the bank cache."""
+    import types
+
+    job = _job()
+    base = {"seed": 0, "n_lenses": 30000, "ablation": None, "tag": ""}
+    assert job.parse_also("seed=1", base) == dict(base, seed=1)
+    assert job.parse_also("ablation=C", base) == dict(base, ablation="C")
+    assert job.parse_also("n_lenses=15000,seed=2", base) == dict(base, n_lenses=15000, seed=2)
+    for bad in ("seed=0", "lr=1", "ablation=D", "seed="):
+        with pytest.raises(SystemExit):
+            job.parse_also(bad, base)
+    roots = [tmp_path / "in"]
+    t = roots[0] / "k" / "s3train" / "teacher_s0"
+    t.mkdir(parents=True)
+    (t / "teacher.pt").write_bytes(b"x")
+    args = types.SimpleNamespace(stage="student", teacher_run="teacher_s0")
+    cache = tmp_path / "cache"
+    runs = [base, job.parse_also("ablation=B", base)]
+    cmds = [job.run_command(args, r, roots, tmp_path, tmp_path / "out", tmp_path / "s", tmp_path / "d", 100.0, cache)
+            for r in runs]
+    (n0, c0), (n1, c1) = cmds
+    assert (n0, n1) == ("student_n30000_s0", "student_n30000_s0_ablationB")
+    assert c0[c0.index("--bank-cache") + 1] == c1[c1.index("--bank-cache") + 1] == str(cache)
+    assert "--teacher" in c0 and "--teacher" not in c1 and c1[c1.index("--ablation") + 1] == "B"
+    monkeypatch.setattr(job, "count_gpus", lambda: 1)
+    with pytest.raises(SystemExit, match="two GPUs"):
+        job.main(["--out", str(tmp_path / "o"), "--restore-from", str(roots[0]), "--stage", "student",
+                  "--n-lenses", "30000", "--also", "seed=1"])
+

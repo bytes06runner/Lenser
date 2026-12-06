@@ -12,6 +12,11 @@ Output: <out>/s3train/<run>/ (results.json, checkpoint.pt, teacher.pt or student
 scratch folder outside <out>. The script stops itself before Kaggle's session limit (--max-hours) after saving a
 checkpoint; the job then exits 0 so the output is kept, and a new session with this output attached resumes.
 
+--also KEY=VALUE[,KEY=VALUE] (D-162 "Two runs per session"): a second run in the same session on the second GPU, with
+the first run's settings except the keys given (seed, n_lenses, ablation, tag), e.g. --also seed=1. Kaggle charges
+the whole T4 x2 session, and one run uses one GPU, so a pair costs the GPU hours of one run. Both runs read one
+memory-mapped copy of the banks (scripts/s3_train.py --bank-cache), so the RAM holds the bank once.
+
 --train-from-val (timing only): the validation bank stands in for the training bank, so seconds per step can be
 measured before the training bank is complete. A results file made this way records it in its arguments.
 """
@@ -114,6 +119,58 @@ def run_name(stage: str, n_lenses: int | None, seed: int, tag: str) -> str:
     return f"{name}_{tag}" if tag else name
 
 
+def parse_also(text: str, base: dict) -> dict:
+    """The second run's settings: the first run's (base) with the KEY=VALUE pairs of --also replacing them."""
+    out = dict(base)
+    for item in filter(None, (t.strip() for t in text.split(","))):
+        k, _, v = item.partition("=")
+        k = k.strip().replace("-", "_")
+        if k not in ("seed", "n_lenses", "ablation", "tag") or not v:
+            raise SystemExit(f"--also: unknown or empty setting {item!r} (seed, n_lenses, ablation, tag)")
+        out[k] = int(v) if k in ("seed", "n_lenses") else v
+    if out.get("ablation") not in (None, "A", "B", "C"):
+        raise SystemExit(f"--also: unknown ablation {out['ablation']!r}")
+    if out == base:
+        raise SystemExit("--also must change at least one setting")
+    return out
+
+
+def count_gpus() -> int:
+    try:
+        r = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return 0
+    return sum(1 for line in r.stdout.splitlines() if line.startswith("GPU "))
+
+
+def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, scratch: Path, data: Path,
+                max_seconds: float, bank_cache: Path | None) -> tuple[str, list[str]]:
+    """(run folder name, command) for one training run; copies an earlier checkpoint of the same run in to resume."""
+    tag = run["tag"] or (f"ablation{run['ablation']}" if run["ablation"] else "")
+    name = run_name(args.stage, run["n_lenses"], run["seed"], tag)
+    out = out_root / "s3train" / name
+    out.mkdir(parents=True, exist_ok=True)
+    prev = find_one(roots, f"s3train/{name}/checkpoint.pt")
+    if prev is not None and not (out / "checkpoint.pt").exists():
+        shutil.copy2(prev, out / "checkpoint.pt")
+        print(f"{name}: resuming from {prev}", flush=True)
+    cmd = [sys.executable, str(repo / "scripts/s3_train.py"), "--config", CONFIG, "--stage", args.stage,
+           "--data", str(data), "--out", str(out), "--work", str(scratch / "work" / name), "--seed", str(run["seed"]),
+           "--max-seconds", str(max_seconds)]
+    if bank_cache is not None:
+        cmd += ["--bank-cache", str(bank_cache)]
+    if run["n_lenses"]:
+        cmd += ["--n-lenses", str(run["n_lenses"])]
+    if run["ablation"]:
+        cmd += ["--ablation", run["ablation"]]
+    if args.stage == "student" and run["ablation"] != "B":       # ablation B trains without the teacher
+        tp = find_one(roots, f"s3train/{args.teacher_run}/teacher.pt")
+        if tp is None:
+            raise SystemExit(f"no s3train/{args.teacher_run}/teacher.pt in the inputs")
+        cmd += ["--teacher", str(tp)]
+    return name, cmd
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[3]))
@@ -125,6 +182,7 @@ def main(argv=None) -> int:
     ap.add_argument("--teacher-run", default="teacher_s0")
     ap.add_argument("--ablation", default=None, choices=["A", "B", "C"], help="D-160 ablation (student stage)")
     ap.add_argument("--tag", default="", help="suffix for the run folder (default: ablation<name>)")
+    ap.add_argument("--also", default=None, help="a second run on the second GPU: KEY=VALUE[,KEY=VALUE]")
     ap.add_argument("--max-hours", type=float, default=11.0)
     ap.add_argument("--train-from-val", action="store_true", help="timing only")
     ap.add_argument("--scratch", default="/tmp/s3scratch")
@@ -132,6 +190,10 @@ def main(argv=None) -> int:
     if args.train_from_val and args.stage != "time":
         raise SystemExit("--train-from-val is for the timing stage only")
     t0 = time.time()
+    base = {"seed": args.seed, "n_lenses": args.n_lenses, "ablation": args.ablation, "tag": args.tag}
+    runs = [base] if args.also is None else [base, parse_also(args.also, base)]
+    if len(runs) == 2 and count_gpus() < 2:
+        raise SystemExit("--also needs two GPUs (T4 x2)")
     repo, out_root, scratch = Path(args.repo), Path(args.out), Path(args.scratch)
     roots = [Path(args.restore_from)]
     roots += unpack_archives(roots, scratch / "unpacked")
@@ -141,32 +203,28 @@ def main(argv=None) -> int:
     summary = build_data(roots, data, train_from_val=args.train_from_val)
     print("inputs:", json.dumps({k: len(v) for k, v in summary.items()}), flush=True)
 
-    tag = args.tag or (f"ablation{args.ablation}" if args.ablation else "")
-    run = run_name(args.stage, args.n_lenses, args.seed, tag)
-    out = out_root / "s3train" / run
-    out.mkdir(parents=True, exist_ok=True)
-    prev = find_one(roots, f"s3train/{run}/checkpoint.pt")
-    if prev is not None and not (out / "checkpoint.pt").exists():
-        shutil.copy2(prev, out / "checkpoint.pt")
-        print(f"resuming from {prev}", flush=True)
-    cmd = [sys.executable, str(repo / "scripts/s3_train.py"), "--config", CONFIG, "--stage", args.stage,
-           "--data", str(data), "--out", str(out), "--work", str(scratch / "work" / run), "--seed", str(args.seed),
-           "--max-seconds", str(args.max_hours * 3600 - (time.time() - t0))]
-    if args.n_lenses:
-        cmd += ["--n-lenses", str(args.n_lenses)]
-    if args.ablation:
-        cmd += ["--ablation", args.ablation]
-    if args.stage == "student" and args.ablation != "B":        # ablation B trains without the teacher
-        tp = find_one(roots, f"s3train/{args.teacher_run}/teacher.pt")
-        if tp is None:
-            raise SystemExit(f"no s3train/{args.teacher_run}/teacher.pt in the inputs")
-        cmd += ["--teacher", str(tp)]
-    rc = subprocess.run(cmd, cwd=repo).returncode
-    print(f"m7 job: run={run} rc={rc} in {(time.time() - t0) / 3600:.2f} h", flush=True)
-    if rc == 3:
-        print("time limit reached with a checkpoint saved: attach this output to a new session to resume", flush=True)
-        return 0
-    return rc
+    bank_cache = scratch / "bankcache" if len(runs) == 2 else None
+    max_seconds = args.max_hours * 3600 - (time.time() - t0)
+    cmds = [run_command(args, r, roots, repo, out_root, scratch, data, max_seconds, bank_cache) for r in runs]
+    if len({name for name, _ in cmds}) != len(cmds):
+        raise SystemExit(f"the two runs would share a folder: {[name for name, _ in cmds]}")
+    procs = []
+    for gpu, (name, cmd) in enumerate(cmds):
+        env = dict(os.environ)
+        if len(cmds) == 2:
+            env["CUDA_VISIBLE_DEVICES"] = str(gpu)
+        print(f"m7 job: starting {name}" + (f" on GPU {gpu}" if len(cmds) == 2 else ""), flush=True)
+        procs.append(subprocess.Popen(cmd, cwd=repo, env=env))
+    rcs = [p.wait() for p in procs]
+    worst = 0
+    for (name, _), rc in zip(cmds, rcs):
+        print(f"m7 job: run={name} rc={rc} in {(time.time() - t0) / 3600:.2f} h", flush=True)
+        if rc == 3:
+            print(f"{name}: time limit reached with a checkpoint saved: attach this output to a new session to resume",
+                  flush=True)
+        elif rc != 0:
+            worst = worst or rc
+    return worst
 
 
 if __name__ == "__main__":

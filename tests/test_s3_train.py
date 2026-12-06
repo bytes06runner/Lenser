@@ -55,6 +55,48 @@ def test_bank_maps_match_the_stored_classes_and_table(tiny):
 
 
 @needed
+def test_bank_cache_is_memory_mapped_identical_and_reused(tiny, tmp_path):
+    """D-162 'Two runs per session': the shared copy holds exactly the loaded bank, is opened memory-mapped, is
+    built once per (bank, limit) and two processes' opens agree."""
+    import threading
+
+    import torch
+
+    from lenser import s3_train as T
+
+    folder, _ = tiny
+    cache = tmp_path / "cache"
+    ref = T.Bank.from_folder(folder, limit=6)
+    got = []
+    threads = [threading.Thread(target=lambda: got.append(T.Bank.from_folder(folder, limit=6, cache=cache)))
+               for _ in range(2)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert len(got) == 2 and len(list(cache.glob("*/DONE.json"))) == 1     # built once under the lock
+    for b in got:
+        assert len(b) == 6 and b.num_pix == ref.num_pix and b.base_pix == ref.base_pix and b.fg is None
+        for name in ("beta", "delta", "macro", "pm"):
+            assert torch.equal(getattr(b, name), getattr(ref, name))
+        np.testing.assert_array_equal(b.r0, ref.r0)
+        np.testing.assert_array_equal(b.index, ref.index)
+        lens, label = np.array([0, 5, 2]), np.array([2, 1, 0])
+        for x, y in zip(b.maps(lens, label, torch.device("cpu")), ref.maps(lens, label, torch.device("cpu"))):
+            if isinstance(x, dict):
+                assert all(torch.equal(x[k], y[k]) for k in x)
+            else:
+                assert torch.equal(x, y)
+    import numpy as _np
+    assert isinstance(_np.load(next(cache.glob("*/beta.npy")), mmap_mode="r"), _np.memmap)
+    stamp = next(cache.glob("*/DONE.json")).stat().st_mtime_ns
+    T.Bank.from_folder(folder, limit=6, cache=cache)
+    assert next(cache.glob("*/DONE.json")).stat().st_mtime_ns == stamp             # reused, not rebuilt
+    T.Bank.from_folder(folder, cache=cache)
+    assert len(list(cache.glob("*/DONE.json"))) == 2                                # another size, another copy
+
+
+@needed
 def test_background_sigma_matches_noise_on_the_base_grid():
     import torch
 
@@ -219,3 +261,6 @@ def test_bank_with_line_of_sight_needs_and_uses_its_foreground_bank(tmp_path):
     B = T.Bank.from_folder(tmp_path / "t", fg_folder=tmp_path / "f")
     _, an = B.maps(np.array([0, 1]), np.array([2, 0]), torch.device("cpu"))
     assert an["fg"].shape == (2, 2, 16, 16) and an["fg"].abs().max() > 0
+    C = T.Bank.from_folder(tmp_path / "t", fg_folder=tmp_path / "f", cache=tmp_path / "cache")
+    _, ac = C.maps(np.array([0, 1]), np.array([2, 0]), torch.device("cpu"))
+    assert torch.equal(ac["fg"], an["fg"])
