@@ -244,3 +244,6 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-12-05 20:48 IST | Account A | P6 stage 3 (M7 build)
 - Train bank complete. Two painter fixes found on the first GPU sessions: float64 SIE for needle lenses and bank folders behind symlinks. Teacher seed 0 complete (no skipped steps, ECE bound passed); results committed. Timing run dropped (the teacher measured the speed). Pilot 5k pushed; 15k and 30k push as GPU slots free.
+
+## 2026-12-06 09:55 IST | Account A | P6 stage 3 (M7 build)
+- Pilots 5k and 15k running; student steps are more than twice as slow as teacher steps, so each run needs a resume session and the plan exceeded the weekly quota. Added two runs per session, one per GPU, with a shared memory-mapped bank (D-162 "Two runs per session"); four pair launchers committed (9f80d19), not pushed. pilot30k single run to be cancelled.
