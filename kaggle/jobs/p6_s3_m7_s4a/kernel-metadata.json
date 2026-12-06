@@ -1,0 +1,25 @@
+{
+  "id": "srijeetbanerjee/lenser-p6-s3-m7-s4a",
+  "title": "lenser-p6-s3-m7-s4a",
+  "code_file": "launch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "srijeetbanerjee/lenser-src",
+    "srijeetbanerjee/lenser-s3-inputs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-t0",
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-t1",
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-t2",
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-t3",
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-val",
+    "srijeetbanerjee/lenser-p6-s3-m7-teacher"
+  ],
+  "model_sources": []
+}
