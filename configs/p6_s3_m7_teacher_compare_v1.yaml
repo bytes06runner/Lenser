@@ -1,0 +1,95 @@
+# D-164 development pair. Both arms use the same shortened schedule, common validation and seed.
+# M7 teacher-off changes only the distillation term. This run cannot support a v3 claim.
+bank_config: configs/p6_s3_bank_v2.yaml
+recipe_preset: deeplensesim_model_I
+sources:
+  train_record: results/p6/s3_sources_train_v1.json
+  val_record: results/p6/s3_sources_val_v1.json
+prior:
+  source_shares:
+    real: 0.4
+    clumpy: 0.3
+    sersic: 0.3
+  flux_factor_log_uniform:
+  - 0.25
+  - 20.0
+  sersic_r_log_uniform:
+  - 0.08
+  - 0.6
+  sersic_n_uniform:
+  - 0.5
+  - 4.0
+  sersic_e_max: 0.5
+  clumps_count:
+  - 1
+  - 5
+  clumps_flux_share:
+  - 0.1
+  - 0.6
+  clumps_r_log_uniform:
+  - 0.02
+  - 0.1
+  clumps_spread:
+  - 0.3
+  - 1.5
+  psf_shares:
+    gaussian: 0.5
+    moffat: 0.5
+  psf_fwhm_log_uniform:
+  - 0.06
+  - 0.8
+  moffat_beta_uniform:
+  - 2.0
+  - 5.0
+  pixel_scale:
+    keep_probability: 0.3
+    uniform:
+    - 0.03
+    - 0.15
+  background_rms_log_uniform:
+  - 0.005
+  - 0.16
+  log10_exp_time_uniform:
+  - 3.0
+  - 3.5
+  double_poisson_probability: 0.5
+batch:
+  batch_size: 128
+  clean_share: 0.3
+  paired_share: 0.36
+  supersampling: 4
+  cond_jitter: 0.02
+train:
+  steps: 6000
+  lr: 0.001
+  weight_decay: 0.001
+  warmup_steps: 500
+  alpha: 0.5
+  dro_eta: 0.01
+  eval_every: 1000
+  amp: true
+teacher:
+  steps: 21000
+  lr: 0.001
+  weight_decay: 0.001
+  warmup_steps: 500
+  ece_bound: 0.02
+validation:
+  n_images: 3072
+  seed: 20261207
+pilot:
+  bank_sizes:
+  - 5000
+  - 15000
+  - 30000
+  n_gap_images: 3072
+model:
+  pretrained: true
+timing:
+  steps: 40
+  warmup: 5
+plan:
+  teacher_effect:
+    model: student
+    runs: 2
+    steps: 6000

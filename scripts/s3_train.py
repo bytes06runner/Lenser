@@ -54,6 +54,7 @@ ABLATIONS = {
     "A": {"batch": {"known_noise": False}, "n_cond": 0},                     # no change 2: no condition information
     "B": {"batch": {"clean_share": 0.0, "paired_share": 0.0}, "train": {"alpha": 0.0}, "teacher": False},
     "C": {"prior": {"source_shares": {"real": 0.0, "clumpy": 0.0, "sersic": 1.0}}},  # Sersic-only sources
+    "teacher_off": {"train": {"alpha": 0.0}, "teacher": False},                 # D-164: isolate distillation
 }
 
 

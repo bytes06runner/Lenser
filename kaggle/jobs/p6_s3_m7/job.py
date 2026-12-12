@@ -38,6 +38,7 @@ from pathlib import Path
 CONFIG = "configs/p6_s3_m7_v1.yaml"
 INPUT_MANIFEST = "data/manifests/s3_m7_bank_inputs_v1.json"
 RESUME_SMOKE_PASSED = 4
+ABLATIONS = ("A", "B", "C", "teacher_off")
 PARTS = {0: "train", 1: "val"}
 
 
@@ -138,7 +139,7 @@ def parse_also(text: str, base: dict) -> dict:
         if k not in ("seed", "n_lenses", "ablation", "tag") or not v:
             raise SystemExit(f"--also: unknown or empty setting {item!r} (seed, n_lenses, ablation, tag)")
         out[k] = int(v) if k in ("seed", "n_lenses") else v
-    if out.get("ablation") not in (None, "A", "B", "C"):
+    if out.get("ablation") not in (None, *ABLATIONS):
         raise SystemExit(f"--also: unknown ablation {out['ablation']!r}")
     if out == base:
         raise SystemExit("--also must change at least one setting")
@@ -173,7 +174,7 @@ def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, 
         print(f"{name}: resuming from {prev}", flush=True)
     if args.require_resume and prev is None:
         raise SystemExit(f"no checkpoint found for required continuation {name}")
-    cmd = [sys.executable, str(repo / "scripts/s3_train.py"), "--config", CONFIG, "--stage", args.stage,
+    cmd = [sys.executable, str(repo / "scripts/s3_train.py"), "--config", args.config, "--stage", args.stage,
            "--data", str(data), "--out", str(out), "--work", str(scratch / "work" / name), "--seed", str(run["seed"]),
            "--max-seconds", str(max_seconds)]
     if bank_cache is not None:
@@ -184,7 +185,7 @@ def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, 
         cmd += ["--ablation", run["ablation"]]
     if args.resume_steps is not None:
         cmd += ["--resume-steps", str(args.resume_steps), "--require-legacy-resume"]
-    if args.stage == "student" and run["ablation"] != "B":       # ablation B trains without the teacher
+    if args.stage == "student" and run["ablation"] not in ("B", "teacher_off"):
         tp = find_one(roots, f"s3train/{args.teacher_run}/teacher.pt")
         if tp is None:
             raise SystemExit(f"no s3train/{args.teacher_run}/teacher.pt in the inputs")
@@ -195,13 +196,14 @@ def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[3]))
+    ap.add_argument("--config", default=CONFIG)
     ap.add_argument("--out", required=True)
     ap.add_argument("--restore-from", required=True, help="the attached inputs (/kaggle/input)")
     ap.add_argument("--stage", required=True, choices=["time", "teacher", "student"])
     ap.add_argument("--n-lenses", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--teacher-run", default="teacher_s0")
-    ap.add_argument("--ablation", default=None, choices=["A", "B", "C"], help="D-160 ablation (student stage)")
+    ap.add_argument("--ablation", default=None, choices=ABLATIONS, help="student training ablation")
     ap.add_argument("--tag", default="", help="suffix for the run folder (default: ablation<name>)")
     ap.add_argument("--also", default=None, help="a second run on the second GPU: KEY=VALUE[,KEY=VALUE]")
     ap.add_argument("--max-hours", type=float, default=11.0)

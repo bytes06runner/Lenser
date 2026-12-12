@@ -154,7 +154,8 @@ def test_m7_job_pair_mode_builds_two_runs_on_two_gpus(tmp_path, monkeypatch):
     t = roots[0] / "k" / "s3train" / "teacher_s0"
     t.mkdir(parents=True)
     (t / "teacher.pt").write_bytes(b"x")
-    args = types.SimpleNamespace(stage="student", teacher_run="teacher_s0", resume_steps=None, require_resume=False)
+    args = types.SimpleNamespace(stage="student", teacher_run="teacher_s0", resume_steps=None, require_resume=False,
+                                 config=job.CONFIG)
     cache = tmp_path / "cache"
     runs = [base, job.parse_also("ablation=B", base)]
     cmds = [job.run_command(args, r, roots, tmp_path, tmp_path / "out", tmp_path / "s", tmp_path / "d", 100.0, cache)
@@ -163,6 +164,10 @@ def test_m7_job_pair_mode_builds_two_runs_on_two_gpus(tmp_path, monkeypatch):
     assert (n0, n1) == ("student_n30000_s0", "student_n30000_s0_ablationB")
     assert c0[c0.index("--bank-cache") + 1] == c1[c1.index("--bank-cache") + 1] == str(cache)
     assert "--teacher" in c0 and "--teacher" not in c1 and c1[c1.index("--ablation") + 1] == "B"
+    isolated = job.parse_also("ablation=teacher_off", base)
+    _, c_off = job.run_command(args, isolated, roots, tmp_path, tmp_path / "out", tmp_path / "s",
+                               tmp_path / "d", 100.0, cache)
+    assert "--teacher" not in c_off and c_off[c_off.index("--ablation") + 1] == "teacher_off"
     monkeypatch.setattr(job, "count_gpus", lambda: 1)
     with pytest.raises(SystemExit, match="two GPUs"):
         job.main(["--out", str(tmp_path / "o"), "--restore-from", str(roots[0]), "--stage", "student",
