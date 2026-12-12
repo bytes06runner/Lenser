@@ -75,7 +75,7 @@ def test_teacher_student_and_timing_stages_run_and_resume(tmp_path):
     assert r.returncode == 3, r.stderr[-3000:]
     r = run("--stage", "student", "--out", str(tmp_path / "s"), "--teacher", str(tmp_path / "t" / "teacher.pt"),
             "--resume-steps", "1")
-    assert r.returncode == 3 and "stopping at step 2 (resume smoke limit)" in r.stdout, r.stderr[-3000:]
+    assert r.returncode == 4 and "stopping at step 2 (resume smoke limit)" in r.stdout, r.stderr[-3000:]
     r = run("--stage", "student", "--out", str(tmp_path / "s"), "--teacher", str(tmp_path / "t" / "teacher.pt"),
             "--n-lenses", "8")
     assert r.returncode == 0, r.stderr[-3000:]
@@ -122,18 +122,25 @@ def test_checkpoint_migration_accepts_only_the_named_digest(tmp_path, monkeypatc
     from lenser.hashing import file_sha256
 
     trainer = load_module("scripts/s3_train.py", "s3_train_checkpoint")
-    actual = {"commit": "repair", "n_lenses": 5000, "seed": 0}
-    saved = dict(actual, commit=trainer.LEGACY_PILOT_COMMIT)
+    banks = {"bank_train": "expected"}
+    manifest = tmp_path / trainer.BANK_INPUTS
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(json.dumps({"merged": banks, "pilot_checkpoints": {}}))
+    monkeypatch.setattr(trainer, "ROOT", tmp_path)
+    saved = {"commit": trainer.LEGACY_PILOT_COMMIT, "n_lenses": 5000, "seed": 0}
+    actual = dict(saved, commit="repair", bank_manifests=banks, teacher_temperature=trainer.LEGACY_TEACHER_TEMPERATURE)
     path = tmp_path / "checkpoint.pt"
     torch.save({"fingerprint": saved, "state": {}, "dro": {"w": torch.tensor([1.0])}}, path)
     with pytest.raises(SystemExit, match="belongs to another run"):
         trainer.load_checkpoint(path, actual)
-    monkeypatch.setitem(trainer.LEGACY_PILOT_SHA256, 5000, file_sha256(path))
+    manifest.write_text(json.dumps({"merged": banks, "pilot_checkpoints": {"5000": file_sha256(path)}}))
     checkpoint = trainer.load_checkpoint(path, actual)
     assert checkpoint["state"]["checkpoint_migrated_from_commit"] == trainer.LEGACY_PILOT_COMMIT
     assert checkpoint["dro"]["w"].device.type == "cpu"
     with pytest.raises(SystemExit, match="belongs to another run"):
         trainer.load_checkpoint(path, dict(actual, seed=1))
+    with pytest.raises(SystemExit, match="requires its original banks"):
+        trainer.load_checkpoint(path, dict(actual, bank_manifests={"bank_train": "replacement"}))
 
 
 @needed

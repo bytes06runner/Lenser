@@ -42,11 +42,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 SAVE_EVERY = 500
 MAX_BAD_STEPS = 50          # non-finite losses skipped before a run stops with an error
+RESUME_SMOKE_PASSED = 4     # the Kaggle job requires this exit code from both smoke workers
 LEGACY_PILOT_COMMIT = "89947c8d35d88fcdcc44a3730b12a35cfe4e7ef2"
-LEGACY_PILOT_SHA256 = {
-    5000: "a2d064aaf8cdc135872ddb8fcbeb2c0d779e7009f36c9e3caec4211433260306",
-    15000: "9cd5d1b6a4094352e7d328bbb61e9bff7bc854578c7e962f1575da006e81b8b0",
-}
+LEGACY_TEACHER_TEMPERATURE = 1.0279439275106705
+BANK_INPUTS = "data/manifests/s3_m7_bank_inputs_v1.json"
 
 # D-160 ablations, applied on top of the config (student stage only). The fixed validation set follows the run's own
 # training setting (the same whitening, prior and batch mix), because it selects the training step on training-side
@@ -180,20 +179,28 @@ def atomic_save(obj, path: Path) -> None:
     os.replace(tmp, path)
 
 
-def load_checkpoint(path: Path, fingerprint: dict) -> dict:
+def load_checkpoint(path: Path, fingerprint: dict, require_legacy: bool = False) -> dict:
     """Keep checkpoint state on CPU. The model and optimizer move their own state to the training device."""
     import torch
 
     from lenser.hashing import file_sha256
 
+    record = json.loads((ROOT / BANK_INPUTS).read_text())
+    known_digest = record["pilot_checkpoints"].get(str(fingerprint["n_lenses"]))
+    if require_legacy and (known_digest is None or file_sha256(path) != known_digest):
+        raise SystemExit(f"{path} does not match the original development checkpoint")
     checkpoint = torch.load(path, map_location="cpu", weights_only=False)
     saved = checkpoint.get("fingerprint")
-    if saved == fingerprint:
+    if saved == fingerprint and not require_legacy:
         return checkpoint
     # Only these two downloaded development checkpoints may cross the CUDA restore repair.
     legacy = dict(fingerprint, commit=LEGACY_PILOT_COMMIT)
     legacy.pop("bank_manifests", None)  # the original run did not record these
-    if saved == legacy and file_sha256(path) == LEGACY_PILOT_SHA256.get(fingerprint["n_lenses"]):
+    legacy.pop("teacher_temperature", None)
+    if saved == legacy and known_digest is not None and (require_legacy or file_sha256(path) == known_digest):
+        if fingerprint.get("bank_manifests") != record["merged"] or \
+                fingerprint.get("teacher_temperature") != LEGACY_TEACHER_TEMPERATURE:
+            raise SystemExit("legacy pilot requires its original banks and teacher temperature")
         checkpoint["state"]["checkpoint_migrated_from_commit"] = LEGACY_PILOT_COMMIT
         return checkpoint
     raise SystemExit(f"{path} belongs to another run (commit, config, arguments or teacher differ): "
@@ -261,6 +268,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--steps", type=int, default=None, help="override the config's steps (smoke tests only)")
     ap.add_argument("--max-seconds", type=float, default=None)
     ap.add_argument("--resume-steps", type=int, help="stop after this many steps of a restored run for a smoke test")
+    ap.add_argument("--require-legacy-resume", action="store_true", help="verify the original development checkpoint")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--allow-dirty", action="store_true", help="throwaway debug runs only")
     ap.add_argument("--work", default=None, help="scratch folder for the merged bank links (default OUT/work); "
@@ -403,11 +411,12 @@ def main(argv: list[str] | None = None) -> int:
     fingerprint = {"commit": provenance.git_commit(ROOT), "config_sha256": hashlib.sha256(
                        json.dumps(cfg, sort_keys=True).encode()).hexdigest(),
                    "stage": args.stage, "seed": args.seed, "n_lenses": len(train_bank), "ablation": args.ablation,
-                   "teacher_sha256": common.get("teacher_sha256"), "bank_manifests": bank_manifests}
+                   "teacher_sha256": common.get("teacher_sha256"), "teacher_temperature": temp,
+                   "bank_manifests": bank_manifests}
     ckpt = out / "checkpoint.pt"
     state = {"step": 0, "history": [], "best": {"score": float("inf"), "step": -1}, "best_state": None}
     if ckpt.exists():
-        c = load_checkpoint(ckpt, fingerprint)
+        c = load_checkpoint(ckpt, fingerprint, require_legacy=args.require_legacy_resume)
         model.load_state_dict(c["model"])
         opt.load_state_dict(c["opt"])
         amp.load_state_dict(c["amp"])
@@ -417,9 +426,11 @@ def main(argv: list[str] | None = None) -> int:
         gen.set_state(c["gen"])
         state = c["state"]
         print(f"resumed at step {state['step']}", flush=True)
+    elif args.require_legacy_resume:
+        raise SystemExit("--require-legacy-resume requires a checkpoint")
     stop_step = None
     if args.resume_steps is not None:
-        if not ckpt.exists() or args.resume_steps < 1 or state["step"] >= ts.steps:
+        if not ckpt.exists() or args.resume_steps < 1 or state["step"] + args.resume_steps > ts.steps:
             raise SystemExit("--resume-steps requires a resumable checkpoint and a positive step count")
         stop_step = state["step"] + args.resume_steps
 
@@ -430,6 +441,8 @@ def main(argv: list[str] | None = None) -> int:
 
     run_loss, run_acc, t_log = [], [], time.time()
     while state["step"] < ts.steps:
+        if stop_step is not None and args.max_seconds is not None and time.time() - t_start > args.max_seconds:
+            raise SystemExit("GPU resume check timed out")
         step = state["step"]
         for g in opt.param_groups:
             g["lr"] = T.lr_at(step, ts)
@@ -437,7 +450,10 @@ def main(argv: list[str] | None = None) -> int:
                          want_teacher=(is_teacher or teacher is not None), paint_student=not is_teacher)
         if is_teacher:
             b["x"] = b["xt"]
+        scale_before = amp.get_scale() if stop_step is not None else None
         r = T.train_step(model, opt, amp, b, dro, ts, teacher=teacher)
+        if stop_step is not None and (r["skipped"] or amp.get_scale() < scale_before):
+            raise FloatingPointError("GPU resume check did not complete an optimizer update")
         if r["skipped"]:
             state["skipped_steps"] = state.get("skipped_steps", 0) + 1
             dg = r["diag"]
@@ -472,10 +488,10 @@ def main(argv: list[str] | None = None) -> int:
                 state["best_state"] = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         if state["step"] % SAVE_EVERY == 0:
             save()
-        if state["step"] == stop_step and state["step"] < ts.steps:
+        if state["step"] == stop_step:
             save()
             print(f"stopping at step {state['step']} (resume smoke limit)", flush=True)
-            return 3
+            return RESUME_SMOKE_PASSED
         if state["step"] < ts.steps and args.max_seconds is not None and time.time() - t_start > args.max_seconds:
             save()
             print(f"stopping at step {state['step']} (time limit); re-run to resume", flush=True)

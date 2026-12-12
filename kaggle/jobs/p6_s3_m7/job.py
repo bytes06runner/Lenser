@@ -37,6 +37,7 @@ from pathlib import Path
 
 CONFIG = "configs/p6_s3_m7_v1.yaml"
 INPUT_MANIFEST = "data/manifests/s3_m7_bank_inputs_v1.json"
+RESUME_SMOKE_PASSED = 4
 PARTS = {0: "train", 1: "val"}
 
 
@@ -114,7 +115,7 @@ def find_one(roots: list[Path], rel: str) -> Path | None:
 def verify_inputs(summary: dict, record: Path) -> None:
     actual = {part: sorted(hashlib.sha256((Path(folder) / "BANK.json").read_bytes()).hexdigest()
                            for folder in folders) for part, folders in summary.items()}
-    if actual != json.loads(record.read_text()):
+    if actual != json.loads(record.read_text())["parts"]:
         raise SystemExit("mounted bank manifests differ from the committed M7 inputs")
 
 
@@ -160,10 +161,17 @@ def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, 
     out = out_root / "s3train" / name
     out.mkdir(parents=True, exist_ok=True)
     prev = find_one(roots, f"s3train/{name}/checkpoint.pt")
+    if args.resume_steps is not None:
+        digests = json.loads((repo / INPUT_MANIFEST).read_text())["pilot_checkpoints"]
+        if prev is None:
+            raise SystemExit(f"no original checkpoint found for {name}")
+        with prev.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digests.get(str(run["n_lenses"])):
+                raise SystemExit(f"wrong original checkpoint for {name}")
     if prev is not None and not (out / "checkpoint.pt").exists():
         shutil.copy2(prev, out / "checkpoint.pt")
         print(f"{name}: resuming from {prev}", flush=True)
-    if (getattr(args, "require_resume", False) or getattr(args, "resume_steps", None) is not None) and prev is None:
+    if args.require_resume and prev is None:
         raise SystemExit(f"no checkpoint found for required continuation {name}")
     cmd = [sys.executable, str(repo / "scripts/s3_train.py"), "--config", CONFIG, "--stage", args.stage,
            "--data", str(data), "--out", str(out), "--work", str(scratch / "work" / name), "--seed", str(run["seed"]),
@@ -174,8 +182,8 @@ def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, 
         cmd += ["--n-lenses", str(run["n_lenses"])]
     if run["ablation"]:
         cmd += ["--ablation", run["ablation"]]
-    if getattr(args, "resume_steps", None) is not None:
-        cmd += ["--resume-steps", str(args.resume_steps)]
+    if args.resume_steps is not None:
+        cmd += ["--resume-steps", str(args.resume_steps), "--require-legacy-resume"]
     if args.stage == "student" and run["ablation"] != "B":       # ablation B trains without the teacher
         tp = find_one(roots, f"s3train/{args.teacher_run}/teacher.pt")
         if tp is None:
@@ -222,6 +230,8 @@ def main(argv=None) -> int:
 
     bank_cache = scratch / "bankcache" if len(runs) == 2 else None
     max_seconds = args.max_hours * 3600 - (time.time() - t0)
+    if max_seconds <= 0:
+        raise SystemExit("preparation used the entire job time budget")
     cmds = [run_command(args, r, roots, repo, out_root, scratch, data, max_seconds, bank_cache) for r in runs]
     if len({name for name, _ in cmds}) != len(cmds):
         raise SystemExit(f"the two runs would share a folder: {[name for name, _ in cmds]}")
@@ -236,7 +246,10 @@ def main(argv=None) -> int:
     worst = 0
     for (name, _), rc in zip(cmds, rcs):
         print(f"m7 job: run={name} rc={rc} in {(time.time() - t0) / 3600:.2f} h", flush=True)
-        if rc == 3:
+        if args.resume_steps is not None:
+            if rc != RESUME_SMOKE_PASSED:
+                worst = worst or 1
+        elif rc == 3:
             print(f"{name}: time limit reached with a checkpoint saved: attach this output to a new session to resume",
                   flush=True)
         elif rc != 0:
