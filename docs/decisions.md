@@ -1494,3 +1494,29 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
     - Runs already started keep their commit (89947c8): a resumed checkpoint must come from the same commit (fingerprint). So the 5k and 15k pilots resume alone. The remaining eight student runs go in four pairs: seeds 0+1 (seed 0 also completes the bank-size pilot), seeds 2+3, seed 4 + ablation A, ablations B + C. The single-run `lenser-p6-s3-m7-pilot30k` version is replaced by the seeds 0+1 pair.
   - Known limitation, kept: the memorisation gap's "unseen" lenses are validation lenses, which also choose the checkpoint, so the gap may be slightly underestimated. It is a sizing diagnostic, not a registered result.
 - **In plain words (drafted 2026-12-05, not Srijeet's own words):** the network is told how blurry and noisy each picture is. It is trained to be right and honest about its doubt, with extra attention to whichever kind of picture it is worst at. A "teacher" that sees perfect pictures shows it how sure it should be. The heavy lens maths is done once on CPUs and stored, and the GPU only draws pictures from it and trains.
+
+### D-163 | 2026-12-12 | P6 | Recover the development pilots and audit the teacher before scaling M7
+
+- Kaggle marked the small and medium bank-size sessions complete when they stopped as designed at the time
+  limit. They produced checkpoints and partial logs. The standalone large-bank session was cancelled. No
+  pilot has written its final bank-size diagnostic, so the size choice remains open.
+- Independent review found that loading the optimizer checkpoint directly onto CUDA also moves the
+  group-DRO weights to CUDA. The group-DRO calculations use CPU counts and moving averages. Restore the
+  checkpoint on the CPU and let PyTorch move the model and optimizer states they own. Only the two exact
+  original pilot files may cross from the historical pin. The trainer checks the original recipe, teacher
+  and bank identities and records the migration in the resumed result.
+- Bank folders are checked against the committed input manifest. The merged counts, lens-index ranges and
+  file hashes are checked before the bank is used. Ordinary checkpoints record the merged input identities
+  and teacher temperature.
+- Recovery check: one bounded Kaggle session, with one original checkpoint assigned to each T4. Verify that
+  both workers advance through the smoke steps with finite losses and completed optimizer updates. The
+  launcher requires both success codes. The short session is a development check and produces no scientific
+  result. Srijeet authorised the available weekly quota. Hold the full-size pairs while the development
+  controls and bank-size decision remain open.
+- The teacher's initial temperature fit and scoring reused lenses and source galaxies across the row split.
+  The existing result stays as a record of the original development check. Before confirmatory use, reserve
+  new grouped data for independent calibration, compare a matched teacher-off student, and check model
+  behaviour with nuisance-only controls. Treat the clean-view teacher loss as a training method with an
+  empirical test. The assumed sufficiency of the clean view does not follow for the render grids in use.
+- Research comparison and proposed development controls are in the latest section of
+  `docs/research/P6_stage3_plan.md`. No v3 test images were opened for this work.
