@@ -256,3 +256,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   verification, published the audited code to main, and submitted the bounded two-GPU check.
 - Documented matched external baselines and reserved a targeted development check of teacher calibration
   on unused real-source lens simulations. No v3 data were opened.
+
+## 2026-12-12 22:55 IST | Account A | P6 Stage 3 development
+- Completed the targeted teacher recheck on disjoint unused lens and real-source IDs with the original
+  Kaggle validation bank. The newly fitted temperature missed the historical calibration screen on the
+  scoring set. D-164 records the limits and the matched teacher control needed before scaling.

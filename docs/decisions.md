@@ -1520,3 +1520,19 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   empirical test. The assumed sufficiency of the clean view does not follow for the render grids in use.
 - Research comparison and proposed development controls are in the latest section of
   `docs/research/P6_stage3_plan.md`. No v3 test images were opened for this work.
+
+### D-164 | 2026-12-12 | P6 | The discarded teacher calibration split is followed by a grouped development check
+
+- Replayed the original teacher validation draws and verified their identity. Used the original Kaggle bank
+  rather than the locally rendered version, whose shard hashes differ, with the verified foreground bank.
+  The raw teacher weights match the committed teacher record.
+- `scripts/s3_teacher_recheck.py` used distinct, previously unused lens and real COSMOS IDs to fit
+  and score a temperature. The result is `results/p6/s3_teacher_recheck_v1.json`. On this subset, applying
+  the newly fitted temperature worsened the top-label calibration point estimate and slightly worsened
+  held-out log loss and Brier. The calibrated point estimate missed the earlier calibration screen. The
+  conservative interval is too wide to establish the underlying error against that screen. The scope is
+  noiseless simulated views with real source stamps.
+- The result changes the order of work. Complete the bounded restoration check, then compare teacher-on
+  and teacher-off training on a budgeted development run with the same other settings. Judge them by
+  student behaviour under degradation and keep the convenient raw teacher score as a reference. Hold
+  production seeds pending that evidence. No v3 claim changes.
