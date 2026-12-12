@@ -42,6 +42,11 @@ sys.path.insert(0, str(ROOT / "src"))
 
 SAVE_EVERY = 500
 MAX_BAD_STEPS = 50          # non-finite losses skipped before a run stops with an error
+LEGACY_PILOT_COMMIT = "89947c8d35d88fcdcc44a3730b12a35cfe4e7ef2"
+LEGACY_PILOT_SHA256 = {
+    5000: "a2d064aaf8cdc135872ddb8fcbeb2c0d779e7009f36c9e3caec4211433260306",
+    15000: "9cd5d1b6a4094352e7d328bbb61e9bff7bc854578c7e962f1575da006e81b8b0",
+}
 
 # D-160 ablations, applied on top of the config (student stage only). The fixed validation set follows the run's own
 # training setting (the same whitening, prior and batch mix), because it selects the training step on training-side
@@ -74,12 +79,19 @@ def merge_bank_folders(folders: list[Path], dest: Path) -> Path:
 
     dest.mkdir(parents=True, exist_ok=True)
     spec_text = None
+    expected_hashes = {}
     for f in folders:
         t = (f / "SPEC.json").read_text()
         if spec_text is None:
             spec_text = t
         elif t != spec_text:
             raise ValueError(f"{f} was built from another spec")
+        manifest = json.loads((f / "BANK.json").read_text())
+        if manifest["spec"] != json.loads(t):
+            raise ValueError(f"{f} has a spec that differs from its manifest")
+        if expected_hashes.keys() & manifest["files"].keys():
+            raise ValueError(f"{f} inventories a shard already supplied by another folder")
+        expected_hashes.update(manifest["files"])
         for p in f.glob("shard_*"):
             q = dest / p.name
             if q.exists() or q.is_symlink():
@@ -91,6 +103,8 @@ def merge_bank_folders(folders: list[Path], dest: Path) -> Path:
         raise ValueError("no bank folders found")
     (dest / "SPEC.json").write_text(spec_text)
     man = bank.write_manifest(dest)
+    if man["files"] != expected_hashes:
+        raise ValueError(f"merged bank shards in {dest} differ from their input manifests")
     if not man["complete"]:
         raise ValueError(f"merged bank in {dest} is incomplete: {man['n_shards']} shards")
     return dest
@@ -166,6 +180,26 @@ def atomic_save(obj, path: Path) -> None:
     os.replace(tmp, path)
 
 
+def load_checkpoint(path: Path, fingerprint: dict) -> dict:
+    """Keep checkpoint state on CPU. The model and optimizer move their own state to the training device."""
+    import torch
+
+    from lenser.hashing import file_sha256
+
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    saved = checkpoint.get("fingerprint")
+    if saved == fingerprint:
+        return checkpoint
+    # Only these two downloaded development checkpoints may cross the CUDA restore repair.
+    legacy = dict(fingerprint, commit=LEGACY_PILOT_COMMIT)
+    legacy.pop("bank_manifests", None)  # the original run did not record these
+    if saved == legacy and file_sha256(path) == LEGACY_PILOT_SHA256.get(fingerprint["n_lenses"]):
+        checkpoint["state"]["checkpoint_migrated_from_commit"] = LEGACY_PILOT_COMMIT
+        return checkpoint
+    raise SystemExit(f"{path} belongs to another run (commit, config, arguments or teacher differ): "
+                     f"{saved} vs {fingerprint}")
+
+
 def fixed_set(bank, pool, prior, recipe, spec, scaler, tier_cut, device, n_images: int, seed: int, lenses=None,
               teacher_views: bool = False) -> dict:
     """n_images painted once with a fixed seed (no condition jitter), kept on the device."""
@@ -226,6 +260,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=None, help="override the config's steps (smoke tests only)")
     ap.add_argument("--max-seconds", type=float, default=None)
+    ap.add_argument("--resume-steps", type=int, help="stop after this many steps of a restored run for a smoke test")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--allow-dirty", action="store_true", help="throwaway debug runs only")
     ap.add_argument("--work", default=None, help="scratch folder for the merged bank links (default OUT/work); "
@@ -264,6 +299,9 @@ def main(argv: list[str] | None = None) -> int:
     cache = Path(args.bank_cache) if args.bank_cache else None
     train_bank = load_bank(data, "train", work, limit=args.n_lenses, cache=cache)
     val_bank = load_bank(data, "val", work, cache=cache)
+    bank_manifests = {kind: hashlib.sha256((work / kind / "BANK.json").read_bytes()).hexdigest()
+                      for kind in ("bank_train", "bank_val", "fg_train", "fg_val")
+                      if (work / kind / "BANK.json").is_file()}
     settings = SimSettings.from_dict(json.loads((work / "bank_train" / "SPEC.json").read_text())["settings"])
     recipe = S.Recipe.from_settings(settings)
     pool_tr = load_pool(data / "sources" / "train_v1.npz", ROOT / cfg["sources"]["train_record"], device)
@@ -349,6 +387,8 @@ def main(argv: list[str] | None = None) -> int:
             teacher = T.FiLMResNet18(n_cond=0, pretrained=False).to(device)
             teacher.load_state_dict(ck["state"])
             temp = float(ck["temperature"])
+            if sha_state(teacher) != ck["sha256"] or not np.isfinite(temp) or temp <= 0:
+                raise ValueError("teacher weights or temperature failed the integrity check")
             teacher = TemperatureScaled(teacher, temp).to(device)
             common["teacher_sha256"] = ck["sha256"]
             common["teacher_temperature"] = temp
@@ -363,23 +403,25 @@ def main(argv: list[str] | None = None) -> int:
     fingerprint = {"commit": provenance.git_commit(ROOT), "config_sha256": hashlib.sha256(
                        json.dumps(cfg, sort_keys=True).encode()).hexdigest(),
                    "stage": args.stage, "seed": args.seed, "n_lenses": len(train_bank), "ablation": args.ablation,
-                   "teacher_sha256": common.get("teacher_sha256")}
+                   "teacher_sha256": common.get("teacher_sha256"), "bank_manifests": bank_manifests}
     ckpt = out / "checkpoint.pt"
     state = {"step": 0, "history": [], "best": {"score": float("inf"), "step": -1}, "best_state": None}
     if ckpt.exists():
-        c = torch.load(ckpt, map_location=device, weights_only=False)
+        c = load_checkpoint(ckpt, fingerprint)
         model.load_state_dict(c["model"])
         opt.load_state_dict(c["opt"])
         amp.load_state_dict(c["amp"])
         if dro is not None:
             dro.load_state_dict(c["dro"])
         rng.bit_generator.state = c["rng"]
-        gen.set_state(c["gen"].cpu() if hasattr(c["gen"], "cpu") else c["gen"])
-        if c.get("fingerprint") != fingerprint:
-            raise SystemExit(f"{ckpt} belongs to another run (commit, config, arguments or teacher differ): "
-                             f"{c.get('fingerprint')} vs {fingerprint}")
+        gen.set_state(c["gen"])
         state = c["state"]
         print(f"resumed at step {state['step']}", flush=True)
+    stop_step = None
+    if args.resume_steps is not None:
+        if not ckpt.exists() or args.resume_steps < 1 or state["step"] >= ts.steps:
+            raise SystemExit("--resume-steps requires a resumable checkpoint and a positive step count")
+        stop_step = state["step"] + args.resume_steps
 
     def save():
         atomic_save({"model": model.state_dict(), "opt": opt.state_dict(), "amp": amp.state_dict(),
@@ -430,7 +472,11 @@ def main(argv: list[str] | None = None) -> int:
                 state["best_state"] = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         if state["step"] % SAVE_EVERY == 0:
             save()
-        if args.max_seconds is not None and time.time() - t_start > args.max_seconds:
+        if state["step"] == stop_step and state["step"] < ts.steps:
+            save()
+            print(f"stopping at step {state['step']} (resume smoke limit)", flush=True)
+            return 3
+        if state["step"] < ts.steps and args.max_seconds is not None and time.time() - t_start > args.max_seconds:
             save()
             print(f"stopping at step {state['step']} (time limit); re-run to resume", flush=True)
             return 3
@@ -441,6 +487,8 @@ def main(argv: list[str] | None = None) -> int:
                "history": state["history"], "train_spec": ts.to_dict(), "model_sha256": sha_state(model),
                "skipped_steps": int(state.get("skipped_steps", 0)), "bad_steps": state.get("bad_steps", [])[:200],
                "fingerprint": fingerprint}
+    if "checkpoint_migrated_from_commit" in state:
+        results["checkpoint_migrated_from_commit"] = state["checkpoint_migrated_from_commit"]
     if is_teacher:
         # temperature fitted on the even-numbered validation views, calibration measured on the odd-numbered ones,
         # so the registered ECE bound is checked on views the temperature did not see

@@ -298,8 +298,8 @@ def write_manifest(out: str | os.PathLike[str]) -> dict:
     out = Path(out)
     spec = json.loads((out / "SPEC.json").read_text())
     shards = sorted(p.stem for p in out.glob("shard_*.npz"))
-    expected = len(all_jobs(spec))
-    manifest = {"spec": spec, "n_shards": len(shards), "complete": len(shards) == expected,
+    expected = [shard_name(s) for s, _ in all_jobs(spec)]
+    manifest = {"spec": spec, "n_shards": len(shards), "complete": shards == expected,
                 "files": {f"{s}{ext}": file_sha256(out / f"{s}{ext}") for s in shards
                           for ext in ((".npz",) if spec.get("kind") == "foreground" else (".npz", ".json"))}}
     _atomic(out / "BANK.json", json.dumps(manifest, sort_keys=True, indent=2).encode())
@@ -327,6 +327,9 @@ def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: 
         if bad:
             raise ValueError(f"bank files do not match BANK.json: {bad[:5]}")
     names = sorted({f.rsplit(".", 1)[0] for f in manifest["files"] if f.endswith(".npz")})
+    expected = {shard_name(s): (s, e) for s, e in all_jobs(manifest["spec"])}
+    if require_complete and set(names) != set(expected):
+        raise ValueError(f"{folder} does not list the expected shards")
     fgk = manifest["spec"].get("kind") == "foreground"
     keys = ("delta_fg", "has_los", "index") if fgk else ("beta_smooth", "delta_cdm", "delta_axion", "index")
     total = int(manifest["spec"]["n_lenses"]) if manifest["complete"] else None
@@ -338,6 +341,8 @@ def load(folder: str | os.PathLike[str], verify: bool = True, require_complete: 
             break
         with np.load(folder / f"{n}.npz") as z:
             part = {k: z[k] for k in keys}
+        if n not in expected or not np.array_equal(part["index"], np.arange(*expected[n])):
+            raise ValueError(f"{folder / n} does not contain its expected lens indices")
         m = len(part["index"])
         if not out:
             cap = total if total is not None else m * len(names)

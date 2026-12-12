@@ -1,0 +1,17 @@
+{
+  "bank/train": [
+    "1f33b34963782d18493bf16dd88e2b6afaf1dc2a103ea46edd17f2cb3e3f7904",
+    "88bc424e1ef8745e634301e5a226465611c5020ad8146e6539fed60d315b7cb3",
+    "b643dbd2421d7892e6d9baa0fc410898427ad2d2634761da39adb73c20cf7021",
+    "fcceea6c1cd1e7b438ea9c4fda39cda90486f4cc5c4f279dfd2c9059ece3e141"
+  ],
+  "bank/val": [
+    "1cb1928f8ef2b9b39a52af581ebc179ecaa1df3c31d64f7e6e31a2d9699eae99"
+  ],
+  "fg/train": [
+    "37cc2472bca48a566d8ce1ccf9a3520a3f921105b970f2ff443da7210e3a99ec"
+  ],
+  "fg/val": [
+    "3773661c7c9fd728308fd15d0c38d8096a52f349c260615c267aa44ff5aaee7e"
+  ]
+}

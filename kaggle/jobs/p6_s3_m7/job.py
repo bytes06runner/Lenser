@@ -24,6 +24,7 @@ measured before the training bank is complete. A results file made this way reco
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -35,6 +36,7 @@ import zipfile
 from pathlib import Path
 
 CONFIG = "configs/p6_s3_m7_v1.yaml"
+INPUT_MANIFEST = "data/manifests/s3_m7_bank_inputs_v1.json"
 PARTS = {0: "train", 1: "val"}
 
 
@@ -109,6 +111,13 @@ def find_one(roots: list[Path], rel: str) -> Path | None:
     return hits[0] if hits else None
 
 
+def verify_inputs(summary: dict, record: Path) -> None:
+    actual = {part: sorted(hashlib.sha256((Path(folder) / "BANK.json").read_bytes()).hexdigest()
+                           for folder in folders) for part, folders in summary.items()}
+    if actual != json.loads(record.read_text()):
+        raise SystemExit("mounted bank manifests differ from the committed M7 inputs")
+
+
 def run_name(stage: str, n_lenses: int | None, seed: int, tag: str) -> str:
     if stage == "time":
         name = "time"
@@ -154,6 +163,8 @@ def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, 
     if prev is not None and not (out / "checkpoint.pt").exists():
         shutil.copy2(prev, out / "checkpoint.pt")
         print(f"{name}: resuming from {prev}", flush=True)
+    if (getattr(args, "require_resume", False) or getattr(args, "resume_steps", None) is not None) and prev is None:
+        raise SystemExit(f"no checkpoint found for required continuation {name}")
     cmd = [sys.executable, str(repo / "scripts/s3_train.py"), "--config", CONFIG, "--stage", args.stage,
            "--data", str(data), "--out", str(out), "--work", str(scratch / "work" / name), "--seed", str(run["seed"]),
            "--max-seconds", str(max_seconds)]
@@ -163,6 +174,8 @@ def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, 
         cmd += ["--n-lenses", str(run["n_lenses"])]
     if run["ablation"]:
         cmd += ["--ablation", run["ablation"]]
+    if getattr(args, "resume_steps", None) is not None:
+        cmd += ["--resume-steps", str(args.resume_steps)]
     if args.stage == "student" and run["ablation"] != "B":       # ablation B trains without the teacher
         tp = find_one(roots, f"s3train/{args.teacher_run}/teacher.pt")
         if tp is None:
@@ -184,6 +197,8 @@ def main(argv=None) -> int:
     ap.add_argument("--tag", default="", help="suffix for the run folder (default: ablation<name>)")
     ap.add_argument("--also", default=None, help="a second run on the second GPU: KEY=VALUE[,KEY=VALUE]")
     ap.add_argument("--max-hours", type=float, default=11.0)
+    ap.add_argument("--require-resume", action="store_true", help="refuse to start training without a checkpoint")
+    ap.add_argument("--resume-steps", type=int, help="stop each restored run after this number of training steps")
     ap.add_argument("--train-from-val", action="store_true", help="timing only")
     ap.add_argument("--scratch", default="/tmp/s3scratch")
     args = ap.parse_args(argv)
@@ -201,6 +216,8 @@ def main(argv=None) -> int:
     if data.exists():
         shutil.rmtree(data)
     summary = build_data(roots, data, train_from_val=args.train_from_val)
+    if not args.train_from_val:
+        verify_inputs(summary, repo / INPUT_MANIFEST)
     print("inputs:", json.dumps({k: len(v) for k, v in summary.items()}), flush=True)
 
     bank_cache = scratch / "bankcache" if len(runs) == 2 else None
