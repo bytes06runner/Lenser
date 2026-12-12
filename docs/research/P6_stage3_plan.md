@@ -127,3 +127,57 @@ Approved by Srijeet on 2026-12-05. D-160 replaces §1's change list where they d
 - D4 view disagreement, an error predictor and a minimax class bias for honesty.
 
 The data engine is D-159. The v3 ladder renders every rung except R0 at supersampling 4. Rejected and parked ideas are listed in D-160 and `docs/later.md`.
+
+## Development review (2026-12-12)
+
+The bank and teacher are built. The small and medium student pilots reached their session limits and saved
+checkpoints. The previous large-bank run was cancelled. The current pilots can inform a development decision.
+The v3 plan still needs its own data design, review and tag.
+
+### What the comparison should answer
+
+DeepLense develops classifiers, simulation tools and representations for lensing. Its Lens-LeJEPA work makes
+physical use of rotations and reflections and studies performance when labelled data are scarce. Lenser's
+benchmark asks whether a model's confidence stays reliable when the simulated observing conditions, source or
+mass model changes. Ranking methods requires predictions on the same images under the same label definition.
+Lens finding, pixel-level perturber localisation and estimation of the dark-matter population each require
+their own comparison. [DeepLense project index](https://github.com/ML4SCI/DeepLense#research-map) ·
+[Lens-LeJEPA workshop abstract](https://representations-physical-sciences.github.io/workshop-2026/papers/paper-54.html)
+
+First compare M7, M0 and M5 on the same development scenes. Give each model its own documented input
+preprocessing. Use the worst-class Brier score for probability quality, accuracy for classification, and
+error versus coverage for deciding when to abstain. Compare brightness-only, observing-metadata-only and
+arc-masked controls. On matched counterfactuals, keep the same source, macro lens and instrument while
+changing the injected perturbation. Report the paired probability change and false positives on smooth images.
+Use whole lens scenes as the resampling unit and account for repeated source galaxies. A useful model should
+respond to changes in the arc caused by the injection while staying stable when a nuisance changes.
+
+Separate the teacher effect with a matched teacher-off run. Keep the lens bank, condition prior, clean-image
+share, paired images, checkpoint selection and training compute fixed. The existing ablation B measures a
+bundle of three changes. The old teacher ECE check separates rows of the fixed validation set, so a lens
+triplet can span the temperature fit and scoring sets. Before using a teacher for confirmatory candidates,
+fit and check calibration on disjoint lens and source IDs, apart from checkpoint selection. Compare teacher
+and student behaviour by class and range of degradation. A calibrated clean-view teacher alone does not
+guarantee good probabilities on observed views. The tower-property argument requires the observed view to
+be a label-independent degradation of the teacher representation, conditional on any shared observing
+information. Fine instrument sampling can retain structure absent from the teacher's pixel grid.
+
+### What would make a result scientifically useful
+
+Use a genuinely different macro-lens profile for a held-out family. The multipole parameter in the current
+bank config caps the Gaussian standard deviation. It permits occasional draws above that cap in amplitude,
+so a cut there defines a tail test. Keep a distinct, physically feasible held-out PSF and noise covariance
+family, and track the parameter support of each rung. Define an injection-and-recovery experiment on a
+separate observational-background sample with known injected masses and locations. A recovery curve at a
+fixed false-positive rate is interpretable for observers. The real-source mock lenses and the observational
+cutouts already in Lenser serve different purposes, and the cutouts lack three-class truth labels.
+[Angular complexity, arXiv:2310.10714](https://arxiv.org/abs/2310.10714) ·
+[Euclid sensitivity, arXiv:2211.15679](https://arxiv.org/abs/2211.15679) ·
+[Realistic substructure detection, arXiv:2401.16624](https://arxiv.org/abs/2401.16624) ·
+[Shift sensitivity in population inference, arXiv:2411.05905](https://arxiv.org/abs/2411.05905)
+
+The practical GSoC contribution is the benchmark harness and a reproducible report that an upstream mentor
+can run on a classifier of their choice. DeepLense sits under ML4SCI. CERN-HSF has its own program listing.
+[ML4SCI 2026 listing](https://summerofcode.withgoogle.com/programs/2026/organizations/machine-learning-for-science-ml4sci) ·
+[CERN-HSF 2026 listing](https://summerofcode.withgoogle.com/programs/2026/organizations/cern-hsf) ·
+[GSoC timeline](https://developers.google.com/open-source/gsoc/timeline)

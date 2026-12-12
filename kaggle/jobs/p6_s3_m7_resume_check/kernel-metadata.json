@@ -1,0 +1,27 @@
+{
+  "id": "srijeetbanerjee/lenser-p6-s3-m7-resume-check",
+  "title": "lenser-p6-s3-m7-resume-check",
+  "code_file": "launch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "srijeetbanerjee/lenser-src",
+    "srijeetbanerjee/lenser-s3-inputs"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-t0",
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-t1",
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-t2",
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-t3",
+    "srijeetbanerjee/lenser-p6-s3-bank-v2-val",
+    "srijeetbanerjee/lenser-p6-s3-m7-teacher",
+    "srijeetbanerjee/lenser-p6-s3-m7-pilot5k",
+    "srijeetbanerjee/lenser-p6-s3-m7-pilot15k"
+  ],
+  "model_sources": []
+}

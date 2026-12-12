@@ -1,9 +1,9 @@
-"""Kaggle GPU launcher for p6_s3_m7_pilot15k, BUNDLE MODE (D-029; stage-3 M7, D-162). Pushed to Kaggle.
+"""Kaggle GPU launcher for p6_s3_m7_pilot15k, BUNDLE MODE (D-029; stage-3 M7, D-162). Checkpoint continuation.
 
 No science code: clones lenser.bundle (private dataset srijeetbanerjee/lenser-src), checks out PINNED_COMMIT, checks
 that it descends from prereg-v1 and prereg-v2, installs [sim,halo] with the package pins of the stage-3 bank jobs (torch
 and torchvision are the image's, recorded in every results file), and runs kaggle/jobs/p6_s3_m7/job.py from the
-checkout with JOB_ARGS. Edit only PINNED_COMMIT.
+checkout with JOB_ARGS. This pin provides the CUDA restore repair and authenticates the original checkpoint.
 
 This session trains the bank-size pilot, first 15000 training lenses. Inputs: the five bank kernels' outputs and the lenser-s3-inputs dataset
 (foreground banks and galaxy packs); for students also the teacher run output.
@@ -17,14 +17,14 @@ import sys
 from pathlib import Path
 
 JOB = "kaggle/jobs/p6_s3_m7/job.py"
-PINNED_COMMIT = "89947c8d35d88fcdcc44a3730b12a35cfe4e7ef2"
+PINNED_COMMIT = "450c950643a51d7e1b7a81d0b120ef217d97e31e"
 EXPECTED_PREREG = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"
 PIP_PINS: list[str] = ["astropy==8.0.3", "scipy==1.16.3", "colossus==1.4.0", "mcfit==0.0.22"]
 EXTRAS = "[sim,halo]"
 CLONE_DIR = Path("/tmp/Lenser")
 OUT_DIR = Path("/kaggle/working")
 INPUT_DIR = Path("/kaggle/input")
-JOB_ARGS: list[str] = ["--stage", "student", "--n-lenses", "15000"]
+JOB_ARGS: list[str] = ["--stage", "student", "--n-lenses", "15000", "--max-hours", "6", "--require-resume"]
 
 
 def git(*a: str, check: bool = True) -> str:
