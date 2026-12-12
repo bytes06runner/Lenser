@@ -1536,3 +1536,9 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   and teacher-off training on a budgeted development run with the same other settings. Judge them by
   student behaviour under degradation and keep the convenient raw teacher score as a reference. Hold
   production seeds pending that evidence. No v3 claim changes.
+
+- The matched development control can queue alongside the recovery check because it starts from freshly
+  initialised students. Both use the same training inputs and setup. The comparison uses the same seed,
+  shorter schedule, clean-image fraction, pairing, group weights algorithm and validation set in each arm.
+  Its only training change is disabling the teacher term and its input render in one arm. Accept the pair
+  for comparison only when both results files record the full configured schedule. Neither job opens v3.

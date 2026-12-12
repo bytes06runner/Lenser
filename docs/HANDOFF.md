@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-12 22:54 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-12 22:58 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - Located the moved checkout at `~/Desktop/projects/Lenser` and repaired its editable Python install.
@@ -17,15 +17,18 @@ Updated: 2026-12-12 22:54 IST | Account: A | Phase: P6 Stage 3 development | Las
 - The targeted real-source teacher calibration recheck is complete in `results/p6/s3_teacher_recheck_v1.json`.
   The fitted-temperature point estimate missed the historical ECE screen. Its uncertainty bound is wide. The
   original GPU checkpoint safety check remains development work, and the teacher is held from confirmation.
+- The matched teacher-on/off development pair was submitted to Kaggle. It starts from scratch and can run
+  independently of the checkpoint recovery test. Its config preserves the prior and shares the same shortened
+  schedule and validation set across both arms. It changes only the teacher contribution.
 - The v3 preregistration, sealed ladder and freeze are pending. No v3 evaluation has started.
 
 ## Next 3 steps (concrete commands)
 1. Check the recovery session with `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-resume-check`.
    Read its logs when terminal. Verify both checkpoint cursors advance and both workers pass before considering
    the capped continuations in `kaggle/jobs/p6_s3_m7_pilot5k` and `kaggle/jobs/p6_s3_m7_pilot15k`.
-2. Compare teacher-on versus teacher-off with matched settings on development data and a common checkpoint
-   schedule. Include raw teacher probabilities as a development reference. Compare M7, M0 and M5 on the same
-   scenes, including nuisance-only and matched-perturbation controls. Decide bank size before scaling.
+2. Check `srijeetbanerjee/lenser-p6-s3-m7-teacher-compare` on Kaggle. Require both complete results files at
+   the configured step count. Compare scores on the common development validation set and then compare M7, M0
+   and M5 on matched development scenes with nuisance-only controls. Decide bank size before scaling.
 3. Finalise and review the fresh v3 comparison. Seal the ladder, tag its preregistration and freeze models in
    order, then evaluate once. Carry the audited stage-one and stage-two results forward to the paper.
 
@@ -38,7 +41,9 @@ Updated: 2026-12-12 22:54 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Original small and medium pilots completed their allotted sessions with checkpoint-only output. The private
   backup is `srijeetbanerjee/lenser-s3-m7-pilot-checkpoints-v1`. The standalone large pilot was cancelled.
 - `lenser-p6-s3-m7-resume-check` v1 submitted. Complete and inspect before scheduling full training.
-- Later paired jobs have historical pins and need a science and input review before reuse.
+- `lenser-p6-s3-m7-teacher-compare` v1 submitted, pinned at `c9b89f4`. Both Stage 3 jobs were queued at
+  the last check. No full candidate training is queued. Later candidate pairs have historical pins and need
+  a science and input review before reuse.
 
 ## Verification status (last audit file, PASS/FAIL items outstanding)
 - Stage 2 remains audited under `docs/audits/P6_recheck.md`.

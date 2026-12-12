@@ -261,3 +261,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Completed the targeted teacher recheck on disjoint unused lens and real-source IDs with the original
   Kaggle validation bank. The newly fitted temperature missed the historical calibration screen on the
   scoring set. D-164 records the limits and the matched teacher control needed before scaling.
+
+## 2026-12-12 22:58 IST | Account A | P6 Stage 3 development
+- The independently reviewed teacher-on versus teacher-off development pair was submitted on Kaggle.
+  At handoff, it and the recovery check were queued. The source pins remain available in the private bundle.
