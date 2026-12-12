@@ -247,3 +247,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 
 ## 2026-12-06 09:55 IST | Account A | P6 stage 3 (M7 build)
 - Pilots 5k and 15k running; student steps are more than twice as slow as teacher steps, so each run needs a resume session and the plan exceeded the weekly quota. Added two runs per session, one per GPU, with a shared memory-mapped bank (D-162 "Two runs per session"); four pair launchers committed (9f80d19), not pushed. pilot30k single run to be cancelled.
+
+## 2026-12-12 22:49 IST | Account A | P6 Stage 3 development
+- Verified the completed Kaggle teacher and bank jobs. Both original student sessions saved partial
+  checkpoints. The standalone large-bank pilot was cancelled.
+- Independent survey found the CUDA restore failure, the dependent teacher calibration split and
+  physical limits of the clean-view distillation argument. Repaired checkpoint restore and bank
+  verification, published the audited code to main, and submitted the bounded two-GPU check.
+- Documented matched external baselines and reserved a targeted development check of teacher calibration
+  on unused real-source lens simulations. No v3 data were opened.
