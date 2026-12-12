@@ -181,3 +181,21 @@ can run on a classifier of their choice. DeepLense sits under ML4SCI. CERN-HSF h
 [ML4SCI 2026 listing](https://summerofcode.withgoogle.com/programs/2026/organizations/machine-learning-for-science-ml4sci) ·
 [CERN-HSF 2026 listing](https://summerofcode.withgoogle.com/programs/2026/organizations/cern-hsf) ·
 [GSoC timeline](https://developers.google.com/open-source/gsoc/timeline)
+
+### External comparison candidates
+
+- **Same task.** The masked-autoencoder lensing paper reports a simulation-only three-class result and
+  explicitly leaves observational shift open. Its repository lists a classifier artifact. Verify which
+  configuration produced the artifact, establish its reuse terms and confirm the input transform before
+  proposing it as a frozen external baseline on the common ladder.
+  [Paper](https://arxiv.org/abs/2512.06642) · [Artifact and setup](https://github.com/achmadardanip/mae-lensing)
+- **Physics-aware representation.** Polar coordinates improved subhalo mass detection in simulated
+  Hubble images. A matched Cartesian and polar comparison is worth a separate development experiment
+  if the perturbation controls show that arc geometry is limiting the current models. Determine the
+  lens centre from accessible inputs. Apply the same centre estimation and interpolation to every class.
+  [Campbell et al.](https://arxiv.org/abs/2607.02663)
+- **Information limit.** Recent simulator work measures which substructure signals can be absorbed by
+  the macro lens and flexible source. For hard cases, stratify injection recovery by location relative
+  to the arc and compare known-macro and refitted-macro sensitivity. An image-level three-class score
+  cannot replace a subhalo mass-function measurement.
+  [Adam](https://arxiv.org/abs/2608.18224)
