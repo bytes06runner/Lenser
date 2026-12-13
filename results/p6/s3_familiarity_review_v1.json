@@ -1,0 +1,80 @@
+{
+  "provenance": {
+    "config": {
+      "pilot": "f26ad99239c601659f5376fed2ef51659d0d5642"
+    },
+    "config_sha256": "b34e0c75794a4bb688062fcbe129447f98b45bb63afa76874d69ed40b3bd589c",
+    "created_utc": "2026-12-13T11:46:47+00:00",
+    "dataset_version": "Stage 3 paired development",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_familiarity_review.py",
+      "sha256": "58276253aa8e3da9b66b762e834345c347c3aa563ffdd3f3008ce700e4774c70",
+      "tracked": true
+    },
+    "git_commit": "3f2448bcaeb15b00e64932f987479bb15226a262",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 2026121301
+  },
+  "results": {
+    "clean_weight": 0.296875,
+    "common": {
+      "ci95": [
+        [
+          -0.006677118019979503,
+          -0.010606870890966536,
+          -0.009896757865864074
+        ],
+        [
+          0.008489280492230192,
+          0.009069130485826504,
+          0.009479602917947395
+        ]
+      ],
+      "gap": [
+        0.0008385630122950796,
+        -0.0008135352629781441,
+        -0.000423817452185787
+      ]
+    },
+    "control_max_smooth_probability_spread": {
+      "clean": 0.0,
+      "shifted_plain": 0.0
+    },
+    "full": {
+      "ci95": [
+        [
+          -0.006677118019979503,
+          -0.005536171056750907,
+          7.252332899305141e-05
+        ],
+        [
+          0.008489280492230192,
+          0.010818389614640241,
+          0.015111490663066355
+        ]
+      ],
+      "gap": [
+        0.0008385630122950796,
+        0.0023079782843806974,
+        0.007305648053278692
+      ]
+    },
+    "raw_sha256": "ffcdce1a1f141378fe98093fceea5a6e314fc217a4ae9cd60054c8f5224bb35d",
+    "sizes": [
+      5000,
+      15000,
+      30000
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
