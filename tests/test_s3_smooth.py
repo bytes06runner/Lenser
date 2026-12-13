@@ -41,3 +41,10 @@ def test_los_control_is_paired():
     s = summarize({'plain': p, 'all': p, 'stored': q}, np.array([True, False, True, False]))
     assert s['with_los']['extra_false_alarms']['estimate'] == 1
     assert s['without_los_control']['extra_false_alarms']['estimate'] == 0
+
+
+def test_restoration_contrast_uses_full_variation_as_reference():
+    p = np.eye(3)[[0, 0, 0, 0]]
+    q = np.eye(3)[[1, 0, 2, 0]]
+    s = summarize({'plain': p, 'all': q, 'fixed_radius': p, 'stored': q}, np.array([True, False]*2))
+    assert s['fixed_radius']['all_minus_fixed']['estimate'] == .5

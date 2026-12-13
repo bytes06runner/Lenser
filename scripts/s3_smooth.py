@@ -56,6 +56,8 @@ def summarize(prob, los):
     for key, p in prob.items():
         out[key] = dict(false_alarm=float(error(p).mean()), mean_smooth=float(p[:, 0].mean()),
                         excess_vs_plain=paired(error(p) - error(prob['plain'])))
+        if key.startswith('fixed_'):
+            out[key]['all_minus_fixed'] = paired(error(prob['all']) - error(p))
     for name, mask in [('with_los', los), ('without_los_control', ~los)]:
         p, q = prob['stored'][mask], prob['all'][mask]
         out[name] = dict(n=int(mask.sum()), extra_false_alarms=paired(error(p) - error(q)),
