@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-13 10:04 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-13 10:06 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
@@ -11,7 +11,8 @@ Updated: 2026-12-13 10:04 IST | Account: A | Phase: P6 Stage 3 development | Las
   Teacher-off improved probability quality relative to the other models and still had a high false-positive
   rate on smooth images. These renders exclude the original teacher/student checkpoint selection lenses and
   student memorisation scoring lenses. They reuse lens IDs from the separate teacher calibration recheck.
-  See `results/p6/s3_compare_development_v1.json` and D-165.
+  See `results/p6/s3_compare_development_v1.json` and D-165. The v2 result also compares empirical false
+  alarms at a common minimum injection recovery and shows weak discrimination for both student arms.
 - Prepared and independently reviewed a matched teacher-off bank-size pilot. The smaller and larger banks
   run under the same configuration as the completed middle-size teacher-off arm.
 
@@ -25,8 +26,8 @@ Updated: 2026-12-13 10:04 IST | Account: A | Phase: P6 Stage 3 development | Las
    `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-bank-compare`.
    After completion, check logs and both result files. Compare the three bank sizes for memorisation and
    worst-group Brier on their shared development settings. Retain the short schedule and one-seed limitation.
-2. Assess sensitivity and false alarms together on matched development triplets. Report how each score
-   responds to changing substructure and how it responds to blur or noise on the same scene.
+2. Compare the bank-size candidates at matched sensitivity and measure the response to changes in blur
+   or noise on the same scene. The existing sensitivity curves provide a development reference.
 3. Finalise and review the fresh v3 comparison. Seal the ladder, tag its preregistration and freeze models in
    order, then evaluate once. Carry the audited stage-one and stage-two results forward to the paper.
 

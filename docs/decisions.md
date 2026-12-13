@@ -1569,3 +1569,7 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   pair's cap. Do not treat this one-seed size diagnostic as a v3 result. Calibrate any confidence threshold
   on development data and measure smooth false alarms and injection recovery together on separate scenes
   before proposing a v3 operating point.
+- The ROC check in `results/p6/s3_compare_development_v2.json` reports smooth false alarms at the first
+  attainable point at or above half recovery. Both students have similar overall injection discrimination.
+  The teacher-off student still gives many false alarms at the matched recovery point. These curves describe
+  the development renders and do not define a threshold for deployment or v3.
