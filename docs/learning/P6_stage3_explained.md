@@ -159,3 +159,10 @@ separate error tally for those shapes within each class and observing condition.
 more attention to groups where errors stay high. The control uses the earlier grouping. Both
 students must still work from images and instrument settings alone. We check how often each student
 raises a false alarm while finding the same share of simulated injections.
+
+### A single alarm threshold
+
+We set how much evidence should trigger an alarm using one collection of pictures. We then apply
+the same rule to other pictures without telling the model which lenses are simple. We count both
+missed injections and false alarms. Even when a rule catches half the injections in the first
+collection, it can miss most of the difficult ones in the second collection.

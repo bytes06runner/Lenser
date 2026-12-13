@@ -1667,3 +1667,19 @@ support a sealed claim. Do not advance on a drop in default false alarms alone.
   in each paired lens bootstrap and uses a random stream distinct from rendering. Intervals are
   exploratory, conditional on these students and source collection. Repeated source stamps can
   induce additional dependence. Curves describe attainable operating points on these data.
+
+### D-170 | Test one pooled decision threshold on a separate development split
+
+The within-group curves of D-169 diagnose ranking, but at prediction time the true simulator group
+is unknown. Keep the original comparison and add a separate operating-point check. Use the same
+cached shifted triplets. Split by a deterministic hash of COSMOS row for real sources and lens ID
+for synthetic ones. The calibration and scoring sides share neither lens IDs nor COSMOS rows.
+Within a model, fit one threshold to find at least half the injections in the combined calibration
+sample. Use that threshold unchanged for both lens groups on the scoring side. Report actual
+recovery, including each type separately, beside the false alarm rate. Bootstrap both sides by
+cluster, recomputing thresholds while preserving the match across models.
+
+The historical checkpoint is a preflight, recorded in `results/p6/s3_historical_operating_v1.json`.
+The model was much less sensitive on varied lenses at the shared threshold. Validation data helped
+select the checkpoint. The split isolates threshold fitting only. Neither overall accuracy nor a
+comparison to the queued model follows from this historical diagnostic alone.
