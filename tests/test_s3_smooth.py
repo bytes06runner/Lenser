@@ -7,13 +7,25 @@ from scripts.s3_smooth import BLOCKS, single_plane, summarize, variations
 
 def test_each_intervention_only_changes_named_components():
     base = torch.zeros(2, 9)
+    base[:, 0] = 1
     actual = torch.ones_like(base)
     views = dict(variations(base, actual))
-    assert torch.all(views['plain'] == 0)
+    assert torch.equal(views['plain'], base)
     assert torch.all(views['all'] == 1)
     for name, (lo, hi) in BLOCKS.items():
         assert torch.all(views[name][:, lo:hi] == 1)
-        assert views[name].sum() == 2 * (hi-lo)
+        assert torch.equal(views[name][:, :lo], base[:, :lo])
+        assert torch.equal(views[name][:, hi:], base[:, hi:])
+        assert torch.equal(views['fixed_' + name][:, lo:hi], base[:, lo:hi])
+
+
+def test_multipole_strength_relative_to_radius():
+    actual = torch.tensor([[2., .2, 0., .05, 0., .04, .3, .02, .1]])
+    base = torch.zeros_like(actual)
+    base[:, 0] = 1.
+    views = dict(variations(base, actual))
+    for name in ['multipoles', 'fixed_radius']:
+        torch.testing.assert_close(views[name][:, 5:], torch.tensor([[.02, .3, .01, .1]]))
 
 
 def test_circular_lens_and_shear_on_axis():

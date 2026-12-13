@@ -16,7 +16,8 @@ from lenser.hashing import file_sha256
 from lenser.results_io import write_results
 from lenser.sim.deeplense_like import SimSettings
 
-SEED = 2026121302
+SEED = 2026121303
+FIRST = ROOT / "results/p6/s3_smooth_v1.json"
 N = 192
 BLOCKS = {'radius': (0, 1), 'ellipticity': (1, 3), 'shear': (3, 5), 'multipoles': (5, 9)}
 
@@ -26,7 +27,14 @@ def variations(plain, actual):
     for name, (start, stop) in BLOCKS.items():
         control = plain.clone()
         control[:, start:stop] = actual[:, start:stop]
+        if name == 'multipoles':
+            control[:, [5, 7]] *= plain[:, :1] / actual[:, :1]
         yield name, control
+        held = actual.clone()
+        held[:, start:stop] = plain[:, start:stop]
+        if name == 'radius':
+            held[:, [5, 7]] *= plain[:, :1] / actual[:, :1]
+        yield 'fixed_' + name, held
     yield 'all', actual
 
 
@@ -70,7 +78,9 @@ def run(data, runs):
     scaler = T.CondScaler.from_prior(cfg['prior'], recipe)
     meta = {m['index']: m for path in sorted(b.glob('shard_*.json')) for m in json.loads(path.read_text())}
     rng = np.random.default_rng(SEED)
-    ids = rng.choice(np.flatnonzero(~bank.r0), N, replace=False)
+    previous = json.loads(FIRST.read_text())['results']['ids']
+    candidates = np.flatnonzero(~bank.r0 & ~np.isin(bank.index, previous))
+    ids = rng.choice(candidates, N, replace=False)
     los = np.array([meta[int(bank.index[i])]['params'].get('n_los_halos', 0) > 0 for i in ids])
     if not los.any() or los.all():
         raise ValueError('missing control')
@@ -101,7 +111,7 @@ def run(data, runs):
                 if not np.isfinite(z).all():
                     raise ValueError('nonfinite logits')
                 outputs[name].setdefault(key, []).append(torch.from_numpy(z).double().softmax(1).numpy())
-    return dict(models=refs, manifests=manifests, source_sha256=file_sha256(data / 'sources/val_v1.npz'),
+    return dict(previous_sha256=file_sha256(FIRST), models=refs, manifests=manifests, source_sha256=file_sha256(data / 'sources/val_v1.npz'),
                 ids=bank.index[ids].tolist(), los=los.tolist(),
                 max_control_ray_error=float(np.max(np.array(residuals)[~los])),
                 scores={n: summarize({k: np.concatenate(v) for k, v in parts.items()}, los)
