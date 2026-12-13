@@ -1594,3 +1594,23 @@ Keep the original misses. Before scaling, separate sampling variation from lens 
 replaying the saved students on repeated draws with matched class, source and observing conditions.
 Report clean and shifted contributions separately and account for repeated lens IDs. Treat this as
 exploratory diagnosis. No candidate is frozen or advanced to the sealed comparison.
+
+### D-167 | Measure lens familiarity before changing the student
+
+Use the same teacher-off development checkpoints and nested training prefixes as D-166. The private
+`p6_s3_familiarity` job pins `scripts/s3_familiarity.py`. It splits training rows at the prefix boundaries.
+Each validation lens is matched without replacement to a lens in every band with the same plain-recipe
+flag. Every student scores every band. A bank member was eligible for training. The experiment does
+not verify that every eligible lens was sampled. The shared band and the size-weighted bands answer
+different questions. Report both. The change on a newly eligible band relative to the smaller model
+is exploratory because their training histories differ.
+
+Use all classes, repeated draws of the mixed source prior, a shared paint dictionary and coupled noise
+within a matched row. Separate clean, shifted plain-lens and shifted random-lens views. Save probabilities
+and row identities. The review script checks their digests, recomputes accuracy contrasts, and combines
+strata at the original clean sampling weight and validation lens composition. Resample whole matched
+rows within each lens type, retaining the clean and shifted paints of a plain lens together. Inspect
+smooth plain-lens agreement before interpreting contrasts. Intervals are conditional on these models
+and the validation source collection. Validation lenses influenced checkpoint selection. Macro lens,
+subhalo and line-of-sight differences can still affect comparisons within the random-lens stratum.
+No revised pass threshold or sealed test access. Retain D-166 regardless of the diagnostic outcome.

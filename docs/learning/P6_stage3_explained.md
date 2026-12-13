@@ -129,3 +129,14 @@ The renderer applies the change before resizing the image. The model gets the up
 conditions and the corresponding brightness scaling. Replaying a random seed keeps the draws linked,
 although changing the incoming light can change the photon noise too. A changed prediction may be
 reasonable when detail is lost. We also check probability errors and false alarms on smooth lenses.
+
+### Checking familiarity with matched pictures
+
+Imagine showing every student the same source galaxy under the same observing conditions, changing
+which lens bends its light. Some lenses came from a pool available to every student, others only from
+the larger pools. The validation pool was used for choosing checkpoints. We compare the models on
+all of them. If the advantage follows which pool a student trained on, familiarity deserves closer
+investigation. If every student struggles with the same lenses, the lenses may simply be harder.
+
+Repeated pictures of a lens count together when estimating uncertainty. Otherwise taking more
+pictures of the same objects could make the answer look more certain than it is.

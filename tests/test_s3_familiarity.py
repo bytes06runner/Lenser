@@ -24,3 +24,17 @@ def test_interval_uses_paired_rows_and_prefix_weights():
     assert middle['shared_minus_validation']['mean'] == 0
     assert middle['new_band_minus_validation_relative_to_smaller_model']['mean'] == 3
     assert summary['30000']['training_minus_validation']['mean'] == 0
+
+
+def test_weighted_review_resamples_same_lens_together():
+    from scripts.s3_familiarity_review import combine, gaps
+    clean = np.arange(5.)[:, None]
+    # Clean and shifted contributions cancel exactly only with paired resampling.
+    r = combine(clean, -clean, np.ones_like(clean), 1/3)
+    np.testing.assert_allclose(r['ci95'], [[1/3], [1/3]])
+    p = np.zeros((2, 10, 3, 4, 3, 3))
+    p[..., 0] = 1
+    p[:, :, :, 1] = np.eye(3)
+    full, shared = gaps(p)
+    np.testing.assert_allclose(full[0], [0, 4/9, 2/9])
+    assert not shared.any()
