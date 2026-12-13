@@ -1645,3 +1645,19 @@ No revised pass threshold or sealed test access. Retain D-166 regardless of the 
   rate must be evaluated alongside injection recovery and clean accuracy. Lens group membership
   may guide training but must not be supplied to the student at inference. This is a proposed
   intervention pending review, not a change to a registered test.
+
+### D-169 | Compare lens-aware training groups to a simultaneous control
+
+Both development workers use the teacher-off recipe, middle training bank, seed and short schedule
+of the previous matched comparison. Use the same validation groups and select the lowest worst-group
+Brier as before. Only the intervention divides each shifted training group into plain and varied
+lens recipes. The old group IDs remain for plain lenses. New IDs represent the same class, source
+and degradation combinations on varied lenses. Neither model receives the recipe flag as input.
+
+This changes the relative weights of clean and shifted views and how the group weights are clipped.
+The flag also bundles several physical differences. Compare the training procedures as a whole.
+Inspect final and selected steps, group weights, clean accuracy and the original familiarity screen.
+For matched validation triplets compare smooth false alarms at half injection recovery, separate
+CDM and axion curves, default class recall, and worst-class Brier. Keep the existing misses and
+report uncertainty by lens. The diagnostic uses validation lenses and fresh paints. It cannot
+support a sealed claim. Do not advance on a drop in default false alarms alone.

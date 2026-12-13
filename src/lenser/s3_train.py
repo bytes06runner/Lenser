@@ -392,6 +392,21 @@ def distill_loss(logits: torch.Tensor, teacher_probs: torch.Tensor) -> torch.Ten
     return (t * (t.log() - logits.float().log_softmax(-1))).sum(-1)
 
 
+N_LENS_GROUPS = N_GROUPS + N_CLASSES * len(S.SOURCE_FAMILIES) * (len(TIERS) - 1)
+
+
+def lens_groups(group: torch.Tensor, plain: np.ndarray) -> torch.Tensor:
+    """Split shifted training groups by lens recipe. Keep all existing IDs for plain lenses."""
+    mask = torch.as_tensor(plain, dtype=torch.bool, device=group.device)
+    if mask.shape != group.shape:
+        raise ValueError("expected a lens flag for each image")
+    tier = group % len(TIERS)
+    if ((~mask & (tier == 0)) | (group < 0) | (group >= N_GROUPS)).any():
+        raise ValueError("invalid group or clean image on a varied lens")
+    extra = N_GROUPS + (group // len(TIERS)) * (len(TIERS) - 1) + tier - 1
+    return torch.where(mask, group, extra)
+
+
 class GroupDRO:
     """Online group weights (Sagawa et al. style, exponentiated EMA of group losses), clipped to [lo/G, hi/G]."""
 

@@ -38,7 +38,7 @@ from pathlib import Path
 CONFIG = "configs/p6_s3_m7_v1.yaml"
 INPUT_MANIFEST = "data/manifests/s3_m7_bank_inputs_v1.json"
 RESUME_SMOKE_PASSED = 4
-ABLATIONS = ("A", "B", "C", "teacher_off")
+ABLATIONS = ("A", "B", "C", "teacher_off", "lens_groups")
 PARTS = {0: "train", 1: "val"}
 
 
@@ -185,7 +185,7 @@ def run_command(args, run: dict, roots: list[Path], repo: Path, out_root: Path, 
         cmd += ["--ablation", run["ablation"]]
     if args.resume_steps is not None:
         cmd += ["--resume-steps", str(args.resume_steps), "--require-legacy-resume"]
-    if args.stage == "student" and run["ablation"] not in ("B", "teacher_off"):
+    if args.stage == "student" and run["ablation"] not in ("B", "teacher_off", "lens_groups"):
         tp = find_one(roots, f"s3train/{args.teacher_run}/teacher.pt")
         if tp is None:
             raise SystemExit(f"no s3train/{args.teacher_run}/teacher.pt in the inputs")

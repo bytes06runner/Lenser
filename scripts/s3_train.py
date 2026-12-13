@@ -51,6 +51,7 @@ BANK_INPUTS = "data/manifests/s3_m7_bank_inputs_v1.json"
 # training setting (the same whitening, prior and batch mix), because it selects the training step on training-side
 # data; ablations are compared later on the same evaluation sets.
 ABLATIONS = {
+    "lens_groups": {"train": {"alpha": 0.0}, "teacher": False},
     "A": {"batch": {"known_noise": False}, "n_cond": 0},                     # no change 2: no condition information
     "B": {"batch": {"clean_share": 0.0, "paired_share": 0.0}, "train": {"alpha": 0.0}, "teacher": False},
     "C": {"prior": {"source_shares": {"real": 0.0, "clumpy": 0.0, "sersic": 1.0}}},  # Sersic-only sources
@@ -406,7 +407,9 @@ def main(argv: list[str] | None = None) -> int:
                     vcfg["seed"], teacher_views=is_teacher)
     opt = torch.optim.AdamW(model.parameters(), lr=ts.lr, weight_decay=ts.weight_decay)
     amp = torch.amp.GradScaler("cuda", enabled=ts.amp and device.type == "cuda")
-    dro = None if is_teacher else T.GroupDRO(eta=ts.dro_eta)
+    split_lenses = args.ablation == "lens_groups"
+    groups = T.N_LENS_GROUPS if split_lenses else T.N_GROUPS
+    dro = None if is_teacher else T.GroupDRO(n_groups=groups, eta=ts.dro_eta)
     rng = np.random.default_rng([args.seed, 1 if is_teacher else 2])
     gen = torch.Generator(device=device).manual_seed(args.seed * 7919 + (1 if is_teacher else 2))
     fingerprint = {"commit": provenance.git_commit(ROOT), "config_sha256": hashlib.sha256(
@@ -451,6 +454,8 @@ def main(argv: list[str] | None = None) -> int:
                          want_teacher=(is_teacher or teacher is not None), paint_student=not is_teacher)
         if is_teacher:
             b["x"] = b["xt"]
+        if split_lenses:
+            b["g"] = T.lens_groups(b["g"], train_bank.r0[b["lens"]])
         scale_before = amp.get_scale() if stop_step is not None else None
         r = T.train_step(model, opt, amp, b, dro, ts, teacher=teacher)
         if stop_step is not None and (r["skipped"] or amp.get_scale() < scale_before):

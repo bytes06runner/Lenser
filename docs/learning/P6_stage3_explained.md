@@ -151,3 +151,11 @@ We start with a smooth lens and change one property at a time. We also try the r
 restoring one property while keeping the others varied. That tells us whether correcting
 a single property could be enough. A model that always says smooth would pass a smooth-only
 test. Any proposed fix must also find genuine simulated injections on separate scenes.
+
+### Giving varied lenses their own training groups
+
+An average can hide a model's mistakes on unfamiliar lens shapes. During training we now keep a
+separate error tally for those shapes within each class and observing condition. The trainer gives
+more attention to groups where errors stay high. The control uses the earlier grouping. Both
+students must still work from images and instrument settings alone. We check how often each student
+raises a false alarm while finding the same share of simulated injections.

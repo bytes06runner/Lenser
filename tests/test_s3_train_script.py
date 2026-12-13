@@ -89,12 +89,15 @@ def test_teacher_student_and_timing_stages_run_and_resume(tmp_path):
     assert xres["timing"]["student"]["steps_timed"] == 2 and xres["plan_total_hours"] > 0
     # D-160 ablations: A without conditions (no FiLM inputs, one fixed noise level), B without a teacher, C Sersic only
     for name, extra in (("A", ["--teacher", str(tmp_path / "t" / "teacher.pt")]), ("B", []),
-                        ("C", ["--teacher", str(tmp_path / "t" / "teacher.pt")]), ("teacher_off", [])):
+                        ("C", ["--teacher", str(tmp_path / "t" / "teacher.pt")]), ("teacher_off", []), ("lens_groups", [])):
         r = run("--stage", "student", "--out", str(tmp_path / f"ab{name}"), "--ablation", name, *extra)
         assert r.returncode == 0, (name, r.stderr[-3000:])
         res = json.loads((tmp_path / f"ab{name}" / "results.json").read_text())["results"]
-        assert res["ablation"] == name and ("teacher_sha256" in res) == (name not in ("B", "teacher_off"))
-        if name == "teacher_off":
+        assert res["ablation"] == name and ("teacher_sha256" in res) == (name not in ("B", "teacher_off", "lens_groups"))
+        if name == "lens_groups":
+            assert len(res["history"][-1]["dro_weights"]) == 45
+            assert max(map(int, res["val_final"]["group_brier"])) < 27
+        if name in ("teacher_off", "lens_groups"):
             assert res["train_spec"] == {**sres["train_spec"], "alpha": 0.0}
     # D-162 "Two runs per session": the shared memory-mapped bank copy trains exactly as the in-memory bank
     r = run("--stage", "student", "--out", str(tmp_path / "abB_cache"), "--ablation", "B",

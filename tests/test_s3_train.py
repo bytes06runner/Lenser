@@ -264,3 +264,23 @@ def test_bank_with_line_of_sight_needs_and_uses_its_foreground_bank(tmp_path):
     C = T.Bank.from_folder(tmp_path / "t", fg_folder=tmp_path / "f", cache=tmp_path / "cache")
     _, ac = C.maps(np.array([0, 1]), np.array([2, 0]), torch.device("cpu"))
     assert torch.equal(ac["fg"], an["fg"])
+
+
+@needed
+def test_lens_split_preserves_old_ids_and_separates_all_shifted_cells():
+    import torch
+    from lenser import s3_train as T
+
+    g = torch.arange(T.N_GROUPS)
+    plain = np.ones(len(g), bool)
+    assert torch.equal(T.lens_groups(g, plain), g)
+    shifted = g[g % 3 != 0]
+    separated = T.lens_groups(shifted, np.zeros(len(shifted), bool))
+    assert torch.equal(separated, torch.arange(27, 45))
+    with pytest.raises(ValueError):
+        T.lens_groups(g, ~plain)
+    pair = T.lens_groups(torch.tensor([1, 1]), np.array([True, False]))
+    dro = T.GroupDRO(n_groups=T.N_LENS_GROUPS)
+    dro.update(torch.tensor([.1, 2.]), pair)
+    w = dro.weights_for(pair)
+    assert w[1] > w[0] and w.sum().item() == pytest.approx(1.)
