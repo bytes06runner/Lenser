@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-13 10:06 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-13 14:55 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
@@ -13,34 +13,25 @@ Updated: 2026-12-13 10:06 IST | Account: A | Phase: P6 Stage 3 development | Las
   student memorisation scoring lenses. They reuse lens IDs from the separate teacher calibration recheck.
   See `results/p6/s3_compare_development_v1.json` and D-165. The v2 result also compares empirical false
   alarms at a common minimum injection recovery and shows weak discrimination for both student arms.
-- Prepared and independently reviewed a matched teacher-off bank-size pilot. The smaller and larger banks
-  run under the same configuration as the completed middle-size teacher-off arm.
+- Both bank workers completed their schedules. All matched banks missed the sizing screen. The middle
+  arm reproduced its prior scores on the same scenes. See D-166 and `results/p6/s3_bank_development_v1.json`.
 
 ## In progress
-- `srijeetbanerjee/lenser-p6-s3-m7-bank-compare` v1 submitted and Kaggle reported it running.
-  Require both workers to return code zero and both result histories to reach the configured step.
-- Full candidate training, the v3 preregistration and model freeze remain pending.
+- Stage 3 development. No new GPU job launched. Full training and the v3 freeze remain on hold.
 
 ## Next steps
-1. Check the bank-size job with
-   `uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-bank-compare`.
-   After completion, check logs and both result files. Compare the three bank sizes for memorisation and
-   worst-group Brier on their shared development settings. Retain the short schedule and one-seed limitation.
-2. Compare the bank-size candidates at matched sensitivity and measure the response to changes in blur
-   or noise on the same scene. The existing sensitivity curves provide a development reference.
-3. Finalise and review the fresh v3 comparison. Seal the ladder, tag its preregistration and freeze models in
-   order, then evaluate once. Carry the audited stage-one and stage-two results forward to the paper.
+- Diagnose the familiarity gap with matched draws following D-166. Keep the middle bank as a reference.
+- Review any revised training plan before scaling. Preserve the original misses and keep v3 sealed.
 
 ## Open questions for Srijeet
-- No action is needed for the current Kaggle run. The bank-size and candidate decisions depend on the
-  follow-up evidence.
+- None for development diagnostics.
 
 ## Kaggle jobs
 - Bank shards and teacher complete.
 - Original long small and medium pilots reached their time caps. Their four-update recovery check passed.
   The standalone large long pilot was cancelled.
 - `lenser-p6-s3-m7-teacher-compare` and `lenser-p6-s3-m7-resume-check` v1 complete and audited.
-- `lenser-p6-s3-m7-bank-compare` v1 running, pinned at `c9b89f4`. Later candidate pairs have historical
+- `lenser-p6-s3-m7-bank-compare` v1 complete, pinned at `c9b89f4`. Later candidate pairs have historical
   teacher settings and need review before reuse.
 
 ## Verification status

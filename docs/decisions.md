@@ -1573,3 +1573,24 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   attainable point at or above half recovery. Both students have similar overall injection discrimination.
   The teacher-off student still gives many false alarms at the matched recovery point. These curves describe
   the development renders and do not define a threshold for deployment or v3.
+
+### D-166 | Hold candidate selection after the matched bank pilot
+
+Both Kaggle workers finished the short teacher-off schedule. The result records are under
+`results/kaggle/p6_s3_m7_bank_compare/v1`. The middle arm comes from the earlier matched teacher job.
+All arms missed the existing signed familiar-minus-unfamiliar accuracy screen. The middle bank came
+closest and had the lowest worst-group validation Brier. The large bank had the lowest mean Brier
+on the common shifted development triplets. Neither observation clears the sizing screen.
+
+`scripts/s3_compare_development.py --banks` checks the model digests, schedule, training configuration,
+bank and condition scaling. It scores the same scenes as D-165 and repeats them with either blur width
+or background RMS doubled up to its training ceiling. Recompute the conditioning and whitening each
+time and report the original tiers for matched comparisons. Shared generator states couple the renders
+without requiring identical photon residuals. The middle model's original scores and scene IDs replayed
+exactly. See `results/p6/s3_bank_development_v1.json`. The paired intervals sample scenes only.
+Accuracy differences relative to the middle bank were inconclusive and smooth false alarms remain common.
+
+Keep the original misses. Before scaling, separate sampling variation from lens familiarity by
+replaying the saved students on repeated draws with matched class, source and observing conditions.
+Report clean and shifted contributions separately and account for repeated lens IDs. Treat this as
+exploratory diagnosis. No candidate is frozen or advanced to the sealed comparison.

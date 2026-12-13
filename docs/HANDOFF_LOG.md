@@ -271,3 +271,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   evaluation favoured teacher-off for probability quality and showed high smooth-lens false alarms.
 - Submitted the matched teacher-off bank-size pilot using the same pin and schedule as the completed
   middle-size arm. Kaggle reported it running. Decisions and remaining checks are in D-165.
+
+## 2026-12-13 14:55 IST | Account A | P6 Stage 3 development
+- Verified the completed teacher-off bank comparison, saved the matched instrument checks and independently
+  reviewed the sizing results. No bank passed. Hold full training pending the diagnosis in D-166.

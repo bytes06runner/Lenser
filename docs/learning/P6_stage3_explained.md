@@ -116,3 +116,16 @@ from this shared copy gives exactly the same numbers as training from the in-mem
    file is shared by both processes through the operating system's page cache.
 
 </details>
+
+### What the bank check can tell us
+
+The bank holds simulated lenses. A student can learn features specific to familiar lenses, so we
+compare its accuracy on familiar and unfamiliar lenses using validation galaxies in both cases.
+The difference is a warning sign. A single draw can also reflect differences in image difficulty.
+Even the largest pilot bank missed the target. Moving to a larger bank alone has no clear support yet.
+
+The instrument check reuses the same simulated scene and changes either blur or background noise.
+The renderer applies the change before resizing the image. The model gets the updated observing
+conditions and the corresponding brightness scaling. Replaying a random seed keeps the draws linked,
+although changing the incoming light can change the photon noise too. A changed prediction may be
+reasonable when detail is lost. We also check probability errors and false alarms on smooth lenses.
