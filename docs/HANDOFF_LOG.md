@@ -265,3 +265,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-12-12 22:58 IST | Account A | P6 Stage 3 development
 - The independently reviewed teacher-on versus teacher-off development pair was submitted on Kaggle.
   At handoff, it and the recovery check were queued. The source pins remain available in the private bundle.
+
+## 2026-12-13 10:04 IST | Account A | P6 Stage 3 development
+- Verified the two-GPU recovery check and both completed M7 student schedules. The matched development
+  evaluation favoured teacher-off for probability quality and showed high smooth-lens false alarms.
+- Submitted the matched teacher-off bank-size pilot using the same pin and schedule as the completed
+  middle-size arm. Kaggle reported it running. Decisions and remaining checks are in D-165.

@@ -55,6 +55,19 @@ def student_selection(cfg, recipe, bank, n_sources: int, seed: int, n_images: in
     return np.concatenate(chunks)[:n_images]
 
 
+def recovery_at_half_sensitivity(smooth, injected):
+    """Empirical ROC operating point, accounting for tied scores at the threshold."""
+    from sklearn.metrics import roc_curve
+
+    positive = np.r_[np.zeros(len(smooth), dtype=bool), np.ones(len(injected), dtype=bool)]
+    scores = np.r_[smooth, injected]
+    fpr, tpr, _ = roc_curve(positive, scores, drop_intermediate=False)
+    threshold_index = np.flatnonzero(tpr >= 0.5)[0]
+    return {"auroc": metrics.binary_auc(scores, positive),
+            "false_positive_rate": float(fpr[threshold_index]),
+            "recovery_rate": float(tpr[threshold_index])}
+
+
 def score(prob, tiers):
     labels = teacher.LABELS
     errors = ((prob - np.eye(len(labels))) ** 2).sum(-1)
@@ -76,6 +89,11 @@ def score(prob, tiers):
             for k, name in ((1, "cdm"), (2, "axion"))
         },
         "smooth_false_positive_rate": float((prob[:, 0, :].argmax(1) != 0).mean()),
+        "roc_at_half_recovery": {
+            "any_substructure": recovery_at_half_sensitivity(1 - prob[:, 0, 0], (1 - prob[:, 1:, 0]).ravel()),
+            "cdm": recovery_at_half_sensitivity(prob[:, 0, 1], prob[:, 1, 1]),
+            "axion": recovery_at_half_sensitivity(prob[:, 0, 2], prob[:, 2, 2]),
+        },
     }, errors, accuracy
 
 

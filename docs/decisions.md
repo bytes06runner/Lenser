@@ -1542,3 +1542,30 @@ Decision only; configs, hashes and code follow in their own commits. R0 values: 
   shorter schedule, clean-image fraction, pairing, group weights algorithm and validation set in each arm.
   Its only training change is disabling the teacher term and its input render in one arm. Accept the pair
   for comparison only when both results files record the full configured schedule. Neither job opens v3.
+
+### D-165 | 2026-12-13 | P6 | M7 checkpoint recovery, teacher comparison and bank-size follow-up
+
+- Both original student checkpoints restored on their assigned Kaggle T4 and advanced through the finite-update
+  check. The recovery checkpoints, log digest and checked step counters are recorded in
+  `results/kaggle/p6_s3_m7_resume_check/v1/verification.json`.
+- Both matched student arms finished the configured development schedule. At the checkpoints selected by
+  worst-group Brier, teacher-off had lower worst-group Brier and higher shifted accuracy. Overall validation
+  accuracy tied at the selected checkpoints, and teacher-on had higher overall validation accuracy at the
+  final training step. The full histories are in `results/kaggle/p6_s3_m7_teacher_compare/v1/s3train/`.
+- Scored both students and the seed-zero frozen M0 and M5 runs on the same degraded real-source simulated
+  triplets. Replayed and excluded lens and real-source IDs used for teacher checkpoint selection, student
+  checkpoint selection and the student's validation-side memorisation check. The development pool also
+  supplied the separate teacher calibration recheck. No candidate was fitted on this comparison.
+- The teacher-off student had the lowest average and worst-class Brier on this development sample. The
+  scene-bootstrap accuracy difference versus teacher-on spans zero, and teacher-off raised the smooth-lens
+  false-positive rate relative to teacher-on. The interval describes scene sampling for these weights.
+  These findings motivate evaluating probability quality and false alarms together. The full controls and
+  first-generation comparison outputs are in `results/p6/s3_compare_development_v1.json`.
+- Carry teacher-off forward as the development recipe. To isolate bank size, use the same seed, shortened
+  schedule, and trainer pin as the completed middle-size arm. Compare its memorisation gap and worst-group
+  Brier with the smaller and larger banks after both complete. The old longer-schedule pilots with the
+  teacher still provide a checkpoint recovery test. Their metrics do not form this matched comparison.
+- The bank-size jobs use the existing budget. The simultaneous session is capped at the previous matched
+  pair's cap. Do not treat this one-seed size diagnostic as a v3 result. Calibrate any confidence threshold
+  on development data and measure smooth false alarms and injection recovery together on separate scenes
+  before proposing a v3 operating point.
