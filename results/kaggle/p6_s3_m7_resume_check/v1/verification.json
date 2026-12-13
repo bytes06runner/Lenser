@@ -1,0 +1,22 @@
+{
+  "kaggle_kernel": "srijeetbanerjee/lenser-p6-s3-m7-resume-check",
+  "version": 1,
+  "git_commit": "f9939cc8bd8558b8c200962c7bf19c04483ee369",
+  "log_sha256": "2f83004b99680f6ce02690c061f265b1a6a5dd735d3462ef3791bf183a4cdb2a",
+  "workers": {
+    "student_n5000_s0": {
+      "start_step": 14846,
+      "end_step": 14850,
+      "worker_return_code": 4,
+      "checkpoint_sha256": "f4e0c01eed96cff4342e96880da7877a2c827d080dd806cf2c5ed8496ff80915",
+      "source_commit": "89947c8d35d88fcdcc44a3730b12a35cfe4e7ef2"
+    },
+    "student_n15000_s0": {
+      "start_step": 15157,
+      "end_step": 15161,
+      "worker_return_code": 4,
+      "checkpoint_sha256": "f14560ea3f3f170353ba0561a45d99c0aa752a0eb1f4e521a5b775b44036ebf2",
+      "source_commit": "89947c8d35d88fcdcc44a3730b12a35cfe4e7ef2"
+    }
+  }
+}
