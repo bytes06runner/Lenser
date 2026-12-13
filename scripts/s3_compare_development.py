@@ -97,7 +97,13 @@ def score(prob, tiers):
     }, errors, accuracy
 
 
-def compare(data: Path, pair: Path):
+def changed_paint(paint, prior, key):
+    """Double one instrument parameter up to the training ceiling."""
+    upper = prior[key + "_log_uniform"][1]
+    return {**paint, key: np.minimum(2 * paint[key], upper)}
+
+
+def compare(data: Path, pair: Path, banks: Path | None = None):
     import torch
     import yaml
 
@@ -141,15 +147,21 @@ def compare(data: Path, pair: Path):
     threshold_views = S.draw_paint(np.random.default_rng(1), np.zeros(20000, bool), cfg["prior"], recipe, 1)
     tier_cut = float(np.median(T.degradation(threshold_views, recipe)))
     students, references = {}, {}
-    for arm in ("teacher_off", "teacher_on"):
-        folder = pair / f"student_n15000_s0_{arm}"
+    candidates = {"teacher_off": (pair, 15000), "teacher_on": (pair, 15000)}
+    if banks is not None:
+        candidates = {"teacher_off": (pair, 15000), "small": (banks, 5000), "large": (banks, 30000)}
+    for arm, (parent, size) in candidates.items():
+        treatment = "teacher_on" if arm == "teacher_on" else "teacher_off"
+        folder = parent / f"student_n{size}_s0_{treatment}"
         record_path = folder / "results.json"
         doc = json.loads(record_path.read_text())
         record = doc["results"]
-        expected_cfg, _, _ = train.apply_ablation(cfg, "teacher_off" if arm == "teacher_off" else None)
+        expected_cfg, _, _ = train.apply_ablation(cfg, "teacher_off" if treatment == "teacher_off" else None)
         prov = doc["provenance"]
         if (prov["git_dirty"] or prov["git_commit"] != PAIR_COMMIT or prov["config"]["cfg"] != expected_cfg
-                or record["steps"] != cfg["train"]["steps"] or record["seed"] != 0 or record["n_lenses"] != 15000
+                or record["steps"] != cfg["train"]["steps"] or record["seed"] != 0 or record["n_lenses"] != size
+                or record["history"][-1]["step"] != record["steps"] or record["bad_steps"]
+                or record["skipped_steps"] or record["stage"] != "student"
                 or record["fingerprint"]["bank_manifests"] != manifests
                 or not np.allclose(record["cond_scaler"]["mean"], scaler.mean, atol=1e-12, rtol=0)
                 or not np.allclose(record["cond_scaler"]["std"], scaler.std, atol=1e-12, rtol=0)
@@ -163,13 +175,21 @@ def compare(data: Path, pair: Path):
         references[arm] = {"training_sha256": file_sha256(record_path), "state_sha256": record["model_sha256"],
                            "best_step": record["best_step"]}
 
+        if banks is not None:
+            gap = record["memorisation"]
+            observed = gap["seen_accuracy"] - gap["unseen_accuracy"]
+            if observed != gap["gap"] or gap["bar"] != 0.01 or record["ablation"] != treatment:
+                raise ValueError("invalid pilot diagnostic")
+            references[arm].update(n_lenses=size, memorisation=gap, passes_gap=observed <= gap["bar"],
+                                   validation=record["val_final"])
+
     frozen = seal.require_stage2(ROOT)
     baseline_paths = {
         "m0": seal.frozen_model_path(M0, {"frozen_models": frozen["stage1"]}, ROOT),
         "m5": seal.stage2_model_path(M5, {"stage2_models": frozen["stage2"]}, ROOT),
     }
     baselines = {}
-    for name, path in baseline_paths.items():
+    for name, path in (baseline_paths.items() if banks is None else []):
         model, mean, std, _ = load_frozen(path, "cpu")
         baselines[name] = model, mean, std
         references[name] = {"path": path.relative_to(ROOT).as_posix(), "sha256": file_sha256(path)}
@@ -178,38 +198,56 @@ def compare(data: Path, pair: Path):
     paint["family"][:] = teacher.REAL
     paint["galaxy"] = sources
     tiers = T.tier_of(paint, recipe, tier_cut)
-    outputs = {name: [] for name in (*students, *baselines)}
-    noise = torch.Generator(device="cpu").manual_seed(SEED)
-    for start in range(0, len(lenses), teacher.SCENES_PER_BATCH):
-        idx = slice(start, start + teacher.SCENES_PER_BATCH)
-        rows = lenses[idx]
-        conditions = {key: value[idx] for key, value in paint.items()}
-        same_noise = noise.get_state()
-        imgs = []
-        for k in teacher.LABELS:
-            noise.set_state(same_noise)
-            beta, analytic = bank.maps(rows, np.full(len(rows), k), "cpu")
-            imgs.append(S.paint(beta, conditions, pool, recipe, bank.num_pix, noise,
-                                cfg["batch"]["supersampling"], analytic=analytic))
-        counts = torch.stack(imgs, dim=1).flatten(0, 1)
-        sigma = T.background_sigma(conditions, recipe, bank.num_pix)
-        x = T.whiten(counts, np.repeat(sigma, 3)).unsqueeze(1).float()
-        cond = torch.as_tensor(np.repeat(scaler(S.condition_vector(conditions, recipe)), 3, axis=0))
-        legacy_x = np.asarray([minmax(image) for image in counts.numpy()], dtype=np.float16)
-        if not torch.isfinite(x).all():
-            raise ValueError(f"nonfinite painted development batch at {start}")
-        for name, model in students.items():
-            z = T.predict(model, x, cond, amp=False)
-            outputs[name].append(metrics.softmax(z).reshape(len(rows), 3, 3))
-        for name, (model, mean, std) in baselines.items():
-            z = predict_logits(model, legacy_x, mean, std, "cpu")
-            outputs[name].append(metrics.softmax(z).reshape(len(rows), 3, 3))
+    def render(view):
+        outputs = {name: [] for name in (*students, *baselines)}
+        noise = torch.Generator(device="cpu").manual_seed(SEED)
+        for start in range(0, len(lenses), teacher.SCENES_PER_BATCH):
+            idx = slice(start, start + teacher.SCENES_PER_BATCH)
+            rows = lenses[idx]
+            conditions = {key: value[idx] for key, value in view.items()}
+            same_noise = noise.get_state()
+            imgs = []
+            for k in teacher.LABELS:
+                noise.set_state(same_noise)
+                beta, analytic = bank.maps(rows, np.full(len(rows), k), "cpu")
+                imgs.append(S.paint(beta, conditions, pool, recipe, bank.num_pix, noise,
+                                    cfg["batch"]["supersampling"], analytic=analytic))
+            counts = torch.stack(imgs, dim=1).flatten(0, 1)
+            sigma = T.background_sigma(conditions, recipe, bank.num_pix)
+            x = T.whiten(counts, np.repeat(sigma, 3)).unsqueeze(1).float()
+            cond = torch.as_tensor(np.repeat(scaler(S.condition_vector(conditions, recipe)), 3, axis=0))
+            if baselines:
+                legacy_x = np.asarray([minmax(image) for image in counts.numpy()], dtype=np.float16)
+            if not torch.isfinite(x).all():
+                raise ValueError(f"nonfinite painted development batch at {start}")
+            for name, model in students.items():
+                z = T.predict(model, x, cond, amp=False)
+                outputs[name].append(metrics.softmax(z).reshape(len(rows), 3, 3))
+            for name, (model, mean, std) in baselines.items():
+                z = predict_logits(model, legacy_x, mean, std, "cpu")
+                outputs[name].append(metrics.softmax(z).reshape(len(rows), 3, 3))
 
+        return {name: np.concatenate(parts) for name, parts in outputs.items()}
+
+    outputs = render(paint)
+    changes = {}
+    if banks is not None:
+        for key in ("psf_fwhm", "background_rms"):
+            view = changed_paint(paint, cfg["prior"], key)
+            changed = render(view)
+            changes[key] = {}
+            for name, prob in changed.items():
+                delta = prob - outputs[name]
+                changes[key][name] = {
+                    "mean_total_variation": float(np.abs(delta).sum(-1).mean() / 2),
+                    "class_flip_rate": float((prob.argmax(-1) != outputs[name].argmax(-1)).mean()),
+                    "scores_original_tiers": score(prob, tiers)[0],
+                }
     summary, losses, correct = {}, {}, {}
     for name, parts in outputs.items():
-        summary[name], losses[name], correct[name] = score(np.concatenate(parts), tiers)
+        summary[name], losses[name], correct[name] = score(parts, tiers)
     paired = {}
-    for name in ("teacher_on", "m0", "m5"):
+    for name in sorted(set(outputs) - {"teacher_off"}):
         error_delta = (losses["teacher_off"] - losses[name]).mean(1)
         accuracy_delta = (correct["teacher_off"].astype(float) - correct[name]).mean(1)
         paired[name] = {key: stats.bootstrap_ci(lambda idx: delta[idx].mean(), len(lenses), seed=SEED)
@@ -217,7 +255,7 @@ def compare(data: Path, pair: Path):
     return {"scope": "development only, real COSMOS stamps, shifted simulated triplets, one seed per model",
             "model_inputs": references, "bank_manifests": manifests, "source_sha256": source_ref["npz_sha256"],
             "scene_lens_ids": lenses.tolist(), "scene_cosmos_ids": source_ids[sources].tolist(),
-            "scene_tiers": tiers.tolist(), "scores": summary, "teacher_off_minus_comparator": paired}
+            "instrument_changes": changes, "scene_tiers": tiers.tolist(), "scores": summary, "teacher_off_minus_comparator": paired}
 
 
 def main():
@@ -227,10 +265,11 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--pair", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--banks", type=Path, help="compare small and large teacher-off banks against medium")
     args = parser.parse_args()
     if args.out.exists():
         parser.error(f"{args.out} already exists")
-    prov = provenance.collect(seed=SEED, config={"pair_commit": PAIR_COMMIT, "pair_config": PAIR_CONFIG,
+    prov = provenance.collect(seed=SEED, config={"bank_comparison": args.banks is not None, "pair_commit": PAIR_COMMIT, "pair_config": PAIR_CONFIG,
                               "device": "cpu", "torch_threads": teacher.TORCH_THREADS},
                               dataset_version="Stage 3 val bank v2 and COSMOS bucket 7 (development)",
                               entry_point=__file__, repo_root=ROOT)
@@ -238,7 +277,7 @@ def main():
         parser.error("use a clean checkout")
     torch.set_num_threads(teacher.TORCH_THREADS)
     torch.set_num_interop_threads(1)
-    write_results(args.out, results=compare(args.data, args.pair), provenance=prov)
+    write_results(args.out, results=compare(args.data, args.pair, args.banks), provenance=prov)
     print(f"wrote {args.out}")
 
 
