@@ -275,3 +275,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-12-13 14:55 IST | Account A | P6 Stage 3 development
 - Verified the completed teacher-off bank comparison, saved the matched instrument checks and independently
   reviewed the sizing results. No bank passed. Hold full training pending the diagnosis in D-166.
+
+## 2026-12-13 15:13 IST | Account A | P6 Stage 3 development
+- The matched familiarity diagnostic passed the local identical-lens check on saved students and
+  Kaggle reported it running. The paired review and limitations are in D-167.

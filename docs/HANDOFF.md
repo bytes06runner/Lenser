@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-13 14:55 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-13 15:13 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
@@ -17,11 +17,14 @@ Updated: 2026-12-13 14:55 IST | Account: A | Phase: P6 Stage 3 development | Las
   arm reproduced its prior scores on the same scenes. See D-166 and `results/p6/s3_bank_development_v1.json`.
 
 ## In progress
-- Stage 3 development. No new GPU job launched. Full training and the v3 freeze remain on hold.
+- Kaggle reported the private matched lens diagnostic running. No candidate has cleared the original
+  sizing check. Full training remains on hold.
 
-## Next steps
-- Diagnose the familiarity gap with matched draws following D-166. Keep the middle bank as a reference.
-- Review any revised training plan before scaling. Preserve the original misses and keep v3 sealed.
+## Next 3 steps
+- Verify `lenser-p6-s3-familiarity` v1 and fetch its job output into a fresh ignored directory.
+- Run `scripts/s3_familiarity_review.py` with that directory and a fresh result path. Inspect the
+  smooth control and audit the paired contrasts before interpreting them.
+- Follow D-167. Choose the next development experiment after review. Preserve the original misses.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -51,6 +54,6 @@ Updated: 2026-12-13 14:55 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
-uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-bank-compare
-uvx --with six kaggle kernels logs srijeetbanerjee/lenser-p6-s3-m7-bank-compare
+uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-familiarity
+uvx --with six kaggle kernels logs srijeetbanerjee/lenser-p6-s3-familiarity/1
 ```
