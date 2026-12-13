@@ -279,3 +279,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-12-13 15:13 IST | Account A | P6 Stage 3 development
 - The matched familiarity diagnostic passed the local identical-lens check on saved students and
   Kaggle reported it running. The paired review and limitations are in D-167.
+
+## 2026-12-13 17:39 IST | Account A | P6 Stage 3 development
+- Kaggle familiarity job complete and audited. Verified the paired lens results, ran the class bias
+  check and isolated smooth macro changes on development images. D-168 records limitations and
+  the proposed controlled training comparison.

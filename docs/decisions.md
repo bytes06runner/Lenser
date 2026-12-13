@@ -1614,3 +1614,34 @@ smooth plain-lens agreement before interpreting contrasts. Intervals are conditi
 and the validation source collection. Validation lenses influenced checkpoint selection. Macro lens,
 subhalo and line-of-sight differences can still affect comparisons within the random-lens stratum.
 No revised pass threshold or sealed test access. Retain D-166 regardless of the diagnostic outcome.
+
+### D-168 | Separate lens familiarity, class bias and changes in the smooth lens
+
+- Verified the completed D-167 outputs against the committed model identities, file hashes and
+  paired reconstruction. The common training band showed little advantage. The original pilot
+  screens remain misses. In the shifted random-lens stratum, the students rarely identified a smooth
+  lens correctly. See `results/p6/s3_familiarity_review_v1.json` and the raw Kaggle result.
+- `scripts/s3_signal.py` fits class intercepts by balanced log loss on the shared shifted training
+  band, then applies them to the validation band. The matched source and observing draws are shared
+  across bands. The change recovers some smooth classifications with little change in overall
+  accuracy. This is diagnostic only. A paired injection win checks whether the score moves in the
+  right direction within a scene. Such a comparison uses a reference unavailable at deployment.
+- `scripts/s3_smooth.py` holds the source and instrument draws fixed within a scene. It replays the
+  noise generator, allowing photon noise to depend on flux. Reconstruct the smooth single-plane ray
+  map analytically. Starting from the plain lens, vary the Einstein radius, ellipticity, shear or
+  higher angular terms in isolation. Also measure all changes together. The stored bank comparison
+  includes numerical reconstruction differences. Do not infer a causal line-of-sight effect.
+- The initial smooth check copied absolute multipole amplitudes to the plain lens. The simulator
+  scales amplitudes with Einstein radius. After independent review the follow-up preserves the
+  fractional strength and uses different development lens IDs. It also resets individual blocks to
+  plain values while leaving the remaining variation in place. The initial result is preserved.
+  Both checks use selected checkpoints, reused development resources and exploratory paired intervals.
+  Smooth-only checks cannot establish sensitivity to real injections or validate a repair.
+- In the repeat, varying the radius alone produced frequent false alarms. Restoring only the radius
+  still left frequent alarms. The final replay on the same repeat IDs adds paired full-minus-restored
+  contrasts. It is not an independent replication. See the versioned `s3_smooth` results.
+- Prioritise a controlled development comparison that separates plain and varied smooth lenses in
+  the training loss. Match the training schedule, source mix and seed. A lower smooth false-alarm
+  rate must be evaluated alongside injection recovery and clean accuracy. Lens group membership
+  may guide training but must not be supplied to the student at inference. This is a proposed
+  intervention pending review, not a change to a registered test.

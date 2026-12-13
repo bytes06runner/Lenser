@@ -140,3 +140,14 @@ investigation. If every student struggles with the same lenses, the lenses may s
 
 Repeated pictures of a lens count together when estimating uncertainty. Otherwise taking more
 pictures of the same objects could make the answer look more certain than it is.
+
+### When the shape of a lens triggers an alarm
+
+A smooth galaxy can bend light into a ring. Its characteristic scale is the Einstein radius.
+The ring can also look stretched because the galaxy is elliptical or nearby matter distorts
+the light. None of these changes requires adding a small clump inside the lens.
+
+We start with a smooth lens and change one property at a time. We also try the reverse,
+restoring one property while keeping the others varied. That tells us whether correcting
+a single property could be enough. A model that always says smooth would pass a smooth-only
+test. Any proposed fix must also find genuine simulated injections on separate scenes.

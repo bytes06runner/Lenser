@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-13 15:13 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-13 17:39 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
@@ -16,15 +16,18 @@ Updated: 2026-12-13 15:13 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Both bank workers completed their schedules. All matched banks missed the sizing screen. The middle
   arm reproduced its prior scores on the same scenes. See D-166 and `results/p6/s3_bank_development_v1.json`.
 
+- D-167 finished and passed paired checks. See `results/p6/s3_familiarity_review_v1.json`.
+- D-168 examined bias and physical drivers of false alarms. See `results/p6/s3_signal_v1.json`
+  and the smooth-only development checks. Radius, ellipticity and shear each triggered alarms.
+
 ## In progress
-- Kaggle reported the private matched lens diagnostic running. No candidate has cleared the original
-  sizing check. Full training remains on hold.
+- Stage 3 development. No active Kaggle job from this comparison. Original sizing misses stand.
 
 ## Next 3 steps
-- Verify `lenser-p6-s3-familiarity` v1 and fetch its job output into a fresh ignored directory.
-- Run `scripts/s3_familiarity_review.py` with that directory and a fresh result path. Inspect the
-  smooth control and audit the paired contrasts before interpreting them.
-- Follow D-167. Choose the next development experiment after review. Preserve the original misses.
+- Review a training-only intervention that separates varied smooth lenses from plain smooth lenses.
+- Compare against the same teacher-off schedule. Measure false alarms at matched recovery and
+  protect performance on clean scenes. Check the original sizing diagnostic.
+- Keep v3 sealed pending registration and freeze. Preserve all D-166 and D-168 limitations.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
