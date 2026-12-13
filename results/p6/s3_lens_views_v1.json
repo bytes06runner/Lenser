@@ -1,0 +1,178 @@
+{
+  "provenance": {
+    "config": {
+      "batch": 8,
+      "cfg": {
+        "bank_config": "configs/p6_s3_bank_v2.yaml",
+        "batch": {
+          "batch_size": 128,
+          "clean_share": 0.3,
+          "cond_jitter": 0.02,
+          "paired_share": 0.36,
+          "supersampling": 4
+        },
+        "model": {
+          "pretrained": true
+        },
+        "pilot": {
+          "bank_sizes": [
+            5000,
+            15000,
+            30000
+          ],
+          "n_gap_images": 3072
+        },
+        "plan": {
+          "teacher_effect": {
+            "model": "student",
+            "runs": 2,
+            "steps": 6000
+          }
+        },
+        "prior": {
+          "background_rms_log_uniform": [
+            0.005,
+            0.16
+          ],
+          "clumps_count": [
+            1,
+            5
+          ],
+          "clumps_flux_share": [
+            0.1,
+            0.6
+          ],
+          "clumps_r_log_uniform": [
+            0.02,
+            0.1
+          ],
+          "clumps_spread": [
+            0.3,
+            1.5
+          ],
+          "double_poisson_probability": 0.5,
+          "flux_factor_log_uniform": [
+            0.25,
+            20.0
+          ],
+          "log10_exp_time_uniform": [
+            3.0,
+            3.5
+          ],
+          "moffat_beta_uniform": [
+            2.0,
+            5.0
+          ],
+          "pixel_scale": {
+            "keep_probability": 0.3,
+            "uniform": [
+              0.03,
+              0.15
+            ]
+          },
+          "psf_fwhm_log_uniform": [
+            0.06,
+            0.8
+          ],
+          "psf_shares": {
+            "gaussian": 0.5,
+            "moffat": 0.5
+          },
+          "sersic_e_max": 0.5,
+          "sersic_n_uniform": [
+            0.5,
+            4.0
+          ],
+          "sersic_r_log_uniform": [
+            0.08,
+            0.6
+          ],
+          "source_shares": {
+            "clumpy": 0.3,
+            "real": 0.4,
+            "sersic": 0.3
+          }
+        },
+        "recipe_preset": "deeplensesim_model_I",
+        "sources": {
+          "train_record": "results/p6/s3_sources_train_v1.json",
+          "val_record": "results/p6/s3_sources_val_v1.json"
+        },
+        "teacher": {
+          "ece_bound": 0.02,
+          "lr": 0.001,
+          "steps": 21000,
+          "warmup_steps": 500,
+          "weight_decay": 0.001
+        },
+        "timing": {
+          "steps": 40,
+          "warmup": 5
+        },
+        "train": {
+          "alpha": 0.5,
+          "amp": true,
+          "dro_eta": 0.01,
+          "eval_every": 1000,
+          "lr": 0.001,
+          "steps": 6000,
+          "warmup_steps": 500,
+          "weight_decay": 0.001
+        },
+        "validation": {
+          "n_images": 3072,
+          "seed": 20261207
+        }
+      },
+      "device": "cpu"
+    },
+    "config_sha256": "419dd7b1ee970c44c3841958597f465827dc7bc22f82ecb8439867e6ac229019",
+    "created_utc": "2026-12-13T12:14:47+00:00",
+    "dataset_version": "Stage 3 validation, D-169",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_lens_views.py",
+      "sha256": "6836a928b391eaeb1e45b0d6d41466f5329992692a7719b78236e5bfe8579b7a",
+      "tracked": true
+    },
+    "git_commit": "6d20697520e271dba6adad58889fbf622c58d679",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 2026121304
+  },
+  "results": {
+    "manifests": {
+      "bank_train": "83829fdd9c1c8d67cf61e495d08894b0a672c06e9d63f2597d5064973d20417c",
+      "bank_val": "1cb1928f8ef2b9b39a52af581ebc179ecaa1df3c31d64f7e6e31a2d9699eae99",
+      "fg_train": "37cc2472bca48a566d8ce1ccf9a3520a3f921105b970f2ff443da7210e3a99ec",
+      "fg_val": "3773661c7c9fd728308fd15d0c38d8096a52f349c260615c267aa44ff5aaee7e"
+    },
+    "source_sha256": "674c24537d0d453e920beb122df218818df9133b314c9f67104b61e0597f0fb2",
+    "views": {
+      "clean": {
+        "n": 610,
+        "seed": 2026121304,
+        "sha256": "0e93506f71e651157b1a04b21a9d1f1f7fadbff919b6e8f5949ece0c0075d047"
+      },
+      "shifted_plain": {
+        "n": 610,
+        "seed": 2026121305,
+        "sha256": "b85aaaaa09e79ac0258f1a4664487f1b9c118c789893cb656117ed155f8695f7"
+      },
+      "shifted_varied": {
+        "n": 1390,
+        "seed": 2026121306,
+        "sha256": "576aeae6f9048b5c0f959d9af58ee013365e773cd221ef6a25e8c193f40954e8"
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
