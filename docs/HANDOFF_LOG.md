@@ -284,3 +284,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Kaggle familiarity job complete and audited. Verified the paired lens results, ran the class bias
   check and isolated smooth macro changes on development images. D-168 records limitations and
   the proposed controlled training comparison.
+
+## 2026-12-13 17:51 IST | Account A | P6 Stage 3 development
+- D-169 sent to Kaggle. The comparison uses the same held development triplets for both arms.
+  The previous sizing misses and limitations remain in force.

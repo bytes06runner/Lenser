@@ -20,6 +20,7 @@ PIN = 'e804816b6c05dde6af65bbeee0f333ff9ab1128e'
 ARMS = ('teacher_off', 'lens_groups')
 VIEWS = ROOT / 'results/p6/s3_lens_views_v1.json'
 N_BOOT = 2000
+BOOT_SEED = 617304
 
 
 def verify(doc, arm, cfg, manifests):
@@ -70,12 +71,21 @@ def pairs(p):
             'axion': (p[:, 0, 2], p[:, 2, 2])}
 
 
+def auc(negative, positive):
+    """Rank by counting lower and tied smooth scores for each positive."""
+    ordered = np.sort(negative)
+    below = np.searchsorted(ordered, positive, side='left')
+    at_most = np.searchsorted(ordered, positive, side='right')
+    return float((below + at_most).mean() / (2 * len(negative)))
+
+
 def measures(p):
     brier = ((p - np.eye(3))**2).sum(2).mean(0)
     recall = (p.argmax(2) == np.arange(3)).mean(0)
     d = dict(accuracy=recall.mean(), smooth_false_alarm=1-recall[0], cdm_recall=recall[1],
              axion_recall=recall[2], brier=brier.mean(), worst_class_brier=brier.max())
     for k, (negative, positive) in pairs(p).items():
+        d[k + '_auc'] = auc(negative, positive)
         t = threshold(positive)
         d[k + '_fpr_at_half'] = (negative >= t).mean()
         d[k + '_recovery'] = (positive >= t).mean()
@@ -95,11 +105,18 @@ def compare(a, b, seed, n_boot=N_BOOT):
     ci = np.quantile(samples, [.025, .975], axis=0)
     delta = {k: dict(estimate=float(scores[1][k]-scores[0][k]), lo=float(ci[0, i]), hi=float(ci[1, i]))
              for i, k in enumerate(names)}
-    for p, score in zip((a, b), scores):
+    from sklearn.metrics import roc_curve
+    curves = {}
+    for arm, p, score in zip(ARMS, (a, b), scores):
+        curves[arm] = {}
         for k, (negative, positive) in pairs(p).items():
-            score[k + '_auc'] = metrics.binary_auc(np.r_[negative, positive.ravel()],
-                                                   np.r_[np.zeros(len(negative)), np.ones(positive.size)])
-    return dict(n_lenses=len(a), scores=dict(zip(ARMS, scores)), intervention_minus_control=delta)
+            labels = np.r_[np.zeros(len(negative)), np.ones(positive.size)]
+            values = np.r_[negative, positive.ravel()]
+            if not np.isclose(score[k + '_auc'], metrics.binary_auc(values, labels)):
+                raise ValueError('AUC disagreement')
+            fpr, tpr, _ = roc_curve(labels, values)
+            curves[arm][k] = dict(fpr=fpr.tolist(), recovery=tpr.tolist())
+    return dict(n_lenses=len(a), curves=curves, scores=dict(zip(ARMS, scores)), intervention_minus_control=delta)
 
 
 def run(runs, folder):
@@ -138,7 +155,7 @@ def run(runs, folder):
             if not np.isfinite(z).all():
                 raise ValueError('invalid predictions')
             ps.append(metrics.softmax(z).reshape(-1, 3, 3))
-        groups[name] = compare(*ps, SEED + i)
+        groups[name] = compare(*ps, BOOT_SEED + i)
         print(name, groups[name]['scores'], flush=True)
     if not np.array_equal(ids[0], ids[1]) or not np.array_equal(np.sort(np.r_[ids[1], ids[2]]), np.arange(2000)):
         raise ValueError('wrong lens assignments')
@@ -152,7 +169,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
-    prov = provenance.collect(seed=SEED, config=dict(train_pin=PIN, arms=ARMS, n_boot=N_BOOT),
+    prov = provenance.collect(seed=BOOT_SEED, config=dict(render_seed=SEED, train_pin=PIN, arms=ARMS, n_boot=N_BOOT),
                               dataset_version='D-169 validation triplets', entry_point=__file__, repo_root=ROOT)
     if prov['git_dirty'] or args.out.exists():
         parser.error('requires clean checkout and fresh output')

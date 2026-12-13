@@ -1661,3 +1661,9 @@ For matched validation triplets compare smooth false alarms at half injection re
 CDM and axion curves, default class recall, and worst-class Brier. Keep the existing misses and
 report uncertainty by lens. The diagnostic uses validation lenses and fresh paints. It cannot
 support a sealed claim. Do not advance on a drop in default false alarms alone.
+- `scripts/s3_lens_views.py` fixes new views before results arrive. Within each lens the class
+  triplet shares source, instrument and generator state. The checkpoints were selected on other
+  views of the same validation bank. `scripts/s3_lens_eval.py` re-estimates each empirical threshold
+  in each paired lens bootstrap and uses a random stream distinct from rendering. Intervals are
+  exploratory, conditional on these students and source collection. Repeated source stamps can
+  induce additional dependence. Curves describe attainable operating points on these data.

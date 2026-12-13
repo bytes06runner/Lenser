@@ -50,3 +50,12 @@ def test_verify_on_historical_control(monkeypatch):
     doc["results"]["history"].pop()
     with pytest.raises(ValueError):
         E.verify(doc, "teacher_off", cfg, manifest)
+
+
+def test_auc_agrees_with_pairwise_ranking_including_ties():
+    rng = np.random.default_rng(9294)
+    smooth = rng.integers(0, 5, size=11)
+    injected = rng.integers(0, 5, size=(11, 2))
+    d = injected[..., None] - smooth
+    expected = (d > 0).mean() + .5*(d == 0).mean()
+    assert E.auc(smooth, injected) == pytest.approx(expected)

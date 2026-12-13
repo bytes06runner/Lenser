@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-13 17:39 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-13 17:51 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
@@ -20,14 +20,17 @@ Updated: 2026-12-13 17:39 IST | Account: A | Phase: P6 Stage 3 development | Las
 - D-168 examined bias and physical drivers of false alarms. See `results/p6/s3_signal_v1.json`
   and the smooth-only development checks. Radius, ellipticity and shear each triggered alarms.
 
+- D-169 submitted. Fresh paints were rendered before receiving any comparison results.
+
 ## In progress
-- Stage 3 development. No active Kaggle job from this comparison. Original sizing misses stand.
+- The private Kaggle job `lenser-p6-s3-m7-lens-groups` runs the control and intervention on separate
+  GPUs. Monitor both returns, then audit the original training records and model digests.
 
 ## Next 3 steps
-- Review a training-only intervention that separates varied smooth lenses from plain smooth lenses.
-- Compare against the same teacher-off schedule. Measure false alarms at matched recovery and
-  protect performance on clean scenes. Check the original sizing diagnostic.
-- Keep v3 sealed pending registration and freeze. Preserve all D-166 and D-168 limitations.
+- Fetch both records and selected weights once complete. Check for time-limited exits and missing steps.
+- Compare on fixed development scenes with `scripts/s3_lens_eval.py`. Keep raw records and scores.
+- Review the paired contrasts, original sizing screen, clean performance and injection recoveries
+  before any further training. Preserve the v3 seal.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -57,6 +60,6 @@ Updated: 2026-12-13 17:39 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
-uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-familiarity
-uvx --with six kaggle kernels logs srijeetbanerjee/lenser-p6-s3-familiarity/1
+uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-lens-groups
+uvx --with six kaggle kernels logs srijeetbanerjee/lenser-p6-s3-m7-lens-groups/1
 ```
