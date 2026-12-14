@@ -1705,3 +1705,19 @@ recipes. It does not mean varied images were absent. Do not replace the original
 The secondary replay recovered some accuracy. At matched recovery, false alarms on varied lenses
 remained similar. The development evidence does not justify advancing this intervention.
 See `results/p6/s3_lens_operating_v1.json` and `results/p6/s3_lens_final_step_v1.json`.
+
+### D-172 | Compare within-scene response with single-image discrimination
+
+`scripts/s3_pair_response.py` compares each injection logit minus the smooth logit on the same
+lens before and after injection. A win means a positive change, with half credit for ties. The
+unpaired AUC uses the same margin across scenes. Resample validation COSMOS rows together and
+synthetic sources by lens for the paired win interval. The selected and terminal control are
+identical, so there are only three distinct sets of weights. See `results/p6/s3_pair_response_v1.json`.
+
+For varied lenses the direction of the typical CDM response differed across simulation recipes.
+The average and median can also have different signs. Across-scene discrimination remained weak.
+A paired win does not imply detection from an individual image. The simulator comparison changes
+more than one physical property. Shared generator states do not remove signal-dependent noise.
+The small typical differences warrant numerical and noise controls before using paired ranks
+as a training target. Test matched smooth nulls, independent noise and simulator strata before
+spending another training session. No candidate was promoted and no sealed data were used.

@@ -166,3 +166,14 @@ We set how much evidence should trigger an alarm using one collection of picture
 the same rule to other pictures without telling the model which lenses are simple. We count both
 missed injections and false alarms. Even when a rule catches half the injections in the first
 collection, it can miss most of the difficult ones in the second collection.
+
+### Why fewer alarms can still disappoint
+
+The new training groups reduced false alarms on varied lenses at the default decision rule, but
+also missed more injections. At the same detection rate, the apparent false-alarm benefit disappeared.
+Checking the last training step separately left this conclusion unchanged.
+
+We then compared a smooth lens with its own injected version. That comparison can reveal a tiny
+change that would be invisible among different galaxies. The model often reacted differently
+across the simulation recipes. A telescope does not give us a second picture of the same galaxy
+with the clump removed. We still need a method that works on individual pictures.

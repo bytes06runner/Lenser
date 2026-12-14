@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-13 17:51 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-14 22:28 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
@@ -20,22 +20,27 @@ Updated: 2026-12-13 17:51 IST | Account: A | Phase: P6 Stage 3 development | Las
 - D-168 examined bias and physical drivers of false alarms. See `results/p6/s3_signal_v1.json`
   and the smooth-only development checks. Radius, ellipticity and shear each triggered alarms.
 
-- D-169 submitted. Fresh paints were rendered before receiving any comparison results.
+- D-169 completed on Kaggle. Both workers finished the matched schedules. Retrieved and verified
+  both selected and final checkpoints. The original local watcher ended while the job was queued.
+  The direct version check and downloads recovered the completed work without relaunching training.
+- D-170 through D-172 include the threshold holdout, equal-step replay and paired response check.
+  No matched-recovery improvement was established. The simultaneous control remains the reference.
 
 ## In progress
-- The private Kaggle job `lenser-p6-s3-m7-lens-groups` runs the control and intervention on separate
-  GPUs. Monitor both returns, then audit the original training records and model digests.
+- Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Fetch both records and selected weights once complete. Check for time-limited exits and missing steps.
-- Compare on fixed development scenes with `scripts/s3_lens_eval.py`. Keep raw records and scores.
-- Review the paired contrasts, original sizing screen, clean performance and injection recoveries
-  before any further training. Preserve the v3 seal.
+- Check how large smooth-null differences and noise effects are compared with the observed paired
+  score changes. Keep simulator recipes separate.
+- Review whether paired training is justified. Preserve default and matched-recovery comparisons,
+  clean performance and the original sizing misses.
+- Complete the independent registration review before any fresh test evaluation.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
 
 ## Kaggle jobs
+- `lenser-p6-s3-m7-lens-groups` v1 complete and audited. See D-171.
 - Bank shards and teacher complete.
 - Original long small and medium pilots reached their time caps. Their four-update recovery check passed.
   The standalone large long pilot was cancelled.
@@ -61,5 +66,5 @@ Updated: 2026-12-13 17:51 IST | Account: A | Phase: P6 Stage 3 development | Las
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-lens-groups
-uvx --with six kaggle kernels logs srijeetbanerjee/lenser-p6-s3-m7-lens-groups/1
+.venv/bin/python -m pytest -q tests/test_s3_lens_eval.py tests/test_s3_operating_point.py tests/test_s3_final_step.py tests/test_s3_pair_response.py
 ```

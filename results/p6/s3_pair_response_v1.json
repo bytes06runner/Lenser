@@ -1,0 +1,404 @@
+{
+  "provenance": {
+    "config": {
+      "bootstrap": 2000,
+      "contrast": "injection logit minus smooth logit"
+    },
+    "config_sha256": "6a5c6855b2799d07ee9cd9e4cc7e3406c17612eaa4466db05935831c412bb526",
+    "created_utc": "2026-12-14T16:55:52+00:00",
+    "dataset_version": "D-169 shifted validation",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_pair_response.py",
+      "sha256": "732ef517e505a3a20b1d5b6274c2cdbc09c463929bbb087803d686ad4c597d72",
+      "tracked": true
+    },
+    "git_commit": "71b8e63788697c4a78afebf1c8b7667ec0650e6d",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 617306
+  },
+  "results": {
+    "final_sha256": "c29fe70da0a3cd5a7b7bcceeae117a6d8f5fe9f76f94305afa518777b3af3ba8",
+    "scores": {
+      "deeplensesim_point_masses": {
+        "lens_groups": {
+          "axion": {
+            "change_sd": 0.37457156340286646,
+            "mean_change": 0.02674123299646673,
+            "median_change": 0.00028949230909347534,
+            "n_clusters": 368,
+            "n_lenses": 381,
+            "paired_ci": [
+              0.472,
+              0.572187999916897
+            ],
+            "paired_win": 0.5223097112860893,
+            "smooth_sd": 0.31125174464274336,
+            "unpaired_auc": 0.5576222263555638
+          },
+          "cdm": {
+            "change_sd": 0.09900746407004675,
+            "mean_change": 0.006200819092560095,
+            "median_change": -0.00012098252773284912,
+            "n_clusters": 368,
+            "n_lenses": 381,
+            "paired_ci": [
+              0.3134676131982305,
+              0.41208496947019996
+            ],
+            "paired_win": 0.36220472440944884,
+            "smooth_sd": 0.21299135971473637,
+            "unpaired_auc": 0.5161716990100647
+          }
+        },
+        "lens_groups_final": {
+          "axion": {
+            "change_sd": 0.4776312372345396,
+            "mean_change": 0.07351837882307573,
+            "median_change": 0.007559659890830517,
+            "n_clusters": 368,
+            "n_lenses": 381,
+            "paired_ci": [
+              0.5442310630790815,
+              0.6419147005444645
+            ],
+            "paired_win": 0.5931758530183727,
+            "smooth_sd": 0.3834138935196245,
+            "unpaired_auc": 0.5712829203436185
+          },
+          "cdm": {
+            "change_sd": 0.1460079917590757,
+            "mean_change": 0.002280611809302767,
+            "median_change": -0.00010601431131362915,
+            "n_clusters": 368,
+            "n_lenses": 381,
+            "paired_ci": [
+              0.3,
+              0.39370282730202766
+            ],
+            "paired_win": 0.34908136482939633,
+            "smooth_sd": 0.2164049196329653,
+            "unpaired_auc": 0.49440965548597765
+          }
+        },
+        "teacher_off": {
+          "axion": {
+            "change_sd": 0.5432690776788892,
+            "mean_change": 0.058926388219834896,
+            "median_change": 0.004562310874462128,
+            "n_clusters": 368,
+            "n_lenses": 381,
+            "paired_ci": [
+              0.5535248041775457,
+              0.6536610704787233
+            ],
+            "paired_win": 0.6036745406824147,
+            "smooth_sd": 0.41652663596747747,
+            "unpaired_auc": 0.5653102417315946
+          },
+          "cdm": {
+            "change_sd": 0.23917485000630373,
+            "mean_change": 0.0034414510439110925,
+            "median_change": -0.0001315101981163025,
+            "n_clusters": 368,
+            "n_lenses": 381,
+            "paired_ci": [
+              0.32529585492227975,
+              0.4188544169316872
+            ],
+            "paired_win": 0.37270341207349084,
+            "smooth_sd": 0.3256976610671565,
+            "unpaired_auc": 0.4921638732166353
+          }
+        }
+      },
+      "pyhalo_cdm": {
+        "lens_groups": {
+          "axion": {
+            "change_sd": 0.3402962556109912,
+            "mean_change": 0.06318457300239087,
+            "median_change": 0.0003275088965892792,
+            "n_clusters": 957,
+            "n_lenses": 1009,
+            "paired_ci": [
+              0.4906205181694574,
+              0.5520342980701
+            ],
+            "paired_win": 0.5203171456888008,
+            "smooth_sd": 0.40595953015785846,
+            "unpaired_auc": 0.5672102710884497
+          },
+          "cdm": {
+            "change_sd": 0.39205823340282075,
+            "mean_change": -0.020030354114377532,
+            "median_change": 0.0007654502987861633,
+            "n_clusters": 957,
+            "n_lenses": 1009,
+            "paired_ci": [
+              0.6318897637795275,
+              0.6897284923884472
+            ],
+            "paired_win": 0.6610505450941526,
+            "smooth_sd": 0.3188080149598716,
+            "unpaired_auc": 0.4795728434181563
+          }
+        },
+        "lens_groups_final": {
+          "axion": {
+            "change_sd": 0.5093819162730016,
+            "mean_change": 0.09063321690991978,
+            "median_change": 0.008506957441568375,
+            "n_clusters": 957,
+            "n_lenses": 1009,
+            "paired_ci": [
+              0.5674870005473455,
+              0.6274900398406374
+            ],
+            "paired_win": 0.597621407333994,
+            "smooth_sd": 0.4904948156646524,
+            "unpaired_auc": 0.5702404818477116
+          },
+          "cdm": {
+            "change_sd": 0.4980918902700774,
+            "mean_change": -0.009912744493721967,
+            "median_change": 0.0020305439829826355,
+            "n_clusters": 957,
+            "n_lenses": 1009,
+            "paired_ci": [
+              0.7185332011892963,
+              0.7717931863408112
+            ],
+            "paired_win": 0.7452923686818632,
+            "smooth_sd": 0.3646482402366365,
+            "unpaired_auc": 0.5198319190712724
+          }
+        },
+        "teacher_off": {
+          "axion": {
+            "change_sd": 0.823323535602783,
+            "mean_change": 0.10164589342374548,
+            "median_change": 0.008371002972126007,
+            "n_clusters": 957,
+            "n_lenses": 1009,
+            "paired_ci": [
+              0.5791518008091691,
+              0.6398819225533744
+            ],
+            "paired_win": 0.6095143706640238,
+            "smooth_sd": 0.6402136565664294,
+            "unpaired_auc": 0.5693044070167305
+          },
+          "cdm": {
+            "change_sd": 0.6464031101609601,
+            "mean_change": -0.018415095222075732,
+            "median_change": 0.0022758319973945618,
+            "n_clusters": 957,
+            "n_lenses": 1009,
+            "paired_ci": [
+              0.6666666666666666,
+              0.723225379863675
+            ],
+            "paired_win": 0.6947472745292369,
+            "smooth_sd": 0.5499489174276586,
+            "unpaired_auc": 0.5157870542717132
+          }
+        }
+      },
+      "shifted_plain": {
+        "lens_groups": {
+          "axion": {
+            "change_sd": 1.1440620345716204,
+            "mean_change": 1.0208684515407438,
+            "median_change": 0.7112871864810586,
+            "n_clusters": 585,
+            "n_lenses": 610,
+            "paired_ci": [
+              0.8993399339933993,
+              0.942339373970346
+            ],
+            "paired_win": 0.921311475409836,
+            "smooth_sd": 0.6368496234032355,
+            "unpaired_auc": 0.895065842515453
+          },
+          "cdm": {
+            "change_sd": 0.8665036083587463,
+            "mean_change": 0.6201596030164614,
+            "median_change": 0.3475381098687649,
+            "n_clusters": 585,
+            "n_lenses": 610,
+            "paired_ci": [
+              0.8344296210982074,
+              0.8890772968483724
+            ],
+            "paired_win": 0.8622950819672132,
+            "smooth_sd": 0.50589832320431,
+            "unpaired_auc": 0.8215452835259338
+          }
+        },
+        "lens_groups_final": {
+          "axion": {
+            "change_sd": 2.195763422603121,
+            "mean_change": 3.516955695950095,
+            "median_change": 3.721337080001831,
+            "n_clusters": 585,
+            "n_lenses": 610,
+            "paired_ci": [
+              0.9603960396039604,
+              0.9853420195439739
+            ],
+            "paired_win": 0.9737704918032787,
+            "smooth_sd": 1.1252652101542167,
+            "unpaired_auc": 0.9798871271163665
+          },
+          "cdm": {
+            "change_sd": 1.8468983490370596,
+            "mean_change": 2.307632707561305,
+            "median_change": 2.2263434529304504,
+            "n_clusters": 585,
+            "n_lenses": 610,
+            "paired_ci": [
+              0.8894389438943895,
+              0.9324629999729926
+            ],
+            "paired_win": 0.9114754098360656,
+            "smooth_sd": 0.9173250069145782,
+            "unpaired_auc": 0.9362402579951625
+          }
+        },
+        "teacher_off": {
+          "axion": {
+            "change_sd": 3.6403589526035036,
+            "mean_change": 6.905934990128716,
+            "median_change": 7.326375991106033,
+            "n_clusters": 585,
+            "n_lenses": 610,
+            "paired_ci": [
+              0.9770491803278688,
+              0.9950900163666121
+            ],
+            "paired_win": 0.9868852459016394,
+            "smooth_sd": 1.7941200437407585,
+            "unpaired_auc": 0.9906691749529696
+          },
+          "cdm": {
+            "change_sd": 3.000621298812134,
+            "mean_change": 4.657071660770023,
+            "median_change": 4.686951071023941,
+            "n_clusters": 585,
+            "n_lenses": 610,
+            "paired_ci": [
+              0.9377049180327869,
+              0.9702982530543005
+            ],
+            "paired_win": 0.9540983606557377,
+            "smooth_sd": 1.555752710254652,
+            "unpaired_auc": 0.9632464391292663
+          }
+        }
+      },
+      "shifted_varied": {
+        "lens_groups": {
+          "axion": {
+            "change_sd": 0.35040248061887186,
+            "mean_change": 0.053195427288536844,
+            "median_change": 0.00030850060284137726,
+            "n_clusters": 1287,
+            "n_lenses": 1390,
+            "paired_ci": [
+              0.4935615380346307,
+              0.5473080983378547
+            ],
+            "paired_win": 0.520863309352518,
+            "smooth_sd": 0.382449708369704,
+            "unpaired_auc": 0.5644687127995445
+          },
+          "cdm": {
+            "change_sd": 0.33823291165985664,
+            "mean_change": -0.012840370667008298,
+            "median_change": 0.0001923646777868271,
+            "n_clusters": 1287,
+            "n_lenses": 1390,
+            "paired_ci": [
+              0.554043887684321,
+              0.6041525020914629
+            ],
+            "paired_win": 0.579136690647482,
+            "smooth_sd": 0.2936267647238581,
+            "unpaired_auc": 0.48951710573986856
+          }
+        },
+        "lens_groups_final": {
+          "axion": {
+            "change_sd": 0.5009374785007548,
+            "mean_change": 0.08594202747748267,
+            "median_change": 0.00819550734013319,
+            "n_clusters": 1287,
+            "n_lenses": 1390,
+            "paired_ci": [
+              0.5707010560350989,
+              0.6222396637216243
+            ],
+            "paired_win": 0.5964028776978417,
+            "smooth_sd": 0.46366807455963205,
+            "unpaired_auc": 0.5704989389783137
+          },
+          "cdm": {
+            "change_sd": 0.43123696565519626,
+            "mean_change": -0.006570536758864109,
+            "median_change": 0.0008359118364751339,
+            "n_clusters": 1287,
+            "n_lenses": 1390,
+            "paired_ci": [
+              0.6107832106407897,
+              0.6613267213748386
+            ],
+            "paired_win": 0.6366906474820144,
+            "smooth_sd": 0.3306934605021672,
+            "unpaired_auc": 0.5127576212411366
+          }
+        },
+        "teacher_off": {
+          "axion": {
+            "change_sd": 0.7571795234128026,
+            "mean_change": 0.0899364463138966,
+            "median_change": 0.006934572011232376,
+            "n_clusters": 1287,
+            "n_lenses": 1390,
+            "paired_ci": [
+              0.5823048776818847,
+              0.63442140296979
+            ],
+            "paired_win": 0.6079136690647482,
+            "smooth_sd": 0.587889366010201,
+            "unpaired_auc": 0.5681206976864552
+          },
+          "cdm": {
+            "change_sd": 0.5648738245642533,
+            "mean_change": -0.012424200166434739,
+            "median_change": 0.0007449183613061905,
+            "n_clusters": 1287,
+            "n_lenses": 1390,
+            "paired_ci": [
+              0.5795110529416491,
+              0.632183908045977
+            ],
+            "paired_win": 0.6064748201438849,
+            "smooth_sd": 0.4986545419114254,
+            "unpaired_auc": 0.5092748822524714
+          }
+        }
+      }
+    },
+    "views_sha256": "e237ff292394b8064f39dbd49c689c2eb5486819b37c759ce53a978d607bfa2b"
+  },
+  "schema": "lenser.results/v1"
+}

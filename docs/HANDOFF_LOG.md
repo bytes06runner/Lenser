@@ -288,3 +288,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-12-13 17:51 IST | Account A | P6 Stage 3 development
 - D-169 sent to Kaggle. The comparison uses the same held development triplets for both arms.
   The previous sizing misses and limitations remain in force.
+
+## 2026-12-14 22:28 IST | Account A | P6 Stage 3 development
+- Verified both completed Kaggle workers, scored the selected and terminal models and cross-checked
+  the control. Hold the intervention. See D-171 and D-172 for the paired evidence and limits.
