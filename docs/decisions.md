@@ -1683,3 +1683,25 @@ The historical checkpoint is a preflight, recorded in `results/p6/s3_historical_
 The model was much less sensitive on varied lenses at the shared threshold. Validation data helped
 select the checkpoint. The split isolates threshold fitting only. Neither overall accuracy nor a
 comparison to the queued model follows from this historical diagnostic alone.
+### D-171 | Keep the simultaneous control as the development reference
+
+The Kaggle job completed both training schedules and returned clean records. Verify selected weights
+against the recorded digests, then compare on matched development scenes. The original selection
+criterion favoured an earlier checkpoint for the intervention. It cleared the familiarity screen
+while losing clean accuracy. Passing that screen alone is insufficient.
+
+The selected intervention reduced default false alarms on varied lenses and improved worst-class
+probability error there. CDM recall fell sharply. Requiring equal minimum injection recovery removed
+the apparent false-alarm gain. The pooled threshold check also showed no clear benefit on varied
+lenses and more false alarms on plain lenses. See `results/p6/s3_lens_groups_v1.json` and
+`results/p6/s3_lens_operating_v1.json`.
+
+The post hoc equal-step check in `scripts/s3_final_step.py` verifies the original best weights,
+checkpoint fingerprints and full training histories. It checks exact control scores before comparing
+the final model on the same scenes. Stored group weights precede batch normalization over present
+groups. A zero dedicated varied-group weight for the control means its shared groups included both
+recipes. It does not mean varied images were absent. Do not replace the original selection rule.
+
+The secondary replay recovered some accuracy. At matched recovery, false alarms on varied lenses
+remained similar. The development evidence does not justify advancing this intervention.
+See `results/p6/s3_lens_operating_v1.json` and `results/p6/s3_lens_final_step_v1.json`.
