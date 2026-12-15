@@ -1866,3 +1866,19 @@ against both matched controls and the frozen baseline. Average probabilities acr
 seeds per head. Report individual seeds too. Check false alarms at half recovery, clean
 retention, and a pooled threshold fitted on a disjoint validation subset. Bootstrap by
 source and lens as in D-177. Do not claim superiority from this pilot.
+
+### D-180 | Does arc-weighted radial pooling improve single-image detection?
+
+Use `scripts/s3_annular.py` and the D-177 views, source groups and fitted-threshold protocol.
+Attach early activation summaries to the final feature vector. Compare edge-weighted means
+in concentric bands against equal-size global statistics and against scrambled band labels.
+The scramble keeps edge weights aligned with the feature map. Fit all transformations
+using only the refit split. The input weights use smoothed observed image gradients and
+absolute Laplacian responses, so noise and the instrument blur can affect them as well.
+The design adapts a pooling idea from the Lens-LeJEPA workshop manuscript listed in
+`docs/related_work.md`. See `docs/research/P6_spatial_comparison.md` for its limits.
+
+The radial scheme improved varied-lens ranking over the global statistics control, but
+did not establish a gain over scrambled band membership or over the original student.
+The matched controls therefore give no reason to credit ring geometry. Retain the original
+student. The development results are in `results/p6/s3_annular_v1.json`.

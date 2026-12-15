@@ -203,3 +203,20 @@ and the spread of responses in earlier layers as well as their averages. That ch
 hurt the main ranking comparison. These summaries still throw away where the response
 happened. A useful next test is whether the model needs to see patterns along an arc.
 The answer remains open. See D-173 through D-178 and their linked results.
+
+### Can a model learn where to look?
+
+For the spatial pilot, we simulate the same galaxy with and without a change in the lens.
+We compare the expected light in each region before adding detector noise. The network
+gets the noisy image and learns to place more weight on the regions that changed.
+At evaluation it only gets a single picture and the instrument settings.
+
+Another model gets the same training hints shifted to the wrong place. A third gets
+only the class labels. If the aligned model beats both and the original classifier,
+that is a reason to investigate the location hints further. A change in brightness may
+extend far from a clump, so a highlighted region does not tell us a clump is located there.
+
+We also tried focusing on edges at different distances from the image centre. It helped
+compared with one way of summarising the image, but scrambling which regions belonged to
+each ring gave similar results. This comparison shows why we need more than one control.
+See D-179 and D-180.
