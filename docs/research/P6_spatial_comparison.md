@@ -55,3 +55,18 @@ on part of the development bank and uses the earlier matched views. Both reuse a
 selected with validation data. Bootstrap intervals condition on the fits, fixed thresholds
 and observed seeds. They do not include the uncertainty from selecting a model or trying
 several ideas. A promising result still needs an independent locked test.
+
+## Outcome and next experiment
+
+The aligned spatial correction fell behind the original student and the matched heads on
+varied-lens ranking. Scrambling the annular labels performed similarly to keeping the true
+ring memberships. Adjusting the class probabilities helped their average error but did not
+establish better ranking. See D-181 for the limits and artifact paths.
+
+A focused follow-up would train the early image features themselves on varied lenses, with
+a matched frozen-feature control. Hold the number of distinct main lenses, observation draws,
+training updates, seed order and classifier capacity fixed across comparisons. In particular,
+measure the plain-lens cost of any varied-lens improvement. Keep point masses and extended
+halo populations separate in the evaluation. A model that sees the simulator label at
+inference would not answer this question. Resolve the training-bank familiarity screen before
+choosing a candidate for a new registration.

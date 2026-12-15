@@ -220,3 +220,14 @@ We also tried focusing on edges at different distances from the image centre. It
 compared with one way of summarising the image, but scrambling which regions belonged to
 each ring gave similar results. This comparison shows why we need more than one control.
 See D-179 and D-180.
+
+### Why location hints did not earn a larger run
+
+Giving the network the correct hints during training helped balance its confidence across
+classes. But when we asked it to catch the same share of injected images, it flagged more
+smooth lenses too. The simpler model still did better on this test.
+
+We checked whether a different way of turning the scores into a decision would help. Adjusting
+the probabilities made them a little more accurate on average. Giving every class equal
+probability still did slightly better on the varied lenses. More flexible rules lost accuracy
+on clean images. We therefore kept the original model as our comparison point. See D-181.

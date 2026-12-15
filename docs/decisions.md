@@ -1882,3 +1882,31 @@ The radial scheme improved varied-lens ranking over the global statistics contro
 did not establish a gain over scrambled band membership or over the original student.
 The matched controls therefore give no reason to credit ring geometry. Retain the original
 student. The development results are in `results/p6/s3_annular_v1.json`.
+
+### D-181 | Spatial pilot verdict and fixed score-rule follow-up
+
+The private D-179 GPU pilot completed. The local review script checked the pinned training
+record, each head and prediction digest, distinct states, complete histories, clean twins,
+held source groups and the independent AUC calculation. See
+`results/kaggle/p6_s3_spatial/v1/spatial.json` and `results/p6/s3_spatial_review_v1.json`.
+The aligned correction worsened varied-lens ranking against the original student and both
+matched controls. At half recovery it also caused more false alarms. Its lower worst-class
+probability error motivated a separate check of how much simple score adjustments can do.
+Retain the frozen student as the baseline. Do not train a larger aligned head on this evidence.
+
+`scripts/s3_score_rules.py` reuses the D-179 partition and fits only on the shifted calibration
+side. Clean anchors contribute nothing to these fits. Compare the original with a common
+temperature plus offsets, regularised multinomial logistic regression on log probabilities
+(the Dirichlet calibration idea in `kull2019`), a fixed shallow boosted classifier on the CDM
+and vortex log odds against smooth, and a boosted model that also sees each head's mean
+change to those margins across seeds. All predictions are from individual images. No stopping
+rule or hyperparameter was selected on the scored side. The choice to investigate score rules
+was informed by the D-179 outcomes. These are adaptive development results.
+
+The primary boosted-versus-original comparison did not establish better varied-lens ranking
+and missed the clean accuracy tolerance. The larger score stack missed that tolerance too.
+Log-probability calibration reduced mean probability error, but its point estimate on varied
+lenses remained slightly worse than equal probabilities. Its ranking change was inconclusive.
+See `results/p6/s3_score_rules_v1.json`. Report both recovery and false alarms at the fixed
+threshold. The separate empirical ROC point uses held labels and is not a deployment threshold.
+Keep the sealed set closed. No model is advanced.

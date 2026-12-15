@@ -298,3 +298,8 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - D-173 through D-178 document the noise, refit, native detector, spatial pooling and contrast
   results. The varied-lens pooling comparison did not support advancement.
 - Keep v3 sealed. The next development question concerns the spatial pattern of local responses.
+
+## 2026-12-15 18:39 IST | Account A | Phase P6 | 015c63c
+- Retrieved the completed Kaggle spatial pilot, checked the head files and verified the
+  matched comparisons. Recorded the annular and score-rule evaluations.
+- No model advanced. Keep v3 sealed and retain the original student. See D-179 through D-181.

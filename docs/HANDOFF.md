@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-15 17:48 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-15 18:39 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
@@ -30,21 +30,24 @@ Updated: 2026-12-15 17:48 IST | Account: A | Phase: P6 Stage 3 development | Las
 - D-176 through D-178 checked residual strength, pooled features and joint source contrasts.
   No model advanced. Comparisons remain exploratory. See the decision log and learning note.
 
+- D-179 GPU training, D-180 annular probe and D-181 score comparisons finished.
+  See `docs/research/P6_spatial_comparison.md` and the decision log. No candidate advanced.
+  Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
+
 ## In progress
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Design a small spatially resolved feature test with a matched feature-count control.
-  Keep the fitted transform and threshold independent of held lenses and source galaxies.
-- Compare varied-lens recovery, false alarms, ranking and clean retention. Do not use
-  simulator identity or noiseless templates at inference. Keep the previous sizing misses.
-- Review the evidence before committing GPU time. Complete independent registration review
-  and a model freeze before any fresh sealed evaluation.
+- Check the training-bank familiarity constraint for an encoder update before further scaling.
+- Design a matched experiment updating early features on varied training lenses. Retain a
+  frozen control, disjoint sources and split reporting for different simulation recipes.
+- Review clean retention, recovery and false alarms before any new registration and model freeze.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
 
 ## Kaggle jobs
+- `lenser-p6-s3-spatial` v1 complete and audited. All heads and validation files verified.
 - `lenser-p6-s3-m7-lens-groups` v1 complete and audited. See D-171.
 - Bank shards and teacher complete.
 - Original long small and medium pilots reached their time caps. Their four-update recovery check passed.
@@ -54,6 +57,8 @@ Updated: 2026-12-15 17:48 IST | Account: A | Phase: P6 Stage 3 development | Las
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-179 to D-181 independently reviewed. The nonlinear score rules missed clean retention.
+  The location-guided correction worsened varied-lens AUC. Keep the original student.
 - Independent review checked D-173 through D-178, including the clustered contrast and the
   conditioning hooks. No blocking issue. Intervals are conditional development evidence.
   The original validation bank contributed to checkpoint selection.
@@ -73,7 +78,8 @@ Updated: 2026-12-15 17:48 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
-uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-lens-groups
+uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-spatial
 .venv/bin/python -m pytest -q tests/test_s3_lens_eval.py tests/test_s3_operating_point.py tests/test_s3_final_step.py tests/test_s3_pair_response.py
 .venv/bin/python -m pytest -q tests/test_s3_noise*.py tests/test_s3_ray_check.py tests/test_s3_template_distance.py tests/test_s3_multiscale.py tests/test_s3_strength_contrast.py
+.venv/bin/python -m pytest -q tests/test_s3_spatial*.py tests/test_s3_annular.py tests/test_s3_score_rules.py
 ```
