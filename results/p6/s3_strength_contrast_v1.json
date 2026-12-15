@@ -1,0 +1,97 @@
+{
+  "provenance": {
+    "config": {
+      "exclude_same_source": true,
+      "n_boot": 2000,
+      "recompute_median": true
+    },
+    "config_sha256": "254a16de130352a0f2893265e7f967bb803cbcb64d69178271ca7fd37c06ebdb",
+    "created_utc": "2026-12-15T12:17:33+00:00",
+    "dataset_version": "Stage 3 template strength contrast",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_strength_contrast.py",
+      "sha256": "20ebe35f6f38574d5721c3c4d001219236bfc6a6c523fe163589a25149abb33b",
+      "tracked": true
+    },
+    "git_commit": "caa071ed7cbff5c095ef6aff68af78a8ac7bb64c",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 2026121502
+  },
+  "results": {
+    "distance_record": "3678c080b5e74fee627f47a3a1cb43c87f9da65c1cc1e54c683fd1ff6029a953",
+    "groups": {
+      "deeplensesim_point_masses": {
+        "distinct_source_auc": {
+          "ci95": [
+            -0.02458818076684244,
+            0.004750419289636156
+          ],
+          "difference": -0.010985356583948114,
+          "lower": 0.4993153364632238,
+          "upper": 0.4883299798792757
+        },
+        "paired_win": {
+          "ci95": [
+            -0.17442933403397276,
+            -0.014179870892018843
+          ],
+          "difference": -0.09839593114240996,
+          "lower": 0.5138888888888888,
+          "upper": 0.4154929577464789
+        }
+      },
+      "plain": {
+        "distinct_source_auc": {
+          "ci95": [
+            0.031539224726504875,
+            0.12979103158946131
+          ],
+          "difference": 0.07252064132104452,
+          "lower": 0.9187748015873016,
+          "upper": 0.9912954429083461
+        },
+        "paired_win": {
+          "ci95": [
+            0.06153846153846154,
+            0.171875
+          ],
+          "difference": 0.1171875,
+          "lower": 0.8828125,
+          "upper": 1.0
+        }
+      },
+      "pyhalo_cdm": {
+        "distinct_source_auc": {
+          "ci95": [
+            -0.028328667337309845,
+            0.09258298892706372
+          ],
+          "difference": 0.041186894895321347,
+          "lower": 0.5064069707842133,
+          "upper": 0.5475938656795346
+        },
+        "paired_win": {
+          "ci95": [
+            0.016129032258064502,
+            0.2664181307603684
+          ],
+          "difference": 0.16257040450588833,
+          "lower": 0.5793650793650794,
+          "upper": 0.7419354838709677
+        }
+      }
+    },
+    "noise_record": "8abeff13c3a5ae0e388a7b8fd9ebd2d3057fcfb9b14e18e8dba44deca8adeb5e"
+  },
+  "schema": "lenser.results/v1"
+}
