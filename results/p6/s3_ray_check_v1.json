@@ -1,0 +1,367 @@
+{
+  "provenance": {
+    "config": {
+      "cfg": {
+        "bank_config": "configs/p6_s3_bank_v2.yaml",
+        "batch": {
+          "batch_size": 128,
+          "clean_share": 0.3,
+          "cond_jitter": 0.02,
+          "paired_share": 0.36,
+          "supersampling": 4
+        },
+        "model": {
+          "pretrained": true
+        },
+        "pilot": {
+          "bank_sizes": [
+            5000,
+            15000,
+            30000
+          ],
+          "n_gap_images": 3072
+        },
+        "plan": {
+          "teacher_effect": {
+            "model": "student",
+            "runs": 2,
+            "steps": 6000
+          }
+        },
+        "prior": {
+          "background_rms_log_uniform": [
+            0.005,
+            0.16
+          ],
+          "clumps_count": [
+            1,
+            5
+          ],
+          "clumps_flux_share": [
+            0.1,
+            0.6
+          ],
+          "clumps_r_log_uniform": [
+            0.02,
+            0.1
+          ],
+          "clumps_spread": [
+            0.3,
+            1.5
+          ],
+          "double_poisson_probability": 0.5,
+          "flux_factor_log_uniform": [
+            0.25,
+            20.0
+          ],
+          "log10_exp_time_uniform": [
+            3.0,
+            3.5
+          ],
+          "moffat_beta_uniform": [
+            2.0,
+            5.0
+          ],
+          "pixel_scale": {
+            "keep_probability": 0.3,
+            "uniform": [
+              0.03,
+              0.15
+            ]
+          },
+          "psf_fwhm_log_uniform": [
+            0.06,
+            0.8
+          ],
+          "psf_shares": {
+            "gaussian": 0.5,
+            "moffat": 0.5
+          },
+          "sersic_e_max": 0.5,
+          "sersic_n_uniform": [
+            0.5,
+            4.0
+          ],
+          "sersic_r_log_uniform": [
+            0.08,
+            0.6
+          ],
+          "source_shares": {
+            "clumpy": 0.3,
+            "real": 0.4,
+            "sersic": 0.3
+          }
+        },
+        "recipe_preset": "deeplensesim_model_I",
+        "sources": {
+          "train_record": "results/p6/s3_sources_train_v1.json",
+          "val_record": "results/p6/s3_sources_val_v1.json"
+        },
+        "teacher": {
+          "ece_bound": 0.02,
+          "lr": 0.001,
+          "steps": 21000,
+          "warmup_steps": 500,
+          "weight_decay": 0.001
+        },
+        "timing": {
+          "steps": 40,
+          "warmup": 5
+        },
+        "train": {
+          "alpha": 0.5,
+          "amp": true,
+          "dro_eta": 0.01,
+          "eval_every": 1000,
+          "lr": 0.001,
+          "steps": 6000,
+          "warmup_steps": 500,
+          "weight_decay": 0.001
+        },
+        "validation": {
+          "n_images": 3072,
+          "seed": 20261207
+        }
+      },
+      "device": "cpu",
+      "draws": [
+        "coupled_a",
+        "coupled_b",
+        "noiseless"
+      ],
+      "min_scale": 0.1,
+      "per_kind": 2
+    },
+    "config_sha256": "3ae4a878b30821607d1ff003e5c3c1259403c8e7b7c37a49ca80d66058c90293",
+    "created_utc": "2026-12-14T17:10:35+00:00",
+    "dataset_version": "Stage 3 validation ray check",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_ray_check.py",
+      "sha256": "7a4f244ea7d72b5101fff793e4a1a5cd3eb612658b4481ad9733e7c35f51dbf0",
+      "tracked": true
+    },
+    "git_commit": "8542479a46c96e51f134a4ab087e72dc41847d0a",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 2026121403
+  },
+  "results": {
+    "flips_by_draw": [
+      0,
+      0,
+      0
+    ],
+    "n_checked": 6,
+    "parent_sha256": "8abeff13c3a5ae0e388a7b8fd9ebd2d3057fcfb9b14e18e8dba44deca8adeb5e",
+    "rows": [
+      {
+        "abs_difference": [
+          5.066394805908203e-06,
+          0.0001239180564880371,
+          8.702278137207031e-05
+        ],
+        "delta": {
+          "matches": true,
+          "max_abs_arcsec": 0.00013907670735091582
+        },
+        "direct_change": [
+          7.390308380126953,
+          8.124766886234283,
+          8.673852801322937
+        ],
+        "kind": "plain",
+        "lens": 540,
+        "pixel_scale": 0.125,
+        "sign_changed": [
+          false,
+          false,
+          false
+        ],
+        "smooth": {
+          "matches": true,
+          "max_abs_arcsec": 1.1919362874479589e-07
+        },
+        "stored_change": [
+          7.390303313732147,
+          8.124890804290771,
+          8.673939824104309
+        ]
+      },
+      {
+        "abs_difference": [
+          0.0002539604902267456,
+          0.0003136545419692993,
+          0.0003870725631713867
+        ],
+        "delta": {
+          "matches": true,
+          "max_abs_arcsec": 0.00045344808774627765
+        },
+        "direct_change": [
+          1.4185268953442574,
+          1.4026425778865814,
+          6.597693085670471
+        ],
+        "kind": "plain",
+        "lens": 542,
+        "pixel_scale": 0.115,
+        "sign_changed": [
+          false,
+          false,
+          false
+        ],
+        "smooth": {
+          "matches": true,
+          "max_abs_arcsec": 1.1919362874479589e-07
+        },
+        "stored_change": [
+          1.4182729348540306,
+          1.4023289233446121,
+          6.5973060131073
+        ]
+      },
+      {
+        "abs_difference": [
+          1.4528632164001465e-07,
+          1.6763806343078613e-07,
+          8.940696716308594e-08
+        ],
+        "delta": {
+          "matches": true,
+          "max_abs_arcsec": 4.884474327343513e-05
+        },
+        "direct_change": [
+          0.00015973299741744995,
+          6.936118006706238e-05,
+          7.35260546207428e-05
+        ],
+        "kind": "deeplensesim_point_masses",
+        "lens": 633,
+        "pixel_scale": 0.11,
+        "sign_changed": [
+          false,
+          false,
+          false
+        ],
+        "smooth": {
+          "matches": true,
+          "max_abs_arcsec": 1.1920018794242537e-07
+        },
+        "stored_change": [
+          0.00015987828373908997,
+          6.952881813049316e-05,
+          7.361546158790588e-05
+        ]
+      },
+      {
+        "abs_difference": [
+          1.862645149230957e-07,
+          5.587935447692871e-07,
+          5.21540641784668e-07
+        ],
+        "delta": {
+          "matches": true,
+          "max_abs_arcsec": 0.00047142627531493453
+        },
+        "direct_change": [
+          -0.014970265328884125,
+          -0.016149595379829407,
+          -0.014827877283096313
+        ],
+        "kind": "deeplensesim_point_masses",
+        "lens": 1262,
+        "pixel_scale": 0.145,
+        "sign_changed": [
+          false,
+          false,
+          false
+        ],
+        "smooth": {
+          "matches": true,
+          "max_abs_arcsec": 1.1916855724436459e-07
+        },
+        "stored_change": [
+          -0.014970451593399048,
+          -0.016150154173374176,
+          -0.014828398823738098
+        ]
+      },
+      {
+        "abs_difference": [
+          0.00025458168238401413,
+          0.00027236249297857285,
+          0.0007627494633197784
+        ],
+        "delta": {
+          "matches": true,
+          "max_abs_arcsec": 3.051725980185438e-05
+        },
+        "direct_change": [
+          0.19723886623978615,
+          0.19799401983618736,
+          0.41652625799179077
+        ],
+        "kind": "pyhalo_cdm",
+        "lens": 1744,
+        "pixel_scale": 0.13,
+        "sign_changed": [
+          false,
+          false,
+          false
+        ],
+        "smooth": {
+          "matches": true,
+          "max_abs_arcsec": 1.1920014442168281e-07
+        },
+        "stored_change": [
+          0.19698428455740213,
+          0.1977216573432088,
+          0.415763508528471
+        ]
+      },
+      {
+        "abs_difference": [
+          4.023313522338867e-07,
+          5.364418029785156e-07,
+          1.776963472366333e-05
+        ],
+        "delta": {
+          "matches": true,
+          "max_abs_arcsec": 7.629283786503294e-06
+        },
+        "direct_change": [
+          0.0004852414131164551,
+          -0.00010755658149719238,
+          -0.016587771475315094
+        ],
+        "kind": "pyhalo_cdm",
+        "lens": 562,
+        "pixel_scale": 0.135,
+        "sign_changed": [
+          false,
+          false,
+          false
+        ],
+        "smooth": {
+          "matches": true,
+          "max_abs_arcsec": 1.191909109188316e-07
+        },
+        "stored_change": [
+          0.00048564374446868896,
+          -0.00010702013969421387,
+          -0.016605541110038757
+        ]
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
