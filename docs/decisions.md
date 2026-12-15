@@ -1834,3 +1834,35 @@ for varied point masses. In both varied recipes the interval for the across-sour
 included zero. The intervals are descriptive and unadjusted across these explorations. See
 `results/p6/s3_strength_contrast_v1.json`. Do not spend a full training run on the pooled readouts
 or a universal paired ranking objective. A spatially resolved comparison remains open.
+
+### D-179 | Learn a spatial correction from simulated changes
+
+Use the original D-169 teacher-off student as a frozen encoder. Train on previously unused
+rows of that student's training bank, with training source galaxies. Hold the validation
+bank and its source galaxies out of head training. This is development work because the
+encoder was selected on the validation bank. No sealed set is involved.
+
+`src/lenser/s3_spatial.py` combines the early conditioned activation maps at a common
+resolution. A small convolutional model makes local evidence maps for CDM and the vortex.
+Log-mean-exp pooling gives an additive correction to the original class logits using
+smooth as the reference. The correction starts at zero. Inference uses one observed image
+and the instrument conditions used by the control.
+
+`scripts/s3_spatial_job.py` renders noisy training triplets with independent noise and
+makes noiseless views only on the training side. The auxiliary target is the local mean
+squared change between injected and smooth expected counts, scaled by a smooth count
+and background variance proxy. Normalising each map by its sum plus unity downweights
+negligible changes. This is a proxy on the resampled grid. It ignores pixel covariance
+and clipping, and it can include coherent changes. It does not label halo positions.
+
+Train matched heads with classification alone, with cyclically relocated change maps
+and with correctly aligned maps. A random nonzero shift per image preserves the change
+values while disrupting their locations. Within each seed, keep initial weights, observed
+images, batch sequence, optimisation and capacity fixed. Keep the last epoch for all
+heads. Verify bank and weight digests, source separation, finite outputs and all runs.
+
+The primary development question is whether alignment improves varied-lens any-injection AUC
+against both matched controls and the frozen baseline. Average probabilities across
+seeds per head. Report individual seeds too. Check false alarms at half recovery, clean
+retention, and a pooled threshold fitted on a disjoint validation subset. Bootstrap by
+source and lens as in D-177. Do not claim superiority from this pilot.
