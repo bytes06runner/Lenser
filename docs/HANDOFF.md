@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-14 22:28 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-15 17:48 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
@@ -26,15 +26,20 @@ Updated: 2026-12-14 22:28 IST | Account: A | Phase: P6 Stage 3 development | Las
 - D-170 through D-172 include the threshold holdout, equal-step replay and paired response check.
   No matched-recovery improvement was established. The simultaneous control remains the reference.
 
+- D-173 through D-175 checked independent noise, linear refits and direct subpixel ray shooting.
+- D-176 through D-178 checked residual strength, pooled features and joint source contrasts.
+  No model advanced. Comparisons remain exploratory. See the decision log and learning note.
+
 ## In progress
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Check how large smooth-null differences and noise effects are compared with the observed paired
-  score changes. Keep simulator recipes separate.
-- Review whether paired training is justified. Preserve default and matched-recovery comparisons,
-  clean performance and the original sizing misses.
-- Complete the independent registration review before any fresh test evaluation.
+- Design a small spatially resolved feature test with a matched feature-count control.
+  Keep the fitted transform and threshold independent of held lenses and source galaxies.
+- Compare varied-lens recovery, false alarms, ranking and clean retention. Do not use
+  simulator identity or noiseless templates at inference. Keep the previous sizing misses.
+- Review the evidence before committing GPU time. Complete independent registration review
+  and a model freeze before any fresh sealed evaluation.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -49,6 +54,9 @@ Updated: 2026-12-14 22:28 IST | Account: A | Phase: P6 Stage 3 development | Las
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent review checked D-173 through D-178, including the clustered contrast and the
+  conditioning hooks. No blocking issue. Intervals are conditional development evidence.
+  The original validation bank contributed to checkpoint selection.
 - Stage 2 remains audited under `docs/audits/P6_recheck.md`.
 - Stage 3 development review is in `docs/audits/P6_stage3_development_review.md`. D-165 records the
   independently checked teacher comparison, validation reuse, bank pilot, and remaining questions.
@@ -67,4 +75,5 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-m7-lens-groups
 .venv/bin/python -m pytest -q tests/test_s3_lens_eval.py tests/test_s3_operating_point.py tests/test_s3_final_step.py tests/test_s3_pair_response.py
+.venv/bin/python -m pytest -q tests/test_s3_noise*.py tests/test_s3_ray_check.py tests/test_s3_template_distance.py tests/test_s3_multiscale.py tests/test_s3_strength_contrast.py
 ```

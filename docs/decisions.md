@@ -1721,3 +1721,116 @@ more than one physical property. Shared generator states do not remove signal-de
 The small typical differences warrant numerical and noise controls before using paired ranks
 as a training target. Test matched smooth nulls, independent noise and simulator strata before
 spending another training session. No candidate was promoted and no sealed data were used.
+
+### D-173 | Independent detector noise on matched scenes
+
+Repeat the earlier within-lens comparison with fresh validation scenes and the selected D-169
+control. Sample each simulator group equally. Apply shifted observing conditions even to plain
+lenses. In `scripts/s3_noise_controls.py` the parent random stream is restored across classes
+within a draw. Repeat the smooth render exactly as a software check. Compare each injection
+with the smooth image from the other draw and average the crossed wins per lens. Under
+exchangeability the reference is half credit. The directional smooth repeat is a noisy check.
+Group the bootstrap by source row for COSMOS and by lens otherwise.
+
+Shot noise depends on brightness. The extra Poisson step can consume different draws even after
+restoring the stream. Report the settings separately. Bypassing the noise step also bypasses
+clipping. The paired CDM direction persisted with independent draws for pyHalo and plain lenses.
+The varied point-mass interval included chance. The pyHalo result was weaker when noise was
+removed. Neither response establishes detection from one picture. See
+`results/p6/s3_noise_controls_v1.json`.
+
+### D-174 | Test the last layer on individual images
+
+In `scripts/s3_noise_probe.py`, keep the encoder fixed and compare original scores, joint
+temperature and class offsets, a ridge-regularised linear classifier and a classifier with
+an extra penalty on changes in centred logits across noise draws. The linear fits use average
+cross-entropy plus a weight penalty excluding the intercept. Test the derivative by finite
+differences. Give a clean scene the same total weight as a shifted scene and no consistency
+penalty. This mixture deliberately gives plain lenses extra weight. Only the noisy views and
+the matched clean anchors enter fitting. Neither labels nor simulator identity are inputs to
+the decision at scoring time.
+
+Hold out whole lenses and repeated source rows from the refit. The underlying validation bank
+was used for checkpoint selection. Use draw B alone for single-image scoring. Keep the empirical
+ROC threshold separate from the one fitted on pooled shifted training scenes and applied unchanged.
+Report CDM and vortex recovery separately at that fitted cut. Cluster intervals condition on
+the fitted heads and thresholds. At the tested penalty strengths the ordinary refit improved
+worst-class probability error on varied lenses but did not establish better discrimination.
+The consistency penalty did not justify further training. See `results/p6/s3_noise_probe_v1.json`.
+The probes are exploratory and are not candidates for the sealed test.
+
+### D-175 | Direct ray check on a small subset
+
+`scripts/s3_ray_check.py` regenerates the lens from its seed and checks the stored smooth map
+and injection difference at pixel centres. On matched centres, replace the interpolated ray path
+with direct subpixel ray shooting. For a displaced deflector, evaluate at the displaced coordinate
+and restore the source frame. Use the same source, blur, pixel integration, network and detector
+draw within each comparison. Compare the CDM-minus-smooth logit change after injection.
+
+The directions agreed on the checked lenses. The coarse pixel scale restriction limits runtime
+and the single Gaussian recipe allows matched random draws. This is a small numerical check
+using fresh noise seeds. It leaves supersampling unchanged and cannot rule out general rendering
+errors. See `results/p6/s3_ray_check_v1.json`.
+
+### D-176 | How visible is the change before resampling?
+
+Use `scripts/s3_template_distance.py` on the D-173 CDM and smooth views without the extra Poisson
+step. Capture the expected instrument counts after blur, before resampling correlates the pixels.
+Check the cached file hashes, source groups, noise flags and replayed noiseless logits.
+For each pixel the reference variance is the absolute smooth count plus the squared product of
+exposure time and background RMS. This follows the simulator's Gaussian photon and background
+draws under the smooth hypothesis.
+
+Divide both the template difference and the fitted directions by the reference standard deviation.
+Record the original Euclidean norm and its residual after fitting background, brightness and
+image translations. Then include the products of each spatial derivative with each centred image
+coordinate to allow small affine distortions. Use a rank-aware least-squares projection. This
+local approximation knows both templates. It is neither a lens model fit nor a detection
+significance. Coherent changes such as a convergence sheet may survive the projection.
+
+Split each recipe at its own median final residual and hold membership fixed for source-cluster
+resampling. Use the same CDM-minus-smooth logit margin for independent-noise paired wins and
+single-image AUC averaged over the draws. Keep the diagnostic entirely outside fitting.
+In the upper pyHalo half the paired response was appreciably stronger than across-lens ranking.
+The varied point-mass recipe still gave weak ranking. These conditional results cannot establish
+a cause or be used to choose a threshold for observed images. See
+`results/p6/s3_template_distance_v1.json`.
+
+### D-177 | Does final averaging hide useful information?
+
+`scripts/s3_multiscale.py` uses the original D-169 validation triplets for all arms to compare
+on a larger common sample. Do not compare point estimates directly to D-174's different scenes.
+Use whole shifted-source groups for splitting and attach each clean anchor to its shifted twin.
+Reuse the original control, calibration, regularised final mean refit and the same held scoring
+rules. Test richer pooling at the last stage and across all stages. Read the mean, population
+standard deviation and peak per channel after conditioning. Verify that the final means reproduce
+the output logits. These summaries discard location.
+
+Centre each block on refit scenes and divide by its root mean squared vector norm. The final
+joint normalisation in the ridge fit gives each arm unit mean squared feature norm on those
+scenes. Count each scene once in every objective. Compare the all-stage and last-mean heads
+primarily on varied-lens any-injection AUC. Report the last-stage pooling control, recovery,
+false alarms, class probability error and clean accuracy. The fixed pooled training threshold
+and the empirical ROC comparison answer different questions. Intervals are conditional on
+the fitted classifiers. All results are exploratory.
+
+The all-stage summary reduced varied-lens ranking relative to the final mean refit.
+The richer final-stage summary also did not establish a gain. Neither result rules out
+models that preserve where small perturbations lie. Each plain lens has both a clean
+and a shifted scene, while each varied lens has only a shifted scene. See
+`results/p6/s3_multiscale_v1.json`. Keep the original model as the development control.
+
+### D-178 | Check the strength contrast directly
+
+The D-176 intervals within each half condition on the original median. To quantify differences,
+`scripts/s3_strength_contrast.py` resamples whole source groups across both halves, recalculates
+the median within each recipe and recomputes the upper-minus-lower contrast in each draw.
+For the across-scene AUC remove every comparison sharing a source key, including resampled copies.
+Retain their multiplicities for the other comparisons. Retain the within-lens pairs for the
+separate crossed-noise comparison. Check both paired point estimates against D-176.
+
+The paired change was more often positive in the stronger pyHalo half. Its direction differed
+for varied point masses. In both varied recipes the interval for the across-source AUC contrast
+included zero. The intervals are descriptive and unadjusted across these explorations. See
+`results/p6/s3_strength_contrast_v1.json`. Do not spend a full training run on the pooled readouts
+or a universal paired ranking objective. A spatially resolved comparison remains open.

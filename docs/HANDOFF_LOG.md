@@ -292,3 +292,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-12-14 22:28 IST | Account A | P6 Stage 3 development
 - Verified both completed Kaggle workers, scored the selected and terminal models and cross-checked
   the control. Hold the intervention. See D-171 and D-172 for the paired evidence and limits.
+
+## 2026-12-15 17:48 IST | Account A | Phase P6 | ec015c6
+- Verified the direct-ray result and the completed Kaggle comparison. No new GPU job submitted.
+- D-173 through D-178 document the noise, refit, native detector, spatial pooling and contrast
+  results. The varied-lens pooling comparison did not support advancement.
+- Keep v3 sealed. The next development question concerns the spatial pattern of local responses.

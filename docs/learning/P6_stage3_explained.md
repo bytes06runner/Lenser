@@ -177,3 +177,29 @@ We then compared a smooth lens with its own injected version. That comparison ca
 change that would be invisible among different galaxies. The model often reacted differently
 across the simulation recipes. A telescope does not give us a second picture of the same galaxy
 with the clump removed. We still need a method that works on individual pictures.
+
+### Why the same model can look good and still miss a clump
+
+Imagine comparing two pictures of the same simulated lens. We add clumps to one and
+draw fresh noise for both. Many differences between galaxies cancel because the scene
+is the same. Now replace the smooth picture with one from another galaxy. The shape
+of that galaxy can change the score more than the clumps do. That second comparison
+is closer to how the model would have to rank individual images.
+
+We checked whether the difference came from sharing noise or estimating the paths of
+light rays between pixels. The pyHalo response survived independent noise. Recomputing
+ray paths directly gave the same direction of change in a small sample. Neither check
+tells us that the model found a particular clump.
+
+We also measured how much the clumps change the expected image at the telescope's
+pixel scale. We allowed ordinary changes in brightness, position and shape to explain
+some of the difference. That adjustment can remove part of a genuine signal too.
+We can do this check because the simulator gives us the smooth picture. We could not
+give that picture to a model looking at an unknown lens.
+
+On varied lenses, the final classifier could give less misleading probabilities while
+still having trouble telling the classes apart. We then kept the strongest response
+and the spread of responses in earlier layers as well as their averages. That change
+hurt the main ranking comparison. These summaries still throw away where the response
+happened. A useful next test is whether the model needs to see patterns along an arc.
+The answer remains open. See D-173 through D-178 and their linked results.
