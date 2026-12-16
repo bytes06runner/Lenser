@@ -358,3 +358,11 @@ first trains with both versions. Then it trains another classifier on the same
 images with a cost for changing the class scores between partners. At evaluation
 each image is processed alone. A method can reduce false alarms by missing
 real injections, so we inspect each class and each mass slope separately.
+
+### Replaying the evidence
+
+Run `.venv/bin/python scripts/s3_evidence.py`. The generated tables separate
+checking the image model, predicting toy labels, finding a single injected
+halo and protecting against changes of the primary lens. The replay checks
+the classification scores directly. It prints the other summaries from the
+saved measurements. It does not regenerate the images.

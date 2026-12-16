@@ -2133,3 +2133,14 @@ profile conditions and false alarms and minimum recall separately within
 each changed profile and source condition. Any capped fit vetoes advancement.
 See `configs/p6_s3_invariance_v1.yaml`. Only the direct paired versus
 augmented comparison can support a contribution from the extra penalty.
+
+### D-193 | Public evidence tables for the profile experiments
+
+D-192 did not clear the robustness screen. The paired rule improved probability
+quality relative to the original but the accuracy interval includes no change.
+See `results/p6/s3_invariance_v1.json`. Keep D-189 as a development reference only.
+
+Reconstruct all classifier predictions in D-189, D-190 and D-192 from the public
+measurements, weights and scales. Require the recorded class confusion matrices,
+accuracy and Brier scores to agree. Print those results alongside the D-188 and
+D-191 summaries. No private weights or model downloads are needed.

@@ -30,3 +30,10 @@ def test_balanced_replay():
     result = S.evaluate(x, dict(original=w, reference=w, augmented=w, paired=w), cfg)
     assert result['contrasts']['paired']['augmented']['accuracy']['ci'] == [0., 0.]
     assert not result['screens']['paired']['gain']
+
+
+def test_zero_penalty_is_same_as_training_on_pairs():
+    cfg = dict(yaml.safe_load(S.CONFIG.read_text()), penalty=0.)
+    x = np.random.default_rng(31).normal(size=(4, 8, 3, 4))
+    w = S.train(x, cfg)
+    assert w['augmented'] == w['paired']
