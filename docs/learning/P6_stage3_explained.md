@@ -311,3 +311,17 @@ down for a comparison with the same brightness pattern in the wrong place.
 `scripts/s3_cross_arc.py` measures the error on every hidden pixel, swaps sides,
 and checks both finer and coarser fits. Count each lens once. A better score
 would support predicting light across the image. It would not identify dark matter.
+
+### Which way would mass move the light?
+
+D-189 tests how much an image mismatch resembles the change expected if we
+slightly changed the bending of light. `lenser.bending` averages the deflection
+from a continuous line with a softened centre, then computes the predicted
+brightness change using the fitted source gradient. The code removes patterns
+that small changes to the fitted smooth model could also produce. This is a
+local linear approximation. Constraints on those parameters may be active.
+
+`scripts/s3_bending.py` compares several measurements on the same image. A
+rotated version points each deflection sideways as a control. A radial version
+looks only for centrally concentrated changes. A high match after scanning
+several orientations is a classifier input, never a detection probability.

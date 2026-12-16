@@ -2044,3 +2044,26 @@ folds, including those with no fitted source component near an opposite-side ray
 The geometric support count uses one exponential scale around an active centre.
 A split alone does not identify two corresponding arcs. See the development plan
 in `configs/p6_s3_cross_arc_v1.yaml`. The primary fit uses the finer grid.
+
+### D-189 | Single-image response to a change of deflection
+
+D-188 worsened opposite-side prediction on clumpy sources. Some one-sided fits
+reached limits. Extra light from that procedure is not a correction to deploy.
+See `results/p6/s3_cross_arc_v1.json`.
+
+Use new circular training and elliptical evaluation templates. Fit the D-185
+source-feature baseline again and augment it with the response to a softened
+point and a family of uniform line deflectors. Include a radial slope contrast.
+This targets the simulated vortex representation. It is not an astrophysical
+model of an axion. Rotate deflection vectors for a control of equal dimension
+and also test just the radial terms. No source or lens truth enters inference.
+All standards and weights are fitted on training groups only. Each method has
+the same logistic regularisation and the same matched scenes.
+
+Measure change on clumpy sources against the source baseline. Require the
+configured accuracy improvement, positive lower accuracy limit, a negative
+upper Brier change limit, smooth-source retention, all class recalls above the
+configured floor and no capped fits. Resample scenes in pairs. Separately check
+against radial and rotated responses before attributing value to a line shape
+or physical direction. See `configs/p6_s3_bending_v1.yaml`. This is exploratory
+and cannot establish a detection or a ranking against external models.

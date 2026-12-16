@@ -1,0 +1,14 @@
+# Exploratory. Same observation goes to all methods. No truth enters the measured responses.
+seed: 2026121605
+groups: 48
+sampling: 2
+render_sampling: 4
+max_nfev: 60
+angles: 6
+lengths: [0.4, 1.2, 2.4]
+softening: 0.04
+bootstrap: 5000
+C: 1.0
+min_gain: 0.05
+min_recall: 0.4
+max_nominal_loss: 0.05
