@@ -398,3 +398,11 @@ better than that guess and how often it raises a false alarm.
 checks how often the winning position is near the true injection on new images.
 A flag anywhere in an image is easier than finding the right location. A smooth
 background galaxy also makes the search much easier than a galaxy full of knots.
+
+### What to look for in the location figure
+
+`scripts/s3_scan_figure.py` plots every source condition with a common
+denominator. It shows how often the search found the right location and how
+often the same flags would succeed by pointing at the brightest pixel.
+The final panel uses lenses without an added halo. Always read the false
+flags next to the recovery rate.

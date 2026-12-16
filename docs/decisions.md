@@ -2212,3 +2212,11 @@ sky positions. Show the brightest-pixel and paired-negative comparisons alongsid
 the actual search. The latter control is available in simulations only. Use
 the unconditional denominator, including inaccessible injections. Report all
 source types and both placement rules in `docs/generated/P6_scan.md`.
+
+### D-198 | Show position dependence alongside false alarms
+
+The locked D-196 scan found extended halos in smooth sources even with random
+placement. Its localisation was weak with clumpy sources. The figure shows
+absolute counts and marginal Wilson intervals for search and brightness
+locations using the same detections. The false alarms use matched negative
+views. Only paired intervals in the linked tables assess method differences.
