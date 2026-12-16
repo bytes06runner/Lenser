@@ -277,3 +277,12 @@ errors too, so a better fit alone does not identify the cause. The classifier ha
 do better on different lenses, including against a control that simply measures bright
 and dark peaks. `scripts/s3_source_light.py` also tests whether a finer rendering grid
 changes the labels.
+
+### Checking these decisions without a GPU
+
+Run `.venv/bin/python scripts/s3_review_replay.py` after installing the package.
+The early review counts are read directly. The later predicted labels are rebuilt
+from the saved measurements by subtracting the training mean, dividing by the
+training spread and applying the stored class weights. The largest score wins.
+A confusion table counts each true class by the answer given. The script stops
+if the rebuilt table disagrees with the stored result.

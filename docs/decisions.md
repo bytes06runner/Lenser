@@ -1994,3 +1994,12 @@ The fitted image model keeps fixed sampling throughout. Screen accuracy, probabi
 quality, class recall, smooth-source retention and the fraction changing label between
 renderings. A failed fit vetoes advancement. Full settings and cutoffs are in
 `configs/p6_s3_source_light_v1.yaml`. All results remain exploratory.
+
+### D-186 | Provide a public check independent of private weights
+
+Use `scripts/s3_review_replay.py` with the committed development records. Print
+the pilot review counts and rebuild the later classification decisions from
+saved features, normalisations and coefficients using only array arithmetic.
+Check every confusion table against the record. This checks the readouts, not
+the private network outputs or simulator. Keep the simulator tests optional on
+the light installation and declare the readout dependency in the model extra.

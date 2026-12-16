@@ -1,6 +1,9 @@
 import numpy as np
 import pytest
 import yaml
+for package in ('torch', 'scipy', 'sklearn', 'astropy', 'lenstronomy'):
+    pytest.importorskip(package)
+
 from scripts import s3_hst_readout as R
 
 
