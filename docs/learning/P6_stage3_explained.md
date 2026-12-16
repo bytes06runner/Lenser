@@ -325,3 +325,12 @@ local linear approximation. Constraints on those parameters may be active.
 rotated version points each deflection sideways as a control. A radial version
 looks only for centrally concentrated changes. A high match after scanning
 several orientations is a classifier input, never a detection probability.
+
+### Can the main lens fool the new classifier?
+
+In D-190, `scripts/s3_profile.py` changes how quickly the main galaxy's mass
+density falls with distance from its centre. It also changes the size and shape
+of the background source, and the number and brightness of its knots, keeping
+its total unlensed light fixed. All the decision rules are locked before this
+test. If a small change of slope looks like a different substructure class,
+a high score on the original simulations cannot be trusted for other galaxies.

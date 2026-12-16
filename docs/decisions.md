@@ -2067,3 +2067,23 @@ configured floor and no capped fits. Resample scenes in pairs. Separately check
 against radial and rotated responses before attributing value to a line shape
 or physical direction. See `configs/p6_s3_bending_v1.yaml`. This is exploratory
 and cannot establish a detection or a ranking against external models.
+
+### D-190 | Repeat the clumpy-source comparison with frozen readouts
+
+D-189 passed its development screen. The simpler radial control deserves a
+fresh comparison. No added value from the orientation scan on clumpy sources
+has been established. See `results/p6/s3_bending_v1.json`.
+
+Take all D-189 coefficients unchanged and evaluate on fresh elliptical
+triplets. Repeat the original clumpy recipe and separately change the source,
+the mass slope and both together. Keep the same image noise draws, placements
+and mass perturbations across variants. Change the Einstein-normalised primary
+lens from isothermal to elliptical power law while retaining the small angular
+terms. Check positive convergence on sampled rings. These slopes stress the
+approximation and do not represent a measured galaxy distribution.
+
+Report paired accuracy and Brier intervals against the source-only measurements
+with the original screen on the repeat and each stress condition. Inspect
+recall separately by slope. Require all comparisons to clear their screens
+without capped fits before describing broad robustness. Radial selection
+originated after D-189. No confirmatory inference or tuning on this sample.

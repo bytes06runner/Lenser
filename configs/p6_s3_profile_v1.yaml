@@ -1,0 +1,10 @@
+seed: 2026121606
+groups: 40
+bootstrap: 5000
+slopes: [1.85, 2.15]
+source_radius: [0.15, 0.35]
+ellipticity_max: 0.35
+knot_counts: [2, 6]
+knot_fraction: [0.06, 0.14]
+min_recall: 0.4
+min_gain: 0.05
