@@ -349,3 +349,12 @@ image. A large score in a positive image can be in the wrong place. We report
 how often the winning position lands near the injected halo as well as the
 overall flag rate. The injections deliberately favour bright arcs. Their recovery
 is not a survey-wide sensitivity.
+
+### Learning what should stay the same
+
+In D-192 the training pairs have the same background galaxy and added
+structures. Only the main lens profile changes. `scripts/s3_invariance.py`
+first trains with both versions. Then it trains another classifier on the same
+images with a cost for changing the class scores between partners. At evaluation
+each image is processed alone. A method can reduce false alarms by missing
+real injections, so we inspect each class and each mass slope separately.

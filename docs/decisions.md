@@ -2106,3 +2106,30 @@ on each elliptical family, paired net flags, localised recovery and changes in
 net flags under the extra projection. Resample complete evaluation scenes at fixed
 cuts. Keep nonconverged fits in summaries and report them. See the fixed parameters
 in `configs/p6_s3_halo_scan_v1.yaml`. No detection claim from an individual score.
+
+### D-192 | Learn which changes of the host should leave the label alone
+
+D-190 found that a steeper primary lens could trigger the toy vortex label.
+Use those spent development images as training material. D-191 is separate
+binary evidence and supplies no labels for this experiment. Its pooled
+threshold did not keep the same false alarm rate across source types.
+
+Keep the original classifier and refit the same logistic readout on D-190's
+isothermal images as a matched reference. Compare adding the corresponding
+changed-slope versions and adding a squared penalty for logit differences
+between each matched pair. Keep total example weight fixed between the new
+fits. For standardised paired differences D and coefficient matrix B the
+extra loss is penalty times the squared Frobenius norm of B D-transpose,
+divided by two. Implement it by transforming the design with the symmetric
+inverse square root of I + C times penalty times D-transpose D. Verify the
+original objective gradient numerically. The augmented and penalised
+readouts use the same standardisation and the same observations.
+
+Use fresh development templates for evaluation. Resample entire scenes
+within the assigned slope strata. For each new method require positive lower
+accuracy and negative upper Brier change limits across the matched changed
+profiles relative to both references. Also check retention in both original
+profile conditions and false alarms and minimum recall separately within
+each changed profile and source condition. Any capped fit vetoes advancement.
+See `configs/p6_s3_invariance_v1.yaml`. Only the direct paired versus
+augmented comparison can support a contribution from the extra penalty.
