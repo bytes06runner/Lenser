@@ -1976,3 +1976,21 @@ a lower Brier score with a negative upper change limit against both logits and t
 original. Require the configured recall floor for every class in every condition and
 no capped fits. The comparison to fits alone determines whether adding the frozen
 student has demonstrated value. No selection or claim on sealed data.
+
+### D-185 | Separate bright source structure from lens residuals
+
+D-184 passed the aggregate accuracy and probability screens and missed class recall
+on clumpy sources. Independent reconstruction found no clear additional gain from
+including the student alongside fit features. See `results/p6/s3_hst_readout_v1.json`.
+Use fresh scenes for this follow-up. Use broader Gaussian optics guided by the
+WFC3 IR handbook, retaining the synthetic grid and noise model. This is a controlled
+approximation. It is not a calibrated exposure.
+
+Compare the same fit-based classifier with and without signed peaks and additional
+positive source components. Assess the extra source features against both simpler
+controls on flux-matched clumpy sources. Fit on fine renders only. Pair each held
+clumpy image with a coarser render at fixed noise draws to check numerical sensitivity.
+The fitted image model keeps fixed sampling throughout. Screen accuracy, probability
+quality, class recall, smooth-source retention and the fraction changing label between
+renderings. A failed fit vetoes advancement. Full settings and cutoffs are in
+`configs/p6_s3_source_light_v1.yaml`. All results remain exploratory.

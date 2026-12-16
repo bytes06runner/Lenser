@@ -266,3 +266,14 @@ image looks, one comparison sees only the average squared mismatch. Another sees
 only the original network outputs. The same lens reappears with a clumpy source
 and with extra blur. Count the lens once when estimating uncertainty. Success here
 would apply to these simulated classes and this observing setup only.
+
+### Could a bright knot in the galaxy explain the mismatch?
+
+D-185 maps bright leftover pixels back through the fitted lens. It adds small positive
+light components at those candidate source positions, then predicts how they would
+look after lensing and blur. The component brightnesses minimise the weighted error
+and cannot be negative. The lens is held fixed. The method can absorb noise and lens
+errors too, so a better fit alone does not identify the cause. The classifier has to
+do better on different lenses, including against a control that simply measures bright
+and dark peaks. `scripts/s3_source_light.py` also tests whether a finer rendering grid
+changes the labels.

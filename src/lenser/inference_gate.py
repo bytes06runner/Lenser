@@ -55,7 +55,7 @@ class AngularFit:
         rendered = self.project(jac)
         return rendered[:, 0], rendered
 
-    def __call__(self, image):
+    def __call__(self, image, *, source=None):
         if image.ndim != 2 or min(image.shape) < self.n or not np.isfinite(image).all():
             raise ValueError('bad native image')
         i, j = (np.asarray(image.shape)-self.n)//2
@@ -92,8 +92,43 @@ class AngularFit:
             raise ValueError('nested objective increased')
         features = [np.log1p(max(0., improvement)), np.log1p(2*flex.cost/obs.size),
                     np.log1p(np.abs(gaussian_filter(resid, 1.)).max())]
+        if source is not None:
+            features.extend(self.source_features(flex.x, -resid, sig, **source))
         return features, dict(rigid=rigid.status, flexible=flex.status,
                               rigid_cost=rigid.cost, flexible_cost=flex.cost)
+
+
+    def source_features(self, params, excess, sigma, peak_count, scales_arcsec):
+        """Map positive residual peaks through the fitted lens and solve for extra source light.
+
+        Fixed lens and smooth source. All candidate centres come from this same noisy image.
+        Improvement is descriptive only. The search and amplitudes use the same pixels.
+        """
+        from scipy.ndimage import maximum_filter
+        from scipy.optimize import nnls
+        smooth = gaussian_filter(excess, 1.)
+        positive = max(0., smooth.max())
+        negative = max(0., -smooth.min())
+        shape = [np.log1p(positive), np.log1p(negative)]
+        peaks = np.flatnonzero((smooth == maximum_filter(smooth, 5)) & (smooth > 0))
+        peaks = peaks[np.argsort(-smooth.ravel()[peaks], kind='stable')[:peak_count]]
+        if not len(peaks):
+            return shape + [0., np.log1p(np.mean(excess**2)), np.log1p(negative)]
+        u, v = self.x-self.dx@params[4:], self.y-self.dy@params[4:]
+        def centres(vec):
+            return vec.reshape(self.n, 2, self.n, 2).mean((1, 3)).ravel()[peaks]
+        distance = np.hypot(u[:, None]-centres(u), v[:, None]-centres(v))
+        # Positive circular exponential components, imaged with the same blur and pixel integration.
+        basis = self.project(np.concatenate([np.exp(-distance/r) for r in scales_arcsec], axis=1))
+        design = basis/sigma[:, None]
+        weights, _ = nnls(design, excess.ravel())
+        remainder = excess - (design@weights).reshape(excess.shape)
+        power = np.mean(remainder**2)
+        gain = np.mean(excess**2) - power
+        if gain < -1.e-7:
+            raise ValueError('positive source fit increased mismatch')
+        return shape + [np.log1p(max(gain, 0.)), np.log1p(power),
+                        np.log1p(np.max(np.abs(gaussian_filter(remainder, 1.))))]
 
 
 def fit_scores(z, features):

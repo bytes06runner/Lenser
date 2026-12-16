@@ -1,0 +1,16 @@
+# Exploratory comparison on fresh templates. Approximate Gaussian optics, native grid.
+seed: 2026121603
+groups: 30
+base_config: configs/p6_s3_hst_gate_v1.yaml
+source_config: configs/p6_s3_hst_readout_v1.yaml
+psf_arcsec: 0.151
+fine: 4
+coarse: 2
+peak_count: 6
+scales_arcsec: [0.02, 0.05]
+min_gain: 0.05
+max_nominal_loss: 0.05
+min_recall: 0.40
+max_sampling_flip: 0.05
+bootstrap: 2000
+C: 1.0
