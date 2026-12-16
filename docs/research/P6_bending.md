@@ -1,0 +1,97 @@
+# What predicts an image and what predicts a simulator label?
+
+[Generated evidence tables](../generated/P6_bending.md) · [Background and earlier controls](P6_source_light.md)
+
+## Scientific question
+
+We asked whether matching residual patterns to the predicted change in light
+from a mass perturbation improves a classifier when background galaxies have
+bright knots. It did, within the original development recipe and in a fresh
+repeat with the same weights. The improvement did not survive every change
+to the main lens. A direct search for an extended halo performed poorly.
+These outcomes answer different questions.
+
+## Evidence log · 2026-12-16
+
+- [Tessore](https://arxiv.org/abs/1611.05452) describes the information in the mapping
+  between extended images. D-188 checks whether proposed extra source light
+  predicts measured pixels on the opposite side. The split is a proxy for a
+  counterimage. Proximity of traced rays does not establish conjugacy. The
+  poor prediction and frequent parameter bounds rule out a positive conclusion.
+- [Auger and collaborators](https://arxiv.org/abs/1007.2880) measured scatter in
+  density slopes for the SLACS population. D-190 varies the primary density
+  slope around an isothermal model. The choices are stress conditions. They
+  do not sample the observed population. The retained angular perturbations
+  remain isothermal even where the elliptical power law changes.
+- [O'Riordan and collaborators](https://arxiv.org/abs/2211.15679) studied location-dependent
+  sensitivity. D-191 tests a blind position scan on extended halo injections near
+  a bright pixel. The experiment does not reproduce their mass definition,
+  selection or telescope. A positive flag away from the injection is insufficient.
+- [O'Riordan and Vegetti](https://arxiv.org/abs/2310.10714) studied false detections
+  from angular structure. Use angular negatives for all scan thresholds.
+  D-191 additionally varies source morphology, which exposes a failure hidden
+  by the pooled calibration rate.
+
+## How to read the experiments
+
+**D-189.** Start with the unrestricted development classifier using the image
+fit measurements of D-185. For each additional template take the directional
+derivative of the source brightness with respect to the lens deflection,
+integrate over pixels, blur once and divide by the same estimated noise used
+for fitting. Project these templates and the residual away from the local
+smooth-model Jacobian. Use their cosines as features. A high score identifies
+a resemblance, not a significant mass. The projection ignores active bounds
+and the subsequently added knot basis. The radial control remains competitive.
+Rotating the vectors leaves their magnitudes unchanged but alters their
+alignment with the source gradient and the nuisance subspace.
+
+**D-190.** Use the stored weights unchanged on fresh scenes, keeping the same
+underlying random numbers when changing the source or mass profile. The
+bending rule improved accuracy on the original clumpy recipe. An isothermal
+assumption can turn a steeper smooth lens into a false vortex. Separate slope
+rows are essential because good vortex recall can reflect a preference for
+predicting that class. Confidence intervals in D-190 resample paired scenes
+without fixing the slope mixture.
+
+**D-191.** The original classification experiment uses concentrated point
+masses and a toy line. The blind binary test instead injects one extended,
+truncated NFW halo. Its location is relative to the brightest pixel of each
+source version, so it can change between source conditions. The same noise
+draws are used for the negative and injections within a group. Fit the
+calibration cutoff using maxima across the entire grid on circular negatives.
+The primary lens is still isothermal. Elliptical negatives and injections
+then test transfer. The source-control version projects out signed brightness
+directions. These can absorb halo signal. The larger injections on smooth
+sources were missed despite broad grid access. Pooled cutoffs had different
+false-alarm rates for different galaxies. Wilson intervals in the record
+condition on the estimated thresholds. No result here is a survey detection.
+
+**D-192.** Treat D-190 as spent and train on it. Evaluate new groups without
+using their labels to choose a model. Preserve the slope mixture in paired
+bootstrap draws. The paired stability penalty improved probability quality
+relative to the original while failing the joint screen. There was no clear
+accuracy gain over matched augmentation. Keep the D-189 reference for
+development. No selection, preregistration or model freeze follows.
+
+## Scope and reproduction
+
+All comparisons here are exploratory. Repeated development tests have no
+family-wide error guarantee. Intervals condition on estimated models and the
+simulation recipe. Neither individual galaxy detections nor a comparison with
+other projects follows from these results. No sealed data or external
+observations were used.
+
+Run `.venv/bin/python scripts/s3_evidence.py` to reconstruct the classification
+tables on CPU from public records. To repeat the scientific calculations,
+install the simulator and model extras in the documented environment and
+use each record's code revision with the earlier public result files. Run
+with a fresh output path and a clean checkout. Reruns do not replace parents.
+
+```sh
+.venv/bin/python scripts/s3_cross_arc.py results/p6/s3_cross_arc_repeat.json
+.venv/bin/python scripts/s3_bending.py results/p6/s3_bending_repeat.json
+.venv/bin/python scripts/s3_profile.py results/p6/s3_profile_repeat.json
+.venv/bin/python scripts/s3_halo_scan.py results/p6/s3_halo_scan_repeat.json
+.venv/bin/python scripts/s3_invariance.py results/p6/s3_invariance_repeat.json
+.venv/bin/python scripts/verify_bib.py docs/research/P6_source_light.bib --online
+```
