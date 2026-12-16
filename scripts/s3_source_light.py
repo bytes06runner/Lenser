@@ -23,7 +23,7 @@ READOUT = ROOT/'results/p6/s3_hst_readout_v1.json'
 VIEWS = ('nominal', 'knots', 'knots_coarse')
 
 
-def render(plan, base, mix):
+def render(plan, base, mix, *, plane='source'):
     # The blur is specified for this check. All other settings inherit the development recipe.
     sim, cosmo, _ = G.H.setup(base)
     settings = replace(sim.s, psf_fwhm=plan['psf_arcsec'], supersampling=plan['fine'])
@@ -32,6 +32,7 @@ def render(plan, base, mix):
     fit = G.AngularFit(settings.pix_scale, settings.psf_fwhm,
                        settings.background_rms*10**settings.log10_exp_time_range[0], **base['fit'])
     extra = {k: plan[k] for k in ('peak_count', 'scales_arcsec')}
+    extra['plane'] = plane
     manifests, features, status = [], [], []
     for side in range(2):
         blocks, measures = [], []

@@ -32,3 +32,18 @@ def test_coarse_has_no_influence_on_fitted_weights():
     assert first == L.assess(x, plan)
     x[1] *= -1.
     assert first['fitted'] == L.assess(x, plan)['fitted']
+
+
+def test_control_identity_and_guard():
+    from scripts import s3_detector_control as D
+    fit = L.G.AngularFit(.08, .15, 30., 10, 5)
+    x = np.random.default_rng(98).normal(size=(20, 20))
+    sig = np.ones(x.size)
+    p = np.zeros(15)
+    src = fit.source_features(p, x, sig, 4, [.03])
+    assert src == fit.source_features(p, x, sig, 4, [.03], plane='detector')
+    p[6] = .7
+    assert src == fit.source_features(p, x, sig, 4, [.03], plane='detector')
+    assert src != fit.source_features(p, x, sig, 4, [.03])
+    with pytest.raises(ValueError):
+        D.comparison(np.zeros(1), dict(split_hashes=['a']), dict(split_hashes=['b'], features=[]), {})

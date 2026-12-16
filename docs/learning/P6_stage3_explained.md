@@ -286,3 +286,12 @@ from the saved measurements by subtracting the training mean, dividing by the
 training spread and applying the stored class weights. The largest score wins.
 A confusion table counts each true class by the answer given. The script stops
 if the rebuilt table disagrees with the stored result.
+
+### A control for the extra freedom
+
+`scripts/s3_detector_control.py` adds bright patches directly to the image. The
+source model instead puts those patches behind the lens, where the same patch
+can appear in multiple places. Both get the same number of adjustable brightnesses.
+Their difference helps test whether lensing geometry contributed to the prediction.
+This question came from looking at the previous results, so the answer needs a
+fresh test before it could support a scientific claim.

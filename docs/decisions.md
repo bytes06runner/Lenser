@@ -2003,3 +2003,17 @@ saved features, normalisations and coefficients using only array arithmetic.
 Check every confusion table against the record. This checks the readouts, not
 the private network outputs or simulator. Keep the simulator tests optional on
 the light installation and declare the readout dependency in the model extra.
+
+### D-187 | Matched detector-plane control after seeing the source comparison
+
+D-185 improved clumpy-source accuracy while failing probability quality against
+the signed control and falling short on vortex recall. Its synthetic optics and
+rendering differ from D-184. Compare methods only within each experiment.
+
+Re-use D-185 explicitly as a post hoc diagnostic. Keep candidate peaks, number
+of free amplitudes, numerical angular scales, blur and scoring fixed. Place extra
+components directly on the detector instead of projecting them through the fitted
+lens. Demand identical scene hashes and common measurements. Refit the same
+classifier on the circular side. Bootstrap the paired source-minus-detector
+difference on the elliptical side. This does not match the magnified image size
+or prove physical origin. It is not independent confirmation.

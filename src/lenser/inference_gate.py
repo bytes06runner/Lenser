@@ -98,7 +98,7 @@ class AngularFit:
                               rigid_cost=rigid.cost, flexible_cost=flex.cost)
 
 
-    def source_features(self, params, excess, sigma, peak_count, scales_arcsec):
+    def source_features(self, params, excess, sigma, peak_count, scales_arcsec, *, plane='source'):
         """Map positive residual peaks through the fitted lens and solve for extra source light.
 
         Fixed lens and smooth source. All candidate centres come from this same noisy image.
@@ -114,7 +114,13 @@ class AngularFit:
         peaks = peaks[np.argsort(-smooth.ravel()[peaks], kind='stable')[:peak_count]]
         if not len(peaks):
             return shape + [0., np.log1p(np.mean(excess**2)), np.log1p(negative)]
-        u, v = self.x-self.dx@params[4:], self.y-self.dy@params[4:]
+        if plane == 'source':
+            u, v = self.x-self.dx@params[4:], self.y-self.dy@params[4:]
+        elif plane == 'detector':
+            # Matched negative control. No lens deflection of the additional components.
+            u, v = self.x, self.y
+        else:
+            raise ValueError('unknown light plane')
         def centres(vec):
             return vec.reshape(self.n, 2, self.n, 2).mean((1, 3)).ravel()[peaks]
         distance = np.hypot(u[:, None]-centres(u), v[:, None]-centres(v))
