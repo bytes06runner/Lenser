@@ -26,7 +26,7 @@ def profile_values():
     fractions = []
     for i, slope in enumerate(cfg['plan']['slopes']):
         r = flags[-1, i::2]
-        np.testing.assert_allclose(r.mean(), groups[str(slope)]['false_rate'])
+        np.testing.assert_allclose(r.mean(), 1 - groups[str(slope)]['recall'][0])
         fractions.append((slope, int(r.sum()), len(r)))
     return n, [profile['changes']['bending']['accuracy'][v] for v in views], fractions
 
