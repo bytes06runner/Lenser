@@ -2087,3 +2087,22 @@ with the original screen on the repeat and each stress condition. Inspect
 recall separately by slope. Require all comparisons to clear their screens
 without capped fits before describing broad robustness. Radial selection
 originated after D-189. No confirmatory inference or tuning on this sample.
+
+### D-191 | Test an extended halo separately from the original class labels
+
+The frozen D-189 response improved the original clumpy comparison on fresh groups
+but did not pass all D-190 stress conditions. See `results/p6/s3_profile_v1.json`.
+That study still used point-mass populations and a simulated line. Use a separate
+binary question here. Draw a truncated NFW perturber near each angular negative's
+brightest pixel with parent mass before truncation. Keep the sky and photon random
+draws paired. The true location enters the simulation and scoring only.
+
+Fit on single noisy images and scan a fixed polar grid with one reference profile.
+Remove the smooth lens and source directions from the response. Compare with also
+projecting away light components selected from residual peaks. They are signed
+linear nuisance directions. Calibrate separate whole-image maximum thresholds on
+circular negatives pooled across both source types. Report achieved false alarms
+on each elliptical family, paired net flags, localised recovery and changes in
+net flags under the extra projection. Resample complete evaluation scenes at fixed
+cuts. Keep nonconverged fits in summaries and report them. See the fixed parameters
+in `configs/p6_s3_halo_scan_v1.yaml`. No detection claim from an individual score.

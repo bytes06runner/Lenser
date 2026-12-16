@@ -334,3 +334,18 @@ of the background source, and the number and brightness of its knots, keeping
 its total unlensed light fixed. All the decision rules are locked before this
 test. If a small change of slope looks like a different substructure class,
 a high score on the original simulations cannot be trusted for other galaxies.
+
+### A blind search for one extended halo
+
+The original classes describe populations of compact objects and a toy line.
+D-191 asks about one extended clump instead. `lenser.halo_scan` computes how the
+predicted light would shift around each possible location. It removes changes
+that could be explained by small adjustments of the fitted lens. A second version
+also allows extra structure in the source. These adjustments can remove a real
+signal as well as false alarms.
+
+`scripts/s3_halo_scan.py` calibrates the largest score anywhere in a negative
+image. A large score in a positive image can be in the wrong place. We report
+how often the winning position lands near the injected halo as well as the
+overall flag rate. The injections deliberately favour bright arcs. Their recovery
+is not a survey-wide sensitivity.
