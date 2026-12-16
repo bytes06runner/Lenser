@@ -2202,3 +2202,13 @@ Preflight adds localisation among geometrically accessible injections and a
 simulation-only comparator. Keep each positive flag but point to the best
 position from the corresponding negative image. Neither placement truth nor
 the negative companion enters the actual scan.
+
+### D-197 | Rebuild the blind-scan tables and retain both placement controls
+
+Recompute all D-194 cutoffs from the circular negatives. Check the grid, parent
+digest and mass convention before replaying D-196 with the same cutoffs. Rebuild
+the detected and correctly located counts directly from recorded scores and
+sky positions. Show the brightest-pixel and paired-negative comparisons alongside
+the actual search. The latter control is available in simulations only. Use
+the unconditional denominator, including inaccessible injections. Report all
+source types and both placement rules in `docs/generated/P6_scan.md`.

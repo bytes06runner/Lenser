@@ -391,3 +391,10 @@ areas the same chance we draw the squared distance uniformly. The comparison
 rule points to the brightest observed pixel whenever the search flags the image.
 It uses no knowledge of the injected location. Check where the search does
 better than that guess and how often it raises a false alarm.
+
+### Checking the counts
+
+`scripts/s3_scan_evidence.py` rebuilds the threshold from known negatives, then
+checks how often the winning position is near the true injection on new images.
+A flag anywhere in an image is easier than finding the right location. A smooth
+background galaxy also makes the search much easier than a galaxy full of knots.
