@@ -256,3 +256,13 @@ whether fitting the image can help choose which predictions a scientist should c
   absolute deviation and checks whether neighbouring pixels fluctuate together.
   A rendered publicity image has already been processed for display. Only calibrated
   sky data with quality flags and uncertainties can support this comparison.
+
+### From review to a different decision
+
+A review rule cannot correct a classifier that always gives the same answer. In
+D-184, `scripts/s3_hst_readout.py` instead learns how the fit measurements relate
+to each possible answer. To check whether this is just measuring how disturbed an
+image looks, one comparison sees only the average squared mismatch. Another sees
+only the original network outputs. The same lens reappears with a clumpy source
+and with extra blur. Count the lens once when estimating uncertainty. Success here
+would apply to these simulated classes and this observing setup only.

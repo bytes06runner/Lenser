@@ -1951,3 +1951,28 @@ last iterate of a capped fit for the descriptive rows and tabulate failures by s
 shape and class. Any such failure vetoes advancement. Compact recovery is classifier
 only. The intrinsic source shape is fixed, so these are independent placements, not
 evidence of transfer across galaxy morphologies.
+
+### D-184 | Can the fit help classify instead of deferring?
+
+D-182 failed its coverage screen. The student predicted the same label across the
+held angular triplets. The apparent review gain came from changing which true
+classes were accepted. At the separate threshold the compact injections triggered
+the same flags as their matched negatives. See `results/p6/s3_hst_gate_v1.json`.
+
+Use new independent development groups and a new seed for a separate classification
+experiment. The circular side fits the feature standardisation and multinomial
+readouts with fixed regularisation. Use the elliptical side once for the comparison.
+For each group vary one condition at a time, moving a fixed share of unlensed source
+flux into knots or increasing the true Gaussian blur while keeping the reported
+instrument unchanged. Include all conditions equally on both sides. Test the change
+of lens family, with these conditions represented in training, not transfer to an
+unseen source family. No controlled single halo enters the classification score.
+
+Compare the original frozen decision, recalibrated logits, residual strength alone,
+fit measurements alone and both logits and fit measurements. Average across matched
+conditions and classes, then resample complete held groups. The screening rule
+requires an accuracy gain of the configured size, positive lower paired limits and
+a lower Brier score with a negative upper change limit against both logits and the
+original. Require the configured recall floor for every class in every condition and
+no capped fits. The comparison to fits alone determines whether adding the frozen
+student has demonstrated value. No selection or claim on sealed data.

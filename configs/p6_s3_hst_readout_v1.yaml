@@ -1,0 +1,11 @@
+# Independent exploratory split. No D-182 scene or fitted gate is reused.
+seed: 2026121602
+groups: 50
+base_config: configs/p6_s3_hst_gate_v1.yaml
+clumps: 4
+knot_flux_share: 0.10
+blur_factor: 1.2
+bootstrap: 2000
+C: 1.0
+min_gain: 0.05
+min_class_recall: 0.40
