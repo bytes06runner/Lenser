@@ -44,6 +44,35 @@ def replay(name):
     return views, decision
 
 
+def matched_control(source_decisions):
+    path = ROOT/'s3_detector_control_v1.json'
+    doc = read_results(path)
+    row = doc['results']
+    cfg = doc['provenance']['config']
+    if (doc['provenance']['git_dirty'] or cfg['parent'] != file_sha256(ROOT/'s3_source_light_v1.json')
+            or row['split_hashes'] != load('source_light')['split_hashes']):
+        raise ValueError('unmatched detector record')
+    w = row['fitted']
+    x = (np.asarray(row['features'])[1]-w['mean'])/w['scale']
+    pred = (x @ np.asarray(w['weight']).T + w['bias']).argmax(-1)
+    plan = cfg['inherited']['plan']
+    n = plan['groups']
+    draws = np.random.default_rng(plan['seed']+1).integers(n, size=(plan['bootstrap'], n))
+    for i, view in enumerate(('nominal', 'knots', 'knots_coarse')):
+        truth = np.arange(3)
+        detector = (pred[i] == truth).mean(1)
+        delta = (source_decisions[i] == truth).mean(1) - detector
+        interval = np.quantile(delta[draws].mean(1), [.025, .975])
+        recorded = row['source_minus_detector']['accuracy'][view]
+        if (not np.allclose(interval, recorded['ci'], rtol=0, atol=1.e-12)
+                or abs(detector.mean()-row['detector'][view]['accuracy']) > 1.e-12
+                or abs(delta.mean()-recorded['mean']) > 1.e-12):
+            raise ValueError('paired accuracy mismatch')
+        print('D-187', view, f'detector {detector.mean():.1%}',
+              f'source gain {100*delta.mean():+.1f} pp',
+              f'paired 95% interval [{100*interval[0]:+.1f}, {100*interval[1]:+.1f}] pp')
+
+
 def main():
     gate = load('hst_gate')
     readout = load('hst_readout')
@@ -61,6 +90,7 @@ def main():
         for k, pred in decision.items():
             print(k, *(f'{v:.1%}' for v in (pred == np.arange(3)).mean((1, 2))))
         print('Development screens', load(name)['screens'])
+    matched_control(decision['source'])
     print('D-185 clumpy source recall', (decision['source'][1] == np.arange(3)).mean(0))
 
 

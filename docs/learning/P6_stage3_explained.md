@@ -295,3 +295,8 @@ can appear in multiple places. Both get the same number of adjustable brightness
 Their difference helps test whether lensing geometry contributed to the prediction.
 This question came from looking at the previous results, so the answer needs a
 fresh test before it could support a scientific claim.
+
+The detector comparison's uncertainty includes no difference. A stronger test
+would find a bright knot on one arc, then use the lens to predict where the same
+knot should appear on a different arc. Success there would say more than fitting
+the pixels used to find the knot.

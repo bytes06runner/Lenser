@@ -303,3 +303,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Retrieved the completed Kaggle spatial pilot, checked the head files and verified the
   matched comparisons. Recorded the annular and score-rule evaluations.
 - No model advanced. Keep v3 sealed and retain the original student. See D-179 through D-181.
+
+## 2026-12-16 21:48 IST | Account A | Phase P6 | f4371f8
+- D-182 through D-187 remain exploratory. The image-fit comparison improved accuracy
+  but missed recall. The matched control leaves the value of ray tracing unresolved.
+- Use the public replay and research note for results, limitations and the next checks.
+- Roman metadata only. No active GPU job from this development work. Keep v3 sealed.

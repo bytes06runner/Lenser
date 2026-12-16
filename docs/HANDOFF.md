@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-15 18:39 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-16 21:48 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-182 through D-187 implemented and checked the angular review pilot, classification
+  readouts, source-light fit and paired detector control. See `docs/research/P6_source_light.md`.
+  The fits are useful on these simulations. Recall and probability screens failed.
+  Keep all results exploratory. No new model freeze. No GPU job launched.
+- Roman background comparison functions tested. Archive product metadata checked.
+  The arc itself is unlocated in sky coordinates. No science pixels retrieved.
+
+### Earlier work
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
   check. Verified Kaggle artifacts are described in `results/kaggle/p6_s3_m7_resume_check/v1/verification.json`.
 - Both teacher-on and teacher-off arms finished the matched short schedule. Teacher-off had lower worst-group
@@ -38,10 +46,12 @@ Updated: 2026-12-15 18:39 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Check the training-bank familiarity constraint for an encoder update before further scaling.
-- Design a matched experiment updating early features on varied training lenses. Retain a
-  frozen control, disjoint sources and split reporting for different simulation recipes.
-- Review clean retention, recovery and false alarms before any new registration and model freeze.
+- Check fit-grid convergence and match detector component sizes before testing source
+  light on an independent counterimage. Keep line-of-sight controls separate.
+- For Roman, locate the annotated arc, verify the calibrated footprint and obtain
+  specific download approval before measuring blank-sky statistics.
+- For any encoder update resolve training-bank familiarity, retain a frozen control
+  and screen recovery, probability quality and class recall before scaling.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -57,6 +67,8 @@ Updated: 2026-12-15 18:39 IST | Account: A | Phase: P6 Stage 3 development | Las
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-182, D-184 and D-185 received independent numerical checks. D-187 reuses
+  D-185 and has no clear geometry advantage. The paired interval is in the public replay.
 - D-179 to D-181 independently reviewed. The nonlinear score rules missed clean retention.
   The location-guided correction worsened varied-lens AUC. Keep the original student.
 - Independent review checked D-173 through D-178, including the clustered contrast and the
@@ -78,6 +90,8 @@ Updated: 2026-12-15 18:39 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_review_replay.py
+.venv/bin/python -m pytest -q tests/test_s3_hst*.py tests/test_s3_source_light.py tests/test_roman_background.py tests/test_s3_review_replay.py
 uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-spatial
 .venv/bin/python -m pytest -q tests/test_s3_lens_eval.py tests/test_s3_operating_point.py tests/test_s3_final_step.py tests/test_s3_pair_response.py
 .venv/bin/python -m pytest -q tests/test_s3_noise*.py tests/test_s3_ray_check.py tests/test_s3_template_distance.py tests/test_s3_multiscale.py tests/test_s3_strength_contrast.py

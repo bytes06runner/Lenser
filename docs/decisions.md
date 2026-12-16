@@ -2017,3 +2017,9 @@ lens. Demand identical scene hashes and common measurements. Refit the same
 classifier on the circular side. Bootstrap the paired source-minus-detector
 difference on the elliptical side. This does not match the magnified image size
 or prove physical origin. It is not independent confirmation.
+
+The D-187 clumpy-source paired interval includes zero. Do not attribute the earlier
+gain to ray tracing. See `results/p6/s3_detector_control_v1.json`. The public
+replay checks the detector predictions and paired accuracy intervals against the
+stored source comparison. The next useful control is prediction on a separate
+image of the same source after checking the numerical resolution of both fits.
