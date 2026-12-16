@@ -2169,3 +2169,13 @@ Preflight also requires the false flag ceiling in each changed-slope stratum.
 Only a direct comparison against the slope-only arm can attribute gains to
 the extra scaling. No control separates the change of injection position
 from a change of slope across views. Method comparisons within views are paired.
+
+### D-195 | Plot the paired result beside the profile split
+
+The combined D-194 search met the developmental criteria. The benefit was
+concentrated in high parent mass and smooth sources. See
+`results/p6/s3_scan_control_v1.json`. Keep the binary search distinct from
+the D-190 classifier. The latter's evidence figure pairs the average accuracy
+gain with class-specific false alarms split by density slope. Reconstruct all
+decisions from stored features and weights before plotting. Use Wilson intervals
+for the binomial false rates and the recorded paired intervals for accuracy.

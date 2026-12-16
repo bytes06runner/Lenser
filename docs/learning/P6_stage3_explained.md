@@ -375,3 +375,10 @@ A separate control divides the scan score by the typical size of the unexplained
 residual. This changes which images are flagged but never moves the winning
 location in a given image. `scripts/s3_scan_control.py` tests both ideas together
 and separately, counting every injected image in the localisation denominator.
+
+### Reading the figure
+
+`scripts/s3_profile_figure.py` places the accuracy change beside the false
+alarms among images with no added substructure. The bars show uncertainty.
+A positive average gain can coexist with many false alarms in a particular
+kind of lens. The plot uses the original frozen decision without retraining.
