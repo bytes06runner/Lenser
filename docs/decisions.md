@@ -2144,3 +2144,28 @@ Reconstruct all classifier predictions in D-189, D-190 and D-192 from the public
 measurements, weights and scales. Require the recorded class confusion matrices,
 accuracy and Brier scores to agree. Print those results alongside the D-188 and
 D-191 summaries. No private weights or model downloads are needed.
+
+### D-194 | Separate a host-slope correction from changing the score scale
+
+D-191's single threshold behaved very differently with and without source
+knots. Test fresh groups with both source recipes and with the D-190 profile
+changes. Retain the extended injection and location conventions, including
+placement relative to each view's own brightest pixel. Compare the signed
+knot adjustment against adding a local spherical power-law slope direction,
+rescaling by remaining weighted residual RMS with a floor of unity, or both.
+Each method calibrates its own pooled threshold without a source-type label.
+A location is correct only if the maximum passes the cut and lies within the
+configured radius. The slope approximation need not span a true elliptical
+profile change. RMS standardisation can also downweight actual halo signal.
+
+Average the paired localisation and false flag differences over matched views
+within each lens. Resample lenses within slope assignment. Require an upper
+limit on the observed false flag rate in every view, an upper-mass localisation
+gain with positive lower paired bound against the signed knot adjustment,
+a positive lower limit over scaling alone and no capped fits. See
+`configs/p6_s3_scan_control_v1.yaml`. These are exploratory criteria only.
+
+Preflight also requires the false flag ceiling in each changed-slope stratum.
+Only a direct comparison against the slope-only arm can attribute gains to
+the extra scaling. No control separates the change of injection position
+from a change of slope across views. Method comparisons within views are paired.

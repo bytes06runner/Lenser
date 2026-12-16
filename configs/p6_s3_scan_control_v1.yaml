@@ -1,0 +1,7 @@
+seed: 2026121609
+groups: 32
+bootstrap: 5000
+slopes: [1.85, 2.15]
+false_alarm: 0.10
+max_false_rate: 0.20
+min_localization_gain: 0.05

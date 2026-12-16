@@ -37,7 +37,7 @@ class HaloScan:
         self.fields = np.array([profile.derivatives(fit.x, fit.y, center_x=x, center_y=y, **args)
                                 for x, y in self.grid]).transpose(1, 2, 0)
 
-    def measure(self, image):
+    def measure(self, image, *, extended=False):
         f = self.fit
         rigid, flex, obs, sigma = f.solve_image(image)
         p = flex.x
@@ -68,4 +68,19 @@ class HaloScan:
             if not np.isfinite(z).all():
                 raise ValueError('nonfinite response')
             row[name] = dict(score=z.max(), position=self.grid[z.argmax()].tolist())
+        if extended:
+            # Spherical power-law derivative at isothermal slope and fixed
+            # Einstein radius. The central singularity is never sampled.
+            r = np.hypot(f.x, f.y)
+            change = -p[6]*np.log(r/p[6])/r
+            derivative = factor*(a*h*f.x + (b*h+c*k)*f.y)*change
+            slope = f.project(derivative).ravel()/sigma
+            joint = np.column_stack([nuisance, slope])
+            for key, jac in [('profile', joint), ('scaled', nuisance), ('joint', joint)]:
+                z = response(residual, jac, templates)
+                if key != 'profile':
+                    residual_left = residual-jac@np.linalg.lstsq(jac, residual, rcond=1.e-8)[0]
+                    rms = np.sqrt(np.mean(residual_left**2))
+                    z = z/max(1., rms)
+                row[key] = dict(score=z.max(), position=self.grid[z.argmax()].tolist())
         return row

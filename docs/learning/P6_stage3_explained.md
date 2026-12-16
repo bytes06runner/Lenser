@@ -366,3 +366,12 @@ checking the image model, predicting toy labels, finding a single injected
 halo and protecting against changes of the primary lens. The replay checks
 the classification scores directly. It prints the other summaries from the
 saved measurements. It does not regenerate the images.
+
+### Accounting for uncertain lens profiles
+
+D-194 gives the lens one extra way to explain a mismatch. It estimates how
+the image changes if the main galaxy's density falls faster with distance.
+A separate control divides the scan score by the typical size of the unexplained
+residual. This changes which images are flagged but never moves the winning
+location in a given image. `scripts/s3_scan_control.py` tests both ideas together
+and separately, counting every injected image in the localisation denominator.

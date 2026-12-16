@@ -23,13 +23,17 @@ G, H = P.G, P.H
 VIEWS = ('smooth', 'knots')
 
 
-def scenes(sim, cosmo, plan, side, i):
+def scenes(sim, cosmo, plan, side, i, *, gamma=None):
     s = sim.s
     seed = H.dl.image_seed(plan['seed'], side, 0, i)
     t = sim.draw('no_sub', seed)
     family = ['MULTIPOLE', 'MULTIPOLE_ELL'][side]
     names = t.lens_list[:2]+[family]*2
     kw = t.lens_kw[:2]+H.angular(t, family)
+    fixed_macro = H.digest(kw[:2])
+    if gamma is not None:
+        names[0] = 'EPL'
+        kw[0] = dict(kw[0], gamma=gamma)
     def draw(add):
         return sim.render(names+(['TNFW'] if add else []), kw+([add] if add else []),
                           t.src_list, t.src_kw, t.exp_time)
@@ -57,7 +61,7 @@ def scenes(sim, cosmo, plan, side, i):
             params.append(dict(profile='TNFW', parent_M200c_msun=mass, concentration=concentration,
                                truncation_over_Rs=truncation, z_l=s.z_lens, z_s=s.z_source,
                                offset=offset, angular=hp))
-    return obs, dict(id=list(seed.spawn_key), source=H.digest(t.src_kw), macro=H.digest(kw[:2]),
+    return obs, dict(id=list(seed.spawn_key), source=H.digest(t.src_kw), macro=fixed_macro,
                      family=family, parameters=params, modes=kw[2:], exp_time=t.exp_time,
                      images=[hashlib.sha256(im.tobytes()).hexdigest() for im in obs])
 
