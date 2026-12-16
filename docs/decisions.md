@@ -2023,3 +2023,24 @@ gain to ray tracing. See `results/p6/s3_detector_control_v1.json`. The public
 replay checks the detector predictions and paired accuracy intervals against the
 stored source comparison. The next useful control is prediction on a separate
 image of the same source after checking the numerical resolution of both fits.
+
+### D-188 | Predict light on the other side of the lens
+
+Use a separate exploratory seed and the elliptical angular family, without added
+mass perturbations. Compare smooth and flux-matched clumpy sources. Fit everything
+on one detector half, leaving a gap at the centre at least as wide as the optical
+kernel radius on each side. Mask before smoothing, initialisation, selecting
+residual peaks and estimating any coefficient. Project extra positive components
+through the fixed fit. Compare with the base prediction and the same projected
+addition reflected vertically. This preserves its held-side energy and all pixel
+values. Equal pixel weights keep this control exact. This measures squared error
+in counts and emphasises bright regions. It is not a noise likelihood.
+
+Sum losses over directions within each scene before taking the improvement divided
+by baseline loss. Resample whole scenes. Require the configured mean gain, lower
+paired limits above zero against both controls on clumpy images, limited average
+harm on smooth sources, stability to fit-grid changes and converged fits. Keep all
+folds, including those with no fitted source component near an opposite-side ray.
+The geometric support count uses one exponential scale around an active centre.
+A split alone does not identify two corresponding arcs. See the development plan
+in `configs/p6_s3_cross_arc_v1.yaml`. The primary fit uses the finer grid.

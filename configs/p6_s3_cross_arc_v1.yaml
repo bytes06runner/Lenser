@@ -1,0 +1,12 @@
+# Exploratory. Each independent group has paired smooth and clumpy sources.
+seed: 2026121604
+groups: 24
+bootstrap: 5000
+generation_sampling: 4
+fit_sampling: [2, 4]
+gap_each_side: 3
+fit_width: 28
+max_nfev: 45
+min_relative_gain: 0.02
+max_grid_difference: 0.02
+max_smooth_penalty: 0.02

@@ -300,3 +300,14 @@ The detector comparison's uncertainty includes no difference. A stronger test
 would find a bright knot on one arc, then use the lens to predict where the same
 knot should appear on a different arc. Success there would say more than fitting
 the pixels used to find the knot.
+
+### Hide half the light
+
+D-188 asks whether a fit to one side predicts the other. `lenser.cross_arc` blanks
+the hidden pixels before even guessing the starting lens. `AngularFit` integrates
+over a selectable grid inside each pixel. The fitted lens tells us where light
+from each candidate knot could appear elsewhere. Flip the extra light upside
+down for a comparison with the same brightness pattern in the wrong place.
+`scripts/s3_cross_arc.py` measures the error on every hidden pixel, swaps sides,
+and checks both finer and coarser fits. Count each lens once. A better score
+would support predicting light across the image. It would not identify dark matter.

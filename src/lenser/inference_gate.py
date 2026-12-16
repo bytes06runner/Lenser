@@ -16,12 +16,15 @@ class AngularFit:
     the lens coefficients, including sine and cosine terms of each mode.
     These approximate nuisance fits are not a test of the presence of a halo.
     """
-    def __init__(self, pixel_scale, fwhm, background_counts, half_width, max_nfev):
+    def __init__(self, pixel_scale, fwhm, background_counts, half_width, max_nfev, *, sampling=2):
+        if not isinstance(sampling, int) or sampling < 2 or sampling % 2:
+            raise ValueError('need even subpixel sampling')
+        self.sampling = sampling
         self.n = 2*half_width
         self.sigma = fwhm / (np.sqrt(8*np.log(2))*pixel_scale)
         self.sky = background_counts
         self.limit = max_nfev
-        t = (np.arange(2*self.n) - self.n + .5)*pixel_scale/2
+        t = (np.arange(sampling*self.n) - sampling*self.n/2 + .5)*pixel_scale/sampling
         x, y = (v.ravel() for v in np.meshgrid(t, t))
         self.x, self.y = x, y
         r = np.hypot(x, y)
@@ -31,10 +34,10 @@ class AngularFit:
             for phase in (0., np.pi/(2*m)):
                 terms.append(Multipole().derivatives(x, y, m, 1., phase))
         self.dx, self.dy = np.array(terms).transpose(1, 2, 0)
-        self.radius = r.reshape(self.n, 2, self.n, 2).mean((1, 3))
+        self.radius = r.reshape(self.n, self.sampling, self.n, self.sampling).mean((1, 3))
 
     def project(self, values):
-        channels = values.reshape(self.n, 2, self.n, 2, -1).mean((1, 3))
+        channels = values.reshape(self.n, self.sampling, self.n, self.sampling, -1).mean((1, 3))
         return gaussian_filter(channels, (self.sigma, self.sigma, 0.), mode='constant',
                                truncate=3.).reshape(self.n**2, -1)
 
@@ -55,11 +58,18 @@ class AngularFit:
         rendered = self.project(jac)
         return rendered[:, 0], rendered
 
-    def __call__(self, image, *, source=None):
+    def solve_image(self, image, mask=None):
+        """Fit on selected native pixels. Remove all others before even initialising."""
         if image.ndim != 2 or min(image.shape) < self.n or not np.isfinite(image).all():
             raise ValueError('bad native image')
         i, j = (np.asarray(image.shape)-self.n)//2
         obs = image[i:i+self.n, j:j+self.n]
+        if mask is None:
+            mask = np.ones(obs.shape, dtype=bool)
+        if mask.dtype != bool or mask.shape != obs.shape or not mask.any():
+            raise ValueError('invalid fitting mask')
+        obs = np.where(mask, obs, 0.)
+        keep = mask.ravel()
         # Fixed plug-in weights and identical crop for both fits.
         sig = np.sqrt(self.sky**2 + np.maximum(gaussian_filter(obs, 1.), 0)).ravel()
         light = np.maximum(obs-4*self.sky, 0)
@@ -75,8 +85,8 @@ class AngularFit:
             def fun(p):
                 pred, jac = self.forward(p)
                 cache['params'] = p.copy()
-                cache['jac'] = jac / sig[:, None]
-                return (pred-obs.ravel())/sig
+                cache['jac'] = jac[keep] / sig[keep, None]
+                return (pred[keep]-obs.ravel()[keep])/sig[keep]
             def jacobian(p):
                 if 'params' not in cache or not np.array_equal(p, cache['params']):
                     fun(p)
@@ -86,6 +96,10 @@ class AngularFit:
                                  max_nfev=self.limit)
         rigid = solve(x0)
         flex = solve(np.r_[rigid.x, np.zeros(4)])
+        return rigid, flex, obs, sig
+
+    def __call__(self, image, *, source=None):
+        rigid, flex, obs, sig = self.solve_image(image)
         resid = flex.fun.reshape(obs.shape)
         improvement = 2*(rigid.cost-flex.cost)/obs.size
         if improvement < -1.e-6:
@@ -122,7 +136,7 @@ class AngularFit:
         else:
             raise ValueError('unknown light plane')
         def centres(vec):
-            return vec.reshape(self.n, 2, self.n, 2).mean((1, 3)).ravel()[peaks]
+            return vec.reshape(self.n, self.sampling, self.n, self.sampling).mean((1, 3)).ravel()[peaks]
         distance = np.hypot(u[:, None]-centres(u), v[:, None]-centres(v))
         # Positive circular exponential components, imaged with the same blur and pixel integration.
         basis = self.project(np.concatenate([np.exp(-distance/r) for r in scales_arcsec], axis=1))
