@@ -382,3 +382,12 @@ and separately, counting every injected image in the localisation denominator.
 alarms among images with no added substructure. The bars show uncertainty.
 A positive average gain can coexist with many false alarms in a particular
 kind of lens. The plot uses the original frozen decision without retraining.
+
+### Does the choice of hiding place give away the answer?
+
+D-196 keeps the earlier search fixed. `scripts/s3_placement.py` puts a halo
+near the brightest arc or at a random position in a ring. To give all equal
+areas the same chance we draw the squared distance uniformly. The comparison
+rule points to the brightest observed pixel whenever the search flags the image.
+It uses no knowledge of the injected location. Check where the search does
+better than that guess and how often it raises a false alarm.

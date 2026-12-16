@@ -2179,3 +2179,26 @@ the D-190 classifier. The latter's evidence figure pairs the average accuracy
 gain with class-specific false alarms split by density slope. Reconstruct all
 decisions from stored features and weights before plotting. Use Wilson intervals
 for the binomial false rates and the recorded paired intervals for accuracy.
+
+### D-196 | Lock the search before changing the placement prior
+
+D-194 made the strongest localisation gains on smooth sources for the larger
+injection. Test that case on new groups. Lock all the previous thresholds,
+scan positions and halo templates. Each group gets one negative and the same
+extended halo placed near a bright pixel or uniformly in area within a fixed
+annulus. Keep concentration, truncation, base lens, source and random draws
+matched between placements. The random position is shared across the source
+and slope variants. Peak placement remains specific to the source and slope.
+Report every view separately. All injected cases enter the denominator.
+
+Compare localisation against the brightest observed pixel using the same flags.
+A localisation gain near the peak alone could simply reflect the placement rule.
+For the uniform placements report paired intervals against the brightness rule
+and all scan controls. Keep all groups, including inaccessible locations and
+any fit limits. Treat the result as a development replication with no population
+or physical detection claim. See `configs/p6_s3_placement_v1.yaml`.
+
+Preflight adds localisation among geometrically accessible injections and a
+simulation-only comparator. Keep each positive flag but point to the best
+position from the corresponding negative image. Neither placement truth nor
+the negative companion enters the actual scan.
