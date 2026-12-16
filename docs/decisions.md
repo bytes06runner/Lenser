@@ -1910,3 +1910,44 @@ lenses remained slightly worse than equal probabilities. Its ranking change was 
 See `results/p6/s3_score_rules_v1.json`. Report both recovery and false alarms at the fixed
 threshold. The separate empirical ROC point uses held labels and is not a deployment threshold.
 Keep the sealed set closed. No model is advanced.
+
+### D-182 | Compare single-image review rules under a change in lens shape
+
+Use the D-169 teacher-off development student. Reproduce the varied-lens ranking from
+D-179 before fitting anything. This is a separate development experiment, outside the
+sealed ladder. The protocol and screening tolerances live in
+`configs/p6_s3_hst_gate_v1.yaml`. Do not change the class decision. Calibrate on circular
+multipoles and evaluate on independent groups with elliptical multipoles. For each source
+and lens keep both main-lens versions, the original triplets and the separate compact
+injections together. No simulation truth, companion image or oracle fit enters the rule.
+
+The primary comparison measures the fraction wrong among accepted predictions at the
+configured review budget on the angular triplets. Lock all fits on calibration and also
+report transfer of the corresponding numerical cutoffs, including ties. For the exact
+budget use the nearest whole count with independent random tie keys shared by all
+methods. Resample held groups together and rerank within each draw. Percentile limits
+condition on the fitted rules. They do not include selection or calibration uncertainty.
+
+Screen the combined rule for a worthwhile gain over maximum probability, an upper
+paired limit below zero against both raw and learned confidence, no large per-class
+coverage loss, at least half of each class retained and no material increase in accepted
+false flags per angular negative. Treat any fit limit as a failed screen. A pass only
+warrants replication. The separate binary score is one minus the smooth probability.
+Use a strict threshold fitted on pooled calibration negatives, then count whole-image
+flags on each matched negative and recovery on its truncated-halo counterpart.
+
+### D-183 | Compare calibrated Roman backgrounds separately
+
+Compare masked native detector patches in matching units, band and sampling. Reject
+bad quality and missing error information. Use a robust estimate of noise amplitude
+and covariance at adjacent pixels. No inference about a halo, the optical blur or
+classifier validity follows from a background comparison. Require an independently
+located arc and verified detector footprint before an arc-specific measurement.
+
+Independent preflight added a paired comparison against temperature scaling as a
+further screen. The learned confidence control uses both top-vs-rest log odds and
+the top-two logit gap. The combined rule adds only the fit measurements. Keep the
+last iterate of a capped fit for the descriptive rows and tabulate failures by split,
+shape and class. Any such failure vetoes advancement. Compact recovery is classifier
+only. The intrinsic source shape is fixed, so these are independent placements, not
+evidence of transfer across galaxy morphologies.

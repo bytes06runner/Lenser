@@ -231,3 +231,28 @@ We checked whether a different way of turning the scores into a decision would h
 the probabilities made them a little more accurate on average. Giving every class equal
 probability still did slightly better on the varied lenses. More flexible rules lost accuracy
 on clean images. We therefore kept the original model as our comparison point. See D-181.
+
+## When should the model ask for help?
+
+A lens can bend light unevenly even when we add no dark matter clump. An image can
+therefore look surprising because the main lens has a complicated shape. D-182 asks
+whether fitting the image can help choose which predictions a scientist should check.
+
+- `sim/hard_negatives.py` keeps a lens and source together while changing the main
+  lens shape or adding structure. Shared random numbers reduce accidental differences
+  between versions, but a brighter pixel still gets more photon noise in counts.
+- `inference_gate.py` starts from the light in one image and fits an elliptical source
+  seen through a centred lens with shear and a quadrupole. The flexible fit lets the
+  lens bend light in more angular patterns. Both fits use the same detector pixels,
+  blur and noise weights. We measure how much the fit improves and how much structure
+  remains. This is an approximate description of the image. It cannot establish a
+  clump's existence. The gate learns which measurements tend to accompany mistakes.
+- `scripts/s3_hst_gate.py` compares methods with the same number of accepted predictions.
+  A fixed score threshold can accept a different fraction on new images. We record that
+  too. We resample complete lens groups because the images within a group are related.
+  The compact injection is a truncated halo. Its mass label describes its parent profile
+  before truncation. It has no training class, so only its binary flag is counted.
+- `roman_background.py` measures the typical scatter of empty sky using the median
+  absolute deviation and checks whether neighbouring pixels fluctuate together.
+  A rendered publicity image has already been processed for display. Only calibrated
+  sky data with quality flags and uncertainties can support this comparison.

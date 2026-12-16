@@ -1,0 +1,30 @@
+# Exploratory pipeline check. Every variant stays inside its template group.
+seed: 2026121601
+groups_per_side: 25
+instrument: hst_wfc3_f160w
+source_magnitude: 20.0
+base: model_I_corrected
+changes:
+  supersampling: 2
+  main_halo_mass: 400000000000.0
+  main_halo_log10_mass_sigma: 0.08
+  lens_e_sigma: 0.06
+  shear_sigma: 0.03
+  multipole_a3_sigma: 0.005
+  multipole_a4_sigma: 0.005
+  n_sub_poisson: false
+families: [MULTIPOLE, MULTIPOLE_ELL]
+injection:
+  parent_M200c_msun: 1000000000.0
+  concentration: 15.0
+  truncation_over_Rs: 3.0
+  peak_offset_arcsec: 0.12
+coverage: 0.8
+false_alarm_target: 0.1
+bootstrap: 2000
+min_gain: 0.05
+max_class_loss: 0.1
+max_negative_rise: 0.05
+fit:
+  half_width: 28
+  max_nfev: 30
