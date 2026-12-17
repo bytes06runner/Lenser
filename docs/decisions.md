@@ -2279,3 +2279,10 @@ Replay the split and pooled calibration budgets and decisions. Also count
 correct locations where the paired negative did not trigger. This extra
 diagnostic was added after seeing the result. It cannot be used for
 selection or as a survey detector. Record fit boundaries separately.
+
+### D-203 | Plot both masses alongside the false alarms
+
+Use the public matched replay to plot the earlier split, the new pooled
+rule and the new split on identical groups. Show the less successful lower
+mass and the matched negatives beside the larger mass. Wilson intervals
+describe each rate marginally. Use the paired replay for the mean difference.

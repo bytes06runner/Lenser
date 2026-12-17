@@ -431,3 +431,7 @@ those same examples. New lenses measure what actually changes.
 In `scripts/s3_matched_report.py`, a quiet twin means the same simulated
 galaxy without the added halo did not raise an alarm. This is useful in
 a controlled test. A telescope cannot take that second picture.
+
+The panels in `scripts/s3_matched_figure.py` show correct locations for each
+mass and false alarms when there is no added halo. Read the printed counts
+and axis ticks. The panels zoom in where the rates are small.

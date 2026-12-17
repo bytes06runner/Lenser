@@ -69,3 +69,15 @@ def test_worst_cell_cut_and_pooled_budget():
     assert M.lock(spent, cfg) == ref
     with pytest.raises(ValueError, match='empty'):
         M.lock(spent, dict(cfg, scale_split=1.e6))
+
+
+def test_matched_table_replay_and_fresh_images():
+    from scripts import s3_matched_report as T
+    trial, _ = T.verified()
+    old = R.read_results(T.M.SPENT)['results']
+    for key in ('images','macro','source'):
+        def values(batch):
+            return {v for view in batch['truth'] for row in view
+                    for v in (row[key] if key == 'images' else [row[key]])}
+        assert values(trial).isdisjoint(values(old))
+    assert T.report() == (R.ROOT/'docs/generated/P6_matched.md').read_text()
