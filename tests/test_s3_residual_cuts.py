@@ -45,3 +45,27 @@ def test_injected_image_gets_own_cut_and_correct_winner_may_be_missed():
     truth[2].reverse()
     with pytest.raises(ValueError, match='slope'):
         R.evaluate(rows, truth, cuts, cfg)
+
+
+def test_residual_table_replay():
+    from scripts import s3_residual_report
+    assert s3_residual_report.report() == (R.ROOT/'docs/generated/P6_residual.md').read_text()
+
+
+def test_worst_cell_cut_and_pooled_budget():
+    from scripts import s3_matched_cuts as M
+    batch = R.read_results(M.SPENT)
+    cfg = dict(batch['provenance']['config']['plan'], **yaml.safe_load(M.CONFIG.read_text()))
+    spent = batch['results']
+    ref = M.lock(spent, cfg)
+    assert sum(ref['pooled']) == sum(ref['split'])
+    for view in spent['scores']:
+        for g in view:
+            g[1:] = []
+        for name in ['low','high']:
+            z = [s for s,scale in (R.features(g[0]) for g in view)
+                 if (scale <= cfg['scale_split']) == (name == 'low')]
+            assert sum(s > ref['cuts'][name] for s in z) <= len(z)*cfg['guard_fraction']
+    assert M.lock(spent, cfg) == ref
+    with pytest.raises(ValueError, match='empty'):
+        M.lock(spent, dict(cfg, scale_split=1.e6))

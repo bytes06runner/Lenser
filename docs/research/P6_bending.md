@@ -8,7 +8,9 @@ We asked whether matching residual patterns to the predicted change in light
 from a mass perturbation improves a classifier when background galaxies have
 bright knots. It did, within the original development recipe and in a fresh
 repeat with the same weights. The improvement did not survive every change
-to the main lens. A direct search for an extended halo performed poorly.
+to the main lens. A separate search for an extended halo improved on smooth sources after
+adjusting for the primary lens and leftover image structure. It still
+struggled on clumpy sources.
 These outcomes answer different questions.
 
 ## Evidence log · 2026-12-16
@@ -53,6 +55,8 @@ rows are essential because good vortex recall can reflect a preference for
 predicting that class. Confidence intervals in D-190 resample paired scenes
 without fixing the slope mixture.
 
+![Classification changes and false flags by density slope](../generated/figures/P6_profile.png)
+
 **D-191.** The original classification experiment uses concentrated point
 masses and a toy line. The blind binary test instead injects one extended,
 truncated NFW halo. Its location is relative to the brightest pixel of each
@@ -72,6 +76,43 @@ bootstrap draws. The paired stability penalty improved probability quality
 relative to the original while failing the joint screen. There was no clear
 accuracy gain over matched augmentation. Keep the D-189 reference for
 development. No selection, preregistration or model freeze follows.
+
+## Searching without knowing where the halo is
+
+[Verified counts, paired gains and controls](../generated/P6_scan.md)
+
+**D-194.** Remove the local response to a change in the main lens density
+slope from both the residual and each candidate template. This approximates
+a spherical perturbation at fixed Einstein radius. The full elliptical lens
+has more freedom. Divide each image's maximum by the remaining noise-weighted
+root mean square, floored at unity. The division can change a flag. It cannot
+move the maximum. The combination improved localisation at the larger parent
+mass, mainly on smooth sources. The lower mass remains difficult.
+
+**D-196.** Freeze those thresholds and ask whether the position itself carries
+information. An injection near an arc gives a brightness guess an advantage.
+The alternative draws a position uniformly by area in a ring and uses that
+same sky position across matched views. Concentration, truncation and the
+random noise draws stay paired. The peak placement uses each view's own
+brightest noiseless pixel. The brightness guess uses the observed injected
+image. The negative-twin guess uses the search maximum on the matched halo-free
+image, available only in simulation. Both guesses inherit the search flags.
+They isolate localisation and cannot establish which detector is best.
+
+![Blind search, matched brightness locations and negative flags](../generated/figures/P6_placement.png)
+
+The advantage over the brightness guess persists on smooth sources with
+random placement. On clumpy sources it largely disappears. A row with no
+observed successes can have a collapsed paired bootstrap interval. That
+does not establish equivalence. Rows share lenses and the placements share
+a negative. Marginal Wilson intervals appear in the figure. For differences
+use the group-paired intervals in the table.
+
+All masses in these scans refer to the parent NFW spherical overdensity
+mass before truncation. These are injected single halos in the lens plane.
+The Gaussian blur, analytic sources and matched noise do not describe a
+calibrated Roman observation. A subsequent test needs different source
+morphologies, instrument responses and structure along the line of sight.
 
 ## Scope and reproduction
 
@@ -93,5 +134,10 @@ with a fresh output path and a clean checkout. Reruns do not replace parents.
 .venv/bin/python scripts/s3_profile.py results/p6/s3_profile_repeat.json
 .venv/bin/python scripts/s3_halo_scan.py results/p6/s3_halo_scan_repeat.json
 .venv/bin/python scripts/s3_invariance.py results/p6/s3_invariance_repeat.json
+.venv/bin/python scripts/s3_scan_control.py results/p6/s3_scan_control_repeat.json
+.venv/bin/python scripts/s3_placement.py results/p6/s3_placement_repeat.json
+.venv/bin/python scripts/s3_scan_evidence.py
+.venv/bin/python scripts/s3_profile_figure.py profile_repeat.png
+.venv/bin/python scripts/s3_scan_figure.py placement_repeat.png
 .venv/bin/python scripts/verify_bib.py docs/research/P6_source_light.bib --online
 ```

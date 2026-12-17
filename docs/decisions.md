@@ -2249,3 +2249,23 @@ false flag rate failed the screen. Clumpy-source localisation remains poor.
 Keep the result as exploratory. Recompute the thresholds and all group
 statistics from public scores in `scripts/s3_residual_report.py`. Report the
 best possible recovery using any cut with the winning positions unchanged.
+
+### D-201 | Calibrate against difficult negatives in each simulated view
+
+Use D-199 as spent calibration data. The earlier cut transferred poorly
+from circular angular perturbations to elliptical ones under changed density
+slopes. The new library includes the evaluation family's angular shapes.
+This tests matched calibration, not transfer to an unknown population.
+Only negative maxima enter calibration. In each residual bin take the most
+conservative threshold across nonempty calibration views, with the allowance
+in `configs/p6_s3_matched_cuts_v1.yaml` rounded down within each cell.
+The allowance leaves headroom below the development ceiling. Empty cells
+give no guarantee. Give the new pooled rule the exact same total number
+of empirical flags. At prediction time neither rule knows the view.
+
+Freeze the cuts before fresh draws. Retain the same paired comparison and
+screen from D-199. Additionally require a reduction from the old split in
+false flags on smooth sources with changed slopes. Keep small halo and
+clumpy-source failures visible regardless of that decision. Changes to
+calibration set and allowance are bundled. No attribution to either alone.
+Use this as exploratory development only.

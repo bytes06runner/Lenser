@@ -419,3 +419,11 @@ Compare the methods on the same images and check false alarms separately.
 The public replay in `scripts/s3_residual_report.py` shows the calibration
 flags alongside errors on different lenses. The same number of false alarms
 during calibration does not guarantee equal numbers on new images.
+
+### Calibrating with a harder set of examples
+
+In D-201, yesterday's mistakes become calibration examples. For each amount
+of leftover mismatch, `scripts/s3_matched_cuts.py` asks which simulated
+condition requires the strictest cutoff. Then it uses that cutoff for all
+images in that range. A common cutoff gets the same total allowance on
+those same examples. New lenses measure what actually changes.
