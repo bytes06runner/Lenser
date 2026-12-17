@@ -2220,3 +2220,24 @@ placement. Its localisation was weak with clumpy sources. The figure shows
 absolute counts and marginal Wilson intervals for search and brightness
 locations using the same detections. The false alarms use matched negative
 views. Only paired intervals in the linked tables assess method differences.
+
+### D-199 | Separate the location error from the flag decision
+
+In spent D-196 predictions the winning position often lies near the true
+halo even when a smooth source misses the cut. This is less common with
+bright knots. Test a cutoff split by the remaining noise-weighted scatter.
+Choose the split after inspecting D-196 and record it in
+`configs/p6_s3_residual_cuts_v1.yaml` before fresh draws. Use only the fitted
+image to assign the bin, independently for each negative and injection.
+Compare a pooled cut to separate cuts with the same empirical calibration
+budget on the original D-194 negatives. Keep the historical joint cut as
+a reference. These cutoffs have no distribution-free guarantee.
+
+Test fresh groups with uniform area placement and both parent masses at the
+same coordinates. Keep every group. The primary comparison averages upper
+mass localisation over paired views within each lens, then resamples lenses
+within slope assignment. Require a positive lower paired bound over pooling,
+no capped fits and the configured observed false flag ceiling in each view.
+Show separate slope counts, wrong locations and correct but unflagged maxima.
+No retuning on these groups. This development comparison cannot qualify a
+model for the sealed exam.

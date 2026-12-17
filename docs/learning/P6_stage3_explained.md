@@ -406,3 +406,12 @@ denominator. It shows how often the search found the right location and how
 often the same flags would succeed by pointing at the brightest pixel.
 The final panel uses lenses without an added halo. Always read the false
 flags next to the recovery rate.
+
+### Was the search looking in the wrong place?
+
+In D-199 the code checks the winning location even when the image received
+no flag. This gives the best possible recovery if only the flag rule changes.
+The code uses the amount of leftover mismatch after fitting to choose a
+cutoff. It never gets the source type or halo location at prediction time.
+A halo can itself raise that mismatch and change which cutoff applies.
+Compare the methods on the same images and check false alarms separately.
