@@ -31,3 +31,9 @@ def test_shift_geometry():
     assert r['mismatch']==pytest.approx(3/np.sqrt(5))
     with pytest.raises(ValueError,match='degenerate'):
         diagnostic(x,y,z,x[:,None])
+
+
+def test_joint_signal_replay():
+    from scripts.s3_evidence import load
+    from scripts.s3_joint_signal import report as render
+    assert render(load('joint_signal')[0])==(report.ROOT/'docs/generated/P6_joint_signal.md').read_text()

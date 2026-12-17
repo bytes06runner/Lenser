@@ -62,3 +62,8 @@ def test_knot_gradient_sign_and_padding():
 def test_grid_replay():
     from scripts import s3_grid_report as report
     assert report.report()==(report.ROOT/'docs/generated/P6_grid.md').read_text()
+
+
+def test_grid_update_replay():
+    from scripts import s3_grid_report as report
+    assert report.report(True)==(report.ROOT/'docs/generated/P6_grid_update.md').read_text()
