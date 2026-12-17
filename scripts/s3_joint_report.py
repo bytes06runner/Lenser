@@ -65,6 +65,7 @@ def paired(x):
 def report():
     (r,cfg),(t,tc),(s,sc) = replay()
     n, nt, ns = cfg['groups'],tc['groups'],sc['groups']
+    sampling = load('bending')[1]['plan']['sampling']
     ev = r['evaluation']
     cal = r['calibration']
     lines = ['# Blind positions after joint source and lens fitting','',
@@ -114,14 +115,14 @@ def report():
         rows(title,t['evaluation'][k],nt)
     lines += ['', '## D-206 · Smaller halos with varied source shapes','',
               f"{ns} paired groups. Sampling per axis uses {sc['truth_sampling']} subpixels for rendering, "
-              f"{sc['sampling']} for the baseline fit and {sc['fine_sampling']} for the finer fit. "
+              f"{sampling} for the baseline fit and {sc['fine_sampling']} for the finer fit. "
               'The fine position has no detection cutoff. Intervals are paired percentage points.','',
               '| Recipe | Reference near | Full near | Finer near | Full located | Full false | Full minus reference near | Fine minus full near |',
               '|---|---:|---:|---:|---:|---:|---:|---:|']
     for k in S.VIEWS:
         m = s['evaluation']['views'][k]
         a = m['arms']['source']
-        vals = [m['arms']['reference']['near'],a['near'],m['fine_near'],a['located'],a['false']]
+        vals = [m['arms']['reference']['near'],a['near'],int(m['fine_near']),a['located'],a['false']]
         lines.append(f"| {k} | "+' | '.join(f'{x}/{ns}' for x in vals)+
                      f" | {paired(m['source_minus_reference'])} | {paired(m['fine_minus_original'])} |")
     lines += ['',f"Change in the position gain for varied versus fixed sources in percentage points · {paired(s['evaluation']['change_in_gain'])}.",
