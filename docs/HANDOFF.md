@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-16 21:48 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-17 21:34 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-188 through D-198 tested image forecasts, classifier transfer, and blind
+  positioning of a single extended halo. See `docs/research/P6_bending.md`.
+- D-199 failed false-alarm control. D-201 passed its matched development screen
+  with new groups. The gain is specific to larger halos on smooth sources.
+  Keep low mass and clumpy-source misses visible. D-203 plots all comparisons.
+- No new GPU session or freeze. No sealed data used. Stay in P6.
+
+### Earlier work
 - D-182 through D-187 implemented and checked the angular review pilot, classification
   readouts, source-light fit and paired detector control. See `docs/research/P6_source_light.md`.
   The fits are useful on these simulations. Recall and probability screens failed.
@@ -9,7 +17,6 @@ Updated: 2026-12-16 21:48 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Roman background comparison functions tested. Archive product metadata checked.
   The arc itself is unlocated in sky coordinates. No science pixels retrieved.
 
-### Earlier work
 - The two-GPU checkpoint restore passed. Both original pilot checkpoints advanced through the finite-update
   check. Verified Kaggle artifacts are described in `results/kaggle/p6_s3_m7_resume_check/v1/verification.json`.
 - Both teacher-on and teacher-off arms finished the matched short schedule. Teacher-off had lower worst-group
@@ -46,12 +53,12 @@ Updated: 2026-12-16 21:48 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Check fit-grid convergence and match detector component sizes before testing source
-  light on an independent counterimage. Keep line-of-sight controls separate.
-- For Roman, locate the annotated arc, verify the calibrated footprint and obtain
-  specific download approval before measuring blank-sky statistics.
-- For any encoder update resolve training-bank familiarity, retain a frozen control
-  and screen recovery, probability quality and class recall before scaling.
+- Keep the D-201 comparison fixed. Test source and lens refitting against a matched
+  detector control on fresh clumpy sources, starting with position accuracy.
+- Check recovery and false flags by mass, morphology and instrument. Keep galaxy IDs
+  disjoint for any COSMOS checks and separate additional line-of-sight halos.
+- Preserve v3 for the locked analysis. Complete independent phase review before P7.
+  Roman needs verified sky coordinates and download approval before pixel analysis.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -67,6 +74,8 @@ Updated: 2026-12-16 21:48 IST | Account: A | Phase: P6 Stage 3 development | Las
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-196, D-199 and D-201 received independent numerical review. See
+  `docs/audits/P6_bending_review.md`. All new comparisons remain exploratory.
 - D-182, D-184 and D-185 received independent numerical checks. D-187 reuses
   D-185 and has no clear geometry advantage. The paired interval is in the public replay.
 - D-179 to D-181 independently reviewed. The nonlinear score rules missed clean retention.
@@ -90,6 +99,9 @@ Updated: 2026-12-16 21:48 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_scan_evidence.py
+.venv/bin/python scripts/s3_matched_report.py
+.venv/bin/python -m pytest -q tests/test_s3_residual_cuts.py tests/test_s3_evidence.py
 .venv/bin/python scripts/s3_review_replay.py
 .venv/bin/python -m pytest -q tests/test_s3_hst*.py tests/test_s3_source_light.py tests/test_roman_background.py tests/test_s3_review_replay.py
 uvx --with six kaggle kernels status srijeetbanerjee/lenser-p6-s3-spatial

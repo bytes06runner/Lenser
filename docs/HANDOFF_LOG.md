@@ -309,3 +309,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   but missed recall. The matched control leaves the value of ray tracing unresolved.
 - Use the public replay and research note for results, limitations and the next checks.
 - Roman metadata only. No active GPU job from this development work. Keep v3 sealed.
+
+## 2026-12-17 21:34 IST | Account A | Phase P6 | a44da75
+- D-188 through D-203 recorded classification, location and matched calibration
+  experiments. Numerical review reproduced the new group comparisons.
+- The matched cutoff helps on smooth sources at the larger mass. Clumpy sources
+  and the lower mass still need a better location estimator. No model advanced.
+- The research note links the figures and public replays. No new GPU job.

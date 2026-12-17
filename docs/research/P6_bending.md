@@ -141,3 +141,70 @@ with a fresh output path and a clean checkout. Reruns do not replace parents.
 .venv/bin/python scripts/s3_scan_figure.py placement_repeat.png
 .venv/bin/python scripts/verify_bib.py docs/research/P6_source_light.bib --online
 ```
+
+## Which misses can a cutoff repair?
+
+[Earlier calibration and position ceilings](../generated/P6_residual.md)
+
+D-199 treats the winning location as fixed. If it lies far from the injected
+position, changing a flag cannot repair that error. For the rest, a stricter
+or looser cut might matter. Use the ratio of the unscaled and scaled maxima
+to recover the floored residual scatter. This works because each image uses
+a single positive divisor across positions. Choose the cutoff separately
+for each image, including each injection. The underlying source class
+is unavailable to the rule.
+
+On new smooth sources many correct positions cleared the new cutoff.
+The same rule frequently flagged images with a different primary slope
+even without an injected halo. The screen failed. On clumpy sources
+the best position was usually wrong before applying any cutoff. A change
+in score calibration alone cannot repair that part of the failure.
+
+## Recalibrating on harder negatives
+
+[Matched calibration and twin counts](../generated/P6_matched.md) · [Independent review](../audits/P6_bending_review.md)
+
+D-201 treats D-199 as spent. It takes only the earlier negative scores
+for calibration. Within each residual band, choose the strictest empirical
+cutoff required by any populated source and slope condition. Empty and
+sparsely populated bands limit this procedure. At prediction time each image
+chooses its band from the fit alone. Compare with a common cutoff calibrated
+to the same total count of false alarms. Both are fixed before rendering
+the next groups. The earlier split has a different calibration library and
+allowance. Its comparison measures the combined change.
+
+![Correct locations for each mass alongside false flags](../generated/figures/P6_matched.png)
+
+The new split passed the development screen. Relative to the common cutoff
+it located more of the larger halos on smooth sources. Relative to the
+earlier split it traded some correct locations for fewer false flags.
+A post hoc check asks how many successes also have a quiet negative twin.
+The table shows why the reduction in false alarms should not be read as
+a similar gain in clean recoveries. The lower mass and clumpy sources
+remain unresolved. Calibration and evaluation use the same simulated
+family of lens shapes. The sample is small and the selection of this
+procedure reflects earlier development work.
+
+### Reproduction of the cutoff experiments
+
+Use a fresh output path for each simulation. The reporting commands read
+the archived records. Changing a repeat output cannot change the report.
+
+```sh
+.venv/bin/python scripts/s3_residual_cuts.py results/p6/s3_residual_cuts_repeat.json
+.venv/bin/python scripts/s3_matched_cuts.py results/p6/s3_matched_cuts_repeat.json
+.venv/bin/python scripts/s3_residual_report.py
+.venv/bin/python scripts/s3_matched_report.py
+.venv/bin/python scripts/s3_matched_figure.py matched_repeat.png
+```
+
+### Next test
+
+Keep the D-201 rules fixed as references. On a fresh development split,
+compare the current position estimator with a joint fit of source light
+and lens deflection. Include an equally flexible detector-light control.
+The primary question is whether the winning location becomes more accurate
+on clumpy sources before any cut. Then test correct flags with matched
+negative budgets and preserve the smooth-source results. Separate realistic
+galaxy morphology, optical blur and additional mass along the line of sight.
+No survey interpretation follows from these simulations alone.
