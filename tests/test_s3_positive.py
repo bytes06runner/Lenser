@@ -92,3 +92,31 @@ def test_joint_and_calibration_failures_are_counted():
     assert not ok and counts['cosmos injected'] == 1 and strict['cosmos']['located'] == 0
     run['rows'] = [group(record(), record(score=0.))]
     assert reliability(run,cfg)[1]['cosmos']['near'] == 0
+
+
+def test_strength_control_and_failures():
+    from scripts import s3_strength as S
+    meta = S.plan()
+    assert meta['small']['scan']['mass'] < meta['long']['scan']['mass']
+    assert meta['small']['max_strength'] < meta['long']['max_strength']
+    def record(z,failed):
+        t = dict(status=0,cost=2.,upper=False)
+        return dict(refit=dict(score=z,position=[.1,.1]),trials=[t],
+                    null=t, retry=t, initial=t, start_failed=failed)
+    pair = [record(.1,False),record(.9,True)]
+    e = S.events(pair,[0.,0.],.3,.3)
+    assert e['located'] and not e['complete_hit'] and not e['quiet']
+    pair[1]['start_failed'] = False
+    assert S.events(pair,[0.,0.],.3,.3)['quiet']
+    pair[0]['retry']['status'] = 1
+    assert not S.events(pair,[0.,0.],.3,.3)['quiet']
+
+
+def test_public_search_audits_replay():
+    from scripts import s3_positive_report, s3_positive_audit, s3_positive_relative, s3_positive_positions
+    for module in (s3_positive_report, s3_positive_audit, s3_positive_relative, s3_positive_positions):
+        name = module.__name__.split('.')[-1].replace('s3_', 'P6_').removesuffix('_report')
+        assert module.report() == (P.ROOT/'docs/generated'/f'{name}.md').read_text()
+    np.testing.assert_allclose(s3_positive_audit.holm([.03,.03,.001]),[.06,.06,.003])
+    with pytest.raises(ValueError):
+        s3_positive_relative.peak([2.,2.])

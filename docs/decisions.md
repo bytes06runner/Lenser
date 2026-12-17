@@ -2500,3 +2500,22 @@ collection. The geometric full grid is deterministic. These checks are
 post hoc and do not correct for choosing this experiment after earlier
 searches. They cannot establish a detection. The fixed relative rule from
 D-217 also misses the alarm guard and will not advance.
+
+### D-219 | Refit the same images with longer limits and a smaller template
+
+Run a sensitivity check using the already spent D-214 images and
+identical software pins. Require exact image hashes. Increase iteration
+limits on the nuisance fits and continuations. Use the earlier template
+with these limits as a control. In the targeted arm recompute the full
+truncated halo deflection at the lower parent mass, leaving the assumed
+concentration and truncation fixed. Allow moderate variation in strength
+but disallow the much larger multiplier used by the broad search. Verify
+that the arms have identical initial fits. This contrast changes both
+profile and strength range. It cannot isolate which matters.
+
+Use the same positions, neighbour penalty, shortlist size, calibration
+budget and tolerance. Count failures at any stage, on calibration as
+well as evaluation. Report the raw and completed hits and quiet recoveries
+at each method's cutoff. No dropping failed images. No fresh evidence or
+advancement from this rerun, irrespective of its outcome. See the locked
+settings in `configs/p6_s3_strength_v1.yaml`.

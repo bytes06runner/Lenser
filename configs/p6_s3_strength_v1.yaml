@@ -1,0 +1,5 @@
+max_nfev: 140
+initial_steps: 2400
+refine_steps: 1200
+target_mass: 1000000000.0
+target_limit: 1.5

@@ -536,3 +536,18 @@ near the hidden halo. It runs on the image alone. The version without an
 added halo is scored separately. We also check a smooth copy of each galaxy
 to see how the details of the light affect the answer. The Kaggle CPU
 wrapper verifies the galaxy files and runs the same script.
+
+### Why check the strength limit?
+
+A model that keeps asking for the largest bend it is allowed to use may
+be trying to explain something else in the picture. The earlier search
+did this even without a halo. The [audit](../generated/P6_positive_audit.md)
+shows the images involved. Scaling the peak by the variation across the
+image also produced [false matches](../generated/P6_positive_relative.md).
+
+The follow-up in `scripts/s3_strength.py` gives both searches longer to
+settle. One keeps the original halo shape. The other recalculates how
+a smaller halo bends light and narrows how strongly it can bend it.
+Both use the same images. This helps diagnose the method without
+spending another sample of galaxies. The [position check](../generated/P6_positive_positions.md)
+shows whether the correct area reaches the final fit at all.
