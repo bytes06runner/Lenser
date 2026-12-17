@@ -460,3 +460,11 @@ same size and shape. `scripts/s3_joint_cosmos.py` lenses both pictures and
 adds the same simulated halo. Only the background galaxy comes from the
 telescope. The lens, halo, exposure and noise are simulated. A success on
 the earlier artificial knots might disappear here.
+
+### What if the simulated galaxies match our assumptions too well?
+
+D-206 varies the size and shape of the galaxy, the number of bright knots
+and their share of the light. `scripts/s3_joint_stress.py` also checks the
+same pixels with a finer calculation inside each pixel. The fine calculation
+has no calibrated cutoff. It can tell us where the strongest response is
+but cannot make an accepted detection.

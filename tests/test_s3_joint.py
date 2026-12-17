@@ -90,3 +90,18 @@ def test_cosmos_matching_and_duplicate_rejection():
         T.check(x,cfg)
     with pytest.raises(ValueError,match='selection'):
         T.check([[row[0]]*2 for row in x],cfg)
+
+
+def test_sampling_control_keeps_flags_separate():
+    from scripts import s3_joint_stress as S
+    cfg = dict(groups=4,slopes=[1.85,2.15],bootstrap=100,seed=33,localization=.3)
+    def result(x):
+        return dict(start_status=[2],source_fit=dict(status=[]),band='low',
+                    **{k:dict(score=0.,position=[x if k=='source' else 1.,0.]) for k in J.ARMS})
+    truth = [[dict(position=[0.,0.],gamma=cfg['slopes'][i%2]) for i in range(4)]]*2
+    scores = [[dict(negative=result(1),lower=result(v),fine=result(0)) for i in range(4)] for v in (0,1)]
+    cuts = {k:dict(low=1.) for k in J.ARMS}
+    res = S.evaluate(scores,truth,cfg,cuts)
+    assert res['change_in_gain']['ci']==[-1.,-1.]
+    assert res['views']['varied']['fine_near']==4
+    assert res['views']['varied']['arms']['source']['located']==0

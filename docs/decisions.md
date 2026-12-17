@@ -2333,3 +2333,20 @@ Save the stamp hash and source ID without redistributing the underlying data.
 Require no new fit or selection on these images. This diagnostic uses real
 source morphology in simulated observations, with no observed halo labels.
 See `configs/p6_s3_joint_cosmos_v1.yaml`.
+
+### D-206 | Stress lower-mass locations under source and sampling changes
+
+D-205 failed on observed galaxy morphologies and struggled on the smooth
+twins too. The initial clumpy source family closely matches the fitted one.
+On fresh groups, pair it with D-190 variations of source size, ellipticity,
+knot count and flux share. Keep both main-lens slopes, the same position,
+noise streams and halo parameters. Raise the simulation sampling for all
+views. Retain the D-204 thresholds only at the original fitting resolution.
+Compare positions before any flag at a finer fitting resolution on the
+identical pixels. The fine search is uncalibrated. A correct position
+there is only a diagnostic. Report all capped fits. See
+`configs/p6_s3_joint_stress_v1.yaml`.
+
+Primary descriptive contrast is the change between recipes in the raw
+position gain of the joint rule over the D-201 reference. Compare host
+and full gradients separately. No method selection on these groups.
