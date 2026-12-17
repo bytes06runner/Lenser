@@ -20,10 +20,14 @@ STRESS = ROOT/'results/p6/s3_joint_stress_v1.json'
 ARMS = ('baseline','source','detector')
 
 
+def arms(cfg):
+    return ARMS+('updated',) if cfg.get('update_gradient',False) else ARMS
+
+
 def lock(negative,cfg):
     cuts = {}
     k = cfg['calibration_flags']
-    for arm in ARMS:
+    for arm in arms(cfg):
         z = np.array([g[arm]['score'] for v in negative for g in v])
         if not np.isfinite(z).all() or not 0<k<len(z):
             raise ValueError('bad calibration')
@@ -47,7 +51,7 @@ def evaluate(scores,truth,cfg,cuts,grid):
         target = np.array([g['position'] for g in records])
         idx = np.linalg.norm(grid[None,:,:]-target[:,None,:],axis=2).argmin(1)
         table,events = {},{}
-        for arm in ARMS:
+        for arm in arms(cfg):
             pos = np.array([[s[arm]['position'] for s in g] for g in groups])
             z = np.array([[s[arm]['score'] for s in g] for g in groups])
             if not np.isfinite(z).all() or not np.isfinite(pos).all():
@@ -63,19 +67,22 @@ def evaluate(scores,truth,cfg,cuts,grid):
                 rms=np.median([g[0][arm]['rms'] for g in groups]),
                 retained=np.median([g[0][arm]['retained'][i] for g,i in zip(groups,idx,strict=True)]))
         contrasts = {}
-        for ref in ('baseline','detector'):
-            delta = {k:v.astype(float)-events[ref][k] for k,v in events['source'].items()}
+        candidate = 'updated' if cfg.get('update_gradient',False) else 'source'
+        for ref in arms(cfg):
+            if ref == candidate:
+                continue
+            delta = {k:v.astype(float)-events[ref][k] for k,v in events[candidate].items()}
             contrasts[ref] = {k:[interval(x) for x in delta[k].T] for k in ('near','found')}
             contrasts[ref]['false'] = interval(delta['false'])
         views[key] = dict(arms=table,contrasts=contrasts,
                           capped=[sum(g[j]['capped'] for g in groups) for j in range(3)],
                           boundary=[sum(g[j]['boundary'] for g in groups) for j in range(3)])
     checks = dict(lower=all(v['found'][0]['ci'][0]>0 for v in views['cosmos']['contrasts'].values()),
-                  false=all(v['arms']['source']['false']/n<=cfg['max_false_rate'] for v in views.values()))
+                  false=all(v['arms'][candidate]['false']/n<=cfg['max_false_rate'] for v in views.values()))
     return dict(views=views,checks=checks,passed=all(checks.values()))
 
 
-def run(cfg,old):
+def run(cfg,old,exclude=None):
     from scripts import s3_placement as A
     from lenser.joint_light import JointLight
     from lenser.source_grid import GridScan
@@ -96,6 +103,9 @@ def run(cfg,old):
         prior += read_results(path)['results']['truth']
     earlier = old['results']
     used = {r['galaxy'] for r in earlier['truth'][0]}
+    if exclude is not None:
+        prior.extend(exclude['truth'])
+        used.update(r['galaxy'] for r in exclude['truth'][0])
     negatives = []
     for sim,rows,groups in zip(sims,earlier['truth'],earlier['scores'],strict=True):
         cal = []

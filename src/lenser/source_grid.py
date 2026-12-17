@@ -30,7 +30,24 @@ def hats(x,y,n,step):
                              shape=(len(x),n*n))
 
 
-def profile(residual,templates,jac,design=None):
+def negative_gradient(x,y,n,step,coeff):
+    """Negative spatial gradient of piecewise bilinear light, zero-padded nodes."""
+    if n<3 or step<=0 or np.shape(coeff)!=(n*n,):
+        raise ValueError('invalid correction')
+    u,v = x/step+n//2,y/step+n//2
+    i,j = np.floor(u).astype(int),np.floor(v).astype(int)
+    def fetch(a,b):
+        ok = (a>=0)&(a<n)&(b>=0)&(b<n)
+        result = np.zeros_like(u)
+        result[ok] = coeff[(b*n+a)[ok]]
+        return result
+    a,b,c,d = fetch(i,j),fetch(i+1,j),fetch(i,j+1),fetch(i+1,j+1)
+    gx = ((a-b)*(1-(v-j))+(c-d)*(v-j))/step
+    gy = ((a-c)*(1-(u-i))+(b-d)*(u-i))/step
+    return gx,gy
+
+
+def profile(residual,templates,jac,design=None,*,coefficients=False):
     """Return the score, residual RMS and template attenuation for a unit ridge.
 
     First partial out the original unpenalised Jacobian. Solve the Schur
@@ -56,7 +73,12 @@ def profile(residual,templates,jac,design=None):
     z = (t.T@r)/np.sqrt(energy)/max(1.,rms)
     if not np.isfinite(z).all():
         raise ValueError('invalid score')
-    return z, rms, np.sqrt(energy/original)
+    result = (z,rms,np.sqrt(energy/original))
+    if coefficients:
+        if design is None:
+            raise ValueError('coefficients require a light grid')
+        return (*result,solution[:,0])
+    return result
 
 
 class GridScan:
@@ -84,7 +106,16 @@ class GridScan:
             if name!='baseline':
                 grid = hats(x,y,cfg['grid_nodes'],step)
                 design = sparse.diags(obs.max()*cfg['prior_fraction']/sigma)@(self.blur@grid)
-            z,rms,retained = profile(residual,templates,jac/sigma[:,None],design)
+            if name=='source' and cfg.get('update_gradient',False):
+                z,rms,retained,coeff = profile(residual,templates,jac/sigma[:,None],design,coefficients=True)
+                corr = obs.max()*cfg['prior_fraction']*coeff
+                g,h = negative_gradient(x,y,cfg['grid_nodes'],step,corr)
+                delta = f.project(g[:,None]*dx+h[:,None]*dy)/sigma[:,None]
+                new,scale,fraction = profile(residual,templates+delta,jac/sigma[:,None],design)
+                results['updated'] = dict(score=new.max(),position=self.joint.scan.grid[new.argmax()].tolist(),
+                                          rms=scale,retained=fraction.tolist())
+            else:
+                z,rms,retained = profile(residual,templates,jac/sigma[:,None],design)
             results[name] = dict(score=z.max(),position=self.joint.scan.grid[z.argmax()].tolist(),
                                  rms=rms,retained=retained.tolist())
         return results

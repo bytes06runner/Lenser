@@ -2411,3 +2411,16 @@ Report correct locations before flags, actual recovery and the remaining
 template curvature side by side. A detector grid can explain a large
 amount of light while absorbing most of the template. Check calibration
 and fresh galaxy separation from public records in `scripts/s3_grid_report.py`.
+
+### D-212 | Let the halo bend the fitted brightness correction
+
+D-210 held the halo template at the analytic fit. Now add the negative
+gradient of the fitted bilinear correction, projected through the same
+optics and detector sampling. Keep the unpenalised nuisance derivatives
+and penalty unchanged to isolate the template change. This is a local
+approximation. It does not update the main lens after fitting the grid.
+Test the sign and the zero-padded edges by finite differences. Keep the
+earlier empirical budgets and verify the comparator thresholds. Exclude
+the D-205 and D-210 galaxy IDs. On fresh groups require positive paired
+lower bounds for lower-mass COSMOS flagged locations over all previous
+arms and the same false alarm guard. Keep the larger mass descriptive.

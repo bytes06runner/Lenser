@@ -44,3 +44,21 @@ def test_optical_operator_matches_fit():
     f = AngularFit(.08,.151,32.,8,30)
     x = np.random.default_rng(72).normal(size=(len(f.x),3))
     np.testing.assert_allclose(optics(f)@x,f.project(x),atol=1.e-12)
+
+
+def test_knot_gradient_sign_and_padding():
+    from lenser.source_grid import negative_gradient
+    rng = np.random.default_rng(120)
+    c = rng.normal(size=25)
+    x,y = rng.uniform(-.3,.3,(2,500))
+    u,v = rng.normal(size=(2,len(x)))
+    a,b = negative_gradient(x,y,5,.065,c)
+    def shifted(t):
+        return hats(x-t*u,y-t*v,5,.065)@c
+    eps = 1.e-8
+    np.testing.assert_allclose(a*u+b*v,(shifted(eps)-shifted(-eps))/(2*eps),atol=1.e-6)
+
+
+def test_grid_replay():
+    from scripts import s3_grid_report as report
+    assert report.report()==(report.ROOT/'docs/generated/P6_grid.md').read_text()

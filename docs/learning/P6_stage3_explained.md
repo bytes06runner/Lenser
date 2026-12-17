@@ -502,3 +502,10 @@ The grid replay distinguishes a location from a detection. It also shows
 how much sensitivity to the original pattern remains in the calculation
 after the grid can explain parts of that pattern. That ratio is a property
 of the fit and template. It cannot tell us whether a halo is present.
+
+### Does the extra light help predict the bending?
+
+In D-212 the grid also changes what the search expects a halo to do.
+`scripts/s3_grid_update.py` uses the brightness change across each grid
+cell to make that prediction. The earlier search only used the extra
+light to explain errors. Both searches estimate the same galaxy model.
