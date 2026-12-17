@@ -70,3 +70,25 @@ def test_alarm_lock_and_insufficient_groups():
         P.lock(cal[:-1], cfg)
     with pytest.raises(ValueError, match='ambiguous'):
         P.lock([cal[0]]*5, cfg)
+
+
+def test_joint_and_calibration_failures_are_counted():
+    from scripts.s3_positive_report import reliability
+    def record(status=0, failed=False, score=1.):
+        t = dict(status=status)
+        return dict(initial=t, null=t, retry=t, trials=[t], start_failed=failed,
+                    refit=dict(position=[0., 0.], score=score))
+    def group(neg, pos):
+        return {view:dict(scores=[neg,pos], scene=dict(position=[0.,0.])) for view in P.VIEWS}
+    cfg = dict(max_failed_fraction=.1, groups=1, cal_groups=1, localization=.3)
+    run = dict(cal=[group(record(),record())], rows=[group(record(score=0.),record())],
+               cuts=dict(refit=.5))
+    assert reliability(run,cfg)[2]
+    run['cal'][0]['cosmos']['scores'][0] = record(status=1)
+    assert not reliability(run,cfg)[2]
+    run['cal'][0]['cosmos']['scores'][0] = record()
+    run['rows'] = [group(record(score=0.),record(failed=True))]
+    counts, strict, ok = reliability(run,cfg)
+    assert not ok and counts['cosmos injected'] == 1 and strict['cosmos']['located'] == 0
+    run['rows'] = [group(record(), record(score=0.))]
+    assert reliability(run,cfg)[1]['cosmos']['near'] == 0

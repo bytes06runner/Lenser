@@ -2453,3 +2453,15 @@ conditional on calibration. Inspect sensitivity to calibration omissions.
 All rules are exploratory and fixed in `configs/p6_s3_positive_v1.yaml`
 and `scripts/s3_positive.py`. Exclude the smoke-test galaxies. Run the
 sparse, CPU-based solver on a private Kaggle worker with verified inputs.
+
+### D-215 | Audit all fitting stages before accepting a recovery result
+
+Independent review found that the D-214 incomplete-fit check covers the
+positive model on the evaluation set only. Preserve that original result.
+Before reading the output, add a stricter guard covering calibration and
+the joint initialiser as well as every continuation. A failure of either
+guard blocks advancement. Report an extra sensitivity table treating
+any incomplete fit as an abstention at the original threshold. Keep all
+images in the denominators. Exclude zero gain from eligible locations.
+Retain the shortlist diagnostic and report leave-one-out calibration
+ranges. Successful solver status does not establish tolerance stability.
