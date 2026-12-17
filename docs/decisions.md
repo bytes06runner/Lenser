@@ -2475,3 +2475,16 @@ search as a sequence of mutually exclusive outcomes. Give the same
 galaxy one vote in uncertainty intervals for the difference in shortlist
 coverage. Wider lists measure availability only. They have no calibrated
 cutoff. Do not promote or tune a detector from these counts.
+
+### D-217 | Test one image-relative peak score on spent position maps
+
+The spread of the preliminary response across positions varies sharply
+between images, and the largest refit gains on calibration negatives
+often reach the template strength bound. For an exploratory diagnostic,
+standardise each preliminary maximum by subtracting the mean and dividing
+by the population standard deviation across that image's trial positions.
+Count flags with a whole-image empirical threshold at the same calibration
+budget. No spatial independence or Gaussian tail assumption. Retain all
+images, including failures, and show how often the no-halo twin also
+flags. This reuses D-214 and cannot promote a method. The fixed relative
+rule needs fresh data and more iterations before any claim.
