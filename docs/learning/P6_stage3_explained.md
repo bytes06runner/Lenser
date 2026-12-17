@@ -468,3 +468,10 @@ and their share of the light. `scripts/s3_joint_stress.py` also checks the
 same pixels with a finer calculation inside each pixel. The fine calculation
 has no calibrated cutoff. It can tell us where the strongest response is
 but cannot make an accepted detection.
+
+### How much does the cutoff depend on a particular galaxy?
+
+`scripts/s3_joint_report.py` repeats the calibration without one whole lens
+at a time. All views of the omitted lens leave together. Moving even one
+extreme score can move the decision for many images when the allowance for
+false alarms is small. The resulting range is a check on those examples.

@@ -2350,3 +2350,14 @@ there is only a diagnostic. Report all capped fits. See
 Primary descriptive contrast is the change between recipes in the raw
 position gain of the joint rule over the D-201 reference. Compare host
 and full gradients separately. No method selection on these groups.
+
+### D-207 | Replay joint fits and stress the cutoffs
+
+The source variation test did not establish reliable smaller-halo recovery.
+Replay the counts and paired intervals using public scores. Report the host
+gradient control separately. Include fit limits and active bounds by view
+and mass. After the main test, check the stability of full-gradient recovery
+by deleting each calibration lens in turn across all views. Keep each
+original residual band's allowed count fixed. These ranges describe local
+sensitivity to individual calibration groups. They do not include variability
+from a new calibration population. Keep the previous decision unchanged.

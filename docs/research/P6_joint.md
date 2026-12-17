@@ -89,3 +89,37 @@ the same count of calibration flags in each band on the same earlier
 halo-free images. The score for the whole scan determines a flag. Repeated
 views share a lens, and the paired bootstrap samples lenses within slope
 assignment. Intervals omit the calibration uncertainty and method selection.
+
+## Transfer and validation
+
+D-205 reuses the earlier instrument model and locked thresholds. Each
+galaxy in the local development pool is used at most once in the selected
+sample. A smooth version of the same object supplies a matched control.
+The sample comes from the [GalSim COSMOS data](https://doi.org/10.5281/zenodo.3242143)
+under CC BY 4.0. See the [data card](../data_cards.md) for selection and
+attribution. These are processed stamps from an earlier development pool.
+The null fit assumes analytic light profiles even for truncated and
+interpolated galaxy images. Poor performance on the smooth twins means
+the gap cannot be attributed to clumps alone.
+
+D-206 changes the galaxy size, ellipticity, number of knots and their flux
+share together. Each group gets a single main-lens slope assignment shared
+across both source recipes. The lower-mass injection has the same location,
+concentration and truncation in both views. The finer fit is a position
+diagnostic only. A new threshold calibration would be needed to turn that
+search into a detector.
+
+## Reproduction
+
+Use the revision recorded in each result, a clean checkout and a fresh
+output path. The transfer run verifies the local GalSim COSMOS manifest
+before reading any stamp. The public replay needs only the saved scores
+and truth. It cannot regenerate images or validate telescope calibration.
+
+```sh
+.venv/bin/python scripts/verify_bib.py docs/research/P6_joint.bib --online
+.venv/bin/python scripts/s3_joint.py results/p6/s3_joint_repeat.json
+.venv/bin/python scripts/s3_joint_cosmos.py results/p6/s3_joint_cosmos_repeat.json
+.venv/bin/python scripts/s3_joint_stress.py results/p6/s3_joint_stress_repeat.json
+.venv/bin/python scripts/s3_joint_report.py
+```
