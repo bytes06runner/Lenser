@@ -123,3 +123,27 @@ and truth. It cannot regenerate images or validate telescope calibration.
 .venv/bin/python scripts/s3_joint_stress.py results/p6/s3_joint_stress_repeat.json
 .venv/bin/python scripts/s3_joint_report.py
 ```
+
+## What the tests established
+
+[Joint search results](../generated/P6_joint.md) · [Independent review](../audits/P6_joint_review.md)
+
+![Matched positions, flags and false alarms](../generated/figures/P6_joint.png)
+
+Joint reconstruction recovered larger halos in the analytic clumpy sources.
+Most of that advantage was also present when the template used only the
+host gradient on the same reconstructed image. The smaller halos failed
+the recovery criterion. Increasing integration resolution alone did not
+produce a clear location gain. Neither mass transferred to Hubble source
+stamps. The simplified twins also failed to show recovery with a quiet
+negative companion.
+
+The [simulation-only comparison](../generated/P6_joint_signal.md) measures
+how much a halo changes the light along the template nearest its true
+position. Compare that to the error in the fitted halo-free model along
+the same direction. On Hubble shapes, even their smooth twins, the error
+often exceeds the smaller halo signal. Model error can reinforce or cancel
+a perturbation and includes noise from fitting the negative. This motivates
+testing a more flexible description of the galaxy. The comparison cannot
+establish a fundamental mass limit. Reproduce with
+`.venv/bin/python scripts/s3_joint_signal.py results/p6/s3_joint_signal_repeat.json`.
