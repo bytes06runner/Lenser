@@ -2424,3 +2424,12 @@ earlier empirical budgets and verify the comparator thresholds. Exclude
 the D-205 and D-210 galaxy IDs. On fresh groups require positive paired
 lower bounds for lower-mass COSMOS flagged locations over all previous
 arms and the same false alarm guard. Keep the larger mass descriptive.
+
+### D-213 | Show where the search points and which positions survive calibration
+
+Replay D-210 and D-212 separately. Check parent hashes, galaxy separation,
+earlier cutoffs and paired results. Use the same galaxy denominator before
+and after requiring a flag. Plot marginal Wilson intervals for context,
+using the paired contrasts in the reports for method comparisons.
+The updated response did not establish better lower-mass recovery.
+Keep the original grid as a development reference. No model advances.

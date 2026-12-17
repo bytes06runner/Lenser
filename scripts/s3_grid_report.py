@@ -1,4 +1,4 @@
-"""Recover paired D-210 counts, cutoffs and conditional intervals from public data."""
+"""Recover paired D-210 and D-212 counts, cutoffs and conditional intervals from public data."""
 from pathlib import Path
 import sys
 import numpy as np
@@ -8,17 +8,23 @@ sys.path.insert(0,str(ROOT))
 from scripts import s3_grid as G
 from scripts.s3_evidence import load
 
-NAMES = {'source':'Source grid','detector':'Detector grid','baseline':'Joint fit'}
+NAMES = {'updated':'Updated gradient','source':'Source grid','detector':'Detector grid','baseline':'Joint fit'}
 
 
-def replay():
-    run, meta, _ = load('grid')
+def replay(update=False):
+    run, meta, _ = load('grid_update' if update else 'grid')
     old, _, sha = load('joint_cosmos')
-    if meta['parents']!=[sha,G.file_sha256(G.STRESS),G.file_sha256(G.C.MANIFEST)]:
+    expected = [sha,G.file_sha256(G.STRESS),G.file_sha256(G.C.MANIFEST)]
+    if update:
+        prior, _, grid_hash = load('grid')
+        expected.append(grid_hash)
+        for k,v in prior['cuts'].items():
+            np.testing.assert_allclose(run['cuts'][k],v,atol=1.e-7,rtol=0.)
+    if meta['parents']!=expected:
         raise ValueError('incorrect parents')
     def ids(record):
         return {g['galaxy'] for view in record['truth'] for g in view}
-    if ids(run) & ids(old):
+    if ids(run) & ids(old) or (update and ids(run) & ids(prior)):
         raise ValueError('repeated galaxy')
     cfg = meta['plan']
     cuts = G.lock(run['negatives'],cfg)
@@ -30,8 +36,8 @@ def replay():
     return run,cfg
 
 
-def report():
-    run,cfg = replay()
+def report(update=False):
+    run,cfg = replay(update)
     e = run['evaluation']
     n = cfg['groups']
     negative = run['negatives']
@@ -44,7 +50,7 @@ def report():
              'Located requires a flag too. All injections enter the denominator.','',
              '## Calibration on the earlier galaxy pairs','',
              '| Arm | Cut | Twin flags | COSMOS flags |','|---|---:|---:|---:|']
-    for arm in G.ARMS:
+    for arm in G.arms(cfg):
         cut = run['cuts'][arm]
         flags = [sum(g[arm]['score']>cut for g in v) for v in negative]
         lines.append(f'| {NAMES[arm]} | {cut:.3f} | '+' | '.join(f'{x}/{len(v)}' for x,v in zip(flags,negative))+' |')
@@ -54,7 +60,7 @@ def report():
     diagnostics = []
     for k,label in zip(G.C.VIEWS,('Smooth twin','COSMOS')):
         row = e['views'][k]
-        for arm in G.ARMS:
+        for arm in G.arms(cfg):
             v = row['arms'][arm]
             cells = [v['false'],*v['near'],*v['located'],*v['quiet']]
             lines.append(f'| {label} | {NAMES[arm]} | '+' | '.join(f'{x}/{n}' for x in cells)+' |')
@@ -83,8 +89,25 @@ def report():
         r = e['views'][k]
         lines.append(f"- {label} limits {r['capped']}, bounds {r['boundary']}.")
     lines += ['','[Method and scope](../research/P6_grid.md)','']
+    if update:
+        lines[0] = '# Updating the predicted halo response with reconstructed light'
+        lines = [line.replace('Source grid minus comparator','Updated gradient minus comparator')
+                 .replace('both comparators','all comparators').replace('source-grid views','updated-gradient views')
+                 for line in lines]
+        lines += ['## Position change before applying any cutoff', '',
+                  'Updated gradient minus source grid in paired percentage points with 95% intervals.', '',
+                  '| Source | Lower | Upper |','|---|---:|---:|']
+        for k,label in zip(G.C.VIEWS,('Smooth twin','COSMOS')):
+            v = e['views'][k]['contrasts']['source']['near']
+            lines.append(f'| {label} | {fmt(v[0])} | {fmt(v[1])} |')
+        lines += ['', 'The two grid methods use the same brightness correction. Only the updated '
+                  'template includes its spatial derivative. Each retained fraction uses its own '
+                  'unpenalised template as the denominator.', '']
     return '\n'.join(lines)
 
 
 if __name__=='__main__':
-    print(report(),end='')
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--update', action='store_true')
+    print(report(parser.parse_args().update),end='')

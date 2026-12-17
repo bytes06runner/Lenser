@@ -509,3 +509,15 @@ In D-212 the grid also changes what the search expects a halo to do.
 `scripts/s3_grid_update.py` uses the brightness change across each grid
 cell to make that prediction. The earlier search only used the extra
 light to explain errors. Both searches estimate the same galaxy model.
+
+### When the best guess is too weak to count
+
+The search always chooses a position, even on an image with no added
+halo. A nearby guess only counts as a detection when the score also
+passes a cutoff set on earlier images. A third check asks if the same
+galaxy without an added halo also set off the alarm. Read these together
+in the [grid comparison](../research/P6_grid.md). The figure from
+`scripts/s3_grid_figure.py` separates the two galaxy samples. Compare
+methods within each sample. Fitting extra detail in the galaxy helps
+point towards some larger halos. It can also explain away part of the
+signal we want to find.
