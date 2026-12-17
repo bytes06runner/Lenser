@@ -2314,3 +2314,22 @@ observed false flags in each view and the incidence of capped fits with
 `configs/p6_s3_joint_v1.yaml`. All intervals condition on the fitted cutoffs.
 These are exploratory checks. Repeated method development precludes interpreting
 them as a confirmatory test.
+
+### D-205 | Transfer unchanged rules to observed galaxy shapes
+
+D-204 improved raw position accuracy for the smaller halos in clumpy sources.
+The lower bound for flagged recovery touched zero. The full development
+screen failed. The improvement for the larger mass motivates a transfer
+check. Keep every threshold and image-fit choice unchanged.
+
+Use GalSim COSMOS stamps from the existing development validation pool and
+their smooth twins. The pool has been used in earlier phases. The present
+scan has no trained encoder and its calibration used only analytic sources.
+No claim of project-wide unseen galaxies is justified. Check the local file
+manifest, use each identifier once and skip duplicate IDs before scoring.
+Pair position, lens, rotation and noise draws. Keep the primary radial profile
+isothermal, with the same elliptical angular perturbations. Test both masses.
+Save the stamp hash and source ID without redistributing the underlying data.
+Require no new fit or selection on these images. This diagnostic uses real
+source morphology in simulated observations, with no observed halo labels.
+See `configs/p6_s3_joint_cosmos_v1.yaml`.

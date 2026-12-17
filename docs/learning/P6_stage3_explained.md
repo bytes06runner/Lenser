@@ -451,3 +451,12 @@ knots are a check on adding extra fitting freedom. In `scripts/s3_joint.py`
 the strongest response wins. A right location without a flag still counts
 as a miss in the recovery test. An injected halo can be anywhere in the
 ring, even where there is almost no light.
+
+### Testing the same search on Hubble galaxy shapes
+
+D-205 uses galaxy pictures that Hubble took for COSMOS. One view keeps the
+prepared galaxy and the other replaces it with a smoother version of the
+same size and shape. `scripts/s3_joint_cosmos.py` lenses both pictures and
+adds the same simulated halo. Only the background galaxy comes from the
+telescope. The lens, halo, exposure and noise are simulated. A success on
+the earlier artificial knots might disappear here.

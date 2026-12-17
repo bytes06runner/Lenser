@@ -104,6 +104,8 @@ def draw_pair(A, sim, cosmo, cfg, i, gamma):
                                   'concentration','truncation_over_Rs','z_l','z_s')}
     info.update(position=base['positions'][1], parameters=params,
                 images=[base['images'][0]]+[p['digest'] for p in params])
+    if 'galaxy' in base:
+        info.update(galaxy=base['galaxy'], rotation=base['rotation'])
     return images, info
 
 

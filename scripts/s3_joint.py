@@ -91,6 +91,14 @@ def evaluate(scores, truth, calibration, cfg):
                 passed=all(checks.values()))
 
 
+def score_image(method, im, reference, cfg):
+    _, scale = R.features(reference)
+    out = method.measure(im)
+    out.update(reference=reference['joint'], band='low' if scale<=cfg['scale_split'] else 'high',
+               scale=scale, reference_capped=reference['capped'])
+    return out
+
+
 def run(cfg, spent, parent):
     from scripts import s3_placement as A
     from lenser.joint_light import JointLight
@@ -104,12 +112,6 @@ def run(cfg, spent, parent):
     for path in (A.C.I.SCAN,R.CONTROL):
         prior.extend(v for side in read_results(path)['results']['truth'] for v in side)
     prior += read_results(R.PLACEMENT)['results']['truth']+spent['results']['truth']+parent['results']['truth']
-    def score(im, reference):
-        base, scale = R.features(reference)
-        out = method.measure(im)
-        out.update(reference=reference['joint'], band='low' if scale<=cfg['scale_split'] else 'high',
-                   scale=scale, reference_capped=reference['capped'])
-        return out
     sims = [A.simulator.dl.DeepLenseLikeSimulator(s) for s in settings]
     cal = []
     for v,name in enumerate(R.VIEWS):
@@ -118,7 +120,7 @@ def run(cfg, spent, parent):
             ims,meta = A.draw(sims[v%2],cosmo,spent['provenance']['config']['plan'],i,info['gamma'])
             if meta['images'][0] != info['images'][0]:
                 raise ValueError('calibration image hash mismatch')
-            view.append(score(ims[0],spent['results']['scores'][v][i][0]))
+            view.append(score_image(method,ims[0],spent['results']['scores'][v][i][0],cfg))
         cal.append(view)
         print('replayed negatives',name,flush=True)
     calibration = lock(cal,parent['results']['locked']['cuts'],cfg)
@@ -129,7 +131,7 @@ def run(cfg, spent, parent):
         for i in range(cfg['groups']):
             gamma = cfg['slopes'][i%2] if v>=2 else None
             ims,info = R.draw_pair(A,sims[v%2],cosmo,cfg,i,gamma)
-            rows.append([score(im,scan.measure(im,extended=True)) for im in ims])
+            rows.append([score_image(method,im,scan.measure(im,extended=True),cfg) for im in ims])
             infos.append(info)
         scores.append(rows)
         truth.append(infos)

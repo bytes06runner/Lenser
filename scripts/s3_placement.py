@@ -58,8 +58,15 @@ def draw(sim, cosmo, cfg, i, gamma):
     mass = max(cfg['masses'])
     hp = H.halo(cosmo, mass, c, tau)
     images = [observe(base)] + [observe(render(dict(hp, center_x=x, center_y=y))) for x,y in locations]
+    source = t.src_kw
+    identity = {}
+    if 'source_galaxy' in t.params:
+        stamp = source[0]['image']
+        source = [dict(source[0], image=dict(shape=stamp.shape, dtype=str(stamp.dtype),
+                       sha256=hashlib.sha256(stamp.tobytes()).hexdigest()))]
+        identity = dict(galaxy=t.params['source_galaxy'], rotation=t.params['source_rotation'])
     return images, dict(id=list(seed.spawn_key), gamma=gamma, macro=simulator.digest(t.lens_kw[:2]),
-             modes=kw[2:], source=simulator.digest(t.src_kw), exp_time=t.exp_time,
+             modes=kw[2:], source=simulator.digest(source), **identity, exp_time=t.exp_time,
              images=[hashlib.sha256(im.tobytes()).hexdigest() for im in images],
              positions=np.array(locations).tolist(), profile='TNFW', parent_M200c_msun=mass,
              angular=hp, z_l=s.z_lens, z_s=s.z_source, concentration=c, truncation_over_Rs=tau)

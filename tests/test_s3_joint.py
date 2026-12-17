@@ -73,3 +73,20 @@ def test_grouping_and_unconditional_denominator():
             g[1]['source']['score'] = 0.
     r = J.evaluate(scores,truth,cal,cfg)
     assert not r['passed'] and r['checks']['position'] and not r['checks']['recovery']
+
+
+def test_cosmos_matching_and_duplicate_rejection():
+    from scripts import s3_joint_cosmos as T
+    from lenser.sim.sources import pool_bucket
+    ids = [i for i in range(100) if pool_bucket(i)==7][:2]
+    def group(gid, v):
+        return dict(id=[gid],galaxy=gid,position=[0.,1.], rotation=.2, concentration=12.,
+                    truncation_over_Rs=3.,exp_time=1000.,modes=[],macro='lens',source=v,images=[v])
+    cfg = dict(groups=2,bucket=7)
+    x = [[group(gid,v) for gid in ids] for v in ('twin','real')]
+    T.check(x,cfg)
+    x[0][1]['rotation'] = 0.
+    with pytest.raises(ValueError,match='rotation'):
+        T.check(x,cfg)
+    with pytest.raises(ValueError,match='selection'):
+        T.check([[row[0]]*2 for row in x],cfg)
