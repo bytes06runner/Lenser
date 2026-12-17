@@ -2488,3 +2488,15 @@ budget. No spatial independence or Gaussian tail assumption. Retain all
 images, including failures, and show how often the no-halo twin also
 flags. This reuses D-214 and cannot promote a method. The fixed relative
 rule needs fresh data and more iterations before any claim.
+
+### D-218 | Check saturation and account for inspecting several list lengths
+
+Independent replay confirmed the original counts and flagged saturation
+of the calibration tail. Show the strongest calibration negatives through
+the cutoff and every evaluation flag, including constraints and solver
+status. On the preliminary lists, add two-sided exact discordant-pair
+checks for each nontrivial length in both views. Use Holm across this
+collection. The geometric full grid is deterministic. These checks are
+post hoc and do not correct for choosing this experiment after earlier
+searches. They cannot establish a detection. The fixed relative rule from
+D-217 also misses the alarm guard and will not advance.
