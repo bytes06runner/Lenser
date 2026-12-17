@@ -2433,3 +2433,23 @@ and after requiring a flag. Plot marginal Wilson intervals for context,
 using the paired contrasts in the reports for method comparisons.
 The updated response did not establish better lower-mass recovery.
 Keep the original grid as a development reference. No model advances.
+
+### D-214 | Reconstruct nonnegative light when testing a low-mass candidate
+
+Keep the original source grid as a reference. Fit nonnegative total light
+with a fixed neighbour penalty. Rank the same trial positions by the local
+response after projecting out lens derivatives. Refit a shortlist with a
+bounded, nonnegative deflection strength. Use the same starting solution,
+bounds on shared parameters and continuation budget under both hypotheses.
+Retry the null from the winning alternative. Record bounds and incomplete
+fits without removing them. The score is an empirical ranking statistic.
+
+Calibrate each search on separate COSMOS negatives with a matched alarm
+count. Use random-area lower-mass injections on new COSMOS galaxies and
+their smooth twins. Require positive lower bounds for paired flagged
+location gains over both controls on COSMOS, plus the configured empirical
+false-alarm and incomplete-fit guards in each view. Bootstrap galaxy IDs
+conditional on calibration. Inspect sensitivity to calibration omissions.
+All rules are exploratory and fixed in `configs/p6_s3_positive_v1.yaml`
+and `scripts/s3_positive.py`. Exclude the smoke-test galaxies. Run the
+sparse, CPU-based solver on a private Kaggle worker with verified inputs.

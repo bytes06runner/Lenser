@@ -521,3 +521,18 @@ in the [grid comparison](../research/P6_grid.md). The figure from
 methods within each sample. Fitting extra detail in the galaxy helps
 point towards some larger halos. It can also explain away part of the
 signal we want to find.
+
+### Let the lens change when checking a small halo
+
+A galaxy can contain bright knots that resemble an extra bend in the light.
+The new fit gives the galaxy a grid of brightness values. They cannot go
+below zero. A penalty discourages strong jumps between neighbours.
+`positive_refit.py` traces rays again after every lens change. It first
+looks for promising sky positions. It then checks whether adding an extra
+bend helps even after giving the original model another chance to fit.
+
+`s3_positive.py` measures how often the search sounds an alarm and points
+near the hidden halo. It runs on the image alone. The version without an
+added halo is scored separately. We also check a smooth copy of each galaxy
+to see how the details of the light affect the answer. The Kaggle CPU
+wrapper verifies the galaxy files and runs the same script.

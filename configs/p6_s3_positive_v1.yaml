@@ -1,0 +1,13 @@
+seed: 2026121801
+groups: 32
+cal_groups: 40
+calibration_flags: 2
+nodes: 45
+spacing: 0.04
+smooth_width: 0.08
+shortlist: 3
+max_strength: 4.0
+initial_steps: 700
+refine_steps: 300
+tol: 0.000005
+smoke_indices: [301, 302]

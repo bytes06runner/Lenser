@@ -1,0 +1,72 @@
+import numpy as np
+import pytest
+
+pytest.importorskip('numba')
+pytest.importorskip('scipy')
+pytest.importorskip('sklearn')
+pytest.importorskip('lenstronomy')
+from types import SimpleNamespace
+from lenser.positive_refit import PositiveRefit, _sample, smoothness
+from lenser.source_grid import hats
+from lenser.joint_light import JointLight
+from lenser.inference_gate import AngularFit
+from scripts import s3_positive as P
+
+
+def fixture():
+    f = AngularFit(.08, .151, 32., 8, 30)
+    rng = np.random.default_rng(34)
+    scan = SimpleNamespace(fit=f, fields=rng.normal(size=(2, len(f.x), 4))*.003)
+    cfg = dict(P.plan()['plan'], nodes=15, spacing=.075)
+    model = PositiveRefit(JointLight(scan, cfg), cfg)
+    x = np.r_[.024, -.014, .54, .01, -.03, rng.uniform(-.01, .01, 6),
+              .12, .35, rng.uniform(.01, .8, model.n**2)]
+    return rng, model, x
+
+
+def test_sampler_and_adjoint():
+    rng, m, x = fixture()
+    a, b = rng.uniform(-.75, .75, (2, 350))
+    v = rng.normal(size=len(a))
+    matrix = hats(a, b, m.n, m.step)
+    for reverse in (True, False):
+        out = _sample(a, b, m.n, m.step, x[13:], v, reverse)
+        expected = matrix.T@v if reverse else matrix@x[13:]
+        np.testing.assert_allclose(out, expected, atol=1.e-12)
+
+
+def test_nonlinear_gradient_and_optics():
+    rng, m, x = fixture()
+    obs = rng.random(m.f.n**2)
+    w = rng.uniform(1., 2., len(obs))
+    field = m.fields[0]
+    value, gradient = m.loss(x, field, obs, w)
+    def direct(p):
+        u, v, _ = m.joint.rays(np.r_[np.zeros(4), p[:12]])
+        h = hats(u-p[12]*field[0], v-p[12]*field[1], m.n, m.step)
+        residual = (m.f.project(h@p[13:]).ravel()-obs)*w
+        return .5*(residual@residual)+smoothness(p[13:], m.n, m.cfg['smooth_width'])[0]
+    assert value == pytest.approx(direct(x), abs=1.e-9)
+    for d in [*np.eye(len(x))[:13], *rng.normal(size=(4, len(x)))]:
+        eps = 1.e-7
+        numerical = (direct(x+eps*d)-direct(x-eps*d))/(2*eps)
+        assert gradient@d == pytest.approx(numerical, abs=3.e-5, rel=2.e-6)
+
+
+def test_no_halo_restricts_amplitude_and_keeps_source_nonnegative():
+    rng, m, x = fixture()
+    obs = rng.normal(size=m.f.n**2)
+    for k in [None, 0]:
+        fitted, row = m.solve(x, k, obs, np.ones_like(obs), 8)
+        assert (fitted[13:] >= 0).all()
+        assert 0 <= row['strength'] <= (0 if k is None else m.cfg['max_strength'])
+
+
+def test_alarm_lock_and_insufficient_groups():
+    cfg = dict(cal_groups=5, calibration_flags=1)
+    cal = [{arm:dict(score=i) for arm in P.ARMS} for i in range(5)]
+    assert P.lock(cal, cfg) == dict.fromkeys(P.ARMS, 3.)
+    with pytest.raises(ValueError, match='incomplete'):
+        P.lock(cal[:-1], cfg)
+    with pytest.raises(ValueError, match='ambiguous'):
+        P.lock([cal[0]]*5, cfg)
