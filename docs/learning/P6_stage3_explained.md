@@ -480,3 +480,11 @@ The figure in `scripts/s3_joint_figure.py` places successful detections
 beside the false alarms on images without an added halo. The bottom rows
 use the same Hubble galaxies before and after simplifying their structure.
 The rows show related observations. Do not add their sample sizes together.
+
+### Is the change in light hidden by a bad model?
+
+`scripts/s3_joint_signal.py` regenerates paired images with the noise turned
+off. It measures the change along the direction the search expected at
+the known location. It also measures the fitting mistake along that same
+direction before adding the halo. If that mistake is larger, a flag might
+reflect a poor picture of the galaxy. Only a simulation lets us do this check.

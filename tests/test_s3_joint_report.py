@@ -18,3 +18,16 @@ def test_archive_overlap_and_locked_search():
     for v in trial['negatives']:
         assert len(v)==len(trial['negatives'][0])
     assert report.sensitivity(trial,cfg['localization']).shape==(len(trial['negatives'][0]),3)
+
+
+def test_shift_geometry():
+    from scripts.s3_joint_signal import diagnostic
+    import numpy as np
+    import pytest
+    x,y,z = np.eye(3)
+    r = diagnostic(3*x+4*y,2*y+z,5*x+3*z,x[:,None])
+    assert r['raw']==5 and r['projected']==4
+    assert r['alignment']==pytest.approx(2/np.sqrt(5))
+    assert r['mismatch']==pytest.approx(3/np.sqrt(5))
+    with pytest.raises(ValueError,match='degenerate'):
+        diagnostic(x,y,z,x[:,None])

@@ -2369,3 +2369,15 @@ mass and false alarm columns. Separate analytic sources from the paired
 COSMOS and smooth twin views. Show unconditional rates and marginal Wilson
 intervals. The full table includes the additional controls and paired
 uncertainty for differences. No external performance comparison is implied.
+
+### D-209 | Separate true image changes from model error
+
+On the spent joint and transfer groups, rerender noiseless pairs and
+require every noise-added image hash to match. Use the saved halo-free fit
+for its parameters and weights. Verify its residual scale. Compare the
+true change in light after removing the local fit derivatives with the
+projected template at the grid point nearest the true position. Also
+compare the absolute mismatch between the fitted halo-free image and the
+noiseless halo-free simulation along that direction. This uses truth,
+conditions on a fitted nuisance space, and ignores active bounds. It is a
+post hoc error analysis only. It cannot estimate a detection limit.
