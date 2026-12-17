@@ -497,3 +497,8 @@ directly on the image. `src/lenser/source_grid.py` penalises large changes.
 It lets the adjustments explain both image errors and parts of what a halo
 would do. A better-looking image alone can therefore be misleading.
 `scripts/s3_grid.py` tests locations and false alarms on separate galaxies.
+
+The grid replay distinguishes a location from a detection. It also shows
+how much sensitivity to the original pattern remains in the calculation
+after the grid can explain parts of that pattern. That ratio is a property
+of the fit and template. It cannot tell us whether a halo is present.

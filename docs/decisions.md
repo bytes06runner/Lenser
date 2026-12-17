@@ -2403,3 +2403,11 @@ each view. Show both masses, raw positions, the fit diagnostics and how
 much of the template remains after profiling. Resample galaxies. No
 inference about unseen populations or formal detection significance.
 See `configs/p6_s3_grid_v1.yaml`.
+
+### D-211 | Retain the failed recovery test and inspect source flexibility
+
+D-210 reduced image mismatch but missed the smaller simulated halos.
+Report correct locations before flags, actual recovery and the remaining
+template curvature side by side. A detector grid can explain a large
+amount of light while absorbing most of the template. Check calibration
+and fresh galaxy separation from public records in `scripts/s3_grid_report.py`.
