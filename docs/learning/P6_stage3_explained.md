@@ -427,3 +427,7 @@ of leftover mismatch, `scripts/s3_matched_cuts.py` asks which simulated
 condition requires the strictest cutoff. Then it uses that cutoff for all
 images in that range. A common cutoff gets the same total allowance on
 those same examples. New lenses measure what actually changes.
+
+In `scripts/s3_matched_report.py`, a quiet twin means the same simulated
+galaxy without the added halo did not raise an alarm. This is useful in
+a controlled test. A telescope cannot take that second picture.

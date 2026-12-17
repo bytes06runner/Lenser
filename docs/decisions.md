@@ -2269,3 +2269,13 @@ false flags on smooth sources with changed slopes. Keep small halo and
 clumpy-source failures visible regardless of that decision. Changes to
 calibration set and allowance are bundled. No attribution to either alone.
 Use this as exploratory development only.
+
+### D-202 | Check localisations against the matching halo-free image
+
+The D-201 screen passed on these development groups. The benefit was
+confined to the larger parent mass on smooth sources. Neither clumpy view
+showed useful recovery. Keep the search as a development reference only.
+Replay the split and pooled calibration budgets and decisions. Also count
+correct locations where the paired negative did not trigger. This extra
+diagnostic was added after seeing the result. It cannot be used for
+selection or as a survey detector. Record fit boundaries separately.
