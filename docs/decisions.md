@@ -2241,3 +2241,11 @@ no capped fits and the configured observed false flag ceiling in each view.
 Show separate slope counts, wrong locations and correct but unflagged maxima.
 No retuning on these groups. This development comparison cannot qualify a
 model for the sealed exam.
+
+### D-200 | Replay the residual-cut evidence
+
+The split recovered many smooth-source injections, but the changed-slope
+false flag rate failed the screen. Clumpy-source localisation remains poor.
+Keep the result as exploratory. Recompute the thresholds and all group
+statistics from public scores in `scripts/s3_residual_report.py`. Report the
+best possible recovery using any cut with the winning positions unchanged.

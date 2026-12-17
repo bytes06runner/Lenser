@@ -415,3 +415,7 @@ The code uses the amount of leftover mismatch after fitting to choose a
 cutoff. It never gets the source type or halo location at prediction time.
 A halo can itself raise that mismatch and change which cutoff applies.
 Compare the methods on the same images and check false alarms separately.
+
+The public replay in `scripts/s3_residual_report.py` shows the calibration
+flags alongside errors on different lenses. The same number of false alarms
+during calibration does not guarantee equal numbers on new images.
