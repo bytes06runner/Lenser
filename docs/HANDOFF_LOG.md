@@ -316,3 +316,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - The matched cutoff helps on smooth sources at the larger mass. Clumpy sources
   and the lower mass still need a better location estimator. No model advanced.
 - The research note links the figures and public replays. No new GPU job.
+
+## 2026-12-17 23:04 IST | Account A | Phase P6 | ba18e8a
+- D-204 through D-209 covered joint fitting, transfer and image mismatch.
+- D-210 through D-213 tested flexible light and the gradient update on separate
+  galaxies. Independent checks reproduced the comparisons. The lower-mass
+  goal remains open. Keep v3 sealed. No new GPU run.
+- Next compare nonlinear refits under both hypotheses with separate calibration.
