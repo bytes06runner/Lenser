@@ -488,3 +488,12 @@ off. It measures the change along the direction the search expected at
 the known location. It also measures the fitting mistake along that same
 direction before adding the halo. If that mistake is larger, a flag might
 reflect a poor picture of the galaxy. Only a simulation lets us do this check.
+
+### A grid of corrections for the background galaxy
+
+D-210 adds a flexible sheet of small brightness adjustments. The same
+patch of galaxy can affect several arcs. A control instead puts adjustments
+directly on the image. `src/lenser/source_grid.py` penalises large changes.
+It lets the adjustments explain both image errors and parts of what a halo
+would do. A better-looking image alone can therefore be misleading.
+`scripts/s3_grid.py` tests locations and false alarms on separate galaxies.

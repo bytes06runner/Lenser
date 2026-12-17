@@ -2381,3 +2381,25 @@ compare the absolute mismatch between the fitted halo-free image and the
 noiseless halo-free simulation along that direction. This uses truth,
 conditions on a fitted nuisance space, and ignores active bounds. It is a
 post hoc error analysis only. It cannot estimate a detection limit.
+
+### D-210 | Profile a pixelised source correction at a fixed fitted lens
+
+D-209 motivates allowing more flexible galaxy structure. Starting at the
+joint fit, allow a signed source correction on a regular grid with bilinear
+interpolation and a quadratic amplitude penalty. Recompute the expected
+response after profiling out this space and the local unpenalised fit
+Jacobian. The halo template and ray positions stay at the joint fit.
+Compare with the same number of additional detector-fixed coefficients
+spanning the image and with no extra grid. Use the same projected residual
+scale convention for all arms. Recalibrate all maxima on earlier D-205
+negatives with equal total empirical flags. This changes the operating
+point of the baseline. Do not compare rates across runs as if fixed.
+
+Use new galaxy identifiers in the existing development pool and smooth
+twins. Freeze settings before evaluation. Compare flagged lower-mass
+localisation on COSMOS sources against both controls, requiring positive
+lower paired bootstrap bounds and the configured false flag ceiling in
+each view. Show both masses, raw positions, the fit diagnostics and how
+much of the template remains after profiling. Resample galaxies. No
+inference about unseen populations or formal detection significance.
+See `configs/p6_s3_grid_v1.yaml`.

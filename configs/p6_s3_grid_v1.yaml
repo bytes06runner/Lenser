@@ -1,0 +1,9 @@
+seed: 2026121711
+groups: 32
+grid_nodes: 29
+step_arcsec: 0.06
+detector_step_arcsec: 0.16
+prior_fraction: 0.10
+calibration_flags: 2
+max_false_rate: 0.10
+bootstrap: 5000
