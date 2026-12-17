@@ -475,3 +475,8 @@ but cannot make an accepted detection.
 at a time. All views of the omitted lens leave together. Moving even one
 extreme score can move the decision for many images when the allowance for
 false alarms is small. The resulting range is a check on those examples.
+
+The figure in `scripts/s3_joint_figure.py` places successful detections
+beside the false alarms on images without an added halo. The bottom rows
+use the same Hubble galaxies before and after simplifying their structure.
+The rows show related observations. Do not add their sample sizes together.

@@ -2361,3 +2361,11 @@ by deleting each calibration lens in turn across all views. Keep each
 original residual band's allowed count fixed. These ranges describe local
 sensitivity to individual calibration groups. They do not include variability
 from a new calibration population. Keep the previous decision unchanged.
+
+### D-208 | Show where the new method stops transferring
+
+Plot the joint and earlier searches on identical images. Retain the smaller
+mass and false alarm columns. Separate analytic sources from the paired
+COSMOS and smooth twin views. Show unconditional rates and marginal Wilson
+intervals. The full table includes the additional controls and paired
+uncertainty for differences. No external performance comparison is implied.
