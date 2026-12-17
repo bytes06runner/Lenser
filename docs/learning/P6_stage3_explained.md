@@ -435,3 +435,19 @@ a controlled test. A telescope cannot take that second picture.
 The panels in `scripts/s3_matched_figure.py` show correct locations for each
 mass and false alarms when there is no added halo. Read the printed counts
 and axis ticks. The panels zoom in where the rates are small.
+
+### Can bright knots help reveal a small halo?
+
+Light from the same patch of a background galaxy can appear in several
+parts of an arc. The original scan allowed knots to explain away residual
+light. It ignored how an extra mass would shift their light. D-204 fits the
+knots and main lens together. It predicts how the observed image would
+change if an extra mass bent the light of the host and the knots.
+
+`src/lenser/joint_light.py` uses the change in brightness across a small
+distance to predict that response. Tests compare its formula to the change
+after actually adding tiny deflections of opposite signs. Detector-fixed
+knots are a check on adding extra fitting freedom. In `scripts/s3_joint.py`
+the strongest response wins. A right location without a flag still counts
+as a miss in the recovery test. An injected halo can be anywhere in the
+ring, even where there is almost no light.

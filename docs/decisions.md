@@ -2286,3 +2286,31 @@ Use the public matched replay to plot the earlier split, the new pooled
 rule and the new split on identical groups. Show the less successful lower
 mass and the matched negatives beside the larger mass. Wilson intervals
 describe each rate marginally. Use the paired replay for the mean difference.
+
+### D-204 | Fit compact light and the foreground deflection together
+
+The D-201 halo template used only the host brightness gradient. A joint fit
+can use the deflection of bright source knots too. Implement this as a bounded
+nonlinear fit with a radial power-law correction, retaining the angular basis.
+Add positive exponential components at peaks of the smoothed residual, refitting
+all positions, amplitudes, host and lens parameters each time. A detector
+control uses the same stopping rule and parameter allowance, with the additional
+light fixed in image coordinates. An ablation uses the complete source fit and
+Jacobian but only the host gradient in the halo template. Keep the D-201 scan
+grid and its calibrated decision unchanged as reference.
+
+Use the earlier D-199 images without injected halos for calibration. Check the
+image hashes. Match the D-201 count of flags within each original residual
+band. Calibrate each whole-image maximum before the new groups. Retain all
+images, even if optimisation reaches a bound or limit. Keep the halo position
+uniform in area and shared across parent masses and views.
+
+The key outcomes are correct positions before the cutoff and correct flagged
+positions at the lower mass on clumpy sources. Average matched views within
+lenses and bootstrap lenses within slope assignment. For the source fit require
+positive lower bounds on position gains over both reference and detector,
+and on flagged location gain over reference. Guard smooth upper-mass recovery,
+observed false flags in each view and the incidence of capped fits with
+`configs/p6_s3_joint_v1.yaml`. All intervals condition on the fitted cutoffs.
+These are exploratory checks. Repeated method development precludes interpreting
+them as a confirmatory test.
