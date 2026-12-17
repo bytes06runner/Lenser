@@ -2465,3 +2465,13 @@ any incomplete fit as an abstention at the original threshold. Keep all
 images in the denominators. Exclude zero gain from eligible locations.
 Retain the shortlist diagnostic and report leave-one-out calibration
 ranges. Successful solver status does not establish tolerance stability.
+
+### D-216 | Separate shortlist misses from lost candidates and false locations
+
+The true injection coordinate is known in simulation. Use it only after
+scoring to count nearby positions retained at different shortlist lengths
+on both the injected image and its matched negative. Summarise the fixed
+search as a sequence of mutually exclusive outcomes. Give the same
+galaxy one vote in uncertainty intervals for the difference in shortlist
+coverage. Wider lists measure availability only. They have no calibrated
+cutoff. Do not promote or tune a detector from these counts.
