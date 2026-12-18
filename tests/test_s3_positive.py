@@ -205,3 +205,15 @@ def test_strength_and_position_contrast_replay():
     from scripts import s3_strength_report as strength, s3_position_contrast as contrast
     assert strength.report() == (P.ROOT/'docs/generated/P6_strength.md').read_text()
     assert contrast.report() == (P.ROOT/'docs/generated/P6_position_contrast.md').read_text()
+
+
+def test_crossed_noise_pairs_and_galaxy_weights():
+    from scripts.s3_contrast_noise import compare
+    z = np.array([[[[0.,6.],[2.,6.]],[[6.,0.],[8.,0.]]],
+                  [[[1.,1.],[1.,2.]],[[1.,1.],[1.,2.]]]])
+    xy = np.eye(2)
+    d = compare(z,xy,xy,.1,np.array([[0,0],[0,1],[1,1]]))
+    assert d['counts']==dict(blind=[1,2],matched=[2,2],independent=[1,2],null=[0,1])
+    assert d['contrasts']['matched-independent']['change']==.25
+    with pytest.raises(ValueError):
+        compare(z[:1],xy,xy,.1,np.array([[0]]))

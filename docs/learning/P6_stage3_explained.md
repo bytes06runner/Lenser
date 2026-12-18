@@ -585,3 +585,12 @@ Moving right means a stronger score even without it. A promising point
 sits above the horizontal cutoff and left of the vertical cutoff, and
 its diamond shows that the fitted location is close. The quiet count
 also checks that both searches finished.
+
+### Is shared noise making the halo easier to find?
+
+In `s3_contrast_noise.py` we simulate the same galaxy under different
+noise draws. We try subtraction with matching noise and then different
+noise. We also subtract images where neither contains an added halo.
+The last comparison tells us how often noise alone can point near the
+chosen sky position. Repeating the noise gives extra views of the same
+galaxy. It does not increase the number of independent galaxies.

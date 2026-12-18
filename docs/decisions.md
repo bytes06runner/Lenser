@@ -2571,3 +2571,22 @@ shared noise draws. Divide both scores by the corresponding calibration
 cutoff. Use the injected position only to mark spatial agreement.
 The shaded region alone is insufficient for recovery. Show the
 completed quiet hits and the total negative flags below each panel.
+
+### D-224 | Cross the noise draws to inspect the paired location signal
+
+The simulation-only subtraction partly cancels noise. Repeat the
+preliminary extended search on local renderings of the same COSMOS
+development scene parameters. Use both noise draws in each galaxy,
+once matched to a halo-free image with the same draws and once crossed
+with the other draws. Compare to the blind maximum and the difference
+of two halo-free maps. Bootstrap whole galaxies after averaging the
+noise repeats within each galaxy. Keep failures in the denominator.
+Each image is fitted independently. Score only positions, without
+threshold selection. No claim of recovery from a single observation.
+
+This is a separate local experiment. Check exact IDs, foreground hashes
+and rotation. Allow machine roundoff on the angle-derived positions
+and profile draws. Reproduce the initial local image bytes internally
+and hash all new observations. Local and Kaggle source rendering differ
+at the byte level. Do not combine maps across environments. The earlier
+Kaggle comparison still requires matching image hashes.
