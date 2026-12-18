@@ -1,0 +1,10 @@
+# Exploratory single-image comparison. Inherit the earlier instrument,
+# low-mass template, grid and calibration fraction. No thresholds from test images.
+seed: 2026121802
+groups: 48
+cal_groups: 60
+angle_samples: 120
+gradient_sigma_pixels: 1.0
+noise_stream: 9103
+max_draw_factor: 10
+position_stream: 100

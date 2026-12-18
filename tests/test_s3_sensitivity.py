@@ -1,0 +1,55 @@
+import numpy as np
+from scipy import sparse
+import pytest
+
+from lenser.local_sensitivity import edge_location, filters
+from scripts import s3_sensitivity as s
+
+
+def test_filter_matches_independent_augmented_least_squares():
+    rng = np.random.default_rng(55)
+    t, j, b = (rng.normal(size=(37,k)) for k in (7,4,11))
+    raw, clean, expected = filters(t, j, sparse.csr_matrix(b))
+    for nuisance, direction in ((j,raw),(np.column_stack([j,b]),clean)):
+        n = nuisance.shape[1]
+        penalty = np.diag(np.arange(n)>=j.shape[1]).astype(float)
+        coeff = np.linalg.lstsq(np.vstack([nuisance,penalty]),np.vstack([t,np.zeros((n,t.shape[1]))]),rcond=None)[0]
+        target = t-nuisance@coeff
+        np.testing.assert_allclose(direction,target/np.linalg.norm(target,axis=0),atol=1.e-12)
+        np.testing.assert_allclose(j.T@direction,0,atol=1.e-12)
+    np.testing.assert_allclose(expected,(clean*t).sum(0))
+    assert np.all(expected>0)
+
+
+def test_reject_degenerate_template():
+    with pytest.raises(ValueError):
+        filters(np.zeros((4,1)),np.ones((4,1)),sparse.eye(4))
+
+
+def test_angular_control_preserves_distance_and_increases_contrast():
+    light = np.zeros((41,41))
+    light[27:,19:22] = 1
+    xy,g = edge_location(light,[7.,0.],1.,80,1.)
+    assert g[1]>g[0] and xy[1]>0
+    assert np.linalg.norm(xy)==pytest.approx(7.)
+    with pytest.raises(ValueError):
+        edge_location(light,[70.,0.],1.,80,1.)
+
+
+def test_noise_repeatable_and_disjoint():
+    light = np.ones((9,9))
+    seed = np.random.SeedSequence(77,spawn_key=(1,0,1))
+    np.testing.assert_array_equal(s.observe(light,2.,seed,5),s.observe(light,2.,seed,5))
+    assert not np.array_equal(s.observe(light,2.,seed,5),s.observe(light,2.,seed,6))
+
+
+def test_lock_uses_negative_maxima_and_refuses_ties():
+    rows = [dict(fits=[dict(maps={arm:[0,z] for arm in s.ARMS})]) for z in [1,2,3,4]]
+    cfg = dict(cal_groups=4, calibration_flags=1)
+    grid = np.array([[0,0],[1,1]])
+    assert s.lock(rows,cfg,grid)==dict.fromkeys(s.ARMS,3.)
+    with pytest.raises(ValueError):
+        s.lock(rows[:-1]+[rows[-2]],cfg,grid)
+    rows[0]['fits'] *= 2
+    with pytest.raises(ValueError):
+        s.lock(rows,cfg,grid)

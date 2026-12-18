@@ -2598,3 +2598,30 @@ foreground hashes, physical coordinates and parents. The gain relative to
 the blind search disappears on average when the noise is independent.
 Retain the comparison with halo-free differences as a distinct diagnostic.
 Do not infer equivalence or treat simulated subtraction as an observable.
+
+### D-226 | Test sensitivity by position on fresh development galaxies
+
+Before evaluation, use the committed sensitivity configuration and the
+earlier low-mass instrument and search geometry. Exclude the prior COSMOS
+location groups and smoke galaxies by ID. Fit from scratch per observation.
+Historical classifiers used this pool. No weights, labels or predictions
+from those classifiers enter this experiment. Reserve different galaxies
+for calibration and evaluation. Use independent noise for each observation.
+
+Compare the small-template lens-only screen, a screen that also allows
+source-light adjustments, and a score accounting for predicted response
+at the template strength. Use each image's maximum. Apply the inherited
+strict calibration fraction to whole negative images before evaluation.
+Primary exploratory contrast is weighted versus screen for correctly flagged
+locations on uniform-area injections. Bootstrap whole galaxies for paired
+differences. Require positive lower interval, acceptable negative flags and
+solver completion under inherited limits before proposing a replication.
+Keep misses and incomplete fits in totals. Report completed hits separately.
+
+Secondary comparisons rotate the injection at fixed radius to the steepest
+smoothed image gradient, or increase concentration to the upper endpoint
+at the original position, preserving physical truncation radius and parent
+mass. Position choice uses noiseless light only for simulation design. Check
+the halo-free fitted response at the nearest search point against recovery.
+Report negative-image location controls with the same positive flags.
+All secondary comparisons are exploratory. No new sealed data or model selection.
