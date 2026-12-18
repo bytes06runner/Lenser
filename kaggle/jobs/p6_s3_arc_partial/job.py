@@ -18,10 +18,17 @@ if __name__ == '__main__':
     import shutil
     env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1',
                NUMBA_NUM_THREADS='1', MKL_NUM_THREADS='1')
+    cache = args.out/'partial_cache'
     for part in range(4):
         name = f's3_arc_partial_v1_part{part}.json'
         if (args.out/name).exists():
             sys.exit('refusing to overwrite '+name)
-        subprocess.run([sys.executable, 'scripts/s3_arc_partial.py', str(part)],
-                       cwd=args.repo, env=env, check=True)
+        result = subprocess.run([sys.executable, 'scripts/s3_arc_partial.py', str(part),
+                                 '--checkpoints', str(cache)], cwd=args.repo, env=env)
+        if result.returncode:
+            # Keep successful checkpoints in the private output even on a failed part.
+            # The report requires every full part, never this marker.
+            (args.out/'INCOMPLETE.txt').write_text(f'part {part} exited {result.returncode}')
+            print('INCOMPLETE',part,flush=True)
+            sys.exit(0)
         shutil.copy2(args.repo/'results/p6'/name, args.out/name)

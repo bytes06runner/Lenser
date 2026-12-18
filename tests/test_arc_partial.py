@@ -36,3 +36,17 @@ def test_fixed_light_matches_sparse_reference(monkeypatch):
     target = hats(u-a,v-b,n,.2)@z
     ratio = D.K.ratios(10*flux[None,:],np.stack([f,target])*10,2.)
     np.testing.assert_allclose(result['scores'],ratio[0])
+
+
+def test_recentered_light_solves_original_problem_at_active_boundary():
+    from scipy.sparse import csr_matrix
+    from scipy.optimize import nnls
+    rng = np.random.default_rng(73)
+    a = rng.normal(size=(51,12))
+    y = a@rng.normal(size=12)
+    expected,_ = nnls(a,y)
+    x,cost,gap,_ = D.L.refine_light(csr_matrix(a),y,np.ones((12,1)),500)
+    assert np.all(x>=0) and np.any(x==0.)
+    np.testing.assert_allclose(x[:,0],expected,atol=1.e-5)
+    np.testing.assert_allclose(cost[0],np.linalg.norm(a@x[:,0]-y)**2/2)
+    assert gap[0]<1.e-7*cost[0]

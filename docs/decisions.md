@@ -3029,3 +3029,21 @@ cutoffs. No fresh sample or sealed access.
 For cross-platform evaluation allow roundoff in regenerated trigonometric
 coordinates and exposure time. Keep archived coordinates and identifiers
 unchanged and check simulated scores independently.
+
+### D-253 | Recenter a source fit that stopped before the precision check
+
+The private D-252 calibration stopped before writing a result because
+a light solution did not meet the gap tolerance. Preserve the identical
+tolerance. For a missed check solve again in increments around that
+solution, using the residual as the right-hand side and the negative
+current brightness as the lower bound. Recompute the physical loss and
+projected gradient gap after addition. Reject a worse or infeasible
+solution and keep the original failure rule after bounded retries.
+The earlier D-248 path does not request coefficients and is unchanged.
+
+Save each successful galaxy with the code and input fingerprints.
+A failed scientific subprocess leaves an INCOMPLETE marker so the
+private output can preserve checkpoints. A completed transfer is
+insufficient. Reject marked outputs and require every part, the pinned
+commit and the calibrated cutoffs before reporting. The original
+attempt left no completed calibration to reuse.

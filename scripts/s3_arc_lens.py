@@ -76,6 +76,26 @@ def rays(parts, model, x):
                      outside=bool(np.any(coef<model.lo[2:11]) or np.any(coef>model.hi[2:11])))
 
 
+def refine_light(matrix,rhs,coeff,limit):
+    """Recenter the identical quadratic so the solver can resolve small improvements."""
+    old = coeff[:,0]
+    residual = rhs-matrix@old
+    delta,_,_,nit = solve(matrix,residual[:,None],-old,np.full_like(old,np.inf),limit)
+    x = old+delta[:,0]
+    r = matrix@x-rhs
+    if (x<0).any() or not r@r <= residual@residual+1.e-9:
+        raise ValueError('infeasible or worse correction')
+    # Check the final vector directly, including any roundoff in the addition.
+    g = matrix.T@r
+    p = np.where((x==0)&(g>0),0.,g)
+    h = (matrix.T@matrix).tocsc()
+    d = splu(h,permc_spec='MMD_AT_PLUS_A').solve(p)
+    gap = .5*(p@d)
+    if not (0<=gap<np.inf and np.linalg.norm(h@d-p)<=1.e-7*max(1.,np.linalg.norm(p))):
+        raise ValueError('unstable correction')
+    return x[:,None],np.array([.5*(r@r)]),np.array([gap]),nit
+
+
 def refit(model, coord, w, obs, wide=False, *, return_light=False):
     n = 2*model.n-1 if wide else model.n
     penalty = gradient(n, model.cfg['smooth_width'])
@@ -84,11 +104,19 @@ def refit(model, coord, w, obs, wide=False, *, return_light=False):
     rhs = np.r_[w*obs,np.zeros(penalty.shape[0])]
     coeff, cost, gap, steps = solve(matrix,rhs[:,None],np.zeros(matrix.shape[1]),
                                   np.full(matrix.shape[1],np.inf),model.cfg['initial_steps'])
+    initial_gap = gap[0]
+    refinements = 0
+    if return_light:
+        while gap[0] > 1.e-7*max(1.,cost[0]) and refinements < 2:
+            coeff,cost,gap,nit = refine_light(matrix,rhs,coeff,model.cfg['initial_steps'])
+            steps[0] += nit[0]
+            refinements += 1
     if gap[0] > 1.e-7*max(1.,cost[0]) or np.any(coeff<0):
         raise ValueError(('source fit precision',gap,cost))
     out = design@coeff[:,0]
     record = dict(loss=float(cost[0]),gap=float(gap[0]),iterations=steps[0])
     if return_light:
+        record.update(refinements=refinements,initial_gap=float(initial_gap))
         return out, record, coeff[:,0]
     return out, record
 

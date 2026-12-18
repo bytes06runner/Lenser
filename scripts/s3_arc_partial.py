@@ -1,5 +1,5 @@
 """D-252. Freeze the same kind of nonnegative source estimate under both templates."""
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import argparse
 from pathlib import Path
 import sys
@@ -147,7 +147,9 @@ def read(part,wide,grid,refs):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('part',type=int,choices=range(PARTS+1))
-    part = parser.parse_args().part
+    parser.add_argument('--checkpoints',type=Path,required=True)
+    args = parser.parse_args()
+    part = args.part
     meta = plan(part)
     cfg,old,grid,wide = W.replay()
     stamp = provenance.code_fingerprint(ROOT)
@@ -162,12 +164,26 @@ def main():
         if code!=stamp:
             raise ValueError('changed code')
     jobs = list(zip(subset(old['rows'],cfg,part),subset(wide['rows'],cfg,part),subset(refs,cfg,part),strict=True))
-    rows = []
+    rows = [None]*len(jobs)
     with ProcessPoolExecutor(4,initializer=setup,initargs=(meta['config'],grid)) as pool:
-        for r in pool.map(measure,jobs):
-            rows.append(r)
-            if len(rows)%4==0:
-                print(part,len(rows),len(jobs),flush=True)
+        pending = {}
+        for i,job in enumerate(jobs):
+            dest = args.checkpoints/f'partial_{part}_{i}.json'
+            if dest.exists():
+                doc = read_results(dest)
+                row = doc['results']['row']
+                if any(doc['provenance'][k]!=prov[k] for k in (
+                        'git_dirty','git_commit','config','entry_point','packages','python_version')) or (
+                        doc['results']['index']!=i or row['galaxy']!=job[0]['galaxy']):
+                    raise ValueError('mismatched checkpoint')
+                rows[i] = row
+            else:
+                pending[pool.submit(measure,job)] = i,dest
+        for future in as_completed(pending):
+            i,dest = pending[future]
+            rows[i] = future.result()
+            write_results(dest,results=dict(row=rows[i],index=i),provenance=prov)
+            print(part,sum(r is not None for r in rows),len(jobs),flush=True)
     cut = cal['cuts'] if part else cuts(rows,cfg)
     if stamp!=provenance.code_fingerprint(ROOT) or plan(part)!=meta:
         raise RuntimeError('changed inputs')
