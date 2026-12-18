@@ -1,0 +1,648 @@
+{
+  "provenance": {
+    "config": {
+      "alarms": "fd40254cd4833c9512e24a648dd4d4d7d47074dbb9a58dc3115e15c7a4657ea5",
+      "bounded": "2cff49412974539470921aff67d72f69d44c05da83817a2799f157544d481b49",
+      "config": {
+        "amplitude_bound": 15.0,
+        "angle_samples": 120,
+        "annulus_arcsec": [
+          0.65,
+          1.55
+        ],
+        "arc_basis": true,
+        "arc_search": true,
+        "bootstrap": 5000,
+        "bucket": 7,
+        "cal_groups": 80,
+        "calibration_flags": 4,
+        "calibration_fraction": 0.05,
+        "components": 4,
+        "concentration": [
+          10.0,
+          20.0
+        ],
+        "conjugate": {
+          "device": "mps",
+          "max_source_pixels": 0.75,
+          "min_separation_fwhm": 2.0,
+          "student_df": 4.0
+        },
+        "detector_step_arcsec": 0.16,
+        "false_alarm": 0.1,
+        "ftol": 0.0001,
+        "gradient_sigma_pixels": 1.0,
+        "grid_nodes": 29,
+        "groups": 72,
+        "guard_fraction": 0.025,
+        "initial_steps": 2400,
+        "localization": 0.3,
+        "masses": [
+          1000000000.0
+        ],
+        "max_draw_factor": 10,
+        "max_failed_fraction": 0.1,
+        "max_false_rate": 0.1,
+        "max_nfev": 140,
+        "max_smooth_loss": 0.1,
+        "max_strength": 1.5,
+        "max_view_false": 0.1,
+        "min_localization_gain": 0.05,
+        "min_peak": 3.0,
+        "nodes": 45,
+        "noise_stream": 9103,
+        "offset": [
+          0.0,
+          0.3
+        ],
+        "position_bound": 3.5,
+        "position_stream": 100,
+        "prior_fraction": 0.1,
+        "refine_steps": 1200,
+        "refinement": {
+          "device": "mps",
+          "subdivide": 2
+        },
+        "scale_arcsec": 0.02,
+        "scale_split": 1.3,
+        "scan": {
+          "angles": 20,
+          "concentration": 15.0,
+          "knot_scales": [
+            0.02,
+            0.05
+          ],
+          "mass": 1000000000.0,
+          "peaks": 6,
+          "radii": [
+            0.7,
+            1.0,
+            1.3,
+            1.6
+          ],
+          "truncation": 3.0
+        },
+        "seed": 2026121808,
+        "shortlist": 3,
+        "slopes": [
+          1.85,
+          2.15
+        ],
+        "smoke_indices": [
+          301,
+          302
+        ],
+        "smooth_width": 0.08,
+        "spacing": 0.04,
+        "step_arcsec": 0.06,
+        "tol": 5e-06,
+        "truncation": [
+          2.0,
+          5.0
+        ]
+      },
+      "fingerprint": "19ec652a4cc9f213f40589696cff1219db61c0f92fee0d312cfb3adf7a32d92a",
+      "parent": "e839a812acd8ccb143bf512ee0db2fb583a0a8675da92d3a9f74f738fa3a7d23"
+    },
+    "config_sha256": "315ff9fd88e85ba97b8c99da91e105b269d98dd88f983b558e53f1f706bcc938",
+    "created_utc": "2026-12-18T13:01:31+00:00",
+    "dataset_version": "D-245 rectangular QR replay",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_arc_qr.py",
+      "sha256": "9184158c52723bf4a7220af347a8685f6ceda3ecbc4ef92e062b5a675cd3d4d5",
+      "tracked": true
+    },
+    "git_commit": "13a309f675bb6398ecab48253383184231c23f5d",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numba": "0.68.1",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 2026121808
+  },
+  "results": {
+    "pairs": [
+      {
+        "case": "negative",
+        "costs": [
+          4910.860390626816,
+          4399.2763285741485
+        ],
+        "galaxy": 200090,
+        "gaps": [
+          2.3479979358895942e-11,
+          1.4412076981350797e-09
+        ],
+        "halo": {
+          "lens_margin": 0.021874481193354597,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 55,
+        "null": {
+          "lens_margin": 0.018985851211002193,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 175.9028798917946,
+        "qr": {
+          "gaps": [
+            2.3479979358896278e-11,
+            1.4412076981346706e-09
+          ],
+          "projected_norm": [
+            0.004469150801580838,
+            0.039844113791964494
+          ],
+          "residual": [
+            4.203477521004351e-21,
+            4.295151283964896e-20
+          ],
+          "triangular_rcond": 0.001906573015838742
+        },
+        "scale": 2.6411928461788863,
+        "score": 193.69432368136083,
+        "steps": [
+          407,
+          378
+        ],
+        "unbounded": [
+          4360.1689127522895,
+          3895.5754847598178
+        ]
+      },
+      {
+        "case": "area",
+        "costs": [
+          5006.555480655102,
+          4485.289681051572
+        ],
+        "galaxy": 200090,
+        "gaps": [
+          1.9353898102931987e-10,
+          6.745836374917216e-09
+        ],
+        "halo": {
+          "lens_margin": 0.02537233581721809,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 55,
+        "null": {
+          "lens_margin": 0.022480335300916504,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 174.81901252535465,
+        "qr": {
+          "gaps": [
+            1.9353898102933176e-10,
+            6.745836374916649e-09
+          ],
+          "projected_norm": [
+            0.01170892283696507,
+            0.13083835258350632
+          ],
+          "residual": [
+            1.2245507853622648e-20,
+            8.974700145615501e-20
+          ],
+          "triangular_rcond": 0.0018737359566275175
+        },
+        "scale": 2.709401657765626,
+        "score": 192.39148175372569,
+        "steps": [
+          411,
+          380
+        ],
+        "unbounded": [
+          4419.893017628086,
+          3946.238095282941
+        ]
+      },
+      {
+        "case": "compact",
+        "costs": [
+          5428.176090383802,
+          4869.766476149326
+        ],
+        "galaxy": 200090,
+        "gaps": [
+          8.040330944091904e-11,
+          2.3260424601247212e-09
+        ],
+        "halo": {
+          "lens_margin": 0.020122752204941332,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 55,
+        "null": {
+          "lens_margin": 0.016868973820384662,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 173.84172748564495,
+        "qr": {
+          "gaps": [
+            8.040330944090005e-11,
+            2.326042460124543e-09
+          ],
+          "projected_norm": [
+            0.007855279465623524,
+            0.03643704225522715
+          ],
+          "residual": [
+            8.465465047877208e-21,
+            4.5497834163393644e-20
+          ],
+          "triangular_rcond": 0.0020401080039983595
+        },
+        "scale": 2.9686185658418727,
+        "score": 188.10419791204004,
+        "steps": [
+          405,
+          366
+        ],
+        "unbounded": [
+          4867.136288156225,
+          4351.066508424316
+        ]
+      },
+      {
+        "case": "edge",
+        "costs": [
+          3023.1429638181817,
+          2933.779458657419
+        ],
+        "galaxy": 85855,
+        "gaps": [
+          9.856175030617561e-12,
+          3.3817401207215555e-09
+        ],
+        "halo": {
+          "lens_margin": 0.019944695969796238,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 52,
+        "null": {
+          "lens_margin": 0.017272197176433874,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 57.970184836061954,
+        "qr": {
+          "gaps": [
+            9.856175030624812e-12,
+            3.381740120722262e-09
+          ],
+          "projected_norm": [
+            0.0030576098282999293,
+            0.038209838163672225
+          ],
+          "residual": [
+            3.002822606703272e-21,
+            4.8129334842848134e-20
+          ],
+          "triangular_rcond": 0.0012956475059733477
+        },
+        "scale": 1.3394130300335687,
+        "score": 66.71840810636499,
+        "steps": [
+          632,
+          513
+        ],
+        "unbounded": [
+          2632.76304805579,
+          2555.1170271329142
+        ]
+      },
+      {
+        "case": "compact",
+        "costs": [
+          6885.219718901379,
+          6696.17363977807
+        ],
+        "galaxy": 22960,
+        "gaps": [
+          1.0481883136587653e-11,
+          9.251044523736278e-11
+        ],
+        "halo": {
+          "lens_margin": 0.0,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 52,
+        "null": {
+          "lens_margin": 0.0,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 54.47591802870396,
+        "qr": {
+          "gaps": [
+            1.0481883136587488e-11,
+            9.251044523735944e-11
+          ],
+          "projected_norm": [
+            0.004776163257447221,
+            0.011077904045661354
+          ],
+          "residual": [
+            6.348245703050661e-21,
+            1.1737936368058503e-20
+          ],
+          "triangular_rcond": 0.0034913432808109947
+        },
+        "scale": 3.454665971256536,
+        "score": 54.72195595643909,
+        "steps": [
+          265,
+          257
+        ],
+        "unbounded": [
+          6331.352226081274,
+          6143.15612581455
+        ]
+      },
+      {
+        "case": "negative",
+        "costs": [
+          6762.206075524334,
+          6551.4690184365345
+        ],
+        "galaxy": 84011,
+        "gaps": [
+          1.2431568353543386e-12,
+          7.537111641990344e-11
+        ],
+        "halo": {
+          "lens_margin": 0.0,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 54,
+        "null": {
+          "lens_margin": 0.0,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 58.18550616273462,
+        "qr": {
+          "gaps": [
+            1.2431568353543839e-12,
+            7.53711164199164e-11
+          ],
+          "projected_norm": [
+            0.0007971175899575536,
+            0.009299755672430104
+          ],
+          "residual": [
+            1.238824684323486e-21,
+            1.231771647096162e-20
+          ],
+          "triangular_rcond": 0.002327567896268718
+        },
+        "scale": 3.533486424594542,
+        "score": 59.63997926268551,
+        "steps": [
+          232,
+          223
+        ],
+        "unbounded": [
+          6291.177447884356,
+          6085.579751750171
+        ]
+      },
+      {
+        "case": "area",
+        "costs": [
+          6339.731490034876,
+          6132.364260158359
+        ],
+        "galaxy": 84011,
+        "gaps": [
+          5.292501158540753e-11,
+          7.995108582525998e-11
+        ],
+        "halo": {
+          "lens_margin": 0.0004369581501408523,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 54,
+        "null": {
+          "lens_margin": 0.00031924874171000706,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 61.79869529406938,
+        "qr": {
+          "gaps": [
+            5.2925011585423825e-11,
+            7.99510858252613e-11
+          ],
+          "projected_norm": [
+            0.012078852720132408,
+            0.010120600946559382
+          ],
+          "residual": [
+            1.211948180254017e-20,
+            1.1708178579221744e-20
+          ],
+          "triangular_rcond": 0.0018767332652830028
+        },
+        "scale": 3.2835162974231995,
+        "score": 63.15401267819262,
+        "steps": [
+          311,
+          276
+        ],
+        "unbounded": [
+          5913.540215941428,
+          5710.623192783861
+        ]
+      },
+      {
+        "case": "edge",
+        "costs": [
+          6636.213383909524,
+          6438.784907167992
+        ],
+        "galaxy": 84011,
+        "gaps": [
+          1.1002854436254797e-11,
+          1.0925106186612293e-10
+        ],
+        "halo": {
+          "lens_margin": 0.0,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 54,
+        "null": {
+          "lens_margin": 0.0,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 54.75228721413734,
+        "qr": {
+          "gaps": [
+            1.100285443625497e-11,
+            1.0925106186612284e-10
+          ],
+          "projected_norm": [
+            0.00425104681704705,
+            0.014154550698889979
+          ],
+          "residual": [
+            5.9635624926560805e-21,
+            1.6311097058208827e-20
+          ],
+          "triangular_rcond": 0.0023728305066806443
+        },
+        "scale": 3.472506269230002,
+        "score": 56.854750268113996,
+        "steps": [
+          288,
+          238
+        ],
+        "unbounded": [
+          6123.103053723703,
+          5932.975393117929
+        ]
+      },
+      {
+        "case": "compact",
+        "costs": [
+          6783.194557732119,
+          6576.3147843582565
+        ],
+        "galaxy": 84011,
+        "gaps": [
+          3.6847785759345674e-12,
+          1.1801924987131894e-10
+        ],
+        "halo": {
+          "lens_margin": 0.0,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 54,
+        "null": {
+          "lens_margin": 0.0,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 57.29223110018633,
+        "qr": {
+          "gaps": [
+            3.684778575934683e-12,
+            1.180192498713334e-10
+          ],
+          "projected_norm": [
+            0.0027198181838867875,
+            0.01732458989805971
+          ],
+          "residual": [
+            2.7226233822267956e-21,
+            1.6225853159935554e-20
+          ],
+          "triangular_rcond": 0.0016407704864889767
+        },
+        "scale": 3.554321552088384,
+        "score": 58.20513713856537,
+        "steps": [
+          236,
+          236
+        ],
+        "unbounded": [
+          6255.7890351702235,
+          6052.154023403603
+        ]
+      },
+      {
+        "case": "negative",
+        "costs": [
+          2607.5653179084693,
+          2531.4087105014505
+        ],
+        "galaxy": 540,
+        "gaps": [
+          1.011762578491927e-11,
+          6.680646595985849e-10
+        ],
+        "halo": {
+          "lens_margin": 0.02231227058766405,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "index": 49,
+        "null": {
+          "lens_margin": 0.021551632951459523,
+          "lens_violations": 0,
+          "lowest": 0.0,
+          "negative": 0
+        },
+        "original": 52.72509757320607,
+        "qr": {
+          "gaps": [
+            1.0117625784919792e-11,
+            6.680646595985657e-10
+          ],
+          "projected_norm": [
+            0.002631197361416467,
+            0.023341016798291037
+          ],
+          "residual": [
+            3.433885084783839e-21,
+            4.146589861756258e-20
+          ],
+          "triangular_rcond": 0.0042641155339866454
+        },
+        "scale": 1.3241687375526816,
+        "score": 57.51276649815101,
+        "steps": [
+          356,
+          329
+        ],
+        "unbounded": [
+          2474.132108096683,
+          2404.315182205829
+        ]
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
