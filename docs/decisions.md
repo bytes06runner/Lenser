@@ -2894,3 +2894,22 @@ limit and the inherited fit guard. Check shared versus split loss
 on negative exposures and report Z as secondary. The known-position
 comparison cannot certify blind detection. No tuning across the two
 analyses. Do not open the sealed ladder.
+
+### D-243 | Targeted comparison after the blind archive
+
+Use the comparison locked in D-242. Rebuild the blind observations and
+verify their hashes. In the targeted repeat use the random-area coordinate
+for its own exposure and the companion, fit only exterior pixels and
+retain every outcome. The same exterior normalisation, angular guard,
+source prior, exposure-specific noise and local uncertainty alternatives
+apply as in D-241. No blind score is an input to the targeted ranking.
+
+### D-244 | Check local physical feasibility
+
+Review of the blind method identified a risk from unconstrained local
+adjustments after a constrained fit. On every joint evaluation alarm,
+recompute the winning profile from explicit augmented least squares with
+the gradient penalty. Use reference optical integration and check each
+right-hand side separately. Report source negativity and lens bound
+violations for both the adjusted null and halo model using the original
+bound tolerance. Do not discard or reclassify any alarms.
