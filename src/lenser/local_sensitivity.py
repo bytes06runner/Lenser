@@ -23,7 +23,7 @@ def edge_location(light, position, pixel, count, sigma):
     return ring[:, k].tolist(), [float(values[i]) for i in (0, k)]
 
 
-def filters(templates, lens, design):
+def filters(templates, lens, design, *, include_projection=False):
     """Remove lens derivatives, then downweight directions fitted by source changes.
 
     Return columns with unit detector noise norm and a template response map.
@@ -48,6 +48,8 @@ def filters(templates, lens, design):
     sensitivity = (clean*t).sum(axis=0)
     if (sensitivity <= 0).any():
         raise ValueError('invalid sensitivity')
+    if include_projection:
+        return original, clean, sensitivity, adjusted
     return original, clean, sensitivity
 
 

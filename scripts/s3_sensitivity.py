@@ -92,6 +92,11 @@ def previous(cfg):
             prior.append([r[view]['scene'] for r in parent[key]])
     noise = read_results(NOISE)['results']['rows']
     prior.append([dict(row, images=[s['image'] for p in row['pairs'] for s in p]) for row in noise])
+    if 'refinement' in cfg:
+        fifth = read_results(ROOT/'results/p6/s3_arc_basis_v1.json')
+        if fifth['provenance']['git_dirty'] or fifth['provenance']['config']['config']!=plan(basis=True)['config']:
+            raise ValueError('invalid basis cohort')
+        prior.append(fifth['results']['rows'])
     if cfg.get('arc_basis'):
         fourth = read_results(ARC_RESULT)
         if fourth['provenance']['git_dirty'] or fourth['provenance']['config']['config']!=plan(conjugate=True)['config']:
@@ -201,8 +206,10 @@ def observe(mu, sky_sigma, seed, stream):
     return mu + np.sqrt(abs(mu))*shot + sky_sigma*sky
 
 
-def measure(task):
-    from lenser.local_sensitivity import edge_location, measure as score
+def measure(task, score=None):
+    from lenser.local_sensitivity import edge_location
+    if score is None:
+        from lenser.local_sensitivity import measure as score
     (index, gid), calibration = task
     seed = A.simulator.dl.image_seed(cfg['seed'],1,0,index)
     parts = sim.draw('no_sub',seed)

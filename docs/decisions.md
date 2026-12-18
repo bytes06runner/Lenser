@@ -2752,3 +2752,26 @@ image separately to examine the effect of adding its exact position
 to the weighted search. Keep the old cutoff solely as a diagnostic.
 Bootstrap whole galaxies. All exact-position tests use privileged
 simulation information and cannot establish detector performance.
+
+### D-235 | Compare a penalised score and a finer grid independently
+
+D-234 finds that location changes matter for alignment. Even the exact
+position fails to clear the old cutoff for random-area targets. Review
+identified a position-dependent scale in the old weighted surrogate.
+Remove the scale by using the decrease in the minimum penalised
+least-squares objective at unit strength, divided by the same global
+variance adjustment. Verify against direct minimisation and retain
+the previous surrogate as a control.
+
+Use the inherited low mass, instrument and placements. Subdivide each
+radial and angular interval according to the new config. Reuse the
+original templates in double precision on the common positions. Use
+the Mac GPU for the dense optical response and check relative agreement
+with the original on every image. Cross both scores with both grids.
+The primary exploratory comparison is corrected fine versus old coarse
+correctly flagged random-area positions. Keep the D-226 paired interval,
+negative and numerical guards. Recalibrate all maxima on separate
+negatives. Report edge and compact recovery, the two single changes
+and ranking across different galaxies as secondary diagnostics.
+Exclude every earlier location cohort. Never supply coordinates or
+a matched companion to the search. Keep v3 sealed.
