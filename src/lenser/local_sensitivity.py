@@ -2,7 +2,7 @@
 import numpy as np
 from scipy import sparse
 from scipy.linalg import cho_factor, cho_solve
-from scipy.ndimage import gaussian_gradient_magnitude, map_coordinates
+from scipy.ndimage import gaussian_filter, gaussian_gradient_magnitude, map_coordinates
 
 from lenser.positive_refit import _sample
 from lenser.source_grid import hats, negative_gradient
@@ -51,6 +51,14 @@ def filters(templates, lens, design):
     return original, clean, sensitivity
 
 
+def local_weights(residual, n, width):
+    """Relative precision amplitude under locally inflated variance."""
+    if not np.isfinite(width) or width <= 0 or not np.isfinite(residual).all():
+        raise ValueError('invalid local uncertainty')
+    variance = gaussian_filter(residual.reshape(n, n)**2, width, mode='reflect')
+    return 1./np.sqrt(np.maximum(variance.ravel(), 1.))
+
+
 def measure(model, image):
     """Return single-image maps. No injection data or paired references enter."""
     fit = model.joint.measure(image)
@@ -77,6 +85,15 @@ def measure(model, image):
     # on whole negative images because the noise and fit errors are correlated.
     amp = expected/rms
     scores['weighted'] = amp*(scores['adjusted']-amp/2)
+    if 'residual_width_psf' in cfg:
+        # Repeat the projection in the new metric. Weighting only the
+        # residual would reintroduce sensitivity to lens derivatives.
+        h = local_weights(residual, f.n, cfg['residual_width_psf']*f.sigma)
+        local = sparse.diags(h)
+        simple, flexible, response = filters((local@blur)@field, (local@blur)@lens, local@source)
+        scores['local_screen'] = (residual*h)@simple
+        scores['local_adjusted'] = (residual*h)@flexible
+        scores['local_weighted'] = response*(scores['local_adjusted']-response/2)
     failed = min(fit['start_status']+state['status']) <= 0 or initial['status'] or continued['status']
     return dict(maps={k:z.tolist() for k,z in scores.items()}, expected=expected.tolist(),
                 rms=float(rms), failed=bool(failed), initial=initial, continued=continued)

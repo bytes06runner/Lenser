@@ -18,24 +18,39 @@ from lenser.results_io import read_results, write_results
 CONFIG = ROOT/'configs/p6_s3_sensitivity_v1.yaml'
 NOISE = ROOT/'results/p6/s3_contrast_noise_v1.json'
 ARMS = ('screen', 'adjusted', 'weighted')
+LOCAL = ROOT/'configs/p6_s3_local_variance_v1.yaml'
+PRIOR = ROOT/'results/p6/s3_sensitivity_v1.json'
 CASES = ('negative', 'area', 'edge', 'compact')
 
 
-def plan():
+def methods(cfg):
+    if 'residual_width_psf' in cfg:
+        return ARMS+tuple('local_'+a for a in ARMS)
+    return ARMS
+
+
+def plan(local=False):
     from lenser.sim.deeplense_like import COMPONENTS
     meta = S.plan()
     override = yaml.safe_load(CONFIG.read_text())
     cfg = dict(meta['small'], **override)
+    extra = []
+    if local:
+        settings = yaml.safe_load(LOCAL.read_text())
+        if set(settings)!={'seed','residual_width_psf'} or settings['seed']==cfg['seed']:
+            raise ValueError('changed comparison')
+        cfg.update(settings)
+        extra = [file_sha256(LOCAL),file_sha256(PRIOR)]
     if cfg['seed'] == meta['small']['seed'] or cfg['groups'] < 2 or cfg['cal_groups'] < 2:
         raise ValueError('invalid development split')
     streams = [cfg['position_stream']] + [cfg['noise_stream']+i for i in range(len(CASES))]
     if len(set(streams)) != len(streams) or set(streams).intersection(COMPONENTS.values()):
         raise ValueError('random stream collision')
     cfg['calibration_flags'] = int(np.floor(cfg['calibration_fraction']*cfg['cal_groups']))
-    return dict(config=cfg, parents=meta['parents']+[file_sha256(p) for p in (CONFIG, NOISE)])
+    return dict(config=cfg, parents=meta['parents']+[file_sha256(p) for p in (CONFIG, NOISE)]+extra)
 
 
-def previous():
+def previous(cfg):
     parent = read_results(S.OLD)['results']
     prior = S.P.archives()
     for key in ('cal','rows'):
@@ -43,6 +58,11 @@ def previous():
             prior.append([r[view]['scene'] for r in parent[key]])
     noise = read_results(NOISE)['results']['rows']
     prior.append([dict(row, images=[s['image'] for p in row['pairs'] for s in p]) for row in noise])
+    if 'residual_width_psf' in cfg:
+        first = read_results(PRIOR)
+        if first['provenance']['git_dirty'] or first['provenance']['config']['config']!=plan()['config']:
+            raise ValueError('invalid earlier population')
+        prior.append(first['results']['rows'])
     return prior
 
 
@@ -51,7 +71,7 @@ def verify(rows, cfg, omitted):
     n = cfg['cal_groups']
     if len(rows) != n + cfg['groups']:
         raise ValueError('incomplete split')
-    seen = previous()
+    seen = previous(cfg)
     ids = [r['galaxy'] for r in rows]
     if len(set(ids)) != len(ids) or any(pool_bucket(g) != cfg['bucket'] for g in ids):
         raise ValueError('duplicate or wrong galaxy pool')
@@ -88,7 +108,7 @@ def lock(rows, cfg, grid):
     if len(rows)!=cfg['cal_groups'] or not 0<k<len(rows) or any(len(r['fits'])!=1 for r in rows):
         raise ValueError('invalid calibration split')
     cuts = {}
-    for arm in ARMS:
+    for arm in methods(cfg):
         z = matrix(rows, arm, grid)[0][:,0]
         cut = np.sort(z)[-k-1]
         if (z>cut).sum()!=k:
@@ -113,7 +133,7 @@ def select(config):
     old = S.P.plan()['plan']
     omitted = [source.draw('no_sub',image_seed(old['seed'],1,0,i)).params['source_galaxy']
                for i in old['smoke_indices']]
-    seen = {g.get('galaxy') for v in previous() for g in v} | set(omitted)
+    seen = {g.get('galaxy') for v in previous(config) for g in v} | set(omitted)
     chosen = []
     n = config['groups']+config['cal_groups']
     for i in range(n*config['max_draw_factor']):
@@ -204,8 +224,9 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('out',type=Path)
     parser.add_argument('--workers',type=int,choices=(1,2,3,4),default=3)
+    parser.add_argument('--local-variance',action='store_true')
     args = parser.parse_args()
-    meta = plan()
+    meta = plan(args.local_variance)
     stamp = provenance.code_fingerprint(ROOT)
     prov = provenance.collect(seed=meta['config']['seed'],config=dict(meta,fingerprint=stamp),
         dataset_version='P6 COSMOS position and concentration development',
@@ -214,6 +235,6 @@ if __name__=='__main__':
     if prov['git_dirty'] or args.out.exists():
         parser.error('requires clean code and a fresh output')
     result = run(meta['config'],args.workers)
-    if stamp != provenance.code_fingerprint(ROOT) or meta != plan():
+    if stamp != provenance.code_fingerprint(ROOT) or meta != plan(args.local_variance):
         raise RuntimeError('changed inputs')
     write_results(args.out,results=result,provenance=prov)

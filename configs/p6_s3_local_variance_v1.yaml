@@ -1,0 +1,3 @@
+# Repeat on different galaxies. Kernel sigma in units of instrumental blur sigma.
+seed: 2026121803
+residual_width_psf: 2.0

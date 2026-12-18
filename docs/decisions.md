@@ -2625,3 +2625,20 @@ mass. Position choice uses noiseless light only for simulation design. Check
 the halo-free fitted response at the nearest search point against recovery.
 Report negative-image location controls with the same positive flags.
 All secondary comparisons are exploratory. No new sealed data or model selection.
+
+### D-227 | Account for local errors on a second fresh sample
+
+D-226 did not improve random-area recovery. Some halo-free companions
+already point to the injected locations. Test a local variance adjustment
+on a new split that excludes all D-226 calibration and evaluation galaxies.
+Keep the earlier filters as paired controls. Use smoothed squared residuals
+in noise units, floored at detector variance, to repeat the lens projection,
+source regularisation and scoring under the same spatial weights. This may
+suppress real features. It is a data-dependent ranking, without a Gaussian
+significance interpretation.
+
+Use the D-226 design and screen with local_weighted minus weighted on
+area injections as the primary exploratory difference. Show all controls,
+including the lens-only screen. Count alarms on independent negatives.
+Use the same simulation-only location diagnostics as before. No threshold
+updates on evaluation images, new classifier training or sealed access.

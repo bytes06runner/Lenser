@@ -53,3 +53,24 @@ def test_lock_uses_negative_maxima_and_refuses_ties():
     rows[0]['fits'] *= 2
     with pytest.raises(ValueError):
         s.lock(rows,cfg,grid)
+
+
+def test_local_weights_respect_noise_floor_and_blur():
+    from lenser.local_sensitivity import local_weights
+    r = np.zeros((13,13))
+    np.testing.assert_array_equal(local_weights(r,13,1.),np.ones(r.size))
+    r[6,6] = 30.
+    h = local_weights(r,13,1.).reshape(r.shape)
+    assert 0 < h[6,6] < h[6,7] < h[0,0] == 1
+    with pytest.raises(ValueError):
+        local_weights(r,13,0.)
+
+
+def test_distinct_split_and_preserved_baseline():
+    base = s.plan()['config']
+    new = s.plan(True)['config']
+    assert new['seed'] != base['seed']
+    assert s.methods(base)==s.ARMS
+    assert s.methods(new)[:len(s.ARMS)]==s.ARMS
+    last = s.read_results(s.PRIOR)['results']['rows']
+    assert s.previous(new)[-1]==last
