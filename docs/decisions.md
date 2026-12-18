@@ -2944,3 +2944,17 @@ solutions, factor the column-scaled rectangular designs with QR, and
 compute the projected gradient gap with the triangular factor. Check
 the solve and conditioning, keep the original archive and report the
 comparison. Both estimates remain subject to floating-point error.
+
+### D-248 | Separate image coverage and main-lens mapping
+
+Use the spent D-242 evaluation negatives. A single-scene engineering
+check suggested that the finite source grid might clip the galaxy.
+Compare both field widths at fixed node spacing and regularisation per
+edge. For each, fit nonnegative light to the noisy exposure at the
+previous mapping, true mapping, true deflection with fitted translation
+and an unconstrained isothermal projection over the search annulus.
+Keep detector weights fixed. Verify simulator counts and the earlier
+signed mismatch at every selected peak. Use the clean target only to
+diagnose weighted error and the component along the old search direction.
+Compare paired differences across galaxies. Store interleaved batches
+to bound runtime. No detection claims, threshold changes or new data.
