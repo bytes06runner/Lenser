@@ -41,3 +41,33 @@ def solve(matrix, rhs, lo, hi, limit):
         gaps.append(gap)
         iterations.append(int(result.nit))
     return np.column_stack(solutions), np.array(costs), np.array(gaps), iterations
+
+
+def qr_gap(matrix, rhs, lo, hi, solutions):
+    """Recompute the gap via QR of the scaled augmented design, avoiding normal equations."""
+    from scipy.linalg import qr, solve_triangular
+    from scipy.linalg.lapack import dtrcon
+    if matrix.shape[0] < matrix.shape[1]:
+        raise ValueError('underdetermined')
+    if np.any(solutions < lo[:,None]) or np.any(solutions > hi[:,None]):
+        raise ValueError('outside feasible set')
+    norm = np.sqrt(np.asarray(matrix.power(2).sum(0)).ravel())
+    if not np.isfinite(norm).all() or np.any(norm <= 0):
+        raise ValueError('invalid column')
+    scaled = matrix.tocsc().multiply(1./norm).toarray(order='F')
+    r = qr(scaled, mode='r', overwrite_a=True, check_finite=True)[0][:len(norm)].copy(order='F')
+    rcond, info = dtrcon(r)
+    if info or not rcond > np.finfo(float).eps*max(matrix.shape):
+        raise ValueError('poor triangular conditioning')
+    residual = matrix@solutions-rhs
+    g = matrix.T@residual
+    p = np.where(((solutions == lo[:,None]) & (g>0)) |
+                 ((solutions == hi[:,None]) & (g<0)), 0., g)
+    scaled_grad = p/norm[:,None]
+    y = solve_triangular(r,scaled_grad,trans='T')
+    err = np.linalg.norm(r.T@y-scaled_grad,axis=0)/np.maximum(1.,np.linalg.norm(scaled_grad,axis=0))
+    gaps = (y*y).sum(0)/2
+    if not np.isfinite(gaps).all() or not np.all(err < 1.e-8):
+        raise ValueError('unreliable triangular solve')
+    return dict(gaps=gaps.tolist(), triangular_rcond=float(rcond),
+                residual=err.tolist(), projected_norm=np.linalg.norm(p,axis=0).tolist())

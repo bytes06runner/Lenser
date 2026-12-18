@@ -26,3 +26,17 @@ def test_enforces_physical_bounds_on_both_members():
     np.testing.assert_array_equal(x, [[0.,0.],[.5,.5]])
     with pytest.raises(ValueError):
         solve(sparse.eye(2),np.eye(2),np.ones(2),np.full(2,2.),10)
+
+
+def test_qr_gap_handles_nearly_parallel_columns():
+    from lenser.bounded_profile import qr_gap
+    # Small orthogonal component can vanish in the rounded normal equations.
+    a = sparse.csr_matrix([[2.**22, 2.**22],[0., 3./64]])
+    rhs = np.array([[0., 0.], [1./64, 1./1024]])
+    lo, hi = np.array([-.5,0.]), np.array([.5,np.inf])
+    out = qr_gap(a,rhs,lo,hi,np.zeros_like(rhs))
+    # Exact interior solution is feasible with zero cost.
+    np.testing.assert_allclose(out['gaps'],(rhs**2).sum(0)/2,rtol=1.e-8,atol=0.)
+    assert out['triangular_rcond'] < 1.e-6
+    with pytest.raises(ValueError):
+        qr_gap(a,rhs,lo,hi,-np.ones_like(rhs))

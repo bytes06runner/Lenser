@@ -2934,3 +2934,13 @@ Use every negative and random-area exposure, verify the parent image
 and fit hashes and require the components to sum to the archived score.
 This is algebra at the selected fit. It does not identify a causal
 effect or recalibrate a search. Keep truth out of the original ranking.
+
+### D-247 | Check numerical optimisation using rectangular QR
+
+An independent reviewer found an ill-conditioned example where the
+normal equations understated the remaining optimisation gap. Add
+that regression case. Rebuild the same augmented matrices and bounded
+solutions, factor the column-scaled rectangular designs with QR, and
+compute the projected gradient gap with the triangular factor. Check
+the solve and conditioning, keep the original archive and report the
+comparison. Both estimates remain subject to floating-point error.

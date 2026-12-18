@@ -20,7 +20,7 @@ S = B.S
 OUT = ROOT/'results/p6/s3_arc_bounds_v1.json'
 
 
-def replay_alarm(image, fit, *, bounded=False):
+def replay_alarm(image, fit, *, bounded=False, qr_check=False):
     model = S.model
     start = model.joint.measure(image)['source_fit']['params']
     obs,w,x,rec,_ = model.fit_null(image,start)
@@ -67,7 +67,13 @@ def replay_alarm(image, fit, *, bounded=False):
         scale = max(1.,residual@residual/len(residual))
         if (costs+1.e-6<losses).any() or (gaps/scale>1.e-4).any():
             raise ValueError(('check bound or gap',costs-losses,gaps/scale))
-        return dict(index=k, original=float(score), score=float((costs[0]-costs[1])/scale),
+        audit = {}
+        if qr_check:
+            from lenser.bounded_profile import qr_gap
+            audit = dict(qr=qr_gap(matrix,rhs,lo,hi,adjustment),unbounded=losses.tolist())
+            if max(audit['qr']['gaps'])/scale > 1.e-4:
+                raise ValueError('large QR gap')
+        return dict(**audit, index=k, original=float(score), score=float((costs[0]-costs[1])/scale),
                     costs=costs.tolist(), gaps=gaps.tolist(), scale=float(scale), steps=steps,
                     null=describe(par+adjustment[:,0]), halo=describe(par+adjustment[:,1]))
     return dict(index=k, score=float(score), residual=rel.tolist(),
