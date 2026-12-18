@@ -1,14 +1,22 @@
 # HANDOFF
-Updated: 2026-12-18 13:38 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-18 17:00 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-234 through D-236 compared exact coordinates, corrected the score
+  and checked both grid resolutions on fresh development images.
+  Better alignment did not yield random-area recovery. No promotion.
+- D-237 through D-240 tested distant-score prediction and a withheld
+  aperture. See docs/research/P6_direction.md and the independent checks
+  in docs/audits/P6_direction_review.md. Keep both versions of each test.
+- All D-235 calibration and evaluation groups are spent. No runs pending.
+
+### Earlier work
 - D-230 through D-233 finished the conjugate and full-basis experiments.
   The Mac GPU handled correspondence and robust scores. No Kaggle run.
   Neither passed random-placement detection. Keep the weighted reference.
 - See `docs/research/P6_conjugate.md` and `docs/audits/P6_conjugate_review.md`.
   Both new cohorts including their calibration groups are now spent.
 
-### Earlier work
 - D-226 and D-227 failed the random-area detection criterion.
 - D-228 met the position-only criterion near selected sharp features.
   No detection promotion. See `docs/research/P6_sensitivity.md`.
@@ -83,12 +91,11 @@ Updated: 2026-12-18 13:38 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- On spent groups, measure the alignment of the fitted response with the
-  true simulated displacement at exact and nearest grid positions.
-  Keep simulation truth out of all detection decisions.
-- Use the findings to choose a reconstruction or position improvement
-  before any new comparison. Exclude every previous location group.
-  Start from the basis exclusions and add the basis cohort itself.
+- Assess predicted uncertainty across galaxies using the spent patch
+  records. Check whether extreme null errors match poor source coverage
+  in other arcs. Use halo-free images to evaluate any uncertainty rule.
+- Before any blind run, exclude D-235 and every earlier location cohort.
+  Keep the original baseline and recalibrate maxima independently.
 - Keep v3 sealed and complete independent phase review before P7.
   Roman requires verified coordinates and download approval.
 
@@ -141,6 +148,12 @@ Updated: 2026-12-18 13:38 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_direction_report.py
+.venv/bin/python scripts/s3_signal_budget.py
+.venv/bin/python scripts/s3_refined_report.py
+.venv/bin/python scripts/s3_map_report.py
+.venv/bin/python scripts/s3_patch_report.py
+.venv/bin/python -m pytest -q tests/test_refinement.py tests/test_map_background.py tests/test_s3_patch.py
 .venv/bin/python scripts/s3_arc_report.py
 .venv/bin/python scripts/s3_basis_summary.py
 .venv/bin/python -m pytest -q tests/test_conjugate.py

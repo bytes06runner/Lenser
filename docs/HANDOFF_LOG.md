@@ -343,3 +343,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   pair basis. Detection missed the goal. See P6_conjugate and its review.
 - All runs concluded. No active Kaggle work. Next separate template
   direction from search-grid error on spent galaxies. Keep v3 sealed.
+
+## 2026-12-18 17:00 IST | Account A | Phase P6 | a11a147
+- D-234 through D-240 checked exact coordinates, penalised scoring,
+  signal attenuation, distant predictors and hidden apertures.
+  See P6_direction and its development audit. No detection promotion.
+- Mac GPU optical checks finished. No new Kaggle job. Keep v3 sealed.
+  Next diagnose how much of a hidden source is visible in other arcs.
