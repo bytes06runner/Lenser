@@ -199,3 +199,9 @@ def test_position_contrast_matches_explicit_pairing():
     assert result['lower'] == pytest.approx(1/3)
     with pytest.raises(ValueError,match='invalid'):
         contrast(grid,target,z[:2],.1,draws)
+
+
+def test_strength_and_position_contrast_replay():
+    from scripts import s3_strength_report as strength, s3_position_contrast as contrast
+    assert strength.report() == (P.ROOT/'docs/generated/P6_strength.md').read_text()
+    assert contrast.report() == (P.ROOT/'docs/generated/P6_position_contrast.md').read_text()

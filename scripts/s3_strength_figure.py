@@ -54,13 +54,13 @@ def plot(out):
             ax.set_xticks(np.arange(0,top,.5))
             ax.set_yticks(np.arange(0,top,.5))
             loc,false,quiet = pts[:,3:].sum(0).astype(int)
-            ax.text(.5,-.16,f'{loc} located   /   {false} false alarms   /   {quiet} quiet',ha='center',
+            ax.text(.5,-.16,f'{loc} located   /   {false} false alarm{"s" if false!=1 else ""}   /   {quiet} quiet',ha='center',
                     transform=ax.transAxes,weight='bold',fontsize=10)
         axes[0].set_ylabel('With halo   /   cutoff')
         legend = [Line2D([],[],color=teal,marker='D',ls='',label=f"Within {cfg['localization']} arcsec and positive gain"),
                   Line2D([],[],color=grey,marker='o',ls='',label='Other pairs'),
                   Line2D([],[],color=rust,ls='--',label='Alarm cutoff')]
-        fig.legend(handles=legend,ncol=3,frameon=False,loc='upper left',bbox_to_anchor=(.029,.833))
+        fig.legend(handles=legend,ncol=3,frameon=False,loc='upper left',bbox_to_anchor=(.029,.845))
         fig.text(.515,.104,'Without halo   /   cutoff',ha='center',size=11)
         fig.text(.04,.036,'Green area marks an alarm only after adding the halo. Quiet hits also require a nearby position and completed fits on both images.',color=grey)
         with out.open('xb') as f:

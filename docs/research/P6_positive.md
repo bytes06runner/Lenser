@@ -140,3 +140,39 @@ and reduces the allowed strength range. All images must match the earlier
 Kaggle hashes. Scores use separate cutoffs with equal calibration budgets.
 Neither an optimiser success code nor an improvement on these reused
 images establishes generalisation.
+
+## What the corrected rerun established
+
+[Paired refit results](../generated/P6_strength.md) · [Position map diagnostic](../generated/P6_position_contrast.md)
+
+![Scores with and without the same simulated halo](../generated/figures/P6_strength.png)
+
+The corrected searches cleared the completion screen. Neither recovered
+a small halo at the calibrated cutoff. Several winners still hit the
+allowed strength limit. The smaller template also changed the maximum
+allowed strength, so the result does not isolate the effect of mass.
+
+The simulated negative image gives a useful diagnostic. Subtracting its
+preliminary response map often moves the maximum closer to the injection.
+An unrelated galaxy does not give the same pattern. This comparison
+changes both the source light background and the degree of noise
+cancellation. The result is consistent with a location signal hidden by
+other structure. Its size under independent noise remains unknown.
+
+Before learning a correction, repeat the diagnostic with an independent
+noise draw on the same latent galaxy and lens. Then test whether a model
+can predict the background from only the image being searched. Use new
+galaxies for calibration and evaluation. Keep the injected position and
+the matching no-halo image out of that model's inputs.
+
+The corrected worker is pinned in the [launcher](../../kaggle/jobs/p6_s3_strength/launch.py).
+The [archived result](../../results/p6/s3_strength_v1.json) records the
+software environment. The comparison needs the same rendered bytes,
+which can differ across machines. These public replays use only saved
+results. For the figure, supply a new output path.
+
+```sh
+.venv/bin/python scripts/s3_strength_report.py
+.venv/bin/python scripts/s3_position_contrast.py
+.venv/bin/python scripts/s3_strength_figure.py /tmp/lenser_strength.png
+```
