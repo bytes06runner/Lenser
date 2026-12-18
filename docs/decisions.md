@@ -2958,3 +2958,19 @@ signed mismatch at every selected peak. Use the clean target only to
 diagnose weighted error and the component along the old search direction.
 Compare paired differences across galaxies. Store interleaved batches
 to bound runtime. No detection claims, threshold changes or new data.
+
+### D-249 | Widen the source throughout the blind fitting procedure
+
+An engineering check of the wider fit used the same spent scene as
+D-248. Repeat the complete D-242 scan on every old calibration and
+evaluation exposure. Start from the original analytic estimate, then
+jointly refit the lens and a wider light grid at the same spacing.
+Change only the node count in the reconstruction. Retain the weighted
+method's separate correction basis. The local score approximation
+still permits signed adjustments. Use the Mac GPU for the optical
+cross-check and sparse solvers for the fits. Save calibration first,
+then interleaved evaluation batches under its hash. Compare nearby
+peaks, false alarms and thresholded recovery with separate calibration
+for each method. Use paired galaxy resampling at fixed cutoffs for
+the primary random-area joint method. Reused images cannot confirm
+an improvement. Defer any new development sample until review.
