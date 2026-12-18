@@ -1,4 +1,5 @@
 """Nonnegative source reconstruction and paired nonlinear deflection tests."""
+import hashlib
 import numpy as np
 from numba import njit
 from scipy.ndimage import gaussian_filter
@@ -113,7 +114,9 @@ class PositiveRefit:
         hi = self.hi.copy()
         if index is None:
             hi[12] = 0.
-        field = self.fields[0 if index is None else index]
+        # A bound fixed at zero alone still passes a template-dependent
+        # gradient to L-BFGS-B. Remove the field from every null solve.
+        field = np.zeros_like(self.fields[0]) if index is None else self.fields[index]
         def fun(y):
             value, g = self.loss(y*self.scale, field, obs, weight)
             return value, g*self.scale
@@ -124,13 +127,15 @@ class PositiveRefit:
         if not np.isfinite(result.fun) or not np.isfinite(x).all():
             raise ValueError('nonfinite refit')
         at_bound = (x <= self.lo+1.e-9) | (x >= hi-1.e-9)
-        return x, dict(cost=float(result.fun), status=int(result.status), steps=int(result.nit),
+        projected = result.x - np.clip(result.x-result.jac, self.lo/self.scale, hi/self.scale)
+        return x, dict(vector_sha256=hashlib.sha256(x.tobytes()).hexdigest(),
+                       projected_inf=float(np.max(np.abs(projected))), cost=float(result.fun), status=int(result.status), steps=int(result.nit),
                        lens_bound=bool(at_bound[:12].any()), active_nodes=int(at_bound[13:].sum()),
                        strength=float(x[12]), upper=bool(x[12] >= self.hi[12]-1.e-9))
 
     def rank(self, x, obs, weight):
         """Screen the full grid at the fitted source, projecting out lens derivatives."""
-        u, v, scale, log = self.rays(x, self.fields[0])
+        u, v, scale, log = self.rays(x, np.zeros_like(self.fields[0]))
         z = x[13:]
         light = _sample(u, v, self.n, self.step, z, z, False)
         residual = (obs-self.blur@light)*weight
@@ -144,7 +149,8 @@ class PositiveRefit:
                      (self.blur@templates)*weight[:, None])
         return z, np.sqrt(np.mean(residual**2))
 
-    def measure(self, image, params):
+    def fit_null(self, image, params):
+        """Solve both template-independent fits once for this image."""
         f, cfg = self.f, self.cfg
         i, j = (np.asarray(image.shape)-f.n)//2
         data = image[i:i+f.n, j:j+f.n]
@@ -152,10 +158,24 @@ class PositiveRefit:
         sigma = np.sqrt(f.sky**2+np.maximum(gaussian_filter(data, 1.), 0)).ravel()
         obs, weight = data.ravel()/peak, peak/sigma
         x, initial = self.solve(self.start(np.asarray(params), peak), None, obs, weight, cfg['initial_steps'])
+        _, null = self.solve(x, None, obs, weight, cfg['refine_steps'])
+        for array in (obs, weight, x):
+            array.setflags(write=False)
+        return obs, weight, x, initial, null
+
+    def measure(self, image, params):
+        return self.search(self.fit_null(image, params))
+
+    def search(self, shared):
+        """Use the identical fitted source and lens, including all active bounds."""
+        obs, weight, x, initial, null = shared
+        cfg = self.cfg
+        if x[12] != 0 or len(x) != len(self.scale):
+            raise ValueError('invalid no-halo state')
+        if hashlib.sha256(x.tobytes()).hexdigest() != initial['vector_sha256']:
+            raise ValueError('changed no-halo state')
         rank, rms = self.rank(x, obs, weight)
         order = np.argsort(-rank, kind='stable')[:cfg['shortlist']]
-        # Give the null an equal continuation from the same starting point.
-        _, null = self.solve(x, None, obs, weight, cfg['refine_steps'])
         trials, solutions = [], []
         for index in order:
             fit, row = self.solve(x, index, obs, weight, cfg['refine_steps'])

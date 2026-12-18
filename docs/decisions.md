@@ -2519,3 +2519,23 @@ well as evaluation. Report the raw and completed hits and quiet recoveries
 at each method's cutoff. No dropping failed images. No fresh evidence or
 advancement from this rerun, irrespective of its outcome. See the locked
 settings in `configs/p6_s3_strength_v1.yaml`.
+
+### D-220 | Share the no-halo fit across the paired searches
+
+The initial Kaggle attempt at D-219 stopped during calibration because
+the two initial solutions differed. The amplitude was fixed at zero but
+the optimiser still received a template-dependent gradient in that
+coordinate. The discrepancy reproduced on locally rendered inputs.
+Set the entire deflection field to zero for all null solves. Compute the
+initial state and the independent null continuation once per image, make
+the arrays read-only, then give the same state to both searches. Keep
+the retry from each winning candidate separate. Check the fitted vector
+digests and residual scales, and record the projected gradient in scaled
+optimiser coordinates. The gradient is diagnostic only.
+
+Keep the original COSMOS hash check. Local renderings differ from the
+archived Kaggle bytes, so use the same private Kaggle environment for the
+comparison. Reuse the original script and result name only because the
+failed attempt produced no result. The earlier D-214 record stays fixed.
+A comparison with D-214 now changes both the null implementation and
+iteration limits. The extended and targeted methods share the correction.

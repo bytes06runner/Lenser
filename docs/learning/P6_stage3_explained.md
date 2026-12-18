@@ -551,3 +551,12 @@ a smaller halo bends light and narrows how strongly it can bend it.
 Both use the same images. This helps diagnose the method without
 spending another sample of galaxies. The [position check](../generated/P6_positive_positions.md)
 shows whether the correct area reaches the final fit at all.
+
+### Giving both searches the same start
+
+When fitting a galaxy without an added halo, the assumed halo shape
+should have no effect. Even a parameter pinned to zero can still give
+the optimiser information about a possible bend. We now remove that
+bend from the calculation entirely and share one starting fit between
+the searches. We save a fingerprint of each fitted vector so a reader
+can check that both began from the same galaxy and lens.

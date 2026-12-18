@@ -120,3 +120,27 @@ def test_public_search_audits_replay():
     np.testing.assert_allclose(s3_positive_audit.holm([.03,.03,.001]),[.06,.06,.003])
     with pytest.raises(ValueError):
         s3_positive_relative.peak([2.,2.])
+
+
+def test_shared_null_independent_of_template():
+    from copy import deepcopy
+    rng, m, x = fixture()
+    m.joint.scan.grid = rng.normal(size=(4, 2))
+    m.cfg.update(initial_steps=25, refine_steps=8)
+    other = deepcopy(m)
+    other.fields *= .4
+    other.hi[12] = 1.5
+    params = np.r_[6., 5., 0., 6., x[:12]]
+    image = rng.uniform(1., 440., size=(m.f.n, m.f.n))
+    first, second = [model.fit_null(image, params) for model in (m, other)]
+    for a,b in zip(first[:3],second[:3]):
+        np.testing.assert_array_equal(a,b)
+        assert not a.flags.writeable
+    assert first[3:] == second[3:]
+    a,b = m.search(first), other.search(first)
+    assert all(a[k]==b[k] for k in ('rms','initial','null'))
+    assert a['ranking'] != b['ranking']
+    changed = first[2].copy()
+    changed[0] += .01
+    with pytest.raises(ValueError, match='changed no-halo'):
+        other.search((*first[:2],changed,*first[3:]))

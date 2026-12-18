@@ -121,11 +121,12 @@ def measure(task):
         for image in ([images[0]] if calibration else [images[0],images[2]]):
             fit = models['long'].joint.measure(image)
             state = fit['source_fit']
+            shared = models['long'].fit_null(image,state['params'])
             for arm,method in models.items():
-                result = method.measure(image,state['params'])
+                result = method.search(shared)
                 result['start_failed'] = bool(min(fit['start_status']+state['status'])<=0)
                 out[arm].append(result)
-            if out['long'][-1]['initial'] != out['small'][-1]['initial']:
+            if any(out['long'][-1][k] != out['small'][-1][k] for k in ('initial','null','rms')):
                 raise ValueError('initial solution changed')
         output[view] = out
     return output
