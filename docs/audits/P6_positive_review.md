@@ -59,3 +59,19 @@ initial fitted vector and common continuation. The winning alternative
 determines the separate restart for each search. Tests reverse the search
 order and perturb the stored starting vector. The comparison with the
 historical method includes this solver change.
+
+## Corrected Kaggle output
+
+Independent recomputation from the archived scores verified the pinned
+revision, configuration, image-hash records, galaxy separation and
+common initial and continued fit digests. The [recovery table](../generated/P6_strength.md)
+and [position contrast](../generated/P6_position_contrast.md) reproduce,
+including the unrelated-galaxy control and paired intervals. The review
+compared archived digests. It did not obtain the worker's raw pixels or
+fitted parameter vectors for separate hashing.
+
+Both corrected methods passed the solver completion check. Neither
+returned a flag at a correct location in either view. Several successfully
+terminated fits have large projected steps, so the check is evidence of
+termination only. The location gain from subtraction requires counterfactual
+images and originally included common noise draws.

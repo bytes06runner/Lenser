@@ -2590,3 +2590,11 @@ and profile draws. Reproduce the initial local image bytes internally
 and hash all new observations. Local and Kaggle source rendering differ
 at the byte level. Do not combine maps across environments. The earlier
 Kaggle comparison still requires matching image hashes.
+
+### D-225 | Retain the independent-noise check and separate its interpretation
+
+Replay the crossed contrasts from archived maps after verifying scene IDs,
+foreground hashes, physical coordinates and parents. The gain relative to
+the blind search disappears on average when the noise is independent.
+Retain the comparison with halo-free differences as a distinct diagnostic.
+Do not infer equivalence or treat simulated subtraction as an observable.
