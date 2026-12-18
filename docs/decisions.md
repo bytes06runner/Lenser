@@ -2775,3 +2775,19 @@ negatives. Report edge and compact recovery, the two single changes
 and ranking across different galaxies as secondary diagnostics.
 Exclude every earlier location cohort. Never supply coordinates or
 a matched companion to the search. Keep v3 sealed.
+
+### D-236 | Retain the negative comparison and isolate signal loss
+
+D-235 improved proximity for random placements without increasing
+successful detection. Keep all comparisons and the old reference.
+The revised score is a valid local penalised improvement. It has no
+demonstrated recovery advantage here. Treat all groups as spent.
+
+On D-234 fits, compute a post-hoc upper bound on the old signal-only
+score by completing the square in amplitude. Compare free directions,
+directions orthogonal to lens changes and individual source-adjusted
+directions. The reference cutoff stays fixed solely for interpretation.
+See [the derivation](research/P6_direction.md) and
+[the review](audits/P6_direction_review.md). Next check prediction
+in withheld arc regions on spent images, with halo-free controls.
+Keep the sealed ladder closed.

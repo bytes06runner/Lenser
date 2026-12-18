@@ -191,3 +191,17 @@ This is like choosing new axes to describe the same measurements. It can
 matter because the scoring rule discounts unusually large errors along
 each axis. The [comparison](../generated/P6_arc_basis.md) also tests
 unmatched pixels, scrambled matches and the original axes.
+
+### Can the search point closer yet still miss a halo?
+
+Yes. The detector has to choose a location even on an image without a
+halo. An alarm also requires that the evidence beat a cutoff set using
+other galaxies without halos. Searching more places can raise that cutoff.
+
+We corrected a position-dependent multiplier in the old score. A separate
+calculation refitting the local lens and galaxy adjustments agreed with
+the correction. The [fresh comparison](../generated/P6_refined.md) still
+missed the random targets. In a [simulation check](../generated/P6_signal_budget.md),
+much of what the halo changed could also be explained by adjusting the
+main lens. That is why the next question is whether other parts of the
+image can constrain those adjustments.
