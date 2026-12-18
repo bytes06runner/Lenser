@@ -2550,3 +2550,15 @@ D-214 record. Report the projected step at the winning fit as a diagnostic
 in the scaled optimiser coordinates. Preserve the status-based guard and
 the original denominators. Count changed positions only where both
 methods returned a positive gain.
+
+### D-222 | Measure changes to the position map in simulation only
+
+Before reading the corrected comparison, define a paired diagnostic for
+the preliminary response maps. Compare the blind maximum to the maximum
+after subtracting the matching negative map. Check every unrelated
+negative as a descriptive control. Keep the recorded localisation radius,
+positive maxima, full denominators and paired galaxy resampling. The
+target coordinates enter scoring only. These maps come from the same
+earlier groups and shared noise. There is no matched negative in the sky.
+This cannot establish individual detection, a physical sensitivity limit
+or a method suitable for survey use.

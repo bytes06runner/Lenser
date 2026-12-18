@@ -568,3 +568,12 @@ search. A search may finish and still miss the simulated halo. Read the
 completion counts separately from the correct detections. A large
 projected step means the optimiser still has a direction it can move in
 despite the constraints. A small step alone cannot establish the best fit.
+
+### Looking for the part of the image that changed
+
+In a simulation we can take the halo out and compare where the search
+points. The position contrast script subtracts two maps of scores for
+the same scene. It checks what happens when the other map comes from a
+different galaxy, too. The same simulated noise draws can cancel in the
+matched pair. A telescope cannot take a second picture with the halo
+removed. This test helps diagnose what the search sees.

@@ -179,3 +179,23 @@ def test_verify_search_requires_reference_only_for_original():
     s['null'] = dict(cost=4.,strength=.1)
     with pytest.raises(ValueError,match='nonzero null'):
         verify_score(s,grid,cfg,require_source=False)
+
+
+def test_position_contrast_matches_explicit_pairing():
+    from scripts.s3_position_contrast import contrast
+    grid = np.eye(2)
+    z = np.array([[[7.,0.],[8.,4.]],[[0.,0.],[0.,0.]],[[1.,2.],[3.,2.]]])
+    target = grid[[1,1,0]]
+    draws = np.array([[0,1,2],[2,1,0]])
+    result = contrast(grid,target,z,.1,draws)
+    assert (result['blind'],result['matched'],result['gain'],result['loss']) == (1,2,1,0)
+    hits = []
+    for i in range(3):
+        for j in range(3):
+            if i!=j:
+                change = z[i,1]-z[j,0]
+                hits.append(change.max()>0 and np.array_equal(grid[change.argmax()],target[i]))
+    assert result['other'] == pytest.approx(np.mean(hits))
+    assert result['lower'] == pytest.approx(1/3)
+    with pytest.raises(ValueError,match='invalid'):
+        contrast(grid,target,z[:2],.1,draws)
