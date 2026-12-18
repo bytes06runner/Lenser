@@ -65,7 +65,20 @@ def robust_gain(rows, n_lens, df, device):
     return (cost(residual)-cost(residual-temp)).sum(0).cpu().numpy().astype(float)
 
 
-def scan(fit, u, v, w, residual, lens, templates, cfg):
+def rotate(values, weight, pairs):
+    """Complete each pair difference to an orthogonal basis, retaining all rows."""
+    i,j = pairs.T
+    if len(np.unique(pairs))!=pairs.size or np.any(weight<=0):
+        raise ValueError('non-disjoint pairs or invalid noise')
+    sigma = 1./weight
+    norm = np.hypot(sigma[i],sigma[j])
+    out = values.copy()
+    out[i] = contrast(values,weight,pairs)
+    out[j] = (sigma[j,None]*values[i]+sigma[i,None]*values[j])/norm[:,None]
+    return out
+
+
+def scan(fit, u, v, w, residual, lens, templates, cfg, *, keep_common=False):
     xy,uv,jac = geometry(u,v,fit)
     separation = cfg['min_separation_fwhm']*fit.sigma*np.sqrt(8*np.log(2))
     pairs = match(xy,uv,jac,separation,cfg['max_source_pixels'],cfg['device'])
@@ -78,5 +91,10 @@ def scan(fit, u, v, w, residual, lens, templates, cfg):
         if result is None:
             raise ValueError('insufficient independent pairs for lens projection')
         maps[name] = result
+        if keep_common:
+            key = 'basis' if name=='arc' else 'rolled_basis'
+            maps[key] = robust_gain(rotate(values,w,order),lens.shape[1],cfg['student_df'],cfg['device'])
+    if keep_common:
+        maps['unrotated'] = robust_gain(values,lens.shape[1],cfg['student_df'],cfg['device'])
     return maps, dict(pairs=pairs.tolist(), count=len(pairs), device=cfg['device'],
                       median_offset=float(np.median(np.linalg.norm(uv[pairs[:,0]]-uv[pairs[:,1]],axis=1))))

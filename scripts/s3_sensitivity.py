@@ -24,10 +24,14 @@ SECOND = ROOT/'results/p6/s3_local_variance_v1.json'
 REPEAT = ROOT/'configs/p6_s3_position_repeat_v1.yaml'
 CONJUGATE = ROOT/'configs/p6_s3_conjugate_v1.yaml'
 REPEATED = ROOT/'results/p6/s3_position_repeat_v1.json'
+ARC_BASIS = ROOT/'configs/p6_s3_arc_basis_v1.yaml'
+ARC_RESULT = ROOT/'results/p6/s3_conjugate_v1.json'
 CASES = ('negative', 'area', 'edge', 'compact')
 
 
 def methods(cfg):
+    if cfg.get('arc_basis'):
+        return ARMS+('arc','scrambled','basis','rolled_basis','unrotated')
     if 'conjugate' in cfg:
         return ARMS+('arc','scrambled')
     if 'residual_width_psf' in cfg:
@@ -35,13 +39,13 @@ def methods(cfg):
     return ARMS
 
 
-def plan(local=False, repeat=False, conjugate=False):
+def plan(local=False, repeat=False, conjugate=False, basis=False):
     from lenser.sim.deeplense_like import COMPONENTS
     meta = S.plan()
     override = yaml.safe_load(CONFIG.read_text())
     cfg = dict(meta['small'], **override)
     extra = []
-    if conjugate:
+    if conjugate or basis:
         settings = yaml.safe_load(CONJUGATE.read_text())
         if (local or repeat or set(settings)!={'seed','groups','cal_groups','conjugate'}
                 or settings['seed'] in {cfg['seed'],yaml.safe_load(LOCAL.read_text())['seed'],
@@ -49,6 +53,15 @@ def plan(local=False, repeat=False, conjugate=False):
             raise ValueError('invalid conjugate split')
         cfg.update(settings)
         extra = [file_sha256(p) for p in (CONJUGATE,PRIOR,SECOND,REPEATED)]
+    if basis:
+        addition = yaml.safe_load(ARC_BASIS.read_text())
+        if (set(addition)!={'seed','arc_basis'} or addition['arc_basis'] is not True
+                or addition['seed'] in {cfg['seed'],meta['small']['seed'],override['seed'],
+                                      yaml.safe_load(LOCAL.read_text())['seed'],
+                                      yaml.safe_load(REPEAT.read_text())['seed']}):
+            raise ValueError('invalid basis comparison')
+        cfg.update(addition)
+        extra.extend([file_sha256(ARC_RESULT),file_sha256(ARC_BASIS)])
     if repeat:
         settings = yaml.safe_load(REPEAT.read_text())
         if local or set(settings)!={'seed','groups','position_repeat'} or settings['seed'] in (
@@ -79,6 +92,11 @@ def previous(cfg):
             prior.append([r[view]['scene'] for r in parent[key]])
     noise = read_results(NOISE)['results']['rows']
     prior.append([dict(row, images=[s['image'] for p in row['pairs'] for s in p]) for row in noise])
+    if cfg.get('arc_basis'):
+        fourth = read_results(ARC_RESULT)
+        if fourth['provenance']['git_dirty'] or fourth['provenance']['config']['config']!=plan(conjugate=True)['config']:
+            raise ValueError('invalid prior arc experiment')
+        prior.append(fourth['results']['rows'])
     if 'conjugate' in cfg:
         third = read_results(REPEATED)
         if third['provenance']['git_dirty'] or third['provenance']['config']['config']!=plan(repeat=True)['config']:
@@ -258,8 +276,9 @@ if __name__=='__main__':
     parser.add_argument('--local-variance',action='store_true')
     parser.add_argument('--position-repeat',action='store_true')
     parser.add_argument('--conjugate',action='store_true')
+    parser.add_argument('--arc-basis',action='store_true')
     args = parser.parse_args()
-    meta = plan(args.local_variance,args.position_repeat,args.conjugate)
+    meta = plan(args.local_variance,args.position_repeat,args.conjugate,args.arc_basis)
     stamp = provenance.code_fingerprint(ROOT)
     prov = provenance.collect(seed=meta['config']['seed'],config=dict(meta,fingerprint=stamp),
         dataset_version='P6 COSMOS position and concentration development',
@@ -268,6 +287,6 @@ if __name__=='__main__':
     if prov['git_dirty'] or args.out.exists():
         parser.error('requires clean code and a fresh output')
     result = run(meta['config'],args.workers)
-    if stamp != provenance.code_fingerprint(ROOT) or meta != plan(args.local_variance,args.position_repeat,args.conjugate):
+    if stamp != provenance.code_fingerprint(ROOT) or meta != plan(args.local_variance,args.position_repeat,args.conjugate,args.arc_basis):
         raise RuntimeError('changed inputs')
     write_results(args.out,results=result,provenance=prov)

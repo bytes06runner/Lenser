@@ -97,7 +97,8 @@ def measure(model, image):
     extra = {}
     if 'conjugate' in cfg:
         from lenser.conjugate import scan
-        maps, info = scan(f,u,v,w,residual,blur@lens,blur@field,cfg['conjugate'])
+        maps, info = scan(f,u,v,w,residual,blur@lens,blur@field,cfg['conjugate'],
+                          keep_common=cfg.get('arc_basis',False))
         scores.update(maps)
         extra = dict(arc=info, start_status=fit['start_status'], source_status=state['status'])
     failed = min(fit['start_status']+state['status']) <= 0 or initial['status'] or continued['status']

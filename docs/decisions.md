@@ -2707,3 +2707,21 @@ noiseless perturbation through the contrast and lens projection. Compare
 the remaining norm with the projected model mismatch in the true signal
 direction. This oracle calculation explains losses and is unavailable to
 a detector. The extra replay is for diagnosis only.
+
+### D-232 | Preserve common light and unpaired pixels
+
+D-231 found severe signal loss from differencing and removing flexible
+lens terms. Keep the earlier match and add its orthogonal complement
+for each pair. Pass unpaired pixels through unchanged. This preserves
+the full noise-scaled signal norm before projecting out lens changes.
+The Student loss is coordinate dependent. Compare it to the same loss
+on original pixels and on rotated, scrambled pairs. No selection of
+a preferred method from the evaluation results.
+
+Use a disjoint development cohort excluding every D-230 galaxy.
+Calibrate whole-image maxima as before. Primary screen is basis minus
+weighted on random-area correctly flagged positions with inherited
+paired bootstrap and numerical and negative guards. Check the original
+arc contrast and the additional controls descriptively. A contribution
+from matching needs support over both unrotated and rolled controls.
+No adjustment to the original detection or location decisions.

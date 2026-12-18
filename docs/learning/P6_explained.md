@@ -162,3 +162,22 @@ has to pick a spot either way. In the [repeat](../generated/P6_position_repeat.m
 the halo genuinely helped point the search near selected sharp edges.
 Only the [alarm test](../generated/P6_repeat_detection.md) also asks whether
 the image gave enough reason to announce a detection. That remains open.
+
+## Why compare different arcs of one galaxy?
+
+A gravitational lens can show different views of the same background
+star-forming region, sometimes with a mirror reversal. An extra bright
+knot in the background should contribute to all those views. A small
+halo can bend the light of one view more strongly. D-230 looks for this
+difference within a single exposure.
+
+We compare the light left over after fitting the galaxy. Each view can
+have different magnification, so even two rays that meet at the same
+point may gather light from different surroundings. The comparison
+with scrambled pairs checks whether matching matters. A separate
+negative image checks how often an alarm fires without a halo.
+
+D-231 repeats the calculation with the simulated truth available only
+for diagnosis. It checks how much true signal remains after subtracting
+the views and fitting the main lens. See the [method](../research/P6_conjugate.md)
+and the [signal audit](../generated/P6_arc_replay.md).

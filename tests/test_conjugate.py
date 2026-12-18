@@ -110,3 +110,27 @@ def test_cutoff_certificate_includes_calibration_uncertainty():
     assert not stable_cutoff(cal,np.array([[2.15,.1]]),1)
     cal[0,1]=1.
     assert not stable_cutoff(cal,np.array([[3.,.1]]),1)
+
+
+def test_pair_basis_preserves_signal_norm_and_lens_projection():
+    from lenser.conjugate import rotate
+    rng = np.random.default_rng(41)
+    z = rng.standard_normal((29,8))
+    w = rng.lognormal(size=len(z))
+    pairs = rng.permutation(len(z))[:20].reshape(-1,2)
+    y = rotate(z,w,pairs)
+    np.testing.assert_allclose(z.T@z,y.T@y,atol=1.e-12)
+    np.testing.assert_allclose(y[pairs[:,0]],contrast(z,w,pairs))
+    def remove(mat):
+        b,v = mat[:,:3],mat[:,3:]
+        return v-b@np.linalg.lstsq(b,v,rcond=None)[0]
+    np.testing.assert_allclose(remove(y),rotate(remove(z),w,pairs),atol=1.e-12)
+    with pytest.raises(ValueError):
+        rotate(z,w,np.vstack([pairs,pairs[0]]))
+
+
+def test_new_sample_excludes_all_arc_rows():
+    cfg = s.plan(basis=True)['config']
+    assert s.previous(cfg)[-4]==s.read_results(s.ARC_RESULT)['results']['rows']
+    assert set(s.methods(cfg))-set(s.methods(s.plan(conjugate=True)['config']))=={
+        'basis','rolled_basis','unrotated'}
