@@ -2736,3 +2736,19 @@ against other galaxies. Do not promote either. Use the [paired comparison](gener
 and [ranking check](generated/P6_basis_summary.md) together.
 The next diagnostic should isolate template direction and location error
 on spent data. No new sealed evaluation or phase change.
+
+### D-234 | Separate grid spacing from template and reconstruction error
+
+Use only spent D-230 evaluation groups. Recreate all images and verify
+their original fitted parameters and nearest-position weighted scores.
+At fixed negative fit compare the nearest grid, exact coordinates,
+exact coordinates with the injected halo profile, finite deflection
+at those parameters, and the true noiseless change. Include a smoothed
+gradient at the exact location with the standard profile. Measure
+direction after projecting out lens derivatives and response after
+accounting for flexible source light. Compare absolute model error
+along that direction to the projected signal. Refit each injected
+image separately to examine the effect of adding its exact position
+to the weighted search. Keep the old cutoff solely as a diagnostic.
+Bootstrap whole galaxies. All exact-position tests use privileged
+simulation information and cannot establish detector performance.
