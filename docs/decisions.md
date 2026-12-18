@@ -2974,3 +2974,29 @@ peaks, false alarms and thresholded recovery with separate calibration
 for each method. Use paired galaxy resampling at fixed cutoffs for
 the primary random-area joint method. Reused images cannot confirm
 an improvement. Defer any new development sample until review.
+
+### D-250 | Check calibration sensitivity and competing peaks
+
+On the same development archives resample the calibration negatives
+and evaluation groups independently with shared draws across methods.
+Recompute the strict order-statistic cutoffs and compare paired changes
+in false alarms and hits. For the random placements separate the best
+nearby and outside scores at the same coordinates in injected and
+negative exposures. Compare the margin changes between those exposures
+and check whether residual rescaling affects the conclusion. This is
+post hoc. Negative companions have separate noise realisations.
+
+### D-251 | Can the existing search grid find a halo with known host geometry?
+
+Use D-242 again. Fix the source and main lens to the simulator values
+and evaluate the noisy data against the entire old template bank. No
+individual injected position or profile enters template construction.
+Use the exact independent Gaussian variances of this simulator, including
+the variance-dependent normalisation. Calibrate maxima separately on
+the same negative calibration set and compare to both previous joint
+searches. Random area remains primary. Also compute the expected
+log-likelihood ratio analytically with the true simulated mean and
+variance. Only use it to assess where the noise-averaged map peaks.
+Verify counts at null and a preselected grid point against the full
+renderer. The exercise uses privileged information, changes the optics
+and scoring rule, and cannot establish a detection limit.
