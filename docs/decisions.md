@@ -2866,3 +2866,31 @@ lens derivatives, diagonal covariance and without halo compensation.
 Secondary measures are fixed-strength and unit-direction cross-galaxy
 ranking, paired by galaxy as in D-240. Test a blind development detector
 separately before drawing any detection conclusions. No sealed data.
+
+### D-242 | Blind joint search and a separate targeted repeat
+
+D-241 improved predictive loss versus detector noise, but splitting
+orientation deviations lowered mean loss further. Joint fixed-strength
+ranking merits a repeat on new galaxies. Freeze the following exploratory
+comparisons before generating any new scores. Select using the inherited
+exclusions plus every D-235 galaxy. All earlier groups are spent.
+
+Blind search. Supply only an individual noisy exposure. Compare the
+original weighted search with a local joint lens and shared source
+profile on the original grid. Use a finite deflection through the
+fitted source. Retain the gradient prior on the adjusted light itself.
+Use the inherited global residual variance scaling and separate
+negative calibration of whole-image maxima. A direction-only comparison
+is secondary. Primary is the paired change in correctly flagged and
+located random-area injections, joint versus weighted. Keep D-235
+false alarm and fit guards. Report edge and compact placements, negative
+companion control and ranking separately.
+
+Targeted repeat after blind maps are saved. Supply the random-area
+position to each member of the new evaluation pairs. Repeat the D-241
+exterior comparison of joint versus noise fixed-strength cross-galaxy
+ranking with whole-galaxy paired intervals. Require a positive lower
+limit and the inherited fit guard. Check shared versus split loss
+on negative exposures and report Z as secondary. The known-position
+comparison cannot certify blind detection. No tuning across the two
+analyses. Do not open the sealed ladder.

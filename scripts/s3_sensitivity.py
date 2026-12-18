@@ -92,6 +92,9 @@ def previous(cfg):
             prior.append([r[view]['scene'] for r in parent[key]])
     noise = read_results(NOISE)['results']['rows']
     prior.append([dict(row, images=[s['image'] for p in row['pairs'] for s in p]) for row in noise])
+    if cfg.get('arc_search'):
+        from scripts import s3_refined_report
+        prior.append(s3_refined_report.replay()[1]['rows'])
     if 'refinement' in cfg:
         fifth = read_results(ROOT/'results/p6/s3_arc_basis_v1.json')
         if fifth['provenance']['git_dirty'] or fifth['provenance']['config']['config']!=plan(basis=True)['config']:
