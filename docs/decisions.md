@@ -3047,3 +3047,32 @@ private output can preserve checkpoints. A completed transfer is
 insufficient. Reject marked outputs and require every part, the pinned
 commit and the calibrated cutoffs before reporting. The original
 attempt left no completed calibration to reuse.
+
+### D-254 | Compare frozen and refitted sources with a common objective
+
+Independent replay of D-252 flagged sparse discordant hits and a
+sensitive calibration tail. Add exact paired tests at fixed cutoffs
+and resample calibration and evaluation groups separately. All these
+checks are exploratory. See the [sensitivity table](generated/P6_arc_calibration.md).
+
+Implement a reference calculation in src/lenser/arc_profile.py and
+share the bounded correction routine with the earlier replay. Test
+against independent dense nonnegative least squares, including changes
+of active constraints, ordering and a stopped fit. The reference
+compares the same fixed-weight quadratic under frozen and refitted
+light. This changes the D-252 likelihood. Recompute both arms with
+this objective before comparing. Fixture checks establish no detection
+performance.
+
+Before full execution keep the D-242 cohort, random-area targets,
+wide grid, padded optics, prior, measured detector weights, estimated
+lens, translation and template bank fixed across arms. Refit the
+source separately at the null and every finite candidate. Use the same
+precision requirement as D-252. Treat any unresolved candidate as an
+incomplete run. Do not drop difficult fits. Use the larger of zero and
+the separately calibrated order-statistic cutoff for each arm. Require
+strict exceedance. Report false alarms, hits, quiet hits and ranking
+with paired differences, resampling both splits. Also compare change
+in nearby versus outside margins under injection and its negative
+companion. Require independent solver and candidate-order checks before
+relying on accelerated results. Remain on spent development data.

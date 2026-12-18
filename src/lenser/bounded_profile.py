@@ -71,3 +71,23 @@ def qr_gap(matrix, rhs, lo, hi, solutions):
         raise ValueError('unreliable triangular solve')
     return dict(gaps=gaps.tolist(), triangular_rcond=float(rcond),
                 residual=err.tolist(), projected_norm=np.linalg.norm(p,axis=0).tolist())
+
+
+def refine_light(matrix,rhs,coeff,limit):
+    """Recenter the identical quadratic so the solver can resolve small improvements."""
+    old = coeff[:,0]
+    residual = rhs-matrix@old
+    delta,_,_,nit = solve(matrix,residual[:,None],-old,np.full_like(old,np.inf),limit)
+    x = old+delta[:,0]
+    r = matrix@x-rhs
+    if (x<0).any() or not r@r <= residual@residual+1.e-9:
+        raise ValueError('infeasible or worse correction')
+    # Check the final vector directly, including any roundoff in the addition.
+    g = matrix.T@r
+    p = np.where((x==0)&(g>0),0.,g)
+    h = (matrix.T@matrix).tocsc()
+    d = splu(h,permc_spec='MMD_AT_PLUS_A').solve(p)
+    gap = .5*(p@d)
+    if not (0<=gap<np.inf and np.linalg.norm(h@d-p)<=1.e-7*max(1.,np.linalg.norm(p))):
+        raise ValueError('unstable correction')
+    return x[:,None],np.array([.5*(r@r)]),np.array([gap]),nit

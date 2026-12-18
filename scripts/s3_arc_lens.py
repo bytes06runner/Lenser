@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts import s3_arc_origins as O
 from lenser import provenance
-from lenser.bounded_profile import solve
+from lenser.bounded_profile import refine_light, solve
 from lenser.source_grid import hats, optics
 from lenser.results_io import read_results, write_results
 from lenser.hashing import file_sha256
@@ -74,26 +74,6 @@ def rays(parts, model, x):
     return arm, counts, dict(annular_rms=float(np.sqrt(err[annulus].mean())),
                      rms=float(np.sqrt(np.mean((dx-mx)**2+(dy-my)**2))),
                      outside=bool(np.any(coef<model.lo[2:11]) or np.any(coef>model.hi[2:11])))
-
-
-def refine_light(matrix,rhs,coeff,limit):
-    """Recenter the identical quadratic so the solver can resolve small improvements."""
-    old = coeff[:,0]
-    residual = rhs-matrix@old
-    delta,_,_,nit = solve(matrix,residual[:,None],-old,np.full_like(old,np.inf),limit)
-    x = old+delta[:,0]
-    r = matrix@x-rhs
-    if (x<0).any() or not r@r <= residual@residual+1.e-9:
-        raise ValueError('infeasible or worse correction')
-    # Check the final vector directly, including any roundoff in the addition.
-    g = matrix.T@r
-    p = np.where((x==0)&(g>0),0.,g)
-    h = (matrix.T@matrix).tocsc()
-    d = splu(h,permc_spec='MMD_AT_PLUS_A').solve(p)
-    gap = .5*(p@d)
-    if not (0<=gap<np.inf and np.linalg.norm(h@d-p)<=1.e-7*max(1.,np.linalg.norm(p))):
-        raise ValueError('unstable correction')
-    return x[:,None],np.array([.5*(r@r)]),np.array([gap]),nit
 
 
 def refit(model, coord, w, obs, wide=False, *, return_light=False):
