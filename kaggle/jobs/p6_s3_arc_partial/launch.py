@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 JOB = "kaggle/jobs/p6_s3_arc_partial/job.py"
-PINNED_COMMIT = "efa1a6f64c8f5a20018697c1b3ebab1ffd52b25f"
+PINNED_COMMIT = "6d6fd934a0f39f0f6d051000b0ce0bb80d40bf65"
 EXPECTED_PREREG = "a173c27aa7f1704d0bef24e059ed399de34d4a2a"
 PIP_PINS: list[str] = ["astropy==8.0.3", "scipy==1.16.3", "colossus==1.4.0", "mcfit==0.0.22"]
 EXTRAS = "[sim,halo]"
