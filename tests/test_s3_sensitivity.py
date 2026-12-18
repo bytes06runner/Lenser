@@ -91,3 +91,19 @@ def test_repeat_uses_original_filters_and_excludes_both_cohorts():
     assert s.previous(cfg)[-2]==s.read_results(s.SECOND)['results']['rows']
     with pytest.raises(ValueError):
         s.plan(local=True,repeat=True)
+
+
+def test_repeat_decisions_use_different_evidence():
+    from scripts import s3_position_repeat as p
+    cfg, run, grid = p.R.replay(p.PATH)
+    d = p.R.outcomes(cfg,run,grid)
+    table,_,_ = p.analysis(cfg,run,grid)
+    arm = cfg['position_repeat']['arm']
+    for j,site in enumerate(s.CASES[1:]):
+        result = table[site]
+        assert result['injected']==d['arms'][arm]['near'][:,j].sum()
+        assert result['gain']-result['loss']==result['injected']-result['control']
+    for cutoff in run['cuts']:
+        run['cuts'][cutoff] = np.inf
+    assert p.analysis(cfg,run,grid)[0]==table
+    assert not p.R.outcomes(cfg,run,grid)['arms'][arm]['hits'].any()

@@ -116,6 +116,21 @@ def report(path=PATH):
               f"Incomplete calibration fits {d['cal_failed']}/{cfg['cal_groups']}. "
               f"Evaluation failures by {', '.join(S.CASES)} are {d['failed'].sum(0).tolist()}. "
               f"Numerical guard **{'passed' if d['numerical'] else 'failed'}**. All galaxies remain in the denominator."]
+    lines += ['', '## Does a larger forecast coincide with recovery?', '',
+              'Exploratory median split within each placement. Equal forecasts stay in the lower '
+              'group. Forecast uses the common source-adjusted filter on the negative image. '
+              'Located counts use the primary detector for this table.','',
+              '| Injection | Located below or at median | Located above median | Larger physical change than area | Median change ratio |',
+              '|---|---:|---:|---:|---:|']
+    for j,name in enumerate(S.CASES[1:]):
+        forecast = d['forecast'][:,j]
+        physical = d['physical'][:,j]
+        hits = d['arms'][d['primary']]['hits'][:,j]
+        upper = forecast > np.median(forecast)
+        gains = (physical>d['physical'][:,0]).sum()
+        ratio = np.median(physical/d['physical'][:,0])
+        compare = f'{gains}/{n} | {ratio:.3f}' if j else 'reference | reference'
+        lines.append(f"| {name} | {hits[~upper].sum()}/{(~upper).sum()} | {hits[upper].sum()}/{upper.sum()} | {compare} |")
     return '\n'.join(lines)+'\n'
 
 
