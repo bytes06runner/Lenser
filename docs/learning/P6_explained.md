@@ -142,3 +142,23 @@ the files disagree. Only claims whose audit says PASS are written out in full.
    But they are a bit less typical than real training images, and a distance-based score sees that.
 5. We used the v1 results to choose and tune stage-2 methods. Testing on the same images would reward tuning to
    those images. A fresh, sealed ladder gives an honest test.
+
+## What if the best guess is close, but the detector stays quiet?
+
+Imagine tracing the edge of a bright arc in a galaxy image. A small halo
+moves light across that edge. The same movement across a uniformly lit
+patch would make less visible difference. Real galaxies have their own
+knots and sharp edges, so even an image without a halo can fool the search.
+
+D-226 lets some residual patterns be explained by changes to the background
+galaxy. D-227 gives less weight to places where the original fit was poor.
+Both test the full image against cutoffs learned from separate negative
+examples. Neither met its detection goal.
+
+D-228 asks a narrower question. Given that a halo was added, how often is
+the best guess close to its position? Compare that with the same question
+on another noisy picture of the same lens with no halo added. The search
+has to pick a spot either way. In the [repeat](../generated/P6_position_repeat.md)
+the halo genuinely helped point the search near selected sharp edges.
+Only the [alarm test](../generated/P6_repeat_detection.md) also asks whether
+the image gave enough reason to announce a detection. That remains open.

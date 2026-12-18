@@ -2659,3 +2659,15 @@ Retain all groups. Separately report the difference in net advantage
 between edge and area, bootstrapping whole galaxies, and the inherited
 alarm checks. The latter remain mandatory for any detection claim.
 The repeat is exploratory development, outside the preregistered tests.
+
+### D-229 | Audit the location result separately from detection
+
+The position-only repeat met its decision rule. Decline to promote
+the detector because the separate random-placement recovery test failed.
+The archived reports now include an exploratory median split by predicted
+response to address a review gap. The figure selects a middle-ranked map
+without looking at the injection outcome. The pixel replay reconstructs
+selection, geometry, physical profiles, noise, digests and failed-fit
+status using the local simulation environment. The activity report reads
+a pinned git history and counts author dates in India, without inferring
+working time. See [review](audits/P6_sensitivity_review.md).
