@@ -1,0 +1,8 @@
+seed: 2026121805
+groups: 72
+cal_groups: 80
+conjugate:
+  device: mps
+  max_source_pixels: 0.75
+  min_separation_fwhm: 2.0
+  student_df: 4.0

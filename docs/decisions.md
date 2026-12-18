@@ -2671,3 +2671,27 @@ selection, geometry, physical profiles, noise, digests and failed-fit
 status using the local simulation environment. The activity report reads
 a pinned git history and counts author dates in India, without inferring
 working time. See [review](audits/P6_sensitivity_review.md).
+
+### D-230 | Compare conjugate rays within one exposure
+
+Use the prior weighted screen as reference. Test a contrast between
+distinct pixels mapped near the same background position, with opposite
+image parity under the inferred lens. Match mutual nearest neighbours,
+require separation relative to the optical blur, difference model residuals
+in flux units and propagate detector noise. Apply the same difference to
+the blurred lens and halo derivatives. Project out lens changes and rank
+the template by its reduction in Student loss. The scrambled control rolls
+the second indices by half their length. It keeps the same marginal pixel
+sets while disrupting geometry. See the conjugate config for fixed scales.
+
+Use the previous design, new seed, and exclude all prior development
+location and calibration groups. Lock whole-image cutoffs separately
+before evaluating. Primary screen is arc minus weighted correctly flagged
+locations on random-area injections, with positive lower paired bootstrap
+bound and inherited negative and numerical guards. Also report other
+placements, quiet hits, pair counts, unthresholded maxima and the scrambled
+control. Require improvement over scrambled pairs before attributing a gain
+to correspondence. These are exploratory checks. Retain all fit failures.
+Only prior images were used in implementation checks. Use the Mac GPU
+for matching and Student scores. The shared double-precision nuisance fit
+and rendering stay on the Mac. Keep sealed sets closed.

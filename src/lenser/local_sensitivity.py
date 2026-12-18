@@ -94,6 +94,12 @@ def measure(model, image):
         scores['local_screen'] = (residual*h)@simple
         scores['local_adjusted'] = (residual*h)@flexible
         scores['local_weighted'] = response*(scores['local_adjusted']-response/2)
+    extra = {}
+    if 'conjugate' in cfg:
+        from lenser.conjugate import scan
+        maps, info = scan(f,u,v,w,residual,blur@lens,blur@field,cfg['conjugate'])
+        scores.update(maps)
+        extra = dict(arc=info, start_status=fit['start_status'], source_status=state['status'])
     failed = min(fit['start_status']+state['status']) <= 0 or initial['status'] or continued['status']
     return dict(maps={k:z.tolist() for k,z in scores.items()}, expected=expected.tolist(),
-                rms=float(rms), failed=bool(failed), initial=initial, continued=continued)
+                rms=float(rms), failed=bool(failed), initial=initial, continued=continued, **extra)

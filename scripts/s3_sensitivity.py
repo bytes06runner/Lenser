@@ -22,21 +22,33 @@ LOCAL = ROOT/'configs/p6_s3_local_variance_v1.yaml'
 PRIOR = ROOT/'results/p6/s3_sensitivity_v1.json'
 SECOND = ROOT/'results/p6/s3_local_variance_v1.json'
 REPEAT = ROOT/'configs/p6_s3_position_repeat_v1.yaml'
+CONJUGATE = ROOT/'configs/p6_s3_conjugate_v1.yaml'
+REPEATED = ROOT/'results/p6/s3_position_repeat_v1.json'
 CASES = ('negative', 'area', 'edge', 'compact')
 
 
 def methods(cfg):
+    if 'conjugate' in cfg:
+        return ARMS+('arc','scrambled')
     if 'residual_width_psf' in cfg:
         return ARMS+tuple('local_'+a for a in ARMS)
     return ARMS
 
 
-def plan(local=False, repeat=False):
+def plan(local=False, repeat=False, conjugate=False):
     from lenser.sim.deeplense_like import COMPONENTS
     meta = S.plan()
     override = yaml.safe_load(CONFIG.read_text())
     cfg = dict(meta['small'], **override)
     extra = []
+    if conjugate:
+        settings = yaml.safe_load(CONJUGATE.read_text())
+        if (local or repeat or set(settings)!={'seed','groups','cal_groups','conjugate'}
+                or settings['seed'] in {cfg['seed'],yaml.safe_load(LOCAL.read_text())['seed'],
+                                        yaml.safe_load(REPEAT.read_text())['seed']}):
+            raise ValueError('invalid conjugate split')
+        cfg.update(settings)
+        extra = [file_sha256(p) for p in (CONJUGATE,PRIOR,SECOND,REPEATED)]
     if repeat:
         settings = yaml.safe_load(REPEAT.read_text())
         if local or set(settings)!={'seed','groups','position_repeat'} or settings['seed'] in (
@@ -67,12 +79,17 @@ def previous(cfg):
             prior.append([r[view]['scene'] for r in parent[key]])
     noise = read_results(NOISE)['results']['rows']
     prior.append([dict(row, images=[s['image'] for p in row['pairs'] for s in p]) for row in noise])
-    if 'position_repeat' in cfg:
+    if 'conjugate' in cfg:
+        third = read_results(REPEATED)
+        if third['provenance']['git_dirty'] or third['provenance']['config']['config']!=plan(repeat=True)['config']:
+            raise ValueError('invalid repeat')
+        prior.append(third['results']['rows'])
+    if 'position_repeat' in cfg or 'conjugate' in cfg:
         second = read_results(SECOND)
         if second['provenance']['git_dirty'] or second['provenance']['config']['config']!=plan(True)['config']:
             raise ValueError('invalid second cohort')
         prior.append(second['results']['rows'])
-    if 'residual_width_psf' in cfg or 'position_repeat' in cfg:
+    if 'residual_width_psf' in cfg or 'position_repeat' in cfg or 'conjugate' in cfg:
         first = read_results(PRIOR)
         if first['provenance']['git_dirty'] or first['provenance']['config']['config']!=plan()['config']:
             raise ValueError('invalid earlier population')
@@ -240,8 +257,9 @@ if __name__=='__main__':
     parser.add_argument('--workers',type=int,choices=(1,2,3,4),default=3)
     parser.add_argument('--local-variance',action='store_true')
     parser.add_argument('--position-repeat',action='store_true')
+    parser.add_argument('--conjugate',action='store_true')
     args = parser.parse_args()
-    meta = plan(args.local_variance,args.position_repeat)
+    meta = plan(args.local_variance,args.position_repeat,args.conjugate)
     stamp = provenance.code_fingerprint(ROOT)
     prov = provenance.collect(seed=meta['config']['seed'],config=dict(meta,fingerprint=stamp),
         dataset_version='P6 COSMOS position and concentration development',
@@ -250,6 +268,6 @@ if __name__=='__main__':
     if prov['git_dirty'] or args.out.exists():
         parser.error('requires clean code and a fresh output')
     result = run(meta['config'],args.workers)
-    if stamp != provenance.code_fingerprint(ROOT) or meta != plan(args.local_variance,args.position_repeat):
+    if stamp != provenance.code_fingerprint(ROOT) or meta != plan(args.local_variance,args.position_repeat,args.conjugate):
         raise RuntimeError('changed inputs')
     write_results(args.out,results=result,provenance=prov)

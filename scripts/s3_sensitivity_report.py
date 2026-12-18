@@ -15,7 +15,7 @@ def replay(path=PATH):
     doc = S.read_results(path)
     p, run = doc['provenance'],doc['results']
     config = p['config']['config']
-    meta = S.plan('residual_width_psf' in config,'position_repeat' in config)
+    meta = S.plan('residual_width_psf' in config,'position_repeat' in config,'conjugate' in config)
     if p['git_dirty'] or not p['entry_point']['clean'] or any(p['config'][k]!=v for k,v in meta.items()):
         raise ValueError('unverified inputs')
     cfg,rows,grid = meta['config'],run['rows'],np.array(run['grid'])
@@ -57,6 +57,8 @@ def outcomes(cfg, run, grid):
         diff = x.astype(float)-y.astype(float)
         return np.r_[diff.mean(),np.quantile(diff[idx].mean(1),[.025,.975])]
     primary, baseline = ('local_weighted','weighted') if 'residual_width_psf' in cfg else ('weighted','screen')
+    if 'conjugate' in cfg:
+        primary, baseline = 'arc', 'weighted'
     a = arms[primary]
     change = paired(a['hits'][:,0], arms[baseline]['hits'][:,0])
     passed = numerical and a['negative'].mean() <= cfg['max_false_rate'] and change[1]>0
