@@ -594,3 +594,9 @@ noise. We also subtract images where neither contains an added halo.
 The last comparison tells us how often noise alone can point near the
 chosen sky position. Repeating the noise gives extra views of the same
 galaxy. It does not increase the number of independent galaxies.
+
+The [noise table](../generated/P6_contrast_noise.md) shows why both
+comparisons matter. With different noise, subtraction did better than
+comparing two halo-free images. It gave no average position gain over
+searching the injected image alone. A difference between images can
+contain information without making a single-image search more useful.

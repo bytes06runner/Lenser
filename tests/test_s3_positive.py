@@ -217,3 +217,13 @@ def test_crossed_noise_pairs_and_galaxy_weights():
     assert d['contrasts']['matched-independent']['change']==.25
     with pytest.raises(ValueError):
         compare(z[:1],xy,xy,.1,np.array([[0]]))
+
+
+def test_noise_archive_replay_and_duplicate_rejection():
+    from scripts import s3_contrast_noise_report as report
+    assert report.report() == (P.ROOT/'docs/generated/P6_contrast_noise.md').read_text()
+    run, meta, _ = report.load('contrast_noise')
+    pair = run['rows'][0]['pairs']
+    pair[1][0]['image'] = pair[0][0]['image']
+    with pytest.raises(ValueError, match='duplicate observation'):
+        report.N.summary(run['rows'],meta['config'],run['grid'])

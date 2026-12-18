@@ -152,18 +152,31 @@ a small halo at the calibrated cutoff. Several winners still hit the
 allowed strength limit. The smaller template also changed the maximum
 allowed strength, so the result does not isolate the effect of mass.
 
+## Why matching noise matters
+
 The simulated negative image gives a useful diagnostic. Subtracting its
 preliminary response map often moves the maximum closer to the injection.
 An unrelated galaxy does not give the same pattern. This comparison
-changes both the source light background and the degree of noise
-cancellation. The result is consistent with a location signal hidden by
-other structure. Its size under independent noise remains unknown.
+changes both the source background and the degree of noise cancellation.
 
-Before learning a correction, repeat the diagnostic with an independent
-noise draw on the same latent galaxy and lens. Then test whether a model
-can predict the background from only the image being searched. Use new
-galaxies for calibration and evaluation. Keep the injected position and
-the matching no-halo image out of that model's inputs.
+The [crossed-noise check](../generated/P6_contrast_noise.md) isolates the
+role of the noise draws in a separate local rendering. Both the original
+and crossed comparisons use one galaxy and foreground lens per pair.
+Each observation gets an independent fit. When both images share noise
+draws, the difference can cancel much of the noise. When the draws differ,
+the average position gain over a single image disappears. The uncertainty
+interval still allows a modest improvement or loss. Independently noisy
+subtraction gives more nearby guesses for injected images than for pairs
+where neither image contains a halo. That comparison addresses a different
+question and gives no alarm threshold.
+
+These results do not justify training a model to reproduce the shared-noise
+difference as a detection target. A useful next experiment would estimate
+sensitivity at different positions using independent simulated exposures.
+Record background light, model error and subhalo concentration separately.
+Any candidate trained on these simulations must score a single observation
+without the injected coordinate or a paired reference as input. Keep new
+galaxies for calibration and evaluation.
 
 The corrected worker is pinned in the [launcher](../../kaggle/jobs/p6_s3_strength/launch.py).
 The [archived result](../../results/p6/s3_strength_v1.json) records the
@@ -174,5 +187,6 @@ results. For the figure, supply a new output path.
 ```sh
 .venv/bin/python scripts/s3_strength_report.py
 .venv/bin/python scripts/s3_position_contrast.py
+.venv/bin/python scripts/s3_contrast_noise_report.py
 .venv/bin/python scripts/s3_strength_figure.py /tmp/lenser_strength.png
 ```
