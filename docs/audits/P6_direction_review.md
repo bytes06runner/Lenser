@@ -15,3 +15,26 @@ imports. These checks cover development. The phase audit remains open.
 | Did the revised search meet its scientific criterion? | [Paired comparison](../generated/P6_refined.md) | FAIL | No random-area recoveries. The collapsed interval cannot demonstrate equivalent population rates. |
 
 No sealed data, real-lens detection claim or paper promotion.
+
+## Background and masked-aperture checks
+
+- **D-237 and D-239.** A separate reconstruction checked training
+  disjointness, covariance shrinkage, calibration, negative errors,
+  ranking and hits. Review caught equal-distance positions entering
+  through roundoff. The [corrected replay](../generated/P6_map_guarded.md)
+  excludes the entire boundary and reproduces the independent result.
+  False alarms remain above the intended limit. Reject for promotion.
+- **D-238.** Review confirmed the sign of the finite deflection, optical
+  separation and masked initialisation. Independent reconstruction from
+  the [saved pixels](../generated/P6_patch.md) reproduced the scores and
+  paired comparison. Zero-filled smoothing and different brightness
+  scales could confound the comparison. Keep the initial run for audit.
+- **D-240.** The [matched repeat](../generated/P6_patch_matched.md)
+  preserves the observed pixels, apertures, true changes and positions.
+  The exterior normalisation agrees across arms within each exposure.
+  Independent recomputation from the pixel arrays reproduced ordering,
+  errors, alignment and the paired interval, excluding all copies of
+  same-galaxy comparisons. Unit tests cover optical support at every
+  archived position, invariance to hidden values and the noise correction.
+  The ranking change remains inconclusive. The true coordinates were
+  supplied and the same galaxies were reused. No detection claim.

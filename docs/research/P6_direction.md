@@ -134,3 +134,77 @@ describe its scope.
 .venv/bin/python scripts/s3_signal_budget.py
 .venv/bin/python scripts/s3_refined_check.py
 ```
+
+## Can the rest of the image tell us what to expect here?
+
+### Predicting a candidate score
+
+D-237 and D-239 use only existing coarse maps from the original score.
+The input to the background model is a vector of scores from a galaxy
+without an injected halo. Estimate a mean and a Ledoit-Wolf shrinkage
+covariance from earlier calibration galaxies only. For a candidate j,
+select the set D of candidates farther than the localisation tolerance.
+Predict the background by linear regression
+
+$$
+\hat z_j=\mu_j+\Sigma_{jD}\Sigma_{DD}^{-1}(z_D-\mu_D).
+$$
+
+Compare the peak after subtracting this prediction against the peak
+after subtracting just the mean, and against the raw peak. Recalibrate
+on the separate D-235 negative calibration images. The
+[initial calculation](../generated/P6_map_background.md) admitted
+some candidates at mathematical equality through rounding. Use the
+[guarded replay](../generated/P6_map_guarded.md) for the intended exclusion.
+
+Average squared prediction error on negatives fell substantially.
+The extreme values that set off alarms still produced too many false
+positives. The original lens fit used every pixel. A halo can affect
+scores far from its centre. The regression can therefore subtract some
+of the signal too. These scores cannot establish what would happen if
+we hid the actual pixels.
+
+### Predicting the light inside an aperture
+
+D-238 reuses the random-area D-235 placements. In each noisy observation
+we fit a smooth initial galaxy, then optimise a nonnegative source grid
+with the lens. The all-pixel arm sees the central patch. For the exterior
+arm we remove that patch and a guard before initialisation and give the
+removed pixels zero weight. The guard spans twice the adopted blur kernel
+radius along each axis. No pre-blur detector cells contribute to both
+regions under this optical model. The galaxy can still produce light in
+both regions and the halo can still deflect rays outside the guard.
+
+Predict the central pixels with no halo and again with a finite nominal
+halo deflection applied to the same reconstruction. Compare each
+prediction to the observed counts using the same estimated variance,
+the sky variance plus the nonnegative predicted no-halo counts. Score
+half the decrease in weighted squared error. The donor location is the
+true injected position for both members of each simulation pair. This
+makes localisation unnecessary. The score ignores uncertainty in the
+fitted model, and the all-pixel fit has an in-sample advantage.
+
+Review of the [initial result](../generated/P6_patch.md) identified
+two ways masking could change the objective. The [matched repeat](../generated/P6_patch_matched.md)
+computes the local brightness used in the variance by dividing smoothed
+visible counts by the smoothed visibility mask. Both arms use the same
+exterior peak for the brightness penalty within each exposure. The
+no-halo and injected exposures retain separate noise and scaling.
+
+Run the reports with `scripts/s3_map_report.py` and `scripts/s3_patch_report.py`.
+Each defaults to its corrected version. Use `--original` for the initial
+experiment. The controls reuse development data and do not change the
+earlier comparisons.
+
+The matched repeat does not resolve the problem. Across galaxies the
+ranking change allows both harm and improvement. Within the same galaxy
+the exterior ranking fell. The negative errors have a long upper tail.
+Fitting every pixel measures residuals on data already used in the fit,
+so the gap in errors cannot measure the effect of a halo. It does warn
+against interpreting the hidden-patch residual as detector noise alone.
+
+A useful next diagnostic is to trace the scoring pixels back to the
+source and measure how well the visible arcs cover the same background
+light. Compare predicted uncertainty with errors on no-halo galaxies.
+Any rule that excludes uncertain regions must report how many possible
+halo positions it loses.

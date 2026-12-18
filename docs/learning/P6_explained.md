@@ -205,3 +205,18 @@ missed the random targets. In a [simulation check](../generated/P6_signal_budget
 much of what the halo changed could also be explained by adjusting the
 main lens. That is why the next question is whether other parts of the
 image can constrain those adjustments.
+
+### Is predicting the background enough?
+
+A method can describe ordinary images better on average and still
+struggle with the unusual cases that trigger false alarms. We tested
+whether faraway guesses in the same image can predict a mistaken peak.
+The [result](../generated/P6_map_guarded.md) shows why we must count
+false alarms as well as measuring average error.
+
+We also covered a patch before fitting the galaxy. A border around the
+patch keeps the same blurred detector cells from entering the fit and
+the test. We then asked whether adding the simulated halo at the supplied
+location made the predicted light closer to the observed light. Supplying
+the location is a diagnostic privilege. Even a good result here would
+need a separate test where the model has to find the location itself.
