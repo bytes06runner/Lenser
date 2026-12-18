@@ -2808,3 +2808,28 @@ subtraction, then paired random-area recoveries, negative alarms and
 ranking. Bootstrap whole galaxies. A real halo can also affect distant
 scores, so subtraction can lose signal. No blind confirmation, no new
 galaxies and no promotion. Keep the masked-pixel check separate.
+
+### D-238 | Predict a hidden aperture on spent random-area galaxies
+
+Supply the injection centre to both the negative and independently noisy
+injected member of each D-235 evaluation pair. Fit a smooth initial source,
+then the flexible nonnegative galaxy and lens without a halo. Compare
+all pixels against pixels outside an aperture and optical guard. Exclude
+the aperture before estimating any fit input. Set the guard so fit and
+scoring pixels share no pre-blur cells in the adopted optical operator.
+
+Apply a finite nominal halo to the reconstructed light at the supplied
+centre. Score only inside the aperture by the decrease in squared residual
+loss using the predicted no-halo variance. Compare injected versus negative
+ordering across different galaxies as primary, with paired galaxy resampling.
+Also report matched ordering, errors on negatives, predicted change versus
+true change, and incomplete fits. Keep all pairs. This is a post-hoc probe
+of the fit, with no location search, detection threshold or promotion.
+
+### D-239 | Resolve equality at the distance boundary
+
+Review found coordinates at mathematical equality passing a strict
+floating-point comparison in D-237. Keep that archive. Add a numerical
+guard of the grid agreement tolerance to the admissible distance and
+rerun on the identical groups. Treat the guarded version as the intended
+exclusion and report both. The diagnostic remains exploratory.

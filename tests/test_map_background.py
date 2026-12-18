@@ -22,3 +22,12 @@ def test_guard_and_prediction():
 def test_fails_closed_without_predictors():
     with pytest.raises(ValueError, match='distant'):
         predictor(np.eye(4), np.ones((4, 2)), 1.)
+
+
+def test_radial_spacing_at_exclusion_boundary():
+    from scripts import s3_map_background as M
+    grid, *_ = M.load(M.plan(True))
+    gap = M.plan(True)['gap']
+    d = np.linalg.norm(grid[:,None]-grid, axis=-1)
+    boundary = np.isclose(d, M.plan()['gap'], atol=1.e-14, rtol=0)
+    assert boundary.any() and not (d[boundary] > gap).any()

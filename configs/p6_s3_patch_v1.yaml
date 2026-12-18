@@ -1,0 +1,4 @@
+# Diagnostic at supplied positions only. Use spent D-235 evaluation galaxies.
+widths_fwhm: 2
+placement: area
+device: mps

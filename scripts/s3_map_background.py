@@ -17,14 +17,17 @@ PARENTS = (S.PRIOR, S.SECOND, S.REPEATED, S.ARC_RESULT, ROOT/'results/p6/s3_arc_
 OUT = ROOT/'results/p6/s3_map_background_v1.json'
 
 
-def plan():
+STRICT = ROOT/'results/p6/s3_map_background_v2.json'
+
+
+def plan(strict=False):
     cfg = F.R.plan()['config']
-    return dict(config=cfg, gap=cfg['localization'], parents={p.name:file_sha256(p) for p in (*PARENTS, F.PATH)})
+    return dict(config=cfg, gap=cfg['localization'] + (1.e-12 if strict else 0.), parents={p.name:file_sha256(p) for p in (*PARENTS, F.PATH)})
 
 
 def load(meta):
     cfg, run = F.replay()
-    if meta != plan() or cfg != meta['config']:
+    if meta not in (plan(), plan(True)) or cfg != meta['config']:
         raise ValueError('inputs changed')
     n = cfg['cal_groups']
     training, grid = [], None
@@ -73,7 +76,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('out', type=Path)
     args = parser.parse_args()
-    meta = plan()
+    meta = plan(strict=True)
     stamp = provenance.code_fingerprint(ROOT)
     prov = provenance.collect(seed=meta['config']['seed'], config=dict(meta, fingerprint=stamp),
         dataset_version='P6 distant position control on archived maps',
@@ -81,7 +84,7 @@ def main():
     if args.out.exists() or prov['git_dirty']:
         parser.error('requires clean code and new output')
     result = evaluate(meta)
-    if stamp != provenance.code_fingerprint(ROOT) or plan() != meta:
+    if stamp != provenance.code_fingerprint(ROOT) or plan(strict=True) != meta:
         raise RuntimeError('changed inputs')
     write_results(args.out, results=result, provenance=prov)
 
