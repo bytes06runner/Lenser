@@ -14,7 +14,7 @@ from scripts import s3_position_repeat as P
 R, S = P.R, P.R.S
 
 
-def verify_scene(row):
+def verify_scene(row, observations=None):
     sim, cfg, model = S.sim, S.cfg, S.model
     seed = np.random.SeedSequence(cfg['seed'],spawn_key=tuple(row['id']))
     t = sim.draw('no_sub',seed)
@@ -60,6 +60,8 @@ def verify_scene(row):
         image = light+np.sqrt(np.abs(light))*gen.normal(size=light.shape)+sky*gen.normal(size=light.shape)
         if hashlib.sha256(image.tobytes()).hexdigest()!=digest:
             raise ValueError('image hash mismatch')
+        if observations is not None:
+            observations.append((light,image))
         if fit['failed']:
             joint = model.joint.measure(image)
             statuses = list(joint['start_status'])+list(joint['source_fit']['status'])

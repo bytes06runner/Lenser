@@ -68,3 +68,25 @@ def test_freshness_and_streams():
                for path in (s.PRIOR,s.SECOND,s.REPEATED))
     with pytest.raises(ValueError):
         s.plan(repeat=True,conjugate=True)
+
+
+def test_different_footprints_can_generate_residuals_without_halos():
+    from scipy.ndimage import gaussian_filter1d
+    # Two branches map to identical centres, with different local magnification.
+    x = np.arange(-12.,13.)
+    profiles = [np.exp(-.5*(x*scale)**2) for scale in (.5,-2.)]
+    assert profiles[0][12]==profiles[1][12]
+    blurred = [gaussian_filter1d(z,1.)[12] for z in profiles]
+    assert blurred[0]>blurred[1]
+
+
+def test_signal_cancels_shared_component_and_projects_lens_changes():
+    from scripts.s3_arc_replay import signal
+    pairs = np.arange(8).reshape(-1,2)
+    shift = np.column_stack([np.arange(8.),np.array([1,2,2,1,3,4,5,6])])
+    w = np.ones(8)
+    lens = np.eye(8,1)
+    out = signal(shift,np.zeros(8),w,lens,pairs)
+    assert np.all(np.array(out['paired'])<=np.array(out['full']))
+    np.testing.assert_allclose(out['projected'],np.sqrt([1.5,1.5]))
+    np.testing.assert_array_equal(out['bias'],[0.,0.])

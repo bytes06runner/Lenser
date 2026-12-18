@@ -2695,3 +2695,15 @@ to correspondence. These are exploratory checks. Retain all fit failures.
 Only prior images were used in implementation checks. Use the Mac GPU
 for matching and Student scores. The shared double-precision nuisance fit
 and rendering stay on the Mac. Keep sealed sets closed.
+
+### D-231 | Audit paired pixel geometry and measure signal lost in the contrast
+
+The primary random-area detection criterion failed. Keep that result.
+Replay the same images to compare each GPU map against an independent
+double-precision projection and check all pair choices. Report the effect
+of halving the source tolerance as a post hoc diagnostic with its own
+negative calibration. Using only the negative fit, propagate each known
+noiseless perturbation through the contrast and lens projection. Compare
+the remaining norm with the projected model mismatch in the true signal
+direction. This oracle calculation explains losses and is unavailable to
+a detector. The extra replay is for diagnosis only.
