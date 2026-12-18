@@ -1,14 +1,20 @@
 # HANDOFF
-Updated: 2026-12-18 13:03 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-18 13:38 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-230 through D-233 finished the conjugate and full-basis experiments.
+  The Mac GPU handled correspondence and robust scores. No Kaggle run.
+  Neither passed random-placement detection. Keep the weighted reference.
+- See `docs/research/P6_conjugate.md` and `docs/audits/P6_conjugate_review.md`.
+  Both new cohorts including their calibration groups are now spent.
+
+### Earlier work
 - D-226 and D-227 failed the random-area detection criterion.
 - D-228 met the position-only criterion near selected sharp features.
   No detection promotion. See `docs/research/P6_sensitivity.md`.
 - D-229 covers independent count checks and successful pixel replay.
   All cohorts are now spent for development. No GPU work pending.
 
-### Earlier work
 - D-214 through D-219 tested nonnegative source light and joint lens refits.
   The original search missed the small halos and failed its completion check.
 - D-220 through D-223 fixed the shared no-halo fit. Both revised searches
@@ -77,13 +83,14 @@ Updated: 2026-12-18 13:03 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Check whether multiple lensed images of a background feature can
-  constrain persistent fit errors in the single-image search.
-- Lock a comparison with the weighted reference. Exclude all previous
-  location cohorts, including calibration, and test on new galaxies.
-  Retain alarm and location controls. Keep v3 sealed.
-- Complete independent phase review before P7. Roman needs verified
-  coordinates and download approval before pixel analysis.
+- On spent groups, measure the alignment of the fitted response with the
+  true simulated displacement at exact and nearest grid positions.
+  Keep simulation truth out of all detection decisions.
+- Use the findings to choose a reconstruction or position improvement
+  before any new comparison. Exclude every previous location group.
+  Start from the basis exclusions and add the basis cohort itself.
+- Keep v3 sealed and complete independent phase review before P7.
+  Roman requires verified coordinates and download approval.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -134,6 +141,9 @@ Updated: 2026-12-18 13:03 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_arc_report.py
+.venv/bin/python scripts/s3_basis_summary.py
+.venv/bin/python -m pytest -q tests/test_conjugate.py
 .venv/bin/python scripts/s3_position_repeat.py
 .venv/bin/python scripts/s3_sensitivity_report.py results/p6/s3_position_repeat_v1.json
 .venv/bin/python -m pytest -q tests/test_s3_sensitivity.py

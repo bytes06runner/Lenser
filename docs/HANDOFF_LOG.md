@@ -337,3 +337,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   sharp features versus negative companions. Detection still failed.
 - Recomputed observation hashes and reviewed counts independently.
   Keep v3 sealed. Next investigate consistency across multiple arcs.
+
+## 2026-12-18 13:38 IST | Account A | Phase P6 | 7c152cc
+- D-230 through D-233 compared multiple-image differences and a complete
+  pair basis. Detection missed the goal. See P6_conjugate and its review.
+- All runs concluded. No active Kaggle work. Next separate template
+  direction from search-grid error on spent galaxies. Keep v3 sealed.
