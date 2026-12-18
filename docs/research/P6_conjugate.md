@@ -93,3 +93,72 @@ test a synthetic fold with exact point matches and a separate blurred
 example with unequal magnifications. Matching the central ray does not
 guarantee equality of pixel averages. No observations of real subhaloes
 or model selection on sealed images are involved.
+
+## Retaining both components
+
+The first comparison discarded the part of the signal common to paired
+pixels, as well as every unpaired pixel. D-232 uses a separate cohort to
+test whether preserving that information helps. Write x and y for the
+whitened residuals and a and b for their detector noise scales in flux
+units. Replace just these two entries with
+
+$$
+\frac{1}{\sqrt{a^2+b^2}}
+\begin{pmatrix} a & -b \\ b & a \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix}.
+$$
+
+Apply the identical rotation to the derivatives and halo templates.
+The transform is orthogonal, so it preserves the sum of squares, angles
+between templates and the amount of signal left after a linear lens fit.
+The projection can still lose information. An ordinary squared-error
+score would be unchanged. Here each coordinate contributes a Student
+loss separately. A joint fluctuation can be concentrated in one
+coordinate and downweighted. The same can happen to a genuine halo.
+
+The [second comparison](../generated/P6_arc_basis.md) uses the same
+loss without rotation and with one side of each pair scrambled. These
+are checks against attributing a change in detection to geometry when
+it could be due to the choice of loss. The primary comparison is
+against the earlier weighted filter on the very same images.
+
+## Reproduction
+
+Run from the repo root. Public reports use saved records. The optional
+pixel and score audit requires the local rendering environment and COSMOS
+files. No data are fetched by the commands.
+
+```sh
+.venv/bin/python scripts/s3_sensitivity_report.py results/p6/s3_conjugate_v1.json
+.venv/bin/python scripts/s3_arc_report.py
+.venv/bin/python scripts/s3_sensitivity_report.py results/p6/s3_arc_basis_v1.json
+.venv/bin/python scripts/s3_basis_summary.py
+.venv/bin/python -m pytest -q tests/test_conjugate.py tests/test_s3_sensitivity.py
+.venv/bin/python scripts/s3_basis_check.py
+```
+
+The earlier pixel audit also regenerates the attenuated signal and
+tighter controls. Use a new output path with `scripts/s3_arc_replay.py`.
+See the [independent review](../audits/P6_conjugate_review.md).
+
+## Interpretation
+
+The difference-only method produced fewer false alarms than the weighted
+reference on its own cohort. The paired test left appreciable uncertainty.
+It missed the random-area targets and had fewer located edge alarms than
+the reference. Tighter centre matching did not recover the missing hits.
+The true-signal replay shows losses at both differencing and projection.
+
+Keeping all components restored information before the projection, but
+the [cross-galaxy rankings](../generated/P6_basis_summary.md) were close
+to chance. The resulting score missed the detection target on the second
+cohort. Neither method advances. The low ranking means that shifting one
+global threshold is unlikely to be sufficient. It does not establish that
+other tests cannot recover these halos.
+
+A useful next diagnostic would compare the true simulated halo displacement
+with the best matching fitted template, including its direction after lens
+projection. Compare exact positions with the blind grid separately. This
+can distinguish an inaccurate light or lens reconstruction from a search
+grid that skips the signal. Keep the truth-assisted diagnostics out of
+any deployable detector, and use new groups for any subsequent comparison.

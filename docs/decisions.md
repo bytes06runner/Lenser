@@ -2725,3 +2725,14 @@ paired bootstrap and numerical and negative guards. Check the original
 arc contrast and the additional controls descriptively. A contribution
 from matching needs support over both unrotated and rolled controls.
 No adjustment to the original detection or location decisions.
+
+### D-233 | Keep the earlier reference and separate location from discovery
+
+Neither multiple-image variant improved correctly flagged positions in
+the primary comparison. The first lost substantial physical signal. The
+second retained all input components yet ranked injections close to chance
+against other galaxies. Do not promote either. Use the [paired comparison](generated/P6_conjugate.md),
+[signal replay](generated/P6_arc_replay.md), [basis results](generated/P6_arc_basis.md)
+and [ranking check](generated/P6_basis_summary.md) together.
+The next diagnostic should isolate template direction and location error
+on spent data. No new sealed evaluation or phase change.

@@ -181,3 +181,13 @@ D-231 repeats the calculation with the simulated truth available only
 for diagnosis. It checks how much true signal remains after subtracting
 the views and fitting the main lens. See the [method](../research/P6_conjugate.md)
 and the [signal audit](../generated/P6_arc_replay.md).
+
+### What if the same signal is visible in both views?
+
+Subtracting the views can erase it. D-232 keeps the difference and a
+second weighted combination containing the information that subtraction
+would discard. The two combinations can reconstruct the starting values.
+This is like choosing new axes to describe the same measurements. It can
+matter because the scoring rule discounts unusually large errors along
+each axis. The [comparison](../generated/P6_arc_basis.md) also tests
+unmatched pixels, scrambled matches and the original axes.
