@@ -350,3 +350,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   See P6_direction and its development audit. No detection promotion.
 - Mac GPU optical checks finished. No new Kaggle job. Keep v3 sealed.
   Next diagnose how much of a hidden source is visible in other arcs.
+
+## 2026-12-18 23:20 IST | Account A | Phase P6 | e841097
+- D-241 through D-245 tested joint arc prediction and bounded fits.
+- D-246 through D-252 traced negative peaks, widened the source and
+  compared known and reconstructed galaxy light and deflection.
+- The private Kaggle CPU replay completed and was verified. No job pending.
+- Validate D-254 symmetric source refitting on spent examples before
+  a full search. The reference passed fixture tests only.
+  See P6_arc_origins and its review. No sealed evaluation or paper claims.

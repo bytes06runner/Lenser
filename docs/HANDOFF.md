@@ -1,7 +1,23 @@
 # HANDOFF
-Updated: 2026-12-18 17:00 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-18 23:20 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-241 through D-245 compared predictive uncertainty across arcs,
+  ran a blind joint scan, repeated the supplied-location test and
+  audited local adjustments. See docs/research/P6_arc_prediction.md
+  and docs/audits/P6_arc_prediction_review.md. No blind promotion.
+- Exclude every D-242 galaxy, including calibration, from all future
+  location development samples. D-243 and D-244 reuse those scenes.
+- D-246 through D-250 traced negative peaks to residual mismatch.
+  Widening the source changed which images produced alarms. No clear
+  improvement in random placement. See docs/research/P6_arc_origins.md.
+- D-251 found that the old grid often locates the simulated target
+  if the true main lens and galaxy are supplied. Use the negative
+  calibration cutoff caveat. D-252 compares fitted light at supplied
+  and inferred deflections. See docs/audits/P6_arc_origins_review.md.
+- The private Kaggle CPU replay completed and was verified. No job pending.
+
+### Earlier work
 - D-234 through D-236 compared exact coordinates, corrected the score
   and checked both grid resolutions on fresh development images.
   Better alignment did not yield random-area recovery. No promotion.
@@ -10,7 +26,6 @@ Updated: 2026-12-18 17:00 IST | Account: A | Phase: P6 Stage 3 development | Las
   in docs/audits/P6_direction_review.md. Keep both versions of each test.
 - All D-235 calibration and evaluation groups are spent. No runs pending.
 
-### Earlier work
 - D-230 through D-233 finished the conjugate and full-basis experiments.
   The Mac GPU handled correspondence and robust scores. No Kaggle run.
   Neither passed random-placement detection. Keep the weighted reference.
@@ -91,11 +106,11 @@ Updated: 2026-12-18 17:00 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Assess predicted uncertainty across galaxies using the spent patch
-  records. Check whether extreme null errors match poor source coverage
-  in other arcs. Use halo-free images to evaluate any uncertainty rule.
-- Before any blind run, exclude D-235 and every earlier location cohort.
-  Keep the original baseline and recalibrate maxima independently.
+- Validate D-254 symmetric source refitting on spent examples before
+  a full search. The reference passed fixture tests only.
+- Before spending new galaxies, check remaining unique source IDs,
+  include the D-242 archive in the exclusion list, and lock the
+  new comparison. Keep targeted and blind results separate.
 - Keep v3 sealed and complete independent phase review before P7.
   Roman requires verified coordinates and download approval.
 
@@ -148,6 +163,20 @@ Updated: 2026-12-18 17:00 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_arc_prediction_report.py
+.venv/bin/python scripts/s3_arc_search_report.py
+.venv/bin/python scripts/s3_arc_prediction_report.py --repeat
+.venv/bin/python scripts/s3_arc_bounds.py
+.venv/bin/python scripts/s3_arc_bounded.py
+.venv/bin/python scripts/s3_arc_origins_report.py
+.venv/bin/python scripts/s3_arc_qr.py
+.venv/bin/python scripts/s3_arc_lens_report.py
+.venv/bin/python scripts/s3_arc_wide_report.py
+.venv/bin/python scripts/s3_arc_competition.py
+.venv/bin/python scripts/s3_arc_known_report.py
+.venv/bin/python scripts/s3_arc_partial_report.py
+.venv/bin/python scripts/s3_arc_calibration.py
+.venv/bin/python -m pytest -q tests/test_arc*.py tests/test_bounded_profile.py
 .venv/bin/python scripts/s3_direction_report.py
 .venv/bin/python scripts/s3_signal_budget.py
 .venv/bin/python scripts/s3_refined_report.py
