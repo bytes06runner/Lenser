@@ -2833,3 +2833,15 @@ floating-point comparison in D-237. Keep that archive. Add a numerical
 guard of the grid agreement tolerance to the admissible distance and
 rerun on the identical groups. Treat the guarded version as the intended
 exclusion and report both. The diagnostic remains exploratory.
+
+### D-240 | Match the brightness prior and mask-edge variance
+
+Independent review found that zero-filled mask neighbours could lower
+the smoothed noise estimate, and that the brightness normalisation
+affected the source penalty. Repeat D-238 without changing any galaxies
+or apertures. Divide the smoothed masked counts by the smoothed mask
+where supported. In both fits scale the nonnegative reconstruction
+using the maximum outside the guard for that exposure. Keep the earlier
+angular-fit behaviour as default for all prior analyses. Require identical
+normalisation within each comparison. Verify optical separation at
+every archived centre. Report both versions as exploratory.

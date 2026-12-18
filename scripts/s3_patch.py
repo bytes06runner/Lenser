@@ -19,9 +19,13 @@ CONFIG = ROOT/'configs/p6_s3_patch_v1.yaml'
 OUT = ROOT/'results/p6/s3_patch_v1.json'
 
 
-def plan():
-    return dict(config=F.R.plan()['config'], settings=yaml.safe_load(CONFIG.read_text()),
-                parents=[file_sha256(p) for p in (CONFIG, F.PATH)])
+REVISED = ROOT/'results/p6/s3_patch_v2.json'
+
+
+def plan(revised=False):
+    path = CONFIG.with_name('p6_s3_patch_v2.yaml') if revised else CONFIG
+    return dict(config=F.R.plan()['config'], settings=yaml.safe_load(path.read_text()),
+                parents=[file_sha256(p) for p in (path, F.PATH)])
 
 
 def setup(meta):
@@ -61,7 +65,9 @@ def check(row):
         fits = []
         for k in (0, j):
             image = data[k][1]
-            x, peak, record = P.fit(model, image, mask)
+            x, peak, record = P.fit(model, image, mask, normalize_mask=spec.get('normalize_mask', False),
+                                    scale_mask=keep if spec.get('matched_scale') else None)
+            record['peak'] = float(peak)
             z = P.lights(model, x, peak, field)
             rays = torch.as_tensor(z.reshape(-1, size, size), device=blur.device, dtype=blur.dtype)
             projected = ((blur @ rays) @ blur.T).cpu().numpy()[:, core].astype(float)
@@ -81,7 +87,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('out', type=Path)
     args = parser.parse_args()
-    meta = plan()
+    meta = plan(True)
     cfg, run = F.replay()
     stamp = provenance.code_fingerprint(ROOT)
     prov = provenance.collect(seed=cfg['seed'], config=dict(meta, fingerprint=stamp),
@@ -95,7 +101,7 @@ def main():
             rows.append(result)
             if len(rows)%8 == 0:
                 print('verified', len(rows), '/', cfg['groups'], flush=True)
-    if stamp != provenance.code_fingerprint(ROOT) or plan() != meta:
+    if stamp != provenance.code_fingerprint(ROOT) or plan(True) != meta:
         raise RuntimeError('changed inputs')
     write_results(args.out, results=dict(rows=rows), provenance=prov)
 

@@ -20,12 +20,17 @@ def masks(f, position, widths):
     return core, keep
 
 
-def fit(model, image, keep):
+def fit(model, image, keep, *, normalize_mask=False, scale_mask=None):
     """Hidden pixels are zeroed before peak finding, smoothing or optimisation."""
     f, joint = model.f, model.joint
-    rigid, flex, obs, sig = f.solve_image(image, mask=keep)
+    rigid, flex, obs, sig = f.solve_image(image, mask=keep, normalize_mask=normalize_mask)
     weights = np.where(keep.ravel(), 1./sig, 0.)
-    peak = obs.max()
+    if scale_mask is not None and (scale_mask.dtype != bool or scale_mask.shape != keep.shape
+                                   or (scale_mask & ~keep).any() or not scale_mask.any()):
+        raise ValueError('invalid scale mask')
+    peak = obs.max() if scale_mask is None else obs[scale_mask].max()
+    if peak <= 0:
+        raise ValueError('no positive exterior scale')
     # Both arms start from the same smooth source family without added knots.
     start = joint.solve(np.r_[flex.x, 0.], obs, np.where(keep.ravel(), sig, np.inf),
                         'source', initial=True)

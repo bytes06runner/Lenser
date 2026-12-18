@@ -1,0 +1,6 @@
+# D-240 matched brightness prior and mask-normalised smoothing.
+widths_fwhm: 2
+placement: area
+device: mps
+matched_scale: true
+normalize_mask: true

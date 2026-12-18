@@ -58,7 +58,7 @@ class AngularFit:
         rendered = self.project(jac)
         return rendered[:, 0], rendered
 
-    def solve_image(self, image, mask=None):
+    def solve_image(self, image, mask=None, *, normalize_mask=False):
         """Fit on selected native pixels. Remove all others before even initialising."""
         if image.ndim != 2 or min(image.shape) < self.n or not np.isfinite(image).all():
             raise ValueError('bad native image')
@@ -71,7 +71,11 @@ class AngularFit:
         obs = np.where(mask, obs, 0.)
         keep = mask.ravel()
         # Fixed plug-in weights and identical crop for both fits.
-        sig = np.sqrt(self.sky**2 + np.maximum(gaussian_filter(obs, 1.), 0)).ravel()
+        mean = gaussian_filter(obs, 1.)
+        if normalize_mask:
+            support = gaussian_filter(mask.astype(float), 1.)
+            mean = np.divide(mean, support, out=np.zeros_like(mean), where=support>0)
+        sig = np.sqrt(self.sky**2 + np.maximum(mean, 0)).ravel()
         light = np.maximum(obs-4*self.sky, 0)
         if light.sum() == 0:
             raise ValueError('no bright pixels for initialisation')
