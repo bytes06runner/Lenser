@@ -220,3 +220,21 @@ the test. We then asked whether adding the simulated halo at the supplied
 location made the predicted light closer to the observed light. Supplying
 the location is a diagnostic privilege. Even a good result here would
 need a separate test where the model has to find the location itself.
+
+### Can separate arcs expose a small halo?
+
+Imagine seeing a bright knot twice, flipped in one view. Changing the
+galaxy to explain the knot in one arc changes the prediction in the
+other arc too. A halo may bend those views differently. Our method
+links them through the same background brightness grid. It also lets
+the main lens move a little because that can mimic a halo.
+
+The [uncertainty comparison](../generated/P6_arc_prediction.md) asks
+how much trust to put in the predicted light inside a hidden patch.
+It lets the extra mass affect the rest of the image as well. Getting
+the uncertainty right can improve the score without changing the
+predicted brightness. The [blind search](../generated/P6_arc_search.md)
+asks a harder question. Can a model given only a noisy image raise
+an alarm in the right place while staying quiet on no-halo images?
+The [targeted repeat](../generated/P6_arc_repeat.md) supplies the
+position, so its ranking cannot answer the blind question.

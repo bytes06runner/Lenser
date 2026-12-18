@@ -76,3 +76,56 @@ Overlap counts the fraction of hidden source interpolation weight
 that is also reached by an exterior ray of opposite orientation.
 Arbitrarily small optical weights can count. No observations are
 screened out on that basis. All comparisons are exploratory.
+
+## D-242. Remove the location hint
+
+The [initial diagnostic](../generated/P6_arc_prediction.md) found a
+ranking gain for the joint model in a secondary comparison. Negative
+predictive loss with a shared source improved relative to noise alone
+but remained higher than when splitting the orientations. The overlap
+proxy often saturated. This does not support rejecting low-coverage
+regions. Every galaxy remains in the test.
+
+The [blind comparison](../generated/P6_arc_search.md) uses separate
+calibration and evaluation galaxies, excluding the previous location
+groups. Other classifier research has used the broader development pool.
+Each image is passed to the detector by itself. The detector does not
+receive the supplied-position diagnostic, its fits or the true change.
+
+For each search point, apply the nominal halo deflection to every ray
+through the common reconstructed galaxy. Integrate and blur to obtain
+the finite change t. Whiten both t and the residual r using the same
+noise weights. Let A contain derivatives of the full image with respect
+to source and lens, x the fitted parameters, and H the gradient penalty
+matrix padded with zeros for the lens. For local adjustment b minimise
+
+$$
+F(y)=\tfrac12\min_b \left(\|y-Ab\|^2+(x+b)^\top H(x+b)\right).
+$$
+
+This keeps the penalty on the adjusted galaxy. Setting
+\(K=A^\top A+H\) gives \(b_0=K^{-1}(A^\top r-Hx)\).
+Writing \(g=t^\top(r-Ab_0)\) and
+\(q=t^\top (I-AK^{-1}A^\top)t\), the gain is
+
+$$
+F(r)-F(r-t)=g-q/2.
+$$
+
+Divide by the larger of unity and the global mean squared residual.
+The secondary direction score uses g divided by the square root of q
+and the square root of that variance adjustment. This is a search
+statistic. Only whole-image calibration sets its cutoff. This scan
+uses a common source and a common lens for all views. Unlike the
+targeted diagnostic it fits all pixels and evaluates every candidate
+on the grid. Gradients are local and the adjustment does not enforce
+the original bounds. See the [bound audit](../generated/P6_arc_bounds.md).
+
+## D-243. Repeat the earlier comparison
+
+After archiving the blind maps, the [targeted repeat](../generated/P6_arc_repeat.md)
+uses the blind evaluation scenes with the random-area position supplied
+to both exposures. It checks the previously selected ranking contrast
+on different galaxies. It is a distinct experiment from finding a halo
+without knowing where it is. The two analyses share the same evaluation
+galaxies and should never be pooled as independent replications.
