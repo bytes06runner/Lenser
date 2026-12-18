@@ -331,3 +331,9 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   reproduced the archived comparisons. All related CPU jobs finished.
 - Next map sensitivity by position and verify single-image recovery on
   separate new galaxies. Keep v3 sealed.
+
+## 2026-12-18 13:03 IST | Account A | Phase P6 | f9a189e
+- D-226 through D-229 finished on CPU. Location improved near selected
+  sharp features versus negative companions. Detection still failed.
+- Recomputed observation hashes and reviewed counts independently.
+  Keep v3 sealed. Next investigate consistency across multiple arcs.
