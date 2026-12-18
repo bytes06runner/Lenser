@@ -1,0 +1,212 @@
+# Can the reconstruction make a false halo?
+
+[Earlier blind search](P6_arc_prediction.md) · [Numerical review](../audits/P6_arc_origins_review.md)
+
+## Why change the extent of the galaxy?
+
+Light from the same source can appear on several arcs of a lens. The
+reconstruction must explain all of them with a common brightness map.
+If the map ends too early, a solver can change the inferred deflection
+to move more of the light inside the grid. This might make a small
+extra deflection look useful even in a scene with no extra mass.
+A larger field also gives the model more ways to absorb a real signal.
+
+Several choices could matter here. [O'Riordan and Vegetti](https://arxiv.org/abs/2310.10714)
+study angular structure in the deflecting galaxy.
+[Ephremidze et al.](https://arxiv.org/abs/2502.18571) show how inadequate
+source complexity can mimic substructure.
+[Ballard et al.](https://arxiv.org/abs/2309.04535) find that the significance
+assigned to a candidate in a compound lens changes with the source
+regularisation. These results motivate separate tests of the source
+and deflection. They do not predict the recovery rate in this experiment.
+See the [source](P6_source_light.bib), [joint](P6_joint.bib) and
+[regularisation](P6_arc_origins.bib) references.
+
+## D-246. Inspect what the detector rewards
+
+[Components](../generated/P6_arc_origins.md) · [Code](../../scripts/s3_arc_origins.py)
+
+Use the saved maximum from each D-242 joint map and the grid point
+nearest the random injection, including the corresponding negative.
+At each point let t be the finite halo template, A the local adjustment
+matrix, H the prior precision, x the fitted parameters and r the
+residual. The template and residual include detector weights. Set
+
+    b = (AᵀA + H)⁻¹ Aᵀt
+    q = t − A b
+    score × rms² = rᵀq + (Hx)ᵀb − tᵀq/2
+
+Split r into observed noise, injected image difference, sampling
+difference, blur boundary correction and remaining clean-image mismatch.
+Recompute the same fit with finer integration and then extend the field
+before applying the optical blur. These sequential differences telescope.
+The grouping depends on the order. The selected template, fitted lens,
+weights and direction all depend on the exposure. Selection can favour
+large positive noise and mismatch contributions. A small signed median
+can also hide large differences in opposite directions.
+
+The remaining mismatch supplies the largest absolute contribution
+among the residual terms and penalty gradient at most negative peaks
+and at every negative alarm. The template cost is a separate subtraction.
+This statement applies to the unconstrained local score only.
+
+## D-247. Cross-check the bounded calculations
+
+[Rectangular QR check](../generated/P6_arc_qr.md) · [Code](../../scripts/s3_arc_qr.py)
+
+Repeat the earlier constrained fits at the original selected coordinates.
+Scale the columns of the rectangular augmented design to unit length,
+then factor it directly. Apply the inverse transpose of the triangular
+factor to the scaled projected gradient. Half the squared norm estimates
+the remaining objective gap without explicitly squaring the condition
+number. This checks the gap calculation for the reconstructed solutions.
+It does not provide an independent optimiser or a nonlinear guarantee.
+
+## D-248. Hold the lens fixed and solve again for light
+
+[Mapping diagnostic](../generated/P6_arc_lens.md) · [Code](../../scripts/s3_arc_lens.py)
+
+The original row evaluates the earlier fitted light with padded,
+finely integrated optics. All refits enforce nonnegative brightness
+and use the same observed weights, noisy pixels and smoothing penalty
+per neighbouring pair. Score the reconstruction against the noiseless
+negative and project the weighted mismatch onto the old q at the
+original maximum. The latter holds the direction and scale fixed even
+when the best halo location would change. Fitting noise can affect
+both diagnostics.
+
+- **Fitted** keeps the inferred deflection and source centre.
+- **Translated** replaces the deflection with simulator truth while
+  retaining the inferred centre. Comparing these rows holds translation fixed.
+- **Exact** also uses the simulated centre. The difference includes
+  interpolation phase and grid coverage.
+- **Projected** approximates the true deflection using an unconstrained
+  isothermal angular basis over the search annulus. It keeps the simulated
+  centre. This does not optimise image fidelity or allow slope changes.
+- **Wide** repeats each refit with a larger field at the same spacing.
+  This changes boundary conditions and the effective prior.
+
+Only the original and fitted mapping are available to a blind observer.
+The simulator checks use the known brightness to reconstruct counts
+separately from fitting. A comparison between original and fitted also
+changes how the optics enter the optimisation.
+
+The clearest reduction along the old peak direction comes from replacing
+the estimated deflection with the true one while holding the fitted
+translation and wide support fixed. Simply expanding a source at the
+old fitted deflection produces a much smaller typical change. This
+suggests that the joint lens reconstruction deserves attention.
+
+## D-249 and D-250. Give the practical detector a larger source
+
+[Full scan](../generated/P6_arc_wide.md) · [Calibration and positions](../generated/P6_arc_competition.md)
+
+Restart from the analytic estimate. Jointly fit the light and lens with
+a larger source grid. The separate weighted reference keeps its old
+correction basis. Every method recalibrates its own maximum on the
+original negatives. The local response still permits signed adjustments.
+
+The joint search recovered an additional random-area case, with no
+change in the total false alarms. The galaxies responsible for those
+alarms all changed. The paired hit interval includes no change and the
+cutoff is unstable when the negative sample is resampled. Scores outside
+the target neighbourhood often fell, even on the negative companions.
+We cannot establish a preferential improvement for injected haloes.
+
+## D-251. Check the grid with a known lens and source
+
+[Conditional search](../generated/P6_arc_known.md) · [Code](../../scripts/s3_arc_known.py)
+
+Hold the source and foreground lens at the generating values. Render
+the existing finite halo bank on the padded subpixel grid. Given
+predicted counts m, the simulation noise variance v is the absolute
+predicted count plus the squared sky noise in count units. For each
+template, compare the following sum with the corresponding no-halo sum.
+
+    log density up to a common constant = −Σ [log v + (data − m)²/v] / 2
+
+In the separate average-score diagnostic, replace the squared residual
+by the true variance plus the squared difference between the true and
+predicted means. This gives the expected log ratio for each template,
+including the penalty for getting its noise variance wrong. The peak
+of this average map need not win on a noisy image. Injected locations
+are used for evaluation only. The trial bank already knows the parent
+halo mass by design.
+
+The known-host experiment places most area injections correctly. The
+calibration cutoff for log ratios is negative. Every negative alarm
+therefore needs a separate check of whether the preferred template is
+even more likely than the no-halo model. Retain the original cutoff
+and show the post-hoc positive floor separately.
+
+## D-252. Reconstruct the source in both branches
+
+[Paired reconstruction](../generated/P6_arc_partial.md) · [Code](../../scripts/s3_arc_partial.py)
+
+Compare known deflection with the inferred deflection at the same
+estimated translation. In both branches estimate the source on a wide
+grid with nonnegative brightness, using the same exposure and the
+no-halo assumption. Freeze this new light map before testing the halo
+bank. The source estimate can respond to an injected disturbance before
+the halo search begins. These plug-in scores do not marginalise over
+reconstruction uncertainty. Changing deflection also changes the
+resulting light fit. The comparison tests what is gained by supplying
+geometry to that procedure.
+
+The private CPU job renders the earlier scenes from saved identifiers.
+Each batch checks all known-host score maps against D-251, including the
+extra injection variants before restricting the analysis to random area.
+Different floating-point implementations need not give identical pixels
+or fitted vectors. The report displays both digest matches and the
+numerical discrepancy. Calibration precedes evaluation and is linked
+by hash. The estimated branch gets an image and a fixed instrument and
+template bank. Truth is used separately for checks and the given branch.
+
+## Rebuild the reports
+
+Run from the repository root in the project environment.
+
+```
+.venv/bin/python scripts/s3_arc_origins_report.py
+.venv/bin/python scripts/s3_arc_qr.py
+.venv/bin/python scripts/s3_arc_lens_report.py
+.venv/bin/python scripts/s3_arc_wide_report.py
+.venv/bin/python scripts/s3_arc_competition.py
+.venv/bin/python scripts/s3_arc_known_report.py
+.venv/bin/python scripts/s3_arc_partial_report.py
+```
+
+## What survived reconstruction?
+
+The largest loss appears when we stop supplying the true light, even
+with the true deflection. This comparison changes the brightness
+representation, translation, smoothing and use of the noisy exposure.
+The experiment cannot assign the loss to any one of those choices.
+The estimated version produced no correctly located area alarms.
+The [calibration check](../generated/P6_arc_calibration.md) shows
+why the smaller difference between supplying and fitting the lens
+needs caution. Few paired outcomes differed. The exact paired test
+does not establish a gain. The negative tail is unstable.
+
+To reproduce the additional check, run
+`.venv/bin/python scripts/s3_arc_calibration.py`.
+
+## D-254. Test whether a fairer comparison preserves the signal
+
+For each candidate let A map brightness node values x to detector
+counts in peak units, with deflection and blur included. Let W contain
+the fixed observed noise weights and D the scaled neighbouring
+differences. The new reference minimises
+
+    J(A,x) = (||W(Ax − y)||² + ||Dx||²) / 2, subject to x ≥ 0.
+
+Let x₀ be the minimiser for the smooth lens A₀. The frozen score is
+J(A₀,x₀) − J(A,x₀). For the refitted score, replace the last loss
+with its minimum over the same feasible brightness grid. The old x₀
+remains feasible, so refitting can only increase the score in exact
+arithmetic. That also holds on no-halo images. Each arm therefore
+needs its own calibration. This comparison keeps the main lens fixed
+and could still lose signal through the earlier lens fit. See the
+[reference](../../src/lenser/arc_profile.py) and
+[tests](../../tests/test_arc_profile.py). The reference has been
+tested on numerical fixtures only.

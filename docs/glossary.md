@@ -160,3 +160,6 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Ablation** (D-160): training again with one ingredient removed (A: no condition information; B: no clean share, teacher or pairing; C: simple Sersic sources only), to see whether that ingredient mattered.
 - **Memorisation gap** (D-160): accuracy on images of lenses the network trained on minus accuracy on new lenses (same kind of galaxies). A large gap means the bank is too small.
 - **Memory-mapped file** (D-162 "Two runs per session"): an array kept in a file on disk that a program reads as if it were in memory; the operating system loads the parts used and shares them between processes, so two training runs read one copy of the bank. *Two readers sharing one library book.*
+- **Plug-in score** uses a fitted quantity, here the background galaxy's brightness, as if it were known. Any uncertainty in that fit can change the interpretation of the score.
+- **Log likelihood ratio** compares how well two models explain the measured pixels. For the conditional halo scan a positive value favours the tested halo over the smooth lens.
+- **Counterimage** is another image of the same source formed by gravitational lensing. The same patch of source light can appear at different sizes and orientations.

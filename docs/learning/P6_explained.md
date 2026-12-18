@@ -248,3 +248,39 @@ allowed negative light. Enforcing the original limits fixed that issue
 for the [selected positions](../generated/P6_arc_bounded.md). It raised
 scores even without a halo. A model can describe light more physically
 and still confuse galaxy features with evidence for extra mass.
+
+### Can the search find the right spot?
+
+Imagine drawing the background galaxy on a sheet of graph paper.
+If the paper is too small, some of the galaxy is missing. The program
+may bend the light differently to fit what it sees. Using a bigger
+sheet reduced some competing peaks, but other galaxies then triggered
+false alarms. [The wider scan](../generated/P6_arc_wide.md) showed
+little change in reliable recovery.
+
+We tried a separate [diagnostic](../generated/P6_arc_known.md).
+We supplied the computer with the true background galaxy and the main
+lens. It still had to find the small halo in a noisy image. It usually
+found the right spot. This shows that the candidate locations are useful
+under those conditions. An astronomer would have to reconstruct the
+galaxy and lens from the image.
+
+### Why can an alarm favour the wrong explanation?
+
+The score compares how well a halo and a smooth lens explain the same
+image. A negative log ratio means the smooth lens fits better. A cutoff
+chosen to flag a fraction of negative examples can fall below zero.
+This can trigger an alarm even if every halo template fits worse.
+We keep the original comparison and show a separate check requiring
+a positive score in the [paired report](../generated/P6_arc_partial.md).
+A positive score alone cannot validate a discovery.
+
+### What happens when the computer has to draw the galaxy?
+
+Most of the earlier success disappears. If we make the computer draw
+the galaxy assuming there is no extra halo, it may draw the disturbance
+as part of the galaxy. Smoothing or imperfect alignment could also
+matter. The [next calculation](../research/P6_arc_origins.md) lets it
+redraw the galaxy for each possible halo. More freedom can help false
+alarms too. We must check both kinds of images before deciding if this
+helps. The numerical checks on small examples do not answer that yet.
