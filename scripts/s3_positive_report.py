@@ -15,7 +15,7 @@ NAMES = dict(source='Earlier grid', screen='Positive grid screen', refit='Nonlin
 PATH = ROOT/'results/p6/s3_positive_v1.json'
 
 
-def verify_score(s, grid, cfg):
+def verify_score(s, grid, cfg, *, require_source=True):
     ranks = np.asarray(s['ranking'])
     if ranks.shape != (len(grid),) or not np.isfinite(ranks).all() or not np.isfinite(s['rms']):
         raise ValueError('bad rank vector')
@@ -35,7 +35,7 @@ def verify_score(s, grid, cfg):
     for k, index, score in [('refit',best['index'],z), ('screen',top[0],ranks[top[0]]/scale)]:
         np.testing.assert_allclose(s[k]['position'],grid[index],rtol=0.,atol=1.e-12)
         np.testing.assert_allclose(s[k]['score'],score,rtol=1.e-12,atol=1.e-12)
-    if np.linalg.norm(grid-s['source']['position'],axis=1).min() > 1.e-12:
+    if require_source and np.linalg.norm(grid-s['source']['position'],axis=1).min() > 1.e-12:
         raise ValueError('off-grid baseline')
 
 

@@ -32,3 +32,30 @@ when restarted from that solution.
 - The shortlist can lose true positions before refitting. Compare the
   negative companion's ranking at the same injected position to check
   how often the galaxy itself produces similar guesses.
+
+## Independent replay of the original comparison
+
+A separate calculation verified the image and galaxy split, search
+positions, scores, calibration cutoffs, detection counts, intervals
+and failure guards. It also reproduced the [shortlist comparison](../generated/P6_positive_positions.md),
+[relative score](../generated/P6_positive_relative.md) and
+[calibration tail](../generated/P6_positive_audit.md). The position
+response on COSMOS is exploratory. None of its inspected list lengths
+cleared the multiplicity adjustment. The relative score produced
+matches on galaxies whose negative companions also triggered alarms.
+
+## Shared null correction
+
+The earlier D-219 job stopped in calibration. Even with strength fixed
+at zero, the earlier routine supplied a gradient in the fixed coordinate
+that depended on the trial deflection. An independent numerical fixture
+reproduced divergence of converged solutions and found identical
+solutions after removing that gradient. The precise sequence of steps
+inside the failed worker is unavailable.
+
+D-220 removes the trial field from the initial, continued and restarted
+no-halo optimisations. The extended and targeted searches share the
+initial fitted vector and common continuation. The winning alternative
+determines the separate restart for each search. Tests reverse the search
+order and perturb the stored starting vector. The comparison with the
+historical method includes this solver change.

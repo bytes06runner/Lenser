@@ -560,3 +560,11 @@ the optimiser information about a possible bend. We now remove that
 bend from the calculation entirely and share one starting fit between
 the searches. We save a fingerprint of each fitted vector so a reader
 can check that both began from the same galaxy and lens.
+
+### Reading the paired comparison
+
+The public replay in `scripts/s3_strength_report.py` checks each saved
+search. A search may finish and still miss the simulated halo. Read the
+completion counts separately from the correct detections. A large
+projected step means the optimiser still has a direction it can move in
+despite the constraints. A small step alone cannot establish the best fit.

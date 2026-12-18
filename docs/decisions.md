@@ -2539,3 +2539,14 @@ comparison. Reuse the original script and result name only because the
 failed attempt produced no result. The earlier D-214 record stays fixed.
 A comparison with D-214 now changes both the null implementation and
 iteration limits. The extended and targeted methods share the correction.
+
+### D-221 | Replay both searches and distinguish convergence from detection
+
+The public replay verifies the pinned revision, parent hashes, scene
+identity, common starting and continued null fits, rankings, strengths,
+cost reductions, cutoffs and failure counts. D-219 does not rescore the
+older signed grid. Require its fields only when verifying the original
+D-214 record. Report the projected step at the winning fit as a diagnostic
+in the scaled optimiser coordinates. Preserve the status-based guard and
+the original denominators. Count changed positions only where both
+methods returned a positive gain.

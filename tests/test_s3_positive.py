@@ -144,3 +144,38 @@ def test_shared_null_independent_of_template():
     changed[0] += .01
     with pytest.raises(ValueError, match='changed no-halo'):
         other.search((*first[:2],changed,*first[3:]))
+
+
+def test_shared_search_order_and_null_retry():
+    from copy import deepcopy
+    rng, m, x = fixture()
+    m.joint.scan.grid = rng.normal(size=(4, 2))
+    m.cfg.update(initial_steps=14, refine_steps=10)
+    other = deepcopy(m)
+    other.fields *= .35
+    obs = rng.uniform(10., 390., size=(m.f.n, m.f.n))
+    shared = m.fit_null(obs, np.r_[6., 5., 0., 6., x[:12]])
+    first, second = m.search(shared), other.search(shared)
+    assert other.search(shared) == second and m.search(shared) == first
+    for model in (m,other):
+        for row in model.search(shared)['trials']:
+            assert np.isfinite(row['projected_inf'])
+    _, a = m.solve(x,None,shared[0],shared[1],10)
+    _, b = other.solve(x,None,shared[0],shared[1],10)
+    assert a == b
+
+
+def test_verify_search_requires_reference_only_for_original():
+    from scripts.s3_positive_report import verify_score
+    cfg = dict(shortlist=1, max_strength=4.)
+    grid = np.array([[0.,1.],[1.,0.]])
+    null = dict(cost=5.,strength=0.)
+    s = dict(initial=null,null=null,retry=null,ranking=[1.,2.],rms=1.,
+             trials=[dict(cost=3.,strength=.2,index=1)],
+             screen=dict(score=2.,position=[1.,0.]),refit=dict(score=2.,position=[1.,0.]))
+    verify_score(s,grid,cfg,require_source=False)
+    with pytest.raises(KeyError):
+        verify_score(s,grid,cfg)
+    s['null'] = dict(cost=4.,strength=.1)
+    with pytest.raises(ValueError,match='nonzero null'):
+        verify_score(s,grid,cfg,require_source=False)
