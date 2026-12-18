@@ -90,3 +90,23 @@ def test_signal_cancels_shared_component_and_projects_lens_changes():
     assert np.all(np.array(out['paired'])<=np.array(out['full']))
     np.testing.assert_allclose(out['projected'],np.sqrt([1.5,1.5]))
     np.testing.assert_array_equal(out['bias'],[0.,0.])
+
+
+def test_rank_excludes_same_scene_and_shares_ties():
+    from scripts.s3_arc_report import rate, paired
+    a = np.array([1.,3.,1.,4.])
+    b = np.array([2.,3.,3.,1.])
+    expected = [float(x>y)+.5*(x==y) for i,x in enumerate(b) for j,y in enumerate(a) if i!=j]
+    assert rate(a,b)==pytest.approx(np.mean(expected))
+    assert paired(a>0,b>0)==(0,0,1.)
+    with pytest.raises(ValueError):
+        rate(a[:1],b[:1])
+
+
+def test_cutoff_certificate_includes_calibration_uncertainty():
+    from scripts.s3_arc_report import stable_cutoff
+    cal = np.array([[1.,.1],[2.,.1],[3.,.1]])
+    assert stable_cutoff(cal,np.array([[2.4,.1]]),1)
+    assert not stable_cutoff(cal,np.array([[2.15,.1]]),1)
+    cal[0,1]=1.
+    assert not stable_cutoff(cal,np.array([[3.,.1]]),1)
