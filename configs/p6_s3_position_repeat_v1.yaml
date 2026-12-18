@@ -1,0 +1,7 @@
+# New development cohort. Reuse the detector and the physical setup unchanged.
+seed: 2026121804
+groups: 96
+position_repeat:
+  arm: weighted
+  site: edge
+  alpha: 0.05

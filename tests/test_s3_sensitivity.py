@@ -74,3 +74,20 @@ def test_distinct_split_and_preserved_baseline():
     assert s.methods(new)[:len(s.ARMS)]==s.ARMS
     last = s.read_results(s.PRIOR)['results']['rows']
     assert s.previous(new)[-1]==last
+
+
+def test_exact_pairs_include_ties_and_refuse_unpaired_inputs():
+    from scripts.s3_position_repeat import matched
+    a,b = np.array([True,True,True]),np.array([False,True,False])
+    assert matched(a,b)==dict(injected=3,control=1,gain=2,loss=0,p=.5)
+    assert matched(b,b)['p']==1.
+    with pytest.raises(ValueError):
+        matched(a,b[:-1])
+
+
+def test_repeat_uses_original_filters_and_excludes_both_cohorts():
+    cfg = s.plan(repeat=True)['config']
+    assert s.methods(cfg)==s.ARMS
+    assert s.previous(cfg)[-2]==s.read_results(s.SECOND)['results']['rows']
+    with pytest.raises(ValueError):
+        s.plan(local=True,repeat=True)

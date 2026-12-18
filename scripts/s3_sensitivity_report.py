@@ -14,7 +14,8 @@ PATH = ROOT/'results/p6/s3_sensitivity_v1.json'
 def replay(path=PATH):
     doc = S.read_results(path)
     p, run = doc['provenance'],doc['results']
-    meta = S.plan('residual_width_psf' in p['config']['config'])
+    config = p['config']['config']
+    meta = S.plan('residual_width_psf' in config,'position_repeat' in config)
     if p['git_dirty'] or not p['entry_point']['clean'] or any(p['config'][k]!=v for k,v in meta.items()):
         raise ValueError('unverified inputs')
     cfg,rows,grid = meta['config'],run['rows'],np.array(run['grid'])

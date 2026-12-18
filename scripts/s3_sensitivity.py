@@ -20,6 +20,8 @@ NOISE = ROOT/'results/p6/s3_contrast_noise_v1.json'
 ARMS = ('screen', 'adjusted', 'weighted')
 LOCAL = ROOT/'configs/p6_s3_local_variance_v1.yaml'
 PRIOR = ROOT/'results/p6/s3_sensitivity_v1.json'
+SECOND = ROOT/'results/p6/s3_local_variance_v1.json'
+REPEAT = ROOT/'configs/p6_s3_position_repeat_v1.yaml'
 CASES = ('negative', 'area', 'edge', 'compact')
 
 
@@ -29,12 +31,19 @@ def methods(cfg):
     return ARMS
 
 
-def plan(local=False):
+def plan(local=False, repeat=False):
     from lenser.sim.deeplense_like import COMPONENTS
     meta = S.plan()
     override = yaml.safe_load(CONFIG.read_text())
     cfg = dict(meta['small'], **override)
     extra = []
+    if repeat:
+        settings = yaml.safe_load(REPEAT.read_text())
+        if local or set(settings)!={'seed','groups','position_repeat'} or settings['seed'] in (
+                cfg['seed'],yaml.safe_load(LOCAL.read_text())['seed']):
+            raise ValueError('conflicting design')
+        cfg.update(settings)
+        extra = [file_sha256(p) for p in (REPEAT,PRIOR,SECOND)]
     if local:
         settings = yaml.safe_load(LOCAL.read_text())
         if set(settings)!={'seed','residual_width_psf'} or settings['seed']==cfg['seed']:
@@ -58,7 +67,12 @@ def previous(cfg):
             prior.append([r[view]['scene'] for r in parent[key]])
     noise = read_results(NOISE)['results']['rows']
     prior.append([dict(row, images=[s['image'] for p in row['pairs'] for s in p]) for row in noise])
-    if 'residual_width_psf' in cfg:
+    if 'position_repeat' in cfg:
+        second = read_results(SECOND)
+        if second['provenance']['git_dirty'] or second['provenance']['config']['config']!=plan(True)['config']:
+            raise ValueError('invalid second cohort')
+        prior.append(second['results']['rows'])
+    if 'residual_width_psf' in cfg or 'position_repeat' in cfg:
         first = read_results(PRIOR)
         if first['provenance']['git_dirty'] or first['provenance']['config']['config']!=plan()['config']:
             raise ValueError('invalid earlier population')
@@ -225,8 +239,9 @@ if __name__=='__main__':
     parser.add_argument('out',type=Path)
     parser.add_argument('--workers',type=int,choices=(1,2,3,4),default=3)
     parser.add_argument('--local-variance',action='store_true')
+    parser.add_argument('--position-repeat',action='store_true')
     args = parser.parse_args()
-    meta = plan(args.local_variance)
+    meta = plan(args.local_variance,args.position_repeat)
     stamp = provenance.code_fingerprint(ROOT)
     prov = provenance.collect(seed=meta['config']['seed'],config=dict(meta,fingerprint=stamp),
         dataset_version='P6 COSMOS position and concentration development',
@@ -235,6 +250,6 @@ if __name__=='__main__':
     if prov['git_dirty'] or args.out.exists():
         parser.error('requires clean code and a fresh output')
     result = run(meta['config'],args.workers)
-    if stamp != provenance.code_fingerprint(ROOT) or meta != plan(args.local_variance):
+    if stamp != provenance.code_fingerprint(ROOT) or meta != plan(args.local_variance,args.position_repeat):
         raise RuntimeError('changed inputs')
     write_results(args.out,results=result,provenance=prov)

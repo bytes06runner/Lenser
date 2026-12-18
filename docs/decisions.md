@@ -2642,3 +2642,20 @@ area injections as the primary exploratory difference. Show all controls,
 including the lens-only screen. Count alarms on independent negatives.
 Use the same simulation-only location diagnostics as before. No threshold
 updates on evaluation images, new classifier training or sealed access.
+
+### D-228 | Separate where to look from whether to flag
+
+D-227 failed the random-area improvement criterion. An exploratory look
+at the unconditional location guesses from both experiments suggested a
+possible signal at sharp edges. These experiments motivated the choice
+and are excluded from this repeat, including their calibration galaxies.
+
+Before generating new images, fix the original weighted filter and edge
+placement. Compare the nearest winning guess with the guess from the
+independently noisy halo-free companion at the same truth coordinate.
+The location criterion requires more gains than losses, a two-sided exact
+McNemar p below the configured alpha, and the inherited numerical guard.
+Retain all groups. Separately report the difference in net advantage
+between edge and area, bootstrapping whole galaxies, and the inherited
+alarm checks. The latter remain mandatory for any detection claim.
+The repeat is exploratory development, outside the preregistered tests.
