@@ -1,0 +1,356 @@
+{
+  "provenance": {
+    "config": {
+      "config": {
+        "amplitude_bound": 15.0,
+        "angle_samples": 120,
+        "annulus_arcsec": [
+          0.65,
+          1.55
+        ],
+        "arc_basis": true,
+        "arc_search": true,
+        "bootstrap": 5000,
+        "bucket": 7,
+        "cal_groups": 80,
+        "calibration_flags": 4,
+        "calibration_fraction": 0.05,
+        "components": 4,
+        "concentration": [
+          10.0,
+          20.0
+        ],
+        "conjugate": {
+          "device": "mps",
+          "max_source_pixels": 0.75,
+          "min_separation_fwhm": 2.0,
+          "student_df": 4.0
+        },
+        "detector_step_arcsec": 0.16,
+        "false_alarm": 0.1,
+        "ftol": 0.0001,
+        "gradient_sigma_pixels": 1.0,
+        "grid_nodes": 29,
+        "groups": 72,
+        "guard_fraction": 0.025,
+        "initial_steps": 2400,
+        "localization": 0.3,
+        "masses": [
+          1000000000.0
+        ],
+        "max_draw_factor": 10,
+        "max_failed_fraction": 0.1,
+        "max_false_rate": 0.1,
+        "max_nfev": 140,
+        "max_smooth_loss": 0.1,
+        "max_strength": 1.5,
+        "max_view_false": 0.1,
+        "min_localization_gain": 0.05,
+        "min_peak": 3.0,
+        "nodes": 45,
+        "noise_stream": 9103,
+        "offset": [
+          0.0,
+          0.3
+        ],
+        "position_bound": 3.5,
+        "position_stream": 100,
+        "prior_fraction": 0.1,
+        "refine_steps": 1200,
+        "refinement": {
+          "device": "mps",
+          "subdivide": 2
+        },
+        "scale_arcsec": 0.02,
+        "scale_split": 1.3,
+        "scan": {
+          "angles": 20,
+          "concentration": 15.0,
+          "knot_scales": [
+            0.02,
+            0.05
+          ],
+          "mass": 1000000000.0,
+          "peaks": 6,
+          "radii": [
+            0.7,
+            1.0,
+            1.3,
+            1.6
+          ],
+          "truncation": 3.0
+        },
+        "seed": 2026121808,
+        "shortlist": 3,
+        "slopes": [
+          1.85,
+          2.15
+        ],
+        "smoke_indices": [
+          301,
+          302
+        ],
+        "smooth_width": 0.08,
+        "spacing": 0.04,
+        "step_arcsec": 0.06,
+        "tol": 5e-06,
+        "truncation": [
+          2.0,
+          5.0
+        ]
+      },
+      "fingerprint": "fe0672e448f96e7668e34422add69c15b14e5ff415f7a0b50bd582bd8eddf2a1",
+      "parent": "e839a812acd8ccb143bf512ee0db2fb583a0a8675da92d3a9f74f738fa3a7d23"
+    },
+    "config_sha256": "1761b06151911db4c6bb474952cda7abdb7be7a672b7a569c6c1657410e1b48a",
+    "created_utc": "2026-12-18T11:50:30+00:00",
+    "dataset_version": "P6 blinded joint alarm bound audit",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_arc_bounds.py",
+      "sha256": "28681f5f6ff157be02b59538779bff0a85bd1392a2fc3d62cc2b3cb7e7c487b8",
+      "tracked": true
+    },
+    "git_commit": "d320cbf31aa49cd3dc01ad365822228671204e32",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numba": "0.68.1",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 2026121808
+  },
+  "results": {
+    "alarms": [
+      {
+        "case": "negative",
+        "galaxy": 200090,
+        "halo": {
+          "lens_margin": 0.022657818149007084,
+          "lens_violations": 0,
+          "lowest": -0.19588407352508766,
+          "negative": 484
+        },
+        "index": 55,
+        "null": {
+          "lens_margin": 0.019795386969521527,
+          "lens_violations": 0,
+          "lowest": -0.21279535166316815,
+          "negative": 489
+        },
+        "residual": [
+          6.232528626664144e-13,
+          4.005962751983649e-14
+        ],
+        "score": 175.9028798917946
+      },
+      {
+        "case": "area",
+        "galaxy": 200090,
+        "halo": {
+          "lens_margin": 0.025827686423683473,
+          "lens_violations": 0,
+          "lowest": -0.16998231439439035,
+          "negative": 521
+        },
+        "index": 55,
+        "null": {
+          "lens_margin": 0.02290631272676137,
+          "lens_violations": 0,
+          "lowest": -0.1892752905169332,
+          "negative": 522
+        },
+        "residual": [
+          9.05491394146993e-13,
+          4.614747218355941e-14
+        ],
+        "score": 174.81901252535465
+      },
+      {
+        "case": "compact",
+        "galaxy": 200090,
+        "halo": {
+          "lens_margin": 0.02132417316567887,
+          "lens_violations": 0,
+          "lowest": -0.15252533398881085,
+          "negative": 547
+        },
+        "index": 55,
+        "null": {
+          "lens_margin": 0.01806295925459681,
+          "lens_violations": 0,
+          "lowest": -0.1682616010619025,
+          "negative": 551
+        },
+        "residual": [
+          2.1292377272994566e-13,
+          1.6978827079873644e-14
+        ],
+        "score": 173.84172748564495
+      },
+      {
+        "case": "edge",
+        "galaxy": 85855,
+        "halo": {
+          "lens_margin": 0.019476285519398513,
+          "lens_violations": 0,
+          "lowest": -0.11501243664446859,
+          "negative": 532
+        },
+        "index": 52,
+        "null": {
+          "lens_margin": 0.016760776374266893,
+          "lens_violations": 0,
+          "lowest": -0.12286356186327847,
+          "negative": 533
+        },
+        "residual": [
+          3.133167017518714e-13,
+          1.3167705838451148e-14
+        ],
+        "score": 57.970184836061954
+      },
+      {
+        "case": "compact",
+        "galaxy": 22960,
+        "halo": {
+          "lens_margin": -0.009347338543479328,
+          "lens_violations": 1,
+          "lowest": -0.16223431891536808,
+          "negative": 532
+        },
+        "index": 52,
+        "null": {
+          "lens_margin": -0.009855700849771588,
+          "lens_violations": 1,
+          "lowest": -0.16098951226037855,
+          "negative": 530
+        },
+        "residual": [
+          1.2034276930715358e-13,
+          1.5265288511336282e-14
+        ],
+        "score": 54.47591802870396
+      },
+      {
+        "case": "negative",
+        "galaxy": 84011,
+        "halo": {
+          "lens_margin": -0.011407119597722379,
+          "lens_violations": 2,
+          "lowest": -0.1442791383430726,
+          "negative": 586
+        },
+        "index": 54,
+        "null": {
+          "lens_margin": -0.011750111952538465,
+          "lens_violations": 2,
+          "lowest": -0.14799016651762922,
+          "negative": 586
+        },
+        "residual": [
+          1.6748957926161892e-13,
+          9.815261591646667e-15
+        ],
+        "score": 58.18550616273462
+      },
+      {
+        "case": "area",
+        "galaxy": 84011,
+        "halo": {
+          "lens_margin": 0.0023099336700080006,
+          "lens_violations": 0,
+          "lowest": -0.13548481231538523,
+          "negative": 557
+        },
+        "index": 54,
+        "null": {
+          "lens_margin": 0.0021999527264249807,
+          "lens_violations": 0,
+          "lowest": -0.14244392029406316,
+          "negative": 555
+        },
+        "residual": [
+          6.374924395917527e-13,
+          3.455780072163369e-14
+        ],
+        "score": 61.79869529406938
+      },
+      {
+        "case": "edge",
+        "galaxy": 84011,
+        "halo": {
+          "lens_margin": -0.01259978955196981,
+          "lens_violations": 1,
+          "lowest": -0.15299524621524363,
+          "negative": 565
+        },
+        "index": 54,
+        "null": {
+          "lens_margin": -0.013023552022022579,
+          "lens_violations": 1,
+          "lowest": -0.15432017232669581,
+          "negative": 564
+        },
+        "residual": [
+          1.0194233235585865e-13,
+          9.364826074400147e-15
+        ],
+        "score": 54.75228721413734
+      },
+      {
+        "case": "compact",
+        "galaxy": 84011,
+        "halo": {
+          "lens_margin": -0.01019480985834352,
+          "lens_violations": 2,
+          "lowest": -0.14789324474564272,
+          "negative": 579
+        },
+        "index": 54,
+        "null": {
+          "lens_margin": -0.010403990671623918,
+          "lens_violations": 2,
+          "lowest": -0.15019973300784398,
+          "negative": 573
+        },
+        "residual": [
+          4.80496923818444e-13,
+          2.7810090457836542e-14
+        ],
+        "score": 57.29223110018633
+      },
+      {
+        "case": "negative",
+        "galaxy": 540,
+        "halo": {
+          "lens_margin": 0.024538947254674457,
+          "lens_violations": 0,
+          "lowest": -0.08429065486212067,
+          "negative": 244
+        },
+        "index": 49,
+        "null": {
+          "lens_margin": 0.023888240372531337,
+          "lens_violations": 0,
+          "lowest": -0.09128181125674556,
+          "negative": 250
+        },
+        "residual": [
+          2.0101732367964133e-13,
+          8.715350517704737e-15
+        ],
+        "score": 52.72509757320607
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}

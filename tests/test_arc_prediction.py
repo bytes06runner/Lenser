@@ -53,3 +53,31 @@ def test_orientation_on_fold():
     x,y = np.meshgrid(t,t)
     orientation = A.parity(x.ravel(),(y*y).ravel(),len(t)).reshape(y.shape)
     np.testing.assert_array_equal(orientation, y>=0)
+
+
+def test_fold_sharing_before_blur_and_lens_derivatives():
+    from test_s3_positive import fixture
+    rng, model, x = fixture()
+    x[12] = 0.
+    peak = 37.
+    plus, minus, lens = A.operators(model, x, peak)
+    zero = np.zeros_like(model.fields[0])
+    def prediction(par):
+        u,v,_,_ = model.rays(par,zero)
+        unit = A.hats(u,v,model.n,model.step)@par[13:]
+        return peak*model.f.project(unit).ravel()
+    np.testing.assert_allclose((plus+minus)@x[13:], prediction(x), atol=1.e-10)
+    for k in range(12):
+        h = np.zeros_like(x)
+        h[k] = 1.e-8
+        numerical = (prediction(x+h)-prediction(x-h))/(2*h[k])
+        np.testing.assert_allclose(lens[:,k].toarray().ravel(),numerical,rtol=1.e-5,atol=3.e-6)
+
+
+def test_diagonal_covariance_and_likelihood():
+    y = np.array([3.,2.,-4.])
+    d = np.array([2.,-1.,1.])
+    var = np.array([4.,1.,2.])
+    stats = A.stats(y,d,np.diag(var))
+    np.testing.assert_allclose(stats['loss'],.5*np.mean(y*y/var+np.log(var)))
+    np.testing.assert_allclose(stats['score'],.5*np.sum((y*y-(y-d)**2)/var))

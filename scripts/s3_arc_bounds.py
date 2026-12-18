@@ -111,6 +111,9 @@ def report():
           'Every above-threshold joint evaluation score was reproduced using a direct loss comparison. '
           'An alarm can violate both constraints. These counts concern the local adjustments, '
           'not the starting nonlinear reconstruction. No alarm was removed.\n')
+    galaxies = {a['galaxy'] for a in alarms}
+    print(f"The {len(alarms)} flagged exposures came from {len(galaxies)} distinct galaxies across "
+          "all placements including negatives. Repeated views of a galaxy are dependent.\n")
     print('| Placement | Alarms | Null negative light | Halo negative light | Null lens outside bounds | Halo lens outside bounds |')
     print('|---|---:|---:|---:|---:|---:|')
     for case in S.CASES:
