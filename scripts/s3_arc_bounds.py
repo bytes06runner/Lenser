@@ -20,7 +20,7 @@ S = B.S
 OUT = ROOT/'results/p6/s3_arc_bounds_v1.json'
 
 
-def replay_alarm(image, fit):
+def replay_alarm(image, fit, *, bounded=False):
     model = S.model
     start = model.joint.measure(image)['source_fit']['params']
     obs,w,x,rec,_ = model.fit_null(image,start)
@@ -59,6 +59,17 @@ def replay_alarm(image, fit):
         return dict(lowest=float(z[12:].min()), negative=int(np.sum(z[12:] < -1.e-9)),
                     lens_violations=int(np.sum(slack < -1.e-9)),
                     lens_margin=float(slack.min()))
+    if bounded:
+        from lenser.bounded_profile import solve
+        lo = np.r_[model.lo[:12], model.lo[13:]]-par
+        hi = np.r_[model.hi[:12], model.hi[13:]]-par
+        adjustment, costs, gaps, steps = solve(matrix,rhs,lo,hi,model.cfg['initial_steps'])
+        scale = max(1.,residual@residual/len(residual))
+        if (costs+1.e-6<losses).any() or (gaps/scale>1.e-4).any():
+            raise ValueError(('check bound or gap',costs-losses,gaps/scale))
+        return dict(index=k, original=float(score), score=float((costs[0]-costs[1])/scale),
+                    costs=costs.tolist(), gaps=gaps.tolist(), scale=float(scale), steps=steps,
+                    null=describe(par+adjustment[:,0]), halo=describe(par+adjustment[:,1]))
     return dict(index=k, score=float(score), residual=rel.tolist(),
                 null=describe(par+beta[:,0]), halo=describe(par+beta[:,1]))
 

@@ -2913,3 +2913,13 @@ the gradient penalty. Use reference optical integration and check each
 right-hand side separately. Report source negativity and lens bound
 violations for both the adjusted null and halo model using the original
 bound tolerance. Do not discard or reclassify any alarms.
+
+### D-245 | Refit flagged positions with physical bounds
+
+Both adjusted models violated the source floor at every joint alarm.
+For diagnosis keep exactly those candidate locations, solve the same
+quadratic with the original lens and brightness bounds in both arms
+and bound the optimisation gap. Verify on small independent active-set
+solutions. No thresholding, post-selection detection claim or removal
+of existing outcomes. Full recalibration and new evaluation would be
+needed before changing a detector.
