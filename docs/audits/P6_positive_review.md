@@ -75,3 +75,18 @@ returned a flag at a correct location in either view. Several successfully
 terminated fits have large projected steps, so the check is evidence of
 termination only. The location gain from subtraction requires counterfactual
 images and originally included common noise draws.
+
+## Independent noise check
+
+A separate review of the pinned code and [archived maps](../../results/p6/s3_contrast_noise_v1.json)
+reproduced every count and paired interval in the [noise comparison](../generated/P6_contrast_noise.md).
+The reviewer checked scene parameters against the parent experiment, distinct
+per-galaxy seeds, image and fit digests, and the shared and crossed pairings.
+The local image hashes were distinct from those recorded on Kaggle.
+Raw pixels were unavailable for independent hashing.
+
+The review averaged noise draws within each galaxy before resampling
+galaxies. Under independent noise, subtraction gained and lost the same
+number of nearby guesses. The interval allows both improvement and harm.
+The excess over halo-free pairs is exploratory location evidence. No
+detection threshold was tested in this comparison.

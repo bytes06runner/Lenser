@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-17 23:04 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-18 11:20 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-214 through D-219 tested nonnegative source light and joint lens refits.
+  The original search missed the small halos and failed its completion check.
+- D-220 through D-223 fixed the shared no-halo fit. Both revised searches
+  passed the completion check. Neither flagged a correct location. See
+  `docs/generated/P6_strength.md` and `docs/generated/P6_position_contrast.md`.
+- D-224 and D-225 crossed independent noise draws in a local simulation.
+  The average location gain from subtraction disappeared. Uncertainty
+  still allows a gain or loss. See `docs/generated/P6_contrast_noise.md`
+  and `docs/research/P6_positive.md`. The galaxies were reused.
+
+### Earlier work
 - D-204 through D-209 checked source and lens refits, transfer to Hubble
   galaxy shapes and true signal against model error. See `docs/research/P6_joint.md`.
 - D-210 through D-213 tested source corrections and a gradient update.
@@ -10,7 +21,6 @@ Updated: 2026-12-17 23:04 IST | Account: A | Phase: P6 Stage 3 development | Las
   See `docs/research/P6_grid.md` for results and replay instructions.
 - All these comparisons finished. No GPU job pending from them. No model advanced.
 
-### Earlier work
 - D-188 through D-198 tested image forecasts, classifier transfer, and blind
   positioning of a single extended halo. See `docs/research/P6_bending.md`.
 - D-199 failed false-alarm control. D-201 passed its matched development screen
@@ -61,10 +71,11 @@ Updated: 2026-12-17 23:04 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Compare nonnegative regularised light and nonlinear lens refits with and
-  without a candidate halo. Check amplitude boundaries and optimisation failures.
-- Use a matched control, separate calibration and fresh development galaxies.
-  Check false alarms and lower-mass recovery before any large GPU experiment.
+- Map sensitivity to small halos by position with independent noise draws.
+  Separate galaxy structure, lens model error and halo concentration.
+- Test a single-image score using separate fresh galaxies for calibration
+  and evaluation. Measure false alarms and correctly located detections.
+  Keep paired references and injection coordinates out of the detector.
 - Keep v3 sealed and complete independent phase review before P7.
   Roman needs verified sky coordinates and download approval before pixel analysis.
 
@@ -72,6 +83,9 @@ Updated: 2026-12-17 23:04 IST | Account: A | Phase: P6 Stage 3 development | Las
 - None for development diagnostics.
 
 ## Kaggle jobs
+- `lenser-p6-s3-positive` v1 complete. `lenser-p6-s3-strength` v1 stopped
+  on an inconsistent starting fit. The corrected v2 completed at `da61650`.
+  Both used CPU. Local output in `data/cache/s3_runs_20261218/strength-v2`.
 - `lenser-p6-s3-spatial` v1 complete and audited. All heads and validation files verified.
 - `lenser-p6-s3-m7-lens-groups` v1 complete and audited. See D-171.
 - Bank shards and teacher complete.
@@ -82,6 +96,9 @@ Updated: 2026-12-17 23:04 IST | Account: A | Phase: P6 Stage 3 development | Las
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent review reproduced the paired scores and noise comparisons
+  from archived records. See `docs/audits/P6_positive_review.md`. These
+  injections into simulated lenses cannot establish real halo detections.
 - Independent checks of the joint and grid comparisons reproduced the outcomes.
   See `docs/audits/P6_joint_review.md` and `docs/audits/P6_grid_review.md`.
 - D-196, D-199 and D-201 received independent numerical review. See
@@ -109,6 +126,10 @@ Updated: 2026-12-17 23:04 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_strength_report.py
+.venv/bin/python scripts/s3_position_contrast.py
+.venv/bin/python scripts/s3_contrast_noise_report.py
+.venv/bin/python -m pytest -q tests/test_s3_positive.py
 .venv/bin/python scripts/s3_joint_report.py
 .venv/bin/python scripts/s3_grid_report.py
 .venv/bin/python scripts/s3_grid_report.py --update

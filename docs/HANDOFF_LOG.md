@@ -323,3 +323,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   galaxies. Independent checks reproduced the comparisons. The lower-mass
   goal remains open. Keep v3 sealed. No new GPU run.
 - Next compare nonlinear refits under both hypotheses with separate calibration.
+
+## 2026-12-18 11:20 IST | Account A | Phase P6 | c43cc68
+- D-214 through D-223 tested nonnegative light and corrected the shared
+  no-halo fit. The searches still missed the lower-mass injections.
+- D-224 and D-225 tested the effect of independent noise. Independent review
+  reproduced the archived comparisons. All related CPU jobs finished.
+- Next map sensitivity by position and verify single-image recovery on
+  separate new galaxies. Keep v3 sealed.
