@@ -2791,3 +2791,20 @@ See [the derivation](research/P6_direction.md) and
 [the review](audits/P6_direction_review.md). Next check prediction
 in withheld arc regions on spent images, with halo-free controls.
 Keep the sealed ladder closed.
+
+### D-237 | Can scores elsewhere predict a false peak?
+
+Use archived coarse weighted maps only. This quick control masks nearby
+candidate scores, not the underlying pixels. The original fit saw the
+whole image. Use earlier location calibration negatives to estimate a
+mean map and a Ledoit-Wolf covariance. Predict each coordinate using
+only coordinates farther away than the existing localisation tolerance.
+Compare the original, mean subtraction and distant prediction subtraction.
+No variance rescaling. Calibrate maxima per method on D-235 calibration
+negatives. Reuse D-235 evaluation galaxies for exploratory comparisons.
+
+Inspect squared prediction error on evaluation negatives against mean
+subtraction, then paired random-area recoveries, negative alarms and
+ranking. Bootstrap whole galaxies. A real halo can also affect distant
+scores, so subtraction can lose signal. No blind confirmation, no new
+galaxies and no promotion. Keep the masked-pixel check separate.
