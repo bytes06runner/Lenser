@@ -577,3 +577,11 @@ the same scene. It checks what happens when the other map comes from a
 different galaxy, too. The same simulated noise draws can cancel in the
 matched pair. A telescope cannot take a second picture with the halo
 removed. This test helps diagnose what the search sees.
+
+### Reading the score plot
+
+In the strength figure, moving up means a stronger score with the halo.
+Moving right means a stronger score even without it. A promising point
+sits above the horizontal cutoff and left of the vertical cutoff, and
+its diamond shows that the fitted location is close. The quiet count
+also checks that both searches finished.

@@ -102,3 +102,41 @@ report uses saved search records and requires no telescope downloads.
 .venv/bin/python scripts/s3_positive_report.py
 .venv/bin/python -m pytest -q tests/test_s3_positive.py
 ```
+
+## What to compare with published work
+
+[Hughes and colleagues](https://arxiv.org/abs/2403.04349) test image
+classification across clumpy analytic sources. A score averaged over a
+wide mass range can depend heavily on the larger halos. Here we hold the
+injection mass fixed and require spatial recovery as well as an alarm.
+[Tsang and colleagues](https://arxiv.org/abs/2401.16624) study COSMOS
+sources, angular structure and a segmentation network. Their dependence on
+concentration makes it important to retain the injection concentration and
+truncation assumptions when comparing searches. An image-level rate for
+more concentrated halos would not be a matched benchmark here.
+
+[Despali and colleagues](https://arxiv.org/abs/2111.08718) investigate how
+sensitivity varies with sky position, image quality and source structure.
+Our random-area experiment averages over locations with very different
+light gradients. A useful next diagnostic is a sensitivity map of a given
+lens, including regions with little arc light. Any such selection would
+need to be fixed independently of the injection response before estimating
+performance. The current experiment keeps the whole annulus.
+
+## Follow-up comparisons
+
+The [position table](../generated/P6_positive_positions.md) distinguishes
+whether the correct location was considered, selected and finally
+flagged. The [independent check](../audits/P6_positive_review.md)
+covers fitting failures and the [calibration tail](../generated/P6_positive_audit.md).
+Very strong scores on halo-free images reached the largest allowed
+deflection. Changing the [scale of the score](../generated/P6_positive_relative.md)
+did not establish a quiet detection.
+
+D-219 and D-220 repeat the calculation on the same images. The extended
+method increases the iteration limits and removes template dependence in
+the no-halo solver. The targeted method also changes the template mass
+and reduces the allowed strength range. All images must match the earlier
+Kaggle hashes. Scores use separate cutoffs with equal calibration budgets.
+Neither an optimiser success code nor an improvement on these reused
+images establishes generalisation.

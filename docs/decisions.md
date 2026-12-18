@@ -2562,3 +2562,12 @@ target coordinates enter scoring only. These maps come from the same
 earlier groups and shared noise. There is no matched negative in the sky.
 This cannot establish individual detection, a physical sensitivity limit
 or a method suitable for survey use.
+
+### D-223 | Display paired scores at their own method cutoffs
+
+Plot the negative companion on the horizontal axis and the injected
+image on the vertical axis. A point represents a galaxy pair with
+shared noise draws. Divide both scores by the corresponding calibration
+cutoff. Use the injected position only to mark spatial agreement.
+The shaded region alone is insufficient for recovery. Show the
+completed quiet hits and the total negative flags below each panel.
