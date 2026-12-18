@@ -2845,3 +2845,24 @@ using the maximum outside the guard for that exposure. Keep the earlier
 angular-fit behaviour as default for all prior analyses. Require identical
 normalisation within each comparison. Verify optical separation at
 every archived centre. Report both versions as exploratory.
+
+### D-241 | Share source uncertainty across distorted images
+
+Repeat the D-240 exterior fits with the same supplied random-area
+positions. Verify pixels, exterior fit hashes and the original scores.
+Use a local quadratic approximation to the exterior source fit with
+the same neighbouring-node penalty and per-exposure brightness scale.
+Propagate the uncertainty into the aperture and subtract the predicted
+exterior response to a finite halo from its direct patch effect.
+Do not change any mask or remove a galaxy.
+
+Primary diagnostic on negatives is predictive loss per patch pixel
+including the log determinant, shared source versus detector noise and
+versus separate source deviations by orientation. The baseline fitted
+galaxy stays common. Split the deviations before integration and blur.
+Check noise-scaled errors, uncertainty versus error and overlap with
+oppositely oriented exterior rays. Repeat with only free nodes, joint
+lens derivatives, diagonal covariance and without halo compensation.
+Secondary measures are fixed-strength and unit-direction cross-galaxy
+ranking, paired by galaxy as in D-240. Test a blind development detector
+separately before drawing any detection conclusions. No sealed data.
