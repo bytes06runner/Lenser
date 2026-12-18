@@ -55,3 +55,15 @@ def test_exact_split_exclusion_and_coarse_argmax():
     rows = [dict(fits=[dict(old=z,corrected=-z)])]
     assert R.matrices(rows,'old',cfg)[0].item()<z[-1]
     np.testing.assert_equal(R.matrices(rows,'old_fine',cfg)[1][0,0],grid[-1])
+
+
+def test_signal_only_bound_allows_either_fixed_direction_to_win():
+    from scripts.s3_signal_budget import bounds
+    row = dict(full=5., norm=3., actual=dict(response=1.), exact=dict(response=-2.))
+    values = bounds([row])
+    np.testing.assert_allclose(values[:, 0], [12.5, 4.5, .5, 2.])
+    for h, bound in zip([5., 3., 1., -2.], values[:, 0], strict=True):
+        a = np.linspace(-6., 6., 121)
+        assert np.isclose((a*h-a*a/2).max(), bound)
+    with pytest.raises(ValueError):
+        bounds([{**row, 'norm': 1.}])
