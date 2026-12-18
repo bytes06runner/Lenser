@@ -2923,3 +2923,14 @@ and bound the optimisation gap. Verify on small independent active-set
 solutions. No thresholding, post-selection detection claim or removal
 of existing outcomes. Full recalibration and new evaluation would be
 needed before changing a detector.
+
+### D-246 | Attribute the largest blind scores on the previous evaluation scenes
+
+At the D-242 winning position and nearest random-area position, split
+each score into noise, noiseless injection, changes from integrating the
+same fitted light at the simulator sampling and padding the detector
+edge, remaining image mismatch, source penalty and template cost.
+Use every negative and random-area exposure, verify the parent image
+and fit hashes and require the components to sum to the archived score.
+This is algebra at the selected fit. It does not identify a causal
+effect or recalibrate a search. Keep truth out of the original ranking.

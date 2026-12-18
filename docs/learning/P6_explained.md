@@ -238,3 +238,13 @@ asks a harder question. Can a model given only a noisy image raise
 an alarm in the right place while staying quiet on no-halo images?
 The [targeted repeat](../generated/P6_arc_repeat.md) supplies the
 position, so its ranking cannot answer the blind question.
+
+### What did the extra view change?
+
+The uncertainty estimate helped explain why hidden pixels are hard
+to predict. The first apparent improvement in ranking did not repeat
+on new galaxies. We also found that a shortcut in the last calculation
+allowed negative light. Enforcing the original limits fixed that issue
+for the [selected positions](../generated/P6_arc_bounded.md). It raised
+scores even without a halo. A model can describe light more physically
+and still confuse galaxy features with evidence for extra mass.

@@ -129,3 +129,63 @@ to both exposures. It checks the previously selected ranking contrast
 on different galaxies. It is a distinct experiment from finding a halo
 without knowing where it is. The two analyses share the same evaluation
 galaxies and should never be pooled as independent replications.
+
+## D-244 and D-245. Do the candidate fits respect physical bounds?
+
+At every joint alarm we reconstructed the original winning template
+with an independent application of the optical operator. Explicit
+squared losses reproduced the local gain. Both adjusted fits had
+negative source values. Some lens parameters also crossed their
+bounds. The unconstrained local adjustment is a mathematical score,
+not a physically admissible reconstructed galaxy.
+
+The [constrained refit](../generated/P6_arc_bounded.md) fixes the
+same candidate and constrains the same quadratic in both hypotheses.
+The parameter interval is the original box translated by the current
+fit. Diagonal scaling of the parameters improves conditioning without
+changing the objective. To check the minimiser, write G for the
+positive definite objective Hessian and g for the gradient at a feasible
+point. At an active lower bound remove any positive gradient component.
+At an active upper bound remove any negative component. Call the
+remainder p. The dropped gradient has nonnegative inner product with
+every feasible displacement. Minimising the remaining quadratic over
+all displacements therefore bounds the possible improvement by
+\(p^\top G^{-1}p/2\). The larger of the two loss gaps divided by the
+common variance adjustment bounds the absolute score error. This is
+a numerical check conditional on the linearisation and the linear
+solve, not a bound on error in the physical model.
+
+The bounded scores increased even on the selected no-halo images.
+A rise is possible because both losses increase when imposing
+constraints, but the no-halo loss can increase more. These comparisons
+are conditional on the original alarms. They do not determine which
+candidates a constrained search would select or its false-alarm rate.
+
+## Decision
+
+The improvement in supplied-position joint ranking did not repeat on
+new galaxies. Neither method recovered the random-area targets in the
+blind test. The adjusted uncertainty reduced average predictive loss
+compared with detector noise alone in both cohorts. Separating the
+orientation deviations reduced mean loss further. This concern about
+overconfident sharing matters even where geometric overlap is high.
+
+Use no score here as evidence of a real astronomical subhalo. Next
+check why high scores persist at the same galaxy locations without
+an injection. Compare how the no-halo fit models the main lens and
+bright galaxy features there, keeping physical bounds in both fits.
+Recalibrate before testing a changed detector. The final sealed data
+remain untouched.
+
+## Reproduce the tables
+
+Run the committed scripts against the archives. No instrument data
+or retraining is needed to reconstruct the tables.
+
+```
+.venv/bin/python scripts/s3_arc_prediction_report.py
+.venv/bin/python scripts/s3_arc_search_report.py
+.venv/bin/python scripts/s3_arc_prediction_report.py --repeat
+.venv/bin/python scripts/s3_arc_bounds.py
+.venv/bin/python scripts/s3_arc_bounded.py
+```
