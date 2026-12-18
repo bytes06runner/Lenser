@@ -36,7 +36,7 @@ def setup(cfg,grid):
     c = cfg['scan']
     profile = halo(S.S.cosmo,c['mass'],c['concentration'],c['truncation'])
     h = TNFW()
-    np.testing.assert_array_equal(S.model.joint.scan.grid,grid)
+    np.testing.assert_allclose(S.model.joint.scan.grid,grid,rtol=0.,atol=1.e-12)
     fields = [h.derivatives(f.x,f.y,center_x=x,center_y=y,**profile) for x,y in grid]
 
 

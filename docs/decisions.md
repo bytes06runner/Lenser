@@ -3000,3 +3000,32 @@ variance. Only use it to assess where the noise-averaged map peaks.
 Verify counts at null and a preselected grid point against the full
 renderer. The exercise uses privileged information, changes the optics
 and scoring rule, and cannot establish a detection limit.
+
+### D-252 | Remove the known source and then the known deflection
+
+Use only D-242 development scenes. Keep D-251 as the simulation-only
+control and separately show the sensitivity to requiring a positive
+log ratio after noticing the negative order-statistic cutoff. Retain
+the original rule for primary comparisons. Limit the new comparison
+to random-area injections and their independently noisy negatives.
+
+Re-estimate a wide, nonnegative brightness map with padded optics under
+the null, then hold it fixed across every template. Compare the earlier
+wide fit's estimated deflection with the true main deflection at the
+same estimated source centre. Each arm solves for its own light using
+the observed exposure. This is a plug-in diagnostic. It can absorb a
+real perturbation during reconstruction. It does not profile over the
+source separately for each halo.
+
+Use private Kaggle CPU workers because these are sparse numerical fits.
+Verify the COSMOS files, scene identifiers, exposure, positions and every
+D-251 conditional template map after rendering on the new platform.
+Keep native image hashes and fit agreement flags. Score agreement is
+not bitwise image identity. Recalibrate each arm on the same earlier
+calibration groups, keeping all solver flags. Report false alarms,
+locations, hits, quiet hits and paired whole-galaxy changes at fixed
+cutoffs. No fresh sample or sealed access.
+
+For cross-platform evaluation allow roundoff in regenerated trigonometric
+coordinates and exposure time. Keep archived coordinates and identifiers
+unchanged and check simulated scores independently.

@@ -76,7 +76,7 @@ def rays(parts, model, x):
                      outside=bool(np.any(coef<model.lo[2:11]) or np.any(coef>model.hi[2:11])))
 
 
-def refit(model, coord, w, obs, wide=False):
+def refit(model, coord, w, obs, wide=False, *, return_light=False):
     n = 2*model.n-1 if wide else model.n
     penalty = gradient(n, model.cfg['smooth_width'])
     design = blur@hats(*coord,n,model.step)
@@ -87,7 +87,10 @@ def refit(model, coord, w, obs, wide=False):
     if gap[0] > 1.e-7*max(1.,cost[0]) or np.any(coeff<0):
         raise ValueError(('source fit precision',gap,cost))
     out = design@coeff[:,0]
-    return out, dict(loss=float(cost[0]),gap=float(gap[0]),iterations=steps[0])
+    record = dict(loss=float(cost[0]),gap=float(gap[0]),iterations=steps[0])
+    if return_light:
+        return out, record, coeff[:,0]
+    return out, record
 
 
 def check(task):

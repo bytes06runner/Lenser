@@ -20,7 +20,7 @@ def replay(path=PATH):
     cfg = plan['config']
     rows = run['rows']
     R.S.verify(rows,cfg,run['omitted'])
-    np.testing.assert_array_equal(run['grid'],R.grid_for(cfg))
+    np.testing.assert_allclose(run['grid'],R.grid_for(cfg),rtol=0.,atol=1.e-12)
     if R.lock(rows[:cfg['cal_groups']],cfg)!=run['cuts']:
         raise ValueError('different cutoff')
     for r in rows:
