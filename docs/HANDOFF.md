@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-19 12:14 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 12:46 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-259 through D-261 corrected the smooth response and learned
+  background peaks. Lower average error did not ensure good locations.
+- D-262 froze an explicit no-halo option. The improvement check failed.
+  D-263 and D-264 traced most losses to wrong locations. The small
+  hit was shared and consistent with random positional agreement.
+- D-265 counts the remaining development sources after all exclusions.
+  D-266 confirms geometric reach on the trial. No new paper claims.
+- See docs/research/P6_arc_null.md and docs/audits/P6_arc_null_review.md.
+  Short local runs only. No new Kaggle job. Keep v3 sealed.
+
 - D-255 verified a complete per-candidate light scan on a spent pair.
   Both methods missed. Private CPU worker complete. No job pending.
 - D-256 replayed review rules across simulated angular structures.
@@ -116,12 +126,12 @@ Updated: 2026-12-19 12:14 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Use common noise draws on spent simulations and independently check
-  full-size profiled losses. Test whether a fitted smooth scene predicts
-  repeatable nuisance peaks. Keep real companion maps out of inference.
-- Before spending new galaxies, check remaining unique source IDs,
-  include the D-242 archive in the exclusion list, and lock the
-  new comparison. Keep targeted and blind results separate.
+- Test physical template scale on spent controls, then grid spacing
+  separately. Calibrate each blind maximum over positions and masses.
+  Retain the outstanding independent full-size profiled loss check.
+- Before drawing new sources lock the comparison. Exclude earlier
+  history, smoke IDs, D-242 and D-262 including calibration. The
+  original previous() alone misses the recent cohorts. Check hashes.
 - Keep v3 sealed and complete independent phase review before P7.
   Roman requires verified coordinates and download approval.
 
@@ -175,6 +185,10 @@ Updated: 2026-12-19 12:14 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_arc_choice_report.py --verify-catalog
+.venv/bin/python scripts/s3_arc_choice_diagnosis.py
+.venv/bin/python scripts/s3_arc_chance.py
+.venv/bin/python scripts/s3_arc_pool.py --after-choice
 .venv/bin/python scripts/s3_arc_probe_report.py
 .venv/bin/python scripts/s3_hst_transfer.py
 .venv/bin/python scripts/s3_arc_repeat_peak.py

@@ -370,3 +370,14 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   local contrast without a companion. No located alarms.
 - See docs/research/P6_arc_origins.md and docs/audits/P6_arc_origins_review.md.
   Keep v3 sealed. No new paper claims.
+
+## 2026-12-19 12:46 IST | Account A | Phase P6 | 281d5c7
+- D-259 through D-261 corrected the smooth response and learned
+  background peaks. Lower average error did not ensure good locations.
+- D-262 froze an explicit no-halo option. The improvement check failed.
+  D-263 and D-264 traced most losses to wrong locations. The small
+  hit was shared and consistent with random positional agreement.
+- D-265 counts the remaining development sources after all exclusions.
+  D-266 confirms geometric reach on the trial. No new paper claims.
+- See docs/research/P6_arc_null.md and docs/audits/P6_arc_null_review.md.
+  Short local runs only. No new Kaggle job. Keep v3 sealed.
