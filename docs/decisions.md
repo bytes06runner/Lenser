@@ -3731,3 +3731,12 @@ the control and injection and compare with the area-based D-264
 reference. Delete one calibration source at a time, preserving the
 flag budget, to check sensitivity of the threshold. These are secondary
 diagnostics. Do not replace the primary endpoint or select a threshold.
+
+### D-300 | Account for the change in correctly located alarms
+
+The expanded hit was already a nearby maximum on the original map.
+For every case with either winner nearby, decompose the change in
+peak excess over its own cutoff into the change at the old candidate,
+the gain from reselecting the maximum and the change in cutoff.
+Keep the fitted scores, thresholds and all decisions fixed. Compare
+location margins descriptively across every evaluation pair.

@@ -24,3 +24,11 @@ def test_disjoint_location_and_cut_failures():
     maps = np.array([[4.,3.],[4.,5.],[3.,2.],[3.,4.]])
     near = np.tile([True,False],(4,1))
     np.testing.assert_array_equal(breakdown(maps,near,3.),np.eye(4,dtype=bool))
+
+
+def test_margin_decomposes_changed_template_and_cut():
+    from scripts.s3_arc_modes_margin import details
+    d = details([3.,1.,2.],[2.,5.,4.],np.array([True,False,True]),np.array([4.,3.]))
+    assert d['change']==-1. and d['reselect']==3. and d['threshold']==1.
+    np.testing.assert_array_equal(d['excess'],[-1.,2.])
+    assert not d['hit'].any()
