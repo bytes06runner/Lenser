@@ -3584,3 +3584,14 @@ unit-diagonal coordinates with the same residual, symmetry and positive
 definiteness requirements. Keep the original search as reference.
 Neither the adaptive prior nor the restricted geometry, separately or
 together, localized the injections. See the [review](audits/P6_arc_factor_review.md).
+
+### D-288 | Search the small bank with supplied light and deflections
+
+Use only the D-277 development pairs. Apply D-251 forward likelihoods
+to the D-267 joint fine grid with the true smooth deflections and
+source. Keep the injection position and profile out of bank construction.
+Compare original and expected scores on the full crop and the union of
+target windows. Repeat under independent shot and sky draws shared
+between pixel selections. Require a nearby peak in expectation and on
+the actual exposure before attributing a miss to reconstruction alone.
+Report control maxima separately. No threshold, promotion or new galaxies.
