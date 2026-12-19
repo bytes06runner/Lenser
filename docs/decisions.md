@@ -3177,3 +3177,52 @@ draws but the injection's own shot noise scale. This is a diagnostic,
 not an extra sample. Report nearby peaks, false positives, quiet
 hits and repeated wrong peaks. No sealed evaluation. Use the previous
 short Mac batches to match the existing fitted parameters exactly.
+
+### D-260 | Learn a background map from negative scenes only
+
+Split the D-259 calibration archive in half by its original order. Train
+only on the first half. Reserve the second half for the cutoff of
+each method, including all reference methods. Use the original
+calibration fraction, strict exceedance and a zero floor. Keep all
+evaluation galaxies outside training and cutoff fitting.
+
+Fit one ridge regression shared over search positions to predict
+the D-259 guarded response on negatives. Use image-derived projected
+energy, residual scale, penalty contribution, search radius and the
+weighted average and scatter of responses farther than the original
+localization tolerance. Add interactions through a quadratic expansion.
+Use inverse squared separation for the distant weights. Score by
+subtracting the predicted response. Choose shrinkage by leave-one-
+galaxy-out mean squared prediction error on training negatives alone.
+Report the result of that selection as descriptive, and report
+prediction errors versus predicting zero on the cutoff set. Do not
+retune after inspection. Compare localized hits against guarded as
+primary and include joint as a reference with the same calibration.
+Preserve the noise and evaluation rules of D-259. Intervals condition
+on the trained model. Score changes do not establish improved recovery
+on new galaxies.
+
+Independent design review recommends one secondary control. Remove
+the distant response mean and scatter, retaining the same training
+pipeline, to check the effect of possible self-subtraction. Keep
+the full model as primary. Report the exchangeable continuous
+order-statistic rate separately from observed alarms.
+
+### D-261 | Re-inject smaller halos without changing the detector
+
+Use D-259 and D-260 scoring unchanged. On the spent evaluation
+galaxies simulate the same area injection with half and a quarter
+of the original parent mass. Hold concentration and truncation
+in units of scale radius fixed. Recalculate angular radii and
+deflections using the original cosmology. These controlled variants
+do not sample the full cosmological relation between concentration
+and mass. Reproduce the original injected exposure first and keep
+its standard-normal noise draws across masses, with the appropriate
+shot noise scaling. The no-halo controls retain their independent
+draws. Refit each image separately. No mass, position, companion
+image or truth in scoring. Retain the original larger search template,
+so this is a transfer check, not a matched scan at the new mass.
+Compare all masses at identical D-260 thresholds and count nearby,
+located, false and quiet alarms. Use paired whole-galaxy intervals
+conditional on the trained rule and fixed thresholds. No extrapolation
+to lower masses. No new galaxies or sealed results.
