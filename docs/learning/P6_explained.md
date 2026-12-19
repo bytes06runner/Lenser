@@ -284,3 +284,27 @@ matter. The [next calculation](../research/P6_arc_origins.md) lets it
 redraw the galaxy for each possible halo. More freedom can help false
 alarms too. We must check both kinds of images before deciding if this
 helps. The numerical checks on small examples do not answer that yet.
+
+### How can a review rule look better without learning to recognise errors?
+
+Imagine a classifier that always predicts the same label. A review
+rule can make the accepted answers look better by keeping more examples
+of that label. It can still miss every smooth galaxy. Check the [class
+breakdown](../generated/P6_hst_transfer.md) alongside the error count.
+The transfer replay uses the old rules without showing them the answer.
+Only after selection do we look up the labels. We multiply each old
+error fraction by the new number kept for that class. This estimates
+how much of the change is explained by the mix alone. None of the views
+passed all the original checks. These images have simplified optics.
+
+### How do we check the new source fit?
+
+Use a matched negative and an image with an added halo. The solver
+sees one image at a time. Every trial must use the same brightness
+grid and obey the same smoothness and positivity constraints. The
+new fit can always copy the old galaxy. It can therefore also improve
+a false alarm. Compare the strongest peak close to the simulated
+position with the strongest competitor, and repeat on the negative.
+The true position is used only to read the result. Repeat a few
+candidates in reverse order to check that the previous fit did not
+steer the next one.

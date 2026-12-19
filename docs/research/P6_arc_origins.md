@@ -210,3 +210,27 @@ and could still lose signal through the earlier lens fit. See the
 [reference](../../src/lenser/arc_profile.py) and
 [tests](../../tests/test_arc_profile.py). The reference has been
 tested on numerical fixtures only.
+
+## D-255. Separate the reconstruction question from the discovery claim
+
+The same fitted light distribution has to explain every distorted
+image of the source. [Vegetti and Koopmans](https://arxiv.org/abs/0805.0201)
+already treated source and mass reconstruction together. Our controlled
+test varies the light fit with each trial deflection while keeping the
+inferred main lens fixed. It cannot isolate information that was already
+lost in fitting the foreground lens. [Adam](https://arxiv.org/abs/2608.18224)
+studies such losses in a local calculation for an unresolved population.
+Transferring that population sensitivity to individual halos would
+require a separate argument.
+
+[Amvrosiadis et al.](https://arxiv.org/abs/2605.21212) report two possible
+perturber locations connected to the same source region. Check where the
+strongest alternative sits even when the true location improves. A peak
+on another arc may reflect this ambiguity. The paired margin test cannot
+by itself identify its cause. [Stacey et al.](https://arxiv.org/abs/2508.02776)
+illustrate the risk of mistaking angular structure in the main lens for
+a halo. Retain the negative controls. [Wu et al.](https://arxiv.org/abs/2603.09162)
+test radio reconstruction with whole lens discovery as an endpoint.
+The transferable idea is to assess the downstream decision. Discovery
+of a lens system and localization of a perturbation within it require
+different labels and controls. See the [additional bibliography](P6_arc_profile.bib).
