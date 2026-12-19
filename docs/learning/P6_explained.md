@@ -464,3 +464,20 @@ influence and predicting which errors the fit might make. The final
 correction reduced the average control error while leaving the distance
 to the true halo unchanged. The next question is whether a better model
 of the mirror, the shirt or the camera would remove those false peaks.
+
+### What moved the guess?
+
+Imagine adding camera grain to the reflections, then separately
+drawing the shirt or mirror a little wrong. The simulator lets us
+separate those mistakes while keeping the same tiny dent. The
+[comparison](../generated/P6_arc_factor.md) shows how far the best
+guess moved. Drawing the scene wrong was the bigger distraction in
+these examples. Grain also affected how the mirror was fitted.
+
+Giving the program the real simulated mirror shape helped it redraw
+the shirt. Finer camera pixels made less difference. We tried letting
+bright parts of the shirt keep more detail and making the mirror model
+simpler. [Together](../generated/P6_arc_crossed.md) they made the
+pictures easier to predict. The strongest guesses still missed the
+dent. A program that always points somewhere also needs a separate
+test for when it should say there is no dent.

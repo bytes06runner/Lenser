@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-19 17:24 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 17:48 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-282 through D-287 separated noise and reconstruction on the
+  same development scenes. Smooth model errors hurt the location
+  ranking more. Supplying true deflections helped more consistently
+  than changing pixel integration. Even the noiseless refit missed.
+- Restricted lens fits and adaptive light smoothing improved prediction
+  without nearby winners. The crossed experiment passed the original
+  numerical checks after a scaled solve on the last pair. No promotion.
+  See docs/research/P6_arc_factor.md and docs/audits/P6_arc_factor_review.md.
+  Local only. No pending job, new galaxies or sealed access.
+
 - D-277 through D-281 estimated the lens outside opposite windows,
   propagated lens and source uncertainty and scanned the earlier fine
   physical grid. The matched search missed on the fixed pairs.
@@ -159,10 +169,11 @@ Updated: 2026-12-19 17:24 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Separate errors in smooth geometry, source reconstruction and optical
-  integration on the same D-277 windows. Use matched noise weights and
-  the D-280 fixed winners. Track true conditional energy alongside bias.
-  Use supplied geometry only for diagnosis.
+- Check the D-267 small physical bank with supplied light and geometry
+  on the same scenes using D-251 full forward scores and expectations.
+  Separate grid or profile mismatch from noise. If both checks pass,
+  test averaging plausible smooth lenses constrained by other arcs.
+  Keep simulator information out of the blind method.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.

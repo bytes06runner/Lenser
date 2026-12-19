@@ -3575,3 +3575,12 @@ Check the archived restricted scores. Report both predictive losses,
 the smooth control maximum and the nearby-minus-distant margin as well
 as peak error for all variants. No fitted thresholds or new cohort.
 A lower loss alone cannot promote a candidate.
+
+#### D-287 numerical retry and disposition
+
+The projected covariance failed the symmetry check in a restricted
+fit. Preserve the successful records. Retry the failed equations in
+unit-diagonal coordinates with the same residual, symmetry and positive
+definiteness requirements. Keep the original search as reference.
+Neither the adaptive prior nor the restricted geometry, separately or
+together, localized the injections. See the [review](audits/P6_arc_factor_review.md).

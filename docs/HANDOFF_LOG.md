@@ -419,3 +419,15 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   injected location errors unchanged. No promotion or alarm calibration.
   See docs/research/P6_arc_context.md and docs/audits/P6_arc_context_review.md.
   Local only. No pending run. Pilot remains private. Keep v3 sealed.
+
+## 2026-12-19 17:48 IST | Account new session | Phase P6 | d21ded9
+
+- D-282 through D-287 separated noise and reconstruction on the
+  same development scenes. Smooth model errors hurt the location
+  ranking more. Supplying true deflections helped more consistently
+  than changing pixel integration. Even the noiseless refit missed.
+- Restricted lens fits and adaptive light smoothing improved prediction
+  without nearby winners. The crossed experiment passed the original
+  numerical checks after a scaled solve on the last pair. No promotion.
+  See docs/research/P6_arc_factor.md and docs/audits/P6_arc_factor_review.md.
+  Local only. No pending job, new galaxies or sealed access.
