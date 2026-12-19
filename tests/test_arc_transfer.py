@@ -29,3 +29,36 @@ def test_response_matches_explicit_constrained_refits():
 def test_reject_empty_support():
     with pytest.raises(ValueError):
         remaining(sparse.eye(2),sparse.eye(2),np.zeros(2),np.ones((2,3)))
+
+
+def test_lens_columns_against_padded_ray_finite_differences():
+    from lenser.arc_isolate import fitted_rays
+    from lenser.arc_transfer import lens_columns
+    from lenser.source_grid import hats
+    from test_s3_positive import fixture
+    rng,m,x = fixture()
+    w = rng.uniform(.1,1.,m.f.n**2)
+    z = x[13:]
+    def render(p):
+        uv = fitted_rays(m.f,p)
+        return w*(m.blur@hats(*uv,m.n,m.step)@z)
+    j = lens_columns(m.f,m.blur,x,z,m.n,m.step,w)
+    for i in range(j.shape[1]):
+        step = np.zeros_like(x)
+        step[i] = 1.e-7
+        np.testing.assert_allclose((render(x+step)-render(x-step))/2.e-7,j[:,i],atol=2.e-8)
+
+
+def test_suppression_is_direct_nuisance_refit_for_rank_deficient_design():
+    from lenser.arc_transfer import suppress
+    rng = np.random.default_rng(115)
+    j = rng.normal(size=(24,6))
+    j[:,5] = j[:,0]+j[:,2]
+    t = rng.normal(size=(24,7))
+    r = rng.normal(size=24)
+    def cost(v):
+        e = v-j@np.linalg.lstsq(j,v,rcond=None)[0]
+        return .5*e@e
+    scores,rank = suppress(r,t,j)
+    assert rank==5
+    np.testing.assert_allclose(scores,[cost(r)-cost(r-d) for d in t.T])

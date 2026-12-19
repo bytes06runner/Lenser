@@ -3630,3 +3630,13 @@ observed residual. Use the same fixed-weight gain with and without
 this change. The primary arm uses the full inferred lens. Repeat with
 supplied deflections as a diagnostic. Compare the predicted response
 with D-290 after scoring. No tuning, thresholds or new galaxies.
+
+### D-292 | Remove residual patterns aligned with smooth lens adjustments
+
+D-291 returned a nearby maximum at negative gain. Compare the same
+scores before and after removing the span of transferred local smooth
+lens derivatives from both data residual and templates. Allow the
+entire linear span including directions at bounds as a conservative
+diagnostic. Check the source response vectors separately against direct
+subtraction and constrained refits at each selected winner, and after
+ranking at the known injection. No oracle information in the search.

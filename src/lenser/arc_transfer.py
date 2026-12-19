@@ -45,3 +45,32 @@ def compare(residual,t,q):
     def gain(a):
         return residual@a - .5*np.sum(a*a,axis=0)
     return dict(raw=gain(t),transferred=gain(q))
+
+
+def lens_columns(f,blur,x,light,n,step,w):
+    """Local weighted change of fixed light under each smooth deflection parameter."""
+    from lenser.arc_isolate import fitted_rays
+    from lenser.source_grid import negative_gradient
+    u,v = fitted_rays(f,x)
+    gx,gy = negative_gradient(u,v,n,step,light)
+    radius = np.hypot(f.x,f.y)
+    log = np.log(radius/x[2])
+    radial = (gx*f.x+gy*f.y)*np.exp(-x[11]*log)/radius
+    j = gx[:,None]*f.dx+gy[:,None]*f.dy
+    j[:,2] = radial*(1+x[11])
+    return w[:,None]*(blur@np.column_stack([j,-x[2]*radial*log]))
+
+
+def suppress(residual,templates,j):
+    """Remove the same lens subspace from residual and candidate responses."""
+    u,s,_ = np.linalg.svd(j,full_matrices=False)
+    if not len(s) or not s[0]>0:
+        raise ValueError('empty nuisance span')
+    basis = u[:,s>np.finfo(float).eps*max(j.shape)*s[0]]
+    def complement(a):
+        z = a-basis@(basis.T@a)
+        if np.linalg.norm(basis.T@z)>1.e-9*max(1.,np.linalg.norm(a)):
+            raise ValueError('failed nuisance projection')
+        return z
+    r,t = complement(residual),complement(templates)
+    return compare(r,t,t)['transferred'],basis.shape[1]
