@@ -58,3 +58,20 @@ uses the same galaxies and correlated predictions. It does not warrant
 selecting an alternate rule because of a low unadjusted tail.
 The apparent false alarm reduction includes no change within the
 resampled range. Uniform area within a label remains an assumption.
+
+## D-268 and D-270
+
+The Mac pilot stopped at an image mismatch with the Linux archive.
+The local test on the Mac render could exercise the solver only.
+It supplied none of the [archived numerical table](../generated/P6_arc_dual.md).
+The private CPU run matched the original images and starting fits
+on the original worker platform. The output's producing script hash
+matched the pinned commit. The report reconstructs the index of
+the profiled winner and best nearby template from the earlier run,
+checks both sets of loss bounds, and verifies direct ray sampling.
+
+The intervals overlap within numerical tolerance for the selected
+fits. The alternative giving the largest improvement in the earlier
+pilot remains preferred over the best nearby candidate in both
+images. This checks the objective on a previously inspected pair.
+It does not validate the full grid, physical model or survey reliability.

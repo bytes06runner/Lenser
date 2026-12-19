@@ -191,3 +191,27 @@ search, check how much of the simulated change is still predictable
 across the arcs on spent images. Reject a rule that only suppresses
 the whole response. Compare with the [earlier joint prediction](P6_arc_prediction.md)
 and [conjugate tests](P6_conjugate.md) before proposing a new cohort.
+
+## Numerical conclusion
+
+The [independent fit](../generated/P6_arc_dual.md) used the same
+private worker environment as the earlier pair. It reproduced the
+archived observations and selected alternatives. On the injected
+image the preferred wrong location still has lower loss than the best
+nearby location. Even the preferred alternative has higher penalized
+loss than the no-halo fit. A numerically better optimizer for this
+specific objective would not reverse these comparisons. The design,
+regularizer and main-lens fit are shared assumptions.
+
+## Replaying the checks
+
+Run the following commands in the project environment to read saved
+results. The report commands need no new training or image generation.
+
+```sh
+.venv/bin/python scripts/s3_arc_scale_report.py
+.venv/bin/python scripts/s3_arc_dual.py --report
+.venv/bin/python scripts/s3_arc_retention.py --report
+.venv/bin/python scripts/s3_arc_disk.py
+.venv/bin/python scripts/s3_arc_disk.py --audit
+```
