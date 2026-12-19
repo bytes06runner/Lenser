@@ -3120,3 +3120,19 @@ Keep the D-255 example separate. No tuning or new cutoff. A matched
 negative is available only in simulations. Separate noise draws and
 different sensitivities across the field complicate interpretation.
 This diagnostic cannot be used as a detector.
+
+### D-258 | Test local score contrast without a paired negative at inference
+
+The repeat-map diagnostic uses data a real search cannot access.
+Test a single alternative on the spent D-252 estimated maps. Subtract
+the median score of surrounding templates farther than the localization
+radius and no farther than its diameter. This scale follows the existing
+spatial tolerance. A broad nuisance peak could be suppressed, but a
+broad halo response could also be removed. Rank by contrast alone.
+Require positive underlying improvement at the winner for any alarm.
+Use the original calibration order statistic on maxima with a floor
+of zero for both methods, and strict exceedance. Count nearby winners,
+false alarms, located alarms and quiet hits. Resample calibration and
+evaluation galaxies separately, paired across methods. No truth,
+companion, labels or per-galaxy tuning at inference. This is a
+development diagnostic on previously inspected maps, with no promotion.
