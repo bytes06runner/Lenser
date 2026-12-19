@@ -98,3 +98,19 @@ def test_physical_rays_unchanged_except_for_grid_offset():
         for before,after,d in zip(rays,fitted_rays(m.f,p),offset,strict=True):
             np.testing.assert_allclose(before-after,d*m.step,atol=1.e-14)
     np.testing.assert_array_equal(x,ref)
+
+
+def test_bounded_projection_respects_box_and_recovers_interior():
+    from scripts.s3_arc_geometry import bounded
+    from test_s3_positive import fixture
+    _,m,_ = fixture()
+    m.cfg = dict(m.cfg,annulus_arcsec=[.2,.6])
+    x = .5*(m.lo[2:11]+m.hi[2:11])
+    for bad in (False,True):
+        if bad:
+            x[1] = m.hi[3]+.1
+        coef,outside = bounded(m.f,m,m.f.dx[:,2:]@x,m.f.dy[:,2:]@x)
+        assert outside==bad
+        assert np.all((coef>=m.lo[2:11])&(coef<=m.hi[2:11]))
+        if not bad:
+            np.testing.assert_allclose(coef,x,atol=1.e-10)

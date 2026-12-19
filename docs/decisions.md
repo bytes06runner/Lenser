@@ -3671,3 +3671,14 @@ either axis or both. Refit brightness and recompute every template and
 lens derivative. Compare the original with equal candidate averaging
 over all phases. Check the unshifted D-292 maps in full. A change could
 also reflect the moving boundary. Do not select a phase by outcome.
+
+### D-296 | Distinguish fitted deflections from angular approximation error
+
+Follow the control-only comparison in the D-295 report. For each
+D-293 smooth control fix its winning direction before substituting
+the bounded D-248 angular approximation to the simulated rays and
+the exact simulated rays. Keep original translation, light penalty,
+weights, optics and noisy data. Refit brightness and report signed
+smooth contributions, weighted image mismatch and ray errors weighted
+by positive simulated flux reaching the detector. This comparison
+does not identify which geometry is inferable from one observation.
