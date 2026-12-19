@@ -88,8 +88,8 @@ def compare(cfg,grid,cal,ev,truth,primary,reference,flags):
     def draws(size):
         return np.vstack([np.arange(size),rng.integers(size,size=(cfg['bootstrap'],size))])
     fit,test = draws(c),draws(n)
-    print(f"Each search uses {c} calibration galaxies. Strict cut at the {flags+1}th highest "
-          f"maximum with a zero floor. The {n} evaluation galaxies have simulated parent masses "
+    print(f"Each search uses {c} calibration galaxies. Strict cut at rank {flags+1} "
+          f"among descending maxima with a zero floor. The {n} evaluation galaxies have simulated parent masses "
           f"of {cfg['masses'][0]:g} solar masses before truncation. "
           f"A hit requires exceeding the cutoff within {cfg['localization']} arcsec. "
           "Quiet also requires no alarm on the negative. Control substitutes the location from the negative. "
