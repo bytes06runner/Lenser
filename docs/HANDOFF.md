@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-19 18:46 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 23:33 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-301 and D-302 traced the strongest shared negative calibration
+  peaks to the difference between inferred and projected mappings.
+  Grid extent had little effect. Brightness loss ranks were post hoc.
+- D-303 reduced the prior alarm maxima by selecting the least costly
+  image-only reconstruction across starts. A boundary peak worsened.
+  D-304 through D-306 found no nearby recovery gain on the existing
+  design pairs. Stream changes moved the nearby guess between galaxies.
+  Keep the original reference and cutoffs. No independent validation.
+  See docs/research/P6_arc_tail.md and docs/audits/P6_arc_tail_review.md.
+  Local only. No pending jobs, new galaxies or sealed access.
+
 - D-297 separated host and angular approximations at fixed control
   peaks. The dominant contribution varied across development scenes.
 - D-298 through D-300 checked expanded angular freedom on disjoint
@@ -191,10 +202,11 @@ Updated: 2026-12-19 18:46 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Diagnose the strongest no-halo D-298 calibration peaks at fixed
-  winning directions. Separate source-grid errors, edge coverage and
-  lens mapping before proposing another method. Leave the cutoffs
-  locked and treat D-298 evaluation as previously examined.
+- Compare the D-306 persistent control sites and noise-sensitive
+  competitors with D-277 through D-287. Test a candidate-masked
+  lens fit using the other distorted views to predict a withheld arc.
+  Use matched pixel removal and both old noise streams at fixed
+  sites. Keep any truth-based contrast diagnostic. No cutoff changes.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.

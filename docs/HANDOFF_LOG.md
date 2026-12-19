@@ -457,3 +457,16 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Keep the original reference. No tuning or independent validation.
   See docs/research/P6_arc_modes.md and docs/audits/P6_arc_modes_review.md.
   Local only. No pending jobs, fresh galaxies or sealed access.
+
+## 2026-12-19 23:33 IST | Account new session | Phase P6 | 0aff57d
+
+- D-301 and D-302 traced the strongest shared negative calibration
+  peaks to the difference between inferred and projected mappings.
+  Grid extent had little effect. Brightness loss ranks were post hoc.
+- D-303 reduced the prior alarm maxima by selecting the least costly
+  image-only reconstruction across starts. A boundary peak worsened.
+  D-304 through D-306 found no nearby recovery gain on the existing
+  design pairs. Stream changes moved the nearby guess between galaxies.
+  Keep the original reference and cutoffs. No independent validation.
+  See docs/research/P6_arc_tail.md and docs/audits/P6_arc_tail_review.md.
+  Local only. No pending jobs, new galaxies or sealed access.
