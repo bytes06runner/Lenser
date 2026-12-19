@@ -3822,3 +3822,14 @@ Also check the old pair of winners so that candidate switching can
 be distinguished from score changes. The supplied components are
 post hoc, conditional on the data-dependent fits and selected sites.
 No change to the detection rule or calibration.
+
+### D-306 | Cross the unchanged restart rule with archived noise streams
+
+D-305 suggests different adverse terms on the missed injections.
+Complete the D-293 crossing for the D-304 restart rule by replaying
+only the missing combinations of scene and noise stream. Retain
+all original fits, compare every baseline score with D-293 and
+keep each restart independent of its companion. Report location,
+gap and exact site repeats within and across streams. The same
+galaxy contributes repeatedly. These comparisons are diagnostics,
+with no recalibration, new threshold or increase in sample size.

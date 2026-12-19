@@ -47,3 +47,11 @@ def test_fixed_comparison_preserves_mass_index_and_order():
     assert pick([1., 1., 1., 1.], mask) == [1, 0]
     with pytest.raises(ValueError):
         pick([1., np.inf, 0., 0.], mask)
+
+
+def test_swapped_repeats_at_same_site_across_mass_blocks():
+    from scripts.s3_arc_starts_swap import compare
+    i, j, v = compare([1., 0., 0., 0.], [0., 2., 3., 1.],
+                      [[0., 0.], [1., 0.]], np.array([1., 0.]), .3)
+    assert i == j == 0
+    np.testing.assert_allclose(v[:4], [1., 3., 1., -1.])
