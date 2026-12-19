@@ -554,3 +554,20 @@ helped much more on the flagged pictures.
 We do not know that curve in a real observation. These selected
 examples tell us what to try next. They cannot tell us how often we
 will find a real clump.
+
+### Trying different starting shapes
+
+We now start the lens calculation from several guesses and keep the
+one that best explains the picture under the same scoring rule.
+The program chooses before comparing possible dark clumps. It gets
+no answer key. The [large false signals](../generated/P6_arc_starts.md)
+became much weaker on the flagged examples. A borderline example got
+worse. We need a new calibration before counting alarms again.
+
+Then we checked [pictures with a small clump](../generated/P6_arc_starts_pairs.md).
+The winning guesses stayed just as far from the real spot as before.
+When we compared the good spot with the strongest rival, the
+[added clump](../generated/P6_arc_starts_gap.md) pushed in the right
+direction. An error in the reconstructed picture or random speckles
+could still push harder the other way. This is why making fewer big
+mistakes on empty pictures is only part of the job.

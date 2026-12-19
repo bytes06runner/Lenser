@@ -65,3 +65,13 @@ maxima, the higher boundary peak and the unchanged injection distances.
 The D-304 control and positive have separate noise draws. The original
 and restarted fits on each exposure share that image. Neither panel
 provides an independent test of reliability.
+
+## Location contrast cross-check
+
+The D-305 run checked both simulated exposure hashes and reproduced
+the fitted brightness objectives at the saved lens parameters.
+A separate comparison matched every original term to stream B of
+the earlier D-293 injection archive and both sums to their D-304
+candidate maps. The first galaxy changed its best nearby candidate.
+Both candidate pairs are shown to keep that switch visible.
+The direct noise term excludes changes in the fit induced by noise.

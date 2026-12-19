@@ -175,3 +175,44 @@ caffeinate -i .venv/bin/python scripts/s3_arc_starts.py
 caffeinate -i .venv/bin/python scripts/s3_arc_starts_verify.py
 caffeinate -i .venv/bin/python scripts/s3_arc_starts_pairs.py
 ```
+
+Every peak distance stayed the same. The nearby advantage worsened
+on the first design galaxy, improved slightly on the middle one and
+was unchanged on the last. The paired controls still included a peak
+stronger than the nearby positive winner. Leave the original method
+as the reference. No evidence here supports a recovery improvement.
+
+## D-305. Where the search still goes wrong
+
+[Location contrasts](../generated/P6_arc_starts_gap.md) use the
+original and restarted fits saved in D-304. For each best nearby
+and best distant pair, reconstruct both signed scores. Subtract the
+distant terms from the nearby terms, keeping each pair fixed across
+fits. Report a second comparison when the selected template changes.
+The injection contribution is the simulated change in mean counts
+projected onto the inferred template. It is conditional on a fit
+that has already seen the injected exposure.
+
+That contribution favoured the nearby candidate on every design
+galaxy. On the first miss the smooth reconstruction term pulled
+hardest toward the wrong location. On the other miss direct noise
+was the larger adverse term. On the successful location the injection
+term overcame an adverse smooth contribution. The narrow margin and
+strong paired control warrant caution. These are descriptions of
+selected peaks on individual simulations.
+
+A useful next diagnostic is to cross the frozen restart rule with
+the existing swapped noise streams from D-293. Check whether the
+same wrong location survives under both noise streams and whether
+it repeats on the matched control. Hold the alternative starts,
+spatial grid and weights recipe fixed. No fresh draw is needed.
+This would distinguish a persistent mapping artifact from a
+noise-sensitive ranking before trying another search statistic.
+
+Rebuild the contrast table with
+
+```sh
+.venv/bin/python scripts/s3_arc_starts_gap.py --report
+```
+
+The numerical producer is the same command without the report option.
