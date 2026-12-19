@@ -25,7 +25,10 @@ def check(actual, expected):
             raise ValueError('field mismatch')
         for k, item in expected.items():
             check(actual[k], item)
-    elif isinstance(expected, (list, float)):
+    elif isinstance(expected, list):
+        for a, b in zip(actual, expected, strict=True):
+            check(a, b)
+    elif isinstance(expected, float):
         np.testing.assert_allclose(actual, expected, rtol=1e-7, atol=1e-8)
     elif actual != expected:
         raise ValueError('record mismatch')

@@ -66,3 +66,12 @@ def test_recheck_correspondence_after_selection():
     h = sparse.csr_matrix([[1,0,0],[0,1,0],[1,0,0],[0,1,0],[0,1,0],[0,1,0],[0,0,1]])
     c, a, b = split(blur, h, orient)
     assert a.sum() == b.sum() == 1 and a[0] and b[2] and c[1]
+
+
+def test_replay_comparison():
+    from scripts.s3_arc_donor import check
+    check({'images':['a','b'], 'scores':[1.01]}, {'images':['a','b'], 'scores':[1.01+1.e-10]})
+    with pytest.raises(ValueError):
+        check(['a','b'], ['b','a'])
+    with pytest.raises(ValueError):
+        check([1,2], [1])
