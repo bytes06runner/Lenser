@@ -3089,3 +3089,17 @@ bank fixed across the two D-254 objectives. Recheck the frozen losses
 by direct rendering and repeat the endpoint candidates in reverse order.
 Abort rather than dropping incomplete candidates. This run tests numerical
 feasibility and runtime only. No thresholds, detection rate or promotion.
+
+### D-256 | Replay a frozen review policy across angular lens simulations
+
+Use the stored D-182 review rules with the same classifier on the
+D-184 development archive. Verify hashes, split separation and pairing.
+Do not refit or use the extra halo class. Use the old batch budget,
+shared tie order and a paired bootstrap of scene groups. Report the old
+thresholds separately. Evaluate all original safeguards. Compare gain as
+a difference of integer counts divided by the common budget so equality
+does not fail from subtracting rounded risks. Report the composition of
+accepted images and which classes supply correct decisions. Decompose
+the change using the old within-class error fractions as reference.
+These classes are for retrospective diagnosis only. The comparisons
+are exploratory because the simulations have been studied before.
