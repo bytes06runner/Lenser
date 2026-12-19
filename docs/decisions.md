@@ -3682,3 +3682,13 @@ weights, optics and noisy data. Refit brightness and report signed
 smooth contributions, weighted image mismatch and ray errors weighted
 by positive simulated flux reaching the detector. This comparison
 does not identify which geometry is inferable from one observation.
+
+### D-297 | Separate primary ellipsoid and angular representation
+
+Use the D-296 controls and D-293 fixed peak directions. Project the
+smooth ellipsoid plus shear and the elliptical angular modes separately
+on the common annular basis. Require agreement with the combined fit
+and inactive bounds before interpreting this linear decomposition.
+Replace each projected component independently by the simulated one.
+Refit the light with fixed translation, weights and optics. Report the
+signed smooth term and interaction. No new search or halo labels.
