@@ -1,0 +1,253 @@
+{
+  "provenance": {
+    "config": {
+      "fingerprint": "c4bdd0697cbb5e3d0a01b41288df9a4b9cb882c04e0570fe31dc28f3e6e8e8d0",
+      "first": "d2ae6305b75300a32be3851a2d6745b95895270b52e8803612d81c8e2a1f807d",
+      "permutation": "donor row-major half roll",
+      "repeat": "8a24486cb499575da728f54e135eebeb709a7735da0a899269f7087f886403dd",
+      "width_factor": 2.0
+    },
+    "config_sha256": "56d6d9dcf166ffdbb398e02a1b780b510c4d15113a5b3639a739c290935bd4d4",
+    "created_utc": "2026-12-19T11:32:42+00:00",
+    "dataset_version": "D-273 and D-274 masks",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_arc_donor_control.py",
+      "sha256": "cf05f7aa22bd56cf409c64aa292370a620fa3980ba41e4247ec4afb331b935d8",
+      "tracked": true
+    },
+    "git_commit": "6c56d1a40dadb42410ce4639010aec38f8b45583",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numba": "0.68.1",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 2026121901
+  },
+  "results": {
+    "records": [
+      {
+        "galaxy": 40818,
+        "trials": {
+          "minus": {
+            "no_halo": {
+              "matched": {
+                "loss": 5.554746330392557,
+                "mse": 1.9767926502758975,
+                "source_variance": 9573.715957361263
+              },
+              "relaxed": {
+                "loss": 5.421188012948979,
+                "mse": 1.3536174535056011,
+                "source_variance": 27176.440497802738
+              },
+              "scrambled": {
+                "loss": 871.5419998780916,
+                "mse": 1733.9214673328693,
+                "source_variance": 10057.14240219522
+              }
+            },
+            "small": {
+              "matched": {
+                "energy": 3.8674047160316647,
+                "loss": 5.487374103752283,
+                "mse": 1.8523787331969577,
+                "source_variance": 9468.073086845705
+              },
+              "relaxed": {
+                "energy": 3.407329378233018,
+                "loss": 5.375381763095918,
+                "mse": 1.2726554738039915,
+                "source_variance": 26833.966060982922
+              }
+            }
+          },
+          "plus": {
+            "no_halo": {
+              "matched": {
+                "loss": 5.768211664786372,
+                "mse": 2.3251494895665616,
+                "source_variance": 8987.994472941671
+              },
+              "relaxed": {
+                "loss": 5.480483728219648,
+                "mse": 1.4153985150999722,
+                "source_variance": 21153.745784502553
+              },
+              "scrambled": {
+                "loss": 693.3130191924147,
+                "mse": 1377.4303128902404,
+                "source_variance": 8480.954401472523
+              }
+            },
+            "small": {
+              "matched": {
+                "energy": 2.8623599471211767,
+                "loss": 5.771774795912779,
+                "mse": 2.3414555367813796,
+                "source_variance": 8907.679102166934
+              },
+              "relaxed": {
+                "energy": 2.7048958872222775,
+                "loss": 5.44955108011607,
+                "mse": 1.3628379620103872,
+                "source_variance": 20943.65200065923
+              }
+            }
+          }
+        }
+      },
+      {
+        "galaxy": 135499,
+        "trials": {
+          "minus": {
+            "no_halo": {
+              "matched": {
+                "loss": 5.162616088158991,
+                "mse": 1.6776634850404568,
+                "source_variance": 7478.474680810585
+              },
+              "relaxed": {
+                "loss": 5.028858254854869,
+                "mse": 1.0786096396454443,
+                "source_variance": 23056.060000473317
+              },
+              "scrambled": {
+                "loss": 794.0748253635957,
+                "mse": 1579.4890168751087,
+                "source_variance": 7428.531219826948
+              }
+            },
+            "small": {
+              "matched": {
+                "energy": 2.032952265888624,
+                "loss": 5.065959092575584,
+                "mse": 1.476610684032827,
+                "source_variance": 7421.028792768874
+              },
+              "relaxed": {
+                "energy": 1.675745937201929,
+                "loss": 4.972066897013403,
+                "mse": 0.9597258872705868,
+                "source_variance": 22864.55645812737
+              }
+            }
+          },
+          "plus": {
+            "no_halo": {
+              "matched": {
+                "loss": 4.824871369430431,
+                "mse": 1.0281494098858701,
+                "source_variance": 3584.331301795904
+              },
+              "relaxed": {
+                "loss": 4.849040408559001,
+                "mse": 0.7988353431423886,
+                "source_variance": 7966.479510834148
+              },
+              "scrambled": {
+                "loss": 573.9097729345573,
+                "mse": 1139.1912041642681,
+                "source_variance": 3431.4166046961955
+              }
+            },
+            "small": {
+              "matched": {
+                "energy": 1.5874246674689831,
+                "loss": 4.874410802518263,
+                "mse": 1.1194584222151431,
+                "source_variance": 3561.659935296345
+              },
+              "relaxed": {
+                "energy": 1.3935600069032463,
+                "loss": 4.874946634336375,
+                "mse": 0.8450740191713713,
+                "source_variance": 7911.395038124263
+              }
+            }
+          }
+        }
+      },
+      {
+        "galaxy": 38709,
+        "trials": {
+          "minus": {
+            "no_halo": {
+              "matched": {
+                "loss": 9.156192317457165,
+                "mse": 9.452027290522816,
+                "source_variance": 17508.499952585516
+              },
+              "relaxed": {
+                "loss": 5.94038322349702,
+                "mse": 2.5680397677649505,
+                "source_variance": 56237.65719187915
+              },
+              "scrambled": {
+                "loss": 9730.911028598442,
+                "mse": 19452.94437543097,
+                "source_variance": 17343.17787084562
+              }
+            },
+            "small": {
+              "matched": {
+                "energy": 6.034634441410869,
+                "loss": 9.002764622091581,
+                "mse": 9.127595989218444,
+                "source_variance": 17828.796739490976
+              },
+              "relaxed": {
+                "energy": 5.14113995596553,
+                "loss": 5.9371511011646065,
+                "mse": 2.5438940309376012,
+                "source_variance": 57318.995828559346
+              }
+            }
+          },
+          "plus": {
+            "no_halo": {
+              "matched": {
+                "loss": 11.56738259834308,
+                "mse": 14.27225909611438,
+                "source_variance": 8444.694936391887
+              },
+              "relaxed": {
+                "loss": 6.199365933015974,
+                "mse": 3.1603713884938043,
+                "source_variance": 20280.204896270574
+              },
+              "scrambled": {
+                "loss": 12004.43065845073,
+                "mse": 24000.015506598374,
+                "source_variance": 7390.775976627007
+              }
+            },
+            "small": {
+              "matched": {
+                "energy": 4.91971033804233,
+                "loss": 12.12095220454108,
+                "mse": 15.363497550990054,
+                "source_variance": 8550.86685357361
+              },
+              "relaxed": {
+                "energy": 4.2678665807891605,
+                "loss": 6.465097444481715,
+                "mse": 3.676024636726504,
+                "source_variance": 20567.50822778156
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
