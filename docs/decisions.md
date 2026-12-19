@@ -3608,3 +3608,14 @@ ratios with equal weights before selecting a mass and location. This
 consensus is an exploratory robustness check. The fits share pixels
 and do not provide independent evidence. Keep both members of each
 development pair. No tuning or calibration on these scenes.
+
+### D-290 | Change only what the source reconstruction sees
+
+Keep the D-289 fitted geometry, translation, peak, weights, likelihood
+and original injected scoring exposure fixed. Change the target of the
+nonnegative smooth source fit between the no-halo and injected means.
+Repeat adding the same realized injected noise to each target. Compare
+the change of smooth prediction with the injected difference in the
+same weighted pixels. Repeat with supplied deflections at the fitted
+translation. These are interventions requiring simulation truth. They
+cannot replace a blind search or measure physical light loss.

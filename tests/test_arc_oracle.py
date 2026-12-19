@@ -34,3 +34,13 @@ def test_consensus_does_not_use_supplied_geometry_or_choose_individual_maxima():
     r['vertical']['scores'][2] = np.nan
     with pytest.raises(ValueError):
         R.consensus(r)
+
+
+def test_response_decomposition_perpendicular_and_parallel():
+    from scripts.s3_arc_absorb import compare
+    signal = np.array([1.,2.])
+    w = np.array([2.,1.])
+    assert compare(signal,signal,w)==dict(aligned=1.,remaining=0.)
+    assert compare(np.array([1.,-2.]),signal,w)==dict(aligned=0.,remaining=2.)
+    with pytest.raises(ValueError):
+        compare(signal,signal*0,w)
