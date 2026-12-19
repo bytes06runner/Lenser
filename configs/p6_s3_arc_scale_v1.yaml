@@ -1,0 +1,5 @@
+# Diagnostic only, locked to the previously examined joint choice scenes.
+subdivide: 2
+batch_groups: 12
+primary: both_fine
+reference: reference_coarse

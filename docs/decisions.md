@@ -3306,3 +3306,31 @@ scoring. This distinguishes a hole in the grid at the evaluation
 tolerance from a failure to assign a high score nearby. A candidate
 inside the tolerance can still be too far away to match the light
 pattern. No detector scores or thresholds change.
+
+### D-267 | Separate template mass from angular sampling
+
+Reuse the spent D-262 calibration and trial images with the original
+shared-light null solution. Require exact hashes for the exposures,
+both parameter vectors and a replay of all original template moments.
+Change the physical parent mass at fixed concentration and truncation
+in scale radii. Test the original and reduced masses separately and
+together on both the original grid and its nested refinement. Never
+use injected coordinates, mass or companions to score the image.
+Preserve the original fit returned by fit_null. The continued vector
+is a numerical check. Reuse the sparse factor within each exposure.
+
+The primary diagnostic is the change in located small injections for
+the combined fine search relative to the original coarse search under
+guarded scoring. Report joint separately. For every search recalibrate
+the D-262 strict cutoff on its own full-image negative maxima. Use the
+first maximum for exact ties, original mass first for a mass tie at
+the same location. Compare position before cutoff, located alarms,
+quiet hits, false alarms, repeated wrong peaks and spatial margins.
+Use paired whole-galaxy resampling with calibration resampled separately
+and cutoffs recomputed. Require a positive lower paired hit difference
+and the original false alarm guard to justify testing on new galaxies.
+This is exploratory. No mass determination or sealed data access.
+
+Use short local batches on the original numerical backend to check
+identity. The dominant solve is sparse and uses the existing CPU
+factorization. A GPU version would require separate validation.

@@ -371,3 +371,14 @@ wins. Next we can change the physical shape we search for, then
 check separately whether the grid is too coarse. Searching more
 places gives clutter more chances to win, so each search needs its
 own cutoff measured on images without injected halos.
+
+### Testing a smaller bend in the light
+
+D-267 repeats the same images with different search patterns. Turning
+down a pattern's strength leaves its outline unchanged. A smaller
+physical halo changes that outline too. We calculate its bend again
+and move it across the fitted background galaxy. Each extra grid
+point adds another possible guess. We keep all the earlier points
+as a check, then measure the strongest response on each no-halo image
+to set a fair alarm level for each search. The same fitted galaxy is
+used for every guess within an image.

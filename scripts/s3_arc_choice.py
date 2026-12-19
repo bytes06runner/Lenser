@@ -73,7 +73,7 @@ def select(cfg,old):
     raise ValueError('insufficient eligible draws')
 
 
-def measure(job):
+def render_views(job):
     item,cal,fraction = job
     # Reuse the original verified scene sampler. Only the random-area view
     # enters the search. Edge and compact controls are discarded before fitting.
@@ -97,6 +97,11 @@ def measure(job):
         row = dict({k:row[k] for k in ('id','galaxy','macro','source','modes','rotation','exp_time')},
                    position=[x,y],angular=[small,original],concentration=row['concentration'])
     row['images'] = [hashlib.sha256(im.tobytes()).hexdigest() for im in data]
+    return row,data
+
+
+def measure(job):
+    row,data = render_views(job)
     row['fits'] = [D.arc_null.measure(S.model,im) for im in data]
     return row
 
