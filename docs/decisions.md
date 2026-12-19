@@ -3360,3 +3360,12 @@ stored blind scores to reproduce. Split each score into injection,
 noise and residual model mismatch contributions. Use whole-galaxy
 paired resampling and label all quantities as simulation diagnostics.
 These use truth and cannot select an alarm, mass or location.
+
+### D-270 | Replay the numerical check on its original worker platform
+
+The Mac reproduced the earlier local search exposures but did not
+match the private Linux worker's D-255 pixel hashes. D-268 stopped
+before comparing objectives. Keep the hash requirement and the
+two original archives unchanged. Reuse the private D-255 CPU
+environment and its dependency pins for the selected fits. Treat
+local pivot checks as engineering fixtures only. No GPU required.

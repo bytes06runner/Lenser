@@ -402,3 +402,8 @@ or both. We penalize uneven light changes. This measures ambiguity
 in one local model. It cannot tell us how much real dark matter is
 present. The calculation also gives the search the correct location
 as a separate diagnostic. That hint is unavailable to the detector.
+
+The Mac and the original worker produced slightly different arrays
+in earlier experiments. The numerical check needs the exact same
+input for both solvers. D-270 therefore uses the original worker
+platform and still rejects any change to the saved image hashes.
