@@ -3298,3 +3298,11 @@ or out-of-pool IDs in the added cohorts. The inventory counts IDs
 only. Check image content separately before any further comparison.
 The D-262 criterion failed. Preserve the remaining sources while
 testing template scale and sampling separately on spent controls.
+
+### D-266 | Check the geometric reach of the search grid
+
+Report the distance to the nearest tested position on D-262 after
+scoring. This distinguishes a hole in the grid at the evaluation
+tolerance from a failure to assign a high score nearby. A candidate
+inside the tolerance can still be too far away to match the light
+pattern. No detector scores or thresholds change.

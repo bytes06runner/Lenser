@@ -31,7 +31,10 @@ def report():
     cfg,spec,grid,cal,rows,fit = R.replay()
     n = len(rows)
     masses = cfg['masses'][0]*np.array([spec['mass_fraction'],1.])
-    mask = np.linalg.norm(grid[None]-np.array([r['position'] for r in rows])[:,None],axis=-1)<=cfg['localization']
+    positions = np.array([r['position'] for r in rows])
+    distance = np.linalg.norm(grid[None]-positions[:,None],axis=-1)
+    mask = distance<=cfg['localization']
+    nearest = distance.min(axis=1)
     draws = np.random.default_rng(cfg['seed']+1).integers(n,size=(cfg['bootstrap'],n))
     def maps(f):
         m = D.D.arc_null.scores(f['terms'],f['rms'])
@@ -47,6 +50,11 @@ def report():
           f'Positive counts compare injection minus companion margin, with independent noise. '
           f'Ranges for the median use {len(draws)} paired galaxy resamples at 95%. '
           'Magnitudes are only comparable within method.\n')
+    print(f"At tolerance {cfg['localization']} arcsec, {mask.any(axis=1).sum()} of {n} injections have "
+          f"a valid location among {len(grid)} grid points. Median nearest distance "
+          f"{np.median(nearest):.4f} arcsec, maximum {nearest.max():.4f} arcsec. "
+          "Having a nearby candidate does not guarantee that its predicted deflection "
+          "sufficiently matches the injection.\n")
     print('| Method | Parent mass | False proximity | Outside | Nearby but silent | Hits | Positive | Median change [95%] |')
     print('|---|---:|---:|---:|---:|---:|---:|---:|')
     for k,cut in cal['cuts'].items():
