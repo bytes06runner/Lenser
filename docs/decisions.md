@@ -3152,3 +3152,28 @@ within a roundoff band of either edge as equal to that edge. Use a
 band of sixty-four machine epsilons times the largest absolute grid
 coordinate or diameter. Exclude the inner edge, include the outer edge
 and leave the evaluation labels unchanged. Report both results.
+
+### D-259 | Remove the predicted smooth response and discount large residuals
+
+Use the D-249 wide detector on spent scenes. Reproduce the initial
+and continued fits, finite template energies and both reference maps.
+Use the same source and lens derivatives for all positions. Remove the
+linear score that would remain if the fitted scene were observed
+without residuals. This can remove a penalty bias, not the mismatch
+between true and fitted galaxies. Primary alternative is the remaining
+dot product divided by the square root of the sum of squared projected
+template weights times the larger of unity and the squared local
+standardised residual. Large discrepancies may be model errors or
+signal. Also report centering with projected noise norm and global
+residual scaling. These statistics need empirical calibration.
+
+Compare to joint and directional searches using separate original
+strict cutoffs on maximum scores with a zero floor. Primary is change
+in above-threshold localized random placements against joint, with
+the original false-alarm guard. Resample calibration and evaluation
+groups separately and pair all methods. Retain independent noise as
+primary. Repeat random injections with the negative's standard-normal
+draws but the injection's own shot noise scale. This is a diagnostic,
+not an extra sample. Report nearby peaks, false positives, quiet
+hits and repeated wrong peaks. No sealed evaluation. Use the previous
+short Mac batches to match the existing fitted parameters exactly.
