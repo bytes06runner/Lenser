@@ -3103,3 +3103,20 @@ accepted images and which classes supply correct decisions. Decompose
 the change using the old within-class error fractions as reference.
 These classes are for retrospective diagnosis only. The comparisons
 are exploratory because the simulations have been studied before.
+
+### D-257 | Is the wrong location a repeatable feature of the same galaxy?
+
+Use D-252 evaluation maps only. After the D-255 pilot, ask whether
+an injection changes the score pattern locally while a persistent
+host-dependent peak wins the absolute search. Compare the peak on
+the injected exposure, the companion negative and their pixelwise
+score difference. Average over every other galaxy as a mismatched
+subtraction control. For each map report whether the winning position
+is within the previous radius, irrespective of detection threshold.
+Use all other injected coordinates as a spatial control. Record peak
+coincidence and paired whole-galaxy intervals for the difference
+versus the unchanged map. Reject exact ties and incomplete pairs.
+Keep the D-255 example separate. No tuning or new cutoff. A matched
+negative is available only in simulations. Separate noise draws and
+different sensitivities across the field complicate interpretation.
+This diagnostic cannot be used as a detector.
