@@ -44,3 +44,10 @@ def test_response_decomposition_perpendicular_and_parallel():
     assert compare(np.array([1.,-2.]),signal,w)==dict(aligned=0.,remaining=2.)
     with pytest.raises(ValueError):
         compare(signal,signal*0,w)
+
+
+def test_repeat_and_observed_prefer_first_mass_on_exact_tie():
+    a = [[0.]*4,[0.,2.,2.,0.]]
+    arm = dict(expected=a,scores=a,repeats=[1])
+    e,o,n = O.summary(arm,np.array([[0.,0.],[1.,0.]]),[0.,0.],.3)
+    assert o==e==(1.,2.,0.) and n==0

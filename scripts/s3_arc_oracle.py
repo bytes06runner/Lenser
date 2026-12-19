@@ -118,8 +118,10 @@ def summary(arm,grid,position,tol):
     if not ((d<=tol).any() and (d>tol).any()):
         raise ValueError('need both near and far positions')
     def best(key):
-        m = np.array(arm[key])[1].reshape(2,n).max(axis=0)
-        return d[m.argmax()],m.max(),m[d<=tol].max()-m[d>tol].max()
+        flat = np.array(arm[key])[1]
+        m = flat.reshape(2,n).max(axis=0)
+        # Same mass-major tie order as the stored repeat winners.
+        return d[flat.argmax()%n],m.max(),m[d<=tol].max()-m[d>tol].max()
     indices = np.asarray(arm['repeats'])
     if (indices<0).any() or (indices>=2*n).any():
         raise ValueError('invalid template index')

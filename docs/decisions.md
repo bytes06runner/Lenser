@@ -3651,3 +3651,13 @@ and the earlier original maps. Decompose every candidate into smooth
 residual, signal, realized noise and signed template cost after ranking.
 Control distances refer to the paired injection site only. No new
 galaxies or threshold selection.
+
+### D-294 | Check consistency across repeated exposures
+
+D-293 shows a recurrent false location and noise-dependent peaks.
+Compare equal averaging with requiring agreement via the lower score
+at the same candidate. Use only the previously computed D-293 maps.
+Do not supply a matched control to the ranking. Report its score at
+the winning injected candidate afterwards. The exposures do not
+provide fresh galaxies. D-288 report tie order now matches the stored
+repeat winners. Confirm the printed results remain identical.

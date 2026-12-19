@@ -73,3 +73,13 @@ def test_swapped_terms_close_on_arbitrary_fixed_projection():
     expected = (w*(y-p))@h-.5*(h*h).sum(0)
     np.testing.assert_allclose(split(h,w,b,m,y,p).sum(0),expected)
     np.testing.assert_array_equal(split(h,w,b,b,y,p)[1],0.)
+
+
+def test_two_views_rank_the_same_mass_and_location():
+    from scripts.s3_arc_agreement import pooled
+    values = np.array([[6.,0.,4.],[0.,7.,4.]])
+    for name,scores in pooled(values).items():
+        assert scores.argmax()==2
+        np.testing.assert_array_equal(scores,pooled(values[::-1])[name])
+    with pytest.raises(ValueError):
+        pooled(values[:1])
