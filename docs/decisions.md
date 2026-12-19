@@ -3414,3 +3414,11 @@ both directions and the same detector variance within each comparison.
 Propagate the source covariance and the perturbation in the donor.
 Repeat the injection with smooth truth for shot variances as a sensitivity
 check. These are development diagnostics. No blind ranking or promotion.
+
+### D-274 | Check direction of change on the next spent pairs
+
+After seeing the first result, apply the same procedure to the next
+two distinct galaxy pairs in D-269 archive order. No replacements
+for unavailable geometry. Show changes per direction and the absolute
+whitened error on the controls. This is a small exploratory check
+within prior development data, with no new decision rule.
