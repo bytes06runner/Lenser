@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-19 17:48 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 18:21 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-288 through D-296 completed the supplied-model search on the
+  same development pairs. Every full-crop oracle winner was nearby.
+  Refitting the galaxy to the injection reduced the nearby advantage
+  in each matched intervention. No promotion of any new estimator.
+- The response model matched the injected change closely. Suppressing
+  smooth lens directions produced a nearby positive peak with an
+  even stronger peak elsewhere on the companion control. Changing
+  noise or grid placement destabilized the recovery. The angular
+  approximation left most of the strongest control contribution.
+  See docs/research/P6_arc_oracle.md and docs/audits/P6_arc_oracle_review.md.
+  Local only. No pending jobs or new galaxies. Holdout remains sealed.
+
 - D-282 through D-287 separated noise and reconstruction on the
   same development scenes. Smooth model errors hurt the location
   ranking more. Supplying true deflections helped more consistently
@@ -169,11 +181,10 @@ Updated: 2026-12-19 17:48 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Check the D-267 small physical bank with supplied light and geometry
-  on the same scenes using D-251 full forward scores and expectations.
-  Separate grid or profile mismatch from noise. If both checks pass,
-  test averaging plausible smooth lenses constrained by other arcs.
-  Keep simulator information out of the blind method.
+- Separate smooth ellipsoid approximation from angular perturbation
+  errors at fixed D-293 control directions under both streams. Keep
+  supplied components diagnostic. For persistent discrepancies test
+  a constrained alternative using only the observed image.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.

@@ -431,3 +431,17 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   numerical checks after a scaled solve on the last pair. No promotion.
   See docs/research/P6_arc_factor.md and docs/audits/P6_arc_factor_review.md.
   Local only. No pending job, new galaxies or sealed access.
+
+## 2026-12-19 18:21 IST | Account new session | Phase P6 | d101bb9
+
+- D-288 through D-296 completed the supplied-model search on the
+  same development pairs. Every full-crop oracle winner was nearby.
+  Refitting the galaxy to the injection reduced the nearby advantage
+  in each matched intervention. No promotion of any new estimator.
+- The response model matched the injected change closely. Suppressing
+  smooth lens directions produced a nearby positive peak with an
+  even stronger peak elsewhere on the companion control. Changing
+  noise or grid placement destabilized the recovery. The angular
+  approximation left most of the strongest control contribution.
+  See docs/research/P6_arc_oracle.md and docs/audits/P6_arc_oracle_review.md.
+  Local only. No pending jobs or new galaxies. Holdout remains sealed.

@@ -62,3 +62,21 @@ expected scores. There was no change in the reported values.
 A second calculation of the D-295 mean maps reproduced the positions
 and score gaps. A separate online bibliography check resolved the
 additional references in the [experiment bibliography](../research/P6_arc_oracle.bib).
+
+## D-296
+
+The geometry review identified redundant generation of the paired
+injection via a shared helper and missing upstream optimizer checks.
+The initial calculation used only the smooth image. A verification
+path now renders just that image, checks its original control digest,
+rejects failed initialization and compares the complete calculation
+with the archived rows. The control-only replay agreed.
+
+```sh
+.venv/bin/python scripts/s3_arc_geometry.py --verify
+```
+
+The angular approximation fixture checks both a representable mapping
+and coefficients outside the allowed box. Reductions along selected
+directions are conditional on that selection. The check cannot
+establish a reduction of the maximum after rescanning.

@@ -172,19 +172,42 @@ the sensitivity to source coordinates show why an apparent improvement
 on a single exposure can be misleading. Further selection among these
 variants on the same pairs would reuse their answers.
 
-Next separate a systematic error of the smooth lens family from
-imprecision of its fitted parameters. On the same controls freeze the
-D-292 winning template and its weighted direction before comparisons.
-Use the D-248 projected deflections, the exact simulated deflections
-and the inferred lens with the same translation, each with a new
-nonnegative light solution. Compare the smooth contribution at fixed
-weights and optics under both noise streams. The projection should
-be checked for parameter bounds and its error on the illuminated
-arcs. These are diagnostic substitutions only. Only develop a new
-inference method for a persistent cause. Before any expansion require
-separate development controls to calibrate the complete search and a
-paired test on disjoint previously used galaxies. Preserve D-265
-exclusions and the sealed holdout.
+## D-296. Is the smooth lens flexible enough?
+
+The [fixed-direction control test](../generated/P6_arc_geometry.md)
+keeps the old no-halo peak and weighted template. The light fit is
+repeated for each mapping, retaining translation and detector weights.
+Project the simulated rays onto the bounded angular basis at isothermal
+slope over the annulus. Compare this approximation with the fitted
+and exact rays. The projection uses the true deflections. It is not
+a fit to an observed image. The ray error weights bright regions by
+detector throughput and positive source intensity. Brightness gradients
+and the ability to reconstruct the source can matter separately.
+
+The projection reduced the brightness-weighted ray error in each
+comparison. Yet the signed contribution to the largest false peak
+changed little until the exact deflection was supplied. On the first
+galaxy the exact rays still left a positive contribution. The
+approximation minimizes one ray-distance objective in a restricted
+family. It is possible that a different fit within the family would
+do better. None of these substitutions repeats a blind search.
+
+## Next comparison
+
+[Paugnat and Gilman](https://arxiv.org/abs/2502.03530) distinguish
+circular and elliptical angular perturbations in lens modelling.
+Their quasar flux-ratio result does not give a sensitivity threshold
+for these extended sources. On the existing controls, separate the
+approximation of the smooth ellipsoid from the perturbation basis.
+Hold the D-293 control directions, fitted translation and weights
+fixed. Substitute each component in turn and compare its signed
+contribution and ray error. Keep the simulator's exact family as a
+diagnostic only. If an effect persists across streams, test a
+physically constrained alternative inferred from the image without
+using supplied parameters or the companion exposure. Before any
+expansion require separate development controls to calibrate the
+complete search and a paired test on disjoint previously used
+galaxies. Preserve D-265 exclusions and the sealed holdout.
 
 ## Reproducing the tables
 
@@ -205,6 +228,7 @@ requires the licensed COSMOS inputs and separate clean output paths.
 .venv/bin/python scripts/s3_arc_swap.py
 .venv/bin/python scripts/s3_arc_agreement.py
 .venv/bin/python scripts/s3_arc_origin_shift.py
+.venv/bin/python scripts/s3_arc_geometry.py
 ```
 
 [Review](../audits/P6_arc_oracle_review.md) · [Additional references](P6_arc_oracle.bib)

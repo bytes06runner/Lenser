@@ -502,3 +502,12 @@ mirror. One guess got closer, but a picture without a dent got a
 stronger score somewhere else. Changing the noise moved some guesses.
 Other mistakes stayed put. We need to know how often the program
 would point to a dent on an undamaged mirror before trusting its score.
+
+### Does a better mirror shape explain the false guesses?
+
+For the [control check](../generated/P6_arc_geometry.md) we kept the
+program's wrong guess fixed. We let it redraw the shirt using a better
+approximation to the mirror, then the actual simulated shape. Even a
+closer approximation left much of the error at the strongest false
+peak. The exact shape helped more. We still need to learn whether the
+important detail is in the overall curve or in smaller bends.
