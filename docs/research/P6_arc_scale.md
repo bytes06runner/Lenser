@@ -168,3 +168,26 @@ much lower alignment. Its score often includes a large noise contribution.
 Selecting a maximum itself favours large positive contributions.
 These results motivate tests of reconstruction constraints on both
 positive and negative scenes. They cannot identify a unique culprit.
+
+## What the decision experiment changed
+
+With the [disk rule](../generated/P6_arc_disk.md), the primary
+fine search removed some negative alarms in this sample while
+retaining the same small hit. The [paired check](../generated/P6_arc_disk_audit.md)
+still allows an increase in false alarms. A secondary coarse rule
+located more small injections, but the two coarse rules share the
+same hits and are correlated comparisons. Neither finding qualifies
+as replication. The source of the main residual ambiguity remains.
+
+## Next discriminating experiment
+
+Test whether the apparent halo explains the light in a separate
+distorted image of the same source. Hold out one arc when estimating
+the source. Compare predicted and observed light on that arc under a
+smooth model and each halo candidate. Reverse the roles on the same
+exposure, propagate the uncertainty of the source and exclude
+overlapping optical footprints. Before adding this to the blind
+search, check how much of the simulated change is still predictable
+across the arcs on spent images. Reject a rule that only suppresses
+the whole response. Compare with the [earlier joint prediction](P6_arc_prediction.md)
+and [conjugate tests](P6_conjugate.md) before proposing a new cohort.

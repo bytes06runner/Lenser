@@ -25,3 +25,12 @@ def test_all_constrained_solution_and_zero_data():
         x, info = solve_light(sparse.eye(5),b,100,1.e-9)
         np.testing.assert_array_equal(x,0.)
         assert info['gap'] <= 1.e-10
+
+
+def test_reject_nonoverlapping_numerical_bounds():
+    from scripts.s3_arc_dual import verify
+    record = dict(lower=3.,loss=3.000001,gap=1.e-6,min_dual=0.)
+    verify(record,dict(loss=3.000002,gap=2.e-6),1.e-5)
+    for bad in (dict(loss=2.,gap=1.e-6),dict(loss=4.,gap=1.e-6)):
+        with pytest.raises(ValueError,match='nonoverlapping'):
+            verify(record,bad,1.e-5)

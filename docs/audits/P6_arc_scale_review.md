@@ -43,3 +43,18 @@ The rectangular least-squares fixture tests the penalized inner product
 separately. The archive contains summaries, so a fully independent
 pixel-level audit would need to regenerate the designs and signals.
 Neither a cosine nor a retained cost is a detection probability.
+
+## D-271 and D-272
+
+A reviewer reconstructed the location-label probabilities from
+D-262 and integrated clipped polar cells by radial quadrature and
+exact angular intersections. That integration differs from the main
+code, which integrates exact radial intervals over angle. Independent
+refinement preserved the winners. The empirical calibration ranks,
+all event counts and paired primary interval agreed. The
+[decision comparison](../generated/P6_arc_disk.md) failed the
+required improvement on small injections. The [post-hoc comparison](../generated/P6_arc_disk_audit.md)
+uses the same galaxies and correlated predictions. It does not warrant
+selecting an alternate rule because of a low unadjusted tail.
+The apparent false alarm reduction includes no change within the
+resampled range. Uniform area within a label remains an assumption.
