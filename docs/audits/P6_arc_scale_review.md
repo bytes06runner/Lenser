@@ -75,3 +75,10 @@ fits. The alternative giving the largest improvement in the earlier
 pilot remains preferred over the best nearby candidate in both
 images. This checks the objective on a previously inspected pair.
 It does not validate the full grid, physical model or survey reliability.
+
+Independent archive replay also checked the positions, interval
+overlap, the signs of the alternative loss changes and the separation
+of the winning and nearby candidates on both images. An independent
+calculation reproduced each D-272 row, including the geometric
+tails and paired false alarm changes. The same small injection
+survived the primary decision change.
