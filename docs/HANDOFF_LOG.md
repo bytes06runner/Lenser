@@ -397,3 +397,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   observed false alarms, uncertain benefit, same primary small hit.
   See docs/research/P6_arc_scale.md and docs/audits/P6_arc_scale_review.md.
   No new galaxies, sealed evaluation, training or paper claims.
+
+## 2026-12-19 17:06 IST | Account new session | Phase P6 | 3d7b98b
+
+- D-273 through D-275 tested disjoint counterimages on spent D-269
+  pairs. Prediction improved in both directions with supplied geometry.
+  More source flexibility reduced known conditional energy. Control
+  errors remain large on the final galaxy. No blind improvement claim.
+- D-276 verified historical producer code and report reproduction.
+  See docs/research/P6_arc_donor.md and docs/audits/P6_arc_donor_review.md.
+  Local only. No active job, new galaxy, holdout access or publication.

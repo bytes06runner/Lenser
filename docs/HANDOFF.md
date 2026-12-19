@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-19 13:27 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 17:06 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-273 through D-275 tested disjoint counterimages on spent D-269
+  pairs. Prediction improved in both directions with supplied geometry.
+  More source flexibility reduced known conditional energy. Control
+  errors remain large on the final galaxy. No blind improvement claim.
+- D-276 verified historical producer code and report reproduction.
+  See docs/research/P6_arc_donor.md and docs/audits/P6_arc_donor_review.md.
+  Local only. No active job, new galaxy, holdout access or publication.
+
 - D-267 replayed the earlier location trial with physical halo scales and
   a finer grid. Both scores matched on the original grid. No increase
   in small located alarms for the primary combined search.
@@ -141,10 +149,9 @@ Updated: 2026-12-19 13:27 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Compare withheld-arc prediction against the earlier conjugate and
-  aperture tests on spent scenes. Test how much signal is predictable
-  from a disjoint arc after propagating source uncertainty. Prevent
-  optical overlap and do not give the detector the injection location.
+- Test context-only inferred lens geometry and propagate its uncertainty
+  on the same spent scenes. Keep target-independent folds and optical
+  separation. Compare brightness-matched disruption and a blind scan.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.

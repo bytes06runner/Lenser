@@ -423,3 +423,22 @@ D-272 checks whether quieter guesses come from removing the same
 false alarms or exchanging old mistakes for new ones. It also asks
 whether random positions could fall near the selected guesses by
 chance. The same galaxies appear in every comparison.
+
+## Can one distorted image help us draw another?
+
+Think of a patterned shirt reflected in curved mirrors. Cover one
+reflection. First predict it from the surrounding picture. Then let
+the program also see another reflection of the same patch of cloth.
+If the pattern belongs to the shirt, it should help in both views.
+A tiny mass along the light path can bend one view differently.
+
+In [D-273 and D-274](../research/P6_arc_donor.md) the extra view
+helped on the examined simulations. We supplied the main lens shape.
+The program never used the covered pixels to draw its prediction.
+D-275 checked that the match mattered by deliberately mixing up which
+parts correspond. Making the drawing more flexible also weakened
+the known halo signature. Some predictions were still too confident.
+
+D-276 checks that the archived code and inputs agree. We still need
+to infer the lens shape without peeking at the covered region, then
+find an unknown halo while controlling false alarms.
