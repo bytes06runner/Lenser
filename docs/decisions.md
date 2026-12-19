@@ -3692,3 +3692,26 @@ and inactive bounds before interpreting this linear decomposition.
 Replace each projected component independently by the simulated one.
 Refit the light with fixed translation, weights and optics. Report the
 signed smooth term and interaction. No new search or halo labels.
+
+### D-298 | Freeze an expanded smooth angular response on development data
+
+D-297 showed differing contributions of host and angular departures.
+Retain the D-292 blind estimator. Add the next odd and even circular
+orders in both phases to the local smooth deflection span after source
+transfer. The new directions approximate angular structure and can
+also erase genuine signal. Check retained squared template norms and
+the baseline maps. Use no simulated lens inputs in either estimator.
+
+Use configs/p6_s3_arc_modes_v1.yaml. Keep all prior D-262 calibration
+negatives. For a small screen use the next contiguous evaluation pairs
+in the D-267 ordering after the D-277 design prefix. Check galaxy IDs,
+draws, stamp and exposure hashes. These galaxies have been studied
+previously and cannot establish independent validation. No new draws.
+Use only controls and small injections. Keep the same search grid.
+For each method separately take the D-262 strict order statistic on
+calibration maxima with a zero floor. Primary endpoint is the change
+in correctly located alarms. Report false alarms, nearby maxima, quiet
+hits, paired whole-galaxy bootstrap intervals with calibration resampled,
+and exact paired discordance. Require positive lower gain, false fraction
+within the prior cap and no rise in false alarms before considering any
+expansion. Retain every failure. No threshold tuning or holdout access.
