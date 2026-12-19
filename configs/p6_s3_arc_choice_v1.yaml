@@ -1,0 +1,4 @@
+# Development experiment. Earlier locations excluded by identity before drawing.
+seed: 2026121901
+mass_fraction: 0.5
+parts: 3

@@ -3226,3 +3226,37 @@ Compare all masses at identical D-260 thresholds and count nearby,
 located, false and quiet alarms. Use paired whole-galaxy intervals
 conditional on the trained rule and fixed thresholds. No extrapolation
 to lower masses. No new galaxies or sealed results.
+
+### D-262 | Reward localization while learning to reject blank images
+
+The D-260 regression predicts negative scenes more accurately on
+average but pushes peak locations away from injected halos. D-261
+found no located alarms at either smaller mass. Test a discriminative
+alternative on new location-development galaxies. No sealed data.
+
+Train on the earlier paired negative and half-mass images in D-259
+and D-261. A categorical model chooses between no halo and one
+of the original templates. The training target on an injection is
+the nearest template. The null has fixed logit zero. Each template
+uses the same standardized linear score with an unpenalized intercept,
+a uniform template offset minus log of grid size, and a unit Gaussian
+penalty on slopes. Use the archived responses, projected moments,
+smooth-scene bias and residual scaling only. Never input simulated
+parameters, paired controls or positions to the learned score. No
+hyperparameter selection. Fit and save the model before new scenes.
+
+Use the original development sizes, instrument, grid and angular
+structure. Exclude all earlier location galaxies including D-242.
+Render new calibration negatives before evaluation. With each new
+evaluation negative, render a half-mass injection and a reference
+mass injection at a common random area position. Use independent
+negative and positive noise, common draws across positive masses.
+Retain the original search template. Primary is the change versus
+joint in localized half-mass alarms. Choose the winning logit and
+threshold the log of the sum of template odds. Also show guarded.
+Use separate original strict order statistics with zero floors.
+Require positive lower paired hit improvement and the original
+negative guard to justify further study. Show all locations, quiet
+hits and wrong repeats. Recompute cuts in paired group bootstrap
+samples. Keep all groups and abort on incomplete fits. The comparison
+is exploratory. Previous classifiers used this source pool.
