@@ -481,3 +481,24 @@ simpler. [Together](../generated/P6_arc_crossed.md) they made the
 pictures easier to predict. The strongest guesses still missed the
 dent. A program that always points somewhere also needs a separate
 test for when it should say there is no dent.
+
+### Can the search find the dent when it knows the mirror and shirt?
+
+[Yes, in these simulations](../generated/P6_arc_oracle.md). We gave
+the program the original shirt pattern and mirror shape, and let it
+guess where the dent was. With the whole picture it pointed close to
+the dent each time. There was still some sensitivity to camera noise.
+
+When it had to draw the shirt from the distorted photo, it drew part
+of the dent into the shirt. We tested this by keeping the photo used
+for scoring exactly the same and changing only what the drawing step
+saw. The program had more trouble finding the dent when the drawing
+step saw it too. This test needs the simulator's answer key.
+
+The [new detector experiment](../research/P6_arc_oracle.md) tries to
+anticipate how the drawing will change under each possible dent.
+It can also ignore patterns that look like small changes to the whole
+mirror. One guess got closer, but a picture without a dent got a
+stronger score somewhere else. Changing the noise moved some guesses.
+Other mistakes stayed put. We need to know how often the program
+would point to a dent on an undamaged mirror before trusting its score.
