@@ -51,6 +51,8 @@ def inputs(split):
     groups = dict(design=design,cal=cal,eval=sample)
     distinct(groups)
     selected = {k:[r['galaxy'] for r in rows] for k,rows in groups.items()}
+    if split!='design':
+        selected['design_record'] = file_sha256(path('design'))
     return dict(meta=meta,settings=spec,spec=file_sha256(SPEC),split=split,selected=selected,
                 calibration=file_sha256(path('cal')) if split=='eval' else None),groups
 
@@ -129,12 +131,35 @@ def validate(plan,groups,data):
                 raise ValueError('invalid score map')
 
 
+def cuts(data,config):
+    if len(data)!=config['cal_groups'] or not 0<=config['calibration_flags']<len(data):
+        raise ValueError('wrong calibration size')
+    out = {}
+    for k in ['original','expanded']:
+        peaks = [max(r['fits'][0][k]) for r in data]
+        out[k] = max(0.,sorted(peaks)[-1-config['calibration_flags']])
+    return out
+
+
+def guarded(row):
+    try:
+        return measure(row)
+    except Exception as exc:
+        return dict(galaxy=row['galaxy'],failure=type(exc).__name__,reason=str(exc))
+
+
 def read(split):
     plan,groups = inputs(split)
     doc = read_results(path(split))
     if D.archive(doc,__file__,plan['meta']['base']['config']['seed'])!=plan:
         raise ValueError('wrong protocol')
-    validate(plan,groups,doc['results']['rows'])
+    z = doc['results']
+    validate(plan,groups,z['rows'])
+    check_stamps(z['stamps'])
+    if [r['stamp'] for r in z['rows']]!=z['stamps'][split]:
+        raise ValueError('wrong source content')
+    if split=='cal' and z['cuts']!=cuts(z['rows'],plan['meta']['base']['config']):
+        raise ValueError('different calibration thresholds')
     return doc
 
 
@@ -156,20 +181,40 @@ def main():
         repo_root=ROOT,packages=provenance.DEFAULT_PACKAGES+('numba','scipy','astropy'))
     if p['git_dirty'] or path(split).exists():
         raise ValueError('clean code and empty output required')
-    if split=='eval' and read('cal')['provenance']['config']['fingerprint']!=stamp:
-        raise ValueError('calibration code differs')
+    parent = None
+    if split!='design':
+        design = read('design')
+        for i,z in enumerate(design['results']['rows']):
+            ref = read_results(W.U.path(i))['results']
+            for k,rec in zip(W.KEYS,z['fits'],strict=True):
+                D.check(rec['original'],ref[k]['adjusted'])
+        parent = design
+    if split=='eval':
+        parent = read('cal')
+        if (parent['provenance']['config']['fingerprint']!=stamp or
+                parent['results']['stamps']!=design['results']['stamps']):
+            raise ValueError('calibration code or sources differ')
     setup(plan)
     stamps = {k:[source(r)[2] for r in v] for k,v in groups.items()}
     check_stamps(stamps)
+    if parent and stamps!=parent['results']['stamps']:
+        raise ValueError('stamp change across runs')
     start = time.monotonic()
     data = []
     with ProcessPoolExecutor(4,initializer=setup,initargs=(plan,)) as pool:
-        for i,z in enumerate(pool.map(measure,groups[split])):
-            if z['stamp']!=stamps[split][i]:
+        for i,z in enumerate(pool.map(guarded,groups[split])):
+            if 'failure' not in z and z['stamp']!=stamps[split][i]:
                 raise ValueError('changed source')
             data.append(z)
             if len(data)%4==0 or len(data)==len(groups[split]):
                 print(split,len(data),len(groups[split]),round(time.monotonic()-start,1),flush=True)
+    failures = [z for z in data if 'failure' in z]
+    if failures:
+        if stamp!=provenance.code_fingerprint(ROOT) or inputs(split)[0]!=plan:
+            raise ValueError('changed code or data')
+        dest = path(split).with_suffix(f'.failed_{time.time_ns()}.json')
+        write_results(dest,results=dict(rows=data,stamps=stamps,complete=False),provenance=p)
+        raise RuntimeError((dest,failures))
     validate(plan,groups,data)
     if split=='design':
         for i,z in enumerate(data):
@@ -178,7 +223,13 @@ def main():
                 D.check(rec['original'],old[k]['adjusted'])
     if stamp!=provenance.code_fingerprint(ROOT) or inputs(split)[0]!=plan:
         raise ValueError('changed code or data')
-    write_results(path(split),results=dict(rows=data,stamps=stamps,seconds=time.monotonic()-start),provenance=p)
+    result = dict(rows=data,stamps=stamps,seconds=time.monotonic()-start)
+    if split=='cal':
+        result['cuts'] = cuts(data,config)
+        print('frozen cutoffs',result['cuts'],flush=True)
+    if split=='eval':
+        result['cuts'] = parent['results']['cuts']
+    write_results(path(split),results=result,provenance=p)
 
 
 if __name__=='__main__':

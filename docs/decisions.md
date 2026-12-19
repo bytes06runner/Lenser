@@ -3715,3 +3715,9 @@ hits, paired whole-galaxy bootstrap intervals with calibration resampled,
 and exact paired discordance. Require positive lower gain, false fraction
 within the prior cap and no rise in false alarms before considering any
 expansion. Retain every failure. No threshold tuning or holdout access.
+
+D-298 review before calibration. Require the design replay and compare
+the complete stamp lists between runs. Store both numeric cutoffs in
+the calibration record and require identical code for evaluation.
+A per-galaxy solver failure creates a separate incomplete record with
+the failure reason. It blocks the comparison. No exclusion or redraw.

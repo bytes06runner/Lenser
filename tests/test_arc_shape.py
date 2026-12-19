@@ -68,3 +68,14 @@ def test_overlap_rejected_by_stamp_and_id():
     with pytest.raises(LeakageError):
         distinct(dict(cal=[dict(id=[1],galaxy=2,images=['a'])],
                       eval=[dict(id=[3],galaxy=2,images=['b'])]))
+
+
+def test_separate_strict_calibrations_and_failure_retention(monkeypatch):
+    from scripts import s3_arc_modes as M
+    rows = [dict(fits=[dict(original=[-1,i],expanded=[-i,0])]) for i in [1,1,1,3]]
+    cuts = M.cuts(rows,dict(cal_groups=4,calibration_flags=1))
+    assert cuts==dict(original=1,expanded=0)
+    def fail(row):
+        raise ValueError('fit error')
+    monkeypatch.setattr(M,'measure',fail)
+    assert M.guarded(dict(galaxy=2))==dict(galaxy=2,failure='ValueError',reason='fit error')
