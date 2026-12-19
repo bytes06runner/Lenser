@@ -125,3 +125,13 @@ def test_sectors_and_multivariate_scale():
     s = r@t-.5*(t*t).sum(0)
     expected = [multivariate_t.logpdf(r-a,shape=np.eye(len(r)),df=4)-multivariate_t.logpdf(r,shape=np.eye(len(r)),df=4) for a in t.T]
     np.testing.assert_allclose(ring.scale_score(s,np.mean(r*r),len(r),4),expected)
+
+
+def test_margin_keeps_observed_winners_and_both_masses():
+    from scripts.s3_arc_attribution import contrast
+    grid = np.array([[1.,0.],[-1.,0.]])
+    t = dict(signal=[0,0,2,0],cost=[1,1,1,1],baseline=[0,3,0,0],noise=[0,2,0,0],energy=1.)
+    q = contrast([dict(matched=t,bound=False)],grid,grid[0],.3)
+    assert (q['near'],q['far'])==(2,1)
+    assert q['margin']==-3 and q['errors']['signal_only']==0
+    assert q['errors']['observed']==2

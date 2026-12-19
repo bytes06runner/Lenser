@@ -56,6 +56,7 @@ def report(config,rows):
     cfg = meta['base']['config']
     grid = np.array(meta['grid'])
     df = config['df']
+    side = read_results(D.PATH)['results']['crop']
     print('# Does covering the annulus help locate the halo?\n')
     print('D-279 · `scripts/s3_arc_ring.py --report` · [Rectangular baseline](P6_arc_context.md). '
           'Exploratory ranking on the same previously examined simulations. No alarm threshold.\n')
@@ -63,7 +64,7 @@ def report(config,rows):
                                        for i,row in enumerate(rows))+'.\n')
     print("The primary comparison is matched Gaussian sector versus rectangle error. "
           "The alternative allows an independent scale per window using a multivariate Student distribution "
-          f"with {df:g} degrees of freedom. Distances are arcseconds. Tolerance {cfg['localization']:g}.\n")
+          f"with {df:g} degrees of freedom and Gaussian covariance as its shape matrix. Distances are arcseconds. Tolerance {cfg['localization']:g}.\n")
     print('Galaxy | Windows | Failures | Bound fits | Predicted pixels | Control loss alone → matched | Injected loss alone → matched')
     print('---|---|---:|---:|---:|---:|---:')
     lines = []
@@ -75,22 +76,20 @@ def report(config,rows):
             r = doc['results']
             if (r['images'], r['galaxy'])!=(row['images'][:2],row['galaxy']):
                 raise ValueError('wrong scene')
-            side = int(np.sqrt(max(max(ids) for fold in r['folds'] for ids in fold)+1))
-            if side*side-1 != max(max(ids) for fold in r['folds'] for ids in fold):
-                raise ValueError('unexpected corner exclusion')
             regions = masks(r,side)
             n = sum(int(a.sum()+b.sum()) for _,a,b in regions)
             fits = r['control']+r['small']
             failed = sum(z['fit']['failed'] for z in fits)
             bounds = sum(z['fit'].get('final',{}).get('lens_bound',False) for z in fits)
             prefix = f"{r['galaxy']} | {kind} | {failed} | {bounds} | {n}"
-            if failed:
-                print(prefix+' | — | —')
-                continue
             def losses(key):
+                if any(t['fit']['failed'] for t in r[key]):
+                    return 'failed'
                 return ' → '.join(f"{np.mean([z[arm]['loss'] for f in r[key] for z in f['cut']]):.3f}"
                                   for arm in ['context','matched'])
             print(f"{prefix} | {losses('control')} | {losses('small')}")
+            if failed:
+                continue
             for arm in ['context','matched','scrambled']:
                 for name,nu in [('Gaussian',None),('Student',df)]:
                     def winner(key):

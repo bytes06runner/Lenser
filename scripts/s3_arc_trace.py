@@ -41,14 +41,15 @@ def partition(template, changes, covariance):
                 cost=cost.tolist(),energy=float(z[:,0]@z[:,0]))
 
 
-def trace_pair(meta,row,archive,fields):
+def trace_pair(meta,row,archive,fields,*,regions=None,check_scramble=False):
     model = S.model
     n = model.f.n
     base,expected,noisy = [A.crop(a,n) for a in D.R.exposures(row)]
     y = noisy.ravel()
     pieces = np.column_stack([(expected-base).ravel(),(noisy-expected).ravel(),base.ravel()])
     out = []
-    regions = C.folds(model,S.cfg['annulus_arcsec'])
+    if regions is None:
+        regions = C.folds(model,S.cfg['annulus_arcsec'])
     for masks,ref,kept in zip(regions,archive['small'],archive['folds'],strict=True):
         if [np.flatnonzero(z).tolist() for z in masks]!=kept:
             raise ValueError('changed fold')
@@ -76,6 +77,12 @@ def trace_pair(meta,row,archive,fields):
             np.testing.assert_allclose(parts.sum(1),y[target]-pred,atol=1.e-7)
             obj = dict(context=partition(t[a],z[a],cov[np.ix_(a,a)]),
                        matched=partition(t[a]-gain@t[b],parts,c))
+            if check_scramble:
+                l = np.linalg.cholesky(cov[np.ix_(b,b)])
+                perm = C.disrupt(mu[b])
+                def shuffled(u):
+                    return u[a]-gain@(l@solve_triangular(l,u[b],lower=True)[perm])
+                obj['scrambled'] = partition(shuffled(t),shuffled(z),c)
             for arm,values in obj.items():
                 np.testing.assert_allclose(maps(values)['observed'],orig[arm]['scores'],atol=1.e-7,rtol=1.e-7)
             out.append(dict(bound=record['final']['lens_bound'],**obj))

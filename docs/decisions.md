@@ -3490,3 +3490,14 @@ Gaussian score by its multivariate Student log-density change using
 the earlier conjugate degrees of freedom. Apply it to both layouts.
 Report the same controls and failures. No calibration, resampling,
 replacing galaxies or changes to the physical templates.
+
+### D-280 | Explain the gap between the best nearby and distant candidates
+
+Keep the D-277 and D-279 matched Gaussian cut winners fixed, comparing
+the best nearby and distant templates across both masses. Split the
+nearby score minus distant score into signed contributions. Separately
+repeat D-278 reranking on the sector design. Verify all injected cut
+maps including the disrupted arm, omitted in the initial D-278 replay.
+Check sensitivity to excluding lens boundary fits. No new observations
+or thresholds. D-279 reports now read the archived crop and preserve
+each successful exposure's loss if its companion failed.
