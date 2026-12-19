@@ -22,3 +22,30 @@ archive. The subsequent private run produced all batches without an
 incomplete marker. The precision tolerance was unchanged. The verification
 covers the saved measurements and their internal consistency. It does not
 validate detections on observed lenses or establish generalisation.
+
+## Development replay and review
+
+- [Candidate-specific refitting](../generated/P6_arc_probe.md). The
+  private CPU worker completed all blocks. The individual checkpoints
+  matched the final records and worker provenance. Reversed endpoint
+  checks agreed. Direct projection checked the fixed-light scores.
+  Separate numerical review recovered peak distances, margins and
+  stability from the stored results. Dense nonnegative least squares
+  provides a second solver on small fixtures only. A full independent
+  alternative-loss calculation is still outstanding.
+- [Review rule transfer](../generated/P6_hst_transfer.md). Independent
+  replay identified a class mix effect and a missing check against
+  learned confidence. The final replay reports the original safeguards,
+  conditional intervals, locked cuts and counts by class. Do not
+  promote the rule. This classification task is separate from the
+  location experiments.
+- [Repeated winners](../generated/P6_arc_repeat_peak.md). Independent
+  recomputation from the original batches recovered the group counts,
+  controls and paired ranges. The revised table distinguishes repeated
+  winners outside the tolerance from all repeats.
+- [Local contrast](../generated/P6_arc_local_contrast.md). Independent
+  recomputation agreed on counts, bootstrap and positivity sensitivity.
+  The reviewer caught sensitivity at the radial boundaries. The added
+  equality check changes the counts but leaves the lack of located
+  alarms unchanged. Neither version supplies a discovery threshold for
+  real images.

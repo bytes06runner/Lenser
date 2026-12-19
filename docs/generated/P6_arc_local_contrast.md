@@ -14,4 +14,15 @@ Rate changes, local minus raw, with exploratory 95% ranges using 5000 paired res
 - hits +0.0000 [+0.0000, +0.0000]
 - quiet +0.0000 [+0.0000, +0.0000]
 
+### Sensitivity to the order of calibration and the positivity check
+
+Keep the winning index fixed and set unsupported calibration maxima to zero before determining the cutoff. This is a secondary check prompted by the realized alarm counts.
+
+- Raw cutoff 40.1582, calibration flags 4, false alarms 3, hits 0, quiet hits 0.
+- Local cutoff 0.0000, calibration flags 3, false alarms 1, hits 0, quiet hits 0.
+
+### Sensitivity to floating point at the annulus boundaries
+
+The main table takes the computed distances literally. Treating distances within roundoff of the inner and outer edges as exactly on those edges, with the original veto order, gives local cutoff 137.3151, calibration flags 2, nearby 0, false alarms 1, hits 0, quiet hits 0.
+
 The same source and estimated main lens were used for both score maps. The companion is used only to report quiet hits. The previously examined maps do not support confirmatory claims. A collapsed interval cannot establish equivalence.

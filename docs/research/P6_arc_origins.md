@@ -234,3 +234,53 @@ test radio reconstruction with whole lens discovery as an endpoint.
 The transferable idea is to assess the downstream decision. Discovery
 of a lens system and localization of a perturbation within it require
 different labels and controls. See the [additional bibliography](P6_arc_profile.bib).
+
+### What the pilot measured
+
+[Matched pair](../generated/P6_arc_probe.md) · [Numerical replay](../../scripts/s3_arc_probe_report.py)
+
+The fitted source reduced the disadvantage of the best nearby template,
+but the strongest competitor moved farther away. No trial beat the
+no-halo loss. The winning location repeated in the companion negative
+for both methods. The foreground fit uses the original initial solution,
+as in D-252. The additional null solve is a convergence diagnostic.
+The standard noise draws are different across the exposures. This pair
+cannot isolate the effect of adding a halo, and it is too small to
+estimate sensitivity. The conditional gap check accounts for uncertainty
+in the alternative losses. It does not check systematic errors in the
+shared forward model.
+
+## D-257. Are the competing peaks persistent?
+
+[Paired spatial contrast](../generated/P6_arc_repeat_peak.md)
+
+On the earlier estimated maps many wrong positions win on both
+exposures. Subtracting the same galaxy's no-halo score map before
+selecting the peak makes the injected location easier to find in this
+archive. Subtracting an unrelated galaxy's map does much less. With
+known light and deflection, subtraction hurts. This is consistent with
+a spatial bias tied to the scene or fit, but does not distinguish lens
+mismatch from source mismatch or variation in template sensitivity.
+A true companion without the halo is unavailable at inference.
+
+## D-258. Can surrounding positions stand in for the negative?
+
+[Single-image comparison](../generated/P6_arc_local_contrast.md)
+
+The local contrast did not yield any located alarms. The veto on
+unsupported winners changes the realized calibration rate. Rounding
+at the edges of the annulus changes the false-alarm count. Neither
+check rescues the method. This simple spatial background estimate
+does not warrant testing on unexamined galaxies.
+
+### Next controlled comparison
+
+Re-render a spent pair using common standard-normal draws for both
+shot and sky terms, preserving each scene's own shot-noise scale.
+Keep the independent-noise comparison. Use the simulation to check
+whether a negative reconstructed from fitted light can predict the
+location of a nuisance peak. At inference, such a prediction must
+depend only on the observed exposure and instrument information.
+Before scaling up, independently verify the fitted alternative losses
+on the winning and nearby templates, and compare the initial and
+continued foreground fits without changing any earlier archive.

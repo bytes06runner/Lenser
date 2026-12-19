@@ -308,3 +308,15 @@ position with the strongest competitor, and repeat on the negative.
 The true position is used only to read the result. Repeat a few
 candidates in reverse order to check that the previous fit did not
 steer the next one.
+
+### Why do we look for a repeated wrong answer?
+
+In the [pilot](../generated/P6_arc_probe.md), the best halo location
+was the same with and without the added mass. The [earlier maps](../generated/P6_arc_repeat_peak.md)
+also have repeated wrong peaks. In simulations we can subtract the
+map from the same galaxy with the halo removed. This helps us see
+whether the galaxy itself could be steering the search. A telescope
+cannot perform that experiment. The [local check](../generated/P6_arc_local_contrast.md)
+instead compares each position with its neighbours. It still failed
+to locate an injected halo above threshold. Fewer false alarms alone
+can simply mean that the search has become too conservative.
