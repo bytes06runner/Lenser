@@ -3740,3 +3740,26 @@ peak excess over its own cutoff into the change at the old candidate,
 the gain from reselecting the maximum and the change in cutoff.
 Keep the fitted scores, thresholds and all decisions fixed. Compare
 location margins descriptively across every evaluation pair.
+
+### D-301 | Diagnose the no-halo calibration tail at fixed directions
+
+Take the union of D-298 calibration controls strictly above either
+locked cutoff and all ties at the boundary. Separate alarms from
+boundary cases. The shared alarm membership was observed during
+archive inspection. Do not use the evaluation scores or tune cutoffs.
+Replay the full maps, stamp and exposure, both foreground digests and
+template retention. For each method freeze its own winning mass,
+site, projected response, weights, normalization and source translation.
+
+Split each peak by telescoping through brightness fits to the
+simulated mean under supplied, bounded-projected and inferred rays.
+Record the direct noise, response to noisy light fitting, change
+between fitted and projected rays, remaining family discrepancy,
+light-fit residual under supplied mapping and template cost. This
+order is conditional on a lens and weights fitted to noisy data.
+Cross the mappings with wider support and finer spacing separately
+on the noisy image. Keep the gradient coefficient fixed. Compare
+against the supplied brightness field, verify the optical replay and
+track incomplete interpolation coverage weighted by positive true
+light and throughput. Use signed projections alongside full-crop
+weighted mean square error. No new draws, reranking or promotion.
