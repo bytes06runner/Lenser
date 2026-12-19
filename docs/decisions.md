@@ -3275,3 +3275,15 @@ and above threshold nearby. Report paired margin sign counts and
 whole-galaxy intervals for median changes, independently noisy
 exposures. This simulation-only diagnostic uses known positions
 after scoring. No cutoff search, detector selection or phase claims.
+
+### D-264 | Interpret sparse hits against random positions
+
+After D-262, audit agreement on individual located hits across methods.
+Conditional on the observed alarm locations, replace each injection
+by an independent location uniform in area on the original annulus.
+Compute the probability of proximity using disk intersection areas,
+and convolve independent Bernoulli probabilities for the count tail.
+Keep all thresholds fixed. This is a post-hoc geometric reference,
+not a calibrated discovery probability. Methods and masses overlap.
+The independence assumption tests a location-blind reference and
+cannot exclude foreground systematics.
