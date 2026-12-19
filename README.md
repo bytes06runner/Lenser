@@ -10,7 +10,7 @@ more realistic (telescope blur and noise, different lens models, real galaxy sou
 populations, line-of-sight halos, real instruments), and whether the models' confidence still tells you when
 they are wrong.
 
-## Status (2026-11-29)
+## Project status
 
 | Phase | What | State |
 |---|---|---|
@@ -18,7 +18,7 @@ they are wrong.
 | P3 | Baselines (ResNet-18 from scratch and pretrained, ViT-Tiny) | closed and audited |
 | P4 | Pre-registration (`prereg-v1`), models frozen (`models-frozen-v1`) | closed and audited |
 | P5 | Frozen models on every sealed test set (the shift ladder) | closed and audited |
-| P6 | Fixes: temperature scaling, ensembles, augmentation, domain adaptation; stage 2 (`prereg-v2`) | in progress |
+| P6 | Registered repairs and replication completed. Exploratory localization of small halos in complex galaxies | Stage 3 in progress |
 | P7-P8 | Paper; GSoC proposal and upstream contribution drafts | not started |
 
 P6 stage 2 added an abstention method, two calibration methods and a domain-randomised retraining, all fixed in
@@ -26,6 +26,17 @@ P6 stage 2 added an abstention method, two calibration methods and a domain-rand
 (`models-frozen-v2`) and evaluated once on a fresh sealed ladder; the P6 audit is in `docs/audits/P6_audit.md`.
 Stage-2 results appear here only as audited claims. A post hoc diagnosis of the outcome is in
 `docs/generated/P6_diagnosis.md`. Current state: `docs/HANDOFF.md`.
+
+### Current development work
+
+The [paper evidence](docs/claims.md) concerns the reliability of classifiers under changing
+observing conditions. The current [localization study](docs/research/P6_arc_scale.md) asks
+whether we can also find an individual small halo when the background galaxy has complex
+structure. We inject simulated perturbations into lenses with COSMOS galaxy light. The
+[blind comparison](docs/generated/P6_arc_scale.md) varies the mass assumed by the detector
+and the spacing between candidate positions. It includes false alarms on images with no
+injected halo. These exploratory experiments reuse development galaxies and have no
+confirmed sky detections. See the [handoff](docs/HANDOFF.md) for the current test status.
 
 ## Results so far
 

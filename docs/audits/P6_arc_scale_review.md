@@ -1,0 +1,34 @@
+# Physical scale, spacing and reconstruction checks
+
+## Scope
+
+P6 development. No new sealed evaluation. The [earlier galaxy
+cohorts](../generated/P6_arc_choice.md) were already examined. All
+halo injections are simulated. A source stamp from COSMOS supplies
+the background light. Source IDs are clustered by galaxy in the
+comparisons. Earlier classification work used the same catalogue.
+
+## D-267
+
+An independent review derived the fixed-concentration scaling and
+the profiled score. The smaller field changes shape. The guarded
+statistic is unchanged by a positive scalar multiplication. The
+old grid occurs as an exact prefix. The new code uses the original
+fit, checking the continued fit separately. The worker regenerated
+the exposures and required the original image and fit hashes and
+the original template moments to match before writing each batch.
+
+A separate calculation without project imports read the raw
+archives and rebuilt the grid, original scores, winning scores and
+locations, calibration order statistics, paired bootstrap and
+primary guard. The original scores agreed exactly. The independent
+counts and primary interval matched the [main report](../generated/P6_arc_scale.md).
+The primary improvement criterion failed. There is no justification
+for advancing this search to unseen galaxies.
+
+The saved maps contain the new scores. The new intermediate ray
+fields and fitted parameter vectors are not part of that archive.
+Checking the producer's underlying pixel and fit comparisons requires
+re-rendering. The empirical false alarm guard is a development rule.
+It does not bound the true error rate. The sparse hits do not
+establish equivalence between detectors.
