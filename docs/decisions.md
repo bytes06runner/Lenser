@@ -3545,3 +3545,14 @@ reproduces the actual mean. Compare the earlier relaxed gradient prior
 at both endpoints. Report smooth mismatch and conditional energy. Only
 the optical calculation and signed source solution change within each
 fixed-geometry comparison. No search using supplied geometry.
+
+### D-285 | Test an isothermal constraint and a second start
+
+D-284 points to smooth deflections as a source of error. On the same
+development pairs use only context to estimate the lens. Refit from the
+original solution with the radial correction removed from both the
+optimization and uncertainty propagation. Retain shear and angular
+freedom. This uses knowledge of the simulation family, never a supplied
+lens parameter. Secondary arm releases the constraint, choosing between
+the restart and original by the exterior objective alone. Keep the old
+matched scoring, template bank and masks. No threshold or fresh data.

@@ -44,3 +44,22 @@ def test_isolation_same_reference_whitening_and_direct_prediction():
         np.testing.assert_allclose(r,cols[target]-pred)
         d = summarize((r,c),c,np.zeros(len(r)))
         assert d['energy']==pytest.approx(r[:,1]@np.linalg.solve(c,r[:,1]))
+
+
+def test_restricted_solve_keeps_original_bounds_and_excludes_held_pixels():
+    from lenser import arc_slope as s
+    from test_s3_positive import fixture
+    _,m,_ = fixture()
+    alt=s.restricted(m)
+    assert alt.lo[11]==alt.hi[11]==0 and m.lo[11]<0<m.hi[11]
+    outside=next(s.C.folds(m,[.24,.56]))[0]
+    mask=outside.reshape(m.f.n,m.f.n)
+    y=10+1000*np.exp(-((m.f.radius-.55)/.2)**2)
+    x,peak,_=s.C.patch_prediction.fit(m,y,mask,normalize_mask=True)
+    before=s.refit(m,y,outside,x,peak)
+    y[~mask]=1.e6
+    after=s.refit(m,y,outside,x,peak)
+    assert before[0][0][11]==0.
+    for (a,r),(b,t) in zip(before,after,strict=True):
+        np.testing.assert_array_equal(a,b)
+        assert r==t
