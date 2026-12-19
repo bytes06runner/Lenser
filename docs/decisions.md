@@ -3721,3 +3721,13 @@ the complete stamp lists between runs. Store both numeric cutoffs in
 the calibration record and require identical code for evaluation.
 A per-galaxy solver failure creates a separate incomplete record with
 the failure reason. It blocks the comparison. No exclusion or redraw.
+
+### D-299 | Separate failure to clear the cutoff from a wrong maximum
+
+On the fixed D-298 evaluation maps, partition outcomes by whether
+the best nearby candidate clears the locked cutoff and whether it
+wins. Keep both conditions necessary. Count shared locations across
+the control and injection and compare with the area-based D-264
+reference. Delete one calibration source at a time, preserving the
+flag budget, to check sensitivity of the threshold. These are secondary
+diagnostics. Do not replace the primary endpoint or select a threshold.
