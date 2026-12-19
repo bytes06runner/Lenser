@@ -63,3 +63,17 @@ def test_restricted_solve_keeps_original_bounds_and_excludes_held_pixels():
     for (a,r),(b,t) in zip(before,after,strict=True):
         np.testing.assert_array_equal(a,b)
         assert r==t
+
+
+def test_adaptive_source_limits_and_constant_mode():
+    from lenser.arc_adapt import adaptive_precision,C
+    n=5
+    base=C.precision(n,.08).toarray()
+    hi=adaptive_precision(n,.08,np.ones(n*n),2).toarray()
+    lo=adaptive_precision(n,.08,np.zeros(n*n),2).toarray()
+    np.testing.assert_allclose(lo,base)
+    np.testing.assert_allclose(hi,base/4)
+    q=adaptive_precision(n,.08,np.arange(n*n),2).toarray()
+    for a in (q-hi,lo-q):
+        np.testing.assert_allclose(a.sum(1),0.,atol=1.e-10)
+        assert np.linalg.eigvalsh(a).min()>=-1.e-10

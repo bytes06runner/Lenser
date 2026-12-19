@@ -3556,3 +3556,13 @@ freedom. This uses knowledge of the simulation family, never a supplied
 lens parameter. Secondary arm releases the constraint, choosing between
 the restart and original by the exterior objective alone. Keep the old
 matched scoring, template bank and masks. No threshold or fresh data.
+
+### D-286 | Adapt the light prior to predicted brightness
+
+D-285 improved some fits without nearby winners. Keep the original
+D-277 geometry and templates. Change only the signed prediction prior.
+Interpolate the allowed neighbour difference variance from the original
+to the D-284 relaxed value by the brighter exterior-estimated endpoint
+as a fraction of peak source light. Compare with uniform relaxation.
+No target or partner data set the prior. Check every original fit and
+map. No alarm calibration or new scenes.
