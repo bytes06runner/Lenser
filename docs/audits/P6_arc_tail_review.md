@@ -40,3 +40,28 @@ light fit. A separate calculation from the raw archive recomputed
 the original peaks and the correlation with the brightness objective.
 The wider and finer solves took longer than the local runtime estimate.
 Avoid repeating this batch for routine report checks.
+
+## Image-only restart review
+
+Independent review checked the parameter dimensions, slope reset,
+normalization, shared weights and stable selection before the search.
+The original initial vector is used as in D-298. Its continuation
+is checked separately. The preliminary joint initializer also computes
+diagnostic scores which never enter the choice. A status omission
+affected the auxiliary detector-plane fit in the D-303 producer.
+The separate verification script replayed every initializer, checked
+all auxiliary and source statuses and matched both original digests.
+The paired script performs this check before scoring.
+
+JSON serialization sorts dictionary keys. The report explicitly
+reconstructs the frozen start order before replaying the tie break.
+It compares the original weighted mean-square error with D-301,
+the original fit and score map with D-298 and the full new peak
+with the selected reconstruction at the old site.
+
+An independent recount from the saved development files reproduced
+each choice from the padded objectives, the drop in the prior alarm
+maxima, the higher boundary peak and the unchanged injection distances.
+The D-304 control and positive have separate noise draws. The original
+and restarted fits on each exposure share that image. Neither panel
+provides an independent test of reliability.

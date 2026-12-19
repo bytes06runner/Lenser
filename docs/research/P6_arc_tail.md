@@ -119,3 +119,59 @@ The flagged controls also occupied the highest ranks of the fitted
 light objective. The association was weaker outside the extremes.
 Selecting a preferred reconstruction by a common light objective
 is worth testing. Removing high-cost images would conceal failures.
+
+## D-303. Can we correct the fit from the image alone?
+
+[Image-only restart comparison](../generated/P6_arc_starts.md).
+The stronger result from substituting a supplied approximation gives
+a reason to revisit how the lens fit starts. A slightly more expressive
+initial source can leave the joint fit near an unfavorable solution.
+The earlier [angular check](P6_arc_modes.md) had already shown that
+adding directions alone can remove useful information.
+
+Retain the original starting point. Also initialize the same solver
+from the rigid and flexible preliminary fits, before adding small
+light components. A circular alternative starts at the existing
+light-weighted radius. Each start can fit the same final lens and
+nonnegative brightness grid. For each candidate fit, recompute
+brightness on the padded detector grid. Choose the lowest penalized
+objective with stable ordering. The identical observations,
+normalization and weights enter all fits. The search receives only
+the selected reconstruction. The reference is scored separately.
+
+The largest spurious scores fell on every previously flagged image,
+even after searching all locations again. Their smooth predictions
+also moved closer to the simulated means. The original method's
+cutoff-setting control produced a higher maximum. These selected
+examples show that some severe failures are avoidable using image
+information alone. They give no estimate of a false alarm rate.
+The selection rule changes the distribution of maxima. Reusing
+the previous cutoff would invalidate the comparison.
+
+## D-304. Can this erase an injected signal?
+
+[Paired design check](../generated/P6_arc_starts_pairs.md).
+The original D-298 design galaxies were separate from the selected
+negative controls. They were examined during earlier development.
+Fit each image independently, keeping the rule fixed. The previous
+exposure hashes, fits and original maps must match. A positive
+nearby gap means the best candidate close to the supplied site beats
+all distant candidates. The difference at the paired site also
+includes independent noise, changes in the fitted lens and selection
+on the injected image. Neither quantity measures detection probability.
+
+To reproduce the reports from archived outputs, run
+
+```sh
+.venv/bin/python scripts/s3_arc_starts_report.py
+.venv/bin/python scripts/s3_arc_starts_pairs.py --report
+```
+
+For a numerical replay use the individual producing revisions, the
+same thread limits and local stamps as above, with empty destinations.
+
+```sh
+caffeinate -i .venv/bin/python scripts/s3_arc_starts.py
+caffeinate -i .venv/bin/python scripts/s3_arc_starts_verify.py
+caffeinate -i .venv/bin/python scripts/s3_arc_starts_pairs.py
+```
