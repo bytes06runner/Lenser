@@ -3794,3 +3794,18 @@ the simulated mean. Count any solver failure and block comparison.
 This is a diagnostic on selected calibration cases only. No cutoff
 transfer or advancement. Check independent cases and paired recovery
 before considering a new detector.
+
+### D-304 | Check paired location rankings after the identical restart rule
+
+D-303 lowered the maxima on the selected strict controls. Test for
+harm without fitting any new thresholds. Reuse the entire D-298
+design group, disjoint from calibration but previously examined.
+Process the no-halo and small-halo images individually. Keep the
+same restart set and choice, original projected score, search bank,
+localization tolerance and detector weights. Verify every original
+map and the auxiliary initializer statuses. Only after searching both
+images, report the maximum, distance to the injection on the positive,
+best nearby minus best distant score and the signed score change at
+the same nearby location on the companion. The companion contrast is
+descriptive and includes different noise. Never use it for selection.
+No independent validation, threshold, promotion or new galaxies.

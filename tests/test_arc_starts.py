@@ -30,3 +30,11 @@ def test_starts_reset_slope_and_use_light_weighted_radius():
     assert p['circular'][6] == pytest.approx(1.)
     np.testing.assert_array_equal(p['rigid'][11:], 0.)
     np.testing.assert_array_equal(p['flexible'][:15], np.arange(15))
+
+
+def test_companion_difference_at_same_index_and_strict_grid_validation():
+    from scripts.s3_arc_starts_pairs import location
+    out = location([1., 8., 10.], [3., 2., 5.], [.3, .1, .4], .3)
+    np.testing.assert_allclose(out, [10., 5., .4, -2., 2.])
+    with pytest.raises(ValueError):
+        location([1., 2.], [3., 4.], [.4, .5], .3)
