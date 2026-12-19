@@ -3521,3 +3521,13 @@ and covariance. Include a signal-only reference. Report both fixed
 D-280 winner margins and reranked margins under the full factorial
 contrast. The latter can interact through selection alone. The noisy
 expansion point is shared. These results describe spent simulations.
+
+### D-283 | Let noise change the fit
+
+Replay the D-277 matched cut on the same noiseless injected means.
+Keep the shot and sky variance model. Recompute initialization, noise
+proxy and templates without the random draws. Check the resulting
+scores against the direct conditional predictor. Cross the same
+component toggles within that expansion. At the original fixed pair
+of winners compare the smooth contribution between fit conditions.
+No fresh galaxies or additional noise draws.
