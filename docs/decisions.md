@@ -3619,3 +3619,14 @@ the change of smooth prediction with the injected difference in the
 same weighted pixels. Repeat with supplied deflections at the fitted
 translation. These are interventions requiring simulation truth. They
 cannot replace a blind search or measure physical light loss.
+
+### D-291 | Predict the residual pattern after source fitting
+
+D-290 finds a strong response to injection in the reconstructed light.
+Apply the local derivative of the nonnegative brightness fit to every
+finite trial template, freezing the binding nodes, deflections and
+weights. Subtract the predicted response before comparing to the
+observed residual. Use the same fixed-weight gain with and without
+this change. The primary arm uses the full inferred lens. Repeat with
+supplied deflections as a diagnostic. Compare the predicted response
+with D-290 after scoring. No tuning, thresholds or new galaxies.
