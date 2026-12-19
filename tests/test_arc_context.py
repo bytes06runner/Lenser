@@ -85,3 +85,25 @@ def test_transfer_zero_field_identity_and_donor_exclusion(monkeypatch):
     assert before['matched']!=after['matched']
     np.testing.assert_allclose(before['matched']['scores'],before['scrambled']['scores'],atol=1.e-10)
     assert before['matched']['scores'][0]==0.
+
+
+def test_score_trace_matches_log_density_change():
+    from scripts import s3_arc_trace as T
+    rng = np.random.default_rng(86)
+    tmpl, z, q = (rng.normal(size=(17,n)) for n in [13,3,8])
+    cov = np.eye(17)+q@q.T
+    values = T.partition(tmpl,z,cov)
+    for key,r in zip(['observed','signal_only','without_noise','without_baseline'],
+                     [z.sum(1),z[:,0],z[:,0]+z[:,2],z[:,0]+z[:,1]],strict=True):
+        def cost(a):
+            return a@np.linalg.solve(cov,a)/2
+        np.testing.assert_allclose(T.maps(values)[key],[cost(r)-cost(r-t) for t in tmpl.T],atol=1.e-10)
+
+
+def test_failed_fit_preserves_fold(monkeypatch):
+    from scripts import s3_arc_context as A
+    def singular(*args):
+        raise np.linalg.LinAlgError('singular')
+    monkeypatch.setattr(C,'infer',singular)
+    out = A.blind(None,None,[None,None],None)
+    assert len(out)==2 and all(z['fit']['failed'] for z in out)

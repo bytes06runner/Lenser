@@ -3467,3 +3467,13 @@ log score changes over directions and axes, then maximize over masses
 and locations with stored order resolving ties. Join known positions
 only in the report. Use the D-267 tolerance. Record all failures without
 replacement. No alarm calibration on these design cases, no promotion.
+
+### D-278 | Separate the light-model residual from shot noise and position
+
+After D-277, replay its injected exposures at the same fit digests.
+Propagate the noiseless difference, simulated noise and smooth mean
+through the frozen linear prediction. Include the same template cost
+throughout. Reproduce every cut score before examining peak positions
+when each term is removed. Show a sensitivity excluding bound fits.
+Use no new decisions, models or exposures. Strengthen the D-277 reader
+to check historical donor inputs and log numerical fold failures.
