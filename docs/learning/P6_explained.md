@@ -351,3 +351,23 @@ simulated mass while keeping the search fixed. A smaller halo bends
 light differently as well as more weakly. Holding the original search
 template tests how well the method transfers. It cannot tell us how
 small a halo a different detector could find.
+
+### Why a quieter image can still give the wrong answer
+
+Suppose a correction removes a lot of faint clutter but leaves the
+brightest misleading patch untouched. Its average error falls, yet
+the search still points to that patch. We taught a
+[model](../generated/P6_arc_choice.md) to choose between possible
+halo positions and a no-halo answer. The simpler rule discounts pixels
+that the galaxy model fits poorly. It raised fewer false alarms here.
+Both found the same small injection. The [chance check](../generated/P6_arc_chance.md)
+shows that this much agreement with the true position can occur even
+when the alarm locations are unrelated to the halo.
+
+[Most misses](../generated/P6_arc_choice_diagnosis.md) happen when
+the wrong location gets the strongest score. Lowering a cutoff can
+turn a quiet guess into an alarm. It cannot change which position
+wins. Next we can change the physical shape we search for, then
+check separately whether the grid is too coarse. Searching more
+places gives clutter more chances to win, so each search needs its
+own cutoff measured on images without injected halos.

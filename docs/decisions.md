@@ -3287,3 +3287,14 @@ Keep all thresholds fixed. This is a post-hoc geometric reference,
 not a calibrated discovery probability. Methods and masses overlap.
 The independence assumption tests a location-blind reference and
 cannot exclude foreground systematics.
+
+### D-265 | Protect the remaining location development galaxies
+
+Keep the original catalogue inventory reproducible. Run
+`scripts/s3_arc_pool.py --after-choice` for the updated inventory.
+Exclude the prior history and smoke draws, D-242, and all D-262
+calibration and evaluation galaxies. Refuse duplicate, overlapping
+or out-of-pool IDs in the added cohorts. The inventory counts IDs
+only. Check image content separately before any further comparison.
+The D-262 criterion failed. Preserve the remaining sources while
+testing template scale and sampling separately on spent controls.

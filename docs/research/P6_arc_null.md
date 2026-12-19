@@ -107,3 +107,44 @@ logit. The offset gives equal prior weights to templates, which are
 not equal areas on this polar grid. A probability interpretation
 outside this development population would require further calibration.
 We use a separate no-halo sample to decide when to raise an alarm.
+
+## What survived the checks?
+
+The [smooth correction](../generated/P6_arc_null.md) can downweight
+pixels with residuals too large for the noise model. The
+[background predictor](../generated/P6_arc_background.md) reduced
+average error on negative images but lost useful locations. Fitting
+the entire field rewards many easy positions while the worst
+remaining peak can still win. The [mass transfer check](../generated/P6_arc_mass.md)
+kept the original template and failed to recover the smaller injections
+at the calibrated cut.
+
+The [joint decision trial](../generated/P6_arc_choice.md) froze the
+model before drawing calibration and evaluation galaxies. All methods
+fit the noisy exposure in isolation. The learned method failed the
+required improvement check. Guarding produced fewer false alarms in
+this sample at the same count of located small injections. That
+descriptive result does not justify selecting a method on these data.
+The [failure breakdown](../generated/P6_arc_choice_diagnosis.md)
+points to the competition between locations. The injection often
+improved the relative score nearby, but a distant peak usually won.
+Independent noise in the negative exposure can also change the margin.
+
+The [random-position calculation](../generated/P6_arc_chance.md)
+shows why matching the same small injection across methods is weak
+evidence. The inference is conditional on alarm positions and uses the
+simulated area distribution. The stronger mass has more spatial
+agreement than this reference would typically produce. No discovery
+test was planned for that comparison.
+
+## Next development comparison
+
+On already examined controls, compare the original search with
+physically rescaled halo templates on the same grid. Change the grid
+spacing separately to isolate sampling effects. Each blind search
+must calibrate its maximum over **all** masses and positions on
+negative images. Also score known positions separately after fitting
+to diagnose whether the signal survives source reconstruction.
+Keep the nuisance correction fixed. Reusing controls for this
+diagnosis leaves the next galaxies untouched. Record a new comparison
+before drawing from the [remaining pool](../generated/P6_arc_pool_after_choice.md).
