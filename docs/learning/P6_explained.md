@@ -382,3 +382,23 @@ point adds another possible guess. We keep all the earlier points
 as a check, then measure the strongest response on each no-halo image
 to set a fair alarm level for each search. The same fitted galaxy is
 used for every guess within an image.
+
+### How to check a fit when the answer is unknown
+
+The earlier trial let each possible halo have a separately fitted
+background galaxy. D-268 checks selected fits using a different
+algorithm. A physically allowed brightness map gives an upper bound
+on the smallest possible error. A second calculation gives a lower
+bound. When these agree, changing the numerical solver is unlikely
+to change that particular fit. Both methods can still share an
+incorrect assumption about the galaxy.
+
+### What does it mean for a signal to disappear?
+
+D-269 uses the simulator to show the same lens with and without a
+small halo, before noise. It asks how much of this difference could
+be explained by small changes to the smooth lens, the source light,
+or both. We penalize uneven light changes. This measures ambiguity
+in one local model. It cannot tell us how much real dark matter is
+present. The calculation also gives the search the correct location
+as a separate diagnostic. That hint is unavailable to the detector.

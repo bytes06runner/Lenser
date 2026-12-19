@@ -1,0 +1,122 @@
+# Which parts of the halo search limit recovery?
+
+[Starting evidence](P6_arc_null.md) · [Earlier position study](P6_direction.md) · [Source-fit controls](P6_arc_origins.md)
+
+## What this experiment can separate
+
+Lenser started with an [audited classifier comparison](../claims.md).
+It established that a confident class label could be unreliable under
+a change of observing conditions. A second locked experiment tested
+repairs and [replicated the central failure](../learning/P6_explained.md).
+The current development task asks a more specific question. Can a
+search locate an individual injection without pointing to an ordinary
+feature in the galaxy? Its performance cannot be compared directly to
+a classification accuracy or a lens-finding score.
+
+[Despali et al.](https://arxiv.org/abs/2111.08718) and
+[O'Riordan et al.](https://arxiv.org/abs/2211.15679) motivate mapping
+sensitivity by position. [Minor et al.](https://arxiv.org/abs/2011.10629)
+motivate keeping track of concentration. [Kollmann et al.](https://arxiv.org/abs/2510.17956)
+study how changing the inner slope affects detectability. Our experiment
+keeps the truncated NFW family fixed. We vary the parent mass assumed
+by the search and keep its concentration and truncation ratio fixed.
+It tests a radial scale mismatch within this family. It cannot estimate
+the inner slope or remove uncertainty in the true density profile.
+
+[Ballard et al.](https://arxiv.org/abs/2309.04535) studied the sensitivity
+of inference to light regularization in a compound lens.
+[Ephremidze et al.](https://arxiv.org/abs/2502.18571) demonstrate a
+spurious candidate associated with a particular light model in a
+cluster. [Adam](https://arxiv.org/abs/2608.18224) examines information
+lost to flexible nuisance models for an unresolved population.
+Our single-injection comparison uses these as motivations only.
+The bibliographic records are in the [main references](../../paper/refs.bib),
+[profile bibliography](P6_sensitivity.bib), [source references](P6_joint.bib)
+and [regularization references](P6_arc_origins.bib).
+
+## D-267. Mass and spacing
+
+At fixed redshift and concentration, the characteristic density is
+constant. For a change in parent mass by a factor f, the angular scale
+radius and truncation radius scale as the cube root of f. The angular
+deflection parameter at the scale radius scales as f to the power
+two thirds. Every ray also samples a different radius in units of that
+scale. Recompute the deflection field, move the ray on the shared
+source map, then integrate and blur the light. The guarded score in
+[the derivation](P6_arc_null.md) is invariant to multiplication of
+the image template by a positive constant. Changing the shape is
+necessary for that score to distinguish scales.
+
+The [new search](../../src/lenser/arc_scale.py) uses the earlier nested
+polar grid, preserving the original positions in order. Within an
+exposure all candidates share the same foreground, source, optics,
+noise weights and sparse matrix factorization. The original starting
+fit supplies the map, as in D-262. We verify the continued fit digest
+separately. Solving for changes to the light and lens near that map
+allows signed increments. This is a local approximation to refitting
+the entire lens under each hypothesis.
+
+A mass-specific search is applied to every exposure, including those
+generated with the other mass. A combined search takes the largest
+score across the masses at each location. Each bank has its own
+whole-image cutoff measured on the same negative calibration images.
+Adding candidates can only increase the maximum before calibration.
+The resulting cutoff can rise as well. All images of the same source
+stay together in the evaluation bootstrap. New source IDs remain
+reserved. The trial reuses development images and the score choice
+was informed by their earlier results.
+
+## Reproduction
+
+Use the original environment and local COSMOS catalogue for image
+replay. Run `scripts/s3_arc_scale.py` with one batch index at a time.
+The plan and batch order are returned by `plan()` and `cohorts(plan())`.
+The worker refuses existing results. To reproduce the analysis from
+committed maps use `scripts/s3_arc_scale_report.py` without rendering.
+
+## D-268. Can another solver reproduce the candidate fits?
+
+Use the original [candidate-specific pilot](../generated/P6_arc_probe.md).
+Stack the weighted optical design and smoothing operator into A,
+and append zeros to the weighted data b for the penalty rows.
+Minimize half the squared norm of r = Ax − b subject to x ≥ 0.
+Our check repeatedly solves the unconstrained problem on the
+current free columns. Negative components leave the free set.
+Constrained components with negative gradients re-enter.
+Repeated states cause the check to stop.
+
+For any y with Aᵀy ≥ 0, the dual lower bound is
+−bᵀy − ‖y‖²/2. Subtracting it from the primal loss gives
+
+    gap = ‖r − y‖²/2 + xᵀAᵀy ≥ 0.
+
+To obtain y close to the residual, add a small multiple of a
+direction d with positive Aᵀd. Construct d by solving for coefficients
+whose normal matrix product is the all-ones vector and applying A.
+Recompute feasibility and the gap in the original rectangular system.
+The resulting intervals are numerical checks subject to roundoff.
+Shared forward-model errors would pass this check.
+
+## D-269. Which model changes can mimic the signal?
+
+For the true noise-weighted change s, nuisance design D and penalty P,
+use the local minimum
+
+    C(s) = min_b ‖s − Db‖² + bᵀPb = sᵀQs
+    Q = I − D(DᵀD + P)⁻¹Dᵀ.
+
+The quantity C(s) / ‖s‖² measures the cost left after allowing these
+adjustments, including the penalty. Regularization makes Q different
+from an orthogonal projector. Squaring the filtered residual alone
+would drop the penalty. Enlarging the allowed adjustment space cannot
+increase the minimum. The light and main-lens contributions can overlap
+so their separate reductions cannot simply be added.
+
+For trial t, compare sᵀQt with the geometric mean of C(s) and C(t).
+This cosine measures shape alignment in the adjusted metric. A perfect
+direction can have little remaining strength. Decompose the guarded
+numerator into true injected change, measurement noise and the
+difference between the noiseless unperturbed image and the fitted
+prediction. The denominator is the same for each contribution within
+a template. The fitted image and weights depend on the noisy injection,
+so the contributions are not independent causes.

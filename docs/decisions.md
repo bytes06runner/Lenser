@@ -3334,3 +3334,29 @@ This is exploratory. No mass determination or sealed data access.
 Use short local batches on the original numerical backend to check
 identity. The dominant solve is sparse and uses the existing CPU
 factorization. A GPU version would require separate validation.
+
+### D-268 | Independently bound full-size candidate-specific light fits
+
+Resolve the outstanding D-255 check on the original pair. Retain
+the host fit, detector and smoothness penalty. On each exposure
+solve the smooth null, original profiled winner and strongest
+profiled candidate within the scoring tolerance. Use a cold block
+active-set solve and independently feasible primal and dual vectors.
+Compare intervals against the original optimization and gap estimates.
+Recheck each loss by direct ray sampling. This verifies selected
+optimization problems. Shared optics and host assumptions remain.
+
+### D-269 | Separate position mismatch from information lost in a local refit
+
+Use only the small simulated injections in D-267 after blind scoring.
+Supply the true noiseless image change for diagnosis. Measure the
+fraction of whitened squared change remaining in a local penalized
+fit allowing changes to the main lens alone, source alone and both.
+Keep the original noisy reconstruction and weights fixed throughout.
+Compare the projected direction at the nearest original centre, the
+smaller profile there, the finer nearest centre, the exact centre,
+the injected profile and the combined guarded winner. Require the
+stored blind scores to reproduce. Split each score into injection,
+noise and residual model mismatch contributions. Use whole-galaxy
+paired resampling and label all quantities as simulation diagnostics.
+These use truth and cannot select an alarm, mass or location.
