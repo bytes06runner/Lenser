@@ -3763,3 +3763,13 @@ against the supplied brightness field, verify the optical replay and
 track incomplete interpolation coverage weighted by positive true
 light and throughput. Use signed projections alongside full-crop
 weighted mean square error. No new draws, reranking or promotion.
+
+### D-302 | Check the ranking of the smooth reconstruction objective
+
+Archive inspection suggested that the strongest no-halo alarms were
+also unusually costly light fits. Describe their descending loss
+ranks and the rank correlation between the fitted brightness objective
+and whole-search peak on all D-298 calibration controls. Repeat the
+correlation outside each strict alarm set to show how much the tail
+matters. This post hoc association uses shared pixels. Do not set a
+loss threshold, exclude a difficult image or infer detection rates.
