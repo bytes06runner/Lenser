@@ -135,3 +135,17 @@ def test_margin_keeps_observed_winners_and_both_masses():
     assert (q['near'],q['far'])==(2,1)
     assert q['margin']==-3 and q['errors']['signal_only']==0
     assert q['errors']['observed']==2
+
+
+def test_center_changes_linear_term_but_keeps_cost():
+    from scripts.s3_arc_center import project
+    rng = np.random.default_rng(25)
+    h = rng.normal(size=(9,4))
+    t = rng.normal(size=(9,8))
+    v = h@h.T+np.eye(9)
+    r,b = rng.normal(size=(2,9))
+    result = project(r,b,t,v)
+    inv = np.linalg.inv(v)
+    expected = [(r-b-.5*z)@inv@z for z in t.T]
+    np.testing.assert_allclose(result['adjusted'],expected)
+    np.testing.assert_allclose(np.array(result['raw'])-result['predicted'],expected)

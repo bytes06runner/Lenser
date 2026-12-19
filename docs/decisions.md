@@ -3501,3 +3501,14 @@ maps including the disrupted arm, omitted in the initial D-278 replay.
 Check sensitivity to excluding lens boundary fits. No new observations
 or thresholds. D-279 reports now read the archived crop and preserve
 each successful exposure's loss if its companion failed.
+
+### D-281 | Predict the response to the fitted galaxy inside each fold
+
+D-280 found that the smooth contribution favoured distant winners.
+Return to the original D-277 rectangular matched cut as the reference.
+Adapt D-259 to the prediction operator. Pass the exterior fit's own
+noiseless prediction through the same frozen context and donor transfer,
+then subtract that response before ranking each exposure separately.
+Hold the quadratic cost and covariance fixed. Require the original fit
+digests and scores to reproduce. Compare peak error and control residuals
+on every design galaxy. No access to simulation truth in the correction.
