@@ -55,3 +55,8 @@ Replay with `scripts/s3_arc_choice_report.py --verify-catalog`,
 `scripts/s3_arc_choice_diagnosis.py` and `scripts/s3_arc_chance.py`.
 The comparison failed its improvement criterion. Keep the sealed
 evaluation closed.
+
+A separate nearest-neighbour tree built from the archived grid
+reproduced the [D-266 coverage check](../generated/P6_arc_choice_diagnosis.md).
+Every injected position has a candidate inside the scoring tolerance.
+The proximity check leaves physical template mismatch unresolved.
