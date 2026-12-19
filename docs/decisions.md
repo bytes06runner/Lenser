@@ -3400,3 +3400,17 @@ After D-271 report the paired changes in false alarms and located
 small injections for every rule. Count shared hits, removed and added
 negative alarms. Use the D-264 location-blind geometric reference at
 each rule's reported positions. No new decision or selection.
+
+### D-273 | Does a second image help predict the first?
+
+Use the first spent D-269 scene in archive order. Replay both exposure
+hashes and the D-269 diagnostic. Supply the true smooth lens for geometry,
+never the halo position or flux. Use the padded simulation optics and
+select opposite orientations by shared source weights. Remove pixels
+with less than half their weight supported by the retained opposite
+side. Exclude all optical overlap with either side from common context.
+Report the change in predictive loss from adding the other side, with
+both directions and the same detector variance within each comparison.
+Propagate the source covariance and the perturbation in the donor.
+Repeat the injection with smooth truth for shot variances as a sensitivity
+check. These are development diagnostics. No blind ranking or promotion.
