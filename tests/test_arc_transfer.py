@@ -83,3 +83,18 @@ def test_two_views_rank_the_same_mass_and_location():
         np.testing.assert_array_equal(scores,pooled(values[::-1])[name])
     with pytest.raises(ValueError):
         pooled(values[:1])
+
+
+def test_physical_rays_unchanged_except_for_grid_offset():
+    from scripts.s3_arc_origin_shift import shift,OFFSETS
+    from lenser.arc_isolate import fitted_rays
+    from test_s3_positive import fixture
+    _,m,x = fixture()
+    ref = x.copy()
+    rays = fitted_rays(m.f,x)
+    for offset in OFFSETS:
+        p = shift(x,offset,m.step)
+        np.testing.assert_array_equal(p[2:],ref[2:])
+        for before,after,d in zip(rays,fitted_rays(m.f,p),offset,strict=True):
+            np.testing.assert_allclose(before-after,d*m.step,atol=1.e-14)
+    np.testing.assert_array_equal(x,ref)

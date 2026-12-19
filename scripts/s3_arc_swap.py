@@ -29,6 +29,11 @@ def columns(model,image,bank):
     obs,w,x,initial,continued = model.fit_null(image,fit['source_fit']['params'])
     if min(fit['start_status']+fit['source_fit']['status'])<=0 or initial['status'] or continued['status'] or x[12]!=0:
         raise ValueError('failed smooth fit')
+    return fixed_columns(model,bank,obs,w,x,image.max(),initial['vector_sha256'])
+
+
+def fixed_columns(model,bank,obs,w,x,peak,digest):
+    """Score a fixed lens and source-grid origin against one full exposure."""
     f = L.O.padded
     uv = R.arc_isolate.fitted_rays(f,x)
     null,light,z = L.refit(model,uv,w,obs,return_light=True)
@@ -48,7 +53,7 @@ def columns(model,image,bank):
     h = project(q)
     v = project(r)
     np.testing.assert_allclose(scores,.5*(v@v-np.sum((v[:,None]-h)**2,axis=0)),atol=1.e-7)
-    return dict(scores=scores.tolist(),light=light,rank=rank,digest=initial['vector_sha256']),h,w/image.max(),null*image.max()
+    return dict(scores=scores.tolist(),light=light,rank=rank,digest=digest),h,w/peak,null*peak
 
 
 def split(h,w,base,truth,image,null):

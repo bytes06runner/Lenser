@@ -3661,3 +3661,13 @@ Do not supply a matched control to the ranking. Report its score at
 the winning injected candidate afterwards. The exposures do not
 provide fresh galaxies. D-288 report tie order now matches the stored
 repeat winners. Confirm the printed results remain identical.
+
+### D-295 | Test source discretization by moving the brightness grid
+
+The first D-293 control keeps its peak under changed noise. With the
+original D-292 scene pairings, fix the fitted smooth deflections and
+translate only the source coordinate origin by half a grid step along
+either axis or both. Refit brightness and recompute every template and
+lens derivative. Compare the original with equal candidate averaging
+over all phases. Check the unshifted D-292 maps in full. A change could
+also reflect the moving boundary. Do not select a phase by outcome.
