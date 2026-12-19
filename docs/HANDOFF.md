@@ -1,7 +1,22 @@
 # HANDOFF
-Updated: 2026-12-19 12:46 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 13:27 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-267 replayed the earlier location trial with physical halo scales and
+  a finer grid. Both scores matched on the original grid. No increase
+  in small located alarms for the primary combined search.
+- D-268 and D-270 verified selected full-size constrained fits on the
+  original private worker. The Mac pixel mismatch stopped the local
+  attempt. The independent fit retained the wrong winner over the best
+  nearby template on that pair. No pending job.
+- D-269 measured local penalized signal retention on known injections.
+  Allowing light and lens changes together leaves little signal. The
+  blind winners align poorly. These are simulation-only diagnostics.
+- D-271 and D-272 integrated location odds over the scoring disk. Fewer
+  observed false alarms, uncertain benefit, same primary small hit.
+  See docs/research/P6_arc_scale.md and docs/audits/P6_arc_scale_review.md.
+  No new galaxies, sealed evaluation, training or paper claims.
+
 - D-259 through D-261 corrected the smooth response and learned
   background peaks. Lower average error did not ensure good locations.
 - D-262 froze an explicit no-halo option. The improvement check failed.
@@ -126,19 +141,22 @@ Updated: 2026-12-19 12:46 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Test physical template scale on spent controls, then grid spacing
-  separately. Calibrate each blind maximum over positions and masses.
-  Retain the outstanding independent full-size profiled loss check.
-- Before drawing new sources lock the comparison. Exclude earlier
-  history, smoke IDs, D-242 and D-262 including calibration. The
-  original previous() alone misses the recent cohorts. Check hashes.
-- Keep v3 sealed and complete independent phase review before P7.
-  Roman requires verified coordinates and download approval.
+- Compare withheld-arc prediction against the earlier conjugate and
+  aperture tests on spent scenes. Test how much signal is predictable
+  from a disjoint arc after propagating source uncertainty. Prevent
+  optical overlap and do not give the detector the injection location.
+- Require a paired recovery improvement at controlled negative alarms
+  before drawing new galaxies. Use the D-265 history including D-242,
+  D-262 and smoke exclusions, then check content hashes.
+- Keep v3 sealed. Complete independent phase review before P7.
+  Roman still requires verified coordinates and download approval.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
 
 ## Kaggle jobs
+- `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
+  in results/p6/s3_arc_dual_v1.json, cache in data/cache/s3_runs_20261219/dual-v1.
 - `lenser-p6-s3-arc-probe` v1 completed at `d244b92`. All checkpoints matched.
 - `lenser-p6-s3-positive` v1 complete. `lenser-p6-s3-strength` v1 stopped
   on an inconsistent starting fit. The corrected v2 completed at `da61650`.
@@ -185,6 +203,11 @@ Updated: 2026-12-19 12:46 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_arc_scale_report.py
+.venv/bin/python scripts/s3_arc_dual.py --report
+.venv/bin/python scripts/s3_arc_retention.py --report
+.venv/bin/python scripts/s3_arc_disk.py
+.venv/bin/python scripts/s3_arc_disk.py --audit
 .venv/bin/python scripts/s3_arc_choice_report.py --verify-catalog
 .venv/bin/python scripts/s3_arc_choice_diagnosis.py
 .venv/bin/python scripts/s3_arc_chance.py

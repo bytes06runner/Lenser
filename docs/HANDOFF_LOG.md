@@ -381,3 +381,19 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   D-266 confirms geometric reach on the trial. No new paper claims.
 - See docs/research/P6_arc_null.md and docs/audits/P6_arc_null_review.md.
   Short local runs only. No new Kaggle job. Keep v3 sealed.
+
+## 2026-12-19 13:27 IST | Account new session | Phase P6 | a8e3015
+- D-267 replayed the earlier location trial with physical halo scales and
+  a finer grid. Both scores matched on the original grid. No increase
+  in small located alarms for the primary combined search.
+- D-268 and D-270 verified selected full-size constrained fits on the
+  original private worker. The Mac pixel mismatch stopped the local
+  attempt. The independent fit retained the wrong winner over the best
+  nearby template on that pair. No pending job.
+- D-269 measured local penalized signal retention on known injections.
+  Allowing light and lens changes together leaves little signal. The
+  blind winners align poorly. These are simulation-only diagnostics.
+- D-271 and D-272 integrated location odds over the scoring disk. Fewer
+  observed false alarms, uncertain benefit, same primary small hit.
+  See docs/research/P6_arc_scale.md and docs/audits/P6_arc_scale_review.md.
+  No new galaxies, sealed evaluation, training or paper claims.
