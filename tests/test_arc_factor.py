@@ -13,3 +13,34 @@ def test_reselection_interaction_even_for_additive_maps():
     assert [a['index'] for a in r['arms'].values()]==[0,1,2,2]
     with pytest.raises(ValueError):
         compare(terms,grid,grid[0],.1,(1,0))
+
+
+def test_padded_operator_checks_geometry_and_pixel_integral():
+    from lenser.arc_isolate import fitted_rays,operator
+    from lenser.source_grid import hats
+    from test_s3_positive import fixture
+    _,model,x = fixture()
+    f = model.f
+    uv = fitted_rays(f,x)
+    np.testing.assert_allclose(uv,model.rays(x,np.zeros_like(model.fields[0]))[:2],atol=1.e-12)
+    flux = hats(*uv,model.n,model.step)@x[13:]
+    got = operator(f,f.n-4,model.n,model.step,*uv)@x[13:]
+    np.testing.assert_allclose(got.reshape(f.n-4,f.n-4),f.project(flux).reshape(f.n,f.n)[2:-2,2:-2])
+
+
+def test_isolation_same_reference_whitening_and_direct_prediction():
+    from lenser.arc_isolate import residuals,summarize
+    from scipy import sparse
+    rng = np.random.default_rng(65)
+    h = rng.random((15,5))
+    cols = rng.normal(size=(15,5))
+    var = rng.uniform(.5,2.,15)
+    idx = np.arange(15)
+    masks = (idx<7, (idx>=7)&(idx<11),idx>=11)
+    a = list(residuals(sparse.csr_matrix(h),sparse.eye(5),var,masks,cols))
+    for (r,c),target in zip(a,masks[1:],strict=True):
+        gram = h@h.T+np.diag(var)
+        pred = gram[target][:,~target]@np.linalg.solve(gram[~target][:,~target],cols[~target])
+        np.testing.assert_allclose(r,cols[target]-pred)
+        d = summarize((r,c),c,np.zeros(len(r)))
+        assert d['energy']==pytest.approx(r[:,1]@np.linalg.solve(c,r[:,1]))

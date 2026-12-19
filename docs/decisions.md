@@ -3531,3 +3531,17 @@ scores against the direct conditional predictor. Cross the same
 component toggles within that expansion. At the original fixed pair
 of winners compare the smooth contribution between fit conditions.
 No fresh galaxies or additional noise draws.
+
+### D-284 | Isolate geometry, pixel integration and source flexibility
+
+Replay the D-277 matched cuts and reproduce the D-280 baseline, noise,
+injection contrasts and energy. Freeze the exterior peak, noise model,
+masks, original whitening and nearby-minus-distant template direction.
+Show lens feedback separately from fixed geometry. Cross inferred and
+supplied deflections with original integration, simulation sampling and
+padded simulation sampling. Retain the fitted translation. Check that
+the original source rendered with simulator geometry and padded optics
+reproduces the actual mean. Compare the earlier relaxed gradient prior
+at both endpoints. Report smooth mismatch and conditional energy. Only
+the optical calculation and signed source solution change within each
+fixed-geometry comparison. No search using supplied geometry.
