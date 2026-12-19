@@ -3136,3 +3136,11 @@ false alarms, located alarms and quiet hits. Resample calibration and
 evaluation galaxies separately, paired across methods. No truth,
 companion, labels or per-galaxy tuning at inference. This is a
 development diagnostic on previously inspected maps, with no promotion.
+
+D-257 review clarification. Report the repeated winners outside the
+radius separately from all repeats. A repeated peak can still happen
+to be near the injected location. D-258 reports realized calibration
+counts because rejecting nonpositive raw winners can lower coverage
+of the negative tail. Do not interpret a quieter search as improved
+detection. For a sensitivity check keep the same winning index and
+apply that veto before recalculating the cutoff on both methods.

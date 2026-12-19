@@ -33,7 +33,8 @@ def compare(scores,near,draws):
         matrix = near[:,j].T
         return int(matrix.trace()),float(matrix[off].mean())
     return dict(raw=summary(raw),negative=summary(base),paired=summary(paired),
-                repeat=int((raw==base).sum()),different=float(different),
+                repeat=int((raw==base).sum()),wrong=int(((raw==base)&~near[i,raw]).sum()),
+                different=float(different),
                 add=int((hits>0).sum()),remove=int((hits<0).sum()),
                 ci=np.quantile(hits[draws].mean(1),[.025,.975]))
 
@@ -51,17 +52,17 @@ def report():
           'and [separate pilot](P6_arc_probe.md). All results are exploratory.\n')
     print(f"The {n} evaluation galaxies each have an injected image and a negative with separate noise. "
           f"Count winners within {cfg['localization']} arcsec without applying any alarm threshold. "
-          "Repeat counts identical winning grid indices on both images. Paired subtracts negative scores "
+          "Repeat counts identical winning grid indices on both images, then only repeats outside the radius. Paired subtracts negative scores "
           "at each location before picking the winner. Parentheses show proximity to all other galaxies’ "
           "injection coordinates. Mismatched subtracts each other galaxy’s negative map and averages "
           "proximity to the original injection. These comparisons are dependent. "
           f"Changes compare paired to injected only, with 95% ranges from {len(draws)} galaxy resamples.\n")
-    print('| Supplied information | Repeat | Negative | Injected | Paired | Mismatched | Added / lost | Change [95%] |')
+    print('| Supplied information | Repeat all / wrong | Negative | Injected | Paired | Mismatched | Added / lost | Change [95%] |')
     print('|---|---:|---:|---:|---:|---:|---:|---:|')
     for key,title in [('known','Light and lens'),('given','Lens'),('estimated','Neither')]:
         r = compare(arrays[key][1],near,draws)
         cells = ' | '.join(f"{r[z][0]} ({r[z][1]:.1%})" for z in ('negative','raw','paired'))
-        print(f"| {title} | {r['repeat']} | {cells} | {r['different']:.1%} | {r['add']} / {r['remove']} | "
+        print(f"| {title} | {r['repeat']} / {r['wrong']} | {cells} | {r['different']:.1%} | {r['add']} / {r['remove']} | "
               f"{(r['add']-r['remove'])/n:+.1%} [{r['ci'][0]:+.1%}, {r['ci'][1]:+.1%}] |")
     print('\n## Separate pilot with a different objective\n')
     _,_,maps,dist = P.validate(read_results(P.PATH))
