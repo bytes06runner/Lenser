@@ -3477,3 +3477,16 @@ throughout. Reproduce every cut score before examining peak positions
 when each term is removed. Show a sensitivity excluding bound fits.
 Use no new decisions, models or exposures. Strengthen the D-277 reader
 to check historical donor inputs and log numerical fold failures.
+
+### D-279 | Cover the annulus and check sensitivity to poor windows
+
+After D-278, keep the same three spent pairs and cut calculation.
+Replace the axis-aligned rectangles with opposing sectors. Use four
+axes at even intervals starting at the horizontal, assign each pixel
+centre in the original search annulus exactly once and keep the same
+optical exclusion. The primary comparison is Gaussian matched peak
+distance against D-277. Secondary comparison replaces each window's
+Gaussian score by its multivariate Student log-density change using
+the earlier conjugate degrees of freedom. Apply it to both layouts.
+Report the same controls and failures. No calibration, resampling,
+replacing galaxies or changes to the physical templates.

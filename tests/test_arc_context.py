@@ -107,3 +107,21 @@ def test_failed_fit_preserves_fold(monkeypatch):
     monkeypatch.setattr(C,'infer',singular)
     out = A.blind(None,None,[None,None],None)
     assert len(out)==2 and all(z['fit']['failed'] for z in out)
+
+
+def test_sectors_and_multivariate_scale():
+    from lenser import arc_ring as ring
+    from scipy.stats import multivariate_t
+    _,m,_ = fixture()
+    windows = ring.sectors(m,[.32,.59],4)
+    seen = np.zeros(m.f.n**2)
+    for fold in windows:
+        footprints = [set(m.blur[t].indices) for t in fold]
+        assert sum(map(len,footprints))==len(set.union(*footprints))
+        seen += fold[1]|fold[2]
+    assert seen.max()==1
+    rng = np.random.default_rng(70)
+    r,t = rng.normal(size=8),rng.normal(size=(8,14))
+    s = r@t-.5*(t*t).sum(0)
+    expected = [multivariate_t.logpdf(r-a,shape=np.eye(len(r)),df=4)-multivariate_t.logpdf(r,shape=np.eye(len(r)),df=4) for a in t.T]
+    np.testing.assert_allclose(ring.scale_score(s,np.mean(r*r),len(r),4),expected)
