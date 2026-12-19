@@ -3076,3 +3076,16 @@ with paired differences, resampling both splits. Also compare change
 in nearby versus outside margins under injection and its negative
 companion. Require independent solver and candidate-order checks before
 relying on accelerated results. Remain on spent development data.
+
+### D-255 | Exercise the source comparison on one spent development pair
+
+Reproduced the paired reconstruction table at the previous handoff
+before changes. Select the first D-242 random placement and its negative
+by archive order, irrespective of their score. Rebuild both on the D-252
+private CPU environment. Verify image and lens fit digests against
+the worker archive. Give the search one noisy image at a time. Keep the
+angular mapping, weights, optical integration, wide grid and template
+bank fixed across the two D-254 objectives. Recheck the frozen losses
+by direct rendering and repeat the endpoint candidates in reverse order.
+Abort rather than dropping incomplete candidates. This run tests numerical
+feasibility and runtime only. No thresholds, detection rate or promotion.
