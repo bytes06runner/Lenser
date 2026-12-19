@@ -3144,3 +3144,11 @@ counts because rejecting nonpositive raw winners can lower coverage
 of the negative tail. Do not interpret a quieter search as improved
 detection. For a sensitivity check keep the same winning index and
 apply that veto before recalculating the cutoff on both methods.
+
+D-258 numerical audit. Exact floating comparisons assign nominally
+equal radial separations to different sides of the annulus. Preserve
+the original computation. Add a sensitivity check treating separations
+within a roundoff band of either edge as equal to that edge. Use a
+band of sixty-four machine epsilons times the largest absolute grid
+coordinate or diameter. Exclude the inner edge, include the outer edge
+and leave the evaluation labels unchanged. Report both results.

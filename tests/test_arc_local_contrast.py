@@ -31,3 +31,11 @@ def test_veto_does_not_substitute_second_choice():
     rank = np.array([[8.,9.],[3.,2.]])
     original = np.array([[4.,-1.],[3.,-2.]])
     np.testing.assert_array_equal(veto_calibration(rank,original),[[0.,0.],[3.,2.]])
+
+
+def test_neighbourhood_edges_are_stable_to_roundoff():
+    grid = np.column_stack([np.arange(5,dtype=float),np.zeros(5)])
+    x = np.array([0.,1.,7.,3.,2.])
+    perturbed = np.nextafter(grid,np.inf)
+    perturbed[::2] = np.nextafter(grid[::2],-np.inf)
+    np.testing.assert_array_equal(contrast(x,grid,1.),contrast(x,perturbed,1.,snap=True))

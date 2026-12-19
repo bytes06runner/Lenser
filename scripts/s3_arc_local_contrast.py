@@ -10,12 +10,16 @@ from scripts.s3_arc_partial_report import replay
 from scripts.s3_arc_calibration import interval
 
 
-def contrast(scores,grid,radius):
+def contrast(scores,grid,radius,*,snap=False):
     """Only single-exposure score differences on the original angular grid."""
     if radius<=0 or not np.isfinite(radius) or grid.shape!=(scores.shape[-1],2) or not (
             np.isfinite(scores).all() and np.isfinite(grid).all()):
         raise ValueError('invalid score map')
     distances = np.linalg.norm(grid[:,None]-grid[None,:],axis=-1)
+    if snap:
+        band = 64*np.finfo(distances.dtype).eps*max(abs(grid).max(),2*radius)
+        for edge in (radius,2*radius):
+            distances[np.abs(distances-edge)<=band] = edge
     around = (distances>radius)&(distances<=2*radius)
     if not around.any(axis=1).all():
         raise ValueError('empty neighbourhood')
@@ -83,6 +87,15 @@ def report():
     for label,z,flags,other in alternative:
         print(f"- {label} cutoff {z:.4f}, calibration flags {flags}, false alarms {other['false'][0].sum()}, "
               f"hits {other['hits'][0].sum()}, quiet hits {other['quiet'][0].sum()}.")
+    rounded = contrast(cal[:,0],grid,r,snap=True)
+    z,other = evaluate(rounded,contrast(scores,grid,r,snap=True),scores,near,k,neg,ev)
+    flags = (rounded.max(-1)>z[0])&(cal[np.arange(c),0,peak(rounded)]>0)
+    print('\n### Sensitivity to floating point at the annulus boundaries\n')
+    print('The main table takes the computed distances literally. Treating distances within '
+          'roundoff of the inner and outer edges as exactly on those edges, with the original '
+          f"veto order, gives local cutoff {z[0]:.4f}, calibration flags {flags.sum()}, "
+          f"nearby {other['nearby'][0].sum()}, false alarms {other['false'][0].sum()}, "
+          f"hits {other['hits'][0].sum()}, quiet hits {other['quiet'][0].sum()}.")
     print('\nThe same source and estimated main lens were used for both score maps. '
           'The companion is used only to report quiet hits. The previously examined maps '
           'do not support confirmatory claims. A collapsed interval cannot establish equivalence.')
