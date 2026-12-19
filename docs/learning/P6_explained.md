@@ -442,3 +442,25 @@ the known halo signature. Some predictions were still too confident.
 D-276 checks that the archived code and inputs agree. We still need
 to infer the lens shape without peeking at the covered region, then
 find an unknown halo while controlling false alarms.
+
+## Did a better galaxy picture reveal the little halo?
+
+Imagine trying to find a small dent in a curved mirror. You have
+several reflections of a patterned shirt. This time nobody tells
+you the shape of the mirror. You estimate it from the area outside
+the reflections you want to compare. That prevents copying details
+from the answer into the prediction.
+
+In [D-277 through D-281](../research/P6_arc_context.md), borrowing the
+other reflection often helped predict the shirt. The strongest guesses
+still missed the dent. We could check why because the simulator records
+the shirt, the smooth mirror and the added disturbance separately.
+When we kept only the disturbance in the calculation, the guesses fell
+near the right place. Errors left by the reconstruction pushed them
+toward another spot. Real observations do not supply this breakdown.
+
+We also tried covering the whole ring, giving unreliable regions less
+influence and predicting which errors the fit might make. The final
+correction reduced the average control error while leaving the distance
+to the true halo unchanged. The next question is whether a better model
+of the mirror, the shirt or the camera would remove those false peaks.

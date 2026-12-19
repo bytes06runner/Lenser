@@ -407,3 +407,15 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - D-276 verified historical producer code and report reproduction.
   See docs/research/P6_arc_donor.md and docs/audits/P6_arc_donor_review.md.
   Local only. No active job, new galaxy, holdout access or publication.
+
+## 2026-12-19 17:24 IST | Account new session | Phase P6 | 430346f
+
+- D-277 through D-281 estimated the lens outside opposite windows,
+  propagated lens and source uncertainty and scanned the earlier fine
+  physical grid. The matched search missed on the fixed pairs.
+  Full annulus coverage and window scale changes did not fix location.
+- The smooth baseline term favoured distant peaks in both layouts.
+  Subtracting a fitted proxy lowered mean control errors and left
+  injected location errors unchanged. No promotion or alarm calibration.
+  See docs/research/P6_arc_context.md and docs/audits/P6_arc_context_review.md.
+  Local only. No pending run. Pilot remains private. Keep v3 sealed.

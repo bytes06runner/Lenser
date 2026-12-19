@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-19 17:06 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 17:24 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-277 through D-281 estimated the lens outside opposite windows,
+  propagated lens and source uncertainty and scanned the earlier fine
+  physical grid. The matched search missed on the fixed pairs.
+  Full annulus coverage and window scale changes did not fix location.
+- The smooth baseline term favoured distant peaks in both layouts.
+  Subtracting a fitted proxy lowered mean control errors and left
+  injected location errors unchanged. No promotion or alarm calibration.
+  See docs/research/P6_arc_context.md and docs/audits/P6_arc_context_review.md.
+  Local only. No pending run. Pilot remains private. Keep v3 sealed.
+
 - D-273 through D-275 tested disjoint counterimages on spent D-269
   pairs. Prediction improved in both directions with supplied geometry.
   More source flexibility reduced known conditional energy. Control
@@ -149,9 +159,10 @@ Updated: 2026-12-19 17:06 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Test context-only inferred lens geometry and propagate its uncertainty
-  on the same spent scenes. Keep target-independent folds and optical
-  separation. Compare brightness-matched disruption and a blind scan.
+- Separate errors in smooth geometry, source reconstruction and optical
+  integration on the same D-277 windows. Use matched noise weights and
+  the D-280 fixed winners. Track true conditional energy alongside bias.
+  Use supplied geometry only for diagnosis.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.
