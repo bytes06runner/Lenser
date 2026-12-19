@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import argparse
+import hashlib
 import numpy as np
 from scipy.optimize import lsq_linear
 from lenstronomy.LightModel.light_model import LightModel
@@ -48,12 +49,17 @@ def run(row,ref,bank,cfg):
     model = S.model
     seed = np.random.SeedSequence(cfg['seed'],spawn_key=tuple(row['id']))
     parts = S.sim.draw('no_sub',seed)
-    base = D.R.exposures(row)[0]
+    if parts.params['source_galaxy']!=row['galaxy']:
+        raise ValueError('wrong source')
     def crop(a):
         return A.crop(a,model.f.n)
     f = L.O.padded
     names = ['SIE','SHEAR','MULTIPOLE_ELL','MULTIPOLE_ELL']
     pars = parts.lens_kw[:2]+S.A.simulator.angular(parts,'MULTIPOLE_ELL')
+    base = S.sim.render(names,pars,parts.src_list,parts.src_kw,parts.exp_time)
+    control = S.observe(base,S.model.f.sky,seed,cfg['noise_stream'])
+    if hashlib.sha256(control.tobytes()).hexdigest()!=row['images'][0]:
+        raise ValueError('changed control')
     dx,dy = S.sim._lens_model(names,None).alpha(f.x,f.y,pars)
     u,v = f.x-dx,f.y-dy
     intensity = LightModel(parts.src_list).surface_brightness(u,v,parts.src_kw)
@@ -67,7 +73,8 @@ def run(row,ref,bank,cfg):
         image = crop(S.observe(base,model.f.sky,seed,cfg['noise_stream']+i))
         fit = model.joint.measure(image)
         obs,w,x,initial,continued = model.fit_null(image,fit['source_fit']['params'])
-        if (initial['vector_sha256']!=z['digest'] or initial['status'] or continued['status'] or x[12]!=0):
+        if (min(fit['start_status']+fit['source_fit']['status'])<=0 or
+                initial['vector_sha256']!=z['digest'] or initial['status'] or continued['status'] or x[12]!=0):
             raise ValueError('different lens fit')
         j = int(np.argmax(z['scores']))
         peak = image.max()
@@ -119,18 +126,20 @@ def report(config,rows):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--write',action='store_true')
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument('--write',action='store_true')
+    group.add_argument('--verify',action='store_true')
     args = ap.parse_args()
     config,rows = inputs()
-    if not args.write:
+    if not (args.write or args.verify):
         return report(config,rows)
     cfg = config['meta']['base']['config']
     stamp = provenance.code_fingerprint(ROOT)
     p = provenance.collect(seed=cfg['seed'],config=dict(config,fingerprint=stamp),
         entry_point=__file__,dataset_version='D-293 control-only geometry',
         repo_root=ROOT,packages=provenance.DEFAULT_PACKAGES+('numba','scipy','astropy'))
-    if p['git_dirty'] or PATH.exists():
-        raise ValueError('requires clean code and new output')
+    if p['git_dirty'] or PATH.exists()!=args.verify:
+        raise ValueError('check clean code and output mode')
     meta,parents,refs = W.read()
     if meta!=config['meta'] or [z['images'] for z in parents]!=[z['images'] for z in rows]:
         raise ValueError('wrong parent')
@@ -139,7 +148,14 @@ def main():
     results = [run(row,z,bank,cfg) for row,z in zip(rows,refs,strict=True)]
     if stamp!=provenance.code_fingerprint(ROOT) or config!=inputs()[0]:
         raise ValueError('changed inputs')
-    write_results(PATH,results=dict(rows=results),provenance=p)
+    if args.verify:
+        old = read_results(PATH)
+        if D.archive(old,__file__,cfg['seed'])!=config:
+            raise ValueError('wrong original protocol')
+        D.check(results,old['results']['rows'])
+        print('Control-only replay agreed with all archived geometry records.')
+    else:
+        write_results(PATH,results=dict(rows=results),provenance=p)
 
 
 if __name__=='__main__':
