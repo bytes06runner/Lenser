@@ -3512,3 +3512,12 @@ then subtract that response before ranking each exposure separately.
 Hold the quadratic cost and covariance fixed. Require the original fit
 digests and scores to reproduce. Compare peak error and control residuals
 on every design galaxy. No access to simulation truth in the correction.
+
+### D-282 | Cross noise and smooth reconstruction residuals
+
+Use the archived D-278 terms and D-277 primary matched cut only.
+Retain the same physical bank, injected change, cost, training fit
+and covariance. Include a signal-only reference. Report both fixed
+D-280 winner margins and reranked margins under the full factorial
+contrast. The latter can interact through selection alone. The noisy
+expansion point is shared. These results describe spent simulations.
