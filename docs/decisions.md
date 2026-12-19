@@ -3640,3 +3640,14 @@ entire linear span including directions at bounds as a conservative
 diagnostic. Check the source response vectors separately against direct
 subtraction and constrained refits at each selected winner, and after
 ranking at the known injection. No oracle information in the search.
+
+### D-293 | Cross existing noise streams at fixed true scene
+
+The D-292 nearby location has a larger control maximum elsewhere.
+Replay each mean under both existing noise streams, changing shot
+amplitude with the simulation mean. Repeat every lens and light fit.
+Keep D-292 unchanged. Check the lens projection by direct least squares
+and the earlier original maps. Decompose every candidate into smooth
+residual, signal, realized noise and signed template cost after ranking.
+Control distances refer to the paired injection site only. No new
+galaxies or threshold selection.

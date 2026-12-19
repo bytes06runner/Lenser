@@ -62,3 +62,14 @@ def test_suppression_is_direct_nuisance_refit_for_rank_deficient_design():
     scores,rank = suppress(r,t,j)
     assert rank==5
     np.testing.assert_allclose(scores,[cost(r)-cost(r-d) for d in t.T])
+
+
+def test_swapped_terms_close_on_arbitrary_fixed_projection():
+    from scripts.s3_arc_swap import split
+    rng = np.random.default_rng(21)
+    h = rng.normal(size=(19,12))
+    w = rng.uniform(.3,1.,19)
+    b,m,y,p = rng.normal(size=(4,19))
+    expected = (w*(y-p))@h-.5*(h*h).sum(0)
+    np.testing.assert_allclose(split(h,w,b,m,y,p).sum(0),expected)
+    np.testing.assert_array_equal(split(h,w,b,b,y,p)[1],0.)
