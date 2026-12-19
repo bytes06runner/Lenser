@@ -418,3 +418,8 @@ only the reported position, then tests a new alarm level learned on
 images without halos. The model does not know where inside a grid
 cell the halo lies. We assume equal probability per unit area within
 that cell and check the calculation at different numerical resolutions.
+
+D-272 checks whether quieter guesses come from removing the same
+false alarms or exchanging old mistakes for new ones. It also asks
+whether random positions could fall near the selected guesses by
+chance. The same galaxies appear in every comparison.

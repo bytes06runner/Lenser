@@ -3393,3 +3393,10 @@ criterion and show all false alarms and quiet hits. Require convergence
 under angular quadrature refinement and unchanged trial decisions.
 No new training, truth in scoring, posterior calibration claim or
 unexamined sources. The cell assumption can fail for the actual light.
+
+### D-272 | Check the small counts in the decision experiment
+
+After D-271 report the paired changes in false alarms and located
+small injections for every rule. Count shared hits, removed and added
+negative alarms. Use the D-264 location-blind geometric reference at
+each rule's reported positions. No new decision or selection.
