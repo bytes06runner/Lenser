@@ -3833,3 +3833,39 @@ keep each restart independent of its companion. Report location,
 gap and exact site repeats within and across streams. The same
 galaxy contributes repeatedly. These comparisons are diagnostics,
 with no recalibration, new threshold or increase in sample size.
+
+### D-307 | Test opposite-orientation partners on fixed candidate patches
+
+Use the union of D-306 original and restart winners across both
+exposures and both streams within each design galaxy. The site list
+was already selected on these data. Keep both masses. Use the D-240
+aperture width and an opposing D-279 angular sector centered across
+the origin from the site. Withhold both regions plus the actual blur
+guard from the foreground fit. Use the D-277 cut conditional update.
+Use only the fitted ray overlap with orientation reversed to rank
+partners. Compare with equal-count lower-overlap pixels assigned
+without replacement by standardized log brightness and radius from
+the exterior fit. Also report context alone and the whole partner.
+
+Freeze configs/p6_s3_arc_partner_v1.yaml. Require the minimum grid
+weight on both sides. Keep up to the configured fraction of eligible
+donors scoring above the lower half by the configured margin. Stable
+index ordering resolves ties. No eligible pair means retain the
+context prediction for both and flag unavailable. Primary comparison
+is change in control predictive loss per pixel for high versus low
+overlap. Keep both candidate responses, alignment and energy separate
+from predictive loss. No rate estimates. Retain failed fits and block
+complete comparison on failure.
+
+### D-308 | Reuse the same matching rule for a site-blind annular scan
+
+Use every D-279 opposing sector pair in both directions on every
+D-306 image and noise stream. No supplied location or companion
+enters the per-image search. Reproduce the original D-279 context
+and full-partner scores on the original exposures. Average score
+maps over dependent directions, then maximize over mass and location.
+Compare high overlap against the lower-overlap control and the whole
+partner. Report each control maximum, location errors, nearby gaps,
+repeated sites and consistency across streams. Keep the earlier
+localization tolerance. A forced winner cannot establish detection.
+No recalibration, tuning, fresh galaxies or holdout access.

@@ -1,0 +1,6 @@
+# Exploratory replay. Donors need a measurable advantage over the lower half.
+min_overlap_difference: 0.01
+max_sector_fraction: 0.25
+min_grid_support: 0.5
+target_widths: configs/p6_s3_patch_v2.yaml
+method: cut

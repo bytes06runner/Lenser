@@ -1,0 +1,76 @@
+import numpy as np
+import pytest
+from scipy import sparse
+from lenser import arc_partner as P
+from test_s3_positive import fixture
+
+SPEC = dict(max_sector_fraction=.25, min_overlap_difference=.01, min_grid_support=.5)
+
+
+def test_reversing_both_orientations_and_support():
+    p = sparse.csr_matrix([[3.,0.], [0.,1.], [3.,0.], [0.,0.]])
+    m = sparse.csr_matrix([[0.,1.], [3.,0.], [0.,1.], [0.,0.]])
+    a = np.arange(4)==0
+    overlap, support, ts = P.overlaps(p,m,a,~a,4.)
+    np.testing.assert_allclose(overlap,[1.,0.,0.])
+    np.testing.assert_allclose(support,[1.,1.,0.])
+    assert ts == 1.
+
+
+def test_no_donor_fallback_and_matching_balance():
+    light = np.arange(8.)
+    weights = np.ones(8)
+    v = np.array([1.,2.,3.,4.,5.,6.,2.,1.])
+    high, low = P.match(light/8.,weights,1.,v,weights,SPEC)
+    np.testing.assert_array_equal(high, [7,6])
+    np.testing.assert_array_equal(low, [0,1])
+    for z, support in [(weights,1.),(light/8.,0.)]:
+        assert not P.match(z,weights,support,v,weights,SPEC)[0].size
+
+
+def test_conditioning_covariance_score_and_absorbed_donor_signal():
+    rng = np.random.default_rng(307)
+    x,y = rng.normal(size=(2,10))
+    d = rng.normal(size=(10,4))
+    d[:,0] = 0.
+    s,l = rng.normal(size=(2,10,3))
+    v = np.eye(10)+s@s.T
+    cov = v+l@l.T
+    a = np.arange(10)%3==0
+    b = np.arange(10)%3==1
+    z = P.score(x,cov,v,d,y,a,b)
+    op = np.eye(10)[a]-v[np.ix_(a,b)]@np.linalg.inv(v[np.ix_(b,b)])@np.eye(10)[b]
+    change = op@d
+    r = op@(y-x)
+    c = op@cov@op.T
+    direct = np.linalg.solve(c,change)
+    np.testing.assert_allclose(z['scores'],((r[:,None]-.5*change)*direct).sum(0))
+    np.testing.assert_allclose(z['energy'],(change*direct).sum(0))
+    assert z['loss'] == pytest.approx((r@np.linalg.solve(c,r)+np.linalg.slogdet(c)[1])/(2*a.sum()))
+    y[~(a|b)] = np.nan
+    assert P.score(x,cov,v,d,y,a,b) == z
+
+
+def test_held_counts_excluded_and_selection_frozen(monkeypatch):
+    rng, model, x = fixture()
+    x[12] = 0.
+    e,a,b = next(P.C.folds(model,[.24,.56]))
+    image = rng.uniform(1.,20.,(model.f.n,model.f.n))
+    seen = []
+    def fit(model,external,k,normalize_mask):
+        seen.append(external)
+        assert normalize_mask and np.all(external[~k]==0)
+        return x,20.,dict(failed=False)
+    monkeypatch.setattr(P.C.patch_prediction,'fit',fit)
+    def calculate(image):
+        state = P.prepare(model,image,(e,a,b),model.fields)
+        return state[2],P.direction(state,model.f.radius.ravel(),a,b,SPEC)
+    before,first = calculate(image)
+    image.ravel()[~e] = np.nan
+    after,second = calculate(image)
+    assert first==second
+    for u,v in zip(before,after,strict=True):
+        np.testing.assert_array_equal(u,v)
+    np.testing.assert_array_equal(*seen)
+    with pytest.raises(ValueError):
+        P.validate_masks(model.blur, e|b,a,b)
