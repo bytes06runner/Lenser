@@ -71,3 +71,39 @@ Use a disjoint set of negative galaxies to calibrate the maximum for
 both the corrected map and its controls. Previously studied evaluation
 pairs measure the net effect. An improvement on negatives alone would
 not establish that halo positions can be recovered.
+
+## Controlled change in parent mass
+
+The angular deflection for a truncated Navarro–Frenk–White halo depends
+on its internal length scales. The test holds the concentration and
+the truncation-to-scale-radius ratio fixed. At one lens redshift the
+characteristic density then stays fixed, the scale radius varies as
+the cube root of mass, and the deflection at that radius varies as
+the square of the radius. Recompute both angular parameters and verify
+the inverse conversion. This controls the physical change in the
+simulator. The search grid and mass template stay fixed. The study
+does not model scatter in the mass–concentration relation as a
+function of changing mass.
+
+## Joint location and no-halo decision
+
+The alternative classifier sees the same features at each grid point.
+It learns from a noisy no-halo exposure and an independently noisy
+injection in the same field. The labels are the no-halo option and
+the nearest candidate, respectively. Only training uses these labels.
+Compress long-tailed signed responses with the inverse hyperbolic
+sine. Add logarithms of positive energy and variance diagnostics.
+Center and scale the columns using training scenes only.
+
+For standardized features f at position j and K templates, use
+
+    zⱼ = b + wᵀ fⱼ − log K
+    z₀ = 0  for the no-halo option
+    loss = Σ images [log(1 + Σⱼ exp zⱼ) − z(label)] + ‖w‖² / 2
+
+Every image has equal weight. The intercept b is free. The score
+for presence is log Σⱼ exp zⱼ. A location is the largest individual
+logit. The offset gives equal prior weights to templates, which are
+not equal areas on this polar grid. A probability interpretation
+outside this development population would require further calibration.
+We use a separate no-halo sample to decide when to raise an alarm.

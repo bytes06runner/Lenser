@@ -3260,3 +3260,18 @@ negative guard to justify further study. Show all locations, quiet
 hits and wrong repeats. Recompute cuts in paired group bootstrap
 samples. Keep all groups and abort on incomplete fits. The comparison
 is exploratory. Previous classifiers used this source pool.
+
+### D-263 | Separate failed localization from alarm threshold failures
+
+Use the new D-262 validation pairs only after the principal analysis.
+Record proximity before thresholding. At the injected neighbourhood
+take the maximum local template score and compare with the strongest
+outside. Compare this margin with the one from the companion negative
+at the same position. Report the negative location as a control.
+For the learned model, use individual template logits for spatial
+margins and reserve the aggregate odds for the presence decision.
+Break down failed hits by peak too far, nearby but below threshold,
+and above threshold nearby. Report paired margin sign counts and
+whole-galaxy intervals for median changes, independently noisy
+exposures. This simulation-only diagnostic uses known positions
+after scoring. No cutoff search, detector selection or phase claims.

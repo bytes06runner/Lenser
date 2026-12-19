@@ -320,3 +320,34 @@ cannot perform that experiment. The [local check](../generated/P6_arc_local_cont
 instead compares each position with its neighbours. It still failed
 to locate an injected halo above threshold. Fewer false alarms alone
 can simply mean that the search has become too conservative.
+
+### Can we learn where the galaxy itself creates a misleading peak?
+
+A halo bends light. But drawing a galaxy with the wrong shape can also
+leave a bright patch where the prediction misses the image. The first
+new check asks what the old score would see if the fitted smooth image
+matched the exposure. Part of the score comes from the preference for
+smooth galaxy light. We remove that part, then test whether discounting
+pixels where the fit is poor makes the search more reliable. A genuine
+halo can also leave a poor fit. We have to check the trade-off.
+
+A [second check](../generated/P6_arc_background.md) learns a background
+pattern from galaxies with no added halo. For each possible position
+it uses how sensitive the fit is there, how poorly the image fits,
+and what the search sees farther away. Each time we choose the strength
+of the regression penalty, all positions of a galaxy stay together.
+We set the alarm threshold on separate no-halo images.
+
+### Why use the same noise twice?
+
+If we changed the random grain in the image and the halo at once, we
+could mistake a lucky noise pattern for a change caused by the halo.
+We use the same random numbers to generate the grain. Its strength
+still changes with the amount of light. This is useful for comparing
+two simulations. It never gives us another independent galaxy.
+
+Our [smaller mass check](../generated/P6_arc_mass.md) changes the
+simulated mass while keeping the search fixed. A smaller halo bends
+light differently as well as more weakly. Holding the original search
+template tests how well the method transfers. It cannot tell us how
+small a halo a different detector could find.
