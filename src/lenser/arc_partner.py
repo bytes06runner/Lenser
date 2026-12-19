@@ -67,7 +67,7 @@ def match(overlap, support, target_support, brightness, radius, spec):
     if target_support < spec['min_grid_support'] or not limit:
         return empty, empty
     pool = ordered[:half]
-    high = ordered[::-1][:limit]
+    high = ids[np.argsort(-overlap[ids], kind='stable')[:limit]]
     high = high[overlap[high] >= overlap[pool[-1]] + spec['min_overlap_difference']]
     if not high.size:
         return empty, empty
@@ -147,3 +147,13 @@ def evaluate(state, image, radius, a, b, spec):
                       high=np.isin(h,log['high']['ids']), low=np.isin(h,log['low']['ids']))
     arms = {k:score(*state[2],image.ravel()[held],a[held],q) for k,q in selections.items()}
     return dict(selection=log, arms=arms)
+
+
+def average(records, arm):
+    """One score per candidate before maximizing over position and mass."""
+    if not records or any(len(f['directions']) != 2 for f in records):
+        raise ValueError('missing sector direction')
+    maps = np.asarray([d['arms'][arm]['scores'] for f in records for d in f['directions']])
+    if maps.ndim != 2 or not np.isfinite(maps).all():
+        raise ValueError('incomplete search')
+    return maps.mean(axis=0)

@@ -74,3 +74,40 @@ def test_held_counts_excluded_and_selection_frozen(monkeypatch):
     np.testing.assert_array_equal(*seen)
     with pytest.raises(ValueError):
         P.validate_masks(model.blur, e|b,a,b)
+
+
+def test_high_ties_use_ascending_index_and_fallback_reuses_context():
+    ov = np.array([.6, .6, .6, .6, .1, .1, .1, .1])
+    high, low = P.match(ov,np.ones(8),1.,np.ones(8),np.ones(8),SPEC)
+    np.testing.assert_array_equal(high,[0,1])
+    assert len(set(low)) == 2 and set(low).issubset({4,5,6,7})
+    a = np.array([True, True, False, False])
+    x = sparse.eye(4,format='csr')
+    post = (np.ones(4),np.eye(4),np.eye(4),np.ones((4,2)))
+    state = (dict(peak=1.),(x,x*0.,np.ones(4)),post)
+    result = P.evaluate(state,np.ones(4),np.ones(4),a,~a,SPEC)
+    assert result['selection']['n'] == 0
+    assert result['arms']['context'] == result['arms']['high'] == result['arms']['low']
+
+
+def test_full_blur_footprints_and_guard():
+    from types import SimpleNamespace
+    from lenser.inference_gate import AngularFit
+    from lenser.source_grid import optics
+    f = AngularFit(.05,.087,1.,32,3)
+    m = SimpleNamespace(f=f, blur=optics(f),cfg=dict(annulus_arcsec=[.65,1.55]))
+    e,a,b = P.aperture(m, (.95,.25), 2, 4)
+    assert np.any(~(e|a|b))
+    for i,j in [(a,b),(e,a),(e,b)]:
+        assert set(m.blur[i].indices).isdisjoint(m.blur[j].indices)
+
+
+def test_average_before_max_and_no_selective_omission():
+    def fold(*args):
+        return dict(directions=[dict(arms=dict(high=dict(scores=x))) for x in args])
+    folds = [fold([5.,4.,0.],[0.,4.,6.]),fold([3.,4.,1.],[1.,4.,2.])]
+    z = P.average(folds,'high')
+    np.testing.assert_allclose(z,[2.25,4.,2.25])
+    assert z.argmax() == 1
+    with pytest.raises(ValueError):
+        P.average([fold([1.])],'high')

@@ -21,7 +21,7 @@ ARMS = ('context','low','high','all')
 
 
 def path(kind):
-    return ROOT/f'results/p6/s3_arc_partner_{kind}_v1.json'
+    return ROOT/f'results/p6/s3_arc_partner_{kind}_v2.json'
 
 
 def inputs(kind):

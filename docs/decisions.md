@@ -3869,3 +3869,23 @@ partner. Report each control maximum, location errors, nearby gaps,
 repeated sites and consistency across streams. Keep the earlier
 localization tolerance. A forced winner cannot establish detection.
 No recalibration, tuning, fresh galaxies or holdout access.
+
+### D-307 and D-308 audit correction | Preserve ascending indices on ties
+
+The descending end of a stable ascending order reverses exact ties.
+Sort negative overlaps stably for high donors. Repeat both protocols
+with new result paths, preserve the original files and compare the
+selected sets and scores. No settings or metrics change. Validate
+whole-sector averaging, the empty-pair rule and optical separation.
+
+### D-309 | Check why the opposite sector can miss a partner
+
+After inspecting D-307 an originally persistent control site had no
+eligible match. For every unavailable case replay its exterior fit.
+Compare the fitted and supplied source mapping on the same detector
+sampling. Use the same source translation, blur, geometric overlap
+and support threshold. Compare the original sector with the entire
+opposite half of the annulus and then the opposite half of the crop.
+Keep every region optically separated from the target. This checks
+geometry alone. Some additional pixels already informed the lens fit.
+Do not add these pixels to prediction or retune the sector.
