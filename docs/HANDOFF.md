@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-18 23:20 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 12:14 IST | Account: A | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-255 verified a complete per-candidate light scan on a spent pair.
+  Both methods missed. Private CPU worker complete. No job pending.
+- D-256 replayed review rules across simulated angular structures.
+  The class mix accounts for most of the gain. No promotion.
+- D-257 found repeated wrong peaks in the earlier paired maps.
+  The simulated negative is unavailable to an observer. D-258 tested
+  local contrast without a companion. No located alarms.
+- See docs/research/P6_arc_origins.md and docs/audits/P6_arc_origins_review.md.
+  Keep v3 sealed. No new paper claims.
+
 - D-241 through D-245 compared predictive uncertainty across arcs,
   ran a blind joint scan, repeated the supplied-location test and
   audited local adjustments. See docs/research/P6_arc_prediction.md
@@ -106,8 +116,9 @@ Updated: 2026-12-18 23:20 IST | Account: A | Phase: P6 Stage 3 development | Las
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Validate D-254 symmetric source refitting on spent examples before
-  a full search. The reference passed fixture tests only.
+- Use common noise draws on spent simulations and independently check
+  full-size profiled losses. Test whether a fitted smooth scene predicts
+  repeatable nuisance peaks. Keep real companion maps out of inference.
 - Before spending new galaxies, check remaining unique source IDs,
   include the D-242 archive in the exclusion list, and lock the
   new comparison. Keep targeted and blind results separate.
@@ -118,6 +129,7 @@ Updated: 2026-12-18 23:20 IST | Account: A | Phase: P6 Stage 3 development | Las
 - None for development diagnostics.
 
 ## Kaggle jobs
+- `lenser-p6-s3-arc-probe` v1 completed at `d244b92`. All checkpoints matched.
 - `lenser-p6-s3-positive` v1 complete. `lenser-p6-s3-strength` v1 stopped
   on an inconsistent starting fit. The corrected v2 completed at `da61650`.
   Both used CPU. Local output in `data/cache/s3_runs_20261218/strength-v2`.
@@ -163,6 +175,10 @@ Updated: 2026-12-18 23:20 IST | Account: A | Phase: P6 Stage 3 development | Las
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+.venv/bin/python scripts/s3_arc_probe_report.py
+.venv/bin/python scripts/s3_hst_transfer.py
+.venv/bin/python scripts/s3_arc_repeat_peak.py
+.venv/bin/python scripts/s3_arc_local_contrast.py
 .venv/bin/python scripts/s3_arc_prediction_report.py
 .venv/bin/python scripts/s3_arc_search_report.py
 .venv/bin/python scripts/s3_arc_prediction_report.py --repeat

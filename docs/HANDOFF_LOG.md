@@ -359,3 +359,14 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Validate D-254 symmetric source refitting on spent examples before
   a full search. The reference passed fixture tests only.
   See P6_arc_origins and its review. No sealed evaluation or paper claims.
+
+## 2026-12-19 12:14 IST | Account A | Phase P6 | 2b40fe0
+- D-255 verified a complete per-candidate light scan on a spent pair.
+  Both methods missed. Private CPU worker complete. No job pending.
+- D-256 replayed review rules across simulated angular structures.
+  The class mix accounts for most of the gain. No promotion.
+- D-257 found repeated wrong peaks in the earlier paired maps.
+  The simulated negative is unavailable to an observer. D-258 tested
+  local contrast without a companion. No located alarms.
+- See docs/research/P6_arc_origins.md and docs/audits/P6_arc_origins_review.md.
+  Keep v3 sealed. No new paper claims.
