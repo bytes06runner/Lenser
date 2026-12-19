@@ -20,12 +20,19 @@ def adaptive_precision(n,width,light,relax):
     return sparse.csc_matrix((np.r_[w,w,-w,-w],(np.r_[i,j,i,j],np.r_[i,j,j,i])),shape=(n*n,n*n))
 
 
-def score(model,image,masks,fields,relax):
+def score(model,image,masks,fields,relax,*,isothermal=False):
     e,a,b = masks
     x,peak,record = C.patch_prediction.fit(model,image,e.reshape(image.shape),normalize_mask=True)
     if record['failed']:
         raise ValueError('exterior fit failed')
+    if isothermal:
+        from lenser.arc_slope import refit
+        (x,record),_ = refit(model,image,e,x,peak)
+        if record['status'] or x[11]!=0:
+            raise ValueError('restricted fit failed')
     p,m,j = C.operators(model,x,peak)
+    if isothermal:
+        j = j[:,:-1]
     source = p+m
     y = image.ravel()
     var = model.f.sky**2+abs(source@x[13:])

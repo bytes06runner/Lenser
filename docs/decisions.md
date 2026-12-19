@@ -3566,3 +3566,12 @@ to the D-284 relaxed value by the brighter exterior-estimated endpoint
 as a fraction of peak source light. Compare with uniform relaxation.
 No target or partner data set the prior. Check every original fit and
 map. No alarm calibration or new scenes.
+
+### D-287 | Cross the two corrections without selecting a winner
+
+After D-286 compare adaptive light with the D-285 restricted geometry.
+Repeat the original and relaxed penalties under the same restriction.
+Check the archived restricted scores. Report both predictive losses,
+the smooth control maximum and the nearby-minus-distant margin as well
+as peak error for all variants. No fitted thresholds or new cohort.
+A lower loss alone cannot promote a candidate.
