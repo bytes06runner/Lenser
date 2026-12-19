@@ -3773,3 +3773,24 @@ and whole-search peak on all D-298 calibration controls. Repeat the
 correlation outside each strict alarm set to show how much the tail
 matters. This post hoc association uses shared pixels. Do not set a
 loss threshold, exclude a difficult image or infer detection rates.
+
+### D-303 | Test alternative smooth fit starts on the same calibration tail
+
+The supplied projection reduced the fixed-direction error, and the
+most costly smooth fits raised alarms. Test whether relaxing the
+dependence on parametric source initialization helps. Reuse exactly
+the D-301 cases. Freeze the original D-298 detector as reference.
+Include the original start and use earlier rigid and flexible angular
+solutions plus a circular start centered at the observed light-weighted
+radius. Initialize nonnegative source nodes from each exponential.
+For each start solve the same halo-free joint objective, then refit
+light at padded simulator sampling. Select the lowest padded objective
+with original first on ties. Selection sees only the noisy observation.
+Do not select by halo peak, truth or the companion image.
+
+Recompute the entire original search at the chosen fit. Check baseline
+replay, old and reselected peak, lens bounds, objective and fit to
+the simulated mean. Count any solver failure and block comparison.
+This is a diagnostic on selected calibration cases only. No cutoff
+transfer or advancement. Check independent cases and paired recovery
+before considering a new detector.
