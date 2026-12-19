@@ -75,3 +75,13 @@ def test_replay_comparison():
         check(['a','b'], ['b','a'])
     with pytest.raises(ValueError):
         check([1,2], [1])
+
+
+def test_scramble_changes_only_donor_correspondence():
+    from scripts.s3_arc_donor_control import scramble
+    a = sparse.eye(7, format='csr')
+    donor = np.array([False,True,False,True,True,False,False])
+    b = scramble(a, donor)
+    np.testing.assert_array_equal(a[~donor].toarray(), b[~donor].toarray())
+    np.testing.assert_array_equal(a[donor].sum(0), b[donor].sum(0))
+    assert not b.diagonal()[donor].any()

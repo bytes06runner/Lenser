@@ -3422,3 +3422,13 @@ two distinct galaxy pairs in D-269 archive order. No replacements
 for unavailable geometry. Show changes per direction and the absolute
 whitened error on the controls. This is a small exploratory check
 within prior development data, with no new decision rule.
+
+### D-275 | Test correspondence and the cost of more flexible light
+
+After observing large residuals on a smooth control in D-274, keep all
+the same masks, exposures, scales and detector variances. On controls
+roll just the donor ray assignments by half the donor list, as in the
+earlier conjugate comparison. Reproduce the original posterior scores.
+Separately double the source gradient prior width with correct rays on
+both exposures. Check the change in conditional energy as well as
+predictive loss. Show all directions, with no rule selected from them.
