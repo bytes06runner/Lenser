@@ -120,3 +120,51 @@ difference between the noiseless unperturbed image and the fitted
 prediction. The denominator is the same for each contribution within
 a template. The fitted image and weights depend on the noisy injection,
 so the contributions are not independent causes.
+
+## D-271. Change the decision while keeping the fitted model fixed
+
+The location model learned the nearest coarse grid label for each
+training injection. The evaluation accepts any answer in a disk around
+the true position. Choosing the largest individual label can therefore
+give a different answer from choosing the disk with the most support.
+
+Let oⱼ be the fitted odds of label j relative to the no-halo label.
+For a proposed location a, approximate its support by
+
+    S(a) = Σⱼ oⱼ area(cellⱼ ∩ disk(a)) / area(cellⱼ).
+
+This assumes uniform area inside a cell conditional on its label.
+It is a decision rule on estimated odds. The training distribution
+and model need not supply a calibrated posterior. The cell boundaries
+follow from squared distance to a candidate on a ray. The nearest ray
+minimizes the angular separation. At angle θ from that ray, assign the
+projected radius r cos θ to its nearest grid radius. Intersect these
+radial intervals with the search annulus and the action disk. Integrate
+the resulting areas over the angular sector. The cells partition the
+annulus, so the sum of their intersection areas must reproduce a direct
+disk overlap calculation.
+
+First keep the original total odds and change the answer only. Then
+threshold the maximum disk support itself. A strict order statistic
+on negative calibration images controls the empirical alarm budget.
+The fine answers have no new input features. Only the reporting
+locations move. This check separates pooling guesses from obtaining
+additional information by rendering more halo patterns.
+
+## Interpretation so far
+
+The [blind experiment](../generated/P6_arc_scale.md) made the nearest
+candidate closer but failed the improvement rule. Changing the mass
+alone on the original grid did not raise the number of located small
+injections. Exact repeats of wrong winners are less informative on a
+finer grid because neighbouring points can compete for the same peak.
+
+The [local diagnostic](../generated/P6_arc_retention.md) shows that
+allowing either main lens or source adjustments leaves more of the
+penalized difference than allowing both. Under the model assumptions
+a very small residual can remain even when the nearest fine template
+points in a direction close to the true signal. The blind winner has
+much lower alignment. Its score often includes a large noise contribution.
+Selecting a maximum itself favours large positive contributions.
+These results motivate tests of reconstruction constraints on both
+positive and negative scenes. They cannot identify a unique culprit.

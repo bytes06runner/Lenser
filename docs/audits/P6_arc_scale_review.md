@@ -32,3 +32,14 @@ Checking the producer's underlying pixel and fit comparisons requires
 re-rendering. The empirical false alarm guard is a development rule.
 It does not bound the true error rate. The sparse hits do not
 establish equivalence between detectors.
+
+## D-269
+
+An independent numerical replay checked all archived galaxy identities,
+exposure and parent hashes, ordering against D-267, the nested bounds
+on retained cost, the component sums, the nearest and winning guarded
+scores, and the paired median intervals. All reported values matched.
+The rectangular least-squares fixture tests the penalized inner product
+separately. The archive contains summaries, so a fully independent
+pixel-level audit would need to regenerate the designs and signals.
+Neither a cosine nor a retained cost is a detection probability.
