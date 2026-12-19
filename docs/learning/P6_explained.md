@@ -539,3 +539,18 @@ and [score changes](../generated/P6_arc_modes_margin.md).
 We kept the original search as the reference. The next clue is in
 pictures where we know there is no dent. We can check which parts
 of the reconstruction make those pictures look suspicious.
+
+### Why some pictures raise false alarms
+
+Imagine looking at a galaxy through a curved glass. If we guess
+the wrong curve, the reconstructed picture has an odd patch. The
+search can mistake that patch for a small clump of dark matter.
+In the [calibration replay](../research/P6_arc_tail.md) we froze
+each suspicious spot and changed one part of the reconstruction at
+a time. A bigger canvas barely helped. A finer drawing helped a
+little. Giving the program a curve calculated from the simulation
+helped much more on the flagged pictures.
+
+We do not know that curve in a real observation. These selected
+examples tell us what to try next. They cannot tell us how often we
+will find a real clump.
