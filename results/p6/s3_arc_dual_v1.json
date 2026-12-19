@@ -1,0 +1,226 @@
+{
+  "provenance": {
+    "config": {
+      "fingerprint": "53c2eddb39b43c85842fde29ce1e7db0d0a3cc44ad170815bf1ebe2060a718d4",
+      "pilot": "f08fcdd8e88b1b6566dd8a5ad00f90fa52c82c428e3210f58ef5030f17fcb7af",
+      "settings": {
+        "blocks": 4,
+        "config": {
+          "amplitude_bound": 15.0,
+          "angle_samples": 120,
+          "annulus_arcsec": [
+            0.65,
+            1.55
+          ],
+          "arc_basis": true,
+          "arc_search": true,
+          "bootstrap": 5000,
+          "bucket": 7,
+          "cal_groups": 80,
+          "calibration_flags": 4,
+          "calibration_fraction": 0.05,
+          "components": 4,
+          "concentration": [
+            10.0,
+            20.0
+          ],
+          "conjugate": {
+            "device": "mps",
+            "max_source_pixels": 0.75,
+            "min_separation_fwhm": 2.0,
+            "student_df": 4.0
+          },
+          "detector_step_arcsec": 0.16,
+          "false_alarm": 0.1,
+          "ftol": 0.0001,
+          "gradient_sigma_pixels": 1.0,
+          "grid_nodes": 29,
+          "groups": 72,
+          "guard_fraction": 0.025,
+          "initial_steps": 2400,
+          "localization": 0.3,
+          "masses": [
+            1000000000.0
+          ],
+          "max_draw_factor": 10,
+          "max_failed_fraction": 0.1,
+          "max_false_rate": 0.1,
+          "max_nfev": 140,
+          "max_smooth_loss": 0.1,
+          "max_strength": 1.5,
+          "max_view_false": 0.1,
+          "min_localization_gain": 0.05,
+          "min_peak": 3.0,
+          "nodes": 89,
+          "noise_stream": 9103,
+          "offset": [
+            0.0,
+            0.3
+          ],
+          "position_bound": 3.5,
+          "position_stream": 100,
+          "prior_fraction": 0.1,
+          "refine_steps": 1200,
+          "refinement": {
+            "device": "mps",
+            "subdivide": 2
+          },
+          "scale_arcsec": 0.02,
+          "scale_split": 1.3,
+          "scan": {
+            "angles": 20,
+            "concentration": 15.0,
+            "knot_scales": [
+              0.02,
+              0.05
+            ],
+            "mass": 1000000000.0,
+            "peaks": 6,
+            "radii": [
+              0.7,
+              1.0,
+              1.3,
+              1.6
+            ],
+            "truncation": 3.0
+          },
+          "seed": 2026121808,
+          "shortlist": 3,
+          "slopes": [
+            1.85,
+            2.15
+          ],
+          "smoke_indices": [
+            301,
+            302
+          ],
+          "smooth_width": 0.08,
+          "spacing": 0.04,
+          "step_arcsec": 0.06,
+          "tol": 5e-06,
+          "truncation": [
+            2.0,
+            5.0
+          ]
+        },
+        "pair": 0,
+        "parents": [
+          "7a0110c7095dbb3c1d79519ee30a884019887c780aca3c09a1440a5eacce7999",
+          "aa26ee2c4aab11f34dea8f109491cab5c374d5c10af95a48fe4d7b67688b204d",
+          "cb1e49c4b965f6b0c7e118a885c54c52d905c6d7e511fc226c40cc2eaa58d257",
+          "e756ce9e28b24fc7de2a877a9ecbec4159e1105843cd20737a8f08bbdc79bd4b"
+        ],
+        "search": "e839a812acd8ccb143bf512ee0db2fb583a0a8675da92d3a9f74f738fa3a7d23",
+        "tolerance": 1e-07
+      }
+    },
+    "config_sha256": "9fa4aa712ecfcdf5881b4a8a50328c49128fb0b67acefdb626ef6ce29e05e2e7",
+    "created_utc": "2026-12-19T07:51:10+00:00",
+    "dataset_version": "D-255 reference pair, independent constrained solve",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_arc_dual.py",
+      "sha256": "e0ecad77a8ff54375d26821bd703ccbba3a44fdd0e00eecae87b01828b484e1b",
+      "tracked": true
+    },
+    "git_commit": "bde1368cf7fc3daa6eb9422f6fef7bef5e4d87a1",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.3",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numba": "0.61.2",
+      "numpy": "2.1.3",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "torch": "2.11.0+cpu"
+    },
+    "python_version": "3.13.18",
+    "seed": 2026121808
+  },
+  "results": {
+    "records": [
+      {
+        "direct": 1792.2761512397544,
+        "exposure": 0,
+        "gap": 1.0038132904266111e-07,
+        "index": null,
+        "loss": 1792.2761512397542,
+        "lower": 1792.2761511393742,
+        "min_dual": 2.5260682434691262e-11,
+        "previous": 1792.2761651226529,
+        "prior_gap": 1.6040865768025212e-05,
+        "role": "null",
+        "steps": 28
+      },
+      {
+        "direct": 1795.1076229647408,
+        "exposure": 0,
+        "gap": 2.3257959425185783e-07,
+        "index": 71,
+        "loss": 1795.1076229647401,
+        "lower": 1795.1076227321619,
+        "min_dual": 2.525979425627156e-11,
+        "previous": 1795.1076229648925,
+        "prior_gap": 2.0672971423709242e-10,
+        "role": "winner",
+        "steps": 28
+      },
+      {
+        "direct": 1810.777068499007,
+        "exposure": 0,
+        "gap": 2.3665314821370202e-07,
+        "index": 57,
+        "loss": 1810.7770684990073,
+        "lower": 1810.7770682623545,
+        "min_dual": 2.5695001681924623e-11,
+        "previous": 1810.7770684990933,
+        "prior_gap": 1.0948067922885891e-10,
+        "role": "nearby",
+        "steps": 28
+      },
+      {
+        "direct": 1831.7633894572273,
+        "exposure": 1,
+        "gap": 3.346335184327651e-07,
+        "index": null,
+        "loss": 1831.7633894572277,
+        "lower": 1831.7633891225962,
+        "min_dual": 2.826253814314228e-11,
+        "previous": 1831.7634047678025,
+        "prior_gap": 1.959760314654896e-05,
+        "role": "null",
+        "steps": 30
+      },
+      {
+        "direct": 1834.8730703169697,
+        "exposure": 1,
+        "gap": 1.4022031935361054e-07,
+        "index": 71,
+        "loss": 1834.8730703169686,
+        "lower": 1834.8730701767495,
+        "min_dual": 2.8192559398121375e-11,
+        "previous": 1834.8730703170954,
+        "prior_gap": 1.6584594415511225e-10,
+        "role": "winner",
+        "steps": 30
+      },
+      {
+        "direct": 1841.5806548675155,
+        "exposure": 1,
+        "gap": 9.187880523540588e-08,
+        "index": 57,
+        "loss": 1841.5806548675168,
+        "lower": 1841.580654775639,
+        "min_dual": 2.8729685297435026e-11,
+        "previous": 1841.580654867596,
+        "prior_gap": 1.0762282172530028e-10,
+        "role": "nearby",
+        "steps": 30
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
