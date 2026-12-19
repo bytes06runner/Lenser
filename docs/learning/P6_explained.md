@@ -571,3 +571,9 @@ When we compared the good spot with the strongest rival, the
 direction. An error in the reconstructed picture or random speckles
 could still push harder the other way. This is why making fewer big
 mistakes on empty pictures is only part of the job.
+
+[Changing the speckles](../generated/P6_arc_starts_swap.md) changed
+which galaxy gave a nearby guess. In one case the program chose the
+same spot even in the picture without the clump. The next check is
+to cover the suspicious patch, use the other distorted views of the
+same galaxy to predict it, then uncover it and compare.

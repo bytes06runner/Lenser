@@ -201,14 +201,6 @@ term overcame an adverse smooth contribution. The narrow margin and
 strong paired control warrant caution. These are descriptions of
 selected peaks on individual simulations.
 
-A useful next diagnostic is to cross the frozen restart rule with
-the existing swapped noise streams from D-293. Check whether the
-same wrong location survives under both noise streams and whether
-it repeats on the matched control. Hold the alternative starts,
-spatial grid and weights recipe fixed. No fresh draw is needed.
-This would distinguish a persistent mapping artifact from a
-noise-sensitive ranking before trying another search statistic.
-
 Rebuild the contrast table with
 
 ```sh
@@ -216,3 +208,36 @@ Rebuild the contrast table with
 ```
 
 The numerical producer is the same command without the report option.
+
+## D-306. Do the locations survive a noise swap?
+
+[Crossed results](../generated/P6_arc_starts_swap.md) complete the
+old D-293 design with the unchanged restart rule. Within a stream the
+control and injection share standardized random draws. Shot noise
+amplitude follows the respective mean light. The fitting procedure
+does not receive the stream identity or the other image.
+
+After changing streams, the nearby guess moved from the last design
+galaxy to the middle one. In the latter case the restarted search
+chose the same nearby site in the control. On the first galaxy the
+control site persisted across streams, while the injected image
+missed in both. No galaxy had a nearby injection winner under both
+streams. The restart left the nearby versus distant classification
+unchanged from the reference in every comparison.
+
+The results support keeping alternative starts as a diagnostic for
+severe reconstruction errors. They do not establish improved
+localization. The next experiment should test whether fitting the
+smooth lens away from a candidate arc and predicting the withheld
+arc from its other distorted images can reject these repeated peaks.
+Compare this change with the earlier [context study](P6_arc_context.md)
+and control the effect of removing pixels. Keep sites fixed for that
+diagnostic. Do not use a simulated companion to veto an observed peak.
+
+Rebuild the table from the archives with
+
+```sh
+.venv/bin/python scripts/s3_arc_starts_swap.py --report
+```
+
+The numerical producer uses the same command without the report option.

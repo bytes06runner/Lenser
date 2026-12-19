@@ -75,3 +75,13 @@ the earlier D-293 injection archive and both sums to their D-304
 candidate maps. The first galaxy changed its best nearby candidate.
 Both candidate pairs are shown to keep that switch visible.
 The direct noise term excludes changes in the fit induced by noise.
+
+## Noise crossing
+
+A separate calculation read the stored exposures and the D-262
+position records. It reconstructed the stream assignment, checked
+each selection from the ordered objectives, compared every original
+score map against D-293 and maximized over mass before location.
+The resulting sites and distances agreed with the report. Identical
+site indices do not imply identical mass. The shared random draws
+are intentional and cannot count as independent observations.
