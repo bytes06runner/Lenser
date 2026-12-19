@@ -407,3 +407,14 @@ The Mac and the original worker produced slightly different arrays
 in earlier experiments. The numerical check needs the exact same
 input for both solvers. D-270 therefore uses the original worker
 platform and still rejects any change to the saved image hashes.
+
+### Is the strongest individual guess always the best location?
+
+A cluster of moderately supported guesses can fit inside the allowed
+distance from one answer. A stronger isolated guess can have less
+total support around it. D-271 uses the existing model's guesses to
+score the entire circle around each possible answer. It first moves
+only the reported position, then tests a new alarm level learned on
+images without halos. The model does not know where inside a grid
+cell the halo lies. We assume equal probability per unit area within
+that cell and check the calculation at different numerical resolutions.

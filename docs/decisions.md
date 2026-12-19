@@ -3369,3 +3369,27 @@ before comparing objectives. Keep the hash requirement and the
 two original archives unchanged. Reuse the private D-255 CPU
 environment and its dependency pins for the selected fits. Treat
 local pivot checks as engineering fixtures only. No GPU required.
+
+### D-271 | Align the location decision with the scoring radius
+
+On spent D-262 images only, hold the trained categorical model and
+its coarse input features fixed. Its location label is the nearest
+old centre. Assume a location is uniform in area inside the clipped
+nearest-centre cell conditional on that label. For every allowed
+output centre integrate the overlap of the scoring disk with each
+cell. Weight the original odds by these fractions. Compare the
+original peak and total-odds alarm with the new position at the
+unchanged alarm. Then compare the new position with an alarm using
+only the best disk's odds. Include coarse actions and the full
+D-267 fine grid of possible answers, using the same old features.
+Calibrate on the original negative maxima with strict rank and no
+floor because a disk holds a fraction of the total odds. Require
+the original rank to reproduce the positive archived cutoff.
+
+Primary exploratory comparison is the fine disk alarm and position
+against the original choice model on the small injections. Resample
+galaxy groups with calibration separately. Keep the D-267 improvement
+criterion and show all false alarms and quiet hits. Require convergence
+under angular quadrature refinement and unchanged trial decisions.
+No new training, truth in scoring, posterior calibration claim or
+unexamined sources. The cell assumption can fail for the actual light.
