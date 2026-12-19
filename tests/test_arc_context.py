@@ -1,0 +1,87 @@
+import numpy as np
+import pytest
+from scipy import sparse
+from lenser import arc_context as C
+from test_s3_positive import fixture
+
+
+def test_cut_retains_lens_variance_and_disallows_lens_feedback():
+    rng = np.random.default_rng(31)
+    q = rng.normal(size=(8,5))
+    within = np.eye(8)+q@q.T
+    a = np.arange(8)<3
+    b = ~a
+    mu, data, lens = rng.normal(size=8), rng.normal(size=5), rng.normal(size=(8,2))
+    total = within+lens@lens.T
+    pred, var, gain = C.condition(mu,total,a,b,data,within)
+    # Symmetric cubature integrates all Gaussian first and second moments exactly.
+    shifted = [C.condition(mu+lens@z,within,a,b,data)[:2]
+               for z in np.sqrt(2)*np.vstack([np.eye(2),-np.eye(2)])]
+    samples = np.stack([m for m,_ in shifted])
+    np.testing.assert_allclose(pred, samples.mean(0))
+    np.testing.assert_allclose(var, shifted[0][1]+np.cov(samples.T, bias=True))
+    no_light = np.eye(8)
+    joint = lens@lens.T+no_light
+    cut = C.condition(mu,joint,a,b,data,no_light)
+    np.testing.assert_allclose(cut[0],mu[a])
+    np.testing.assert_allclose(cut[1],joint[:3,:3])
+    assert not np.allclose(C.condition(mu,joint,a,b,data)[0],mu[a])
+
+
+def test_predicts_held_change_like_direct_dense_refit():
+    rng = np.random.default_rng(71)
+    h = rng.normal(size=(16,6))
+    p = np.diag([1.,2.,3.,1.,0.,0.])
+    y = rng.normal(size=16)
+    v = rng.uniform(.1,3.,16)
+    ext = np.arange(16)<10
+    a,b = np.arange(6)<2,np.arange(6)>=2
+    y0 = y.copy()
+    y0[~ext] = np.nan
+    mu,cov,op = C.predict(sparse.csr_matrix(h),sparse.csc_matrix(p),ext,~ext,y0,v)
+    for z in [y,rng.normal(size=16)]:
+        pred,c,_ = C.condition(op@z[ext],cov,a,b,z[~ext][b])
+        t = np.isin(np.arange(16), [10,11])
+        w = h[~t].T/v[~t]
+        k = np.linalg.inv(p+w@h[~t])
+        np.testing.assert_allclose(pred,h[t]@k@w@z[~t])
+        np.testing.assert_allclose(c,np.diag(v[t])+h[t]@k@h[t].T)
+    with pytest.raises(ValueError):
+        C.predict(sparse.csr_matrix(h),sparse.csc_matrix(p),ext,ext,y,v)
+
+
+def test_masks_and_optical_gap():
+    _,m,_ = fixture()
+    for fold in C.folds(m,[.24,.56]):
+        support = [set(m.blur[t].indices) for t in fold]
+        assert all(support)
+        assert sum(map(len,support)) == len(set.union(*support))
+
+
+def test_permutation_preserves_brightness_bands():
+    v = np.arange(144.)[::-1]
+    p = C.disrupt(v)
+    np.testing.assert_array_equal(sorted(p),np.arange(len(v)))
+    assert np.all((v[p]//12==v//12)&(v[p]!=v))
+
+
+def test_transfer_zero_field_identity_and_donor_exclusion(monkeypatch):
+    rng = np.random.default_rng(57)
+    h = sparse.csr_matrix(rng.normal(size=(24,4)))
+    training = np.arange(24)<8
+    a = (np.arange(24)>=8)&(np.arange(24)<16)
+    b = np.arange(24)>=16
+    y = rng.normal(size=24)
+    post = C.predict(h,sparse.eye(4),training,a|b,y,np.ones(24))
+    patterns = rng.normal(size=(24,3))
+    patterns[:,0]=0.
+    monkeypatch.setattr(C,'disrupt',lambda x: np.arange(len(x)))
+    def calc(obs):
+        return C.experiment(post,obs,(training,a,b),patterns,True)[0]
+    before = calc(y)
+    y[b] += 100
+    after = calc(y)
+    assert before['context']==after['context']
+    assert before['matched']!=after['matched']
+    np.testing.assert_allclose(before['matched']['scores'],before['scrambled']['scores'],atol=1.e-10)
+    assert before['matched']['scores'][0]==0.

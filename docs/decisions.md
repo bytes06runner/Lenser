@@ -3441,3 +3441,29 @@ the producing code index from Git and verify the script byte hash,
 seed and clean status. D-274 must check its imported script at the
 producing commit. Fail explicitly if a D-275 mask is unavailable.
 Preserve all measured files and original producer commits.
+
+### D-277 | Infer the smooth lens outside both images
+
+Use the D-273 and D-274 development pairs only. Fix opposing detector
+windows on both coordinate axes before seeing any flux. Use the existing
+annulus bounds as radial endpoints and their difference as full transverse
+width. Keep all window pixels and report supported source weight. Exclude
+overlapping optical footprints from context. Fit only the exterior. Use
+the existing cropped fitting optics for every arm including the supplied
+smooth-lens reference. Keep the same plug-in detector noise in all arms.
+
+Primary comparison is conditional prediction with and without the donor
+when the lens distribution is held at its context estimate. Allow the
+source to respond to the donor at each lens value. Also report a fixed
+lens point estimate and joint conditioning with lens feedback. Disrupt
+the donor correction by rolling whitened innovations by half a band
+inside equal-count context-predicted brightness bands. Use the integer
+square root of the donor pixel count for the band count. This control
+preserves predicted brightness and is a statistical stress test.
+
+Search the same fine combined D-267 physical templates. Propagate each
+finite change through the fitted context and donor. Average conditional
+log score changes over directions and axes, then maximize over masses
+and locations with stored order resolving ties. Join known positions
+only in the report. Use the D-267 tolerance. Record all failures without
+replacement. No alarm calibration on these design cases, no promotion.
