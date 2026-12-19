@@ -41,7 +41,11 @@ def replay(meta,row,original):
             raise ValueError('changed masks')
         kept,a,b = masks
         both = a|b
-        x,peak,record = C.patch_prediction.fit(model,mu1,kept.reshape(n,n),normalize_mask=True)
+        try:
+            x,peak,record = C.patch_prediction.fit(model,mu1,kept.reshape(n,n),normalize_mask=True)
+        except (ValueError,RuntimeError,np.linalg.LinAlgError) as exc:
+            records.append(dict(failed=True,error=f'{type(exc).__name__}: {exc}'))
+            continue
         records.append(record)
         if record['failed']:
             continue
@@ -80,9 +84,9 @@ def report(config,meta,rows):
     print('D-283 · `scripts/s3_arc_clean.py --report` · [Noisy-fit comparison](P6_arc_factor.md).\n')
     print('All columns below use the noiseless injected exposure to estimate the exterior fit, '
           'including its shot-variance proxy. The algorithm and detector grid stay fixed. '
-          'The noise column adds back the actual noise draw only after fitting. '
+          'Noise and Both add the same realized draw only after fitting. '
           'Errors are in arcseconds. The reconstruction-only column reruns the actual estimator without detector noise.\n')
-    print('COSMOS | Signal | Noise | Reconstruction | Both | Bound fits | Fit effect | Interaction')
+    print('COSMOS | Signal | Noise | Reconstruction | Both | Bound fits | Fit effect | Fit noise × baseline')
     print('---|---:|---:|---:|---:|---:|---:|---:')
     for i,(row,ref) in enumerate(zip(rows,archive['results']['records'],strict=True)):
         doc = read_results(path(i))
@@ -106,8 +110,8 @@ def report(config,meta,rows):
         change = {k:noisy[k]['fixed']-clean[k]['fixed'] for k in ARMS}
         print(link+' | '+' | '.join(f"{clean[k]['error']:.4f}" for k in ARMS)+
               f" | {bound} | {change['both']:+.4f} | {change['reconstruction']-change['reference']:+.4f}")
-    print('\nFit effect is the noisy-fit minus clean-fit gap with all terms present, at the same observed '
-          'near and far candidates. Interaction is the change in the smooth residual contribution when noise '
+    print('\nFit effect is the noisy-fit minus clean-fit gap with all terms present, at the near and distant '
+          'candidates selected by the original noisy scores. The final column is the change in the smooth residual contribution when noise '
           'enters the fit. It includes any shifts in templates, weights and lens solution. One realization per scene.')
 
 

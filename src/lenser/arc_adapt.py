@@ -7,7 +7,7 @@ from lenser import arc_context as C
 
 def adaptive_precision(n,width,light,relax):
     """Vary edge variance continuously between the original and relaxed values."""
-    if (n<2 or width<=0 or relax<1 or light.shape!=(n*n,) or
+    if (not np.isfinite([width,relax]).all() or n<2 or width<=0 or relax<1 or light.shape!=(n*n,) or
             not np.isfinite(light).all() or np.min(light)<0):
         raise ValueError('invalid pilot light')
     nodes = np.arange(n*n).reshape(n,n)

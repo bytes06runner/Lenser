@@ -77,3 +77,10 @@ def test_adaptive_source_limits_and_constant_mode():
     for a in (q-hi,lo-q):
         np.testing.assert_allclose(a.sum(1),0.,atol=1.e-10)
         assert np.linalg.eigvalsh(a).min()>=-1.e-10
+
+
+@pytest.mark.parametrize('width,relax',[(np.nan,2.),(.08,np.inf)])
+def test_bad_adaptive_hyperparameters(width,relax):
+    from lenser.arc_adapt import adaptive_precision
+    with pytest.raises(ValueError):
+        adaptive_precision(3,width,np.ones(9),relax)
