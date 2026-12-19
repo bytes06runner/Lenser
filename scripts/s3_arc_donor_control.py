@@ -29,9 +29,10 @@ def inputs():
     records = []
     for path in [D.PATH, B.PATH]:
         doc = read_results(path)
-        if doc['provenance']['git_dirty']:
-            raise ValueError('dirty record')
+        D.archive(doc, D.__file__ if path==D.PATH else B.__file__, meta['base']['config']['seed'])
         records.extend([doc['results']] if path == D.PATH else doc['results']['records'])
+    if any('unavailable' in r for r in records):
+        raise ValueError('geometry unavailable in fixed cohort, no substitution permitted')
     if [r['images'] for r in records] != [row['images'][:2] for row in rows[:len(records)]]:
         raise ValueError('changed order')
     return (dict(first=file_sha256(D.PATH), repeat=file_sha256(B.PATH),
@@ -122,8 +123,7 @@ def main():
             raise ValueError('changed inputs')
         write_results(PATH, results=dict(records=records), provenance=p)
     doc = read_results(PATH)
-    p = doc['provenance']
-    if p['git_dirty'] or p['config'] != dict(config, fingerprint=p['config']['fingerprint']):
+    if D.archive(doc, __file__, cfg['seed']) != config:
         raise ValueError('unexpected archive')
     report(doc['results']['records'])
 

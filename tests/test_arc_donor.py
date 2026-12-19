@@ -85,3 +85,15 @@ def test_scramble_changes_only_donor_correspondence():
     np.testing.assert_array_equal(a[~donor].toarray(), b[~donor].toarray())
     np.testing.assert_array_equal(a[donor].sum(0), b[donor].sum(0))
     assert not b.diagonal()[donor].any()
+
+
+def test_archive_checks_historical_tree_and_entry():
+    from scripts import s3_arc_donor as d
+    doc = d.read_results(d.PATH)
+    seed = doc['provenance']['seed']
+    d.archive(doc, d.__file__, seed)
+    with pytest.raises(ValueError, match='producer'):
+        d.archive(doc, d.__file__, seed+1)
+    doc['provenance']['config']['fingerprint'] = '0'*64
+    with pytest.raises(ValueError, match='tree'):
+        d.archive(doc, d.__file__, seed)

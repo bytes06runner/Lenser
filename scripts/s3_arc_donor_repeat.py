@@ -20,7 +20,7 @@ def inputs():
     original = read_results(D.R.PATH)
     scale = read_results(D.R.D.path(batch))
     first = read_results(D.PATH)
-    if original['provenance']['config'] != dict(meta, fingerprint=original['provenance']['config']['fingerprint']):
+    if D.archive(original, D.R.__file__, meta['base']['config']['seed']) != meta:
         raise ValueError('changed original')
     if any(d['provenance']['git_dirty'] for d in [original, scale, first]):
         raise ValueError('dirty archive')
@@ -87,7 +87,8 @@ def main():
         write_results(PATH, results=dict(records=records), provenance=p)
     doc = read_results(PATH)
     p = doc['provenance']
-    if p['git_dirty'] or p['config'] != dict(cfg, fingerprint=p['config']['fingerprint']):
+    cfg['entry'] = D.committed_sha(p['git_commit'], 'scripts/s3_arc_donor.py')
+    if D.archive(doc, __file__, jobs[0][0]['config']['seed']) != cfg:
         raise ValueError('unexpected archive')
     report([read_results(D.PATH)['results'], *doc['results']['records']])
 

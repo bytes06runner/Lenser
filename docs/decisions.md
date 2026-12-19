@@ -3432,3 +3432,12 @@ earlier conjugate comparison. Reproduce the original posterior scores.
 Separately double the source gradient prior width with correct rays on
 both exposures. Check the change in conditional energy as well as
 predictive loss. Show all directions, with no rule selected from them.
+
+### D-276 | Verify the historical code behind the counterimage reports
+
+The initial readers checked current input hashes but copied the
+fingerprint field from the same archive for comparison. Recreate
+the producing code index from Git and verify the script byte hash,
+seed and clean status. D-274 must check its imported script at the
+producing commit. Fail explicitly if a D-275 mask is unavailable.
+Preserve all measured files and original producer commits.

@@ -1,5 +1,7 @@
 """D-273. Replay the first D-269 scene and test withheld-image prediction."""
 import argparse
+import hashlib
+import subprocess
 from pathlib import Path
 import sys
 
@@ -34,6 +36,34 @@ def check(actual, expected):
         raise ValueError('record mismatch')
 
 
+def committed_sha(commit, path):
+    if not provenance.COMMIT_RE.fullmatch(commit):
+        raise ValueError('invalid producer commit')
+    blob = subprocess.check_output(['git','show',f'{commit}:{path}'], cwd=ROOT)
+    return hashlib.sha256(blob).hexdigest()
+
+
+def archive(doc, script, seed):
+    """Recreate clean ls-files -s records from the producing commit, even after code changes."""
+    p = doc['provenance']
+    commit = p['git_commit']
+    path = 'scripts/'+Path(script).name
+    digest = committed_sha(commit, path)
+    if (p['git_dirty'] or p['seed'] != seed or
+            p['entry_point'] != dict(clean=True, tracked=True, path=path, sha256=digest)):
+        raise ValueError('unexpected producer')
+    tree = subprocess.check_output(['git','ls-tree','-r',commit,'--',*provenance.CODE_DIRS], cwd=ROOT)
+    lines = []
+    for line in tree.splitlines():
+        spec, name = line.split(b'\t', 1)
+        mode, _, oid = spec.split()
+        lines.append(mode+b' '+oid+b' 0\t'+name)
+    fingerprint = hashlib.sha256(b'\n'.join(lines)).hexdigest()
+    if p['config']['fingerprint'] != fingerprint:
+        raise ValueError('producer tree differs')
+    return {k:v for k,v in p['config'].items() if k!='fingerprint'}
+
+
 def inputs():
     meta, grid, count, rows = R.plan()
     r = rows[0]
@@ -41,12 +71,10 @@ def inputs():
     batch = next(i for i, (cal, _) in enumerate(R.D.cohorts(meta['base'])[2]) if not cal)
     files = [R.D.parent.path(1), R.D.path(batch), R.PATH]
     docs = [read_results(f) for f in files]
-    for doc in docs:
-        p = doc['provenance']
-        if p['git_dirty'] or not p['entry_point']['clean'] or p['seed'] != meta['base']['config']['seed']:
-            raise ValueError('unverified input')
-    cfg = docs[-1]['provenance']['config']
-    if cfg != dict(meta, fingerprint=cfg['fingerprint']):
+    seed = meta['base']['config']['seed']
+    archive(docs[0], R.D.parent.__file__, seed)
+    archive(docs[1], R.D.__file__, seed)
+    if archive(docs[-1], R.__file__, seed) != meta:
         raise ValueError('changed D-269 inputs')
     scale = docs[1]['results']['rows'][0]
     costs = docs[-1]['results']['rows'][0]
@@ -147,7 +175,7 @@ def report(d):
           f"Shared context {len(d['masks']['context'])} pixels. No search or threshold.\n")
     print('Target | Pixels | Mean shared weight | Scene | Loss before → after | Whitened MSE before → after | Conditional energy before → after')
     print('---|---:|---:|---|---:|---:|---:')
-    for name, trial in d['trials'].items():
+    for name, trial in sorted(d['trials'].items()):
         for scene in ['no_halo','small','smooth_noise']:
             t = trial[scene]
             def pair(key):
@@ -173,8 +201,7 @@ def main():
     stamp = provenance.code_fingerprint(ROOT)
     if not args.write:
         old = read_results(PATH)
-        p = old['provenance']
-        if p['git_dirty'] or p['config'] != dict(config, fingerprint=p['config']['fingerprint']):
+        if archive(old, __file__, job[0]['config']['seed']) != config:
             raise ValueError('unexpected archive')
         if args.report:
             return report(old['results'])

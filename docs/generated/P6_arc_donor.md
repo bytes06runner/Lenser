@@ -6,11 +6,11 @@ First D-269 development scene, COSMOS 40818. Known smooth lens. Shared context 1
 
 Target | Pixels | Mean shared weight | Scene | Loss before → after | Whitened MSE before → after | Conditional energy before → after
 ---|---:|---:|---|---:|---:|---:
-plus | 155 | 1.000 | no_halo | 7.79109 → 5.76821 | 5.60525 → 2.32515 | N/A
-plus | 155 | 1.000 | small | 7.77483 → 5.77177 | 5.58511 → 2.34146 | 0.88907 → 2.86236
-plus | 155 | 1.000 | smooth_noise | 7.67489 → 5.66004 | 5.19980 → 1.90743 | 0.64342 → 2.36105
 minus | 177 | 0.946 | no_halo | 7.32276 → 5.55475 | 4.83844 → 1.97679 | N/A
 minus | 177 | 0.946 | small | 7.24221 → 5.48737 | 4.69036 → 1.85238 | 1.80838 → 3.86740
 minus | 177 | 0.946 | smooth_noise | 7.19504 → 5.43062 | 4.45261 → 1.56945 | 1.29984 → 3.01747
+plus | 155 | 1.000 | no_halo | 7.79109 → 5.76821 | 5.60525 → 2.32515 | N/A
+plus | 155 | 1.000 | small | 7.77483 → 5.77177 | 5.58511 → 2.34146 | 0.88907 → 2.86236
+plus | 155 | 1.000 | smooth_noise | 7.67489 → 5.66004 | 5.19980 → 1.90743 | 0.64342 → 2.36105
 
 Before uses common context alone. After adds the opposite-parity region. Loss is conditional Gaussian negative log density per pixel, omitting the shared constant. Lower is better. Whitened mean square should be near unity under the working model. Energy uses the supplied noiseless injection and propagated source covariance. The smooth_noise rows repeat the injected case with shot variances from the true smooth image. It is a different diagnostic from D-269. The directions share data.
