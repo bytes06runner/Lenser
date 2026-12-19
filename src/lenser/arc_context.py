@@ -43,8 +43,21 @@ def predict(design, prior, training, target, data, var):
     z = splu(k, permc_spec='MMD_AT_PLUS_A').solve(rhs)
     if not np.isfinite(z).all() or np.linalg.norm(k@z-rhs)>1.e-7*np.linalg.norm(rhs):
         raise ValueError('unstable conditional solve')
-    transfer = (e@z).T*wt
     uncertainty = p@z
+    if not np.allclose(uncertainty, uncertainty.T, atol=1.e-5, rtol=1.e-7):
+        # Lens and light coefficients can have very different scales.
+        # Solve the same equations in unit-diagonal coordinates, then
+        # verify in the original units before any symmetrization.
+        diag = k.diagonal()
+        if not np.isfinite(diag).all() or np.any(diag<=0):
+            raise ValueError('invalid precision diagonal')
+        scale = sparse.diags(1/np.sqrt(diag),format='csc')
+        solver = splu((scale@k@scale).tocsc(), permc_spec='MMD_AT_PLUS_A')
+        z = scale@solver.solve(scale@rhs)
+        if not np.isfinite(z).all() or np.linalg.norm(k@z-rhs)>1.e-7*np.linalg.norm(rhs):
+            raise ValueError('unstable scaled conditional solve')
+        uncertainty = p@z
+    transfer = (e@z).T*wt
     np.testing.assert_allclose(uncertainty, uncertainty.T, atol=1.e-5, rtol=1.e-7)
     cov = np.diag(var[target]) + .5*(uncertainty + uncertainty.T)
     np.linalg.cholesky(cov)

@@ -149,3 +149,31 @@ def test_center_changes_linear_term_but_keeps_cost():
     expected = [(r-b-.5*z)@inv@z for z in t.T]
     np.testing.assert_allclose(result['adjusted'],expected)
     np.testing.assert_allclose(np.array(result['raw'])-result['predicted'],expected)
+
+
+def test_asymmetric_prediction_retries_in_scaled_coordinates(monkeypatch):
+    # Inject a tiny solve error that passes the relative residual check
+    # but breaks symmetry in a nearly orthogonal pair of test pixels.
+    real = C.splu
+    calls = []
+    class Perturbed:
+        def solve(self, rhs):
+            answer = self.base.solve(rhs)
+            answer[0,1] += 1.e-6
+            return answer
+    def perturb_first(k, **kw):
+        calls.append(k.diagonal())
+        solver = real(k, **kw)
+        if len(calls)>1:
+            return solver
+        bad = Perturbed()
+        bad.base = solver
+        return bad
+    monkeypatch.setattr(C, 'splu', perturb_first)
+    design = sparse.csr_matrix(np.diag([1.,2.]).tolist()+np.diag([100.,500.]).tolist())
+    train = np.arange(4)<2
+    mu,cov,op = C.predict(design, sparse.eye(2), train, ~train, np.ones(4), np.ones(4))
+    np.testing.assert_allclose(calls, [[2.,5.],[1.,1.]])
+    np.testing.assert_allclose(op, np.diag([50.,200.]))
+    np.testing.assert_allclose(mu,[50.,200.])
+    np.testing.assert_allclose(cov, np.diag([5001.,50001.]))
