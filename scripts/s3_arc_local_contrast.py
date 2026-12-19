@@ -22,6 +22,12 @@ def contrast(scores,grid,radius):
     return scores-np.stack([np.median(scores[...,mask],axis=-1) for mask in around],axis=-1)
 
 
+def veto_calibration(cal,raw):
+    """Preserve each winner but censor its calibration score when unsupported."""
+    supported = np.take_along_axis(raw,peak(cal)[:,None],axis=-1)>0
+    return np.where(supported,cal,0.)
+
+
 def evaluate(cal,rank,raw,near,k,neg,ev):
     cut = np.maximum(0.,np.sort(cal.max(-1)[neg],axis=1)[:,-k-1])
     best = peak(rank)
@@ -55,19 +61,28 @@ def report():
           f'companion. Each evaluation column uses {n} galaxies.\n')
     print('| Score | Cutoff | Calibration flags | Nearby | False | Hits | Quiet |')
     print('|---|---:|---:|---:|---:|---:|---:|')
-    stats = []
+    stats,alternative = [],[]
     for label,transform in [('Raw',lambda x:x),('Local',lambda x:contrast(x,grid,r))]:
         a = transform(cal[:,0])
         cut,counts = evaluate(a,transform(scores),scores,near,k,neg,ev)
         alarms = (a.max(-1)>cut[0])&(cal[np.arange(c),0,peak(a)]>0)
         print(f'| {label} | {cut[0]:.4f} | {alarms.sum()} | '+
               ' | '.join(str(x[0].sum()) for x in counts.values())+' |')
+        veto = veto_calibration(a,cal[:,0])
+        z,other = evaluate(veto,transform(scores),scores,near,k,neg,ev)
+        alternative.append((label,z[0],(veto.max(1)>z[0]).sum(),other))
         stats.append({key:x.mean(1) for key,x in counts.items()})
     print(f"\nRate changes, local minus raw, with exploratory 95% ranges using {len(ev)-1} "
           "paired resamples. Recalculate each cutoff on resampled calibration negatives. "
           "Resample whole evaluation galaxies separately.\n")
     for name,a in stats[0].items():
         print(f'- {name} {interval(stats[1][name]-a)}')
+    print('\n### Sensitivity to the order of calibration and the positivity check\n')
+    print('Keep the winning index fixed and set unsupported calibration maxima to zero before '
+          'determining the cutoff. This is a secondary check prompted by the realized alarm counts.\n')
+    for label,z,flags,other in alternative:
+        print(f"- {label} cutoff {z:.4f}, calibration flags {flags}, false alarms {other['false'][0].sum()}, "
+              f"hits {other['hits'][0].sum()}, quiet hits {other['quiet'][0].sum()}.")
     print('\nThe same source and estimated main lens were used for both score maps. '
           'The companion is used only to report quiet hits. The previously examined maps '
           'do not support confirmatory claims. A collapsed interval cannot establish equivalence.')

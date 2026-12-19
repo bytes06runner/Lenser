@@ -24,3 +24,10 @@ def test_winning_raw_score_and_strict_cutoff_are_required():
     np.testing.assert_array_equal(r['false'],[[False,True]])
     np.testing.assert_array_equal(r['hits'],[[True,False]])
     np.testing.assert_array_equal(r['quiet'],r['hits'])
+
+
+def test_veto_does_not_substitute_second_choice():
+    from scripts.s3_arc_local_contrast import veto_calibration
+    rank = np.array([[8.,9.],[3.,2.]])
+    original = np.array([[4.,-1.],[3.,-2.]])
+    np.testing.assert_array_equal(veto_calibration(rank,original),[[0.,0.],[3.,2.]])
