@@ -22,3 +22,15 @@ def test_max_over_masses_is_before_distance_and_near_boundary():
     arm['repeats']=[6]
     with pytest.raises(ValueError):
         O.summary(arm,grid,[0,0],.3)
+
+
+def test_consensus_does_not_use_supplied_geometry_or_choose_individual_maxima():
+    from scripts import s3_arc_restore as R
+    r = {k:dict(scores=[0.,3.,0.]) for k in R.ARMS[1:]}
+    r['given'] = dict(scores=[-100.,-100.,100.])
+    r['full']['scores'][0] = 6.
+    r['horizontal']['scores'][2] = 6.
+    np.testing.assert_allclose(R.consensus(r),[2.,3.,2.])
+    r['vertical']['scores'][2] = np.nan
+    with pytest.raises(ValueError):
+        R.consensus(r)

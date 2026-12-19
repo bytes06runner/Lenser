@@ -3595,3 +3595,16 @@ target windows. Repeat under independent shot and sky draws shared
 between pixel selections. Require a nearby peak in expectation and on
 the actual exposure before attributing a miss to reconstruction alone.
 Report control maxima separately. No threshold, promotion or new galaxies.
+
+### D-289 | Restore the light fit and combine plausible lens reconstructions
+
+D-288 passed the full-crop location check. Retain its physical grid,
+padded optics and candidate-dependent Gaussian scores. Estimate a
+nonnegative source under each smooth lens, keeping its light fixed
+for the scan. Compare supplied deflections with the fitted translation,
+the D-262 full lens and the D-277 exterior lenses. Fit light on all
+pixels with the same D-262 weights. Average the inferred-lens log
+ratios with equal weights before selecting a mass and location. This
+consensus is an exploratory robustness check. The fits share pixels
+and do not provide independent evidence. Keep both members of each
+development pair. No tuning or calibration on these scenes.
