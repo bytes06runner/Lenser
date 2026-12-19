@@ -38,3 +38,12 @@ def test_companion_difference_at_same_index_and_strict_grid_validation():
     np.testing.assert_allclose(out, [10., 5., .4, -2., 2.])
     with pytest.raises(ValueError):
         location([1., 2.], [3., 4.], [.4, .5], .3)
+
+
+def test_fixed_comparison_preserves_mass_index_and_order():
+    from scripts.s3_arc_starts_gap import pick
+    mask = np.array([False, True, False, True])
+    assert pick([-1., -2., 0., 3.], mask) == [3, 2]
+    assert pick([1., 1., 1., 1.], mask) == [1, 0]
+    with pytest.raises(ValueError):
+        pick([1., np.inf, 0., 0.], mask)

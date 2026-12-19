@@ -3809,3 +3809,16 @@ best nearby minus best distant score and the signed score change at
 the same nearby location on the companion. The companion contrast is
 descriptive and includes different noise. Never use it for selection.
 No independent validation, threshold, promotion or new galaxies.
+
+### D-305 | Explain the remaining location errors at fixed candidates
+
+The D-304 location distances were unchanged. At each restart-selected
+best nearby and distant site and mass, replay the original and chosen
+fits from their saved lens coordinates and refit the brightness.
+Require exact image hashes, objective replay and matching archived
+candidate scores. Contrast the smooth-image error, supplied injection
+change, direct noise and template cost between these candidates.
+Also check the old pair of winners so that candidate switching can
+be distinguished from score changes. The supplied components are
+post hoc, conditional on the data-dependent fits and selected sites.
+No change to the detection rule or calibration.
