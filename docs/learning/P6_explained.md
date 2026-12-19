@@ -511,3 +511,31 @@ approximation to the mirror, then the actual simulated shape. Even a
 closer approximation left much of the error at the strongest false
 peak. The exact shape helped more. We still need to learn whether the
 important detail is in the overall curve or in smaller bends.
+
+### Which bend looks like a dent?
+
+In the [shape check](../generated/P6_arc_shape.md) we took the same
+undented mirrors and checked the spot where the program thought it
+saw a dent. We gave it a better description of the overall curve,
+then a better description of the smaller bends around the rim. Which
+one mattered more depended on the mirror.
+
+The [new search](../research/P6_arc_modes.md) lets the mirror bend
+in more ways. It ignores patterns that those bends could explain.
+That could also hide a genuine dent. We used different galaxies to
+decide how strong a guess must be and to check whether it worked.
+We counted a success only when the guess was strong enough and
+pointed close to the right place. A picture with no dent gives
+the program an opportunity to make a false alarm.
+
+On the picture where the new program raised its hand correctly,
+both programs pointed at exactly the same spot. The new program
+gave that spot a weaker score. It raised its hand because its rule
+for speaking up had changed. It also raised a false alarm on a
+different picture with no dent. On other pictures it moved away
+from the right spot. See the [failure breakdown](../generated/P6_arc_modes_diagnose.md)
+and [score changes](../generated/P6_arc_modes_margin.md).
+
+We kept the original search as the reference. The next clue is in
+pictures where we know there is no dent. We can check which parts
+of the reconstruction make those pictures look suspicious.

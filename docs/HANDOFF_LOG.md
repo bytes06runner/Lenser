@@ -445,3 +445,15 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   approximation left most of the strongest control contribution.
   See docs/research/P6_arc_oracle.md and docs/audits/P6_arc_oracle_review.md.
   Local only. No pending jobs or new galaxies. Holdout remains sealed.
+
+## 2026-12-19 18:46 IST | Account new session | Phase P6 | 3cc1081
+
+- D-297 separated host and angular approximations at fixed control
+  peaks. The dominant contribution varied across development scenes.
+- D-298 through D-300 checked expanded angular freedom on disjoint
+  groups of previously studied development galaxies. The added hit
+  kept the same site and depended on the lower cutoff. Nearby winners
+  decreased and false alarms increased. The advancement rule failed.
+  Keep the original reference. No tuning or independent validation.
+  See docs/research/P6_arc_modes.md and docs/audits/P6_arc_modes_review.md.
+  Local only. No pending jobs, fresh galaxies or sealed access.

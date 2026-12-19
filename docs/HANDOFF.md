@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-19 18:21 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-19 18:46 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-297 separated host and angular approximations at fixed control
+  peaks. The dominant contribution varied across development scenes.
+- D-298 through D-300 checked expanded angular freedom on disjoint
+  groups of previously studied development galaxies. The added hit
+  kept the same site and depended on the lower cutoff. Nearby winners
+  decreased and false alarms increased. The advancement rule failed.
+  Keep the original reference. No tuning or independent validation.
+  See docs/research/P6_arc_modes.md and docs/audits/P6_arc_modes_review.md.
+  Local only. No pending jobs, fresh galaxies or sealed access.
+
 - D-288 through D-296 completed the supplied-model search on the
   same development pairs. Every full-crop oracle winner was nearby.
   Refitting the galaxy to the injection reduced the nearby advantage
@@ -181,10 +191,10 @@ Updated: 2026-12-19 18:21 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Separate smooth ellipsoid approximation from angular perturbation
-  errors at fixed D-293 control directions under both streams. Keep
-  supplied components diagnostic. For persistent discrepancies test
-  a constrained alternative using only the observed image.
+- Diagnose the strongest no-halo D-298 calibration peaks at fixed
+  winning directions. Separate source-grid errors, edge coverage and
+  lens mapping before proposing another method. Leave the cutoffs
+  locked and treat D-298 evaluation as previously examined.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.
