@@ -4872,3 +4872,17 @@ Next split it into the change of representation under subtraction
 and the choice of score weights after subtraction. This is a design
 diagnostic. Do not confuse the linear optimum with achievable search
 performance under uncertain light.
+
+### D-359 | Separate projection loss from score weighting
+
+For each D-358 contrast compute the maximum fixed linear separation
+after source-only or joint subtraction. Freeze actual geometry and
+injected variance. Verify the bound by the independent noise-weighted
+orthogonal projection of the physical difference. Decompose squared
+crop separation into mutually telescoping gaps from omitted support,
+joint projection and final weighting plus retained squared separation.
+Report component shares and largest gap within support at the same
+D-358 rival indices. The source-only projection is a separate reference,
+not nested. Compare the signed smooth bias and original noise under
+the joint projected noise-optimal rule before advocating reweighting.
+Oracle experiments only. No change of any search.

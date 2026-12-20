@@ -193,3 +193,14 @@ extracts much less than the ideal linear contrast. It also guards
 against uncertainty that the ideal comparison ignores. Recompute
 with `python scripts/s3_arc_separation.py` at 18f25f4 and
 `python scripts/s3_arc_separation_report.py` from f33f7d5.
+
+## D-359 — what is lost after choosing the pixels?
+
+Given subtraction P, take the noise covariance PVPᵀ. Whiten Pδ by
+this covariance. Its norm is the best linear separation accessible
+after subtraction, by the same inequality as D-358. Equivalently,
+orthogonally project V⁻¹ᐟ²δ onto the row space of PV¹ᐟ². Check the
+two calculations by direct solve and QR. This optimum ignores
+reconstruction bias. Compare signed offsets before suggesting any
+use. The source-only map has different rows and need not lie between
+the joint projection and the fixed score.
