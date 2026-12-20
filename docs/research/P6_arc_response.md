@@ -340,3 +340,36 @@ a sufficiently small positive step. The finite collection of controls
 then admits a common step exactly when every control admits one.
 No strength recovered the nearest trial on these stored maps.
 This restriction says nothing about a different nuisance direction.
+
+## D-365 — predict grid errors from the rest of the galaxy
+
+[Vegetti and Koopmans](https://arxiv.org/abs/0805.0201) model source
+structure and lens perturbations jointly. [Ephremidze et al.](https://arxiv.org/abs/2502.18571)
+show why a source model can mimic substructure. In [D-295](../generated/P6_arc_origin_shift.md)
+moving a finite source grid changed some winners. Here the question is
+whether its variations tell us the direction and size of a mistake on
+pixels the predictor cannot see. A translated finite grid also moves
+its boundary. This does not isolate interpolation alone.
+
+Let E denote exterior pixels, H the eligible pixels and A the original
+joint exterior prediction operator. Use the D-361 covariance C = LLᵀ.
+For each grid phase k form the blurred source design B with fixed
+deflections. Solve (B_Eᵀ V⁻¹ B_E + prior) z = B_Eᵀ V⁻¹ y_E with the
+same signed coefficients as the source part of D-361. Write F_k y_E
+for B_H z. Keep A and its lens contribution fixed. Whiten the changes
+L⁻¹(F_k − F_0)y_E. Their span equals that of the mean-centered
+predictions. For an orthonormal basis Q and a simulation component v
+measure ‖QᵀR(v)‖² / ‖R(v)‖² with R(v) = L⁻¹(v_H − A v_E).
+An isotropic rank r frame has expected fraction r / |H| by rotational
+symmetry. Compare the components using the same random frames. These
+geometric controls do not model correlated galaxy structure.
+
+Alignment alone says nothing about the sign of the needed correction.
+Predict a signed error b = L⁻¹(mean F_k − F_0)y_E. On controls compare
+squared errors before and after subtracting b from L⁻¹(y_H − A y_E)
+and from L⁻¹(μ_H − A y_E), where μ is the noiseless control mean.
+The latter includes propagated exterior noise. For injections propagate
+the known halo change alone through the same frozen operator for
+diagnosis. Subtract its dot product with the existing nearest whitened
+template from the old signed term. This test omits changes in fitted
+geometry, weights and templates. It cannot replace a paired replay.

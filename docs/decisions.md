@@ -4990,3 +4990,31 @@ a nearest win in these views even with a separate best strength
 per view. Stop adjusting the common halo direction. A next diagnostic
 should estimate smooth reconstruction uncertainty from the exterior
 without defining the error using a halo template.
+
+### D-365 | Can exterior source-grid changes predict reconstruction errors?
+
+Reuse all D-361 development pairs and its nearby subset. Fix the same
+masked fit, variance, lens, blur, prior, joint transfer and whitening.
+Use D-295 origins for signed light-only refits on exterior pixels.
+Do not use D-295's full-image normalization. Freeze predictions before
+reading diagnostic components. Check invariance to hidden observations.
+
+Use the span of whitened changes from the original grid. Retain singular
+values above the largest times machine epsilon times the larger matrix
+dimension. Report fractions of smooth, direct noise and injected residual
+energy in the span. Use 256 seeded isotropic frames per disk of the same
+rank and dimension, shared across scenes and streams. Show rank/dimension
+and the upper empirical 95th percentile as descriptive checks. Require
+smooth alignment above that reference in all controls and nearby
+injections, and a smooth-minus-halo gap above zero and its corresponding
+paired random reference in every nearby injection. No pooled rescue.
+
+Also test a signed prediction, the equal-origin mean change from the
+original source prediction. Compare control error against noiseless
+held light and observed values using fixed D-361 whitening. Require
+both to decrease in every control. Measure how applying that change
+to the exterior halo alone would affect the nearest wide cubic signed
+term with the fit and filter fixed. Require no decrease in every nearby
+view. No detector changes during this check. On failure stop this
+candidate. Otherwise require the D-361 paired screen separately before
+any promotion. No new galaxies or access to the independent holdout.
