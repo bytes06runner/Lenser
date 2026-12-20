@@ -37,7 +37,7 @@ a small halo. Lenser is an independent project. We have no matched benchmark aga
 
 The [registered study](docs/claims.md) found that classifiers can be confident and wrong when
 observing conditions change. None of the tested repairs passed the overall transfer criteria.
-Our [current work](docs/research/P6_arc_trace.md) traces light from several distorted images back
+Our [current work](docs/research/P6_arc_bank_error.md) traces light from several distorted images back
 to the same background galaxy. We found more matching regions, but errors in the reconstructed
 galaxy can still resemble a halo. The final localization holdout remains sealed.
 
@@ -90,8 +90,10 @@ The revised recipe was already ahead at the same training epoch. The optimizer, 
 | [Explain repeated peaks](docs/generated/P6_arc_repeat_terms.md) | Holding proposals fixed, removing the simulated smooth mismatch erased 5/5 positive preferences near injections. Removing direct noise alone erased 0/5. |
 | [Predict errors from other arcs](docs/generated/P6_arc_bank_error.md) | The protected predictor reduced smooth error in 6/6 groups versus no correction. Control peaks did not increase in 8/16. Positions improved in 2/6. The signed response held up in 1/6 at fixed fit and 2/6 after refitting. |
 | [Trace the change after refitting](docs/generated/P6_arc_bank_factors.md) | The weights used to borrow information from other arcs contributed most to the fitted correction change in 5/6 near comparisons. |
+| [Protect the average pattern](docs/generated/P6_arc_mean_gain.md) | Control peaks stayed flat or fell in 8/16. Positions improved in 2/6. Signed response was preserved in 0/6 at fixed fit and 4/6 after refitting. |
+| [Protect each trial and its local slopes](docs/generated/P6_arc_local_gain.md) | Control peaks stayed flat or fell in 9/16. Positions improved in 2/6. Signed response was preserved in 2/6 at fixed fit and 4/6 after refitting. |
 
-The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns contributed more than covariance changes in 6/6 nearby comparisons. [Independent checks](docs/audits/P6_arc_bank_error_review.md). See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).
+The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns contributed more than covariance changes in 6/6 nearby comparisons. On these sites [no fixed blend](docs/generated/P6_arc_paired_bound.md) of the earlier corrections preserved every paired response. The [position bounds](docs/generated/P6_arc_blend_position.md) apply only to those archived maps. [Independent checks](docs/audits/P6_arc_bank_error_review.md). See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).
 
 ### Pre-registered tests (stage 1, `prereg-v1`)
 

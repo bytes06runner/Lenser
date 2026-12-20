@@ -1,7 +1,23 @@
 # HANDOFF
-Updated: 2026-12-20 17:14 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 17:48 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-343 through D-353 complete. Start with the [method and commands](research/P6_arc_bank_error.md)
+  and [audit](audits/P6_arc_bank_error_review.md). No detector passed.
+  These are repeated, selected development locations. The [gain change](generated/P6_arc_gain_inputs.md)
+  was more sensitive to changes of protected patterns than to covariance.
+- [Soft protection](generated/P6_arc_mean_gain.md) improved error prediction
+  but weakened the frozen signal. [Local protection](generated/P6_arc_local_gain.md)
+  did not improve the closer-winner count. No operational changes.
+  [Global](generated/P6_arc_paired_bound.md) and [adaptive](generated/P6_arc_blend_position.md)
+  blend limits apply only to the enumerated methods.
+- [ResNet follow-up](generated/P3_resnet_views.md) used internal validation,
+  without retraining or test evaluation. Keep both P3 reference scores.
+  Prior CI collection and macro-generation failures fixed, all jobs passed at 0d52302.
+- No pending numerical job. No holdout access. Earlier session details below
+  are historical. Keep private material local.
+
+### Earlier sessions
 - D-335 through D-342 complete. Read the [research and replay instructions](research/P6_arc_trace.md)
   and [independent checks](audits/P6_arc_trace_review.md). The public README
   now separates image classification, blind development search and local diagnostics.
@@ -15,7 +31,6 @@ Updated: 2026-12-20 17:14 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   No running task from this comparison. Earlier local-only status
   below is historical. Private pilot, caches and raw data stay local.
 
-### Earlier sessions
 - D-329 through D-334 complete at 8444f0e. [Methods and replay commands](research/P6_arc_sector_release.md)
   and [independent review](audits/P6_arc_sector_release_review.md).
 - Opposing contributions cancel in the weak paired response. Lens movement
@@ -289,21 +304,21 @@ Updated: 2026-12-20 17:14 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-343 proposed, not run. Check the existing common-exterior design
-  and D-327 through D-342 failures first. Ask whether surrounding
-  arcs predict the signed smooth score error across offsets. Use
-  image-only features with each candidate disk, its guard and all
-  validation pixels excluded. Simulator components are for scoring
-  only. D-338 score maps alone cannot fit a new image predictor.
-- Before any search, compare with unchanged scores and low-overlap
-  controls. Check prediction error, paired halo response after refit,
-  position error and control increases on every development group.
-  Guard against fitting away the highly repeatable genuine halo term.
-  Record failures and keep the original detector unless all checks pass.
-- Only after those screens, design an independent development test for
-  blind localization and false alarms. Check D-265 history and content
-  hashes for reuse. Keep v3 sealed. Review before P7. No GPU required
-  for the archive reports. Roman requires verified coordinates and download approval.
+- D-354 proposed, not run. Shift from reweighting existing maps to
+  testing the physical halo templates. On the D-338 near positions,
+  compare the fitted deflection response with the simulated perturbation
+  under fixed versus refitted source brightness and lens geometry.
+  Check D-269, D-295, D-317 and D-339 for duplicate interventions first.
+  Separate detector-plane mismatch before exterior subtraction from
+  mismatch introduced by the exterior. Use known truth for diagnosis
+  only. Fix the question and screen in the decision log before measuring.
+- If a new method is justified, require image-only predictions, controls,
+  signed transfer and localization before an independent development
+  search. Keep v3 sealed. No P7 promotion without review and approval.
+- For ResNet training, isolate schedule and duration in a matched
+  ablation with separate selection and evaluation subsets of the original
+  training folder. Never use the existing test folder for selection.
+  Estimate training cost from the committed histories before scheduling.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -359,10 +374,11 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
-cat docs/research/P6_arc_trace.md docs/audits/P6_arc_trace_review.md
+cat docs/research/P6_arc_bank_error.md docs/audits/P6_arc_bank_error_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
-.venv/bin/python scripts/s3_arc_repeat_transfer.py
-.venv/bin/python scripts/s3_arc_repeat_terms.py
+.venv/bin/python scripts/s3_arc_local_gain_report.py
+.venv/bin/python scripts/s3_arc_paired_bound.py
+.venv/bin/python scripts/p3_resnet_views_report.py
 .venv/bin/python scripts/make_readme.py --check
 .venv/bin/python -m pytest -q tests/test_arc*.py tests/test_s3_cross_arc.py tests/test_repo_hygiene.py
 # Older work

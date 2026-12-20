@@ -569,3 +569,15 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   See [replay](research/P6_arc_trace.md) and [review](audits/P6_arc_trace_review.md).
 - Next check whether other visible arcs predict the signed error
   without removing the simulated halo. No pending job from this work.
+
+## 2026-12-20 17:48 IST | P6 Stage 3 | D-343 through D-353 | 5e54066
+
+- Recovered D-348 and verified the changing bank was the larger
+  contribution. D-349 and D-353 failed, despite lower error than
+  unchanged on the development controls. No blind search or refit
+  promotion. See [diagnostics](research/P6_arc_bank_error.md) and
+  [independent checks](audits/P6_arc_bank_error_review.md).
+- Both P3 ResNet recipes evaluated on internal validation with square
+  symmetries. No new external comparison or test score. CI fixes verified.
+- Next isolate template mismatch before and after exterior projection.
+  No active numerical job, new galaxies, private uploads or holdout access.
