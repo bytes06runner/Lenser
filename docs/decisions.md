@@ -4407,3 +4407,28 @@ the original disk against its opposite plus the diagonal sectors.
 Use the inherited minimum support, contrast and budget. No target
 light or true location in selection. Geometry alone cannot establish
 a detection. Keep all unavailable cases. No scoring in this step.
+
+### D-336 | Prevent matched pixels from subtracting the small template
+
+D-335 found widespread matches and some instability. Test the original
+D-307 disks only, with the exact D-335 geometry. Before any blind
+ranking, use each trial's smaller TNFW pattern from the fitted source.
+Predict with D-312 source elimination. Compare no donor, self, original
+opposite high, expanded high and matched low. Repeat expanded high
+and low with a source-only donor update constrained to annihilate the
+smaller exterior-residualized template at the donor. Propagate full
+covariance. Unavailable means no update. Propagate both mass templates
+and record signed scores and energies. Never use the injected field
+for fitting, matching, protection or ranking.
+
+Candidate is protected expanded high. Keep the D-327 strict observed
+and conditional control MSE requirement against no correction and
+self within each galaxy and stream, using the same baseline whitening.
+Also require lower control predictive loss than protected low, no
+higher maximum control score across either mass on each sampled disk
+than no donor, and higher small-template injected score and paired
+change than no donor at every sampled site inside the existing location
+tolerance. Report frozen simulated response and refitted paired
+projection separately. No complete search, deployment, recalibration
+or independent-galaxy interpretation. The existing location-selected
+patches are diagnostics only.
