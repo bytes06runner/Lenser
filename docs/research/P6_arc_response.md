@@ -160,3 +160,26 @@ smooth mismatch can overturn the ranking independently on these fixed
 maps. This is neither a lens-model validation nor a performance gain.
 Run `python scripts/s3_arc_oracle_grid.py` at 6fd898e then
 `python scripts/s3_arc_oracle_grid_report.py` from 3d5bde9.
+
+## D-358 — noise units for the position margin
+
+[Earlier information analysis](P3_information_limit_prior_work.md)
+and [sensitivity maps](https://arxiv.org/abs/2111.08718) motivate
+separating weak physical contrast from losses specific to a search.
+The earlier local penalized cost is a different quantity. Consider a
+fixed linear score comparing two noiseless model crops with difference
+δ. Use the injected image's diagonal variance V from the development
+simulator (absolute mean plus squared sky noise). For filter w, the
+mean separation divided by fresh noise deviation is wᵀδ/√(wᵀVw).
+Cauchy–Schwarz gives the maximum ‖V⁻¹ᐟ²δ‖ on any specified support.
+This is a linear comparison with a common variance yardstick. Alternative
+variances may differ. It is not a bound on all nonlinear detectors.
+
+Write P for the frozen exterior subtraction and C for the frozen joint
+target covariance. The actual score difference has filter
+w = Pᵀ C⁻¹ P δ. With exact templates its isolated signal margin against
+the rival, including cost, is wᵀδ/2. This holds also when the competing
+response is zero. The smooth offset and observed noise contribution
+are measured in the same units. The fit depends on the original noise.
+These ratios are neither significances nor measured selection rates.
+The highest scoring distant rival is selected after observing scores.

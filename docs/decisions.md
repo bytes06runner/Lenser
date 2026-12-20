@@ -4851,3 +4851,17 @@ D-357 [physical comparison](generated/P6_arc_oracle_grid.md) passes
 the ideal closure check but the strongest possible supplied template
 does not restore the observed location. Compare the pairwise physical
 separation with noise and smooth offsets before testing further light fits.
+
+### D-358 | How much of the ideal pairwise separation survives?
+
+Replay D-357 at supplied geometry, light and halo profile. Use each
+grid alternative and an added no-halo alternative separately. Compare
+the best linear separation on the model crop, raw target, target plus
+exterior and the actual frozen target score difference. Divide by the
+standard deviation of a new noise draw under the injected mean.
+Check the transpose by reproducing D-357 terms and the norm bound.
+Compare actual smooth and noise offsets to ideal margins. For spatial
+rivals report the nearest trial, the highest observed score outside
+the original tolerance, and the weakest full-crop separation outside
+it. Use all sites and streams. No optimization by observed outcomes,
+false-positive inference, detector change or new images.
