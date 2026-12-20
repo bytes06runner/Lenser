@@ -99,3 +99,14 @@ def test_frozen_interventions_keep_cost_and_rerank():
     np.testing.assert_array_equal(v,[[9.,4.],[9.,-1.],[-1.,7.],[-1.,2.]])
     with pytest.raises(AssertionError):
         interventions(q,[9.,5.])
+
+
+def test_repeat_uses_aligned_scores_before_selection():
+    from scripts.s3_arc_fine_repeat import repeat
+    grid = np.array([[0.,0.],[1.,0.],[-1.,0.]])
+    vals = [[3.,4.,0.],[3.,0.,4.]]
+    z = repeat([grid,grid],vals)
+    assert z[2]==0 and z[0]==z[-1]==3.
+    np.testing.assert_array_equal(z[3],[1,2])
+    with pytest.raises(AssertionError):
+        repeat([grid,grid[::-1]],vals)

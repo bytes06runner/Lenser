@@ -4491,3 +4491,18 @@ winner changes and exact index agreement across streams. These
 simulator-only readouts are unavailable for a real observation.
 Do not feed true position, control residual or injected difference
 back into the algorithm. No thresholds, site removal or tuning.
+
+### D-340 | Does a repeated exposure improve local ranking?
+
+D-339 found that suppressing both direct nuisance terms moved the
+chosen point closer on the nearby high-overlap disks. Test a practical
+noise check on the original D-338 observed maps only. With both noise
+streams of the same scene aligned on their common trial grid, take the
+arithmetic mean of their scores before position selection and position
+averaging. Compare each method with its own mean center. Record the
+paired change, whether the peak moves closer on every nearby disk,
+and whether control peaks or position-averaged control scores rise
+on any disk. Compare mean-score peak distance with mean individual
+distance. The mean score is a consensus statistic, not a joint
+likelihood or independent replication. Do not remove shared errors,
+combine controls with injections during prediction, or modify selection.
