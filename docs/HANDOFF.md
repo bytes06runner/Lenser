@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-20 21:19 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 21:24 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-355 complete. The [cubic source](generated/P6_arc_spline.md)
+  improved template agreement in the selected views. Locations and
+  control peaks failed the full screen. No detector change.
+- Next D-356 tests how much of the residual can remain while keeping
+  the nearest trial ahead. No active jobs, no new data or holdout.
+
+### Prior checkpoint
 - D-354 complete. See [response](generated/P6_arc_response.md),
   [method](research/P6_arc_response.md) and [audit](audits/P6_arc_response_review.md).
   Supplied galaxy light helped consistently even with fitted lens rays.
@@ -312,10 +319,9 @@ Updated: 2026-12-20 21:19 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-355 proposed. Compare nonnegative cubic spline and bilinear
-  exterior light fits at frozen lens and weights. Replay D-338
-  templates, controls, noise pairs and localization. Decide before
-  measuring which outcomes permit further development.
+- D-356 proposed. Use the D-355 archive to separate smooth mismatch
+  and noise as limits on local rankings. Include the extremes and the
+  continuous range. No data-driven correction or blind use of truth.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -380,6 +386,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_bank_error.md docs/audits/P6_arc_bank_error_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_spline_report.py
 .venv/bin/python scripts/s3_arc_response_report.py
 .venv/bin/python scripts/s3_arc_local_gain_report.py
 .venv/bin/python scripts/s3_arc_paired_bound.py

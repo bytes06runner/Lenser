@@ -37,7 +37,7 @@ a small halo. Lenser is an independent project. We have no matched benchmark aga
 
 The [registered study](docs/claims.md) found that classifiers can be confident and wrong when
 observing conditions change. None of the tested repairs passed the overall transfer criteria.
-Our [current work](docs/research/P6_arc_bank_error.md) traces light from several distorted images back
+Our [current work](docs/research/P6_arc_response.md) traces light from several distorted images back
 to the same background galaxy. We found more matching regions, but errors in the reconstructed
 galaxy can still resemble a halo. The final localization holdout remains sealed.
 
@@ -92,6 +92,8 @@ The revised recipe was already ahead at the same training epoch. The optimizer, 
 | [Trace the change after refitting](docs/generated/P6_arc_bank_factors.md) | The weights used to borrow information from other arcs contributed most to the fitted correction change in 5/6 near comparisons. |
 | [Protect the average pattern](docs/generated/P6_arc_mean_gain.md) | Control peaks stayed flat or fell in 8/16. Positions improved in 2/6. Signed response was preserved in 0/6 at fixed fit and 4/6 after refitting. |
 | [Protect each trial and its local slopes](docs/generated/P6_arc_local_gain.md) | Control peaks stayed flat or fell in 9/16. Positions improved in 2/6. Signed response was preserved in 2/6 at fixed fit and 4/6 after refitting. |
+| [Supply the simulated source light](docs/generated/P6_arc_response.md) | At fixed fitted geometry, the supplied light reduced target pattern error after exterior subtraction in 6/6. This requires simulation truth. |
+| [Fit smoother light from the image](docs/generated/P6_arc_spline.md) | Against the original target-only maps, error fell in 6/6. Peaks moved closer in 1/6. The nearest trial won in 0/6. Control peaks stayed flat or fell in 8/16. |
 
 The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns contributed more than covariance changes in 6/6 nearby comparisons. On these sites [no fixed blend](docs/generated/P6_arc_paired_bound.md) of the earlier corrections preserved every paired response. The [position bounds](docs/generated/P6_arc_blend_position.md) apply only to those archived maps. [Independent checks](docs/audits/P6_arc_bank_error_review.md). See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).
 

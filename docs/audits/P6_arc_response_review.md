@@ -18,3 +18,14 @@ can rise when reference power falls. The mask dependence is substantial.
 The light swap removes noise, regularization and representation error
 together. Exterior counts can contain some injected signal. Views repeat
 the same galaxies and locations. No out-of-sample or detection claim.
+
+## D-355
+
+A separate reviewer checked the predecision, matched the nearby rows
+to D-354 and recomputed the [screen](../generated/P6_arc_spline.md)
+from the D-355 archive. The original maps agree with D-338 at every
+trial. Although cubic improved template fidelity, its distances tied
+the linear refit throughout. Some control scores rose. Checks compare
+the sparse cubic basis to independent spline sampling including boundaries,
+blank held data and weights during fitting, and exercise score signs and
+ties. No new held-out performance follows.

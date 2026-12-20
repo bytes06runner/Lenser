@@ -590,3 +590,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Joint exterior subtraction lowered signal power on targets alone.
 - Next D-355 tests positive spline light fits using exterior pixels.
   No active run, detector changes, fresh data or holdout access.
+
+## 2026-12-20 21:24 IST | P6 Stage 3 | D-355 | af06817
+
+- D-355 complete. The [cubic source](generated/P6_arc_spline.md)
+  improved template agreement in the selected views. Locations and
+  control peaks failed the full screen. No detector change.
+- Next D-356 tests how much of the residual can remain while keeping
+  the nearest trial ahead. No active jobs, no new data or holdout.
