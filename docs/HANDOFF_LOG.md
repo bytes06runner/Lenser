@@ -540,3 +540,21 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   ahead of origin. Resume in this checkout. No pending job from this work,
   no GPU launch, new galaxies, holdout access, publication or push.
 - Next isolate the paired projection loss in the saved folds before refitting.
+
+## 2026-12-20 16:24 IST | Account new session | Phase P6 | 8444f0e
+
+- D-329 through D-334 complete at 8444f0e. [Methods and replay commands](research/P6_arc_sector_release.md)
+  and [independent review](audits/P6_arc_sector_release_review.md).
+- Opposing contributions cancel in the weak paired response. Lens movement
+  gives the largest conditional loss in that stream, with substantial light
+  and cold-start effects. [Signed split](generated/P6_arc_sector_split.md)
+  and [release table](generated/P6_arc_sector_release.md).
+- [Bounded weights](generated/P6_arc_sector_mix.md) improved one projection
+  but failed the screen. [No global fraction works](generated/P6_arc_sector_limit.md).
+  [Donor guidance](generated/P6_arc_sector_guidance.md) loses on both
+  streams of the middle galaxy. [Opposite windows](generated/P6_arc_sector_rays.md)
+  have little reverse ray overlap. The new gate also fails. No promotion.
+- Keep original detector and thresholds. Development simulations only,
+  no fresh galaxies, no holdout, no paper change or external push.
+  Local main ahead of origin. No pending job from this work.
+- Next compare possible partners by shared source coverage with all candidate pixels masked.

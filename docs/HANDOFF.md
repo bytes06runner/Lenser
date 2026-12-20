@@ -1,7 +1,22 @@
 # HANDOFF
-Updated: 2026-12-20 11:45 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 16:24 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-329 through D-334 complete at 8444f0e. [Methods and replay commands](research/P6_arc_sector_release.md)
+  and [independent review](audits/P6_arc_sector_release_review.md).
+- Opposing contributions cancel in the weak paired response. Lens movement
+  gives the largest conditional loss in that stream, with substantial light
+  and cold-start effects. [Signed split](generated/P6_arc_sector_split.md)
+  and [release table](generated/P6_arc_sector_release.md).
+- [Bounded weights](generated/P6_arc_sector_mix.md) improved one projection
+  but failed the screen. [No global fraction works](generated/P6_arc_sector_limit.md).
+  [Donor guidance](generated/P6_arc_sector_guidance.md) loses on both
+  streams of the middle galaxy. [Opposite windows](generated/P6_arc_sector_rays.md)
+  have little reverse ray overlap. The new gate also fails. No promotion.
+- Keep original detector and thresholds. Development simulations only,
+  no fresh galaxies, no holdout, no paper change or external push.
+  Local main ahead of origin. No pending job from this work.
+
 - D-327 and D-328 COMPLETE at d89aae3. Both archives are committed.
   Reporting setup fixed at 33afbe8. No simulation rerun needed.
   [Method](research/P6_arc_sector_error.md) · [Review](audits/P6_arc_sector_error_review.md)
@@ -260,23 +275,21 @@ Updated: 2026-12-20 11:45 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-329 proposed, not started. Start with archived D-328 folds and
-  scripts/s3_arc_sector_pairs_report.py. Break down the paired projection
-  by site and window on ALL streams, including 38709 B against A.
-  Show raw numerator and reference energy before ratios. Separate
-  uncorrected paired change, self subtraction and learned increment
-  using residual columns and injection direct. Require exact closure.
-  Check if a weak denominator or a single window drives the result.
-- If still ambiguous, plan a small D-307 replay with the same guards.
-  Freeze the control mapping, vary the signal-dependent shot term,
-  then allow source and lens refits separately and jointly. Track
-  interactions and bound hits. Simulation truth for diagnosis only.
-  Require better signed prediction than both references on every
-  control group and stable paired signal before changing any score.
-- Only then check nearby scores, paired localization and negative alarms
-  before new galaxies. Follow D-265 exclusions and content hashes.
-  Keep v3 sealed, require independent review before P7. Roman still
-  requires verified coordinates and download approval.
+- D-335 proposed, not run. Check coverage before training. Reuse the D-327
+  common exterior and its guarded windows. Rebuild the exterior-only ray
+  maps and match each validation sector against ALL other reserved sectors
+  on the source grid. Compare reverse, same and parity-agnostic coverage
+  with angular opposition. Record absent support and stability across
+  noise streams. D-328 restored fits expose other sectors and cannot
+  select alternative donors safely. Read D-307 through D-316 first.
+- If coverage permits, use geometry alone for selection. Compare to
+  brightness/radius-matched low overlap and unadjusted/self predictions.
+  Otherwise redesign disjoint coverage first. Keep all failures. Require
+  strict transfer and frozen plus refitted signal checks before any search.
+- Check control alarms and actual localization before drawing fresh
+  galaxies. Use D-265 history and content hashes. Keep v3 sealed and
+  require independent review before P7. Roman needs verified coordinates
+  and download approval. No need to rerun D-330 or D-334.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -331,7 +344,8 @@ Updated: 2026-12-20 11:45 IST | Account: new session | Phase: P6 Stage 3 develop
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Current work. Stop here for the sector review. Older commands below are optional.
+# Read the current summary first. Commands after this are optional.
+cat docs/research/P6_arc_sector_release.md docs/generated/P6_arc_sector_rays.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 .venv/bin/python scripts/s3_arc_sector_error_report.py
 .venv/bin/python scripts/s3_arc_sector_pairs_report.py
