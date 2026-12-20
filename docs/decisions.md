@@ -4782,3 +4782,22 @@ The supplied source reduced mismatch throughout. Exact centering
 and a new fit of the same light basis did not. Prioritize an
 image-only change to the light representation. Keep lens and held
 pixels fixed and distinguish response fidelity from localization.
+
+### D-355 | Replace the light basis in the finite response only
+
+Use the D-338 sites, all controls, both noise streams and the target
+pixels alone. Reproduce every uncorrected map. Fix geometry, exterior,
+weights, covariance and residual data. Change only the finite response
+and its corresponding cost, over the complete disk at the search mass.
+Use nonnegative exterior-only brightness at the original grid spacing
+with cubic cardinal splines and the same coefficient gradient penalty.
+Compare with the identical refit on linear hats and the original
+nonlinear fit. No width choice from this experiment. Different support
+and effective smoothness are part of the intervention.
+
+Require lower joint relative squared mismatch at the nearest trial on
+every D-354 injection than both alternatives, no higher peak in each
+control, closer winners and no loss of signed fixed response or paired
+nearest score change versus both on every nearby view. Report ties
+as unchanged. Preserve failures. Do not replace the detector, rank
+across disks, select more sites, tune the threshold or open the holdout.

@@ -75,3 +75,18 @@ test mass inference. Neither their detection fractions nor a classifier's
 accuracy are comparable to these known-location response errors. A
 prospective comparison needs the same lenses, mass definition, optics,
 noise, search region, angular tolerance and whole-image false alarm budget.
+
+## D-355 — change the slope of the reconstructed light
+
+[Source-model comparisons on Abell S1063](https://arxiv.org/abs/2502.18571)
+warn that a convincing clump can depend on how light is represented.
+[Correlated regularization](https://arxiv.org/abs/2202.09378) motivates
+tracking smoothing choices. Here the experiment is a separate numerical
+test. A linear hat changes slope abruptly at a grid knot. A cubic
+B-spline has continuous first and second derivatives. That may stabilize
+small finite shifts but may also blur a real edge. Fit nonnegative
+coefficients directly, without interpolating a pre-existing image.
+Use the same neighboring-coefficient penalty on both bases. Freeze
+the original covariance and exterior operator to measure template
+changes alone. This is a diagnostic score, not a refit of the full
+likelihood in the new basis.
