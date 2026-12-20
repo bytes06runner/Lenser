@@ -218,3 +218,14 @@ retained by the image in general.
 
 Recompute with `python scripts/s3_arc_projection_gap.py` at 312d197
 and `python scripts/s3_arc_projection_gap_report.py` from 605e90f.
+
+## D-360 — which pixels are available?
+
+The squared linear separation from D-358 adds across independent
+detector pixels in the simulator. Optical mixing occurs before the
+independent noise draws. A guard excludes neighboring pixels to avoid
+sharing the same pre-blur light with a fit. Split the unused contrast
+by region and check the actual support of the truncated blur matrix.
+Define eligible as no overlap with fit pixels under this numerical
+operator. Eligibility is not statistical independence of the source
+or a guarantee of useful signal after subtraction.

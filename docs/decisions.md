@@ -4891,3 +4891,16 @@ D-359 [projection budget](generated/P6_arc_projection_gap.md) favors
 examining omitted pixels and the exterior map before any further
 weight tuning. With truth supplied, noise-optimal weighting fails to
 rank the center above the no-halo alternative throughout.
+
+### D-360 | Where is the unused physical contrast?
+
+On the D-358 full-crop differences split the squared optimal linear
+contrast into disjoint pixel sums. Partition into target, retained
+exterior, opposite sector, other sectors, and remaining optical guard
+pixels. Attribute overlapping guard footprints to a shared group.
+For each region outside the fit, find the subset with no optical
+overlap with the retained exterior. Check support, target and crop
+totals against D-358 for every rival. Use the D-358 rival indices
+and summarize without changing any masks or using observations to
+choose pixels. Report the capacity of the eligible unused region.
+No fit on guarded pixels or decision based on an injected location.
