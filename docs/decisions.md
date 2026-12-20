@@ -4213,3 +4213,14 @@ the original centre with D-320. Report the winner minus nearest gap
 under control and injection with the same positions as D-324. The
 source, masks, variance and donor selection are specific to each
 exposure. This uses simulation truth for diagnostics alone. No tuning.
+
+### D-326 | Can removing either signed error term alone fix this ranking?
+
+The [fixed winner margins](generated/P6_arc_preference.md) can hide
+a different candidate taking over. Repeat the D-282 bookkeeping
+on the archived D-325 small-template bank with unchanged fits, costs
+and covariance. Re-rank all positions with both error terms, either
+term alone, and neither. Report exact nearest and tolerance separately
+and show the no-halo counterpart. No detector has access to this
+decomposition. It neither refits the lens nor removes the dependence
+of an estimated operator on noise.

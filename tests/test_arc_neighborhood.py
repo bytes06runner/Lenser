@@ -106,3 +106,12 @@ def test_decomposition_with_multiple_physical_positions():
     probes[:,0] += 1
     with pytest.raises(AssertionError):
         decompose(probes.T@probes)
+
+
+def test_reranking_reselects_after_removing_each_error():
+    from scripts.s3_arc_rerank import ranks
+    x = np.array([[0.,3.,0.,-1.],[5.,1.,0.,-1.],[0.,1.,4.,-1.]])
+    r = ranks(x,np.array([.01,.1,.4]),.3)
+    assert r['both'][0]==r['smooth only'][0]==1
+    assert r['noise only'][0]==2 and not r['noise only'][2]
+    assert r['neither'][:3]==(0,True,True)
