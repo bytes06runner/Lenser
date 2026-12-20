@@ -30,3 +30,15 @@ def test_hidden_pixels_cannot_change_light():
     np.testing.assert_array_equal(fit(),x)
     y[0] = -100
     np.testing.assert_allclose(fit(),[0.,1.5],atol=1e-6)
+
+
+def test_score_direction_and_perfect_response():
+    from scripts.s3_arc_spline_report import compare, checks
+    grid = np.array([[1.,0.],[2.,0.]])
+    xy = np.array([2.,0.])
+    pair = {i:({'power':float(i), 'maps':{'a':dict(scores=[0.,i-.5],
+                   energy=[1.,1.],terms=[[0.,0.],[0.,float(i)],[0.,0.]])}},grid,xy)
+            for i in (0,1)}
+    v = np.array([compare(pair,'a')])
+    np.testing.assert_array_equal(v,[[0.,0.,0.,1.,1.,1.]])
+    assert [bool(a[0]) for a in checks(v,v,np.array([True]))]==[True,False,False,True,True]
