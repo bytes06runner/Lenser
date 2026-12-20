@@ -128,3 +128,26 @@ def test_exact_two_row_witness_cannot_use_zero_or_touching_endpoints():
     for _,r in rows:
         r["flat"] = 0
     assert witness(rows,["a","b","flat"]) is None
+
+
+def test_local_position_protection_matches_explicit_neighborhood_constraints():
+    from lenser.arc_bank_error import local_weights, protected_gain
+    rng = np.random.default_rng(353)
+    grid = np.array([[0.,0.],[1.,0.],[0.,1.],[-1.,0.],[0.,-1.]])
+    target = np.arange(16)<3
+    donor = ~target
+    b = rng.normal(size=(16,16))
+    cov = b @ b.T + np.eye(len(b))
+    t = rng.normal(size=(len(b),len(grid)))
+    filters = rng.normal(size=(len(grid), target.sum()))
+    op,ranks = local_weights(cov,target,donor,t,filters,grid,1.)
+    assert ranks == [3,2,2,2,2]
+    for j in range(len(grid)):
+        basis = (np.column_stack([t[:,0],t[:,1]-t[:,3],t[:,2]-t[:,4]]) if not j else t[:,[0,j]])
+        gain,_ = protected_gain(cov,target,donor,basis)
+        np.testing.assert_allclose(op[j],filters[j]@gain,atol=1.e-12)
+    raw,_ = local_weights(cov,target,donor,t,filters,grid,1.,slopes=False)
+    np.testing.assert_allclose(np.diag(raw@t[donor]),0.,atol=1.e-12)
+    perm = rng.permutation(len(grid))
+    changed,_ = local_weights(cov,target,donor,t[:,perm],filters[perm],grid[perm],1.)
+    np.testing.assert_allclose(changed,op[perm],atol=1.e-12)

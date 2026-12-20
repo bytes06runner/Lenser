@@ -43,3 +43,35 @@ def mean_gain(cov, target, donor, templates, *, scatter=True):
         deviation = templates[donor] - mean[donor]
         adjusted[np.ix_(donor, donor)] += deviation @ deviation.T / templates.shape[1]
     return protected_gain(adjusted, target, donor, mean)[0]
+
+
+def local_weights(cov, target, donor, templates, filters, grid, step, *, slopes=True):
+    """Return one constrained predictor of the subtracted scalar per trial."""
+    if (grid.shape != (templates.shape[1],2) or not np.isfinite(grid).all()
+            or not np.isfinite(step) or step <= 0 or np.any(target & donor)
+            or filters.shape != (len(grid),target.sum()) or not donor.any()
+            or len(np.unique(grid,axis=0)) != len(grid)):
+        raise ValueError("invalid trial geometry or masks")
+    lower = np.linalg.cholesky(cov[np.ix_(donor,donor)])
+    raw = solve_triangular(lower,cov[np.ix_(donor,target)] @ filters.T,lower=True)
+    bank = solve_triangular(lower,templates[donor],lower=True)
+    result = []
+    ranks = []
+    for j,xy in enumerate(grid):
+        modes = bank[:, j:j+1]
+        if slopes:
+            delta = (grid-xy)/step
+            adjacent = np.isclose(np.linalg.norm(delta,axis=1),1.,rtol=1.e-8,atol=1.e-10)
+            if not adjacent.any():
+                raise ValueError("isolated trial")
+            # Solve a local plane with its value at the trial held fixed.
+            derivatives = np.linalg.lstsq(delta[adjacent],(bank[:,adjacent]-modes).T,rcond=None)[0].T
+            modes = np.column_stack([modes,derivatives])
+        u,s,_ = np.linalg.svd(modes,full_matrices=False)
+        rank = int(np.sum(s>s.max()*max(modes.shape)*np.finfo(s.dtype).eps))
+        u = u[:,:rank]
+        w = raw[:,j] - u @ (u.T @ raw[:,j])
+        np.testing.assert_allclose(w @ modes,0.,atol=1.e-7)
+        result.append(w)
+        ranks.append(rank)
+    return solve_triangular(lower.T,np.stack(result,axis=1),lower=False).T, ranks

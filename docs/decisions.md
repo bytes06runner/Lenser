@@ -4728,3 +4728,22 @@ coefficients for each pair of paired-response inequalities. Use exact
 rational signs and an interior point of the first nonempty intersection.
 Report every coefficient for the witness. This is a retrospective
 consistency check, not a new validation dataset or detector.
+
+D-352. The paired constraints alone rule out a nonzero constant blend.
+No reason to fit a weighting model on these same maps.
+
+### D-353 | Protect the trial and changes under small position errors
+
+Use a new predictor per trial. In whitened donor space exclude the
+template at the trial and its local position slopes estimated by
+least squares from immediate axial neighbors on the existing grid.
+Keep boundary one-sided differences and all identifiable directions.
+This replaces protection of the entire disk or its mean. Freeze
+D-343 target filters and costs. A varying projection is a heuristic
+score correction, not a normalized likelihood. Compare matched high
+(primary), matched low and a template-only high ablation. Require
+lower smooth control contrast error per group than D-343 none, self
+and high, D-349 soft high and the new matched low. Require unchanged
+or lower control peaks, closer winners and no loss in frozen or
+refitted signed response on all corresponding cases versus unchanged.
+No changes in sites, test access, calibration or detector promotion.
