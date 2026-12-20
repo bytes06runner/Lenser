@@ -68,3 +68,28 @@ def test_gain_split_recovers_permutation_average_and_dummy_inputs():
     np.testing.assert_allclose(decompose(f,g,r).sum(0),original,atol=1e-12)
     g[:,1] = g[:,0]
     np.testing.assert_array_equal(decompose(f,g,r)[1],0.)
+
+
+def test_partial_protection_expected_signal_loss_and_kkt():
+    from lenser.arc_bank_error import mean_gain
+    rng = np.random.default_rng(349)
+    a = np.arange(13)<4
+    d = ~a
+    x = rng.normal(size=(13,13))
+    cov = x @ x.T + np.eye(len(x))
+    bank = rng.normal(size=(len(x),15))
+    gain = mean_gain(cov,a,d,bank)
+    plain = mean_gain(cov,a,d,bank,scatter=False)
+    # With mean exactly constrained, the centered and raw second moments
+    # give the same optimum. Check via a direct constrained block solve.
+    t = bank[d]
+    mean = t.mean(1,keepdims=True)
+    v = cov[np.ix_(d,d)] + t@t.T/t.shape[1]
+    system = np.block([[v,mean],[mean.T,np.zeros((1,1))]])
+    rhs = np.vstack([cov[np.ix_(d,a)], np.zeros((1,a.sum()))])
+    np.testing.assert_allclose(gain,np.linalg.solve(system,rhs)[:-1].T,atol=1e-12)
+    np.testing.assert_allclose(gain@mean,0.,atol=1e-12)
+    assert np.linalg.norm(gain@t) < np.linalg.norm(plain@t)
+    np.testing.assert_allclose(mean_gain(cov,a,d,np.tile(bank,(1,2))),gain,atol=1e-12)
+    np.testing.assert_allclose(mean_gain(cov,a,d,bank[:,::-1]),gain,atol=1e-12)
+    np.testing.assert_allclose(mean_gain(cov,a,d,bank[:,:1]),predict(cov,a,d,bank[:,:1],x[:,0])[1],atol=1e-12)

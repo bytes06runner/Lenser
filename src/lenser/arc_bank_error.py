@@ -31,3 +31,15 @@ def predict(cov, target, donor, templates, observed):
     gain, rank = protected_gain(cov, target, donor, templates)
     # Only disjoint donor residuals can enter the fitted correction.
     return gain @ observed[donor], gain, rank
+
+
+def mean_gain(cov, target, donor, templates, *, scatter=True):
+    """Preserve mean donor signal and penalize expected removal under uniform offsets."""
+    if templates.ndim != 2 or not templates.shape[1] or not np.isfinite(templates).all():
+        raise ValueError("empty or nonfinite bank")
+    mean = templates.mean(axis=1, keepdims=True)
+    adjusted = cov.copy()
+    if scatter:
+        deviation = templates[donor] - mean[donor]
+        adjusted[np.ix_(donor, donor)] += deviation @ deviation.T / templates.shape[1]
+    return protected_gain(adjusted, target, donor, mean)[0]

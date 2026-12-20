@@ -4663,3 +4663,20 @@ builder treated a Kaggle worker verification receipt as a scientific
 result. Exclude only the receipt shape without macro fields and the
 local partial checkpoint directories. Continue to reject malformed
 results, dirty macro inputs and uncommitted evidence.
+
+### D-349 | Protect the mean halo and penalize offset-dependent leakage
+
+D-348 suggests a risk from forcing the donor update to reject even
+weak directions in the changing bank. On the same D-343 fixed target
+filters and donor masks, force zero response to the equal-weight
+mean donor template. Add the population covariance of the templates
+over the existing uniform offset prior to the donor covariance. This
+penalizes expected squared template removal at the modeled amplitude.
+No tuned multiplier. Compare matched high (candidate) and matched low,
+plus the high mean-only constraint without the penalty for diagnosis.
+Repeat the D-343 criteria against no correction, self, matched low and
+the D-343 hard high baseline for control contrast error. Compare peak,
+near localization and both response measures with no correction.
+Report theoretical leakage across offsets, measured against frozen
+target predictions, and paired drift of the subtracted score at fixed
+nearest offsets. Keep all failures and the blind detector unchanged.
