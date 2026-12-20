@@ -4680,3 +4680,20 @@ near localization and both response measures with no correction.
 Report theoretical leakage across offsets, measured against frozen
 target predictions, and paired drift of the subtracted score at fixed
 nearest offsets. Keep all failures and the blind detector unchanged.
+
+D-349 failed. The alternative reduced drift but did not improve the
+count of closer winners. Its constraint on the mean modeled template
+did not preserve the signed response of every injected image.
+
+### D-350 | Can blending the saved predictions rescue the screen?
+
+Before learning mixture weights, check necessary conditions for any
+single convex blend of D-343 and D-349 predictions plus no adjustment.
+Use signed frozen response and independently refitted paired changes
+at each nearby nearest offset. Also check each original winning control
+trial against its own original peak. A linear combination preserving
+each contrast cannot use a strictly harmful component when no remaining
+component helps that row. Eliminate until stable. Compare the subsets
+of conditions and all combined. Use exact arithmetic on the archived
+floating-point predictions. Uneliminated weights do not imply a
+feasible solution. No fitting, thresholds, or fresh test data.

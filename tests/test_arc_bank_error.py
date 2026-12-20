@@ -93,3 +93,13 @@ def test_partial_protection_expected_signal_loss_and_kkt():
     np.testing.assert_allclose(mean_gain(cov,a,d,np.tile(bank,(1,2))),gain,atol=1e-12)
     np.testing.assert_allclose(mean_gain(cov,a,d,bank[:,::-1]),gain,atol=1e-12)
     np.testing.assert_allclose(mean_gain(cov,a,d,bank[:,:1]),predict(cov,a,d,bank[:,:1],x[:,0])[1],atol=1e-12)
+
+
+def test_blend_elimination_propagates_and_handles_possible_compensation():
+    from scripts.s3_arc_blend_bound import eliminate
+    names = ["a","b","c"]
+    rows = [("trade",dict(a=1,b=-1,c=0)), ("loss",dict(a=-1,b=0,c=0))]
+    assert eliminate(rows[:1],names)[0] == names
+    alive,log = eliminate(rows,names)
+    assert alive==["c"]
+    assert [z[1] for z in log] == [["a"],["b"]]
