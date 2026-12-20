@@ -263,3 +263,15 @@ at 2a8492f only in a separate checkout with no output present. The
 completed archive survived interruption. The report was replayed,
 without running the producer again, using
 `python scripts/s3_arc_eligible_report.py` at 197b90a.
+
+## D-362 — an extra signal and an extra positional clue are different
+
+In a joint Gaussian score the difference between enlarged and target
+scores is the score from the added pixels conditional on the target.
+This follows by factoring each density into a marginal and a conditional.
+D-337 checked that identity for smaller selections. The simulation terms
+split by linearity, including the change in the template cost. A constant
+added to every trial can raise an alarm score but cancels from location
+rankings. Use the discrete uniform grid mean for a reproducible split.
+The original fit and covariance are still uncertain. A centered score
+would require fresh calibration and cannot change the winning position.

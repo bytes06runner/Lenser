@@ -4931,3 +4931,19 @@ The producer completed before the account interruption and its
 archive verified. Decompose the gain in response and the change in
 position contrast separately before changing a score. Keep the
 existing detector and the independent evaluation sealed.
+
+### D-362 | Does the added region distinguish neighboring positions?
+
+Use the completed D-361 archive. Treat wide minus target score
+as the incremental conditional contribution. Compare original and
+cubic separately with no pixel changes. For all controls decompose
+the change in the maximum into the mean increment across the uniform
+disk and the residual after removing that mean. Report the number
+of higher peaks after centering as an algebraic diagnostic only.
+On the same nearby injections split the added nearest signal into
+disk mean and deviation. Compare nearest with the observed wide winner
+at fixed indices and split this margin into smooth mismatch, simulated
+signal, direct noise and cost. Count signs. Compute how often the
+nearest beats every rival on the incremental signal plus cost alone.
+Verify conditional signal and template powers and Cauchy bounds.
+No rescaling, score selection, new data or detector change.
