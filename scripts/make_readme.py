@@ -192,6 +192,10 @@ def comparison(repo: Path) -> list[str]:
         "common_mode", "wide_cubic | ", before="Method | Median")
     projected_nearest, projected_inside = counts("common_mode", "profile | ")
 
+    controls_grid, = counts("grid_error", "Both control errors lower | ", before="## Post hoc")
+    grid_gap, = counts("grid_error", "Smooth above halo and paired random gap | ", before="## Post hoc")
+    fixed_grid, = counts("grid_error", "Fixed halo term preserved | ", before="## Post hoc")
+
     def lost(term):
         _, positive, removed = counts("repeat_terms", f"high | Near injections | {term} |")
         if removed.split("/")[1] != positive.split("/")[0]:
@@ -259,7 +263,11 @@ def comparison(repo: Path) -> list[str]:
         f"cubic, ranking peaks stayed flat or fell in {projected_control} controls. Peaks moved closer in "
         f"{projected_closer}, were nearest in {projected_nearest} and inside tolerance in {projected_inside}. "
         f"Signed response was preserved in {projected_fixed} at fixed fit and {projected_pair} after "
-        "refitting. Presence scores were unchanged. |", "",
+        "refitting. Presence scores were unchanged. |",
+        f"| [Predict errors by shifting the source grid](docs/generated/P6_arc_grid_error.md) | "
+        f"Both error measures fell in {controls_grid} no-halo views. Grid changes favored smooth errors "
+        f"over halo signals beyond the paired random reference in {grid_gap} nearby views. The predicted "
+        f"correction preserved the fixed halo response in {fixed_grid}. No search decisions changed. |", "",
         "See the [ranking limits](docs/generated/P6_arc_margin.md), [pixel audit](docs/generated/P6_arc_footprint.md), "
         "[added pixel comparison](docs/generated/P6_arc_increment.md) and [independent review](docs/audits/P6_arc_response_review.md). "
         "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "

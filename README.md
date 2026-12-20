@@ -39,9 +39,10 @@ The [registered study](docs/claims.md) found that classifiers can be confident a
 observing conditions change. None of the tested repairs passed the overall transfer criteria.
 Our [current work](docs/research/P6_arc_response.md) traces light from several distorted images back
 to the same background galaxy. We found more matching regions, but errors in the reconstructed
-galaxy can still resemble a halo. In the [latest development check](docs/generated/P6_arc_common_bound.md),
-even a weaker correction for the pattern shared by nearby locations could not make
-the nearest location win. The final localization holdout remains sealed.
+galaxy can still resemble a halo. [Removing shared patterns](docs/generated/P6_arc_common_bound.md)
+failed to recover the nearest location. [Shifting the galaxy reconstruction grid](docs/generated/P6_arc_grid_error.md)
+predicted some errors but also weakened some simulated halo signals in a fixed-fit check.
+The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far
 
@@ -100,6 +101,7 @@ The revised recipe was already ahead at the same training epoch. The optimizer, 
 | [Separate subtraction and weighting](docs/generated/P6_arc_projection_gap.md) | For the simulated halo versus no-halo contrast, subtraction cost more squared separation than weighting in 6/6. The center beat the no-halo alternative in 3/6 with fixed weights and 0/6 with weights optimized for noise alone. These are injected views. |
 | [Use every eligible pixel](docs/generated/P6_arc_eligible.md) | Compared with original target-only scores, control peaks stayed flat or fell in 5/16. The new peak was closer in 2/6 and nearest in 0/6. Signed response was preserved in 6/6 at fixed fit and 5/6 after refitting. |
 | [Remove the shared pattern for location](docs/generated/P6_arc_common_mode.md) | Compared with wide cubic, ranking peaks stayed flat or fell in 8/16 controls. Peaks moved closer in 1/6, were nearest in 0/6 and inside tolerance in 5/6. Signed response was preserved in 0/6 at fixed fit and 2/6 after refitting. Presence scores were unchanged. |
+| [Predict errors by shifting the source grid](docs/generated/P6_arc_grid_error.md) | Both error measures fell in 7/16 no-halo views. Grid changes favored smooth errors over halo signals beyond the paired random reference in 2/6 nearby views. The predicted correction preserved the fixed halo response in 3/6. No search decisions changed. |
 
 See the [ranking limits](docs/generated/P6_arc_margin.md), [pixel audit](docs/generated/P6_arc_footprint.md), [added pixel comparison](docs/generated/P6_arc_increment.md) and [independent review](docs/audits/P6_arc_response_review.md). The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns contributed more than covariance changes in 6/6 nearby comparisons. On these sites [no fixed blend](docs/generated/P6_arc_paired_bound.md) of the earlier corrections preserved every paired response. The [position bounds](docs/generated/P6_arc_blend_position.md) apply only to those archived maps. [Independent checks](docs/audits/P6_arc_bank_error_review.md). See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).
 
