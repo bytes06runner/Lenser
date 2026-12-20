@@ -3949,3 +3949,17 @@ Check source residuals, held responses, lens rank, symmetry and
 positive definiteness. No ridge, bound change or tolerance change.
 Verify against dense augmented least squares and the completed
 patches of the original run. Boundary flags remain a limitation.
+
+### D-313 | Inspect binding lens coordinates in the half-ring experiment
+
+Replay every D-312 exterior fit. Identify lower and upper active
+coordinates with the existing optimizer tolerance and retain the
+projected gradient norm. Hold each binding coordinate fixed in the
+local uncertainty calculation. Remove its column rather than adding
+a penalty. Leave the nonlinear fit, source-only donor gain, sky,
+variance, masks, selection and templates unchanged. Verify the
+unrestricted high-donor results against D-312. Compare conditional
+loss against both the unrestricted replay and D-307. This estimates
+sensitivity to fixing active parameters. The actual allowed changes
+are one-sided, and the calculation cannot establish convergence.
+No expansion to a whole-ring search on this geometry.

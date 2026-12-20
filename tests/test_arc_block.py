@@ -33,3 +33,14 @@ def test_block_joint_prediction_matches_augmented_dense_least_squares(scale):
     assert np.linalg.eigvalsh(cov-within).min()>-1.e-10
     with pytest.raises(ValueError,match='rank-deficient'):
         arc_block.predict(args[0],sparse.csr_matrix(j[:,[1,1]]),*args[2:])
+
+
+def test_active_coordinates_keep_only_free_lens_columns():
+    from types import SimpleNamespace
+    from scripts.s3_arc_partner_bound import active
+    model = SimpleNamespace(lo=-np.ones(14),hi=np.ones(14))
+    x = np.zeros(14)
+    x[0],x[11],x[12] = -1.+1.e-10,1.,-1.
+    free,names = active(model,x)
+    assert names==['source_x-','slope+']
+    assert free.shape==(12,) and free[1:11].all() and free.sum()==10
