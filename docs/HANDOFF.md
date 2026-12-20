@@ -1,7 +1,21 @@
 # HANDOFF
-Updated: 2026-12-20 16:24 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 17:14 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-335 through D-342 complete. Read the [research and replay instructions](research/P6_arc_trace.md)
+  and [independent checks](audits/P6_arc_trace_review.md). The public README
+  now separates image classification, blind development search and local diagnostics.
+- Tracing more of the same source improved match coverage. Neither
+  finer positions nor checking the other exposure rescued localization
+  in the high-overlap arm. The [paired controls](generated/P6_arc_repeat_transfer.md)
+  repeated the misleading gains. The [term table](generated/P6_arc_repeat_terms.md)
+  implicates smooth mismatch at fixed proposals. Noise still influences
+  fitting. No candidate promoted, no thresholds changed.
+- Main pushed through 68c1ed0. Latest report commit 1d972e6.
+  No running task from this comparison. Earlier local-only status
+  below is historical. Private pilot, caches and raw data stay local.
+
+### Earlier sessions
 - D-329 through D-334 complete at 8444f0e. [Methods and replay commands](research/P6_arc_sector_release.md)
   and [independent review](audits/P6_arc_sector_release_review.md).
 - Opposing contributions cancel in the weak paired response. Lens movement
@@ -275,21 +289,21 @@ Updated: 2026-12-20 16:24 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-335 proposed, not run. Check coverage before training. Reuse the D-327
-  common exterior and its guarded windows. Rebuild the exterior-only ray
-  maps and match each validation sector against ALL other reserved sectors
-  on the source grid. Compare reverse, same and parity-agnostic coverage
-  with angular opposition. Record absent support and stability across
-  noise streams. D-328 restored fits expose other sectors and cannot
-  select alternative donors safely. Read D-307 through D-316 first.
-- If coverage permits, use geometry alone for selection. Compare to
-  brightness/radius-matched low overlap and unadjusted/self predictions.
-  Otherwise redesign disjoint coverage first. Keep all failures. Require
-  strict transfer and frozen plus refitted signal checks before any search.
-- Check control alarms and actual localization before drawing fresh
-  galaxies. Use D-265 history and content hashes. Keep v3 sealed and
-  require independent review before P7. Roman needs verified coordinates
-  and download approval. No need to rerun D-330 or D-334.
+- D-343 proposed, not run. Check the existing common-exterior design
+  and D-327 through D-342 failures first. Ask whether surrounding
+  arcs predict the signed smooth score error across offsets. Use
+  image-only features with each candidate disk, its guard and all
+  validation pixels excluded. Simulator components are for scoring
+  only. D-338 score maps alone cannot fit a new image predictor.
+- Before any search, compare with unchanged scores and low-overlap
+  controls. Check prediction error, paired halo response after refit,
+  position error and control increases on every development group.
+  Guard against fitting away the highly repeatable genuine halo term.
+  Record failures and keep the original detector unless all checks pass.
+- Only after those screens, design an independent development test for
+  blind localization and false alarms. Check D-265 history and content
+  hashes for reuse. Keep v3 sealed. Review before P7. No GPU required
+  for the archive reports. Roman requires verified coordinates and download approval.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -345,10 +359,11 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
-cat docs/research/P6_arc_sector_release.md docs/generated/P6_arc_sector_rays.md
+cat docs/research/P6_arc_trace.md docs/audits/P6_arc_trace_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
-.venv/bin/python scripts/s3_arc_sector_error_report.py
-.venv/bin/python scripts/s3_arc_sector_pairs_report.py
+.venv/bin/python scripts/s3_arc_repeat_transfer.py
+.venv/bin/python scripts/s3_arc_repeat_terms.py
+.venv/bin/python scripts/make_readme.py --check
 .venv/bin/python -m pytest -q tests/test_arc*.py tests/test_s3_cross_arc.py tests/test_repo_hygiene.py
 # Older work
 .venv/bin/python scripts/s3_arc_scale_report.py

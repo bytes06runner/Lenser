@@ -76,8 +76,9 @@ The [transformer median](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a
 | [Simulation-only diagnostic](docs/generated/P6_arc_fine_terms.md) | Subtracting known noise and smooth mismatch on fixed maps moved the peak closer in 6/6. It picked the nearest trial in 3/6. A real search lacks these exact corrections. |
 | [Average exposures](docs/generated/P6_arc_fine_repeat.md) | The peak moved closer in 0/3 nearby regions using high-overlap pixels. |
 | [Check in both directions](docs/generated/P6_arc_repeat_transfer.md) | 5/6 proposals beat the center on the other exposure. Of those, 5/5 also did so without the halo. The final rule moved closer in 0/3 and raised control scores in 7/8. |
+| [Explain repeated peaks](docs/generated/P6_arc_repeat_terms.md) | Holding proposals fixed, removing the simulated smooth mismatch erased 5/5 positive preferences near injections. Removing direct noise alone erased 0/5. |
 
-The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** Next we will measure which reconstruction errors repeat across exposures and test whether other visible arcs can predict them while preserving an injected halo. See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).
+The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** Next we will test whether other visible arcs can predict reconstruction errors while preserving an injected halo. See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).
 
 ### Pre-registered tests (stage 1, `prereg-v1`)
 

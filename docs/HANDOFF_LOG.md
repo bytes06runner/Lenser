@@ -558,3 +558,14 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   no fresh galaxies, no holdout, no paper change or external push.
   Local main ahead of origin. No pending job from this work.
 - Next compare possible partners by shared source coverage with all candidate pixels masked.
+
+## 2026-12-20 17:14 IST | P6 Stage 3 | Research through 1d972e6
+
+- Published the accumulated research history and comparison README
+  to the project repository. No change to upstream, tags or holdout.
+- D-335 through D-342. More matching pixels, no reliable position gain.
+  Cross-exposure preferences also appeared in controls. At frozen
+  proposals the high-overlap gains relied on smooth mismatch.
+  See [replay](research/P6_arc_trace.md) and [review](audits/P6_arc_trace_review.md).
+- Next check whether other visible arcs predict the signed error
+  without removing the simulated halo. No pending job from this work.
