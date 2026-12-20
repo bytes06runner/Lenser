@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-20 10:28 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 10:52 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-320 verified the shared lens and halo direction under each
+  light prior. D-321 added exterior information and a lens mixture.
+  D-322 averaged positions. Neither candidate passed all checks.
+- D-323 and D-324 found that the nearest point was available.
+  The matched control already preferred the injected winner, and
+  the injection narrowed the gap in each selected comparison.
+- D-325 and D-326 traced the dominant control margin to smooth
+  prediction error. Evidence and limits in docs/research/P6_arc_overlap.md
+  and docs/audits/P6_arc_overlap_review.md. Keep the original detector.
+- Local development only. No jobs left running. No new sample,
+  holdout access, calibration change, external push or paper change.
+
 - D-317 replayed D-307 disks with inferred and supplied mappings.
   Substantial false signal remains with correct geometry. Check
   separate optical, source, noise and interaction effects.
@@ -235,12 +247,12 @@ Updated: 2026-12-20 10:28 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- At the same D-307 disks measure whitened overlap of the residual
-  lens column with the halo templates and simulated signal after
-  the exterior and partner updates. Separate norm and alignment.
-  Use original whitening and both priors. Check D-319 closure before
-  designing a constraint. Keep truth diagnostic and control alarms
-  visible. Do not advance the D-318 candidate.
+- Test image-only smooth error prediction on disjoint exterior
+  sectors with blur guards on the same development exposures.
+  Compare against D-281 and no adjustment. Require signed error
+  prediction to transfer before modifying scores. Keep truth out of
+  estimation. Monitor nearby absolute scores, paired response and
+  every sampled control. Do not promote the D-321 or D-322 changes.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.

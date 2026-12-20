@@ -510,3 +510,17 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   See docs/research/P6_arc_fixed.md and docs/audits/P6_arc_fixed_review.md.
 - Local only. No pending jobs, threshold changes, fresh galaxies or
   holdout access. The core benchmark is audited, the extension exploratory.
+
+## 2026-12-20 10:52 IST | Account new session | Phase P6 | f1b986f
+
+- D-320 verified the shared lens and halo direction under each
+  light prior. D-321 added exterior information and a lens mixture.
+  D-322 averaged positions. Neither candidate passed all checks.
+- D-323 and D-324 found that the nearest point was available.
+  The matched control already preferred the injected winner, and
+  the injection narrowed the gap in each selected comparison.
+- D-325 and D-326 traced the dominant control margin to smooth
+  prediction error. Evidence and limits in docs/research/P6_arc_overlap.md
+  and docs/audits/P6_arc_overlap_review.md. Keep the original detector.
+- Local development only. No jobs left running. No new sample,
+  holdout access, calibration change, external push or paper change.
