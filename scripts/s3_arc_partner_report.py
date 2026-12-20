@@ -10,7 +10,7 @@ from scripts import s3_arc_partner as B
 from lenser.results_io import read_results
 
 
-def verify_selection(d, mask, spec):
+def verify_selection(d, mask, spec, *, fallback=True):
     sel = d['selection']
     left,right = sel['high'],sel['low']
     n = sel['n']
@@ -18,6 +18,8 @@ def verify_selection(d, mask, spec):
         raise ValueError('bad selection size')
     seen = set()
     for r in [left,right]:
+        if set(r) != {'ids','overlap','support','predicted','radius'}:
+            raise ValueError('incomplete donor metadata')
         if (any(len(v)!=n for v in r.values()) or not set(r['ids']).issubset(mask)
                 or len(set(r['ids']))!=n or seen.intersection(r['ids'])):
             raise ValueError('bad match')
@@ -29,9 +31,11 @@ def verify_selection(d, mask, spec):
         if (sel['target_support'] < spec['min_grid_support'] or
                 min(left['overlap']) - max(right['overlap']) < spec['min_overlap_difference']-1.e-12):
             raise ValueError('no contrast')
-    else:
+    elif fallback:
         for k in ('low','high'):
             B.D.check(d['arms'][k],d['arms']['context'])
+    elif d['arms']:
+        raise ValueError('unexpected scores for empty selection')
 
 
 def verified(kind):

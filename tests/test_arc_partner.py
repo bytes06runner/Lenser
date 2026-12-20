@@ -158,3 +158,69 @@ def test_differential_search_removes_shared_template_offset_before_selecting():
     np.testing.assert_allclose(maps(views([-3.,2.,12.]))['contrast'],base['contrast'])
     with pytest.raises(ValueError):
         maps([dict(directions=[])])
+
+
+def test_half_ring_optical_guard_is_rebuilt():
+    from types import SimpleNamespace
+    from lenser.inference_gate import AngularFit
+    from lenser.source_grid import optics
+    from scripts.s3_arc_partner_wide import layout
+    f = AngularFit(.05,.087,1.,32,3)
+    m = SimpleNamespace(f=f, blur=optics(f),cfg=dict(annulus_arcsec=[.65,1.55]))
+    narrow, old_a, old_b = P.aperture(m, (.95,.25), 2, 4)
+    e,a,b,w = layout(m,(.95,.25),2,4)
+    np.testing.assert_array_equal(a, old_a)
+    np.testing.assert_array_equal(b, old_b)
+    assert (b <= w).all() and (e <= narrow).all() and e.sum() < narrow.sum()
+    assert (narrow & w).any()
+    assert not set(m.blur[e].indices).intersection(m.blur[w].indices)
+
+
+@pytest.mark.parametrize('available', [True, False])
+def test_half_ring_same_fit_matched_budget_and_unavailable(monkeypatch, available):
+    from types import SimpleNamespace
+    from scripts import s3_arc_partner_wide as W
+    i = np.arange(18)
+    a, b, w = i==1, (i>=2)&(i<10), i>=2
+    e = i==0
+    model = SimpleNamespace(f=SimpleNamespace(radius=i))
+    monkeypatch.setattr(W,'layout',lambda *args:(e,a,b,w))
+    v = np.zeros(len(i))
+    v[2] = .2 if available else 0.
+    v[10:13] = [.6,.7,.9]
+    plus = sparse.csr_matrix(np.c_[v,1.-v]*(~a)[:,None])
+    minus = sparse.csr_matrix(np.c_[a,np.zeros(len(i))])
+    cov = np.eye((a|w).sum())+.25
+    post = (np.zeros(len(cov)),cov,cov,np.ones((len(cov),2)))
+    calls = []
+    def prepare(model, image, masks, fields):
+        calls.append(masks)
+        return dict(peak=1.),(plus,minus,np.ones(len(i))),post
+    monkeypatch.setattr(P,'prepare',prepare)
+    out = W.evaluate(model, i.astype(float), None, None, dict(widths=2,axes=4,spec=SPEC))
+    assert len(calls)==1
+    np.testing.assert_array_equal(calls[0][2],w)
+    for k in ('wide','narrow'):
+        n = out[k]['selection']['n']
+        assert n == (1 if available else (2 if k=='wide' else 0))
+        if n:
+            assert len(out[k]['selection']['low']['ids']) == n
+            assert set(out[k]['arms']) == {'high','low'}
+        else:
+            assert out[k]['arms'] == {}
+    chosen = out['wide']['selection']['high']['ids']
+    assert chosen == ([12] if available else [12,11])
+    ref = P.score(*post,i[~e],a[~e],np.isin(i[~e],chosen))
+    assert out['wide']['arms']['high'] == ref
+
+
+def test_missing_wide_comparison_must_have_empty_selection_and_no_scores():
+    from scripts.s3_arc_partner_report import verify_selection
+    empty = dict(ids=[],overlap=[],support=[],predicted=[],radius=[])
+    d = dict(selection=dict(pool=4,n=0,high=empty,low=empty),arms={})
+    verify_selection(d,{0,1,2,3},SPEC,fallback=False)
+    with pytest.raises(ValueError):
+        verify_selection(dict(d,arms={'high':{}}),{0,1,2,3},SPEC,fallback=False)
+    d['selection']['low'] = dict(empty,ids=[1])
+    with pytest.raises(ValueError):
+        verify_selection(d,{0,1,2,3},SPEC,fallback=False)

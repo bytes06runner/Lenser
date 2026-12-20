@@ -52,7 +52,7 @@ def overlaps(plus, minus, a, b, peak):
     return d.sum(axis=1).A1, total/peak, target_support
 
 
-def match(overlap, support, target_support, brightness, radius, spec):
+def match(overlap, support, target_support, brightness, radius, spec, *, budget=None):
     """Maximum-overlap subset against an equal-size, lower-overlap control."""
     arrays = np.asarray([overlap, support, brightness, radius])
     if (arrays.ndim != 2 or not np.isfinite(arrays).all() or
@@ -63,6 +63,10 @@ def match(overlap, support, target_support, brightness, radius, spec):
     ordered = ids[np.argsort(overlap[ids], kind='stable')]
     half = len(ids)//2
     limit = int(spec['max_sector_fraction']*len(ids))
+    if budget is not None:
+        if not isinstance(budget, (int, np.integer)) or budget < 0:
+            raise ValueError('invalid donor budget')
+        limit = min(budget, limit)
     empty = np.array([], dtype=int)
     if target_support < spec['min_grid_support'] or not limit:
         return empty, empty
@@ -125,11 +129,11 @@ def prepare(model, image, masks, fields):
     return dict(fit=record, peak=peak), (p,m,pred), (mean,cov,within,delta)
 
 
-def direction(state, radius, a, b, spec):
+def direction(state, radius, a, b, spec, *, budget=None):
     record, (p,m,pred), _ = state
     ov, support, ts = overlaps(p,m,a,b,record['peak'])
     bright, r = pred[b], radius[b]
-    high,low = match(ov,support,ts,bright,r,spec)
+    high,low = match(ov,support,ts,bright,r,spec,budget=budget)
     ids = np.flatnonzero(b)
     log = dict(target_support=ts, n=len(high), pool=len(ids))
     for key, ix in [('high',high),('low',low)]:

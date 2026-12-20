@@ -3916,3 +3916,24 @@ site repeats, errors, near versus far margins and the two component
 scores at the contrast winner. Retain all comparisons. No position,
 control, other stream, fitted coefficient or threshold enters the
 ranking. Do not select a variant on these galaxies for deployment.
+
+### D-312 | Reserve a wider area for matching before fitting the lens
+
+D-309 suggests the angular restriction can hide shared source light.
+Use the original D-307 fixed patches only. Reserve the opposite half
+of the annulus before fitting, including the full optical guard.
+Use the identical new fit for the original sector and the half-ring.
+Retain the original overlap and support criteria. Cap donor counts
+at the configured fraction of the original sector size. Reduce to
+the smaller qualifying count when both areas have matches. Rematch
+the lower-overlap comparison within each area at the final count.
+If only one area can supply a pair, show its loss against the same
+exterior context separately. Never mix fallback and matched changes.
+
+Primary readout is wide minus narrow high-overlap control predictive
+loss per pixel on jointly available patches. Show the change from
+the old exterior-only loss separately to track the cost of hiding
+more pixels. Keep every paired injection and noise stream. Store
+candidate score and energy per mass but never rank across different
+patches. Keep failed fits in a separate record and block the report.
+No threshold, new search, independent galaxy or sealed access.
