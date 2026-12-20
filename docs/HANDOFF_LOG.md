@@ -662,3 +662,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   The fixed signal term fell against wide cubic throughout.
 - Next D-364 bounds weaker versions from saved maps alone. No active
   numerical or GPU job. Keep the existing method and v3 sealed.
+
+## 2026-12-20 22:16 IST | P6 Stage 3 | D-364 | 668b102
+
+- D-364 complete. [All partial corrections](generated/P6_arc_common_bound.md)
+  failed to make the nearest trial win on these development maps.
+  Stop tuning this direction. [D-363](generated/P6_arc_common_mode.md)
+  is a rejected location diagnostic. Do not change the presence score.
+- D-365 is proposed below. No running numerical or GPU job. No
+  new galaxies opened. The independent holdout remains sealed.

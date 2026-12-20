@@ -103,3 +103,12 @@ also had a higher peak on the matched control. The fixed signed term
 fell in every nearby view versus wide cubic. These sites were selected
 earlier and the streams reuse galaxies. Neither a new detection rate
 nor a controlled false-alarm rate follows from this check.
+
+## D-364
+
+A separate calculation enumerated rational breakpoints including
+ties and endpoints instead of intersecting strict half intervals.
+It reproduced the [winning limits and control signs](../generated/P6_arc_common_bound.md).
+The nearest trial never wins uniquely. There is no positive
+strength preserving every control peak or every fixed signed term.
+This result is restricted to the archived score family.

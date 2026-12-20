@@ -39,7 +39,9 @@ The [registered study](docs/claims.md) found that classifiers can be confident a
 observing conditions change. None of the tested repairs passed the overall transfer criteria.
 Our [current work](docs/research/P6_arc_response.md) traces light from several distorted images back
 to the same background galaxy. We found more matching regions, but errors in the reconstructed
-galaxy can still resemble a halo. The final localization holdout remains sealed.
+galaxy can still resemble a halo. In the [latest development check](docs/generated/P6_arc_common_bound.md),
+even a weaker correction for the pattern shared by nearby locations could not make
+the nearest location win. The final localization holdout remains sealed.
 
 ## Results so far
 

@@ -4984,3 +4984,9 @@ a positive strength can preserve the signed term versus wide cubic.
 Also check if any positive strength can avoid raising ranking maxima
 in all controls. Use exact linear inequalities on stored binary values,
 including ties and endpoints. Do not select a strength or retest.
+
+D-364 [strength bound](generated/P6_arc_common_bound.md) excludes
+a nearest win in these views even with a separate best strength
+per view. Stop adjusting the common halo direction. A next diagnostic
+should estimate smooth reconstruction uncertainty from the exterior
+without defining the error using a halo template.

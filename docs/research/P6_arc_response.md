@@ -328,3 +328,15 @@ scores. A strict winning interval is the intersection of the
 pairwise positive margin intervals on the unit segment. Checking
 every trial permits an intentionally optimistic view-specific
 upper bound without fitting a parameter.
+
+[Penalty bound](../generated/P6_arc_common_bound.md). Replay with
+`python scripts/s3_arc_common_bound.py` at 668b102. All line
+intersections use rational values of the stored floating point scores.
+This does not eliminate rounding in the original simulations. A
+strict winner persists on an interval by continuity. At the control
+maximum, any increasing tied line excludes every positive strength.
+Otherwise all initially lower lines remain below the maximum for
+a sufficiently small positive step. The finite collection of controls
+then admits a common step exactly when every control admits one.
+No strength recovered the nearest trial on these stored maps.
+This restriction says nothing about a different nuisance direction.

@@ -793,3 +793,12 @@ the extra pixels while keeping our original check for a bump.
 The matching image without a bump also had a higher peak ranking
 score. We lost some real signal and the nearest guess
 still never won. We kept the existing method.
+
+### Did we just remove too much? (D-364)
+
+We drew a straight line for each possible location from its original
+score to its fully corrected score. A location can win only if its
+line rises above all the others somewhere. Even choosing the amount
+of correction with the answer in hand, the nearest point
+[never came out on top](../generated/P6_arc_common_bound.md).
+We should now measure errors from the reconstruction itself.

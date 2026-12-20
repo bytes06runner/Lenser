@@ -1,26 +1,23 @@
 # HANDOFF
-Updated: 2026-12-20 22:14 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 22:16 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
-- D-363 complete. [Shared-pattern projection](generated/P6_arc_common_mode.md)
-  failed the location screen. Both cubic references replayed. The
-  extra within-tolerance view had a higher matched control peak.
-  The fixed signal term fell against wide cubic throughout.
-- Next D-364 bounds weaker versions from saved maps alone. No active
-  numerical or GPU job. Keep the existing method and v3 sealed.
+- D-364 complete. [All partial corrections](generated/P6_arc_common_bound.md)
+  failed to make the nearest trial win on these development maps.
+  Stop tuning this direction. [D-363](generated/P6_arc_common_mode.md)
+  is a rejected location diagnostic. Do not change the presence score.
+- D-365 is proposed below. No running numerical or GPU job. No
+  new galaxies opened. The independent holdout remains sealed.
 
-### Prior checkpoint
-- D-362 complete. [Conditional changes](generated/P6_arc_increment.md)
-  show genuine contrast overwhelmed by other contributions at
-  selected rivals. Neither wider detector passed. No active job.
-- Next D-363 tests a common template projection on the extra pixels
-  for ranking only. Preserve the D-361 presence score and all controls.
-
-### Prior checkpoint
-- D-354 through D-361 completed. See [methods](research/P6_arc_response.md)
-  and [review](audits/P6_arc_response_review.md). Improved light templates
-  and more pixels did not pass the [paired screen](generated/P6_arc_eligible.md).
-  Earlier checkpoints are in [the log](HANDOFF_LOG.md).
+### Development context
+- [D-362](generated/P6_arc_increment.md) showed the extra pixels
+  carried real contrast, outweighed by other contributions.
+  [D-363](generated/P6_arc_common_mode.md) preserved the separate
+  presence map but weakened the signed location response relative
+  to wide cubic. Work from the archives, never overwrite results.
+- See [research and commands](research/P6_arc_response.md) and
+  [review](audits/P6_arc_response_review.md). Each task has its own
+  checkpoint in [the append-only log](HANDOFF_LOG.md).
 
 ### Prior checkpoint
 - D-343 through D-353 complete. Start with the [method and commands](research/P6_arc_bank_error.md)
@@ -325,9 +322,14 @@ Updated: 2026-12-20 22:14 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-364 proposed. Check all partial common-pattern penalties for
-  nearest wins and signal preservation. No fitted strength or new
-  images. If excluded, stop tuning this pattern.
+- D-365 proposed. Estimate reconstruction uncertainty from changes
+  in the exterior-only source fit. Revisit the D-295 grid shifts
+  on the D-361 masks with the lens fixed. Before changing a score,
+  check whether the predicted variation aligns more with smooth
+  residuals than with true halo contrasts in whitened pixel space.
+  Compare with equal-rank directions unrelated to the fit. Specify
+  the comparison first, keep truth out of the predictor, and retain
+  the D-361 paired screen for any subsequent candidate.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -392,6 +394,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_common_bound.py
 .venv/bin/python scripts/s3_arc_common_mode_report.py
 .venv/bin/python scripts/s3_arc_increment.py
 .venv/bin/python scripts/s3_arc_eligible_report.py
