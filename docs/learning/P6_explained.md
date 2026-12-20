@@ -657,3 +657,12 @@ Even removing both did not always give the closest spot.
 The next question is whether we can predict our drawing mistakes
 from other visible parts of the galaxy. We have to test that on
 hidden pieces of the picture before trusting the correction.
+
+### What happened when we hid parts of the picture?
+
+We asked the model to learn its drawing mistakes from another visible
+part of the same galaxy. [Giving it more of the picture](../generated/P6_arc_sector_pairs.md)
+usually helped it fill in missing pieces. But in one example the
+correction also left almost no change along the pattern we expected
+from a small halo after fitting again. We need to find out which part
+of the fit caused that before using this correction to search the sky.

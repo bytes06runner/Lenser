@@ -4284,3 +4284,9 @@ The latter is the candidate. Repeat in reverse. Never let either
 window enter that pair's exterior. Report fit bounds and coverage
 and compare raw validation errors across fits because whitening
 changes. Retain every failure. No search or threshold change.
+
+[D-328 results](generated/P6_arc_sector_pairs.md) and
+[review](audits/P6_arc_sector_error_review.md). Restoring context
+helped raw prediction in most comparisons. The learned adjustment
+failed the within-fit screen. The paired projection was unstable.
+Keep both variants diagnostic only. Preserve the detector and thresholds.
