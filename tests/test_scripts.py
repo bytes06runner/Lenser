@@ -320,3 +320,27 @@ def test_compound_surnames():
     assert vb.surnames_match("rivero", "diaz rivero")
     assert vb.surnames_match("anau montel", "montel")
     assert not vb.surnames_match("smith", "goldsmith")
+
+
+def test_resume_receipts_are_metadata_and_cannot_supply_macros(tmp_path):
+    from lenser.results_io import ResultsError
+    path = tmp_path / "kaggle" / "job" / "v1" / "verification.json"
+    path.parent.mkdir(parents=True)
+    receipt = dict(kaggle_kernel="a/b", version=1, git_commit="abc",
+                   log_sha256="log", workers={"first": {}})
+    path.write_text(json.dumps(receipt))
+    assert mm.collect(tmp_path) == []
+    path.write_text(json.dumps(dict(receipt, macros={"Bogus": 9})))
+    with pytest.raises(ResultsError):
+        mm.collect(tmp_path)
+    path.write_text("{}")
+    with pytest.raises(ResultsError):
+        mm.collect(tmp_path)
+
+
+
+def test_local_partial_checkpoint_is_not_a_results_file(tmp_path):
+    chunks = tmp_path / "example.json.chunks"
+    chunks.mkdir()
+    (chunks / "part.json").write_text(json.dumps({"stamp": {}, "payload": {}}))
+    assert mm.collect(tmp_path) == []

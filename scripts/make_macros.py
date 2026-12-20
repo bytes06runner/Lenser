@@ -21,6 +21,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -93,8 +94,15 @@ def collect(results_dir: Path, repo_root: Path | None = None) -> list[tuple[str,
     rows: list[tuple[str, str, Path, str]] = []
     owner: dict[str, Path] = {}
     for path in sorted(results_dir.rglob("*.json")):
-        if "checkpoints" in path.parts:
+        if "checkpoints" in path.parts or any(x.endswith(".json.chunks") for x in path.parent.parts):
             continue
+        # A Kaggle resume receipt is job metadata. Never admit macros in a receipt.
+        if path.name == "verification.json" and path.relative_to(results_dir).parts[0] == "kaggle":
+            receipt = json.loads(path.read_text())
+            if (isinstance(receipt, dict) and set(receipt) ==
+                    {"kaggle_kernel", "version", "git_commit", "log_sha256", "workers"}
+                    and isinstance(receipt["workers"], dict) and receipt["workers"]):
+                continue
         doc = read_results(path)
         macros = doc.get("macros", {})
         if not macros:

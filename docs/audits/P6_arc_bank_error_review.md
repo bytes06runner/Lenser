@@ -37,3 +37,11 @@ subspace. This split cannot say which of those inputs is responsible.
 
 These reviews independently checked code and archived arithmetic, not an
 independent replication on new galaxies. No candidate is promoted.
+
+## D-348
+
+An independent recount confirmed the order weights, parent hash,
+closure at every offset and the larger contribution at each nearest
+trial. The [gain split](../generated/P6_arc_gain_inputs.md) compares
+changes inside the regression. Its pattern bank includes the projection
+through the exterior. The near sites repeat across noise streams.

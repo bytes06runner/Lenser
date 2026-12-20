@@ -4653,3 +4653,13 @@ Check closure at all offsets. Record magnitude and sign at the nearest
 trial. These are counterfactual model combinations for diagnosis.
 They cannot be used to select positions, and neither input is the
 unique physical cause of a fitted change.
+
+D-348 outcome. The changing bank contributed more to the donor gain
+than the covariance at every sampled nearest trial. Test relaxing the
+per-offset constraints while protecting the average response.
+
+D-347 follow-up. Collection and the physics suite passed. The paper
+builder treated a Kaggle worker verification receipt as a scientific
+result. Exclude only the receipt shape without macro fields and the
+local partial checkpoint directories. Continue to reject malformed
+results, dirty macro inputs and uncommitted evidence.

@@ -107,7 +107,7 @@ def comparison(repo: Path) -> list[str]:
                      f"{row['published_accuracy_percent']:.2f}% ResNet-18 | {row['delta_accuracy_pp']:+.2f} |")
     lines += [
         "",
-        f"Changing to the upstream optimizer recipe gained **{gain:.2f} points** on the same Lenser split "
+        f"Changing the training recipe and duration gained **{gain:.2f} points** on the same Lenser split "
         f"and seeds. The revised model still trails the reference. Its macro AUC was "
         f"{revised['ours_macro_auc_mean']:.4f} versus a reported AUROC of {revised['published_auroc']:.3f}. "
         "The averaging conventions may differ.", "",
@@ -118,6 +118,24 @@ def comparison(repo: Path) -> list[str]:
         "See the [ResNet reference](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Domain_Adaptation_for_DeepLense_Marcos_Tidball), "
         "[run records](docs/generated/P3_evidence.md) and [audit](docs/audits/P3_audit.md).", "",
     ]
+
+    lines.extend(["#### ResNet follow-up on internal validation", "",
+        "The checkpoint-selection images were reused. These are ensembles, so the scores do not "
+        "replace the individual test results above. We averaged class probabilities across seeds "
+        "and compared the original view with all square rotations and reflections.", "",
+        "| Training recipe | Original view | All views | Corrected | Newly wrong |",
+        "|---|---:|---:|---:|---:|"])
+    for recipe in ("original", "revised"):
+        record = _load(repo, Path(f"results/p6/p3_resnet_views_{recipe}_v1.json"))
+        if record["provenance"]["git_dirty"]:
+            raise ValueError("dirty validation run")
+        ensemble = record["results"]["ensemble"]
+        lines.append(f"| {recipe.title()} | {ensemble['original']['accuracy']:.2%} | "
+                     f"{ensemble['averaged']['accuracy']:.2%} | {ensemble['corrected']} | {ensemble['spoiled']} |")
+    lines += ["", "The revised recipe was already ahead at the same training epoch. The optimizer, "
+              "decay and schedule changed together. Averaging views reduced log loss but increased "
+              "binned calibration error in both ensembles. The revised accuracy gain was inconclusive. "
+              "[Matched training epochs, class recalls and paired checks](docs/generated/P3_resnet_views.md).", ""]
 
     def report(name):
         return (repo / "docs/generated" / f"P6_arc_{name}.md").read_text()
@@ -147,6 +165,10 @@ def comparison(repo: Path) -> list[str]:
     oracle, _, nearest, _ = counts("fine_terms", "high | signal and cost |")
     average, *_ = counts("fine_repeat", "high | ")
     _, transfers, shared, _, moved_closer, increases = counts("repeat_transfer", "high | ")
+    mse, peak, closer_bank, frozen, refit = counts("bank_error", "high | ")
+    gain_share, = counts("bank_factors", "- gain largest")
+    bank_share, = counts("gain_inputs", "- bank largest")
+
     def lost(term):
         _, positive, removed = counts("repeat_terms", f"high | Near injections | {term} |")
         if removed.split("/")[1] != positive.split("/")[0]:
@@ -182,10 +204,17 @@ def comparison(repo: Path) -> list[str]:
         f"moved closer in {moved_closer} and raised control scores in {increases}. |",
         f"| [Explain repeated peaks](docs/generated/P6_arc_repeat_terms.md) | Holding proposals fixed, "
         f"removing the simulated smooth mismatch erased {lost('Smooth mismatch')} positive preferences "
-        f"near injections. Removing direct noise alone erased {lost('Direct noise')}. |", "",
+        f"near injections. Removing direct noise alone erased {lost('Direct noise')}. |",
+        f"| [Predict errors from other arcs](docs/generated/P6_arc_bank_error.md) | The protected predictor "
+        f"reduced smooth error in {mse} groups versus no correction. Control peaks did not increase in {peak}. "
+        f"Positions improved in {closer_bank}. The signed response held up in {frozen} at fixed fit and {refit} after refitting. |",
+        f"| [Trace the change after refitting](docs/generated/P6_arc_bank_factors.md) | The weights used to "
+        f"borrow information from other arcs contributed most to the fitted correction change in {gain_share} near comparisons. |", "",
         "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "
-        "Next we will test whether "
-        "other visible arcs can predict reconstruction errors while preserving an injected halo. "
+        "A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. "
+        f"In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns "
+        f"contributed more than covariance changes in {bank_share} nearby comparisons. "
+        "[Independent checks](docs/audits/P6_arc_bank_error_review.md). "
         "See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).", "",
     ]
 

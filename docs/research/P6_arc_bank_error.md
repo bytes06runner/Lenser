@@ -120,3 +120,18 @@ export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIM
 | 20b1dd9 | `python scripts/p3_resnet_views.py original` and `python scripts/p3_resnet_views.py revised` on MPS |
 | 61a0332 | `python scripts/s3_arc_bank_split.py` |
 | 1fb0245 | `python scripts/s3_arc_bank_factors.py` |
+
+## D-348 — isolate the source of the changing weights
+
+The [gain decomposition](../generated/P6_arc_gain_inputs.md) crosses
+endpoint covariances and projected halo banks under each donor mask.
+Average covariance changes at each bank, and bank changes at each
+covariance. For each resulting gain increment, repeat the D-346 order
+average over endpoint target filters and donor residuals. The gain is
+first and last in twice as many orders as each mixed configuration.
+Each split sums back to the gain term alone. The bank contribution
+dominated the sampled near offsets. It includes changes in the projected
+light as well as the modeled deflection response.
+
+Reproduce with `python scripts/s3_arc_gain_inputs.py` at 597182c and
+`python scripts/s3_arc_gain_inputs_report.py` on the resulting archive.
