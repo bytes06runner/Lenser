@@ -314,3 +314,17 @@ peak in its matched control. Removing the shared pattern reduced the
 fixed-fit signal term relative to wide cubic in every nearby view.
 That term measures response to an injected pattern at a fixed fitted
 state. It cannot determine a detection probability.
+
+## D-364 — limit on weakening the correction
+
+For a unit vector u in the conditional block, minimize
+‖r − t − au‖² + λa² over amplitude a. The optimum is uᵀ(r − t)/(1 + λ).
+Subtracting minimized costs for the null and the trial gives the
+wide score plus a fraction 1/(1 + λ) of the change to the profiled
+score. The log score, including its cost, is affine in that fraction.
+Simply scaling both projected vectors by a fractional projector
+would give a different parameterization. We include both limiting
+scores. A strict winning interval is the intersection of the
+pairwise positive margin intervals on the unit segment. Checking
+every trial permits an intentionally optimistic view-specific
+upper bound without fitting a parameter.

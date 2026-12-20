@@ -4973,3 +4973,14 @@ D-363 [paired screen](generated/P6_arc_common_mode.md) failed.
 An extra view within tolerance came with lost signed transfer
 relative to the wide reference. The location statistic is rejected.
 No change to presence, calibration or the deployment candidate.
+
+### D-364 | Could a partial common-pattern correction recover location?
+
+Use only D-363 and its parents. Vary the common conditional projection
+strength from absent through full. For each nearby view allow even a
+separate strength. Check whether the nearest trial can strictly beat
+all rivals, whether any strictly closer trial can win, and whether
+a positive strength can preserve the signed term versus wide cubic.
+Also check if any positive strength can avoid raising ranking maxima
+in all controls. Use exact linear inequalities on stored binary values,
+including ties and endpoints. Do not select a strength or retest.
