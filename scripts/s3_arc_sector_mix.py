@@ -17,7 +17,7 @@ def weight(count,observed_alignment,power):
     return float(expit(count*(observed_alignment-power/2)))
 
 
-def rotate(folds):
+def rotate(folds,rule=weight):
     n = len(folds)
     if n<2 or n%2:
         raise ValueError('opposite window unavailable')
@@ -27,7 +27,7 @@ def rotate(folds):
         if set(t['held']).intersection(folds[j]['held']):
             raise ValueError('overlapping pixels')
         m = t['stats']['self']
-        weights.append(weight(t['count'],m['alignment'][0],m['power']))
+        weights.append(rule(t['count'],m['alignment'][0],m['power']))
     return weights
 
 
@@ -42,11 +42,11 @@ def adjusted(f,w):
     return (1-w)*r[:,0]+w*r[:,1],mse
 
 
-def group(sites):
+def group(sites,rule=weight):
     scores,signals,raw,weights = [],[],[],[]
     for pair in sites.values():
         a,b = pair[0]['folds'],pair[1]['folds']
-        u,v = rotate(a),rotate(b)
+        u,v = rotate(a,rule),rotate(b,rule)
         per_site = []
         for c,i,w,h in zip(a,b,u,v,strict=True):
             if c['held']!=i['held']:

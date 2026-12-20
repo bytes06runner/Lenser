@@ -70,3 +70,20 @@ def test_strict_interval_and_oracle():
     assert bounds([0.,1.],[0.,1.],[1.,1.])==pytest.approx((0.,1.,.5,0.))
     with pytest.raises(ValueError):
         bounds([1.],[1.],[0.])
+
+
+def test_guidance_matches_enumerating_every_assignment():
+    from itertools import permutations
+    from scripts.s3_arc_sector_guidance import amplitude,guided
+    a = np.ones((3,2))
+    b = np.array([[1.,-.2],[.3,.2],[-.1,.4]])
+    c = np.array([1.,.5,.8])
+    w = np.array([amplitude(2,v,p) for v,p in zip(b[:,0],c)])
+    np.testing.assert_allclose(w,[1.,.6,0.])
+    assert amplitude(2,0.,0.)==0.
+    def loss(x):
+        return np.mean(a-2*b*x[:,None]+c[:,None]*x[:,None]**2,axis=0)
+    actual,shuffled,best = guided(a,b,c,w)
+    np.testing.assert_allclose(actual,loss(w))
+    np.testing.assert_allclose(shuffled,np.mean([loss(np.array(q)) for q in permutations(w)],axis=0))
+    assert np.all(best<=loss(np.zeros_like(w))) and np.all(best<=loss(np.ones_like(w)))

@@ -4345,3 +4345,22 @@ a different weight for each window and metric, using its validation
 answers. This last calculation is unavailable to the detector and
 cannot select a weight. Use it only to decide whether better predictors
 of a scalar could possibly help. Do not fit thresholds or select sites.
+
+D-330 isolated a lens contribution and a light contribution plus a
+substantial independent-fit remainder. D-331 improved the attenuated
+projection on one stream but worsened raw prediction relative to the
+unbounded learner there. It still failed transfer. D-332 rules out
+a global fraction for these folds. Keep detector and thresholds unchanged.
+
+### D-333 | Does the opposite sector tell us where to adjust?
+
+Use the D-328 restored pairs and D-331 weights. Compare actual control
+loss to the expected loss under all within-group reassignments of
+those same weights. Compute this expectation from the first and second
+moments. This diagnostic can mix validation information across fits
+and is neither a candidate nor a significance test. Also compare to
+the best constant using the control answers. Test one image-only
+alternative, the continuous maximum-likelihood amplitude constrained
+to the same segment on the opposite sector. Use zero for no donor
+power, record the same paired checks and original transfer gate.
+No threshold search. Report all groups and methods.
