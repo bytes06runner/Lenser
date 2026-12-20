@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-20 17:48 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 21:19 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-354 complete. See [response](generated/P6_arc_response.md),
+  [method](research/P6_arc_response.md) and [audit](audits/P6_arc_response_review.md).
+  Supplied galaxy light helped consistently even with fitted lens rays.
+  Joint exterior subtraction lowered signal power on targets alone.
+- Next D-355 tests positive spline light fits using exterior pixels.
+  No active run, detector changes, fresh data or holdout access.
+
+### Prior checkpoint
 - D-343 through D-353 complete. Start with the [method and commands](research/P6_arc_bank_error.md)
   and [audit](audits/P6_arc_bank_error_review.md). No detector passed.
   These are repeated, selected development locations. The [gain change](generated/P6_arc_gain_inputs.md)
@@ -304,14 +312,10 @@ Updated: 2026-12-20 17:48 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-354 proposed, not run. Shift from reweighting existing maps to
-  testing the physical halo templates. On the D-338 near positions,
-  compare the fitted deflection response with the simulated perturbation
-  under fixed versus refitted source brightness and lens geometry.
-  Check D-269, D-295, D-317 and D-339 for duplicate interventions first.
-  Separate detector-plane mismatch before exterior subtraction from
-  mismatch introduced by the exterior. Use known truth for diagnosis
-  only. Fix the question and screen in the decision log before measuring.
+- D-355 proposed. Compare nonnegative cubic spline and bilinear
+  exterior light fits at frozen lens and weights. Replay D-338
+  templates, controls, noise pairs and localization. Decide before
+  measuring which outcomes permit further development.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -376,6 +380,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_bank_error.md docs/audits/P6_arc_bank_error_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_response_report.py
 .venv/bin/python scripts/s3_arc_local_gain_report.py
 .venv/bin/python scripts/s3_arc_paired_bound.py
 .venv/bin/python scripts/p3_resnet_views_report.py

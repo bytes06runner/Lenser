@@ -581,3 +581,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   symmetries. No new external comparison or test score. CI fixes verified.
 - Next isolate template mismatch before and after exterior projection.
   No active numerical job, new galaxies, private uploads or holdout access.
+
+## 2026-12-20 21:19 IST | P6 Stage 3 | D-354 | f2eaca3
+
+- D-354 complete. See [response](generated/P6_arc_response.md),
+  [method](research/P6_arc_response.md) and [audit](audits/P6_arc_response_review.md).
+  Supplied galaxy light helped consistently even with fitted lens rays.
+  Joint exterior subtraction lowered signal power on targets alone.
+- Next D-355 tests positive spline light fits using exterior pixels.
+  No active run, detector changes, fresh data or holdout access.
