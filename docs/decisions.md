@@ -4364,3 +4364,20 @@ alternative, the continuous maximum-likelihood amplitude constrained
 to the same segment on the opposite sector. Use zero for no donor
 power, record the same paired checks and original transfer gate.
 No threshold search. Report all groups and methods.
+
+D-333 failed transfer for both rules. The opposite weighting was
+worse than the shuffled expectation in both streams of the same
+galaxy. An angularly opposite region may image different source light.
+
+### D-334 | Check where the opposite regions actually map
+
+Replay all restored D-328 nonlinear fits on the original masks and
+verify the exact saved parameter digests. For each sector stack the
+positive and negative parity source masses from the blurred ray
+operator and divide by the ideal total including off-grid rays. Sum
+the elementwise minima between sectors with swapped parity. Multiply
+D-331's weight by this common mass. Report same-parity and parity-
+ignored overlaps as geometric checks. Preserve zero-overlap cases.
+Use the existing strict screen and paired projection. This evaluates
+this particular scalar gate, not the full information in repeated
+images. No validation pixels in feature construction.

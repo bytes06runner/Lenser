@@ -87,3 +87,17 @@ def test_guidance_matches_enumerating_every_assignment():
     np.testing.assert_allclose(actual,loss(w))
     np.testing.assert_allclose(shuffled,np.mean([loss(np.array(q)) for q in permutations(w)],axis=0))
     assert np.all(best<=loss(np.zeros_like(w))) and np.all(best<=loss(np.ones_like(w)))
+
+
+def test_joint_rays_require_shared_coordinates_and_opposite_orientation():
+    from scripts.s3_arc_sector_rays import overlap
+    a = [[.6,0.],[0.,.2]]
+    assert overlap(a,a)['reverse']==0.
+    assert overlap(a,a)['same']==pytest.approx(.8)
+    b = [[0.,.4],[.3,0.]]
+    assert overlap(a,b)['reverse']==pytest.approx(.5)
+    assert overlap(a,b)['same']==0.
+    assert overlap(a,b)['any_parity']==pytest.approx(.5)
+    assert overlap([[1.,0.],[0.,0.]],[[0.,0.],[0.,1.]])['reverse']==0.
+    with pytest.raises(ValueError):
+        overlap(a,[[1.,1.],[0.,0.]])
