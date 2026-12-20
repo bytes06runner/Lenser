@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-20 22:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 22:38 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **Research handoff only. D-365 is the last experiment. D-366 has
+  not run.** Read the [D-366 plan](research/P6_D366_plan.md) first.
+  It covers the literature, pinned public code, formulas, verification
+  and what to test next under each outcome.
+- [D-365 results](generated/P6_arc_grid_error.md) rejected grid shifts.
+  Keep the detector unchanged. No numerical or GPU jobs launched,
+  no new images, and the independent holdout stays sealed.
+
+### Last experiment
 - D-365 complete. [Exterior grid prediction](generated/P6_arc_grid_error.md)
   failed the prespecified development checks. Across the shifted grids,
   variation could follow a real halo as readily as a smooth discrepancy.
@@ -330,14 +339,11 @@ Updated: 2026-12-20 22:27 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-366 proposed. Separate persistent smooth error from error induced
-  by the noisy exterior fit. On the same controls freeze each stream's
-  masked geometry, weights and signed transfer. Cross exterior counts
-  between streams while holding the noiseless held light fixed. Compare
-  residuals in a common metric. Also evaluate the simulation mean as
-  exterior input for attribution only. Report within-site changes from
-  switching the counts versus the fitted state, plus their interaction.
-  Specify the contrasts before running. No detector changes or tuning.
+- Implement [D-366](research/P6_D366_plan.md) on the existing
+  no-halo controls. Commit the contrasts and checks first. Cross
+  exterior counts and frozen fits, then check the projected effect
+  on competing trial locations. Choose no winner from these sites.
+  Stop for inconsistent replay. Report mixed evidence explicitly.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -399,7 +405,8 @@ Updated: 2026-12-20 22:27 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Read the current summary first. Commands after this are optional.
+# Read the proposed diagnostic first. The commands below it are optional.
+cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 .venv/bin/python scripts/s3_arc_grid_error_report.py

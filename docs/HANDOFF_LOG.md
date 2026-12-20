@@ -680,3 +680,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Keep the old detector, thresholds and presence score unchanged.
 - [Method and replay](research/P6_arc_response.md) and [audit](audits/P6_arc_response_review.md).
   No active numerical or GPU job. No new galaxies or holdout access.
+
+## 2026-12-20 22:38 IST | P6 Stage 3 | D-366 planning only | baseline 68bf0a3
+
+- **Research handoff only. D-365 is the last experiment. D-366 has
+  not run.** Read the [D-366 plan](research/P6_D366_plan.md) first.
+  It covers the literature, pinned public code, formulas, verification
+  and what to test next under each outcome.
+- [D-365 results](generated/P6_arc_grid_error.md) rejected grid shifts.
+  Keep the detector unchanged. No numerical or GPU jobs launched,
+  no new images, and the independent holdout stays sealed.
