@@ -37,3 +37,16 @@ def test_truth_and_other_inputs_never_used():
     assert before == run()
     with pytest.raises(ValueError):
         E.score(table,table,30,0.)
+
+
+def test_displaced_peak_rejects_even_with_a_better_nearby_response():
+    from scripts.s3_arc_evidence_report import screen
+    def example(site, scene, group, joint):
+        arm = dict(scores=dict(base=[0., 0.],joint=[joint,joint]),loss=dict(base=0.,mixture=0.))
+        return dict(key=[0,site,scene,0],group=group,arms=dict(base=arm))
+    cases = [example(0,j,'repeat',-1.) for j in (0,1)]+[example(1,j,'near',float(j)) for j in (0,1)]
+    assert screen(cases,'base','joint','mixture')[-1]
+    cases += [example(2,j,'other',.1) for j in (0,1)]
+    assert not screen(cases,'base','joint','mixture')[-1]
+    with pytest.raises(ValueError):
+        screen(cases+cases,'base','joint','mixture')
