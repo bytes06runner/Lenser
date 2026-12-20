@@ -4579,3 +4579,17 @@ nearest available trial in every near case. Compare positions with
 the unchanged winner. Report ties as unchanged. No blind ranking or
 new detector if any requirement fails. Frozen model-template invariance
 does not guarantee preservation for actual simulated perturbations.
+
+### D-344 | Separate training history and symmetry averaging in the P3 ResNets
+
+Parallel exploratory internal validation only, no change to the P3 gate.
+Use the original and revised scratch checkpoints. The revised probability
+ensemble has already been inspected. Compare each original orientation
+with the mean probability over all square symmetries, per seed and in
+equal seed ensembles. Verify the internal split from train filenames,
+image and checkpoint hashes and agreement with archived identity logits.
+Keep any regressions. Report accuracy, NLL, class recall, calibration,
+corrected and newly incorrect labels. Check matched initialization and
+compare learning curves after the same number of epochs as the shorter
+run and at selected checkpoints. Do not select a variant on the Kaggle
+test folder. These are reused validation images, not independent evidence.
