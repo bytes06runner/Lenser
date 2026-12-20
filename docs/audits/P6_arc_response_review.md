@@ -29,3 +29,12 @@ the linear refit throughout. Some control scores rose. Checks compare
 the sparse cubic basis to independent spline sampling including boundaries,
 blank held data and weights during fitting, and exercise score signs and
 ties. No new held-out performance follows.
+
+## D-356
+
+A separate reviewer reproduced the [margin table](../generated/P6_arc_margin.md)
+using linear programming instead of polygon clipping, including the
+per-view bounds and the joint feasibility decisions. They matched nearest
+indices to reported labels rather than rederiving coordinates. The D-354
+review independently checked the same geometric selection. Unit tests
+cover zero-area ties, a strictly interior solution and the cost sign.

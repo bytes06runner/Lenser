@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-20 21:24 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 21:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-356 complete. [Continuous ranking check](generated/P6_arc_margin.md)
+  rules out scalar suppression of either component alone on these
+  fixed maps. This is a simulation intervention only.
+- Next D-357 checks the ranking with supplied light and exact profile
+  on the original grid. No active numerical job or holdout use.
+
+### Prior checkpoint
 - D-355 complete. The [cubic source](generated/P6_arc_spline.md)
   improved template agreement in the selected views. Locations and
   control peaks failed the full screen. No detector change.
@@ -319,9 +326,9 @@ Updated: 2026-12-20 21:24 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-356 proposed. Use the D-355 archive to separate smooth mismatch
-  and noise as limits on local rankings. Include the extremes and the
-  continuous range. No data-driven correction or blind use of truth.
+- D-357 proposed. Isolate source, ray and profile mismatch on the
+  full D-338 local bank, then check the supplied position separately.
+  Compare the signal-only ranking with the unchanged noisy residual.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -386,6 +393,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_bank_error.md docs/audits/P6_arc_bank_error_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_margin.py
 .venv/bin/python scripts/s3_arc_spline_report.py
 .venv/bin/python scripts/s3_arc_response_report.py
 .venv/bin/python scripts/s3_arc_local_gain_report.py

@@ -598,3 +598,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   control peaks failed the full screen. No detector change.
 - Next D-356 tests how much of the residual can remain while keeping
   the nearest trial ahead. No active jobs, no new data or holdout.
+
+## 2026-12-20 21:27 IST | P6 Stage 3 | D-356 | c56dfcd
+
+- D-356 complete. [Continuous ranking check](generated/P6_arc_margin.md)
+  rules out scalar suppression of either component alone on these
+  fixed maps. This is a simulation intervention only.
+- Next D-357 checks the ranking with supplied light and exact profile
+  on the original grid. No active numerical job or holdout use.

@@ -724,3 +724,12 @@ at the nearby trial on these examples. But the detector must choose
 among many positions. Better agreement at the right one can still
 leave a higher peak elsewhere. A higher peak on a control image also
 matters, even when the simulated halo looks easier to match.
+
+### How much error can the ranking tolerate? (D-356)
+
+Imagine turning down the volume of reconstruction mistakes or noise
+while keeping the simulated distortion unchanged. Each possible
+location gets its own score. The [margin test](../generated/P6_arc_margin.md)
+checks whether the nearest can beat every other location at once.
+The volume knobs are only available in a simulation. Real refitting
+changes more than the volume.

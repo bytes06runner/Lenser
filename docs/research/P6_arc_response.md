@@ -130,3 +130,9 @@ inside the square with positive area, and at least one vertex must then
 satisfy each constraint strictly. The vertex mean consequently suffices.
 This tests intermediate values, including possible cancellation. It
 does not fit a scale parameter or use a noise realization as a predictor.
+
+[Continuous limits](../generated/P6_arc_margin.md). Recompute with
+`python scripts/s3_arc_margin.py` from c56dfcd using the archives.
+At a repeated location, no tested uniform attenuation makes the nearest
+trial win in either exposure. A better forward model could still change
+the ordering. Direct noise excludes noise-induced changes to the fit.

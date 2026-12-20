@@ -4823,3 +4823,9 @@ terms. Check both per-view and common feasibility. Do not use a favorable
 scale in a detector. These interventions require the truth. They cannot
 predict the effect of changing an exposure, retraining or removing
 spatially varying residuals.
+
+D-356 [margin results](generated/P6_arc_margin.md). Neither single
+uniform suppression could recover a unique nearest winner. Some
+locations remain blocked even with both terms scaled independently.
+Do not fit such scales. Next check how the grid and the physical
+response affect the ranking under idealized conditions.
