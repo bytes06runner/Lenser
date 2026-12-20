@@ -4123,3 +4123,29 @@ the exterior fit from the change in uncertainty. A direct diagnostic
 may read simulated components, but an image-only rule may access only
 observations, candidate patterns and inferred lens inputs. Decide the
 next intervention only after the replay. No calibration or search.
+
+### D-321 | Use information outside the patch when testing the lens correction
+
+[D-320](generated/P6_arc_overlap.md) verified both endpoints. At the
+nearby disk with the sign reversal, the exterior template aligns
+much better with the injection than the conditional target template.
+The true signal also shares the lens direction. Orthogonalizing
+against that direction could remove genuine signal.
+
+Use only the observed image, templates and inferred lens columns of
+the D-320 tables. Combine the penalized exterior contrast with the
+conditional target contrast, counting the exterior once. Integrate
+over a fixed equal split between the original model and the extra
+lens column with its original unit prior. Normalize the mixture
+separately for the null and each halo. The primary arm uses the
+original light penalty. Report the curvature sensitivity, exterior
+only, no extra lens, unrestricted extra lens, and the conditional
+mixture separately. Same masks, donors and target covariance update.
+This is a local composite score. Do not interpret it as calibrated
+odds or compare across disks as a blind search.
+
+Reuse the D-318 screens against the original target-only baseline.
+Additionally require no higher worst sampled control per galaxy and
+stream. Report all changed control maxima and paired responses.
+Count strict gains and losses before rounding. No threshold fitting,
+new galaxy, independent recovery claim or alteration of the reference.
