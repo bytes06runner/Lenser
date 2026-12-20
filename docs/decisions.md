@@ -4105,3 +4105,21 @@ pairs. Retain the original method. Quantify alignment between the
 remaining lens pattern, the predicted halo and the simulated change
 in the original whitened coordinates before any new intervention.
 Keep supplied inputs diagnostic only. See the [review](audits/P6_arc_fixed_review.md).
+
+### D-320 | Compare the lens correction with halo patterns on the same pixels
+
+Follow D-319 with the same sites, masks, exposures, partners, masses
+and light penalties. Use each prior's original predictive covariance
+before adding the lens direction. Compute inner products on the exterior
+after eliminating the original nuisance coefficients and on the target
+after its partner adjustment. Keep the exposure, smooth component,
+injected change, noise, each trial template and the extra lens column
+in that order. Save only small cross-product tables and summaries.
+Report norms as well as angles. Zero vectors have no defined cosine.
+
+Verify the rank-one update from these products against every D-319
+endpoint and the D-318 predictive losses. Separate the transfer of
+the exterior fit from the change in uncertainty. A direct diagnostic
+may read simulated components, but an image-only rule may access only
+observations, candidate patterns and inferred lens inputs. Decide the
+next intervention only after the replay. No calibration or search.
