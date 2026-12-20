@@ -20,3 +20,13 @@ def test_full_projection_and_noise_covariance():
     assert (result['crop']>=result['support']).all()
     with pytest.raises(ValueError):
         separation(delta,a,e|a,h,c,v,b,n)
+
+
+def test_projected_optimum_equals_explicit_row_projection():
+    from scripts.s3_arc_projection_gap import optimal
+    a,b = np.array([True,False,False]),np.array([False,True,False])
+    delta = np.array([[1.,2.],[2.,-3.],[4.,1.]])
+    v = np.array([1.,4.,1.])
+    result = optimal(delta,a,b,np.array([[1.]]),v,np.ones(3),np.zeros(3))
+    np.testing.assert_allclose(result['actual'],np.array([1.,5.])/np.sqrt(5))
+    np.testing.assert_allclose(result['smooth'],0.)
