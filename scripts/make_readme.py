@@ -140,8 +140,11 @@ def comparison(repo: Path) -> list[str]:
     def report(name):
         return (repo / "docs/generated" / f"P6_arc_{name}.md").read_text()
 
-    def counts(name, prefix):
-        line, = (line for line in report(name).splitlines() if line.startswith(prefix) and re.search(r"\d+/\d+", line))
+    def counts(name, prefix, *, before=None):
+        table = report(name)
+        if before is not None:
+            table, _ = table.split(before)
+        line, = (line for line in table.splitlines() if line.startswith(prefix) and re.search(r"\d+/\d+", line))
         return re.findall(r"\d+/\d+", line)
 
     # Read the named row in the guarded table only. Use the lower injected mass.
@@ -182,7 +185,7 @@ def comparison(repo: Path) -> list[str]:
     oracle_observed, exact_observed = counts("oracle_grid", "true_profile | All terms |")
     oracle_ideal, exact_ideal = counts("oracle_grid", "true_profile | Signal only |")
     space, fixed_center, reweighted = counts("projection_gap", "null | ")
-    wide_control, wide_closer, wide_fixed, wide_paired = counts("eligible", "original | ")
+    wide_control, wide_closer, wide_fixed, wide_paired = counts("eligible", "original | ", before="Method | Median")
     wide_nearest, wide_inside = counts("eligible", "wide_cubic | ")
 
     def lost(term):
