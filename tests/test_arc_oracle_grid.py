@@ -9,3 +9,11 @@ def test_true_position_unique_signal_win_but_noise_flips():
     ideal = np.array(out['terms'][1])-.5*np.array(out['energy'])
     assert ideal.argmax()==2 and ideal[-1]==.5*out['power']
     assert (ideal+out['terms'][2]).argmax()==1
+
+
+def test_center_never_in_candidate_set():
+    from scripts.s3_arc_oracle_grid_report import summarize
+    q = summarize(dict(terms=[[0.,0.,0.],[1.,2.,3.],[0.,0.,0.]],energy=[1.,1.,1.]),
+                  np.array([.2,.1]))
+    assert q['win'].all() and (q['gap']==1).all()
+    assert (q['indices']==1).all()
