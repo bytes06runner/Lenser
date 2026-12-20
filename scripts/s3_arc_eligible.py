@@ -31,7 +31,7 @@ def eligible(blur,keep):
     return held
 
 
-def compare(image,site,records):
+def components(image,site,records):
     ref,old,trace,fine = records
     state,keep,_,(target,_),x,jac = R.T.reconstruct(image,site,ref,old)
     if state[0]['fit']['final']['vector_sha256']!=trace['digest']:
@@ -64,6 +64,12 @@ def compare(image,site,records):
     cubic,fit = S.arc_spline.templates(m,x,peak,keep,y,var,fields,grad,3)
     def residual(v):
         return v[held]-op@v[keep]
+    return cov,sub,small,residual,original,cubic,fit,int(target.sum()),int(held.sum())
+
+
+def compare(image,site,records):
+    cov,sub,small,residual,original,cubic,fit,n_target,n_held = components(image,site,records)
+    y = image.ravel()
     def both(v):
         z = residual(v)
         return F.S.white(sub,z[small]),F.S.white(cov,z)
@@ -87,7 +93,7 @@ def compare(image,site,records):
             np.testing.assert_allclose(terms.sum(0)-.5*np.array(z['energy']),z['scores'],atol=1e-7,rtol=1e-7)
             z['terms'] = terms.tolist()
         return dict(site=site,power=power,wide=wide,maps=maps,fit=fit,
-                    target_pixels=int(target.sum()),wide_pixels=int(held.sum()))
+                    target_pixels=n_target,wide_pixels=n_held)
     return diagnose
 
 
