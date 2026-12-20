@@ -3937,3 +3937,15 @@ more pixels. Keep every paired injection and noise stream. Store
 candidate score and energy per mass but never rank across different
 patches. Keep failed fits in a separate record and block the report.
 No threshold, new search, independent galaxy or sealed access.
+
+### D-312 numerical replay | Eliminate source coefficients before the lens solve
+
+The wide fit failed the covariance symmetry check after diagonal
+scaling. Keep the incomplete archive. Use the same fixed targets,
+exterior solution, source gradient precision and unrestricted lens
+increments. Eliminate the light coefficients and factor the remaining
+noise-weighted lens residuals stacked with the light penalty by QR.
+Check source residuals, held responses, lens rank, symmetry and
+positive definiteness. No ridge, bound change or tolerance change.
+Verify against dense augmented least squares and the completed
+patches of the original run. Boundary flags remain a limitation.

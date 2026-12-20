@@ -46,7 +46,7 @@ def select(state, radius, a, narrow, wide, spec):
 
 def evaluate(model, image, position, fields, plan):
     e, a, b, w = layout(model, position, plan['widths'], plan['axes'])
-    state = P.prepare(model, image, (e, a, w), fields)
+    state = P.prepare(model, image, (e, a, w), fields, block=True)
     picks = select(state, model.f.radius.ravel(), a, b, w, plan['spec'])
     held = a | w
     ids = np.flatnonzero(held)
@@ -88,7 +88,7 @@ def inputs():
     seed = plan['meta']['base']['config']['seed']
     if not old['results']['complete'] or B.D.archive(old, B.__file__, seed) != plan:
         raise ValueError('wrong parent')
-    return dict(parent=plan, archive=file_sha256(path)), tasks, old['results']['rows']
+    return dict(parent=plan, archive=file_sha256(path), solver="source_then_qr"), tasks, old['results']['rows']
 
 
 def run(plan, tasks, seed):

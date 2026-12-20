@@ -193,7 +193,8 @@ def test_half_ring_same_fit_matched_budget_and_unavailable(monkeypatch, availabl
     cov = np.eye((a|w).sum())+.25
     post = (np.zeros(len(cov)),cov,cov,np.ones((len(cov),2)))
     calls = []
-    def prepare(model, image, masks, fields):
+    def prepare(model, image, masks, fields, *, block):
+        assert block
         calls.append(masks)
         return dict(peak=1.),(plus,minus,np.ones(len(i))),post
     monkeypatch.setattr(P,'prepare',prepare)

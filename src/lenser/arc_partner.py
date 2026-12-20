@@ -105,7 +105,7 @@ def score(mean, cov, within, delta, y, a, b):
     return result
 
 
-def prepare(model, image, masks, fields):
+def prepare(model, image, masks, fields, *, block=False):
     """Neither target nor prospective donors are visible to the fit or variance proxy."""
     e,a,b = masks
     validate_masks(model.blur,e,a,b)
@@ -119,11 +119,15 @@ def prepare(model, image, masks, fields):
     pred = src@x[13:]
     variance = model.f.sky**2+abs(pred)
     prior = precision(model.n,model.cfg['smooth_width'])
-    full = sparse.hstack([src,j],format='csr')
-    penalty = sparse.block_diag([prior,sparse.csr_matrix((j.shape[1],)*2)])
     held = a|b
-    within = C.predict(src,prior,e,held,external.ravel(),variance)[1]
-    mean,cov,op = C.predict(full,penalty,e,held,external.ravel(),variance)
+    if block:
+        from lenser import arc_block
+        mean,cov,op,within = arc_block.predict(src,j,prior,e,held,external.ravel(),variance)
+    else:
+        full = sparse.hstack([src,j],format='csr')
+        penalty = sparse.block_diag([prior,sparse.csr_matrix((j.shape[1],)*2)])
+        within = C.predict(src,prior,e,held,external.ravel(),variance)[1]
+        mean,cov,op = C.predict(full,penalty,e,held,external.ravel(),variance)
     d = C.templates(model,x,peak,fields)
     delta = d[held]-op@d[e]
     return dict(fit=record, peak=peak), (p,m,pred), (mean,cov,within,delta)
