@@ -3903,3 +3903,16 @@ Check that they reconstruct each signed shift. A positive shift
 can still leave a losing candidate. These are paired diagnostic
 changes after refitting, including noise amplitude and donor changes.
 No new search rule, performance estimate or independent galaxies.
+
+### D-311 | Isolate what the better matched pixels change in the search
+
+On the D-308 archive only, rank with high minus low for the same
+mass, site and direction, then average directions before selecting.
+Reproduce high alone alongside it. Subtraction cancels a common
+score offset even when that offset varies by template. It can also
+cancel genuine response and amplify errors from mismatched donors.
+The contrast has no likelihood interpretation. Report the paired
+site repeats, errors, near versus far margins and the two component
+scores at the contrast winner. Retain all comparisons. No position,
+control, other stream, fitted coefficient or threshold enters the
+ranking. Do not select a variant on these galaxies for deployment.

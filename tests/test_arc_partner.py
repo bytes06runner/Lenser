@@ -140,3 +140,21 @@ def test_fixed_cross_stream_candidates_and_signed_terms():
     assert terms([[1.,5.],[4.,6.]],[[4.,2.],[6.,2.]]) == (-4.,-2.,3.,1.,2.,3.,-1.)
     with pytest.raises(ValueError):
         terms([[1.,5.],[4.,6.]],[[4.,2.],[6.,-1.]])
+
+
+def test_differential_search_removes_shared_template_offset_before_selecting():
+    from scripts.s3_arc_partner_contrast import maps
+    def views(offset):
+        def arm(x):
+            return dict(scores=np.add(x, offset))
+        def direction(h, l):
+            return dict(arms=dict(high=arm(h),low=arm(l)))
+        return [dict(directions=[direction([9.,3.,5.],[8.,0.,4.]),
+                                 direction([7.,5.,0.],[7.,1.,0.])])]
+    base = maps(views(0.))
+    assert base['high'].argmax() == 0
+    assert base['contrast'].argmax() == 1
+    np.testing.assert_allclose(base['contrast'], [.5,3.5,.5])
+    np.testing.assert_allclose(maps(views([-3.,2.,12.]))['contrast'],base['contrast'])
+    with pytest.raises(ValueError):
+        maps([dict(directions=[])])
