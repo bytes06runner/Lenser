@@ -619,3 +619,21 @@ the hidden picture by changing which parts it learned from. It still
 needs to tell a real gravitational disturbance from a small error in
 the shape it inferred. The next check gives it the correct lens shape
 only in a diagnostic so we can see how much of that error disappears.
+
+## Can a better lens model hide a halo?
+
+Imagine tracing a picture seen through curved glass. A bend in your
+tracing can come from the glass, an error in your drawing of the
+original picture, or a real disturbance in the glass. In a simulation
+we can give the program the correct glass shape and see what remains.
+The [recurring false mark](../research/P6_arc_fixed.md) stayed strong.
+How much it changed depended on noise and how the source was redrawn.
+
+We tried a change to the glass shape and a change to the rule for
+smoothing the drawing. Together they softened that false mark, but
+other false marks often grew. At one spot near a real simulated halo,
+the extra freedom in the glass model made the halo count against its
+own location. The program used the same matching pixels there. Changing
+the prediction and its uncertainty mattered even with those pixels
+held fixed. We kept the old detector. Before changing it again, check
+whether the allowed lens correction resembles the pattern we seek.

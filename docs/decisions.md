@@ -4093,3 +4093,15 @@ and require agreement with the full joint solve. Repeat under both
 light priors. Compare the fixed-operator projection of the simulated
 signal with the independently fitted paired score difference. Use
 simulation components only for attribution. No search or threshold.
+
+#### D-319 disposition
+
+The scalar update reproduces the direct scores and energies.
+The [paired breakdown](generated/P6_arc_lens_update.md) shows that
+the added lens direction can reverse the signed signal contribution
+even with unchanged partner membership. The recurring peak fell, but
+the combined control maximum rose at most of the selected site-stream
+pairs. Retain the original method. Quantify alignment between the
+remaining lens pattern, the predicted halo and the simulated change
+in the original whitened coordinates before any new intervention.
+Keep supplied inputs diagnostic only. See the [review](audits/P6_arc_fixed_review.md).
