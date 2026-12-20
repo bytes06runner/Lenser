@@ -70,6 +70,25 @@ def main():
                 print(name, m.get("seed","ensemble"), label, f"{z['accuracy']:.2%}", f"{z['nll']:.5f}",
                       f"{z['ece_15_equal_width']:.5f}", *(f"{q:.2%}" for q in recall), *counts, sep=" | ")
 
+    from lenser.stats import holm, mcnemar_exact
+    pairs = []
+    for name, (r,_) in samples.items():
+        a, b = np.asarray(r["probabilities"]).mean(0)
+        labels = np.asarray(r["labels"])
+        paired = mcnemar_exact(a.argmax(1)==labels,b.argmax(1)==labels)
+        if (paired["b"],paired["c"]) != (r["ensemble"]["spoiled"],r["ensemble"]["corrected"]):
+            raise ValueError("paired counts")
+        pairs.append((name,paired))
+    adjusted = holm([m["p_value"] for _,m in pairs])
+    print("\n## Paired accuracy check on the same validation examples\n")
+    print("Exploratory exact two-sided McNemar comparison of identity versus all views. "
+          "Holm adjusts across the recipes only. This does not account for checkpoint selection, "
+          "earlier exploration or possible dependence between images. No external model is tested.\n")
+    print("Recipe | Corrected | Spoiled | Raw p | Holm p")
+    print("---|---:|---:|---:|---:")
+    for (name,m),adj in zip(pairs,adjusted,strict=True):
+        print(name,m["c"],m["b"],f"{m['p_value']:.6g}",f"{adj:.6g}",sep=" | ")
+
 
 if __name__ == "__main__":
     main()
