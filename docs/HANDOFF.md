@@ -1,7 +1,20 @@
 # HANDOFF
-Updated: 2026-12-20 10:52 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 11:45 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-327 and D-328 COMPLETE at d89aae3. Both archives are committed.
+  Reporting setup fixed at 33afbe8. No simulation rerun needed.
+  [Method](research/P6_arc_sector_error.md) · [Review](audits/P6_arc_sector_error_review.md)
+  · [Original](generated/P6_arc_sector_error.md) · [Restored](generated/P6_arc_sector_pairs.md).
+- Returning more pixels to the exterior usually helped raw reconstruction.
+  Neither correction passed the within-fit comparison. See the restored
+  table for the paired collapse on 38709 B and control losses on 135499.
+  Keep equal weighting per window then site. Pixel weighting explains
+  the independent recount discrepancy. No blind search gain established.
+- Keep original detector, thresholds and prior claims. Local main only,
+  ahead of origin. Resume in this checkout. No pending job from this work,
+  no GPU launch, new galaxies, holdout access, publication or push.
+
 - D-320 verified the shared lens and halo direction under each
   light prior. D-321 added exterior information and a lens mixture.
   D-322 averaged positions. Neither candidate passed all checks.
@@ -247,17 +260,23 @@ Updated: 2026-12-20 10:52 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Test image-only smooth error prediction on disjoint exterior
-  sectors with blur guards on the same development exposures.
-  Compare against D-281 and no adjustment. Require signed error
-  prediction to transfer before modifying scores. Keep truth out of
-  estimation. Monitor nearby absolute scores, paired response and
-  every sampled control. Do not promote the D-321 or D-322 changes.
-- Require a paired recovery improvement at controlled negative alarms
-  before drawing new galaxies. Use the D-265 history including D-242,
-  D-262 and smoke exclusions, then check content hashes.
-- Keep v3 sealed. Complete independent phase review before P7.
-  Roman still requires verified coordinates and download approval.
+- D-329 proposed, not started. Start with archived D-328 folds and
+  scripts/s3_arc_sector_pairs_report.py. Break down the paired projection
+  by site and window on ALL streams, including 38709 B against A.
+  Show raw numerator and reference energy before ratios. Separate
+  uncorrected paired change, self subtraction and learned increment
+  using residual columns and injection direct. Require exact closure.
+  Check if a weak denominator or a single window drives the result.
+- If still ambiguous, plan a small D-307 replay with the same guards.
+  Freeze the control mapping, vary the signal-dependent shot term,
+  then allow source and lens refits separately and jointly. Track
+  interactions and bound hits. Simulation truth for diagnosis only.
+  Require better signed prediction than both references on every
+  control group and stable paired signal before changing any score.
+- Only then check nearby scores, paired localization and negative alarms
+  before new galaxies. Follow D-265 exclusions and content hashes.
+  Keep v3 sealed, require independent review before P7. Roman still
+  requires verified coordinates and download approval.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -311,6 +330,13 @@ Updated: 2026-12-20 10:52 IST | Account: new session | Phase: P6 Stage 3 develop
 ```
 cd ~/Desktop/projects/Lenser
 git status --short --branch
+git log -6 --oneline
+# Current work. Stop here for the sector review. Older commands below are optional.
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_sector_error_report.py
+.venv/bin/python scripts/s3_arc_sector_pairs_report.py
+.venv/bin/python -m pytest -q tests/test_arc*.py tests/test_s3_cross_arc.py tests/test_repo_hygiene.py
+# Older work
 .venv/bin/python scripts/s3_arc_scale_report.py
 .venv/bin/python scripts/s3_arc_dual.py --report
 .venv/bin/python scripts/s3_arc_retention.py --report

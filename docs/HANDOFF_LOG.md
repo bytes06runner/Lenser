@@ -524,3 +524,19 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   and docs/audits/P6_arc_overlap_review.md. Keep the original detector.
 - Local development only. No jobs left running. No new sample,
   holdout access, calibration change, external push or paper change.
+
+## 2026-12-20 11:45 IST | Account new session | Phase P6 | d89aae3
+
+- D-327 and D-328 COMPLETE at d89aae3. Both archives are committed.
+  Reporting setup fixed at 33afbe8. No simulation rerun needed.
+  [Method](research/P6_arc_sector_error.md) · [Review](audits/P6_arc_sector_error_review.md)
+  · [Original](generated/P6_arc_sector_error.md) · [Restored](generated/P6_arc_sector_pairs.md).
+- Returning more pixels to the exterior usually helped raw reconstruction.
+  Neither correction passed the within-fit comparison. See the restored
+  table for the paired collapse on 38709 B and control losses on 135499.
+  Keep equal weighting per window then site. Pixel weighting explains
+  the independent recount discrepancy. No blind search gain established.
+- Keep original detector, thresholds and prior claims. Local main only,
+  ahead of origin. Resume in this checkout. No pending job from this work,
+  no GPU launch, new galaxies, holdout access, publication or push.
+- Next isolate the paired projection loss in the saved folds before refitting.
