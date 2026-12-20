@@ -93,3 +93,16 @@ def test_control_preference_and_injection_changes_sum_to_fixed_gap():
     assert split(first,second)==[2.,2.,-3.,2.,4.,-1.,3.,-1.]
     shift = np.arange(3.)[:,None]
     assert split(first+shift,second-shift)==split(first,second)
+
+
+def test_decomposition_with_multiple_physical_positions():
+    from scripts.s3_arc_preference import decompose
+    probes = np.random.default_rng(325).normal(size=(18,12))
+    probes[:,0] = probes[:,1:4].sum(1)
+    result = decompose(probes.T@probes)
+    v = probes[:,4:-1]
+    expected = .5*((probes[:,0]**2).sum()-((probes[:,:1]-v)**2).sum(0))
+    np.testing.assert_allclose(result.sum(1),expected)
+    probes[:,0] += 1
+    with pytest.raises(AssertionError):
+        decompose(probes.T@probes)

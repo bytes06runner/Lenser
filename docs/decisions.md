@@ -4200,3 +4200,16 @@ the paired differential response, separating target and exterior
 contributions. Repeat on the same two positions with the lens mixture
 to see if adding lens flexibility closes or enlarges this gap.
 No new estimator, score selection, calibration or independent search.
+
+### D-325 | Explain the preference already present on controls
+
+[D-324](generated/P6_arc_gap.md) found an existing control preference
+for the later winner in every nearby pair. Keep these same comparisons.
+Reproduce the D-322 primary small-template score for the full local
+bank in each nearby disk. Separate smooth prediction, simulated
+injection, realized noise and signed template cost in target and
+exterior. Sum to the original joint score at every position. Verify
+the original centre with D-320. Report the winner minus nearest gap
+under control and injection with the same positions as D-324. The
+source, masks, variance and donor selection are specific to each
+exposure. This uses simulation truth for diagnostics alone. No tuning.
