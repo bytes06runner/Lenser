@@ -103,3 +103,14 @@ def test_blend_elimination_propagates_and_handles_possible_compensation():
     alive,log = eliminate(rows,names)
     assert alive==["c"]
     assert [z[1] for z in log] == [["a"],["b"]]
+
+
+def test_position_bounds_distinguish_common_and_independent_weights():
+    from scripts.s3_arc_blend_position import bounds
+    start,n,dom,img,pos = bounds([[3.,2.],[1.,0.]],[1.,0.])
+    assert (start,n,dom,img,pos)==(1.,1,1,1.,-1.)
+    assert bounds([[3.,1.],[2.,1.]],[1.,0.])[-1]==1.
+    assert bounds([[3.,1.],[1.,1.]],[1.,0.])[2:]==(0,0.,0.)
+    assert bounds([[3.,1.]],[0.,1.])[1:]==(0,0,None,None)
+    with pytest.raises(ValueError):
+        bounds([[1.,np.nan]],[0.,1.])

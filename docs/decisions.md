@@ -4697,3 +4697,20 @@ component helps that row. Eliminate until stable. Compare the subsets
 of conditions and all combined. Use exact arithmetic on the archived
 floating-point predictions. Uneliminated weights do not imply a
 feasible solution. No fitting, thresholds, or fresh test data.
+
+D-350. On these saved maps only the unchanged score survives both
+signal constraints. Control peaks alone also rule out any fixed
+nonzero blend of the listed corrections.
+
+### D-351 | Does a different mixture for every image or position suffice?
+
+Diagnostic before learning weights. At each nearby injection compare
+all strictly closer positions with every remaining position. For one
+convex mixture per image, reject a closer trial if another noncloser
+trial strictly dominates it under every archived D-350 method,
+including no correction. Also check the more permissive case where
+each position can use a different mixture. Bound its best possible
+closer score by the largest closer endpoint and its competing score
+below by the largest noncloser lower envelope. Require a strict gap
+to rule it out. Report when neither bound excludes better positioning.
+No signal or alarm constraints in this optimistic diagnostic.
