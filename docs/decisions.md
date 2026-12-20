@@ -4224,3 +4224,15 @@ term alone, and neither. Report exact nearest and tolerance separately
 and show the no-halo counterpart. No detector has access to this
 decomposition. It neither refits the lens nor removes the dependence
 of an estimated operator on noise.
+
+#### D-326 disposition
+
+The [archive check](generated/P6_arc_rerank.md) favours examining
+smooth prediction bias before expanding the position bank. Even
+removing both direct terms leaves a residual positional ambiguity.
+Retain D-307 as the reference for these patches. Next test whether
+an image-only error estimate transfers across optically separated
+exterior regions. Include D-281 and no adjustment as comparators.
+No candidate advances to a new search, calibration or fresh sample.
+See the [research note](research/P6_arc_overlap.md) and
+[independent checks](audits/P6_arc_overlap_review.md).

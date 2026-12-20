@@ -637,3 +637,23 @@ own location. The program used the same matching pixels there. Changing
 the prediction and its uncertainty mattered even with those pixels
 held fixed. We kept the old detector. Before changing it again, check
 whether the allowed lens correction resembles the pattern we seek.
+
+## Why did the nearest spot still lose?
+
+Think of looking for a small bend in a line drawn on tracing paper.
+If our drawing of the original line is slightly wrong, one spot can
+already look bent before we put anything there. The halo we added
+moved the score toward the right spot, but the earlier mistake still
+had a bigger effect. The [paired comparison](../generated/P6_arc_gap.md)
+shows that the no-halo picture already preferred the rival spot.
+
+We tried looking outside the small window and averaging nearby
+guesses. Each helped in some ways and failed other checks. The
+[simulation experiment](../generated/P6_arc_rerank.md) let us subtract
+errors that would be invisible to us with a real telescope. Subtracting
+the drawing error helped more often than subtracting noise alone.
+Even removing both did not always give the closest spot.
+
+The next question is whether we can predict our drawing mistakes
+from other visible parts of the galaxy. We have to test that on
+hidden pieces of the picture before trusting the correction.
