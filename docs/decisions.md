@@ -4453,3 +4453,24 @@ For diagnosis separately project the actual simulated change, smooth
 mismatch and noise through the same linear map and compare template
 alignment to that at the supplied true position with trial profile.
 No label, simulated component or true position may enter scoring.
+
+### D-338 | Test whether a finer physical trial bank fixes the mismatch
+
+D-337 failed. At a previously examined disk, moving to the supplied
+center strongly improved cosine. Test the smaller mass on a Cartesian
+grid of native detector pixel spacing in the original localization
+radius around every fixed disk center. Keep all trial centers within
+this disk, even when they extend beyond the original polar grid.
+Keep D-337's fit, covariance and pixels identical for every trial.
+Use a discrete uniform log-mean-exp of likelihood ratios to include
+position uncertainty. Evaluate context, low and high. Primary high
+must improve nearby injected scores and paired changes over both its
+central trial and integrated context and low, and must not increase
+any control small score over its own central trial or integrated
+context. Compare the earlier control peak including the unchanged
+large template. Check how often the highest scoring local small
+trial moves closer. It is diagnostic only. Break ties by center first
+then row order. No truth until all maps are complete. At readout
+separate the trial nearest the known position from the observed peak.
+Report directional alignment and signed score components. No global
+search. These sites remain selected on previously studied images.

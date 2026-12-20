@@ -77,3 +77,16 @@ def test_joint_is_target_plus_conditional_donor_even_with_correlations():
     np.testing.assert_allclose(z['scores'],np.add(z['increment'],base['scores']))
     with pytest.raises(ValueError):
         joint(v,r,t,a,a)
+
+
+def test_fine_disk_symmetric_and_center_first():
+    from scripts.s3_arc_fine_disk import offsets,evidence
+    p = offsets(.08,.3)
+    assert np.linalg.norm(p[0])==0 and np.linalg.norm(p,axis=1).max()<=.3
+    points = set(map(tuple,p))
+    assert len(points)==len(p) and set(map(tuple,-p))==points
+    assert evidence(np.zeros(len(p)))['winner']==0
+    v = np.array([-.3,.6,.1])
+    assert evidence(v+1000)['mixture']==pytest.approx(np.log(np.exp(v).mean())+1000)
+    with pytest.raises(ValueError):
+        evidence(np.array([np.nan]))
