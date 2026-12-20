@@ -136,3 +136,15 @@ does not fit a scale parameter or use a noise realization as a predictor.
 At a repeated location, no tested uniform attenuation makes the nearest
 trial win in either exposure. A better forward model could still change
 the ordering. Direct noise excludes noise-induced changes to the fit.
+
+## D-357 — separate the best physical match from the nearest location
+
+[Minor et al.](https://arxiv.org/abs/2011.10629) motivate a separate
+profile check. Unlike D-288, retain the actual D-338 target filter metric
+and error terms. Change only the template. If d is the whitened residual
+of the injected change and t a trial, its signal-only score is
+(‖d‖² − ‖t−d‖²)/2. The closest trial on the sky need not minimize
+this response distance. The true physical center with every input
+supplied must reach the upper bound. The original observed residual
+includes reconstruction mismatch and noise, so the bound no longer
+applies to its score. All comparisons here are simulation diagnostics.

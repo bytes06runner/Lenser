@@ -4829,3 +4829,20 @@ uniform suppression could recover a unique nearest winner. Some
 locations remain blocked even with both terms scaled independently.
 Do not fit such scales. Next check how the grid and the physical
 response affect the ranking under idealized conditions.
+
+### D-357 | Can template fidelity alone resolve the remaining ambiguity?
+
+Use every D-354 nearby injection on the D-338 target grid. Reproduce
+the original maps, then at each trial cross supplied source light
+and padded integration with fitted versus supplied rays and scan
+versus injected profile. Include a padded fitted-light scan baseline.
+Keep residual data, joint covariance and exterior subtraction unchanged.
+No truth in nominal scores. Supply the injection center as a separate
+diagnostic column, excluded from all grid rankings. With the true
+rays, light and profile, require the exact-center response to reproduce
+the simulated change and maximize the signal-only score. Compare nearest
+wins and metric distances over the original grid with and without
+smooth mismatch and direct noise. Record whether the added physical
+center strictly beats every grid trial under all terms. A failure here
+cannot rule out improving the residuals themselves. No detector selection,
+new positions for deployment, holdout access or detection claim.
