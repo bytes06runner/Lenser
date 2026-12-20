@@ -55,3 +55,24 @@ def test_alignment_does_not_imply_correct_sign():
     x = np.array([1., -2.])
     assert G.risk(x, x) == [5., 0.]
     assert G.risk(x, -x) == [5., 20.]
+
+
+def test_screen_requires_positive_matched_gap_and_checks_control_truth_separately():
+    from scripts.s3_arc_grid_error_report import flags, check
+    base = dict(rank=2, dimension=50, observed=[7., 6.],
+                fraction=dict(smooth=.4, noise=.3), random_upper=dict(smooth=.2, noise=.2))
+    control = dict(base, noiseless=[4., 5.])
+    injected = dict(base, fixed_change=[-.1],
+                    fraction=dict(base['fraction'], halo=.3, gap=.1),
+                    random_upper=dict(base['random_upper'], halo=.1, gap=.15))
+    check(injected, 1, 1)
+    check(control, 0, 1)
+    tests = flags({'a':control}, {'a':(injected, 1., -.1)})
+    assert tests['Smooth above halo'] == [True]
+    assert tests['Smooth above halo and paired random gap'] == [False]
+    assert tests['Both control errors lower'] == [False]
+    assert tests['Fixed halo term preserved'] == [False]
+    with pytest.raises(ValueError, match='wrong grid'):
+        check(injected, 1, 2)
+    with pytest.raises(AssertionError):
+        check(dict(injected, fraction=dict(injected['fraction'], gap=.2)), 1, 1)
