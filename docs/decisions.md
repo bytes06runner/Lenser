@@ -4547,3 +4547,11 @@ whether the same offset would still beat center on the second stream
 without each contribution separately. Also check injection-selected
 offsets on their paired controls. Keep fits and choices fixed. No
 retuning, independence claim or candidate promotion.
+
+Outcome in the [term table](generated/P6_arc_repeat_terms.md).
+High-overlap near preferences vanished when the known smooth mismatch
+contribution was removed at the fixed proposals. Direct noise removal
+alone left those preferences positive. Other arms show weaker reliance
+on smooth mismatch. The injection contribution also repeats. Keep the
+detector unchanged and next test whether the smooth contribution can
+be predicted without looking at the candidate pixels or simulator truth.

@@ -147,6 +147,12 @@ def comparison(repo: Path) -> list[str]:
     oracle, _, nearest, _ = counts("fine_terms", "high | signal and cost |")
     average, *_ = counts("fine_repeat", "high | ")
     _, transfers, shared, _, moved_closer, increases = counts("repeat_transfer", "high | ")
+    def lost(term):
+        _, positive, removed = counts("repeat_terms", f"high | Near injections | {term} |")
+        if removed.split("/")[1] != positive.split("/")[0]:
+            raise ValueError("inconsistent number of positive transfers")
+        return removed
+
     return lines + [
         "### Can we locate a small halo in a complex galaxy?", "",
         f"**Blind development search.** In the [guarded fine search](docs/generated/P6_arc_scale.md) "
@@ -173,9 +179,12 @@ def comparison(repo: Path) -> list[str]:
         "nearby regions using high-overlap pixels. |",
         f"| [Check in both directions](docs/generated/P6_arc_repeat_transfer.md) | {transfers} proposals beat "
         f"the center on the other exposure. Of those, {shared} also did so without the halo. The final rule "
-        f"moved closer in {moved_closer} and raised control scores in {increases}. |", "",
+        f"moved closer in {moved_closer} and raised control scores in {increases}. |",
+        f"| [Explain repeated peaks](docs/generated/P6_arc_repeat_terms.md) | Holding proposals fixed, "
+        f"removing the simulated smooth mismatch erased {lost('Smooth mismatch')} positive preferences "
+        f"near injections. Removing direct noise alone erased {lost('Direct noise')}. |", "",
         "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "
-        "Next we will measure which reconstruction errors repeat across exposures and test whether "
+        "Next we will test whether "
         "other visible arcs can predict them while preserving an injected halo. "
         "See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).", "",
     ]

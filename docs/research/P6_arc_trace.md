@@ -170,3 +170,39 @@ The streams share the simulated galaxy and the proposals use both
 exposures. Treat neither direction as an independent test. Compare the
 same locations with the [averaged map](../generated/P6_arc_fine_repeat.md)
 and [integrated scores](../generated/P6_arc_fine_disk.md).
+
+## D-342 — which contributions explain repeatable preferences?
+
+[Term table](../generated/P6_arc_repeat_terms.md). Run
+`.venv/bin/python scripts/s3_arc_repeat_terms.py` from the repository
+root. This uses the same development archives as the transfer test.
+[Nightingale et al.](https://arxiv.org/abs/2209.10566) found that
+changing the smooth mass model could remove apparent subhalo candidates
+in Hubble imaging. [He et al.](https://arxiv.org/abs/2202.10191) tested
+the effect of mass model assumptions in cosmological simulations.
+These results motivate checking smooth residuals here. They do not
+identify the source of the mismatch on these simulated galaxies.
+
+For each score component, subtract its central value within each
+exposure. Let a and b denote the resulting vectors over the same
+noncentral offsets. Agreement is the signed inner product doubled and
+divided by the sum of squared norms. Equivalently it is unity minus the
+squared distance divided by that sum. It rewards agreement in amplitude
+and shape. If both vectors vanish it is undefined. RMS is the square
+root of the mean squared entry across both vectors. Summaries take
+medians over sites, keeping overlap choices separate.
+
+Then freeze each proposal. On the other stream remove one component
+of its gain over center at a time. A positive gain is lost if the
+remainder is nonpositive. This skips reselection and does not refit
+the galaxy. Paired controls use injected proposals and their own
+positivity mask. These are simulated diagnostics. Direct noise can
+also affect fitted geometry, weights and selection indirectly.
+
+In the high-overlap arm each positive near preference depended on
+smooth mismatch. Removing the direct noise term alone preserved every
+such preference. The dependence on mismatch was less consistent with
+low overlap or without donors. A repeatable term need not be a halo,
+and removing every repeatable term could suppress the genuine response.
+We cannot yet attribute the smooth error to lens mass, source light or
+optics separately.
