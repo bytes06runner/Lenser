@@ -4186,3 +4186,17 @@ ratios. Also show the unweighted mean paired change. A strong paired
 response and a high absolute score are different requirements.
 Use truth and matched controls only for interpretation. Do not
 promote a different rule or expand the development set.
+
+### D-324 | Separate existing preferences from changes due to the injection
+
+The [nearest template](generated/P6_arc_proximity.md) is present
+but not top ranked in the selected near disks. The nearest grid
+point is stricter than the original tolerance. Report which local
+winners are within that radius, also on the matched controls,
+without counting them as recovered alarms. Keep D-322 joint_base
+winners and the nearest template fixed. Decompose each injected
+winner-minus-nearest margin into the existing control margin and
+the paired differential response, separating target and exterior
+contributions. Repeat on the same two positions with the lens mixture
+to see if adding lens flexibility closes or enlarges this gap.
+No new estimator, score selection, calibration or independent search.

@@ -84,3 +84,12 @@ def test_nearest_position_and_paired_change_are_not_the_injection_ranking():
     assert z['included'] and z['closest']==1
     assert z['mixed']==pytest.approx(np.log(np.exp(i).sum()/np.exp(c).sum()))
     assert not summarize(grid,grid[2],[0,1],c,i)['included']
+
+
+def test_control_preference_and_injection_changes_sum_to_fixed_gap():
+    from scripts.s3_arc_gap import split
+    first = np.array([[1.,3.],[1.,5.],[2.,1.]])
+    second = np.array([[8.,7.],[3.,6.],[2.,4.]])
+    assert split(first,second)==[2.,2.,-3.,2.,4.,-1.,3.,-1.]
+    shift = np.arange(3.)[:,None]
+    assert split(first+shift,second-shift)==split(first,second)
