@@ -671,3 +671,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   is a rejected location diagnostic. Do not change the presence score.
 - D-365 is proposed below. No running numerical or GPU job. No
   new galaxies opened. The independent holdout remains sealed.
+
+## 2026-12-20 22:27 IST | P6 Stage 3 | D-365 | 34f4a0d
+
+- D-365 complete. [Exterior grid prediction](generated/P6_arc_grid_error.md)
+  failed the prespecified development checks. Across the shifted grids,
+  variation could follow a real halo as readily as a smooth discrepancy.
+  Keep the old detector, thresholds and presence score unchanged.
+- [Method and replay](research/P6_arc_response.md) and [audit](audits/P6_arc_response_review.md).
+  No active numerical or GPU job. No new galaxies or holdout access.

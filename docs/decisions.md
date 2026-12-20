@@ -5018,3 +5018,11 @@ term with the fit and filter fixed. Require no decrease in every nearby
 view. No detector changes during this check. On failure stop this
 candidate. Otherwise require the D-361 paired screen separately before
 any promotion. No new galaxies or access to the independent holdout.
+
+D-365 [exterior prediction](generated/P6_arc_grid_error.md) failed.
+The two control errors fell inconsistently and the fixed halo
+response sometimes fell. The post hoc same-site comparison found no
+nearby site with a qualifying smooth-minus-halo gap on both streams.
+Stop this correction before any score change or location search.
+Investigate noise in the exterior fit separately from noise in
+the brightness values before proposing another predictor.

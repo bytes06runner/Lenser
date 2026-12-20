@@ -373,3 +373,21 @@ the known halo change alone through the same frozen operator for
 diagnosis. Subtract its dot product with the existing nearest whitened
 template from the old signed term. This test omits changes in fitted
 geometry, weights and templates. It cannot replace a paired replay.
+
+[Development result](../generated/P6_arc_grid_error.md). Refit
+predictions sometimes improved controls. The predicted variation
+also aligned with the actual simulated perturbation. The stricter
+paired gap and signed error checks failed. The fitted source grid
+and its boundary move together, and the fitted state depends on
+exterior noise. The post hoc repeat table groups streams by galaxy
+and site to show whether a favorable sign repeats. The same selected
+images occur across these tests. There is no blind detection result.
+
+Use the existing archive with
+`python scripts/s3_arc_grid_error_report.py`. For a full development
+replay with pixels outside the exterior blanked before the forecast,
+add `--verify-masking`. This requires local development assets and git
+history. The archive came from `python scripts/s3_arc_grid_error.py`
+at 9b68459 with the inherited D-361 seed and settings. The producer
+refuses an existing output. The archived configuration records the
+source offsets, random reference settings and parent hash.

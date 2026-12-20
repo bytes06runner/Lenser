@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-20 22:16 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 22:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-365 complete. [Exterior grid prediction](generated/P6_arc_grid_error.md)
+  failed the prespecified development checks. Across the shifted grids,
+  variation could follow a real halo as readily as a smooth discrepancy.
+  Keep the old detector, thresholds and presence score unchanged.
+- [Method and replay](research/P6_arc_response.md) and [audit](audits/P6_arc_response_review.md).
+  No active numerical or GPU job. No new galaxies or holdout access.
+
+### Prior checkpoint
 - D-364 complete. [All partial corrections](generated/P6_arc_common_bound.md)
   failed to make the nearest trial win on these development maps.
   Stop tuning this direction. [D-363](generated/P6_arc_common_mode.md)
@@ -322,14 +330,14 @@ Updated: 2026-12-20 22:16 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-365 proposed. Estimate reconstruction uncertainty from changes
-  in the exterior-only source fit. Revisit the D-295 grid shifts
-  on the D-361 masks with the lens fixed. Before changing a score,
-  check whether the predicted variation aligns more with smooth
-  residuals than with true halo contrasts in whitened pixel space.
-  Compare with equal-rank directions unrelated to the fit. Specify
-  the comparison first, keep truth out of the predictor, and retain
-  the D-361 paired screen for any subsequent candidate.
+- D-366 proposed. Separate persistent smooth error from error induced
+  by the noisy exterior fit. On the same controls freeze each stream's
+  masked geometry, weights and signed transfer. Cross exterior counts
+  between streams while holding the noiseless held light fixed. Compare
+  residuals in a common metric. Also evaluate the simulation mean as
+  exterior input for attribution only. Report within-site changes from
+  switching the counts versus the fitted state, plus their interaction.
+  Specify the contrasts before running. No detector changes or tuning.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -394,6 +402,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_grid_error_report.py
 .venv/bin/python scripts/s3_arc_common_bound.py
 .venv/bin/python scripts/s3_arc_common_mode_report.py
 .venv/bin/python scripts/s3_arc_increment.py

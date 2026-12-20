@@ -802,3 +802,20 @@ line rises above all the others somewhere. Even choosing the amount
 of correction with the answer in hand, the nearest point
 [never came out on top](../generated/P6_arc_common_bound.md).
 We should now measure errors from the reconstruction itself.
+
+### Can the rest of the galaxy predict a mistake? (D-365)
+
+Imagine drawing the same galaxy on sheets of graph paper whose lines
+start in slightly different places. We covered the region we wanted
+to predict. We used the rest of the image to draw what should be
+under the cover. Where the drawings disagree, the model may be
+uncertain. To correct an error we also need to know which way the
+drawing should change and by how much.
+
+[The test](../generated/P6_arc_grid_error.md) checked the predictions
+against simulations with and without an added halo. A shift sometimes
+made the picture more accurate. It could also erase a small part of
+the halo response. Changing the noise changed which sites benefited.
+We left the detector alone. The next question is how much of that
+instability comes from the observed brightness and how much comes
+from the lens and galaxy model fitted to those observations.

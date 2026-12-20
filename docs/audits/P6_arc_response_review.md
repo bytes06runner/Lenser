@@ -112,3 +112,22 @@ It reproduced the [winning limits and control signs](../generated/P6_arc_common_
 The nearest trial never wins uniquely. There is no positive
 strength preserving every control peak or every fixed signed term.
 This result is restricted to the archived score family.
+
+## D-365
+
+A reviewer checked the masking order, signed shift calculation,
+whitening, rank and paired random frames. A separate numerical review
+recomputed the [primary checks](../generated/P6_arc_grid_error.md)
+from archived values and checked the identities and dimensions against
+D-361 and nearest positions against D-357. It did not independently
+render the galaxies or generate new random frames.
+
+The production run matched both the exterior fit and the unshifted
+source prediction, then recovered the D-361 wide cubic scores, costs
+and signed components. At f18c177 we reran every forecast with
+non-exterior observations replaced by missing values before the
+forecast. Diagnostics were evaluated against the original observations
+only after freezing predictions. The primary report matched byte for
+byte. The post hoc repeat summary was added separately. Its grouping
+requires both streams of the same galaxy and site. The sensitivity of
+a frozen linear response cannot establish preservation under a refit.
