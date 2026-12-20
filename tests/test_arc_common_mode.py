@@ -44,3 +44,17 @@ def test_no_conditional_difference_and_invalid_partitions():
         location(cov,mask,y,np.zeros_like(t))
     with pytest.raises(ValueError,match='partition'):
         location(cov,~np.zeros_like(mask),y,t)
+
+
+def test_report_rejects_bad_nested_energy_and_missing_term():
+    from scripts.s3_arc_common_mode_report import attach
+    cov,mask,parts,t = example()
+    maps,diagnose = location(cov,mask,parts.sum(1),t)
+    diagnose(parts)
+    ref = dict(maps=maps,wide=parts[:,1]@np.linalg.solve(cov,parts[:,1]))
+    q = maps['profile']
+    assert attach(ref,q,t.shape[1])['maps']['profile']==q
+    with pytest.raises(ValueError,match='power'):
+        attach(ref,dict(q,energy=np.add(q['energy'],100.),scores=np.subtract(q['scores'],50.)),t.shape[1])
+    with pytest.raises(ValueError,match='invalid'):
+        attach(ref,dict(q,terms=q['terms'][1:]),t.shape[1])
