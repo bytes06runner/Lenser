@@ -4642,3 +4642,14 @@ import scientific and model code at module scope. Install those extras
 in the existing matrix and use CPU wheels for model checks. Keep the
 full test command, repository checks and paper checks. Only the physics
 job needs the extra halo packages.
+
+### D-348 | Is the protected subspace moving or is the regression changing?
+
+Use only the development pairs and exact D-346 fit decomposition.
+Within its donor gain contribution, swap the joint covariance and the
+donor halo bank in both orders. Allocate their average increments with
+the same external weights, endpoint masks and residuals as D-346.
+Check closure at all offsets. Record magnitude and sign at the nearest
+trial. These are counterfactual model combinations for diagnosis.
+They cannot be used to select positions, and neither input is the
+unique physical cause of a fitted change.

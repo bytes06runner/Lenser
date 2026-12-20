@@ -34,7 +34,7 @@ def inputs():
     return plan, list(pairs.values()), seed
 
 
-def mapping(image, site, ref, old, trace, fine):
+def mapping(image, site, ref, old, trace, fine, *, system=False):
     state, keep, windows, (a,b), x, jac = T.reconstruct(image, site, ref, old)
     if state[0]["fit"]["final"]["vector_sha256"] != trace["digest"]:
         raise ValueError("fit")
@@ -56,6 +56,9 @@ def mapping(image, site, ref, old, trace, fine):
     t = t[held]-op@t[keep]
     target = a[held]
     filters = np.linalg.solve(cov[np.ix_(target,target)],t[target])
+
+    if system:
+        return (filters.T, cov, t, target, op), chosen, pool[held], held, keep, grid
 
     def build(donor, *, factors=False):
         if np.any(donor & target):

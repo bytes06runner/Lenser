@@ -56,3 +56,15 @@ def test_average_order_splits_fully_interacting_change():
     one = (np.ones((1,1)),np.ones((1,1)),np.ones(1))
     np.testing.assert_allclose(attribute([zero,one]), np.full((3,1),1/3))
     np.testing.assert_allclose(attribute([one,zero]), np.full((3,1),-1/3))
+
+
+def test_gain_split_recovers_permutation_average_and_dummy_inputs():
+    from scripts.s3_arc_gain_inputs import decompose, F
+    rng = np.random.default_rng(348)
+    f = rng.normal(size=(2,3,6))
+    g = rng.normal(size=(2,2,6,5))
+    r = rng.normal(size=(2,5))
+    original = F.attribute([(f[j],g[j,j],r[j]) for j in range(2)])[1]
+    np.testing.assert_allclose(decompose(f,g,r).sum(0),original,atol=1e-12)
+    g[:,1] = g[:,0]
+    np.testing.assert_array_equal(decompose(f,g,r)[1],0.)
