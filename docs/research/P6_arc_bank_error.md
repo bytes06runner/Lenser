@@ -135,3 +135,88 @@ light as well as the modeled deflection response.
 
 Reproduce with `python scripts/s3_arc_gain_inputs.py` at 597182c and
 `python scripts/s3_arc_gain_inputs_report.py` on the resulting archive.
+
+## D-349 — a softer protection rule
+
+[Partial protection results](../generated/P6_arc_mean_gain.md).
+[Abylkairov et al.](https://arxiv.org/abs/2012.04032) study a variance
+and leakage tradeoff for microwave background maps. Here the components
+are the modeled changes of lensed image pixels at different positions.
+The analogy motivates a different constraint. It does not validate the
+lensing model.
+
+For a trial chosen uniformly from the disk, write its donor residual
+template as t, with mean m and covariance S. Minimize expected squared
+prediction error plus the expected squared norm of Gt, subject to
+Gm = 0. Under that constraint the additional penalty is tr(G S Gᵀ).
+Use D-343's solution with V_BB replaced by V_BB + S and a single
+constraint m. The empirical covariance divides by the number of
+positions, since they describe a discrete prior. Mean-only omits S.
+Keep all filters, fits and mask construction fixed.
+
+The penalty limits template loss relative to protecting only the
+mean. It can still remove part of the actual injected signal. The
+smaller median change after refitting accompanied poorer frozen
+preservation. A rise in signed response can also be a reconstruction
+artifact. The candidate failed and is not part of the detector.
+
+## D-350 and D-351 — check whether blending could meet the requirements
+
+In the [global check](../generated/P6_arc_blend_bound.md), the change in
+each signed response is linear in weights applied to the same score maps.
+At an unchanged maximum, a negative correction would raise the maximum
+or allow another position to raise it further. A component that hurts
+a necessary inequality and cannot be offset by any surviving component
+must have zero weight. Iterate without rounding the archived predictions.
+This argument covers one nonnegative vector shared by all images.
+It cannot rule out every image-dependent method.
+
+In the [position check](../generated/P6_arc_blend_position.md), let C
+contain trials strictly closer than the unadjusted winner, and R the
+rest. S is the matrix of saved score maps. For weights shared within
+one image, a sufficient exclusion certificate is a positive value of
+
+    min over c in C of max over r in R of min over methods m of (S[m,r] − S[m,c]).
+
+Each closer trial then has a rival that beats it in every method.
+For weights allowed to change at every position, use the weaker bound
+
+    max over r in R of min over m of S[m,r] − max over c in C and m of S[m,c].
+
+These checks include the unchanged method, self, matched low and high,
+mean only and both soft arms. They do not cover arbitrary nonlinear
+models or new physical templates. No control image, signal comparison
+or true position is available to a deployable weighting rule.
+
+Run `python scripts/s3_arc_mean_gain.py` at c0c6b36 for the development
+predictions. Replay the summaries from committed files with
+
+```sh
+.venv/bin/python scripts/s3_arc_mean_gain_report.py
+.venv/bin/python scripts/s3_arc_blend_bound.py
+.venv/bin/python scripts/s3_arc_blend_position.py
+```
+
+## D-352 — a paired-only certificate
+
+[Exact witness](../generated/P6_arc_paired_bound.md). D-350's simple
+row elimination can miss a conflict. For every pair of signed response
+rows, find the interval of convex weights where every correction
+coefficient in the combined row is strictly negative. Test the midpoint
+using rational arithmetic on the stored values. Any surviving nonzero
+mixture would have to satisfy both original inequalities and therefore
+their weighted sum. The reported pair makes this impossible for the
+listed corrections. Run `python scripts/s3_arc_paired_bound.py`.
+
+## D-353 — protect small position changes directly
+
+[Constrained moment methods](https://arxiv.org/abs/2006.08628)
+motivate a local constraint for uncertain patterns. For each trial
+position use its own donor template plus the slopes from a plane fit
+through its immediate axial neighbors, holding the value at the trial
+fixed. At the boundary the fit uses only available neighbors. Exclude
+these directions after whitening, then predict the subtracted scalar
+using the unchanged target filter. Compare with a trial-only constraint
+and with lower-overlap donors. This changes the operator across trials,
+so its scores do not form a normalized likelihood. Earlier bounds on
+mixtures of saved maps do not apply to these new predictions.
