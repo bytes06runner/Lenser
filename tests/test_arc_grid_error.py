@@ -76,3 +76,12 @@ def test_screen_requires_positive_matched_gap_and_checks_control_truth_separatel
         check(injected, 1, 2)
     with pytest.raises(AssertionError):
         check(dict(injected, fraction=dict(injected['fraction'], gap=.2)), 1, 1)
+
+
+def test_repeat_requires_both_streams_on_same_site():
+    from scripts.s3_arc_grid_error_report import repeat
+    rows = {(1, 0, 2): True, (1, 1, 2): False, (2, 0, 2): True, (2, 1, 2): True}
+    assert repeat(rows, bool) == (1, 2)
+    del rows[1, 0, 2]
+    with pytest.raises(ValueError, match='streams'):
+        repeat(rows, bool)

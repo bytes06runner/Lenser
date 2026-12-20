@@ -118,6 +118,42 @@ def flags(controls, near):
         'Fixed halo term preserved': [delta >= 0 for _,_,delta in near.values()]}
 
 
+def repeat(rows, predicate):
+    groups = {}
+    for (galaxy, stream, site), row in rows.items():
+        groups.setdefault((galaxy, site), {})[stream] = predicate(row)
+    if not groups or any(set(x) != {0, 1} for x in groups.values()):
+        raise ValueError('expected both noise streams')
+    return sum(all(values.values()) for values in groups.values()), len(groups)
+
+
+def descriptive(controls, near):
+    def lower(c):
+        return all(c[k][1] < c[k][0] for k in ('noiseless', 'observed'))
+
+    def gap(row):
+        i = row[0]
+        return i['fraction']['gap'] > max(0., i['random_upper']['gap'])
+
+    print('\n## Post hoc check across noise streams\n')
+    print('Sites must meet each listed condition on both streams. '
+          'These counts are descriptive and do not change the decision.\n')
+    print('Condition | Sites passing twice\n---|---:')
+    for label, rows, predicate in [
+            ('Both control errors lower', controls, lower),
+            ('Smooth above halo and paired random gap', near, gap),
+            ('Fixed halo term preserved', near, lambda row: row[2] >= 0)]:
+        count, total = repeat(rows, predicate)
+        print(label, f'{count}/{total}', sep=' | ')
+    if all(fixed > 0 for _, fixed, _ in near.values()):
+        relative = [100*delta/fixed for _, fixed, delta in near.values()]
+        print(f'\nChange relative to the positive fixed term ranges from {min(relative):+.4g}% '
+              f'to {max(relative):+.4g}%. These are changes in a signed response, not probabilities.')
+    for k in ('noiseless', 'observed'):
+        pct = [100*(v[k][1]/v[k][0]-1) for v in controls.values()]
+        print(f'\nMedian change in {k} control squared error {np.median(pct):+.4g}%.')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--verify-masking', action='store_true')
@@ -156,6 +192,7 @@ def main():
         numbers = [i['rank']/i['dimension'], f['smooth'], u['smooth'], f['halo'], f['noise'],
                    f['gap'], u['gap'], fixed, delta]
         print(g, 'AB'[s], d, f"{i['rank']} / {i['dimension']}", *(f'{x:.7g}' for x in numbers), sep=' | ')
+    descriptive(controls, near)
 
 
 if __name__ == '__main__':
