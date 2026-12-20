@@ -4290,3 +4290,12 @@ changes. Retain every failure. No search or threshold change.
 helped raw prediction in most comparisons. The learned adjustment
 failed the within-fit screen. The paired projection was unstable.
 Keep both variants diagnostic only. Preserve the detector and thresholds.
+
+### D-329 | Locate loss in the saved paired projections
+
+Use every restored pair from D-328. Decompose the raw injection-reference
+inner product into the uncorrected residual change plus the signed
+increment of self adjustment and the additional learned adjustment.
+Check closure pixel by pixel and against the original pooled ratios.
+Report energies and numerators first. Omit each sector contribution or
+site in turn as an influence diagnostic. No score change or new data.
