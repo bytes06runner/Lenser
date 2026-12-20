@@ -4801,3 +4801,9 @@ control, closer winners and no loss of signed fixed response or paired
 nearest score change versus both on every nearby view. Report ties
 as unchanged. Preserve failures. Do not replace the detector, rank
 across disks, select more sites, tune the threshold or open the holdout.
+
+D-355 failed the complete screen. [Paired results](generated/P6_arc_spline.md).
+The image-only cubic fit reduced pattern error consistently, including
+against the refitted linear grid. It did not improve localization
+over the latter. No promotion. Separate the influence of the background
+residual and noise from what improved patterns alone could achieve.

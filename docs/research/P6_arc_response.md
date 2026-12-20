@@ -90,3 +90,28 @@ Use the same neighboring-coefficient penalty on both bases. Freeze
 the original covariance and exterior operator to measure template
 changes alone. This is a diagnostic score, not a refit of the full
 likelihood in the new basis.
+
+### D-355 outcome and replay
+
+[Source-basis comparison](../generated/P6_arc_spline.md). The cubic
+basis reduced the nearest-trial response error and retained the signed
+signal at fixed fit in each nearby view compared with both references.
+The nearest trial still never won. Some control peaks rose. Differences
+between paired scores also include changes in the exposure and its fit.
+Neither a larger inner product nor a smaller template error suffices.
+Keep the cubic pattern for diagnosis, with no change to the detector.
+
+The archive uses the original detector sampling and search profile
+rather than the supplied position, profile or source. The coefficient
+solve sees only exterior data. Each image is scored before attaching
+simulation components. Compare the raw response after the same joint
+projection used by D-338. The target-only score uses the original
+residual light map, which is a separate source of error.
+
+Producer at a76819b with the same environment as D-354. Report from
+0711143 or later. Do not overwrite the archive.
+
+```sh
+.venv/bin/python scripts/s3_arc_spline.py
+.venv/bin/python scripts/s3_arc_spline_report.py
+```

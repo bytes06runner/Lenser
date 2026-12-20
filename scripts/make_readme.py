@@ -171,6 +171,12 @@ def comparison(repo: Path) -> list[str]:
     soft_peak, soft_closer, soft_frozen, soft_refit = counts("local_gain", "soft_high | ")
     local_peak, local_closer, local_frozen, local_refit = counts("local_gain", "local_high | ")
 
+    target = report("response").split("## Target with")[0]
+    light_row, = (s for s in target.splitlines() if s.startswith("fit_grid → fit_true |"))
+    light = light_row.split("|")[2].strip()
+    cubic_peak, cubic_error, cubic_closer, _, _ = counts("spline", "original | ")
+    cubic_nearest, = counts("spline", "cubic | ")
+
     def lost(term):
         _, positive, removed = counts("repeat_terms", f"high | Near injections | {term} |")
         if removed.split("/")[1] != positive.split("/")[0]:
@@ -217,7 +223,12 @@ def comparison(repo: Path) -> list[str]:
         f"{soft_frozen} at fixed fit and {soft_refit} after refitting. |",
         f"| [Protect each trial and its local slopes](docs/generated/P6_arc_local_gain.md) | Control peaks "
         f"stayed flat or fell in {local_peak}. Positions improved in {local_closer}. Signed response was "
-        f"preserved in {local_frozen} at fixed fit and {local_refit} after refitting. |", "",
+        f"preserved in {local_frozen} at fixed fit and {local_refit} after refitting. |",
+        f"| [Supply the simulated source light](docs/generated/P6_arc_response.md) | At fixed fitted geometry, "
+        f"the supplied light reduced target pattern error after exterior subtraction in {light}. This requires simulation truth. |",
+        f"| [Fit smoother light from the image](docs/generated/P6_arc_spline.md) | Against the original target-only "
+        f"maps, error fell in {cubic_error}. Peaks moved closer in {cubic_closer}. The nearest trial won in {cubic_nearest}. "
+        f"Control peaks stayed flat or fell in {cubic_peak}. |", "",
         "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "
         "A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. "
         f"In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns "

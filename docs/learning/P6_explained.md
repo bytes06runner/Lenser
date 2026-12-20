@@ -714,3 +714,13 @@ In the [simulation check](../generated/P6_arc_response.md), replacing the
 reconstructed light by the known source helped consistently. Real images
 do not come with that answer. The next test must infer light using
 only the parts left visible during fitting.
+
+### Changing the light representation (D-355)
+
+We let adjacent points in the source share brightness through smooth
+curves. We hid the search pixels while fitting the brightness. This
+[improved the predicted distortion](../generated/P6_arc_spline.md)
+at the nearby trial on these examples. But the detector must choose
+among many positions. Better agreement at the right one can still
+leave a higher peak elsewhere. A higher peak on a control image also
+matters, even when the simulated halo looks easier to match.
