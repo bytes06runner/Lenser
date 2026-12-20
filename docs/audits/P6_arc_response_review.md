@@ -38,3 +38,12 @@ per-view bounds and the joint feasibility decisions. They matched nearest
 indices to reported labels rather than rederiving coordinates. The D-354
 review independently checked the same geometric selection. Unit tests
 cover zero-area ties, a strictly interior solution and the cost sign.
+
+## D-357
+
+A separate reviewer matched the views to D-354, reconstructed the
+native scores against D-338 and independently obtained all nearest
+and added-center comparisons from the archived terms. They verified
+that the supplied center is excluded from grid selection. The producer
+also checks image-level closure and the signal bound. Tests include
+a counterexample where direct noise changes the winning trial.

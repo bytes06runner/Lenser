@@ -4846,3 +4846,8 @@ smooth mismatch and direct noise. Record whether the added physical
 center strictly beats every grid trial under all terms. A failure here
 cannot rule out improving the residuals themselves. No detector selection,
 new positions for deployment, holdout access or detection claim.
+
+D-357 [physical comparison](generated/P6_arc_oracle_grid.md) passes
+the ideal closure check but the strongest possible supplied template
+does not restore the observed location. Compare the pairwise physical
+separation with noise and smooth offsets before testing further light fits.

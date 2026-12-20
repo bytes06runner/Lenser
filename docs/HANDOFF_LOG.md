@@ -606,3 +606,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   fixed maps. This is a simulation intervention only.
 - Next D-357 checks the ranking with supplied light and exact profile
   on the original grid. No active numerical job or holdout use.
+
+## 2026-12-20 21:30 IST | P6 Stage 3 | D-357 | 3d5bde9
+
+- D-357 complete. [True-pattern diagnostic](generated/P6_arc_oracle_grid.md)
+  passes the signal bound but fails with either error present on these
+  fixed maps. No promotion or holdout use.
+- Next D-358 compares response separations with noise and reconstruction
+  error. No pending numerical job.

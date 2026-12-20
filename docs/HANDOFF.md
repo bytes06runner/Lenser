@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-20 21:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 21:30 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-357 complete. [True-pattern diagnostic](generated/P6_arc_oracle_grid.md)
+  passes the signal bound but fails with either error present on these
+  fixed maps. No promotion or holdout use.
+- Next D-358 compares response separations with noise and reconstruction
+  error. No pending numerical job.
+
+### Prior checkpoint
 - D-356 complete. [Continuous ranking check](generated/P6_arc_margin.md)
   rules out scalar suppression of either component alone on these
   fixed maps. This is a simulation intervention only.
@@ -326,9 +333,9 @@ Updated: 2026-12-20 21:27 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-357 proposed. Isolate source, ray and profile mismatch on the
-  full D-338 local bank, then check the supplied position separately.
-  Compare the signal-only ranking with the unchanged noisy residual.
+- D-358 proposed. Compare the supplied center to every D-338 rival on
+  the original mask and full crop. Separate rivals outside the location
+  tolerance and check how much distinguishing information survives.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -393,6 +400,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_bank_error.md docs/audits/P6_arc_bank_error_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_oracle_grid_report.py
 .venv/bin/python scripts/s3_arc_margin.py
 .venv/bin/python scripts/s3_arc_spline_report.py
 .venv/bin/python scripts/s3_arc_response_report.py

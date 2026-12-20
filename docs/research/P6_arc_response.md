@@ -148,3 +148,15 @@ this response distance. The true physical center with every input
 supplied must reach the upper bound. The original observed residual
 includes reconstruction mismatch and noise, so the bound no longer
 applies to its score. All comparisons here are simulation diagnostics.
+
+[Grid check](../generated/P6_arc_oracle_grid.md). Native and padded use
+the same fitted light. The latter reproduces simulator sampling and
+the optical border. Other arms supply the source. Fit or true denotes
+the smooth ray field. Scan or profile denotes the search or injected
+halo parameters. The full physical response restored nearest-grid
+wins on the isolated signal throughout, yet the exact position never
+beat the grid under the observed residual. Both the direct noise and
+smooth mismatch can overturn the ranking independently on these fixed
+maps. This is neither a lens-model validation nor a performance gain.
+Run `python scripts/s3_arc_oracle_grid.py` at 6fd898e then
+`python scripts/s3_arc_oracle_grid_report.py` from 3d5bde9.

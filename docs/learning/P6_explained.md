@@ -733,3 +733,12 @@ location gets its own score. The [margin test](../generated/P6_arc_margin.md)
 checks whether the nearest can beat every other location at once.
 The volume knobs are only available in a simulation. Real refitting
 changes more than the volume.
+
+### Can a perfect drawing still lose? (D-357)
+
+When only the simulated change remains, the correct physical pattern
+wins because no alternative can be closer than an exact match.
+With the other terms restored, the [same pattern](../generated/P6_arc_oracle_grid.md)
+can lose. The whole leftover image contains much more than the small
+change we want to find. We kept the exact position outside the search
+grid and checked its score separately.
