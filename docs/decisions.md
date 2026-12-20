@@ -4007,3 +4007,16 @@ over both masses at this fixed site and the paired change for each
 mass. No injection coordinates or control subtraction in scoring.
 Preserve the D-314 failure. No ranking, tuning or advancement on
 this previously selected subset.
+
+### D-316 | Separate changes from the exterior fits and partner updates
+
+The D-315 edge context and matched scores were close at a previously
+unmatched location. Use the D-314 archive to decompose the change
+from centre high to mixed high. The first term compares mixed and
+centre context. The second compares the changes from context to
+high within each method. Check their sum for every loss and score.
+Report all galaxies and streams for the control losses and report
+both masses at each site inside the previous tolerance or repeated
+on the original D-306 controls. Retain the known-location selection
+only for readout. This identity accounts for the observed change and
+does not assign independent causal effects to different fits.

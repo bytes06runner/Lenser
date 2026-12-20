@@ -54,3 +54,16 @@ def test_edges_fill_remaining_opposite_half_and_hide_target():
             assert set(m.blur[e].indices).isdisjoint(m.blur[t|d].indices)
             seen |= d
         np.testing.assert_array_equal(w,seen)
+
+
+def test_split_preserves_the_effect_of_context_only_fallback():
+    from scripts.s3_arc_partner_split import split
+    a = dict(loss=2.,scores=[.5,1.])
+    b = dict(loss=1.,scores=[2.,3.])
+    c = dict(loss=.8,scores=[2.5,2.])
+    delta = split(dict(context=a,high=a),dict(context=b,high=b))
+    np.testing.assert_array_equal(delta[1],0.)
+    delta = split(dict(context=a,high=a),dict(context=b,high=c))
+    np.testing.assert_allclose(delta[0],[-1.,1.5,2.])
+    np.testing.assert_allclose(delta[1],[-.2,.5,-1.])
+    np.testing.assert_allclose(delta[2],[-1.2,2.,1.])
