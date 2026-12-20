@@ -35,6 +35,11 @@ def fit(model,image,keep,sectors):
     x,peak,info = C.patch_prediction.fit(model,exterior,k,normalize_mask=True)
     if info['failed']:
         raise ValueError(('exterior fit failed',info))
+    return around(model,exterior,keep,sectors,x,peak,info)
+
+
+def around(model,exterior,keep,sectors,x,peak,info,variance=None):
+    """Build the linear predictive layer at a supplied nonlinear reconstruction."""
     pos,neg,lens = C.operators(model,x,peak)
     src = (pos+neg).tocsr()
     light = x[13:].reshape(model.n,model.n)
@@ -46,7 +51,9 @@ def fit(model,image,keep,sectors):
     full = sparse.hstack([src,lens],format='csr')
     penalty = sparse.block_diag([prior,sparse.csc_matrix((lens.shape[1],)*2)])
     held = np.any(sectors,axis=0)
-    pred,cov,op = C.predict(full,penalty,keep,held,exterior.ravel(),model.f.sky**2+abs(mean))
+    if variance is None:
+        variance = model.f.sky**2+abs(mean)
+    pred,cov,op = C.predict(full,penalty,keep,held,exterior.ravel(),variance)
     features = basis[held]-op@basis[keep]
     np.testing.assert_allclose(features.sum(1),mean[held]-op@mean[keep],atol=1.e-6,rtol=1.e-7)
     return info,pred,cov,op,features

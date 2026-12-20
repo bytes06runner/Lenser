@@ -4299,3 +4299,22 @@ increment of self adjustment and the additional learned adjustment.
 Check closure pixel by pixel and against the original pooled ratios.
 Report energies and numerators first. Omit each sector contribution or
 site in turn as an influence diagnostic. No score change or new data.
+
+### D-330 | Factorial development replay on the restored windows
+
+[D-329](generated/P6_arc_sector_split.md) shows cancellation between
+large contributions. Reproduce both D-328 endpoint fits and keep the
+archived injection residual direction fixed for every comparison.
+Freeze the nonlinear control reconstruction and compare control plus
+the mean signal with the actual paired injection. With the actual
+images, release lens only, light only or both from the control optimum.
+For every release optimize both images with the control peak and
+control noise weights. Keep the halo amplitude zero. Report departures
+from the frozen response, the joint interaction and the remainder to
+the original independently initialized fits. The signed prediction
+layer always updates around its current nonlinear reconstruction.
+These conditional probes use matched controls and cannot be deployed.
+Retain convergence failures. No location selection or score changes.
+Repeat the downstream solve at fixed control variance and at updated
+brightness variance. The cold remainder also includes normalization
+and noise-weight differences, so do not attribute it to initialization.
