@@ -4925,3 +4925,9 @@ require every control maximum no higher, every nearby winner closer,
 and preserved signed nearest fixed and paired responses. Show nearest
 wins and distances. Report increased projected signal power separately
 from rank changes. Do not rank across disks, promote or tune on failure.
+
+D-361 failed the [paired screen](generated/P6_arc_eligible.md).
+The producer completed before the account interruption and its
+archive verified. Decompose the gain in response and the change in
+position contrast separately before changing a score. Keep the
+existing detector and the independent evaluation sealed.

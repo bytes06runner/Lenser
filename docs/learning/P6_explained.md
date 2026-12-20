@@ -767,3 +767,11 @@ the regions used to check predictions. A [pixel map](../generated/P6_arc_footpri
 shows that part of this border can still be checked without sharing
 blurred light with the fit. The rule uses the simulated telescope's
 blur footprint. A real telescope would need a separate check.
+
+### Why a stronger halo signal can still miss its location (D-361)
+
+Adding more of the image can raise the score at the injected position
+while raising a wrong position even more. The [wider test](../generated/P6_arc_eligible.md)
+also raised peaks in images with no added halo. We need to ask which
+locations the extra pixels help distinguish, and what happens when
+the halo is absent.

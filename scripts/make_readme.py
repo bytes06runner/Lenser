@@ -179,6 +179,12 @@ def comparison(repo: Path) -> list[str]:
     cubic_peak, cubic_error, cubic_closer, _, _ = re.findall(r"\d+/\d+", cubic_row)
     cubic_nearest, = counts("spline", "cubic | ")
 
+    oracle_observed, exact_observed = counts("oracle_grid", "true_profile | All terms |")
+    oracle_ideal, exact_ideal = counts("oracle_grid", "true_profile | Signal only |")
+    space, fixed_center, reweighted = counts("projection_gap", "null | ")
+    wide_control, wide_closer, wide_fixed, wide_paired = counts("eligible", "original | ")
+    wide_nearest, wide_inside = counts("eligible", "wide_cubic | ")
+
     def lost(term):
         _, positive, removed = counts("repeat_terms", f"high | Near injections | {term} |")
         if removed.split("/")[1] != positive.split("/")[0]:
@@ -230,7 +236,20 @@ def comparison(repo: Path) -> list[str]:
         f"the supplied light reduced target pattern error after exterior subtraction in {light}. This requires simulation truth. |",
         f"| [Fit smoother light from the image](docs/generated/P6_arc_spline.md) | Against the original target-only "
         f"maps, error fell in {cubic_error}. Peaks moved closer in {cubic_closer}. The nearest trial won in {cubic_nearest}. "
-        f"Control peaks stayed flat or fell in {cubic_peak}. |", "",
+        f"Control peaks stayed flat or fell in {cubic_peak}. |",
+        f"| [Supply the complete physical model](docs/generated/P6_arc_oracle_grid.md) | The nearest trial won "
+        f"in {oracle_ideal} on the isolated signal and {oracle_observed} with both errors. The supplied "
+        f"center beat the grid in {exact_ideal} and {exact_observed}, respectively. |",
+        f"| [Separate subtraction and weighting](docs/generated/P6_arc_projection_gap.md) | For the simulated "
+        f"halo versus no-halo contrast, subtraction cost more squared separation than weighting in {space}. "
+        f"The center beat the no-halo alternative in {fixed_center} with fixed weights and {reweighted} "
+        f"with weights optimized for noise alone. These are injected views. |",
+        f"| [Use every eligible pixel](docs/generated/P6_arc_eligible.md) | Compared with original target-only "
+        f"scores, control peaks stayed flat or fell in {wide_control}. The new peak was closer in {wide_closer} "
+        f"and nearest in {wide_nearest}. Signed response was preserved in {wide_fixed} at fixed fit and "
+        f"{wide_paired} after refitting. |", "",
+        "See the [ranking limits](docs/generated/P6_arc_margin.md), [pixel audit](docs/generated/P6_arc_footprint.md) "
+        "and [independent review](docs/audits/P6_arc_response_review.md). "
         "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "
         "A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. "
         f"In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns "

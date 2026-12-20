@@ -252,3 +252,14 @@ squared norm of a fixed physical change cannot decrease on adding
 pixels. A higher norm therefore supplies a consistency check only.
 The signed response, paired controls and winner locations decide
 whether this helps in practice.
+
+[Enlarged score results](../generated/P6_arc_eligible.md). The joint
+area increased projected power and preserved the nearest signed term
+relative to both target-only references. It raised many control peaks
+and the nearest trial still never won. A rise in a local peak is not
+an alarm count. The same sites and streams recur across checks. Do
+not deploy or recalibrate. Run `python scripts/s3_arc_eligible.py`
+at 2a8492f only in a separate checkout with no output present. The
+completed archive survived interruption. The report was replayed,
+without running the producer again, using
+`python scripts/s3_arc_eligible_report.py` at 197b90a.
