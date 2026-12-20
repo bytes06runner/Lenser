@@ -111,3 +111,32 @@ def test_average_before_max_and_no_selective_omission():
     assert z.argmax() == 1
     with pytest.raises(ValueError):
         P.average([fold([1.])],'high')
+
+
+def test_extent_uses_nested_opposite_regions_and_excludes_blur():
+    from types import SimpleNamespace
+    from lenser.inference_gate import AngularFit
+    from lenser.source_grid import optics
+    from scripts.s3_arc_partner_extent import regions
+    f = AngularFit(.05,.087,1.,32,3)
+    model = SimpleNamespace(f=f, blur=optics(f),cfg=dict(annulus_arcsec=[.65,1.55]))
+    pos = (.95,.25)
+    _,a,b = P.aperture(model, pos, 2, 4)
+    masks = regions(model, pos, a, b)
+    sector,ring,crop = [set(np.flatnonzero(masks[k])) for k in ('sector','half_ring','half_crop')]
+    assert sector < ring < crop
+    assert set(model.blur[a].indices).isdisjoint(model.blur[masks['half_crop']].indices)
+    with pytest.raises(ValueError):
+        regions(model, pos, a, a|b)
+
+
+def test_fixed_cross_stream_candidates_and_signed_terms():
+    from scripts.s3_arc_partner_transfer import candidates, terms
+    distance = [.5,.02,.04]
+    assert candidates(distance,.3,[2.,8.,9.,3.,4.,8.]) == (4,3)
+    assert candidates(distance,.3,[5.,8.,9.,3.,4.,8.]) == (4,0)
+    with pytest.raises(ValueError):
+        candidates(distance,.5,np.ones(6))
+    assert terms([[1.,5.],[4.,6.]],[[4.,2.],[6.,2.]]) == (-4.,-2.,3.,1.,2.,3.,-1.)
+    with pytest.raises(ValueError):
+        terms([[1.,5.],[4.,6.]],[[4.,2.],[6.,-1.]])

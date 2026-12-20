@@ -3889,3 +3889,17 @@ opposite half of the annulus and then the opposite half of the crop.
 Keep every region optically separated from the target. This checks
 geometry alone. Some additional pixels already informed the lens fit.
 Do not add these pixels to prediction or retune the sector.
+
+### D-310 | Check whether a fixed small-halo candidate gains on a recurring rival
+
+Use only the corrected D-308 archive. Fix the nearest grid site to
+the known injection and the smaller template. Choose the strongest
+distant rival over both masses from the high-overlap control in the
+other noise stream. Freeze these indices across all arms, control
+and injection within the evaluation stream. Repeat in reverse.
+Report the near and rival changes separately, the control and
+injected gaps, and the alignment and template cost changes.
+Check that they reconstruct each signed shift. A positive shift
+can still leave a losing candidate. These are paired diagnostic
+changes after refitting, including noise amplitude and donor changes.
+No new search rule, performance estimate or independent galaxies.
