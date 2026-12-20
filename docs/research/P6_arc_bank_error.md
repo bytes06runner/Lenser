@@ -220,3 +220,13 @@ using the unchanged target filter. Compare with a trial-only constraint
 and with lower-overlap donors. This changes the operator across trials,
 so its scores do not form a normalized likelihood. Earlier bounds on
 mixtures of saved maps do not apply to these new predictions.
+
+[Local protection results](../generated/P6_arc_local_gain.md). Reproduce
+with `python scripts/s3_arc_local_gain.py` at 9bed506 and then
+`python scripts/s3_arc_local_gain_report.py`. The initial producer
+invocation refused a tracked documentation edit before any measurement.
+The clean replay is the only completed archive. Local slopes did not
+increase the frequency of closer winners compared with mean protection.
+The trial-only and local arms agree in the aggregate counts. The mean
+protection arm has smaller control contrast error in every group than
+local high. None qualifies for a blind search.

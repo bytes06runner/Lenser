@@ -691,3 +691,16 @@ can repeat the same mistake in the reconstructed galaxy. Even a spot
 that scores well in both pictures can score well when we leave the halo
 out. That is why we check whether the location gets closer and what
 happens on matched images without a halo. See the [worked comparison](../generated/P6_arc_repeat_transfer.md).
+
+### Why a better reconstruction might still miss the halo
+
+Imagine tracing the same picture through different pieces of curved
+glass. A better estimate of the whole picture can erase a faint bend
+that matters in one corner. We tried telling the correction to leave
+alone every predicted halo shape, the average shape, and then the
+shape and its small movements around each position. Those promises
+apply to the patterns predicted by the fit. When the image changes,
+the fit itself moves and the real injected pattern need not match the
+prediction. The [comparisons](../generated/P6_arc_local_gain.md) show
+why we check where the strongest response lands as well as the overall
+error and the signal that survives.

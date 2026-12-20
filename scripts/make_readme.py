@@ -168,6 +168,8 @@ def comparison(repo: Path) -> list[str]:
     mse, peak, closer_bank, frozen, refit = counts("bank_error", "high | ")
     gain_share, = counts("bank_factors", "- gain largest")
     bank_share, = counts("gain_inputs", "- bank largest")
+    soft_peak, soft_closer, soft_frozen, soft_refit = counts("local_gain", "soft_high | ")
+    local_peak, local_closer, local_frozen, local_refit = counts("local_gain", "local_high | ")
 
     def lost(term):
         _, positive, removed = counts("repeat_terms", f"high | Near injections | {term} |")
@@ -209,11 +211,20 @@ def comparison(repo: Path) -> list[str]:
         f"reduced smooth error in {mse} groups versus no correction. Control peaks did not increase in {peak}. "
         f"Positions improved in {closer_bank}. The signed response held up in {frozen} at fixed fit and {refit} after refitting. |",
         f"| [Trace the change after refitting](docs/generated/P6_arc_bank_factors.md) | The weights used to "
-        f"borrow information from other arcs contributed most to the fitted correction change in {gain_share} near comparisons. |", "",
+        f"borrow information from other arcs contributed most to the fitted correction change in {gain_share} near comparisons. |",
+        f"| [Protect the average pattern](docs/generated/P6_arc_mean_gain.md) | Control peaks stayed flat "
+        f"or fell in {soft_peak}. Positions improved in {soft_closer}. Signed response was preserved in "
+        f"{soft_frozen} at fixed fit and {soft_refit} after refitting. |",
+        f"| [Protect each trial and its local slopes](docs/generated/P6_arc_local_gain.md) | Control peaks "
+        f"stayed flat or fell in {local_peak}. Positions improved in {local_closer}. Signed response was "
+        f"preserved in {local_frozen} at fixed fit and {local_refit} after refitting. |", "",
         "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "
         "A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. "
         f"In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns "
         f"contributed more than covariance changes in {bank_share} nearby comparisons. "
+        "On these sites [no fixed blend](docs/generated/P6_arc_paired_bound.md) of the earlier "
+        "corrections preserved every paired response. The [position bounds](docs/generated/P6_arc_blend_position.md) "
+        "apply only to those archived maps. "
         "[Independent checks](docs/audits/P6_arc_bank_error_review.md). "
         "See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).", "",
     ]

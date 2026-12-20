@@ -4747,3 +4747,9 @@ and high, D-349 soft high and the new matched low. Require unchanged
 or lower control peaks, closer winners and no loss in frozen or
 refitted signed response on all corresponding cases versus unchanged.
 No changes in sites, test access, calibration or detector promotion.
+
+D-353 failed. Local protection preserved the fixed signal more often
+than mean protection but did not increase the frequency of closer
+winners. No operational changes. The initial launch stopped at the
+dirty-tree guard before measurement. Replayed with the research note
+committed. Do not search more mixtures on the same galaxies.

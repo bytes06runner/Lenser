@@ -45,3 +45,38 @@ closure at every offset and the larger contribution at each nearest
 trial. The [gain split](../generated/P6_arc_gain_inputs.md) compares
 changes inside the regression. Its pattern bank includes the projection
 through the exterior. The near sites repeat across noise streams.
+
+## D-349
+
+The independent review checked all exposure and site identities against
+the D-343 and D-338 archives. It reproduced the control comparisons,
+position counts, signed response checks and median drift. The empirical
+second moment and centered covariance give the same optimum under the
+mean constraint. Tests compare both against a block solve, permute and
+repeat the bank, and check the single-pattern limit. None guarantees
+that an actual simulated injection lies in the protected direction.
+
+## D-350 through D-352
+
+An independent reconstruction confirmed the global constraints and the
+loss margins using exact arithmetic. Row elimination is incomplete.
+A reviewer identified a paired-only contradiction independently. D-352
+finds an interior weight automatically without supplying the sites or
+weight. The [certificate](../generated/P6_arc_paired_bound.md) supersedes
+the inconclusive paired-only row of the [simple screen](../generated/P6_arc_blend_bound.md).
+Unit tests distinguish touching intervals from strict intersections.
+
+A separate reviewer recomputed both [localization bounds](../generated/P6_arc_blend_position.md),
+including tie handling and signs. The weaker bound allows the weight to
+change even within the same image. These results cannot exclude methods
+that produce new score maps.
+
+## D-353
+
+The independent reviewer reproduced the local-high comparisons from
+the complete clean archive and checked the masks and ranks. Tests
+compare each scalar prediction with a separate constrained solve on
+an axial neighborhood, including one-sided edges and a permuted trial
+order. The control error beat unchanged, self and hard high throughout
+but lost to soft high throughout. The localization and preservation
+screens failed. No independent-galaxy or blind performance claim follows.
