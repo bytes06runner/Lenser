@@ -4271,3 +4271,16 @@ transfer, fit bounds and coverage. On injections propagate the same
 linear update through the injected change and report directional
 retention and the response after separate fits. Never equate these
 with detection. No detector score change before transfer passes.
+
+### D-328 | Separate exterior coverage from the number of training sectors
+
+[D-327](generated/P6_arc_sector_error.md) failed. Many fits reached
+a lens bound with all windows hidden. Keep the same evaluation windows,
+targets, donor exclusions, priors and transfer criteria. Compare
+learning on just the opposite diagonal window (i) with the D-327
+fit and (ii) with a new fit restoring the unused two sectors and their
+unused guards. Use the same validation windows for every comparison.
+The latter is the candidate. Repeat in reverse. Never let either
+window enter that pair's exterior. Report fit bounds and coverage
+and compare raw validation errors across fits because whitening
+changes. Retain every failure. No search or threshold change.

@@ -88,3 +88,22 @@ def test_pipeline_does_not_read_target_before_prediction(monkeypatch):
     delta = rng.normal(size=image.shape)
     raw = delta[held]-op@delta[keep]
     np.testing.assert_allclose(predict(image+delta)[-1]-r,raw[:8]-g@raw[8:],atol=1.e-8)
+
+
+def test_restoring_unused_sectors_does_not_expose_validation_or_donor():
+    from scripts.s3_arc_sector_pairs import pair_layout,subset
+    f = AngularFit(.08,.151,32.,28,30)
+    m = SimpleNamespace(f=f,blur=optics(f),cfg=dict(annulus_arcsec=[.65,1.55]))
+    args = m,np.array([1.,0.]),2,4
+    keep,regions,_ = S.layout(*args)
+    e,_,_ = S.P.aperture(*args)
+    for i in (0,1):
+        more = pair_layout(m,e,regions[i::2])
+        assert not (more&~e).any() and not (keep&~more).any() and more.sum()>keep.sum()
+        assert more[regions[1-i]].all() and more[regions[3-i]].all()
+        assert not (more & (regions[i]|regions[i+2])).any()
+    j = np.array([True,False,True,False])
+    x = np.arange(4.)
+    _,y,c,u,h = subset(({},x,np.eye(4),x[:,None],x[:,None]),j)
+    np.testing.assert_array_equal(y,[0.,2.])
+    np.testing.assert_array_equal(c,np.eye(2))

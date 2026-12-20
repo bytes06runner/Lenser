@@ -71,7 +71,12 @@ def white(cov,values):
 
 def evaluate(model,image,truth,position,widths,axes):
     keep,sectors,available = layout(model,position,widths,axes)
-    info,pred,cov,op,basis = fit(model,image,keep,sectors)
+    state = fit(model,image,keep,sectors)
+    return assess(state,image,truth,keep,sectors,available)
+
+
+def assess(state,image,truth,keep,sectors,available):
+    info,pred,cov,op,basis = state
     held = np.any(sectors,axis=0)
     observed = image.ravel()[held]-pred
     # Finish every prediction before accessing simulated means.
