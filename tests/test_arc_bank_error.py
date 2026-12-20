@@ -114,3 +114,17 @@ def test_position_bounds_distinguish_common_and_independent_weights():
     assert bounds([[3.,1.]],[0.,1.])[1:]==(0,0,None,None)
     with pytest.raises(ValueError):
         bounds([[1.,np.nan]],[0.,1.])
+
+
+def test_exact_two_row_witness_cannot_use_zero_or_touching_endpoints():
+    from fractions import Fraction
+    from scripts.s3_arc_paired_bound import witness
+    rows = [("first",dict(a=-1,b=1)),("second",dict(a=1,b=-1))]
+    assert witness(rows,["a","b"]) is None
+    rows[0][1]["a"] = Fraction(-1)-Fraction(1,10**25)
+    a,b,t,values = witness(rows,["a","b"])
+    assert a=="first" and b=="second" and 0<t<Fraction(1,2) and max(values)<0
+    assert witness(rows+[("third",dict(a=-1,b=1))],["b"]) is not None
+    for _,r in rows:
+        r["flat"] = 0
+    assert witness(rows,["a","b","flat"]) is None

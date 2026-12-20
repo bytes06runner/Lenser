@@ -4714,3 +4714,17 @@ closer score by the largest closer endpoint and its competing score
 below by the largest noncloser lower envelope. Require a strict gap
 to rule it out. Report when neither bound excludes better positioning.
 No signal or alarm constraints in this optimistic diagnostic.
+
+D-351. At some sites a closer trial is dominated under every method.
+One site remains blocked even by independent endpoint choices per
+position. The bound covers the listed maps only.
+
+### D-352 | Look for paired-only exclusion by combining inequalities
+
+Independent review of D-350 found a stronger paired-only certificate
+than row elimination. Verify without selecting sites or coefficients
+by hand. Intersect the open intervals giving strictly negative
+coefficients for each pair of paired-response inequalities. Use exact
+rational signs and an interior point of the first nonempty intersection.
+Report every coefficient for the witness. This is a retrospective
+consistency check, not a new validation dataset or detector.
