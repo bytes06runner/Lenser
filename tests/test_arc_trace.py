@@ -90,3 +90,12 @@ def test_fine_disk_symmetric_and_center_first():
     assert evidence(v+1000)['mixture']==pytest.approx(np.log(np.exp(v).mean())+1000)
     with pytest.raises(ValueError):
         evidence(np.array([np.nan]))
+
+
+def test_frozen_interventions_keep_cost_and_rerank():
+    from scripts.s3_arc_fine_terms import interventions
+    q = dict(terms=[[10.,-3.],[1.,3.],[0.,5.]],energy=[4.,2.])
+    v,_ = interventions(q,[9.,4.])
+    np.testing.assert_array_equal(v,[[9.,4.],[9.,-1.],[-1.,7.],[-1.,2.]])
+    with pytest.raises(AssertionError):
+        interventions(q,[9.,5.])

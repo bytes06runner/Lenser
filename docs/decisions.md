@@ -4474,3 +4474,20 @@ then row order. No truth until all maps are complete. At readout
 separate the trial nearest the known position from the observed peak.
 Report directional alignment and signed score components. No global
 search. These sites remain selected on previously studied images.
+
+D-338 improved nearby injected scores against the original centers
+but failed the control, comparator and localization checks. Do not
+advance this search. Keep both diagnostic and operational results.
+
+### D-339 | Can the current small patterns localize the injected change?
+
+On the D-338 stored maps alone hold fit, trials, selection and cost
+fixed. Re-rank all nearby injections with full scores, then suppress
+only the simulated shot and sky term, only smooth mismatch, or both.
+Show center, nearest available and winner distances, and the margin
+between the full winner and nearest, split by score contribution.
+Perform the comparison for context and both partner arms. Check
+winner changes and exact index agreement across streams. These
+simulator-only readouts are unavailable for a real observation.
+Do not feed true position, control residual or injected difference
+back into the algorithm. No thresholds, site removal or tuning.
