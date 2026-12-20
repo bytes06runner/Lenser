@@ -30,3 +30,10 @@ def test_projected_optimum_equals_explicit_row_projection():
     result = optimal(delta,a,b,np.array([[1.]]),v,np.ones(3),np.zeros(3))
     np.testing.assert_allclose(result['actual'],np.array([1.,5.])/np.sqrt(5))
     np.testing.assert_allclose(result['smooth'],0.)
+
+
+def test_budget_squares_before_differencing():
+    from scripts.s3_arc_projection_gap_report import budget
+    np.testing.assert_allclose(budget(10.,8.,5.,3.),[.36,.39,.16,.09])
+    with pytest.raises(ValueError):
+        budget(10.,8.,9.,3.)
