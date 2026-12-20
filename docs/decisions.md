@@ -4391,3 +4391,19 @@ coordinates. Preserve the original detector. Next establish whether
 independent windows elsewhere see the same part of the source before
 trying to borrow their residuals. Compare orientation and coverage
 against controls with similar brightness and radius. Keep v3 sealed.
+
+### D-335 | Trace partners across all simultaneously hidden windows
+
+Use only the common D-327 exterior, with its original target disk,
+opposite region and diagonal windows masked before normalization or
+fitting. Verify exposure, masks and nonlinear fit. Compare the D-334
+ray histogram intersection against each other diagonal sector in all
+orientations. Record angular opposition, maximum, exact zeros and
+unique positive best index stability across noise streams. No positive
+unique maximum means no unique assignment. Summarize controls and
+injections separately. Also check D-307 pixel matching eligibility
+over pooled alternative sectors versus just the opposite, including
+the original disk against its opposite plus the diagonal sectors.
+Use the inherited minimum support, contrast and budget. No target
+light or true location in selection. Geometry alone cannot establish
+a detection. Keep all unavailable cases. No scoring in this step.
