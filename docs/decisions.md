@@ -4318,3 +4318,30 @@ Retain convergence failures. No location selection or score changes.
 Repeat the downstream solve at fixed control variance and at updated
 brightness variance. The cold remainder also includes normalization
 and noise-weight differences, so do not attribute it to initialization.
+
+### D-331 | Bounded correction with evidence from the opposite sector
+
+Use the D-328 restored archive alone. Replace the unconstrained learned
+coefficients with an image-only mixture of none and self. Set equal
+prior odds before reading candidate results. On the opposite sector
+alone compute the Gaussian log likelihood ratio of self versus none
+with their common predictive covariance. Use its logistic transform
+as the weight on self in the held sector. No coefficient may use the
+held error, a site ID, injection status or simulated truth. Repeat
+in reverse and keep the original D-327 control transfer requirement.
+Report the paired projection and maximum weight change per group.
+Bounded adjustment need not preserve the difference across exposures.
+Require separate frozen signal tests if transfer succeeds. No promotion
+or detector change on the strength of the paired projection alone.
+
+### D-332 | Limits of scalar self corrections, development controls only
+
+After the independent D-331 recount, ask whether globally damping the
+self correction could ever clear this screen. Solve the exact quadratic
+inequalities for an open interval of common weights between zero and
+one that beat both endpoints for the observed and conditional errors
+in every group. Compare to an optimistic per-window envelope allowing
+a different weight for each window and metric, using its validation
+answers. This last calculation is unavailable to the detector and
+cannot select a weight. Use it only to decide whether better predictors
+of a scalar could possibly help. Do not fit thresholds or select sites.
