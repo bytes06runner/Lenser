@@ -4506,3 +4506,24 @@ on any disk. Compare mean-score peak distance with mean individual
 distance. The mean score is a consensus statistic, not a joint
 likelihood or independent replication. Do not remove shared errors,
 combine controls with injections during prediction, or modify selection.
+
+D-339 and D-340 disposition. Direct noise removal and smooth mismatch
+removal have different effects on the fixed trials. Supplying both
+components improved the selected locations. Averaging actual repeat
+maps did not reproduce that result in the high-overlap arm.
+
+### D-341 | Does a position selected in one exposure survive another?
+
+Use the D-338 archive only. On every selected disk choose a peak on
+one noise stream and evaluate its score minus the center score in
+the other. Reverse streams. Select independently within the injected
+and control images. Also evaluate each injected selection at that same
+offset on the held paired control to diagnose recurring structure.
+Compare with the integrated search and the center. A conservative
+local update moves only if both streams strictly prefer each other's
+peak to the center. When both pass use the candidate with the higher
+worst-stream improvement, reverting to center for a tie between
+distinct proposals. No tuning. Require closer positions on all near
+disks without increasing mean selected control scores on any disk.
+Report rejected updates, cross-stream transfer and all controls.
+These masks are reused and do not give independent evidence.

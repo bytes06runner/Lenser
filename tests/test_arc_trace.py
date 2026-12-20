@@ -110,3 +110,18 @@ def test_repeat_uses_aligned_scores_before_selection():
     np.testing.assert_array_equal(z[3],[1,2])
     with pytest.raises(AssertionError):
         repeat([grid,grid[::-1]],vals)
+
+
+def test_two_way_transfer_rejects_reversals_and_ties():
+    from scripts.s3_arc_repeat_transfer import transfer
+    a = np.arange(3)
+    v = [[0.,3.,1.],[0.,2.,4.]]
+    p,h,i,_ = transfer([a,a],v)
+    np.testing.assert_array_equal(p,[1,2])
+    np.testing.assert_array_equal(h,[2.,1.])
+    assert i==1 and transfer([a,a],v[::-1])[2]==i
+    assert transfer([a,a],[[0.,3.,1.],[0.,1.,4.]])[2]==0
+    assert transfer([a,a],[[0.,3.,1.],[0.,-1.,4.]])[2]==0
+    assert transfer([a,a],[[0.,1.,4.],[0.,2.,4.]])[2]==2
+    with pytest.raises(AssertionError):
+        transfer([a,a[::-1]],v)
