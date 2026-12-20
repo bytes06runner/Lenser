@@ -15,7 +15,7 @@ def read():
     doc = D.read_results(M.PATH)
     if not doc['results']['complete'] or D.B.D.archive(doc,M.__file__,seed)!=plan:
         raise ValueError('wrong experiment')
-    M.setup(plan)
+    D.B.setup(plan['meta'])
     data = {arm:{} for arm in ('four',*ARMS)}
     counts = {arm:[] for arm in ARMS}
     for ((task,ref),old),row in zip(items,doc['results']['rows'],strict=True):
