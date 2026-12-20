@@ -4020,3 +4020,34 @@ both masses at each site inside the previous tolerance or repeated
 on the original D-306 controls. Retain the known-location selection
 only for readout. This identity accounts for the observed change and
 does not assign independent causal effects to different fits.
+
+### D-317 | Separate mapping and light at the same D-307 disks
+
+Replay the complete D-307 site list unchanged. Flag the D-306
+recurring controls and sites inside the original tolerance only
+at readout. Never rank across disks. Keep every lens, stream,
+matched negative, mass and target. Reproduce D-307 high scores,
+energies and fits. Hold its template responses, whitening, source
+origin, donor membership, noise proxy, sampling and gradient prior
+fixed. Apply the D-284 fixed-lens comparison with light reconstructed
+separately for inferred rays, the D-248 angular projection and the
+supplied smooth lens. Include the D-284 relaxed prior on inferred
+and supplied rays and compare padded simulation sampling on both.
+Record whether the projected coefficients would violate the bounds.
+
+Split each fixed-direction score into smooth mismatch, injected
+difference, direct noise and signed cost. Verify against direct
+residuals. Score shifts are projections onto the original halo
+direction. Separate signed terms from total smooth residual power.
+No latent input may reach a detector. Do not interpret remaining
+error with supplied rays as exclusively a source effect.
+
+Before numerical replay add a fixed-source diagnostic on the padded
+optics. Restore the fitted origin before using continuous simulated
+light. Compare inferred and supplied rays both with this light and
+with exterior-refitted light. Keep the same D-307 projection. The
+difference between the two geometry changes measures interaction.
+For the padded refits record the shared-pixel noise scale of their
+difference using the conditional linear maps. Split direct target
+noise from propagated noise for each solution. Conditioning on a
+fitted operator omits changes to the operator itself under noise.
