@@ -742,3 +742,12 @@ With the other terms restored, the [same pattern](../generated/P6_arc_oracle_gri
 can lose. The whole leftover image contains much more than the small
 change we want to find. We kept the exact position outside the search
 grid and checked its score separately.
+
+### Presence and precise position are different questions (D-358)
+
+Compare a picture with no added halo to a picture with one. Now compare
+the second picture with a third, where the halo moves a tiny distance.
+The second comparison can be much harder. The [noise-unit comparison](../generated/P6_arc_separation.md)
+uses exact simulated pictures. It asks how clearly a linear filter
+could separate two specified pictures. A search has to work without
+those pictures and must also avoid false alarms.

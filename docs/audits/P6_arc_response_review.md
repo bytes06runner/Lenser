@@ -47,3 +47,13 @@ and added-center comparisons from the archived terms. They verified
 that the supplied center is excluded from grid selection. The producer
 also checks image-level closure and the signal bound. Tests include
 a counterexample where direct noise changes the winning trial.
+
+## D-358
+
+An independent reviewer checked the producer chain, variance formula,
+bound, selected contrasts and reconstructed score gaps against D-357.
+The [table](../generated/P6_arc_separation.md) reproduced. The files
+lack raw contrasts and filter weights, so the reviewer could not
+independently rebuild absolute noise scales from JSON. Unit tests
+compare with a direct projected covariance on a fixture. The target
+sites share crops. The result describes fixed linear scores only.

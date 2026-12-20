@@ -614,3 +614,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   fixed maps. No promotion or holdout use.
 - Next D-358 compares response separations with noise and reconstruction
   error. No pending numerical job.
+
+## 2026-12-20 21:34 IST | P6 Stage 3 | D-358 | f33f7d5
+
+- D-358 complete. [Separation](generated/P6_arc_separation.md) shows
+  the full simulated crop can have much more halo contrast than the
+  projected score. Nearby positions remain difficult to distinguish.
+- Next D-359 isolates fixed exterior subtraction and weighting.
+  No pending numerical job, detector change or holdout access.

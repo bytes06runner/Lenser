@@ -183,3 +183,13 @@ response is zero. The smooth offset and observed noise contribution
 are measured in the same units. The fit depends on the original noise.
 These ratios are neither significances nor measured selection rates.
 The highest scoring distant rival is selected after observing scores.
+
+[Separation table](../generated/P6_arc_separation.md). In these views
+the nearest competing position is physically difficult to distinguish
+even with known means and optimal linear weights. The no-halo and
+distant comparisons have much more contrast on the full crop. Some
+is outside the used support. Even within support, the frozen filter
+extracts much less than the ideal linear contrast. It also guards
+against uncertainty that the ideal comparison ignores. Recompute
+with `python scripts/s3_arc_separation.py` at 18f25f4 and
+`python scripts/s3_arc_separation_report.py` from f33f7d5.

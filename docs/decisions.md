@@ -4865,3 +4865,10 @@ rivals report the nearest trial, the highest observed score outside
 the original tolerance, and the weakest full-crop separation outside
 it. Use all sites and streams. No optimization by observed outcomes,
 false-positive inference, detector change or new images.
+
+D-358 [separation](generated/P6_arc_separation.md) leaves a gap
+between raw support and the frozen score on every no-halo comparison.
+Next split it into the change of representation under subtraction
+and the choice of score weights after subtraction. This is a design
+diagnostic. Do not confuse the linear optimum with achievable search
+performance under uncertain light.
