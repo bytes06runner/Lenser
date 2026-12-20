@@ -704,3 +704,13 @@ the fit itself moves and the real injected pattern need not match the
 prediction. The [comparisons](../generated/P6_arc_local_gain.md) show
 why we check where the strongest response lands as well as the overall
 error and the signal that survives.
+
+### Why the shape of the galaxy matters for a small halo (D-354)
+
+Light bent across a bright edge looks very different from light bent
+across an almost uniform patch. Even the correct bending can therefore
+produce a poor prediction if the reconstructed brightness is wrong.
+In the [simulation check](../generated/P6_arc_response.md), replacing the
+reconstructed light by the known source helped consistently. Real images
+do not come with that answer. The next test must infer light using
+only the parts left visible during fitting.

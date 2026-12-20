@@ -57,7 +57,7 @@ def main():
     print('# Where the predicted halo pattern changes\n')
     print('D-354 · [Archive](../../results/p6/'+R.PATH.name+') · [Design and limitations](../research/P6_arc_response.md)\n')
     print(f'{len(rows)} reused injection views across {len(set(g for g,s,p in rows))} galaxies. '
-          'These are paired diagnostics at known locations. Each row below is a median over views. '
+          'These are paired diagnostics at known locations. Template rows report medians over views. '
           'Error is squared mismatch divided by simulated signal power at that stage. '
           'Cosine measures shape alignment. Amplitude is predicted norm divided by true norm. '
           'The last row checks rendering closure.\n')
@@ -72,19 +72,24 @@ def main():
         for i,name in enumerate(R.LABELS):
             values = [raw,source,joint]+[series(s,k) for k in ('cosine','amplitude') for s in ('raw','joint')]
             print(name,*(fmt(np.median(v[:,i])) for v in values),count(joint[:,i]<raw[:,i]) if i<len(R.LABELS)-1 else '—',sep=' | ')
-        print('\nChange | Lower raw error | Lower joint error')
-        print('---|---:|---:')
+        print('\nChange | Lower raw error | Lower joint error | Raw exceptions | Joint exceptions')
+        print('---|---:|---:|---|---')
+        def exceptions(flag):
+            return ', '.join(f"{g}/{'AB'[s]}/{p}" for (g,s,p),ok in zip(rows,flag,strict=True)
+                             if not ok) or '—'
         for a,b in [('nearest','center'),('center','profile'),('profile','fit_grid'),
                     ('fit_grid','fit_refit'),('fit_grid','true_grid'),('fit_grid','fit_true'),
                     ('fit_refit','true_refit'),('true_grid','true_refit'),('fit_refit','fit_true')]:
             i,j = map(R.LABELS.index,(a,b))
-            print(a+' → '+b,*(count(q[:,j]<q[:,i]) for q in (raw,joint)),sep=' | ')
+            flags = [q[:,j]<q[:,i] for q in (raw,joint)]
+            print(a+' → '+b,*map(count,flags),*map(exceptions,flags),sep=' | ')
         print('\nGalaxy | Stream | Site | Source power / raw | Joint power / raw | Nearest raw error | Nearest joint error | Exact profile raw error | Exact profile joint error')
         print('---|---|---:|---:|---:|---:|---:|---:|---:')
         for (g,s,p),z in zip(rows,arms,strict=True):
             print(g,'AB'[s],p,*(fmt(z[k]['relative_power']) for k in ('source','joint')),
                   *(fmt(z[k]['error'][i]) for i in (0,2) for k in ('raw','joint')),sep=' | ')
-        print()
+        if mask == 'none':
+            print()
 
 
 if __name__=='__main__':

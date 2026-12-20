@@ -4776,3 +4776,9 @@ change require a common direction in every row before describing it
 as consistent. Record exceptions. A decrease in power alone does not
 establish worse localization. This is a known-position diagnostic.
 No blind score change, new galaxy, holdout, thresholds or claim.
+
+D-354 complete. See [paired changes](generated/P6_arc_response.md).
+The supplied source reduced mismatch throughout. Exact centering
+and a new fit of the same light basis did not. Prioritize an
+image-only change to the light representation. Keep lens and held
+pixels fixed and distinguish response fidelity from localization.

@@ -27,3 +27,51 @@ Hold W fixed to avoid attributing weight changes to subtraction.
 The additional joint step depends on fitting source first. Terms need
 not be independent or positive. Power here is a weighted squared norm.
 It does not measure photons lost, detection probability or significance.
+
+### Reading the [paired tables](../generated/P6_arc_response.md)
+
+Start at nearest, the original search pattern. Center supplies the exact
+location. Profile also supplies the injected truncation and concentration
+parameters. From fit_grid on, integration includes the simulator's
+subpixels and border. The prefix denotes fitted or supplied main-lens
+rays. The suffix denotes the original grid, a new nonnegative grid fit
+on exterior counts at fixed variance, or the simulated light distribution.
+The positive fit and the signed linear exterior response have different
+roles. Only the latter is subtracted from each template and injection.
+
+The supplied light reduced relative error at every target and also with
+partners, even using fitted rays. Supplying the lens alone helped less
+consistently. Better positional precision did not uniformly help. The
+joint subtraction reduced weighted power on each target, but sometimes
+increased it when partners were included. This is local redistribution
+under a fixed map. The presence of residual halo power does not imply it
+beats background mismatch and noise. No simulator truth is available to
+a detector. This does not exonerate the lens or rank causes in new data.
+
+### Reproduction
+
+Use the project environment with the original local development inputs.
+Limit numerical libraries to one thread each as in the handoff. Producer
+at 72a55f1 in an isolated checkout without the destination file, report
+from c1e8edd or later. The producer regenerates noisy development images
+and verifies their hashes. The report reads archives only.
+
+```sh
+.venv/bin/python scripts/s3_arc_response.py
+.venv/bin/python scripts/s3_arc_response_report.py
+```
+
+### What comparable studies measure
+
+[ML4SCI DeepLense](https://github.com/ML4SCI/DeepLense) includes
+whole-image classification and parameter inference. See the
+[unpaired benchmark comparisons](../../README.md#image-classification-compared-with-ml4sci-deeplense).
+[CERN openlab's project catalogue](https://openlab.cern/our-projects/)
+does not supply a matched template-error benchmark here.
+[Tsang et al.](https://arxiv.org/abs/2401.16624) use segmentation on
+simulated lenses with COSMOS sources. They show the importance of
+concentration and resolution. [Polar input experiments](https://arxiv.org/abs/2607.02663)
+test mass inference. Neither their detection fractions nor a classifier's
+accuracy are comparable to these known-location response errors. A
+prospective comparison needs the same lenses, mass definition, optics,
+noise, search region, angular tolerance and whole-image false alarm budget.
