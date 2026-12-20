@@ -58,9 +58,20 @@ Accuracy measures how often the model labels a whole simulated image correctly. 
 | ResNet-18 on the Kaggle copy, original recipe | 76.29% | 96.84% ResNet-18 | -20.55 |
 | ResNet-18 on the Kaggle copy, revised recipe, post hoc | 95.64% | 96.84% ResNet-18 | -1.20 |
 
-Changing to the upstream optimizer recipe gained **19.35 points** on the same Lenser split and seeds. The revised model still trails the reference. Its macro AUC was 0.9941 versus a reported AUROC of 0.996. The averaging conventions may differ.
+Changing the training recipe and duration gained **19.35 points** on the same Lenser split and seeds. The revised model still trails the reference. Its macro AUC was 0.9941 versus a reported AUROC of 0.996. The averaging conventions may differ.
 
 The [transformer median](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Transformers_Classification_DeepLense_Kartik_Sachdev) covers 8 published runs after excluding scores below 50%. Exceeding that median does not establish a win over the best model. The external comparisons use unpaired test sets. See the [ResNet reference](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Domain_Adaptation_for_DeepLense_Marcos_Tidball), [run records](docs/generated/P3_evidence.md) and [audit](docs/audits/P3_audit.md).
+
+#### ResNet follow-up on internal validation
+
+The checkpoint-selection images were reused. These are ensembles, so the scores do not replace the individual test results above. We averaged class probabilities across seeds and compared the original view with all square rotations and reflections.
+
+| Training recipe | Original view | All views | Corrected | Newly wrong |
+|---|---:|---:|---:|---:|
+| Original | 78.80% | 80.43% | 123 | 74 |
+| Revised | 96.53% | 96.70% | 21 | 16 |
+
+The revised recipe was already ahead at the same training epoch. The optimizer, decay and schedule changed together. Averaging views reduced log loss but increased binned calibration error in both ensembles. The revised accuracy gain was inconclusive. [Matched training epochs, class recalls and paired checks](docs/generated/P3_resnet_views.md).
 
 ### Can we locate a small halo in a complex galaxy?
 
@@ -77,8 +88,10 @@ The [transformer median](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a
 | [Average exposures](docs/generated/P6_arc_fine_repeat.md) | The peak moved closer in 0/3 nearby regions using high-overlap pixels. |
 | [Check in both directions](docs/generated/P6_arc_repeat_transfer.md) | 5/6 proposals beat the center on the other exposure. Of those, 5/5 also did so without the halo. The final rule moved closer in 0/3 and raised control scores in 7/8. |
 | [Explain repeated peaks](docs/generated/P6_arc_repeat_terms.md) | Holding proposals fixed, removing the simulated smooth mismatch erased 5/5 positive preferences near injections. Removing direct noise alone erased 0/5. |
+| [Predict errors from other arcs](docs/generated/P6_arc_bank_error.md) | The protected predictor reduced smooth error in 6/6 groups versus no correction. Control peaks did not increase in 8/16. Positions improved in 2/6. The signed response held up in 1/6 at fixed fit and 2/6 after refitting. |
+| [Trace the change after refitting](docs/generated/P6_arc_bank_factors.md) | The weights used to borrow information from other arcs contributed most to the fitted correction change in 5/6 near comparisons. |
 
-The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** Next we will test whether other visible arcs can predict reconstruction errors while preserving an injected halo. See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).
+The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns contributed more than covariance changes in 6/6 nearby comparisons. [Independent checks](docs/audits/P6_arc_bank_error_review.md). See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).
 
 ### Pre-registered tests (stage 1, `prereg-v1`)
 
@@ -221,6 +234,7 @@ tests/           pytest suite, including repository-hygiene and consistency chec
 
 ```bash
 make setup   # Python 3.11 virtualenv via uv, installs lenser[dev]
+uv pip install --python .venv/bin/python -e ".[sim,ml,halo]"
 make test    # full test suite
 ```
 
