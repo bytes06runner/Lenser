@@ -72,6 +72,17 @@ def fit(image,site,ref):
     return x,peak,src,jac,model.f.sky**2+abs(pred),(e,a,donor),fields
 
 
+def project(design,reg,full,e,a,d,data,var,anchor):
+    within = P.C.predict(design,reg,e,a|d,data[:,0],var)
+    _,cov,op = within if full is None else P.C.predict(*full,e,a|d,data[:,0],var)
+    raw = F.residual(op,cov,within[1],e,a,d,data)
+    if anchor is None:
+        anchor = raw
+    terms = F.components(raw[0],anchor)
+    coef = F.coefficients(anchor,op,cov,within[1],e,a,d)
+    return anchor,terms,coef
+
+
 def evaluate(image,cols,parts,site,ref):
     m = B.S.model
     x,peak,src,jac,var,masks,fields = fit(image,site,ref)
@@ -81,6 +92,7 @@ def evaluate(image,cols,parts,site,ref):
     detail,weights = {},{}
     uv,baseline,info = L.rays(parts,m,x)
     np.testing.assert_allclose(baseline,cols[:,1],rtol=1.e-7,atol=1.e-6)
+    anchor = None
     def designs():
         for key,design,reg,full in I.arms(m,x,peak,parts,cols[:,1],src,prior,jac,relax):
             yield key,design,reg,full
@@ -92,13 +104,7 @@ def evaluate(image,cols,parts,site,ref):
             if key=='truth':
                 yield 'supplied_relaxed',design,prior/relax**2,None
     for key,design,reg,full in designs():
-        within = P.C.predict(design,reg,e,a|d,data[:,0],var)
-        _,cov,op = within if full is None else P.C.predict(*full,e,a|d,data[:,0],var)
-        raw = F.residual(op,cov,within[1],e,a,d,data)
-        if key=='cut':
-            anchor = raw
-        terms = F.components(raw[0],anchor)
-        coef = F.coefficients(anchor,op,cov,within,e,a,d)
+        anchor,terms,coef = project(design,reg,full,e,a,d,data,var,anchor)
         for i,term in enumerate(('smooth','signal','noise'),1):
             np.testing.assert_allclose(cols[:,i]@coef,terms[term],atol=1.e-6,rtol=1.e-7)
         terms['target_noise'] = (cols[a,3]@coef[a]).tolist()

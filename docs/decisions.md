@@ -4051,3 +4051,11 @@ For the padded refits record the shared-pixel noise scale of their
 difference using the conditional linear maps. Split direct target
 noise from propagated noise for each solution. Conditioning on a
 fitted operator omits changes to the operator itself under noise.
+
+### D-317 replay correction
+
+The first attempt passed the whole source prediction tuple to the
+adjoint check instead of its covariance. Cases with partners failed.
+Preserve the incomplete record. Pass the same covariance to the direct
+and adjoint paths and exercise the production wrapper with a donor
+in the fixture. Repeat all inputs. No method or threshold changed.
