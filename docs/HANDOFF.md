@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-20 09:24 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 10:07 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-312 replay complete on battery with sleep prevention. Preserved
+  the failed first attempt. Source projection and QR restored stable
+  calculations. The wider exclusion hurt every patch and every lens
+  fit reached a bound. D-313 fixed active coordinates as a diagnostic.
+- D-314 improved average prediction across galaxies but strengthened
+  the persistent control peak. No whole-ring advancement. D-315
+  covered the missing angular edges. D-316 separated exterior changes
+  from donor updates. Keep the original detector and thresholds.
+- Independent checks and reproduction in docs/research/P6_arc_partner.md
+  and docs/audits/P6_arc_partner_review.md. No pending jobs, fresh
+  galaxies, publication or sealed access. Local battery runs authorized.
+
 - D-307 through D-309 found better predictions with matched
   opposite-orientation pixels, yet all annular searches missed.
   Wider masks revealed possible partners at a previously missed site.
@@ -9,8 +21,7 @@ Updated: 2026-12-20 09:24 IST | Account: new session | Phase: P6 Stage 3 develop
   D-311 reduced exact site repeats but missed every location. Keep the
   original reference and thresholds. Independent recounts agreed.
 - D-312 implements a common half-ring exclusion for the same patches.
-  Inputs verified and synthetic tests passed. Development replay pending
-  external power. No active jobs, new galaxies, publication or seal access.
+  The subsequent replay and disposition are recorded above.
   See docs/research/P6_arc_partner.md and docs/audits/P6_arc_partner_review.md.
 
 - D-301 and D-302 traced the strongest shared negative calibration
@@ -213,11 +224,12 @@ Updated: 2026-12-20 09:24 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- On AC power with single-thread math libraries, run D-312 using
-  caffeinate -i .venv/bin/python scripts/s3_arc_partner_wide.py
-  then run with --report and independently recount the fixed patches.
-  Separate common-budget comparisons from newly available partners.
-  Check exterior losses and parameter bounds before a wider search.
+- Compare inferred and supplied smooth rays on identical D-307
+  disks at recurrent and nearby sites under both noise streams.
+  Keep the light prior and optical sampling fixed. Refit the light.
+  Separate smooth, injection and direct noise contributions and
+  verify their sum at fixed masses. Compare to D-284. Keep truth
+  strictly diagnostic. No whole-ring expansion from D-314.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.

@@ -483,3 +483,17 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Inputs verified and synthetic tests passed. Development replay pending
   external power. No active jobs, new galaxies, publication or seal access.
   See docs/research/P6_arc_partner.md and docs/audits/P6_arc_partner_review.md.
+
+## 2026-12-20 10:07 IST | Account new session | Phase P6 | ff814b1
+
+- D-312 replay complete on battery with sleep prevention. Preserved
+  the failed first attempt. Source projection and QR restored stable
+  calculations. The wider exclusion hurt every patch and every lens
+  fit reached a bound. D-313 fixed active coordinates as a diagnostic.
+- D-314 improved average prediction across galaxies but strengthened
+  the persistent control peak. No whole-ring advancement. D-315
+  covered the missing angular edges. D-316 separated exterior changes
+  from donor updates. Keep the original detector and thresholds.
+- Independent checks and reproduction in docs/research/P6_arc_partner.md
+  and docs/audits/P6_arc_partner_review.md. No pending jobs, fresh
+  galaxies, publication or sealed access. Local battery runs authorized.
