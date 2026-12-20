@@ -4807,3 +4807,19 @@ The image-only cubic fit reduced pattern error consistently, including
 against the refitted linear grid. It did not improve localization
 over the latter. No promotion. Separate the influence of the background
 residual and noise from what improved patterns alone could achieve.
+
+### D-356 | Can reducing exterior mismatch recover a unique nearest peak?
+
+D-339 removed entire terms. D-355 improved local response without
+moving the peak relative to a matched refit. On the D-355 nearby
+injected maps, hold all templates, covariance, costs and fitted states
+fixed. For each method ask whether the nearest trial strictly beats
+every competitor as we scale the smooth term alone, direct noise alone,
+both equally, or both independently from zero to full. Count wins with
+neither error, each single error and both. Give the supremum common
+retained fraction with strict victory continuously from zero, or no
+margin if the nearest already loses. Use exact inequalities on archived
+terms. Check both per-view and common feasibility. Do not use a favorable
+scale in a detector. These interventions require the truth. They cannot
+predict the effect of changing an exposure, retraining or removing
+spatially varying residuals.

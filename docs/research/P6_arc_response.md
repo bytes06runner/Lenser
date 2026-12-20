@@ -115,3 +115,18 @@ Producer at a76819b with the same environment as D-354. Report from
 .venv/bin/python scripts/s3_arc_spline.py
 .venv/bin/python scripts/s3_arc_spline_report.py
 ```
+
+## D-356 — ranking margins
+
+Following the [D-339 decomposition](../generated/P6_arc_fine_terms.md),
+let each trial score be its signal term minus half the template energy,
+plus a times its smooth mismatch term and b times its noise term.
+For each rival the nearest trial has a margin c + u a + v b, obtained
+by subtracting that rival's coefficients. All margins must be strictly
+positive. On a line intersect the resulting intervals. On the unit square
+clip the polygon by the closed half planes, then check its vertex mean
+against every strict inequality. A strict feasible point has a neighborhood
+inside the square with positive area, and at least one vertex must then
+satisfy each constraint strictly. The vertex mean consequently suffices.
+This tests intermediate values, including possible cancellation. It
+does not fit a scale parameter or use a noise realization as a predictor.
