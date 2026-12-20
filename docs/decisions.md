@@ -4080,3 +4080,16 @@ galaxy on controls. Require complete replay with unchanged fit records.
 Report all control sites, bounds, small-template energy and residuals.
 No change of thresholds or new galaxies. Passage would warrant only a
 development search test, never a recovery claim.
+
+### D-319 | Decompose the lost paired response before further changes
+
+The [D-318 combined change](generated/P6_arc_curvature.md) failed the
+screen. Keep the original detector. The lens arm reduced the recurrent
+peak but reversed the sign of the paired response on a nearby disk.
+Separate the lens update of the predicted mean, transferred template
+and predictive covariance. Average marginal contributions across all
+orders. Reconstruct the additional column by a scalar Schur complement
+and require agreement with the full joint solve. Repeat under both
+light priors. Compare the fixed-operator projection of the simulated
+signal with the independently fitted paired score difference. Use
+simulation components only for attribution. No search or threshold.
