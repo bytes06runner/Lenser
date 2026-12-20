@@ -645,3 +645,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Recovered clean archive at 2a8492f, no new producer run needed.
 - Next D-362 isolates the conditional score increment using the
   saved maps. No active numerical job, no new data or holdout.
+
+## 2026-12-20 22:10 IST | P6 Stage 3 | D-362 | b5c6b46
+
+- D-362 complete. [Conditional changes](generated/P6_arc_increment.md)
+  show genuine contrast overwhelmed by other contributions at
+  selected rivals. Neither wider detector passed. No active job.
+- Next D-363 tests a common template projection on the extra pixels
+  for ranking only. Preserve the D-361 presence score and all controls.

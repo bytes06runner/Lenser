@@ -82,3 +82,12 @@ only the blur geometry. Target and partner values do not enter the
 exterior fit. The covariance nesting check was inspected in code and
 was not independently rerun. Widening raised projected power while
 median distance worsened against the same cubic basis.
+
+## D-362
+
+An independent calculation from D-361 and D-357 positions reproduced
+the [detail rows and counts](../generated/P6_arc_increment.md), power
+bounds and score sums. Subtracting a disk mean from scalar scores
+cannot move a peak. Removing a common template direction would require
+reconstructing the pixel templates and updating the cost as well.
+The saved scores alone do not determine their cross-products.

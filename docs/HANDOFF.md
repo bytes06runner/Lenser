@@ -1,61 +1,18 @@
 # HANDOFF
-Updated: 2026-12-20 22:07 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 22:10 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
-- D-361 complete. The [wider score](generated/P6_arc_eligible.md)
-  preserved more signal but failed the controls and location screen.
-  Recovered clean archive at 2a8492f, no new producer run needed.
-- Next D-362 isolates the conditional score increment using the
-  saved maps. No active numerical job, no new data or holdout.
+- D-362 complete. [Conditional changes](generated/P6_arc_increment.md)
+  show genuine contrast overwhelmed by other contributions at
+  selected rivals. Neither wider detector passed. No active job.
+- Next D-363 tests a common template projection on the extra pixels
+  for ranking only. Preserve the D-361 presence score and all controls.
 
 ### Prior checkpoint
-- D-360 complete. The [coverage audit](generated/P6_arc_footprint.md)
-  found unused contrast at optically separated pixels. This does
-  not show better detection. No active job or holdout access.
-- Next D-361 uses the geometry-only union on the original pairs.
-
-### Prior checkpoint
-- D-359 complete. [Projection budget](generated/P6_arc_projection_gap.md)
-  shows a larger loss from subtraction than weighting for the
-  selected comparisons. Do not deploy noise-only weights.
-- Next D-360 checks which omitted pixels contain contrast. No ongoing
-  numerical job or holdout access. No candidate promoted.
-
-### Prior checkpoint
-- D-358 complete. [Separation](generated/P6_arc_separation.md) shows
-  the full simulated crop can have much more halo contrast than the
-  projected score. Nearby positions remain difficult to distinguish.
-- Next D-359 isolates fixed exterior subtraction and weighting.
-  No pending numerical job, detector change or holdout access.
-
-### Prior checkpoint
-- D-357 complete. [True-pattern diagnostic](generated/P6_arc_oracle_grid.md)
-  passes the signal bound but fails with either error present on these
-  fixed maps. No promotion or holdout use.
-- Next D-358 compares response separations with noise and reconstruction
-  error. No pending numerical job.
-
-### Prior checkpoint
-- D-356 complete. [Continuous ranking check](generated/P6_arc_margin.md)
-  rules out scalar suppression of either component alone on these
-  fixed maps. This is a simulation intervention only.
-- Next D-357 checks the ranking with supplied light and exact profile
-  on the original grid. No active numerical job or holdout use.
-
-### Prior checkpoint
-- D-355 complete. The [cubic source](generated/P6_arc_spline.md)
-  improved template agreement in the selected views. Locations and
-  control peaks failed the full screen. No detector change.
-- Next D-356 tests how much of the residual can remain while keeping
-  the nearest trial ahead. No active jobs, no new data or holdout.
-
-### Prior checkpoint
-- D-354 complete. See [response](generated/P6_arc_response.md),
-  [method](research/P6_arc_response.md) and [audit](audits/P6_arc_response_review.md).
-  Supplied galaxy light helped consistently even with fitted lens rays.
-  Joint exterior subtraction lowered signal power on targets alone.
-- Next D-355 tests positive spline light fits using exterior pixels.
-  No active run, detector changes, fresh data or holdout access.
+- D-354 through D-361 completed. See [methods](research/P6_arc_response.md)
+  and [review](audits/P6_arc_response_review.md). Improved light templates
+  and more pixels did not pass the [paired screen](generated/P6_arc_eligible.md).
+  Earlier checkpoints are in [the log](HANDOFF_LOG.md).
 
 ### Prior checkpoint
 - D-343 through D-353 complete. Start with the [method and commands](research/P6_arc_bank_error.md)
@@ -360,10 +317,9 @@ Updated: 2026-12-20 22:07 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-362 proposed. On the same masks compare conditional added-pixel
-  contributions at the nearest trial, the displaced winning trial
-  and matched control peaks. Separate the shared shift from spatial
-  differences without using simulated truth for a detector.
+- D-363 proposed. Reconstruct the conditional added-pixel templates
+  and profile out the mean template direction for ranking. Compare
+  location, signed transfer, paired differences and control peaks.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -426,8 +382,9 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
-cat docs/research/P6_arc_bank_error.md docs/audits/P6_arc_bank_error_review.md
+cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_increment.py
 .venv/bin/python scripts/s3_arc_eligible_report.py
 .venv/bin/python scripts/s3_arc_footprint_report.py
 .venv/bin/python scripts/s3_arc_projection_gap_report.py

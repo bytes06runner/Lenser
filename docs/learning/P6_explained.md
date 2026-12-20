@@ -775,3 +775,11 @@ while raising a wrong position even more. The [wider test](../generated/P6_arc_e
 also raised peaks in images with no added halo. We need to ask which
 locations the extra pixels help distinguish, and what happens when
 the halo is absent.
+
+### Did the extra pixels point the right way? (D-362)
+
+We compared the spot closest to the known halo with the spot the
+detector picked. The [halo contribution](../generated/P6_arc_increment.md)
+favored the closer spot, but the extra pixels as a whole favored the
+other spot. We picked that rival after looking at the scores, so this
+explains these misses without estimating how often they happen.

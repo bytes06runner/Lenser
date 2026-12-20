@@ -275,3 +275,10 @@ added to every trial can raise an alarm score but cancels from location
 rankings. Use the discrete uniform grid mean for a reproducible split.
 The original fit and covariance are still uncertain. A centered score
 would require fresh calibration and cannot change the winning position.
+
+[Conditional contribution report](../generated/P6_arc_increment.md).
+Replay with `python scripts/s3_arc_increment.py` at b5c6b46. The added
+signal favored the nearest trial over the observed winner in these
+views. Smooth mismatch and noise can reverse that preference. The
+rival was selected on the enlarged image, which biases this contrast.
+These are repeated development inspections without a blind search.

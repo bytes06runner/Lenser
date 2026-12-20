@@ -4947,3 +4947,8 @@ signal, direct noise and cost. Count signs. Compute how often the
 nearest beats every rival on the incremental signal plus cost alone.
 Verify conditional signal and template powers and Cauchy bounds.
 No rescaling, score selection, new data or detector change.
+
+D-362 [increment audit](generated/P6_arc_increment.md) complete.
+The extra pixels carried position information, but the full increment
+favored the selected rival. Subtracting a constant cannot correct
+that ordering. Keep the detector unchanged.
