@@ -302,3 +302,15 @@ is unaltered. The profile can remove real contrast if nearby trials
 differ in amplitude along u. Preserve the original wide map separately
 for presence. This is a development ranking check with a fixed exterior
 fit, no blind decision threshold and no new performance estimate.
+
+[Profile result](../generated/P6_arc_common_mode.md). Reproduce
+the table with `python scripts/s3_arc_common_mode_report.py` at
+8c18d22. The producer `python scripts/s3_arc_common_mode.py` ran
+at 74898da on the original development assets with the archived
+exterior fits. It refuses an existing output. The unprojected
+target and wide cubic scores, energies and component terms replayed.
+The extra within-tolerance case coincided with an increased ranking
+peak in its matched control. Removing the shared pattern reduced the
+fixed-fit signal term relative to wide cubic in every nearby view.
+That term measures response to an injected pattern at a fixed fitted
+state. It cannot determine a detection probability.

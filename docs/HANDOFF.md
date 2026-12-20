@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-20 22:10 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 22:14 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-363 complete. [Shared-pattern projection](generated/P6_arc_common_mode.md)
+  failed the location screen. Both cubic references replayed. The
+  extra within-tolerance view had a higher matched control peak.
+  The fixed signal term fell against wide cubic throughout.
+- Next D-364 bounds weaker versions from saved maps alone. No active
+  numerical or GPU job. Keep the existing method and v3 sealed.
+
+### Prior checkpoint
 - D-362 complete. [Conditional changes](generated/P6_arc_increment.md)
   show genuine contrast overwhelmed by other contributions at
   selected rivals. Neither wider detector passed. No active job.
@@ -317,9 +325,9 @@ Updated: 2026-12-20 22:10 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-363 proposed. Reconstruct the conditional added-pixel templates
-  and profile out the mean template direction for ranking. Compare
-  location, signed transfer, paired differences and control peaks.
+- D-364 proposed. Check all partial common-pattern penalties for
+  nearest wins and signal preservation. No fitted strength or new
+  images. If excluded, stop tuning this pattern.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -384,6 +392,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_common_mode_report.py
 .venv/bin/python scripts/s3_arc_increment.py
 .venv/bin/python scripts/s3_arc_eligible_report.py
 .venv/bin/python scripts/s3_arc_footprint_report.py

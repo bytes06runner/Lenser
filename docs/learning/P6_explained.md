@@ -783,3 +783,13 @@ detector picked. The [halo contribution](../generated/P6_arc_increment.md)
 favored the closer spot, but the extra pixels as a whole favored the
 other spot. We picked that rival after looking at the scores, so this
 explains these misses without estimating how often they happen.
+
+### What if we ignore the pattern shared by nearby locations? (D-363)
+
+Think of several guesses about where a bump sits on a curved line.
+They share part of the same shape. We ignored that common part in
+the extra pixels while keeping our original check for a bump.
+[One more guess fell inside the allowed distance](../generated/P6_arc_common_mode.md).
+The matching image without a bump also had a higher peak ranking
+score. We lost some real signal and the nearest guess
+still never won. We kept the existing method.

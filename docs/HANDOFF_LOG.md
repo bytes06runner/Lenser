@@ -653,3 +653,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   selected rivals. Neither wider detector passed. No active job.
 - Next D-363 tests a common template projection on the extra pixels
   for ranking only. Preserve the D-361 presence score and all controls.
+
+## 2026-12-20 22:14 IST | P6 Stage 3 | D-363 | d70337a
+
+- D-363 complete. [Shared-pattern projection](generated/P6_arc_common_mode.md)
+  failed the location screen. Both cubic references replayed. The
+  extra within-tolerance view had a higher matched control peak.
+  The fixed signal term fell against wide cubic throughout.
+- Next D-364 bounds weaker versions from saved maps alone. No active
+  numerical or GPU job. Keep the existing method and v3 sealed.

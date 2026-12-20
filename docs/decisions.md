@@ -4968,3 +4968,8 @@ every control, strictly closer peaks and no loss of either transfer
 in every nearby view against every reference. Show nearest wins and
 distances. These control peaks concern the location statistic only.
 No loss-dependent choices, calibration, new galaxies or holdout access.
+
+D-363 [paired screen](generated/P6_arc_common_mode.md) failed.
+An extra view within tolerance came with lost signed transfer
+relative to the wide reference. The location statistic is rejected.
+No change to presence, calibration or the deployment candidate.

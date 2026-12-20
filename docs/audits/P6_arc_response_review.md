@@ -91,3 +91,15 @@ bounds and score sums. Subtracting a disk mean from scalar scores
 cannot move a peak. Removing a common template direction would require
 reconstructing the pixel templates and updating the cost as well.
 The saved scores alone do not determine their cross-products.
+
+## D-363
+
+A code reviewer checked the target-first covariance factorization,
+profile cost and separation of scoring from injected components.
+A separate numerical review used the archived D-357 positions and
+D-361 and D-363 records. It reproduced all [comparisons](../generated/P6_arc_common_mode.md)
+including the distance medians. The improved within-tolerance view
+also had a higher peak on the matched control. The fixed signed term
+fell in every nearby view versus wide cubic. These sites were selected
+earlier and the streams reuse galaxies. Neither a new detection rate
+nor a controlled false-alarm rate follows from this check.
