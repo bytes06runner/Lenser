@@ -32,3 +32,18 @@ def test_no_available_directions_and_overlap():
         assert rank == d.sum() and not pred.any()
     with pytest.raises(ValueError):
         predict(t, a, a, t, np.ones(4))
+
+
+def test_operator_mask_and_input_change_close_with_interactions():
+    from scripts.s3_arc_bank_split import split
+    rng = np.random.default_rng(345)
+    coeff = rng.normal(size=(2,2,5,7))
+    y, direct, shot = rng.normal(size=(3,7))
+    cross = (coeff @ np.stack([y,y+direct+shot]).T).swapaxes(2,3)
+    avg = (coeff[0,0]+coeff[1,1])/2
+    result = split(cross,avg@direct,avg@shot)
+    mid = y+(direct+shot)/2
+    np.testing.assert_allclose(result["fit"], (coeff[1]-coeff[0]).mean(0)@mid)
+    np.testing.assert_allclose(result["mask"], (coeff[:,1]-coeff[:,0]).mean(0)@mid)
+    with pytest.raises(AssertionError):
+        split(cross,avg@direct,np.zeros(len(avg)))

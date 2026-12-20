@@ -4593,3 +4593,23 @@ corrected and newly incorrect labels. Check matched initialization and
 compare learning curves after the same number of epochs as the shorter
 run and at selected checkpoints. Do not select a variant on the Kaggle
 test folder. These are reused validation images, not independent evidence.
+
+D-343 failed. The larger overlap arm reduced error relative to no
+adjustment but did not reliably protect the real simulated change.
+D-344 improved accuracy in both ensembles on reused validation images.
+Calibration did not improve uniformly. Neither result changes the
+frozen selection procedure.
+
+### D-345 | Separate direct leakage from changes of the fitted correction
+
+Keep D-343 sites, filters and noise pairs. Cross fitted operators and
+donor masks between control and injection solely for diagnosis. Split
+the change in the subtracted score into the effect of the input signal,
+change in shot noise, change of masks and change of fitted operator by
+symmetric endpoint averaging. Check closure at every offset. Report
+signed components at the nearest trial on near sites, not just counts.
+
+Also test an observable alternative that uses the whole disjoint pool
+without donor selection. Use the identical full-bank constraint and
+D-343 screen against all prior alternatives. Keep every site. Do not
+use the counterfactual control to form an operational prediction.
