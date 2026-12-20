@@ -630,3 +630,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   selected comparisons. Do not deploy noise-only weights.
 - Next D-360 checks which omitted pixels contain contrast. No ongoing
   numerical job or holdout access. No candidate promoted.
+
+## 2026-12-20 21:39 IST | P6 Stage 3 | D-360 | ce00e1b
+
+- D-360 complete. The [coverage audit](generated/P6_arc_footprint.md)
+  found unused contrast at optically separated pixels. This does
+  not show better detection. No active job or holdout access.
+- Next D-361 uses the geometry-only union on the original pairs.

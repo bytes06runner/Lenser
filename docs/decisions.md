@@ -4904,3 +4904,9 @@ totals against D-358 for every rival. Use the D-358 rival indices
 and summarize without changing any masks or using observations to
 choose pixels. Report the capacity of the eligible unused region.
 No fit on guarded pixels or decision based on an injected location.
+
+D-360 [partition](generated/P6_arc_footprint.md) finds eligible extra
+contrast roughly as large on average as the target for a no-halo
+rival, with much smaller gains for nearby shifts. Test a single
+geometry-only enlargement using the entire eligible set. These
+fractions are before prediction and cannot guarantee a gain.

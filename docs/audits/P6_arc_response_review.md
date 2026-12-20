@@ -65,3 +65,10 @@ counts from the archived contrasts and inspected the QR check. Raw
 operators are not archived. D-358 reports a median ratio. D-359
 averages squared ratios, a different statistic. The no-halo rival is
 a competing template in an injected exposure, not a negative control.
+
+## D-360
+
+Independent recomputation from the D-358 and D-360 files reproduced
+every reported share. The disjoint sums reconcile with the earlier
+contrasts. The review confirmed that the eligibility rule excludes
+overlap with the exterior under the numerical blur footprint.

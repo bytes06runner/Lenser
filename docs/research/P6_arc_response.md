@@ -229,3 +229,12 @@ by region and check the actual support of the truncated blur matrix.
 Define eligible as no overlap with fit pixels under this numerical
 operator. Eligibility is not statistical independence of the source
 or a guarantee of useful signal after subtraction.
+
+[Pixel partition](../generated/P6_arc_footprint.md). Recompute with
+`python scripts/s3_arc_footprint.py` at ac2db9a and
+`python scripts/s3_arc_footprint_report.py` from ce00e1b. Shared
+means contact with multiple groups among target, opposite and
+the union of side sectors. Optical contact is tested on the
+original truncated detector operator. A different PSF could change
+the partition. Extra contrast is much greater for testing presence
+than for discriminating neighboring positions on these views.

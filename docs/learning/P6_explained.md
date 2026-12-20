@@ -759,3 +759,11 @@ difference a weight. The [paired calculation](../generated/P6_arc_projection_gap
 asks how much squared contrast remains after each step. A weight that
 works well against random noise can amplify reconstruction mistakes.
 The best weight for noise alone failed the comparison with no halo.
+
+### Which unused pixels could help? (D-360)
+
+Blur spreads one point into several pixels. We kept a border around
+the regions used to check predictions. A [pixel map](../generated/P6_arc_footprint.md)
+shows that part of this border can still be checked without sharing
+blurred light with the fit. The rule uses the simulated telescope's
+blur footprint. A real telescope would need a separate check.
