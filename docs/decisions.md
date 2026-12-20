@@ -4149,3 +4149,25 @@ Additionally require no higher worst sampled control per galaxy and
 stream. Report all changed control maxima and paired responses.
 Count strict gains and losses before rounding. No threshold fitting,
 new galaxy, independent recovery claim or alteration of the reference.
+
+### D-322 | Average candidate positions within the existing tolerance
+
+The [D-321 mixture](generated/P6_arc_evidence.md) failed. The diagnostic
+joint score without the extra lens term improved paired responses,
+but increased some control peaks. D-320 exposed poor target alignment
+at a nearby location. Keep the original light prior and nonlinear
+fit for each disk. Use a uniform discrete distribution over existing
+candidate centres within the recorded localization radius of that
+disk centre, including the centre. This is a discrete bank, not
+uniform area or a prior for the true position. Each location uses
+the same exterior, target, donor IDs, lens and source fit. Integrate
+local likelihood ratios separately for each mass. No maximization
+over positions. Use observed counts only.
+
+Primary score is the integrated joint contrast without the extra lens
+mode. Include the mixed-lens joint and original conditional alternatives
+as diagnostics. Require centre reproduction at both masses. Reuse the
+D-321 checks and require no lower small-mass score on injected nearby
+disks, since an increased paired response can come entirely from a
+decreased control. Check every sampled control. No release, new
+galaxies or threshold changes. This is an exploratory comparison.
