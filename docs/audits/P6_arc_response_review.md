@@ -57,3 +57,11 @@ lack raw contrasts and filter weights, so the reviewer could not
 independently rebuild absolute noise scales from JSON. Unit tests
 compare with a direct projected covariance on a fixture. The target
 sites share crops. The result describes fixed linear scores only.
+
+## D-359
+
+The reviewer independently reconstructed the squared budget and win
+counts from the archived contrasts and inspected the QR check. Raw
+operators are not archived. D-358 reports a median ratio. D-359
+averages squared ratios, a different statistic. The no-halo rival is
+a competing template in an injected exposure, not a negative control.

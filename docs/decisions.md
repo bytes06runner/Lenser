@@ -4886,3 +4886,8 @@ D-358 rival indices. The source-only projection is a separate reference,
 not nested. Compare the signed smooth bias and original noise under
 the joint projected noise-optimal rule before advocating reweighting.
 Oracle experiments only. No change of any search.
+
+D-359 [projection budget](generated/P6_arc_projection_gap.md) favors
+examining omitted pixels and the exterior map before any further
+weight tuning. With truth supplied, noise-optimal weighting fails to
+rank the center above the no-halo alternative throughout.

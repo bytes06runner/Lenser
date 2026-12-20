@@ -622,3 +622,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   projected score. Nearby positions remain difficult to distinguish.
 - Next D-359 isolates fixed exterior subtraction and weighting.
   No pending numerical job, detector change or holdout access.
+
+## 2026-12-20 21:37 IST | P6 Stage 3 | D-359 | 605e90f
+
+- D-359 complete. [Projection budget](generated/P6_arc_projection_gap.md)
+  shows a larger loss from subtraction than weighting for the
+  selected comparisons. Do not deploy noise-only weights.
+- Next D-360 checks which omitted pixels contain contrast. No ongoing
+  numerical job or holdout access. No candidate promoted.

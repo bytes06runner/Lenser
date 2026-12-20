@@ -204,3 +204,17 @@ two calculations by direct solve and QR. This optimum ignores
 reconstruction bias. Compare signed offsets before suggesting any
 use. The source-only map has different rows and need not lie between
 the joint projection and the fixed score.
+
+[Squared separation budget](../generated/P6_arc_projection_gap.md).
+Every reported class of rivals shows a larger gap from joint projection
+than from final weighting in every paired view. For the no-halo
+comparison the omitted support accounts for the largest mean share.
+The noise-optimal rule loses every observed center versus no-halo
+comparison. Its larger ideal separation does not protect it from
+reconstruction offsets. Do not use this rule as a detector. The
+budget is specific to the chosen ordering and squared linear contrast.
+It is not a measure of physical light, probabilities or information
+retained by the image in general.
+
+Recompute with `python scripts/s3_arc_projection_gap.py` at 312d197
+and `python scripts/s3_arc_projection_gap_report.py` from 605e90f.

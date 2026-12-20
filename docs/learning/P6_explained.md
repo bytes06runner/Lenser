@@ -751,3 +751,11 @@ The second comparison can be much harder. The [noise-unit comparison](../generat
 uses exact simulated pictures. It asks how clearly a linear filter
 could separate two specified pictures. A search has to work without
 those pictures and must also avoid false alarms.
+
+### Which step discards a useful difference? (D-359)
+
+We can leave pixels out, subtract a prediction, then give each remaining
+difference a weight. The [paired calculation](../generated/P6_arc_projection_gap.md)
+asks how much squared contrast remains after each step. A weight that
+works well against random noise can amplify reconstruction mistakes.
+The best weight for noise alone failed the comparison with no halo.

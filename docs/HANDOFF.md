@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-20 21:34 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 21:37 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-359 complete. [Projection budget](generated/P6_arc_projection_gap.md)
+  shows a larger loss from subtraction than weighting for the
+  selected comparisons. Do not deploy noise-only weights.
+- Next D-360 checks which omitted pixels contain contrast. No ongoing
+  numerical job or holdout access. No candidate promoted.
+
+### Prior checkpoint
 - D-358 complete. [Separation](generated/P6_arc_separation.md) shows
   the full simulated crop can have much more halo contrast than the
   projected score. Nearby positions remain difficult to distinguish.
@@ -340,9 +347,9 @@ Updated: 2026-12-20 21:34 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-359 proposed. Compare the best linear contrast after projection
-  with the fixed filter and raw support. Check both the source-only
-  and joint operators on the same D-358 rival indices.
+- D-360 proposed. Partition squared crop separation among target,
+  exterior, opposite, side sectors and the optical guards on the
+  same physical differences. Keep guards out of the fits.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -407,6 +414,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_bank_error.md docs/audits/P6_arc_bank_error_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_projection_gap_report.py
 .venv/bin/python scripts/s3_arc_separation_report.py
 .venv/bin/python scripts/s3_arc_oracle_grid_report.py
 .venv/bin/python scripts/s3_arc_margin.py
