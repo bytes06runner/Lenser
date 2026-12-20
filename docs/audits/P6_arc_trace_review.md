@@ -54,3 +54,16 @@ changes on controls are relative to their centers, not thresholded
 alarms. Selection uses the same exposures in reverse, so transfer
 directions cannot be treated as independent trials. These checks
 verify archived calculations only. No new galaxy or sealed test was used.
+
+## D-342
+
+A separate reviewer reconstructed every high-overlap row of the
+[term table](../generated/P6_arc_repeat_terms.md) directly from the
+archived fine maps. Scores, site medians, opposite-exposure gains,
+injection-selected control offsets and removal counts agreed at printed
+precision. Unit tests check sign, unequal amplitudes, zero energy,
+center subtraction and swapped streams. For the high-overlap near
+sample, deleting the injection contribution alone preserved the
+directions with positive gain. A highly repeatable injection component
+therefore need not determine the selected peak. Fixed-proposal evidence
+cannot predict a new detector's ranking after a refit.

@@ -185,7 +185,7 @@ def comparison(repo: Path) -> list[str]:
         f"near injections. Removing direct noise alone erased {lost('Direct noise')}. |", "",
         "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "
         "Next we will test whether "
-        "other visible arcs can predict them while preserving an injected halo. "
+        "other visible arcs can predict reconstruction errors while preserving an injected halo. "
         "See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).", "",
     ]
 
