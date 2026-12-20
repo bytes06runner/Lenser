@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT))
 from scripts import s3_arc_sector_rays as R
 
 D,S = R.D,R.S
-PATH = ROOT/'results/p6/s3_arc_trace_v1.json'
+PATH = ROOT/'results/p6/s3_arc_sector_trace_v1.json'
 KEYS = ('reverse','same','any_parity')
 
 
