@@ -4381,3 +4381,13 @@ ignored overlaps as geometric checks. Preserve zero-overlap cases.
 Use the existing strict screen and paired projection. This evaluates
 this particular scalar gate, not the full information in repeated
 images. No validation pixels in feature construction.
+
+The [D-334 replay](generated/P6_arc_sector_rays.md) fails transfer.
+Opposite windows share little reversed-parity source coverage on the
+fitted grid. Overlap alone does not explain the D-333 ordering. Even
+the galaxy with no reversed overlap benefited from the angular rule.
+Global reconstruction effects may transfer without shared source
+coordinates. Preserve the original detector. Next establish whether
+independent windows elsewhere see the same part of the source before
+trying to borrow their residuals. Compare orientation and coverage
+against controls with similar brightness and radius. Keep v3 sealed.

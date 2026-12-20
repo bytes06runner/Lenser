@@ -99,3 +99,46 @@ With zero power the endpoints coincide and no strict improvement is
 possible. The intersection is empty. Allowing each hidden window and
 metric to choose its own clipped b/c gives an optimistic lower bound
 on loss. It cannot demonstrate that another region predicts that choice.
+
+## D-333 and D-334
+
+[Assignment check](../generated/P6_arc_sector_guidance.md) · [Ray overlap](../generated/P6_arc_sector_rays.md) · [Audit](../audits/P6_arc_sector_release_review.md)
+
+For a uniformly reassigned weight on the same group's control windows,
+the expected quadratic loss is mean(a) − 2 mean(w) mean(b) +
+mean(w²) mean(c). This identity needs no randomized approximation.
+The alternate continuous rule fits the opposite region by minimizing
+the same quadratic there, using the constrained optimum. The same
+galaxy loses to reassignment in both streams under both rules.
+
+An angularly opposite region is only a candidate for a second view.
+Reconstruct the D-328 exterior and require its original fit digest.
+For each region, sum the rows of the blurred source operator separately
+for the two signs of the fitted mapping's Jacobian. Normalize by the
+number of pixels times the peak scale, preserving loss of grid support.
+Reverse the parity channels of one distribution and sum the smaller
+mass in each corresponding bin. Multiply the D-331 weight by this
+overlap independently for each image. The overlap measures common
+ray coverage on the fitted grid. It is not a flux fraction, and a
+same-parity pair can also contain shared information.
+
+## Reproduction
+
+From the repository root with the recorded environment and local
+parent assets, regenerate the reports from the committed archives.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for report in split release_report mix limit guidance rays_report; do
+  .venv/bin/python "scripts/s3_arc_sector_${report}.py" || exit 1
+done
+```
+
+The only new numerical replays were
+`caffeinate -i .venv/bin/python scripts/s3_arc_sector_release.py`
+at `7ce66ed` and
+`caffeinate -i .venv/bin/python scripts/s3_arc_sector_rays.py`
+at `86c90a3`. Use separate clean checkouts with absent output paths
+for replication. Do not rerun in the archive checkout. The matched
+release replay ran slightly over the local time estimate. Split any
+larger future diagnostic or use a private remote worker.

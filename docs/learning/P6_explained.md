@@ -666,3 +666,19 @@ usually helped it fill in missing pieces. But in one example the
 correction also left almost no change along the pattern we expected
 from a small halo after fitting again. We need to find out which part
 of the fit caused that before using this correction to search the sky.
+
+### Why looking straight across the ring can mislead us
+
+Imagine a picture reflected in a curved mirror. Two patches on
+opposite sides may show different parts of the picture. We
+[traced the light back](../generated/P6_arc_sector_rays.md) and found
+very little shared coverage in the reflected orientation. Sometimes
+the other side still predicted an error, perhaps because both sides
+share a mistake in the overall lens fit. That leaves a specific test.
+Can we find a better second view by following the light instead of
+choosing a direction on the sky?
+
+[Limiting the correction](../generated/P6_arc_sector_mix.md) brought
+one weak simulated response close to the reference but increased the
+drawing error there compared with the previous learner. The test
+did not measure whether the detector could find the halo on its own.
