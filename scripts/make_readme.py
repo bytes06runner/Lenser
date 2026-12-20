@@ -188,6 +188,10 @@ def comparison(repo: Path) -> list[str]:
     wide_control, wide_closer, wide_fixed, wide_paired = counts("eligible", "original | ", before="Method | Median")
     wide_nearest, wide_inside = counts("eligible", "wide_cubic | ")
 
+    projected_control, projected_closer, projected_fixed, projected_pair = counts(
+        "common_mode", "wide_cubic | ", before="Method | Median")
+    projected_nearest, projected_inside = counts("common_mode", "profile | ")
+
     def lost(term):
         _, positive, removed = counts("repeat_terms", f"high | Near injections | {term} |")
         if removed.split("/")[1] != positive.split("/")[0]:
@@ -250,9 +254,14 @@ def comparison(repo: Path) -> list[str]:
         f"| [Use every eligible pixel](docs/generated/P6_arc_eligible.md) | Compared with original target-only "
         f"scores, control peaks stayed flat or fell in {wide_control}. The new peak was closer in {wide_closer} "
         f"and nearest in {wide_nearest}. Signed response was preserved in {wide_fixed} at fixed fit and "
-        f"{wide_paired} after refitting. |", "",
-        "See the [ranking limits](docs/generated/P6_arc_margin.md), [pixel audit](docs/generated/P6_arc_footprint.md) "
-        "and [independent review](docs/audits/P6_arc_response_review.md). "
+        f"{wide_paired} after refitting. |",
+        f"| [Remove the shared pattern for location](docs/generated/P6_arc_common_mode.md) | Compared with wide "
+        f"cubic, ranking peaks stayed flat or fell in {projected_control} controls. Peaks moved closer in "
+        f"{projected_closer}, were nearest in {projected_nearest} and inside tolerance in {projected_inside}. "
+        f"Signed response was preserved in {projected_fixed} at fixed fit and {projected_pair} after "
+        "refitting. Presence scores were unchanged. |", "",
+        "See the [ranking limits](docs/generated/P6_arc_margin.md), [pixel audit](docs/generated/P6_arc_footprint.md), "
+        "[added pixel comparison](docs/generated/P6_arc_increment.md) and [independent review](docs/audits/P6_arc_response_review.md). "
         "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "
         "A [fixed pool of pixels](docs/generated/P6_arc_bank_split.md) also failed. "
         f"In the [follow-up](docs/generated/P6_arc_gain_inputs.md), changes in the protected patterns "
