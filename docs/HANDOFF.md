@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-19 23:33 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 09:24 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-307 through D-309 found better predictions with matched
+  opposite-orientation pixels, yet all annular searches missed.
+  Wider masks revealed possible partners at a previously missed site.
+- D-310 showed a positive paired score response at fixed small templates.
+  D-311 reduced exact site repeats but missed every location. Keep the
+  original reference and thresholds. Independent recounts agreed.
+- D-312 implements a common half-ring exclusion for the same patches.
+  Inputs verified and synthetic tests passed. Development replay pending
+  external power. No active jobs, new galaxies, publication or seal access.
+  See docs/research/P6_arc_partner.md and docs/audits/P6_arc_partner_review.md.
+
 - D-301 and D-302 traced the strongest shared negative calibration
   peaks to the difference between inferred and projected mappings.
   Grid extent had little effect. Brightness loss ranks were post hoc.
@@ -202,11 +213,11 @@ Updated: 2026-12-19 23:33 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Compare the D-306 persistent control sites and noise-sensitive
-  competitors with D-277 through D-287. Test a candidate-masked
-  lens fit using the other distorted views to predict a withheld arc.
-  Use matched pixel removal and both old noise streams at fixed
-  sites. Keep any truth-based contrast diagnostic. No cutoff changes.
+- On AC power with single-thread math libraries, run D-312 using
+  caffeinate -i .venv/bin/python scripts/s3_arc_partner_wide.py
+  then run with --report and independently recount the fixed patches.
+  Separate common-budget comparisons from newly available partners.
+  Check exterior losses and parameter bounds before a wider search.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.

@@ -470,3 +470,16 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Keep the original reference and cutoffs. No independent validation.
   See docs/research/P6_arc_tail.md and docs/audits/P6_arc_tail_review.md.
   Local only. No pending jobs, new galaxies or sealed access.
+
+## 2026-12-20 09:24 IST | Account new session | Phase P6 | 33ecb97
+
+- D-307 through D-309 found better predictions with matched
+  opposite-orientation pixels, yet all annular searches missed.
+  Wider masks revealed possible partners at a previously missed site.
+- D-310 showed a positive paired score response at fixed small templates.
+  D-311 reduced exact site repeats but missed every location. Keep the
+  original reference and thresholds. Independent recounts agreed.
+- D-312 implements a common half-ring exclusion for the same patches.
+  Inputs verified and synthetic tests passed. Development replay pending
+  external power. No active jobs, new galaxies, publication or seal access.
+  See docs/research/P6_arc_partner.md and docs/audits/P6_arc_partner_review.md.
