@@ -31,3 +31,12 @@ revised | 2 | identity | 95.63% | 0.11877 | 0.01308 | 97.90% | 92.30% | 96.70% |
 revised | 2 | all | 96.53% | 0.09577 | 0.00905 | 98.70% | 93.20% | 97.70% | 47 | 20
 revised | ensemble | identity | 96.53% | 0.10361 | 0.00861 | 99.40% | 92.50% | 97.70% | — | —
 revised | ensemble | all | 96.70% | 0.09661 | 0.01297 | 99.50% | 92.80% | 97.80% | 21 | 16
+
+## Paired accuracy check on the same validation examples
+
+Exploratory exact two-sided McNemar comparison of identity versus all views. Holm adjusts across the recipes only. This does not account for checkpoint selection, earlier exploration or possible dependence between images. No external model is tested.
+
+Recipe | Corrected | Spoiled | Raw p | Holm p
+---|---:|---:|---:|---:
+original | 123 | 74 | 0.00059109 | 0.00118218
+revised | 21 | 16 | 0.511376 | 0.511376

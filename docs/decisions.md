@@ -4628,3 +4628,17 @@ archived fit change at every offset. No candidate selection from this
 table. Separately report descriptive paired discordance for each
 D-344 ensemble with the existing exact McNemar implementation, Holm
 over the two recipes. Reused validation disallows confirmatory claims.
+
+D-346. The donor gain was usually the largest fit contribution.
+Separate covariance changes from changes in the protected directions
+before proposing another filter. The revised ResNet ensemble showed
+little evidence of an accuracy gain from orientation averaging on
+reused validation data. Keep the identity reference.
+
+### D-347 | Restore automated test collection with scientific dependencies
+
+The previous GitHub run failed during collection. Newer analysis tests
+import scientific and model code at module scope. Install those extras
+in the existing matrix and use CPU wheels for model checks. Keep the
+full test command, repository checks and paper checks. Only the physics
+job needs the extra halo packages.
