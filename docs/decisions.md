@@ -4236,3 +4236,38 @@ exterior regions. Include D-281 and no adjustment as comparators.
 No candidate advances to a new search, calibration or fresh sample.
 See the [research note](research/P6_arc_overlap.md) and
 [independent checks](audits/P6_arc_overlap_review.md).
+
+### D-327 | Learn reconstruction bias across separated exterior views
+
+Use all D-307 development exposures and disks, without reading the
+sealed holdout. Reserve the entire disk and opposite donor region
+and their optical guards. In the remaining annulus take four diagonal
+windows relative to the disk direction, centred between the cardinal
+directions. Each has the D-307 sector half-width divided by two.
+Use the central half of the annular radial range to limit removal
+of lens constraints. Exclude all four and their pre-blur footprints
+from one common fit, normalization, variance and feature calculation.
+Require pairwise disjoint optical footprints. Rotate each window as
+validation with the other three as training, within one image only.
+
+Compare no correction and the D-281 self-prediction principle on
+this common context, without a donor update. Decompose the fitted
+source into a Gaussian-smoothed field at one source-grid spacing
+and its remaining detail. Propagate each through the fitted lens,
+blur and exterior transfer. Learn the amplitudes predicting signed
+residuals by generalized least squares on training windows with
+joint predictive covariance and independent unit-variance penalties
+centred on the self-prediction amplitudes of one. Hold each operator
+fixed within a fit. No measured validation residual or simulated
+component may set a coefficient. Keep unsupported records.
+
+Primary check is common-whitened squared prediction error on unseen
+control pixels, averaged equally over windows then sites within each
+galaxy and noise stream. Require strict improvement over both references
+in every galaxy and stream for both observed error and the simulated
+conditional mean error (smooth target minus prediction from noisy
+exterior). Report pure smooth mismatch separately. Check signed
+transfer, fit bounds and coverage. On injections propagate the same
+linear update through the injected change and report directional
+retention and the response after separate fits. Never equate these
+with detection. No detector score change before transfer passes.
