@@ -4952,3 +4952,19 @@ D-362 [increment audit](generated/P6_arc_increment.md) complete.
 The extra pixels carried position information, but the full increment
 favored the selected rival. Subtracting a constant cannot correct
 that ordering. Keep the detector unchanged.
+
+### D-363 | Ignore the common extra-pixel pattern for location only
+
+Keep the D-361 wide cubic score intact for presence. Reconstruct the
+same masks, templates and exposures. For location only, whiten the
+target first, then the additional pixels conditional on it. Profile
+out one free amplitude along the uniform mean conditional template
+in the added pixels. Leave target contributions intact. Use no labels,
+noise draw, simulation component or true location to form a score.
+Verify replay of the unprojected cubic score and signed components.
+Compare the new location map to wide cubic, target cubic and target
+original with D-361's paired screen. Require no higher map peak in
+every control, strictly closer peaks and no loss of either transfer
+in every nearby view against every reference. Show nearest wins and
+distances. These control peaks concern the location statistic only.
+No loss-dependent choices, calibration, new galaxies or holdout access.

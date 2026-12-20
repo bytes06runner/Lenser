@@ -282,3 +282,23 @@ signal favored the nearest trial over the observed winner in these
 views. Smooth mismatch and noise can reverse that preference. The
 rival was selected on the enlarged image, which biases this contrast.
 These are repeated development inspections without a blind search.
+
+## D-363 — is a shared pattern misleading the location estimate?
+
+[Erler et al.](https://arxiv.org/abs/1809.06446) constrain spatial
+filters to reject known contaminating patterns in cluster imaging.
+Here the pattern is estimated from the image and may contain actual
+halo information. This test asks how much we lose by excluding it.
+It makes no assumption that the mean is a measured reconstruction error.
+
+Order the residual and every template with the target pixels first
+and whiten with the lower Cholesky factor of the permuted covariance.
+The second block then describes the added pixels conditional on the
+target. In that block let u be the normalized average trial template.
+Minimizing squared error over an unrestricted amplitude along u under
+both hypotheses gives the projector P = I − uuᵀ. For residual r and
+trial t the added log score is (Pr)ᵀ(Pt) − ‖Pt‖²/2. The target block
+is unaltered. The profile can remove real contrast if nearby trials
+differ in amplitude along u. Preserve the original wide map separately
+for presence. This is a development ranking check with a fixed exterior
+fit, no blind decision threshold and no new performance estimate.
