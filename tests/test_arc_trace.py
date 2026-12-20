@@ -56,3 +56,24 @@ def test_no_or_single_informative_donor():
         g = H.gain(w,a,b,np.ones(len(a)))
         np.testing.assert_allclose(g,0.)
         np.testing.assert_allclose(H.propagate(w,a,b,g),w[np.ix_(a,a)])
+
+
+def test_joint_is_target_plus_conditional_donor_even_with_correlations():
+    from scripts.s3_arc_joint_pixels import joint
+    rng = np.random.default_rng(337)
+    r = rng.normal(size=10)
+    t = rng.normal(size=(10,2))
+    x = rng.normal(size=(10,6))
+    v = x@x.T+np.eye(10)
+    a = np.arange(10)%3==1
+    b = np.arange(10)%3==0
+    z,_ = joint(v,r,t,a,b)
+    g = v[np.ix_(b,a)]@np.linalg.inv(v[np.ix_(a,a)])
+    w = v[np.ix_(b,b)]-g@v[np.ix_(a,b)]
+    d = t[b]-g@t[a]
+    y = r[b]-g@r[a]
+    np.testing.assert_allclose(z['increment'],((y[:,None]-.5*d)*np.linalg.solve(w,d)).sum(0))
+    base,_ = joint(v,r,t,a,np.zeros_like(a))
+    np.testing.assert_allclose(z['scores'],np.add(z['increment'],base['scores']))
+    with pytest.raises(ValueError):
+        joint(v,r,t,a,a)

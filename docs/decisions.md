@@ -4432,3 +4432,24 @@ tolerance. Report frozen simulated response and refitted paired
 projection separately. No complete search, deployment, recalibration
 or independent-galaxy interpretation. The existing location-selected
 patches are diagnostics only.
+
+D-336 failed its fixed aperture checks. Preserving the trial template
+algebraically did not give reliable control or injection performance.
+
+### D-337 | Let donor pixels supply halo evidence
+
+Use the same D-335 masks and D-336 fixed apertures. Evaluate the joint
+Gaussian likelihood ratio over target and matched donors. The increment
+to the no-update score is the conditional donor score given the target.
+Verify direct and factored evaluation agree. Include matched low and
+opposite as alternatives. Hold support and covariance fixed across
+mass and null hypotheses in each comparison. Only the high pool is
+the candidate. No comparing raw likelihoods between different pixel
+sets. Require both an increased small score and increased paired change
+on every near exposure against context and matched low, without a
+higher control peak than context at any sampled disk. Retain earlier
+prediction and safety requirements before any blind extension.
+For diagnosis separately project the actual simulated change, smooth
+mismatch and noise through the same linear map and compare template
+alignment to that at the supplied true position with trial profile.
+No label, simulated component or true position may enter scoring.
