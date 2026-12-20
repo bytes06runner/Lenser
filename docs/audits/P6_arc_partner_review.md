@@ -67,3 +67,45 @@ selection and refuses any invented scores for that case. Synthetic
 tests cover rebuilding the guard, using a common fit, matching budgets,
 mapping the selected pixels into the held covariance and rejecting
 malformed empty records. No development outcome is assumed.
+
+## Half-ring replay and numerical repair
+
+The [original attempt and retry](../generated/P6_arc_partner_wide_check.md)
+are retained. The failed run stopped the comparison on a covariance
+symmetry error. The new source projection and augmented QR were
+reviewed against the joint linear Gaussian equations. Dense fixture
+tests use the pseudoinverse of a stacked design, including severe
+column rescaling. Duplicate lens columns are rejected. No precision
+floor or relaxation of the symmetry check was used.
+
+An independent read of the raw archives confirmed the fit and mask
+replay, matching budgets, losses and boundary flags. All completed
+original patches retained their exact fit records and selections.
+The [binding-coordinate replay](../generated/P6_arc_partner_bound.md)
+reproduced the unrestricted predictions. Fixing active lens terms
+never brought loss below the earlier D-307 comparison in these
+patches. The gradients and bounds rule out treating this numerical
+repair as evidence for a well constrained physical fit. Near-singular
+systems can be unreliable even if the factorization succeeds.
+
+## Separate windows and fixed-site responses
+
+A separate calculation from the archive reproduced the D-313 losses,
+D-314 fitted bounds, partner counts, whole-patch mixture losses,
+candidate scores and mixture weights. The [recurring control](../generated/P6_arc_partner_side_scores.md)
+increased in each noise stream and at both tested masses. The
+advance criterion failed. Neither D-315 nor D-316 changes this decision.
+
+The [score breakdown](../generated/P6_arc_partner_split.md) was
+checked by an independent calculation using the stored centre and
+mixture values, deriving the update difference as total minus
+exterior. The printed loss and score changes agree. The fixed-site
+diagnostics use prior selections. Exposure pairs and noise streams
+must never be counted as independent galaxies.
+
+The D-315 review verified exact coverage and common target pixels.
+The reviewer also examined a different pooling of the edges and
+centre. That pooling is excluded here. The protocol uses only the
+edge fits in each edge mixture. A separate direct calculation with
+shifted exponentials reproduced the reported edge-only losses,
+peak scores and matched changes in both masses.

@@ -597,3 +597,25 @@ The program changed some guesses and still missed. We also learned
 that the matching detail can lie outside the slice we picked. Next
 we need to cover a wider area *before* learning the shape of the
 mirror, so the program cannot peek at the answer.
+
+## How much of the picture should we cover?
+
+Hiding a whole half-ring found a matching detail that the narrow
+window had missed. It also hid too much information for the program
+to work out the shape of the lens. Every fit ran into at least one
+of the limits we set for that shape. A new way of solving the same
+equations made the calculations stable. The predictions stayed poor.
+
+We then covered small pieces in turn, keeping the target hidden
+each time. Combining those guesses improved the average prediction
+on each galaxy. But the same wrong spot looked even more convincing
+on the pictures without an added halo. We checked the uncovered
+edges too. There we found matching pixels, and they still failed
+to suppress the wrong spot.
+
+The [breakdown](../generated/P6_arc_partner_split.md) explains why
+we are keeping the old detector. The program got better at drawing
+the hidden picture by changing which parts it learned from. It still
+needs to tell a real gravitational disturbance from a small error in
+the shape it inferred. The next check gives it the correct lens shape
+only in a diagnostic so we can see how much of that error disappears.

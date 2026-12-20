@@ -181,7 +181,7 @@ Reproduce the follow-ups from the same committed archive with
 .venv/bin/python scripts/s3_arc_partner_contrast.py
 ```
 
-## Prepared extension to the half-ring
+## Extension to the half-ring
 
 D-312 masks the entire opposite half of the annulus and rebuilds
 the optical guard before any fitting. The narrow and wide selections
@@ -191,15 +191,145 @@ the matching. Log the context change from D-307 separately.
 When only the wider region can supply a partner, its comparison
 with context is informative but it cannot enter the paired comparison.
 
-The implementation and synthetic checks are complete. The numerical
-development replay is pending. With external power and the usual
-single-threaded math settings, use the following commands in order.
+## What did the wider window cost?
+
+The [wide replay](../generated/P6_arc_partner_wide.md) found partners
+for the previously unmatched site. Those pixels helped relative to
+the wide fit's own context. But reserving the opposite half-ring
+hurt the [exterior prediction and overall prediction](../generated/P6_arc_partner_wide_check.md)
+across the development galaxies. The wide and narrow match counts
+were equal within comparable wide-fit patches. The end-to-end
+comparison with the old fit also changes the budget and the fitted
+lens. No lens fit in the wide experiment avoided parameter limits.
+
+### Numerical checks
+
+The first attempt failed the covariance symmetry check. D-312
+retains this failed record. The retry uses block elimination to
+factor the same local Gaussian system. Let E and J be the exterior
+source and lens designs, P and H the corresponding held designs,
+W the exterior inverse noise variance matrix, and D the scaled
+source difference operator. With K = EᵀWE + DᵀD, form
+
+    Z = K⁻¹ Eᵀ W J
+    R = J − E Z
+    T = H − P Z
+    S = Rᵀ W R + (DZ)ᵀ DZ.
+
+A QR factorization of the stacked, column-scaled W½R and DZ gives
+a triangular factor for the residual lens precision. The mean
+transfer gains T S⁻¹ Rᵀ W and the covariance gains T S⁻¹ Tᵀ over
+the source-only terms. This avoids the subtraction of large, nearly
+equal contributions to the precision. No physical constraint or
+regularization strength changed. The [replay comparison](../generated/P6_arc_partner_wide_check.md)
+checks every completed original patch.
+
+### Sensitivity to binding lens coordinates
+
+[D-313](../generated/P6_arc_partner_bound.md) fixes the active
+coordinates during the local covariance and response calculation.
+The nonlinear reconstruction, blur, selection and other fitted
+quantities stay unchanged. The labels m3 and m4 indicate angular
+patterns in the deflection model, with a and b for the alternate
+phases. Most binding terms were angular. Holding them fixed changed
+loss in both directions. The wide fits still predicted worse than
+the old patch approach. Neither unrestricted nor fixed coordinates
+implement a one-sided posterior at a physical limit. The reported
+projected gradients caution against interpreting optimizer termination
+as evidence of a stationary fit.
+
+## Separate narrow windows
+
+D-314 keeps the same target disk while moving the opposing window
+one sector clockwise or counterclockwise. Rebuild the guard and fit
+independently in each configuration. The centre uses the original
+D-307 archive. A pixel may inform the exterior in one configuration
+and serve as a donor in another. The target never enters the fit.
+Unavailable matches retain their own exterior prediction.
+
+Each configuration gives a predictive loss L per target pixel and
+a log score s for a candidate. For a patch of n pixels, the equal
+mixture score is
+
+    logsumexp(−n L + s) − logsumexp(−n L).
+
+The normalizing constant cancels because every term predicts the
+same patch. This combines densities over the whole patch and allows
+a poor prediction to have little influence. These overlapping fits
+are dependent. The resulting score cannot be used as independent
+evidence across windows or compared across different target disks.
+
+The [separate-window mixture](../generated/P6_arc_partner_side.md)
+improved mean control and injected loss on every design galaxy.
+No new fit reached a lens limit. But at the [recurring control site](../generated/P6_arc_partner_side_scores.md)
+the maximum over mass grew in each noise stream. None of these
+windows found a qualifying partner there. All used their own exterior
+fallback. The gain in prediction elsewhere does not meet the rule
+for extending this method to a location search.
+
+### Remaining coverage
+
+D-315 tests only the disks without any match across the centre and
+adjacent windows. Split the remaining opposite half of the annulus
+into its angular edges. Each prediction gets its own exterior fit,
+guard and donor selection. Combine the edge densities with equal
+weights. The wide archive is used only to check coverage. Pixels
+are never imported from the wide selection. The edge comparison
+was designed after seeing these results. Even a lower score at
+this known false peak would need a separate test of response near
+real injections.
+
+The [edge replay](../generated/P6_arc_partner_edge.md) found partners
+on both sides without hitting a lens bound. The recurring control
+score changed in opposite directions across noise streams relative
+to the original centre prediction. Relative to the same edge fits
+without the partner update, both control peaks rose slightly and
+prediction loss increased. This test addresses a missing piece of
+geometric coverage. It does not justify using the edge rule as a veto.
+
+### Which part helped?
+
+The [component check](../generated/P6_arc_partner_split.md) starts
+with the change from the centre prediction to the mixture when
+neither receives a partner update. The remaining term is how much
+the update changes the mixture relative to how much it changes the
+centre. Together they account for the full difference.
+
+On each galaxy and stream the alternative exterior fits lowered
+average control loss before partner updates. The difference between
+the updates usually offset some of that gain. At the recurring site
+the increased control score came entirely from the exterior fits.
+The matched views were unavailable there. At previously selected
+sites near an injection, the change in response to adding the halo
+varied by galaxy, site and noise. This decomposition cannot establish
+whether one view is intrinsically more informative than another.
+
+Keep the original reference. The next development question is whether
+the large score without a halo follows the fitted smooth mapping or
+the fitted source light. At identical target disks and exterior masks,
+compare inferred and supplied smooth rays with the same light prior.
+Recompute the light at each mapping and isolate direct noise, smooth
+prediction error and the injected contribution at fixed masses. Verify
+the sum before interpretation. Use the supplied lens for diagnosis only.
+Examine the recurring control and the previously selected nearby disks.
+A reduction that also erases the injection response would be insufficient.
+
+### Reproduction
+
+Run these reports from a checkout with the recorded Git history.
+They read committed records. The first, third, fourth and sixth
+commands also have numerical producers invoked by omitting
+`--report`. Use empty destinations, the recorded producing commit
+and local COSMOS data for numerical reproduction. The original
+incomplete D-312 archive predates the block solver. Keep it for
+the comparison.
 
 ```sh
-caffeinate -i .venv/bin/python scripts/s3_arc_partner_wide.py
 .venv/bin/python scripts/s3_arc_partner_wide.py --report
+.venv/bin/python scripts/s3_arc_partner_wide_check.py
+.venv/bin/python scripts/s3_arc_partner_bound.py --report
+.venv/bin/python scripts/s3_arc_partner_side.py --report
+.venv/bin/python scripts/s3_arc_partner_side_scores.py
+.venv/bin/python scripts/s3_arc_partner_edge.py --report
+.venv/bin/python scripts/s3_arc_partner_split.py
 ```
-
-Check each matched control loss change and each fallback. Inspect
-fits at parameter limits before interpreting any apparent gain.
-These locations were selected on the images and remain diagnostic.
