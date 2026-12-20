@@ -31,7 +31,7 @@ def eligible(blur,keep):
     return held
 
 
-def components(image,site,records):
+def exterior(image,site,records):
     ref,old,trace,fine = records
     state,keep,_,(target,_),x,jac = R.T.reconstruct(image,site,ref,old)
     if state[0]['fit']['final']['vector_sha256']!=trace['digest']:
@@ -52,6 +52,11 @@ def components(image,site,records):
     _,sub,base,_ = arc_block.predict(*args,target,*rest)
     np.testing.assert_allclose(sub,cov[np.ix_(small,small)],atol=1e-6,rtol=1e-7)
     np.testing.assert_allclose(base,op[small],atol=1e-7,rtol=1e-7)
+    return x,peak,keep,held,var,prior,args[0],op,cov,sub,small
+
+
+def templates(x,peak,keep,var,y,site,fine):
+    m = D.B.S.model
     meta = D.B.settings['meta']['base']
     scan = meta['config']['scan']
     grid = np.array(fine['grid'])
@@ -62,9 +67,15 @@ def components(image,site,records):
     original = D.P.C.templates(m,x,peak,fields)
     grad = R.L.gradient(m.n,m.cfg['smooth_width'])
     cubic,fit = S.arc_spline.templates(m,x,peak,keep,y,var,fields,grad,3)
+    return original,cubic,fit
+
+
+def components(image,site,records):
+    x,peak,keep,held,var,_,_,op,cov,sub,small = exterior(image,site,records)
+    original,cubic,fit = templates(x,peak,keep,var,image.ravel(),site,records[-1])
     def residual(v):
         return v[held]-op@v[keep]
-    return cov,sub,small,residual,original,cubic,fit,int(target.sum()),int(held.sum())
+    return cov,sub,small,residual,original,cubic,fit,int(small.sum()),int(held.sum())
 
 
 def compare(image,site,records):
