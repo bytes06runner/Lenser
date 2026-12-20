@@ -174,7 +174,9 @@ def comparison(repo: Path) -> list[str]:
     target = report("response").split("## Target with")[0]
     light_row, = (s for s in target.splitlines() if s.startswith("fit_grid → fit_true |"))
     light = light_row.split("|")[2].strip()
-    cubic_peak, cubic_error, cubic_closer, _, _ = counts("spline", "original | ")
+    cubic_row, = (line for line in report("spline").split("Method | Median")[0].splitlines()
+                  if line.startswith("original | "))
+    cubic_peak, cubic_error, cubic_closer, _, _ = re.findall(r"\d+/\d+", cubic_row)
     cubic_nearest, = counts("spline", "cubic | ")
 
     def lost(term):
