@@ -4533,3 +4533,17 @@ Every arm failed the screen. In the high-overlap arm every transferred
 near proposal also improved on center on its paired control. Keep the
 existing detector and thresholds. Next separate coherent reconstruction
 error from noise across offsets before designing any correction.
+
+### D-342 | Which score contributions survive a change of noise?
+
+Development analysis of the archived D-338 fine maps after D-341.
+Compare each offset with its central score, using all noncentral
+trials before any peak selection. For each signed term report the
+median across sites of its root mean square over both streams and
+its normalized agreement across streams. Exclude zero-energy pairs
+from agreement only. Show control sites, controls at near sites and
+near injections separately. For each D-341 positive transfer, check
+whether the same offset would still beat center on the second stream
+without each contribution separately. Also check injection-selected
+offsets on their paired controls. Keep fits and choices fixed. No
+retuning, independence claim or candidate promotion.
