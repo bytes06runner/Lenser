@@ -4753,3 +4753,26 @@ than mean protection but did not increase the frequency of closer
 winners. No operational changes. The initial launch stopped at the
 dirty-tree guard before measurement. Replayed with the research note
 committed. Do not search more mixtures on the same galaxies.
+
+### D-354 | Where does the physical halo pattern disagree with the injection?
+
+After D-353, diagnose the forward model before changing any detector.
+Use every D-338 injected disk within the existing center tolerance
+in both streams. Keep the fitted exterior, target, high partner mask,
+and joint whitening fixed within each disk. Report target alone
+as a check. Replay nearest native template power and injection term.
+Move from nearest to supplied position, then supply the injected profile,
+then change only integration and padding. At the latter settings cross
+fitted and supplied deflections with frozen grid brightness, positive
+exterior-only brightness refit and continuous supplied light. Reproduce
+the simulated counts, including the sign of the perturbation.
+
+Compare detector pixels before subtraction, after a signed source-only
+exterior response, and after the joint lens and source response.
+Report squared template error relative to signal power, cosine, norm
+ratio and signal power relative to before. Check the cross term in the
+error budget. Primary is target only, matching D-353. For each paired
+change require a common direction in every row before describing it
+as consistent. Record exceptions. A decrease in power alone does not
+establish worse localization. This is a known-position diagnostic.
+No blind score change, new galaxy, holdout, thresholds or claim.
