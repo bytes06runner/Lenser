@@ -57,10 +57,12 @@ def mapping(image, site, ref, old, trace, fine):
     target = a[held]
     filters = np.linalg.solve(cov[np.ix_(target,target)],t[target])
 
-    def build(donor):
+    def build(donor, *, factors=False):
         if np.any(donor & target):
             raise ValueError("target reused")
         gain, rank = B.E.protected_gain(cov,target,donor,t)
+        if factors:
+            return filters.T, gain, op[donor]
         weights = filters.T @ gain
         def apply(values):
             return weights @ (values[held][donor]-op[donor]@values[keep])

@@ -47,3 +47,12 @@ def test_operator_mask_and_input_change_close_with_interactions():
     np.testing.assert_allclose(result["mask"], (coeff[:,1]-coeff[:,0]).mean(0)@mid)
     with pytest.raises(AssertionError):
         split(cross,avg@direct,np.zeros(len(avg)))
+
+
+def test_average_order_splits_fully_interacting_change():
+    from scripts.s3_arc_bank_factors import attribute
+    # Each switch is necessary. Each is last in the same number of orders.
+    zero = (np.zeros((1,1)),np.zeros((1,1)),np.zeros(1))
+    one = (np.ones((1,1)),np.ones((1,1)),np.ones(1))
+    np.testing.assert_allclose(attribute([zero,one]), np.full((3,1),1/3))
+    np.testing.assert_allclose(attribute([one,zero]), np.full((3,1),-1/3))

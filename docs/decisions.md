@@ -4613,3 +4613,18 @@ Also test an observable alternative that uses the whole disjoint pool
 without donor selection. Use the identical full-bank constraint and
 D-343 screen against all prior alternatives. Keep every site. Do not
 use the counterfactual control to form an operational prediction.
+
+D-345 failed too. The fitted operator was the largest absolute
+contribution to the change of the D-343 correction at every nearby
+trial examined. Holding the donor pool fixed did not solve this.
+
+### D-346 | Which part of the fitted correction changes most?
+
+Diagnostic only. Split the D-345 fit term at the mean paired image
+and each endpoint donor mask. Cross the target filters, constrained
+donor gain and the exterior prediction. Average marginal changes over
+all replacement orders, then over masks. Require closure against the
+archived fit change at every offset. No candidate selection from this
+table. Separately report descriptive paired discordance for each
+D-344 ensemble with the existing exact McNemar implementation, Holm
+over the two recipes. Reused validation disallows confirmatory claims.
