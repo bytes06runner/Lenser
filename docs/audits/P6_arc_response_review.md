@@ -72,3 +72,13 @@ Independent recomputation from the D-358 and D-360 files reproduced
 every reported share. The disjoint sums reconcile with the earlier
 contrasts. The review confirmed that the eligibility rule excludes
 overlap with the exterior under the numerical blur footprint.
+
+## D-361
+
+A separate reviewer matched every target to D-355, checked exposure
+identity, compared nearby distances to D-357 and reproduced the
+[paired checks](../generated/P6_arc_eligible.md). Eligibility uses
+only the blur geometry. Target and partner values do not enter the
+exterior fit. The covariance nesting check was inspected in code and
+was not independently rerun. Widening raised projected power while
+median distance worsened against the same cubic basis.

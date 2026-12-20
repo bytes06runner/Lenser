@@ -637,3 +637,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   found unused contrast at optically separated pixels. This does
   not show better detection. No active job or holdout access.
 - Next D-361 uses the geometry-only union on the original pairs.
+
+## 2026-12-20 22:07 IST | P6 Stage 3 | D-361 | be34e69
+
+- D-361 complete. The [wider score](generated/P6_arc_eligible.md)
+  preserved more signal but failed the controls and location screen.
+  Recovered clean archive at 2a8492f, no new producer run needed.
+- Next D-362 isolates the conditional score increment using the
+  saved maps. No active numerical job, no new data or holdout.

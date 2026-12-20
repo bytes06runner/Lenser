@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-20 21:39 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 22:07 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-361 complete. The [wider score](generated/P6_arc_eligible.md)
+  preserved more signal but failed the controls and location screen.
+  Recovered clean archive at 2a8492f, no new producer run needed.
+- Next D-362 isolates the conditional score increment using the
+  saved maps. No active numerical job, no new data or holdout.
+
+### Prior checkpoint
 - D-360 complete. The [coverage audit](generated/P6_arc_footprint.md)
   found unused contrast at optically separated pixels. This does
   not show better detection. No active job or holdout access.
@@ -353,9 +360,10 @@ Updated: 2026-12-20 21:39 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-361 proposed. Evaluate the entire optically separated region
-  in a single joint score with the D-355 cubic fit. Include both
-  original and matched negative images. No truth-based pixel choice.
+- D-362 proposed. On the same masks compare conditional added-pixel
+  contributions at the nearest trial, the displaced winning trial
+  and matched control peaks. Separate the shared shift from spatial
+  differences without using simulated truth for a detector.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -420,6 +428,7 @@ git log -6 --oneline
 # Read the current summary first. Commands after this are optional.
 cat docs/research/P6_arc_bank_error.md docs/audits/P6_arc_bank_error_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_eligible_report.py
 .venv/bin/python scripts/s3_arc_footprint_report.py
 .venv/bin/python scripts/s3_arc_projection_gap_report.py
 .venv/bin/python scripts/s3_arc_separation_report.py
