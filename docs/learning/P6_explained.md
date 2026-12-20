@@ -577,3 +577,23 @@ which galaxy gave a nearby guess. In one case the program chose the
 same spot even in the picture without the clump. The next check is
 to cover the suspicious patch, use the other distorted views of the
 same galaxy to predict it, then uncover it and compare.
+
+## Seeing a galaxy more than once
+
+Imagine a printed picture reflected in several curved mirrors.
+Cover a small patch in one reflection. Can you guess what belongs
+there by looking for the same detail in a different reflection?
+
+We [traced the light back](../research/P6_arc_partner.md) and used
+the other view to predict the hidden patch. This helped us draw
+the galaxy more accurately. But a small mistake in the shape of a
+reflection could still look like a bigger clue than the real clump.
+The program often picked the same spot even when we left the clump out.
+
+When we pointed to the known spot, the score there rose after we
+added the clump. Finding that spot without a hint is harder. We tried
+subtracting the score from less closely related parts of the picture.
+The program changed some guesses and still missed. We also learned
+that the matching detail can lie outside the slice we picked. Next
+we need to cover a wider area *before* learning the shape of the
+mirror, so the program cannot peek at the answer.
