@@ -3986,3 +3986,24 @@ partner availability, binding rates, previously recurrent control
 scores and paired injected changes. No ranking across target disks.
 Only consider a site-blind extension if all galaxies improve control
 loss without increasing the recurring control artifact. No tuning.
+
+### D-315 | Complete the missing angular coverage on unmatched patches
+
+The D-314 mixture improved control prediction by galaxy but failed
+the repeated-site criterion. No whole-ring extension. All D-312
+high-overlap partners at the missed location fell outside the
+centre and adjacent masks. In a post hoc diagnostic only, take
+every D-314 patch with no qualifying high partner in any view.
+Partition the remaining opposite half-ring by the sign of the
+cross product with the target direction. Refit each remaining
+edge separately with its own optical guard. Require exact coverage,
+no duplicate donors, and the original patch. Counts and eligibility
+come from the new exterior only. D-312 donor IDs are for audit only.
+
+Compare the equal mixture of the edge high predictions against the
+same edge fits without partners, and against D-307 and D-314.
+Keep the original fallback on either edge. Measure control peaks
+over both masses at this fixed site and the paired change for each
+mass. No injection coordinates or control subtraction in scoring.
+Preserve the D-314 failure. No ranking, tuning or advancement on
+this previously selected subset.

@@ -37,3 +37,20 @@ def test_side_guard_and_fixed_target_for_distinct_offsets():
         seen |= d
     with pytest.raises(ValueError):
         S.combine({},[])
+
+
+def test_edges_fill_remaining_opposite_half_and_hide_target():
+    from scripts import s3_arc_partner_edge as E
+    f = AngularFit(.05,.087,1.,32,3)
+    m = SimpleNamespace(f=f, blur=optics(f),cfg=dict(annulus_arcsec=[.65,1.55]))
+    for pos in [(.95,.25),(-.23,.8),(-.9,-.4)]:
+        _,a,b,w = S.W.layout(m,pos,2,4)
+        seen = b.copy()
+        for turn in (-1,1):
+            seen |= S.shifted(m,pos,2,4,turn)[2]
+        for e,t,d in E.masks(m,pos,2,4):
+            np.testing.assert_array_equal(t,a)
+            assert not (seen&d).any() and d.any()
+            assert set(m.blur[e].indices).isdisjoint(m.blur[t|d].indices)
+            seen |= d
+        np.testing.assert_array_equal(w,seen)
