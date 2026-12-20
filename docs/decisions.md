@@ -3963,3 +3963,26 @@ loss against both the unrestricted replay and D-307. This estimates
 sensitivity to fixing active parameters. The actual allowed changes
 are one-sided, and the calculation cannot establish convergence.
 No expansion to a whole-ring search on this geometry.
+
+### D-314 | Combine separately masked, displaced narrow views
+
+D-312 found the missing geometric match at a high cost to the exterior
+fit. D-313 exposed frequent binding angular terms and mixed changes
+from fixing their local increments. Retire the half-ring exclusion.
+At every D-307 disk, keep its existing narrow prediction and add
+the two immediately adjacent narrow sectors in separate fits. Each
+fit hides the target, its prospective partner and their optical guard
+before any estimation. Use D-312 elimination on the new fits.
+A sector may be exterior data in another fit. The target is hidden
+in all fits. Apply D-307 selection and fallback separately.
+
+Mix the normalized conditional densities of the entire patch with
+equal weights, under the null and each trial separately, then form
+the log ratio. All components use the identical target pixels and
+units. They are dependent predictions. This is a predictive mixture,
+not an independent evidence product. The primary comparison is mean
+high-overlap control loss change per galaxy versus D-307. Inspect
+partner availability, binding rates, previously recurrent control
+scores and paired injected changes. No ranking across target disks.
+Only consider a site-blind extension if all galaxies improve control
+loss without increasing the recurring control artifact. No tuning.
