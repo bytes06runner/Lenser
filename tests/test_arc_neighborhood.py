@@ -72,3 +72,15 @@ def test_no_gain_from_just_decreasing_the_control():
     assert not review(rows,'joint_base')[0]
     rows[-1] = row(1,1,1.)
     assert review(rows,'joint_base')[0]
+
+
+def test_nearest_position_and_paired_change_are_not_the_injection_ranking():
+    from scripts.s3_arc_proximity import summarize
+    grid = np.array([[0.,0.],[1.,0.],[2.,0.]])
+    c = np.array([3.,-1.])
+    i = np.array([3.1,1.])
+    z = summarize(grid,grid[1],[0,1],c,i)
+    assert z['rank']==2 and z['response_rank']==1 and z['winner']==z['control_winner']
+    assert z['included'] and z['closest']==1
+    assert z['mixed']==pytest.approx(np.log(np.exp(i).sum()/np.exp(c).sum()))
+    assert not summarize(grid,grid[2],[0,1],c,i)['included']

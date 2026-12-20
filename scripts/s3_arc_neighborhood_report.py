@@ -9,7 +9,7 @@ from scripts import s3_arc_neighborhood as M, s3_arc_evidence_report as S
 D = M.D
 
 
-def data():
+def checked_data():
     plan,jobs,seed,parent = M.inputs()
     doc = D.read_results(M.PATH)
     entries = R.records(plan,jobs,doc,M.__file__,seed)
@@ -34,9 +34,13 @@ def data():
             D.B.D.check(M.N.combine(terms),value)
             scores['avg_'+name] = value
         # Exactly the same null model, so use its archived loss after replay verification.
-        rows.append(dict(key=key,group=group,size=len(ids),
+        rows.append(dict(key=key,group=group,size=len(ids),locations=ids,terms=arm["per_center"],
                          arms=dict(base=dict(scores=scores,loss=baseline['loss']))))
-    return rows
+    return rows,jobs,plan
+
+
+def data():
+    return checked_data()[0]
 
 
 def review(rows,arm):

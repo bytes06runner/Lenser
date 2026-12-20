@@ -4171,3 +4171,18 @@ D-321 checks and require no lower small-mass score on injected nearby
 disks, since an increased paired response can come entirely from a
 decreased control. Check every sampled control. No release, new
 galaxies or threshold changes. This is an exploratory comparison.
+
+### D-323 | Locate the lost response in the archived position bank
+
+The [position mixture](generated/P6_arc_neighborhood.md) failed both
+nearby checks. Keep the reference. On the same nearby disks compare
+the centre, the nearest bank point to the injection and the best
+small-template score in the injected image under each archived rule.
+Identify whether the nearest full-grid point is included. Compare
+the injected-image winner with the matched control winner and rank
+the nearest position by paired change as a diagnostic. Decompose
+the mixed response using weights proportional to control likelihood
+ratios. Also show the unweighted mean paired change. A strong paired
+response and a high absolute score are different requirements.
+Use truth and matched controls only for interpretation. Do not
+promote a different rule or expand the development set.
