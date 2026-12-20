@@ -497,3 +497,16 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - Independent checks and reproduction in docs/research/P6_arc_partner.md
   and docs/audits/P6_arc_partner_review.md. No pending jobs, fresh
   galaxies, publication or sealed access. Local battery runs authorized.
+
+## 2026-12-20 10:28 IST | Account new session | Phase P6 | 2dc1988
+
+- D-317 replayed D-307 disks with inferred and supplied mappings.
+  Substantial false signal remains with correct geometry. Check
+  separate optical, source, noise and interaction effects.
+- D-318 reduced the recurring peak under both streams but failed
+  the paired-response and control loss checks. Keep the baseline.
+- D-319 independently reproduced the lens update. The signal term
+  reverses near an injection under both light priors and noise streams.
+  See docs/research/P6_arc_fixed.md and docs/audits/P6_arc_fixed_review.md.
+- Local only. No pending jobs, threshold changes, fresh galaxies or
+  holdout access. The core benchmark is audited, the extension exploratory.

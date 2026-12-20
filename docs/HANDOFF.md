@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-20 10:07 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-20 10:28 IST | Account: new session | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-317 replayed D-307 disks with inferred and supplied mappings.
+  Substantial false signal remains with correct geometry. Check
+  separate optical, source, noise and interaction effects.
+- D-318 reduced the recurring peak under both streams but failed
+  the paired-response and control loss checks. Keep the baseline.
+- D-319 independently reproduced the lens update. The signal term
+  reverses near an injection under both light priors and noise streams.
+  See docs/research/P6_arc_fixed.md and docs/audits/P6_arc_fixed_review.md.
+- Local only. No pending jobs, threshold changes, fresh galaxies or
+  holdout access. The core benchmark is audited, the extension exploratory.
+
 - D-312 replay complete on battery with sleep prevention. Preserved
   the failed first attempt. Source projection and QR restored stable
   calculations. The wider exclusion hurt every patch and every lens
@@ -224,12 +235,12 @@ Updated: 2026-12-20 10:07 IST | Account: new session | Phase: P6 Stage 3 develop
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Compare inferred and supplied smooth rays on identical D-307
-  disks at recurrent and nearby sites under both noise streams.
-  Keep the light prior and optical sampling fixed. Refit the light.
-  Separate smooth, injection and direct noise contributions and
-  verify their sum at fixed masses. Compare to D-284. Keep truth
-  strictly diagnostic. No whole-ring expansion from D-314.
+- At the same D-307 disks measure whitened overlap of the residual
+  lens column with the halo templates and simulated signal after
+  the exterior and partner updates. Separate norm and alignment.
+  Use original whitening and both priors. Check D-319 closure before
+  designing a constraint. Keep truth diagnostic and control alarms
+  visible. Do not advance the D-318 candidate.
 - Require a paired recovery improvement at controlled negative alarms
   before drawing new galaxies. Use the D-265 history including D-242,
   D-262 and smoke exclusions, then check content hashes.
