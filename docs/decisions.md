@@ -4059,3 +4059,24 @@ adjoint check instead of its covariance. Cases with partners failed.
 Preserve the incomplete record. Pass the same covariance to the direct
 and adjoint paths and exercise the production wrapper with a donor
 in the fixture. Repeat all inputs. No method or threshold changed.
+
+### D-318 | Test source curvature and a constrained lens residual together
+
+The recurring control in [D-317](generated/P6_arc_fixed.md) retains a
+large smooth component with supplied rays. Elsewhere the supplied mapping
+can change its sign. On the same disks cross the original source penalty
+with a trace-matched squared grid Laplacian, and the existing local
+lens basis with an additional correlated deflection pattern from the
+exterior quadrupole. Give its amplitude a standard normal prior. Freeze
+the nonlinear fit, target masks, optics, variance proxy, donor selection,
+template and noise streams. Recompute all predictive covariances and
+template transfers. No simulation truth in the estimator.
+
+The combined change is the candidate. Single changes are diagnostic.
+Require a strictly lower recurrent control maximum across masses in
+each stream, no decrease in any paired small-template response at the
+previous nearby sites, and no higher mean target predictive loss per
+galaxy on controls. Require complete replay with unchanged fit records.
+Report all control sites, bounds, small-template energy and residuals.
+No change of thresholds or new galaxies. Passage would warrant only a
+development search test, never a recovery claim.
