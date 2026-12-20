@@ -4555,3 +4555,27 @@ alone left those preferences positive. Other arms show weaker reliance
 on smooth mismatch. The injection contribution also repeats. Keep the
 detector unchanged and next test whether the smooth contribution can
 be predicted without looking at the candidate pixels or simulator truth.
+
+### D-343 | Predict signed errors without borrowing the trial halo
+
+Reuse only D-338 fixed development disks, masks and offsets. Freeze
+the D-338 target-only filters, costs and positions. Use the full
+lens-plus-source predictive covariance to regress target residuals on
+optically disjoint donors. Project every fitted small-template offset
+out of the whitened donor space before prediction. Unlike D-336, the
+constraint covers the entire fine bank. No simulation truth enters the
+predictor. Primary donors are the common remaining pool plus D-335
+high-overlap pixels. Compare with the same common pixels plus matched
+low, no correction and the exterior self prediction. Keep the common
+pool so the constraint does not consume the entire matched set.
+
+Measure prediction of smooth score differences relative to center,
+excluding the center from squared error. Require strictly smaller
+control error than all alternatives within each galaxy and noise
+stream, and no increase in any control peak versus unchanged. Require
+closer winning positions, no decrease in frozen signed halo response
+and no decrease in refitted injection-minus-control score at the
+nearest available trial in every near case. Compare positions with
+the unchanged winner. Report ties as unchanged. No blind ranking or
+new detector if any requirement fails. Frozen model-template invariance
+does not guarantee preservation for actual simulated perturbations.
