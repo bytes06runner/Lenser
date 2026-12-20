@@ -4910,3 +4910,18 @@ contrast roughly as large on average as the target for a no-halo
 rival, with much smaller gains for nearby shifts. Test a single
 geometry-only enlargement using the entire eligible set. These
 fractions are before prediction and cannot guarantee a gain.
+
+### D-361 | Use every eligible pixel in a joint local score
+
+On every D-355 pair use the complement of the exterior blur footprint
+for the scoring pixels. Do not move or refit the exterior. Include
+eligible guards jointly with all original regions, using the full
+joint covariance rather than treating regions as independent. Cross
+original and D-355 cubic patterns with target-only and eligible pixels.
+Reproduce target scores and covariance predictions. No pixels selected
+by observed amplitudes, cross-view outcome or simulated position.
+Treat the enlarged cubic arm as the candidate. Against each other arm
+require every control maximum no higher, every nearby winner closer,
+and preserved signed nearest fixed and paired responses. Show nearest
+wins and distances. Report increased projected signal power separately
+from rank changes. Do not rank across disks, promote or tune on failure.

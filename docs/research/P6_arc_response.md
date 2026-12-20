@@ -238,3 +238,17 @@ the union of side sectors. Optical contact is tested on the
 original truncated detector operator. A different PSF could change
 the partition. Extra contrast is much greater for testing presence
 than for discriminating neighboring positions on these views.
+
+## D-361 — enlarge the scoring area without changing the exterior
+
+D-338 chose a limited number of pixels by overlapping rays. D-360
+suggests including every pixel with disjoint optical support from
+the exterior. With the fit frozen, the target covariance must agree
+with the corresponding principal block of the larger covariance.
+Use the same finite change and subtract the predicted exterior
+contribution over the whole enlarged region. Compute the quadratic
+score once on the union. By the Schur complement, the whitened
+squared norm of a fixed physical change cannot decrease on adding
+pixels. A higher norm therefore supplies a consistency check only.
+The signed response, paired controls and winner locations decide
+whether this helps in practice.
