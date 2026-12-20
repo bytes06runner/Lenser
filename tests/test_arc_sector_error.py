@@ -48,3 +48,43 @@ def test_identical_features_revert_to_self_without_training_signal():
     h = np.ones((8,2))
     v = np.arange(8)<3
     np.testing.assert_allclose(S.learn(h,np.eye(8),h.sum(1),v)[0],2.)
+
+
+def test_strict_screen():
+    from scripts.s3_arc_sector_error_report import transfer
+    x = np.ones((6,3,3))
+    x[:,2,:2] -= .01
+    assert transfer(x).all()
+    x[0,2,1] = 1.
+    assert transfer(x).tolist() == [True,False]
+    x[2,2,0] = np.nan
+    with pytest.raises(ValueError):
+        transfer(x)
+
+
+def test_pipeline_does_not_read_target_before_prediction(monkeypatch):
+    from test_s3_positive import fixture
+    rng,model,x = fixture()
+    x[12] = 0.
+    ix = np.arange(model.f.n**2)
+    sectors = [(ix>=i)&(ix<i+8) for i in range(0,32,8)]
+    keep = ix>=40
+    image = rng.uniform(1,20,keep.shape)
+    held = np.any(sectors,axis=0)
+    def mock_fit(m,arr,k,normalize_mask):
+        assert np.array_equal(k.ravel(),keep) and not arr[~k].any()
+        return x,10.,dict(failed=False)
+    monkeypatch.setattr(S.C.patch_prediction,'fit',mock_fit)
+    def predict(y):
+        _,pred,cov,op,h = S.fit(model,y.reshape((16,16)),keep,sectors)
+        residual = y[held]-pred
+        valid = sectors[0][held]
+        correction,gain,_ = S.learn(h,cov,residual,valid)
+        return correction,gain,op,residual[valid]-correction
+    p,g,op,r = predict(image)
+    changed = image.copy()
+    changed[sectors[0]] = np.nan
+    np.testing.assert_array_equal(p,predict(changed)[0])
+    delta = rng.normal(size=image.shape)
+    raw = delta[held]-op@delta[keep]
+    np.testing.assert_allclose(predict(image+delta)[-1]-r,raw[:8]-g@raw[8:],atol=1.e-8)
