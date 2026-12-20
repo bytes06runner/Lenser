@@ -3,6 +3,8 @@
 Rule 1: every number in the README comes from a committed results file through this script. It reads
   results/p5/confirmatory_v1.json   the pre-registered tests of prereg-v1 (audited in docs/audits/P5_audit.md)
   results/p5/descriptive_v1.json    per-rung accuracy, the lensing-blind floor, confident-answer accuracy
+  results/kaggle/p3_baselines*      model comparisons to published reference scores
+  results/p6 and docs/generated     exploratory scores, kept separate from audited claims
   docs/claims.md                    the claims register; only rows whose audit column starts with PASS are shown
 and rewrites the text between the README markers below. Claims that are not PASS are listed by ID only.
 
@@ -79,11 +81,111 @@ def pass_claims(text: str) -> tuple[list[tuple[str, str, str]], list[str]]:
     return ok, other
 
 
+def comparison(repo: Path) -> list[str]:
+    """Keep unpaired classification benchmarks separate from site diagnostics."""
+    def benchmark(job, archive):
+        path = Path("results/kaggle") / job / archive / "results.json"
+        row, = _load(repo, path)["results"]["comparisons"]
+        return row
+
+    sim = benchmark("p3_baselines_sim", "20261116-0235_18ba9ca/p3_baselines_sim_v1")
+    first = benchmark("p3_baselines_kaggle", "20261115-2133_18ba9ca/p3_baselines_kaggle_v1")
+    revised = benchmark("p3_baselines_kaggle_v2", "20261116-0312_e98efc9/p3_baselines_kaggle_v2")
+    acc = "ours_accuracy_percent_mean"
+    gain = revised[acc] - first[acc]
+    lines = [
+        "### Image classification compared with ML4SCI DeepLense", "",
+        "Accuracy measures how often the model labels a whole simulated image correctly. "
+        "The last column subtracts the published reference from the Lenser mean in percentage points.", "",
+        "| Experiment | Lenser | Published reference | Difference |",
+        "|---|---:|---:|---:|",
+        f"| ViT-Tiny on regenerated Model I images | {sim[acc]:.2f}% | "
+        f"{sim['published_median_percent']:.3f}% transformer median | {sim['delta_accuracy_pp']:+.2f} |",
+    ]
+    for title, row in (("original recipe", first), ("revised recipe, post hoc", revised)):
+        lines.append(f"| ResNet-18 on the Kaggle copy, {title} | {row[acc]:.2f}% | "
+                     f"{row['published_accuracy_percent']:.2f}% ResNet-18 | {row['delta_accuracy_pp']:+.2f} |")
+    lines += [
+        "",
+        f"Changing to the upstream optimizer recipe gained **{gain:.2f} points** on the same Lenser split "
+        f"and seeds. The revised model still trails the reference. Its macro AUC was "
+        f"{revised['ours_macro_auc_mean']:.4f} versus a reported AUROC of {revised['published_auroc']:.3f}. "
+        "The averaging conventions may differ.", "",
+        f"The [transformer median](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Transformers_Classification_DeepLense_Kartik_Sachdev) "
+        f"covers {sim['published_n_models_used']} published runs after excluding scores below "
+        f"{sim['published_excluded_below_percent']:g}%. Exceeding that median does not establish a win over "
+        "the best model. The external comparisons use unpaired test sets. "
+        "See the [ResNet reference](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Domain_Adaptation_for_DeepLense_Marcos_Tidball), "
+        "[run records](docs/generated/P3_evidence.md) and [audit](docs/audits/P3_audit.md).", "",
+    ]
+
+    def report(name):
+        return (repo / "docs/generated" / f"P6_arc_{name}.md").read_text()
+
+    def counts(name, prefix):
+        line, = (line for line in report(name).splitlines() if line.startswith(prefix) and re.search(r"\d+/\d+", line))
+        return re.findall(r"\d+/\d+", line)
+
+    # Read the named row in the guarded table only. Use the lower injected mass.
+    scale = report("scale")
+    guarded = scale.split("## Guarded\n")[1].split("\n## ")[0]
+    header, = (line for line in guarded.splitlines() if line.startswith("| Bank |"))
+    columns = [field.strip() for field in header.strip("|").split("|")]
+    bank = [dict(zip(columns, (field.strip() for field in line.strip("|").split("|")), strict=True))
+            for line in guarded.splitlines() if line.startswith("| small_fine |")]
+    small = min(bank, key=lambda cells: float(cells["Injected mass"]))
+    total, = re.findall(r"(\d+) previously studied evaluation galaxies", scale)
+    tol, = re.findall(r"Scoring tolerance ([\d.]+) arcsec", scale)
+    rows = _load(repo, Path("results/p6/s3_arc_sector_trace_v1.json"))["results"]["rows"]
+    folds = [f["matches"] for row in rows if row["scene"] == 1
+             for r in row["records"] for f in r["sectors"]]
+    old, new = (sum(m[key]["n"] > 0 for m in folds) for key in ("original", "all"))
+    protected, = counts("protected", "- Higher injected small score")
+    joint, = counts("joint_pixels", "- Injected above context")
+    higher, paired = counts("fine_disk", "- Against center,")
+    closer, _ = counts("fine_disk", "- Highest scoring local trial closer")
+    oracle, _, nearest, _ = counts("fine_terms", "high | signal and cost |")
+    average, *_ = counts("fine_repeat", "high | ")
+    _, transfers, shared, _, moved_closer, increases = counts("repeat_transfer", "high | ")
+    return lines + [
+        "### Can we locate a small halo in a complex galaxy?", "",
+        f"**Blind development search.** In the [guarded fine search](docs/generated/P6_arc_scale.md) "
+        f"with the smaller template, the detector located **{small['Located']}/{total}** injections "
+        f"of {float(small['Injected mass']):,.0f} solar masses before truncation. A location had to exceed the alarm "
+        f"threshold and fall within {tol} arcsec. It also flagged **{small['False']}/{total}** matched "
+        "images without an injection. These galaxies had been studied before.", "",
+        "**Local diagnostics.** We then examined selected regions in simulated lenses with COSMOS "
+        "galaxy light. The nearby tests reuse locations and noise draws on a small subset. "
+        "Counts below describe different checks and cannot be read as independent detections.", "",
+        "| Check | What changed |",
+        "|---|---|",
+        f"| [Trace matching regions](docs/generated/P6_arc_sector_trace.md) | Searching beyond the opposite arc "
+        f"increased sectors with a usable match from {old}/{len(folds)} to {new}/{len(folds)} across injected views. |",
+        f"| [Protect the halo pattern](docs/generated/P6_arc_protected.md) and "
+        f"[fit both views](docs/generated/P6_arc_joint_pixels.md) | Higher injected score in {protected} "
+        f"versus no correction and {joint} versus context alone, respectively. |",
+        f"| [Finer positions](docs/generated/P6_arc_fine_disk.md) | The combined score rose in {higher} "
+        f"and the injection-minus-control difference rose in {paired}. The peak moved closer in {closer}. |",
+        f"| [Simulation-only diagnostic](docs/generated/P6_arc_fine_terms.md) | Subtracting known noise and "
+        f"smooth mismatch on fixed maps moved the peak closer in {oracle}. It picked the nearest trial in "
+        f"{nearest}. A real search lacks these exact corrections. |",
+        f"| [Average exposures](docs/generated/P6_arc_fine_repeat.md) | The peak moved closer in {average} "
+        "nearby regions using high-overlap pixels. |",
+        f"| [Check in both directions](docs/generated/P6_arc_repeat_transfer.md) | {transfers} proposals beat "
+        f"the center on the other exposure. Of those, {shared} also did so without the halo. The final rule "
+        f"moved closer in {moved_closer} and raised control scores in {increases}. |", "",
+        "The fine-position and repeat checks above use high-overlap pixels. **No new detector passed.** "
+        "Next we will measure which reconstruction errors repeat across exposures and test whether "
+        "other visible arcs can predict them while preserving an injected halo. "
+        "See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).", "",
+    ]
+
+
 def section(repo: Path) -> str:
     conf = _load(repo, CONFIRMATORY)["results"]["confirmatory"]
     desc = _load(repo, DESCRIPTIVE)["results"]
     ok, other = pass_claims((repo / CLAIMS).read_text())
-    out = [BEGIN, ""]
+    out = [BEGIN, "", *comparison(repo)]
 
     out += ["### Pre-registered tests (stage 1, `prereg-v1`)", "",
             f"Family `{conf['family']}`: {conf['n_tests']} one-sided tests, Holm correction at alpha = "

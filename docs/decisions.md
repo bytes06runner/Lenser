@@ -4527,3 +4527,9 @@ distinct proposals. No tuning. Require closer positions on all near
 disks without increasing mean selected control scores on any disk.
 Report rejected updates, cross-stream transfer and all controls.
 These masks are reused and do not give independent evidence.
+
+Outcome in the [reciprocal check](generated/P6_arc_repeat_transfer.md).
+Every arm failed the screen. In the high-overlap arm every transferred
+near proposal also improved on center on its paired control. Keep the
+existing detector and thresholds. Next separate coherent reconstruction
+error from noise across offsets before designing any correction.

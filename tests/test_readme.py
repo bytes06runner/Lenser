@@ -1,5 +1,6 @@
 """README results section is generated from committed files (scripts/make_readme.py, D-152)."""
 import importlib.util
+import re
 
 from conftest import REPO_ROOT
 
@@ -42,3 +43,16 @@ def test_stale_section_is_detected(tmp_path):
     edited = readme.replace("supported.", "supported (edited by hand).", 1)
     assert edited != readme
     assert m.replace(edited, m.section(REPO_ROOT)) != edited
+
+
+def test_classification_and_localization_are_separate():
+    lines = _mod().comparison(REPO_ROOT)
+    headings = [line for line in lines if line.startswith("### ")]
+    assert len(headings) == 2
+    assert "classification" in headings[0] and "locate" in headings[1]
+    text = "\n".join(lines)
+    assert "unpaired" in text and "post hoc" in text
+    assert "without an injection" in text and "Simulation-only" in text
+    for line in lines:
+        for path in re.findall(r"\]\((docs/[^)]+)\)", line):
+            assert (REPO_ROOT / path).is_file(), path

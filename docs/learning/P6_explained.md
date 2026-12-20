@@ -682,3 +682,12 @@ choosing a direction on the sky?
 one weak simulated response close to the reference but increased the
 drawing error there compared with the previous learner. The test
 did not measure whether the detector could find the halo on its own.
+
+### Why matching a galaxy and finding a halo are different
+
+The same patch of a distant galaxy may appear in several arcs. Tracing
+the light back gave us more matching pixels. But a second noisy picture
+can repeat the same mistake in the reconstructed galaxy. Even a spot
+that scores well in both pictures can score well when we leave the halo
+out. That is why we check whether the location gets closer and what
+happens on matched images without a halo. See the [worked comparison](../generated/P6_arc_repeat_transfer.md).
