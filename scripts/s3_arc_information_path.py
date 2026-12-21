@@ -61,7 +61,7 @@ def measure(item):
     return replay(item, path)
 
 
-def replay(item, measurement):
+def replay(item, measurement, *, prepare=None):
     base, parent = item
     (task, site, records), prior = base
     if any(prior[k]!=parent[k] for k in ('galaxy','scene','stream','digest')):
@@ -71,7 +71,9 @@ def replay(item, measurement):
         raise ValueError('changed site')
     z, = prior['records']
     image, cols, parts = D.scene(task)
-    x, peak, e, h, var, _, _, op, cov, _, small = E.exterior(image, site, records)
+    x, peak, e, h, var, prior_matrix, source, op, cov, _, small = E.exterior(image, site, records)
+    if prepare is not None:
+        measurement = prepare(source, prior_matrix, e, h, image.ravel(), var, op, cov)
     m = D.B.S.model
     U.support(L.blur, e, h)
     u, v = m.rays(x, np.zeros_like(m.fields[0]))[:2]
