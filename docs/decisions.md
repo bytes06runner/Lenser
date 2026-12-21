@@ -5341,3 +5341,9 @@ screen. Fewer exterior fluctuations did not translate into improved
 nearest localization. Control peaks rose in some scenes. Preserve
 the baseline and all failed comparisons. The post hoc variance
 breakdown does not alter the decision.
+
+## D-384 · Cross matched held and exterior measurements
+
+[Fixed-anchor protocol](research/P6_arc_paired_regions.md). Use the
+same two images and scoring covariance in every comparison. Keep
+held pixels out of the fit. Preserve prior development safeguards.
