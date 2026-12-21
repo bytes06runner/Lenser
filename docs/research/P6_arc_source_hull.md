@@ -36,3 +36,16 @@ smooth residuals, direct noise, or both. Retain the penalty.
 Otherwise check feasibility under common weights with paired
 control and signal constraints. Never use these optimized
 weights as predictions or evaluate a holdout.
+
+## Reading the [limits](../generated/P6_arc_source_hull.md)
+
+All nearby sites have a competing trial that wins against the nearest
+on every full-family map. That strict ordering alone rules out any
+convex blend with location-independent weights, even if an oracle
+chooses different weights for each image. The result covers the
+listed finite maps. New reconstructions, new trial patterns and
+nonlinear scoring can fall outside the bound.
+
+The full-family gap is smallest at 38709/210 where trial 9 beats
+the nearest trial 10. At 135499/114 there are many common rivals.
+Follow the error-separation branch and preserve these disagreements.

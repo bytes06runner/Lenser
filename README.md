@@ -239,7 +239,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-391](docs/generated/P6_arc_source_pool.md) put more simulated halos within the target radius by using both fits to weight the scores. The nearest grid point still lost every time, some no-halo peaks rose and some halo responses weakened. We kept the original detector.
 
-**Next question · D-392.** Could any blend of the broader set of archived maps recover the nearest location?
+[D-392](docs/generated/P6_arc_source_hull.md) found a competing point at each nearby site that beat the nearest location on every archived map. Any convex average using the same weights at every location preserves that ordering.
+
+**Next question · D-393.** Which simulated errors prevent a closer result?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

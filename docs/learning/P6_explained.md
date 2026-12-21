@@ -1125,3 +1125,12 @@ every time. At each nearby view a competitor beat it under both
 sets of weights, so that competitor also wins their head-to-head
 comparison at every mix. The screen also caught weaker signals and
 higher scores without a halo. We kept the original method.
+
+### D-392 · When averaging cannot help
+
+Suppose every version of a search gives a particular wrong point
+a higher score than the nearest point. Any weighted average that
+uses the same weights everywhere preserves that ordering. We found
+a competitor like that at every nearby site. Which competitor it
+was depended on the site. This tells us when to stop tuning the
+average. It says nothing about a new reconstruction.

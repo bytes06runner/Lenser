@@ -5454,3 +5454,8 @@ convex blend of these scores at each fixed start. Close this branch.
 Follow the [convex mixture check](research/P6_arc_source_hull.md).
 Supply the true nearest trial only in the diagnostic. Check both
 directions of the margin bound. Leave detector scores unchanged.
+
+[Upper limits](generated/P6_arc_source_hull.md). A common rival
+excludes a nearest win for every nearby site even when arbitrary
+mixtures of the full crossing are allowed. Stop tuning convex
+blends of these scores. Proceed to fixed-fit error separation.

@@ -929,3 +929,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   criteria. A shared rival excludes a nearest win for any weight
   between these two maps for each nearby start. [Audit](audits/P6_arc_source_pool_review.md).
   Preserve the baseline. No detector change or holdout access.
+
+## 2026-12-21 22:36 IST | P6 Stage 3 | D-392 | bb8d65f
+
+- D-392 complete. [Bound](generated/P6_arc_source_hull.md) excludes
+  a nearest win at every nearby site in the full convex score family.
+  [Audit](audits/P6_arc_source_hull_review.md). This is conditional
+  on the archived maps and a single weight vector across locations.
