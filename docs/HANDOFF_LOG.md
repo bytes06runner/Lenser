@@ -936,3 +936,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   a nearest win at every nearby site in the full convex score family.
   [Audit](audits/P6_arc_source_hull_review.md). This is conditional
   on the archived maps and a single weight vector across locations.
+
+## 2026-12-21 22:37 IST | P6 Stage 3 | D-393 | 23c81ae
+
+- D-393 complete. [Error separation](generated/P6_arc_source_terms.md)
+  leaves a common rival at 135499/114 even with both terms removed.
+  At 38709/210 removing smooth error permits a blend with advance
+  knowledge of the location. [Review](audits/P6_arc_source_terms_review.md).
+  The detector and holdout are unchanged.

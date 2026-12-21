@@ -21,3 +21,18 @@ correction restricted to that term need not suffice. If both
 removals leave a deficit, audit the signal response and template
 cost at the persistent rivals. Preserve noise-dependent fits.
 These counterfactuals cannot be used at inference.
+
+## Reading the [diagnostic](../generated/P6_arc_source_terms.md)
+
+Removing direct noise alone never permits a nearest win on nearby
+sites. Removing smooth mismatch alone permits one at 38709/210,
+but only by combining maps using the supplied position. With both
+removed, every individual map wins at 135499/113, many win at
+38709/210 and none can win at 135499/114, even by mixing. The latter
+still has a common rival. Audit the penalty and alignment against
+this competitor over the full crossing.
+
+At 135499/113 after removing noise there is no common rival but the
+dual margin still excludes a nearest win. Different competitors can
+collectively prevent a win. Neither operation reproduces an actual
+noise-free observation. Both retain the fitted nonlinear model.

@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-21 22:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 22:37 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-393 complete. [Error separation](generated/P6_arc_source_terms.md)
+  leaves a common rival at 135499/114 even with both terms removed.
+  At 38709/210 removing smooth error permits a blend with advance
+  knowledge of the location. [Review](audits/P6_arc_source_terms_review.md).
+  The detector and holdout are unchanged.
+
+### Prior checkpoint
 - D-392 complete. [Bound](generated/P6_arc_source_hull.md) excludes
   a nearest win at every nearby site in the full convex score family.
   [Audit](audits/P6_arc_source_hull_review.md). This is conditional
@@ -554,9 +561,9 @@ Updated: 2026-12-21 22:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-393 proposed. Repeat the margin check after removing the smooth
-  residual and direct noise separately and jointly. Retain the
-  penalty, fixed fits and paired controls. Keep the holdout sealed.
+- D-394 proposed. Decompose persistent rival margins into signed
+  signal and penalty. Compare fitted strength and full-grid limits
+  with D-376, preserving matched controls.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -619,6 +626,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_source_terms.md docs/generated/P6_arc_source_terms.md docs/audits/P6_arc_source_terms_review.md
 cat docs/research/P6_arc_source_hull.md docs/generated/P6_arc_source_hull.md docs/audits/P6_arc_source_hull_review.md
 cat docs/research/P6_arc_source_pool.md docs/generated/P6_arc_source_pool.md docs/audits/P6_arc_source_pool_review.md
 cat docs/research/P6_arc_source_outer.md docs/generated/P6_arc_source_outer.md docs/audits/P6_arc_source_outer_review.md
@@ -641,6 +649,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_source_terms.py
 .venv/bin/python scripts/s3_arc_source_hull.py
 .venv/bin/python scripts/s3_arc_source_pool.py
 .venv/bin/python scripts/s3_arc_source_outer.py

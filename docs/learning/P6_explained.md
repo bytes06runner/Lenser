@@ -1134,3 +1134,11 @@ uses the same weights everywhere preserves that ordering. We found
 a competitor like that at every nearby site. Which competitor it
 was depended on the site. This tells us when to stop tuning the
 average. It says nothing about a new reconstruction.
+
+### D-393 · What disappears with the errors?
+
+In the simulation we can remove the effect of noise on the scores
+and separately remove the mismatch in the smooth galaxy light.
+Even with both removed, the nearest point still loses at one
+nearby site. That directs attention to what the halo pattern
+looks like and how heavily the detector penalizes its strength.

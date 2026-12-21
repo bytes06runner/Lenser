@@ -5465,3 +5465,9 @@ blends of these scores. Proceed to fixed-fit error separation.
 D-392 triggered the planned [term replay](research/P6_arc_source_terms.md).
 An independent reviewer computed nearby counterfactual margins in
 parallel with the D-392 review. Use those for verification only.
+
+[Results](generated/P6_arc_source_terms.md) and
+[review](audits/P6_arc_source_terms_review.md). Removing smooth
+mismatch opens a feasible blend at 38709/210. At 135499/114 even
+removing both terms leaves a shared rival. Check whether the
+penalty or the underlying pattern preserves its advantage.

@@ -241,7 +241,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-392](docs/generated/P6_arc_source_hull.md) found a competing point at each nearby site that beat the nearest location on every archived map. Any convex average using the same weights at every location preserves that ordering.
 
-**Next question · D-393.** Which simulated errors prevent a closer result?
+[D-393](docs/generated/P6_arc_source_terms.md) found that removing both simulated error terms still left one nearby site where the nearest point could never win within this family. This experiment requires knowledge of the simulation.
+
+**Next question · D-394.** Does the persistent rival win because of pattern alignment or the penalty for template strength?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 
