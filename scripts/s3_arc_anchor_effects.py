@@ -55,7 +55,7 @@ def digest(x):
     return sha256(np.ascontiguousarray(x).tobytes()).hexdigest()
 
 
-def extract(job, *, recover=None):
+def extract(job, *, recover=None, observe_fit=None):
     task, site, records = job[0][0]
     image, cols, _ = D.scene(task)
     grid = np.asarray(records[-1]['grid'])
@@ -76,7 +76,7 @@ def extract(job, *, recover=None):
 
         return save
 
-    H.replay(job, None, native_only=True, prepare=prepare)
+    H.replay(job, None, native_only=True, prepare=prepare, observe_fit=observe_fit)
     return captured
 
 
