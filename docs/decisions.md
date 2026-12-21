@@ -5383,3 +5383,12 @@ with a fixed predictor and template. Changing source uncertainty
 alone reversed the nearby winner pairs but did not consistently
 reproduce full rankings. Retain the current detector and examine
 how geometry and exterior precision enter the source solve.
+
+### Documentation following D-386
+
+The [README](../README.md) leads with the development search and
+keeps image classification separate. The generator plots nested
+D-386 score differences from the reviewed report and the original
+and revised ResNet validation histories from the training archives.
+It checks the committed vector charts alongside the generated text.
+The plots reuse existing measurements. D-387 remains proposed.

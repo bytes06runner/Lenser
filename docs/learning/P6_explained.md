@@ -1068,3 +1068,16 @@ Changing that setting could flip the choice between the original
 favorites while a different location won the full search. We
 still need to learn why those confidence estimates differ and
 whether any change helps find real signals in simulations.
+
+### Reading the README charts
+
+The [weighting chart](../generated/figures/p6_weighting.svg)
+uses the same scale for every row. Each bar shows how much a
+particular uncertainty term changed score gaps between candidate
+locations. The corresponding control shows what happens without an
+added halo. A longer bar does not imply more successful detections.
+
+The [ResNet chart](../generated/figures/p3_resnet_training.svg)
+tracks average validation accuracy at each completed epoch. Its
+endpoint labels can differ from the benchmark table because that
+table evaluates selected checkpoints on a separate test set.

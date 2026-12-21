@@ -1,7 +1,11 @@
 # HANDOFF
-Updated: 2026-12-21 18:20 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 18:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- Documentation update only. [README](../README.md) now plots D-386
+  and the ResNet training histories. Run `make readme` to rebuild
+  the charts. No new experiment or holdout access. Resume at D-387
+  from the [follow-up design](research/P6_arc_anchor_covariance.md).
 - D-386 complete. [Weight changes](generated/P6_arc_anchor_covariance.md)
   on identical pixels were largest for conditional source uncertainty
   across nearby trial pairs on injections and controls. Lens uncertainty

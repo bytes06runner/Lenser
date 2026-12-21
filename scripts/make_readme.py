@@ -324,16 +324,16 @@ def comparison(repo: Path) -> list[str]:
         f"threshold and fall within {tol} arcsec. It also flagged **{small['False']}/{total}** matched "
         "images without an injection. These galaxies had been studied before.", "",
         "#### Why identical pixels can lead to different guesses", "",
-        f"**Development sample** · {cohort}. We scored the same averaged image using galaxy fits from different exposures. "
+        f"**Development sample** · {cohort}. We scored the same averaged image using reconstructions A and B, each fitted to a different exposure. "
         "The [preferred location changed](docs/generated/P6_arc_anchor_effects.md) at every nearby injected site. "
         "We then changed each part of the uncertainty calculation separately to see which moved the scores most.", "",
         f"![Source-light uncertainty had the largest overall effect at each nearby injection and matched control]({FIG_WEIGHTS.as_posix()})", "",
         "Longer bars mean a larger effect on the score gaps between candidate locations. We report "
-        "the root mean square (RMS) across location pairs. The contributions can cancel and do not add. "
+        "the root mean square (RMS) across location pairs. Signed changes can cancel, so the bar lengths do not add. "
         "Each control has no added halo. The measurement term estimates pixel variance from the fit.", "",
-        "Uncertainty in the reconstructed source light led overall. With the first fit’s predictions and halo "
+        "Uncertainty in the reconstructed source light led overall. With fit A’s predictions and halo "
         "patterns fixed, the lens term led at site `38709/210`. Swapping source uncertainty alone did not "
-        "consistently recover the second fit’s winning location across the full grid.", "",
+        "consistently recover fit B’s winning location across the full grid.", "",
         "[Numerical results](docs/generated/P6_arc_anchor_covariance.md) · "
         "[Method](docs/research/P6_arc_anchor_covariance.md) · [Independent checks](docs/audits/P6_arc_anchor_covariance_review.md)", "",
         "<details><summary>Earlier changes to arc matching, reconstruction and the location search</summary>", "",
