@@ -5471,3 +5471,10 @@ parallel with the D-392 review. Use those for verification only.
 mismatch opens a feasible blend at 38709/210. At 135499/114 even
 removing both terms leaves a shared rival. Check whether the
 penalty or the underlying pattern preserves its advantage.
+
+## D-394 · Profile template strength after separating errors
+
+Follow the [alignment plan](research/P6_arc_source_alignment.md)
+on all existing conditional maps. Evaluate a common positive scale
+and independent fitted strengths separately. No new fits to galaxy
+light or decisions on the holdout.
