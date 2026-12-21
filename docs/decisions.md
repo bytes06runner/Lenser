@@ -5570,3 +5570,11 @@ region vanishes against all controls. Incompatible requirements
 at 135499/114 and 135499/113 against 40818/162 explain the loss.
 Stop global scaling. Inspect the false peak without using the
 control or injection labels to set a correction.
+
+## D-402 · Flag misleading peaks from exterior light
+
+Commit the [exterior warning plan](research/P6_arc_exterior_warning.md)
+before calculation. Use disagreement between the positive cubic
+refit and signed joint prediction along each halo template. Keep
+scores untouched and screen control peaks and signal interference
+in both bases. The masks come from previously studied simulations.
