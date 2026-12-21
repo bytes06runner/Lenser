@@ -48,6 +48,9 @@ narrowed the score gap without recovering the nearest location. Estimating its s
 each image also weakened the response to injected halos in several comparisons.
 [Changing the strength or sign](docs/generated/P6_arc_signed_bound.md) could not make the
 nearest location win in any nearby development pair, even with the known simulation pattern.
+[Separating reconstruction error and noise](docs/generated/P6_arc_wide_rerank.md) in the simulator
+put all nearby winners inside tolerance when reconstruction error was removed. Some nearest
+locations still lost with both terms removed. This check requires simulator information.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

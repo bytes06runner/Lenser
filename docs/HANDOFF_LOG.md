@@ -776,3 +776,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [Plan and interpretation](research/P6_arc_signed_bound.md) and
   [independent review](audits/P6_arc_signed_bound_review.md).
   Archive replay only. No active compute job. Keep v3 sealed.
+
+## 2026-12-21 15:59 IST | P6 Stage 3 | D-375 | 917f5c0
+
+- D-375 complete. [Wide cubic error replay](generated/P6_arc_wide_rerank.md)
+  separates direct noise and reconstruction mismatch. Removing the latter
+  restores nearby tolerance in the selected patches. Neither term alone
+  explains exact ranking. A repeated rival survives removal of both.
+- [Research and next protocol](research/P6_D375_plan.md) and
+  [independent checks](audits/P6_arc_wide_rerank_review.md).
+  Archive analysis only. No detector change or active GPU job. Keep v3 sealed.

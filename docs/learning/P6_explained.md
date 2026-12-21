@@ -934,3 +934,18 @@ in every nearby example, even if we allow the correction to run
 backwards. We need to check which parts of the pattern point the
 wrong way. The experiment tells us nothing about how often we would
 find halos in new galaxies.
+
+### D-375 · Getting close and getting the exact grid point
+
+The simulator lets us remove the effect of noise or the error in
+the reconstructed galaxy from each score. We kept the original
+galaxy fit and asked every possible position in the patch to compete
+again. [Removing the reconstruction error](../generated/P6_arc_wide_rerank.md)
+brought all nearby winners inside the allowed distance. It did not
+make the closest grid point win. Even after removing both terms, the
+same competing point still won in both views of one patch.
+
+That suggests a new question. Does our predicted halo distortion
+have the right shape but the wrong strength? This is separate from
+adjusting the reconstruction error, which we already tested. A real
+telescope cannot tell us which terms to erase.

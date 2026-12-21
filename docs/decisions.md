@@ -5224,3 +5224,16 @@ nearest margin, tolerance margin and fixed rival gaps across arms.
 Check all controls. Summarize nearby views separately. If nearest
 fails in isolation on any nearby pair, route first to halo amplitude
 versus shape. Keep the original detector and v3 seal unchanged.
+
+[D-375 tables](generated/P6_arc_wide_rerank.md) and
+[review](audits/P6_arc_wide_rerank_review.md) agree. Removing smooth
+mismatch alone puts every nearby winner inside tolerance without
+any exact nearest wins. Removing noise alone leaves fewer inside.
+Removing both still leaves the nearest trial behind the same rival
+on both streams of one site. The old limiting rivals there all lose
+to the nearest on the isolated score. Re-ranking reveals a different
+competitor. Each intervention raises some control peaks.
+
+Follow branch A of the research plan. Test whether the predicted
+halo template has the wrong amplitude or direction. No new detector
+or localization claim. The original search and holdout stay unchanged.

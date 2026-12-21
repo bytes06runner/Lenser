@@ -317,3 +317,25 @@ is no evidence-based countdown to a discovery.
 Keep the ResNet schedule ablation on the existing
 separate track. The next implementation starts from the documentation
 commit containing this note.
+
+## Post-run handoff
+
+[Results](../generated/P6_arc_wide_rerank.md) · [Audit](../audits/P6_arc_wide_rerank_review.md)
+
+The pre-run route selects **A**. D-376 should first reproduce the
+D-375 baseline. On every wide cubic map compare the inherited fixed
+template, common positive amplitude feasibility and separate amplitude
+profiling as defined above. Use exact stored-value bounds on the
+linear term and energy, independent of numerical display rounding.
+Distinguish beating other locations from beating the zero-amplitude
+null. Check the observed and isolated rankings, all controls, and
+cosine and norm ratio where the injected power is defined. A profiled
+maximum includes the original amplitude, so its raw peak cannot fall.
+Do not call this an improved detector or reuse its old alarm threshold.
+
+Inspect all sites, including the persistent competitor in the last
+nearby site. Test whether it wins because it aligns more closely with
+the injected change or because of its energy penalty. If shape remains
+limiting, follow B. If physical alignment is sufficient but the observed
+ranking remains unstable, follow C. Keep this next step archive-only
+and specify its decision rules before running.
