@@ -5374,3 +5374,12 @@ Follow the [common-pixel protocol](research/P6_arc_anchor_covariance.md).
 Retain both anchors and all D-385 contexts. D-370 also exchanged
 blocks. The new diagnostic uses full scores on matched injected
 and no-halo measurements and reconciles the earlier C attribution.
+
+[Results](generated/P6_arc_anchor_covariance.md) and
+[review](audits/P6_arc_anchor_covariance_review.md). Conditional
+source uncertainty led nearby all-pairs changes under nested
+allocation on injections and controls. The lens term can lead
+with a fixed predictor and template. Changing source uncertainty
+alone reversed the nearby winner pairs but did not consistently
+reproduce full rankings. Retain the current detector and examine
+how geometry and exterior precision enter the source solve.

@@ -73,3 +73,43 @@ disagreements across criteria and sites. Never choose an anchor.
 These numerical interventions diagnose sensitivity. They cannot
 establish miscalibration, improved detection or physical causality.
 No detector changes, fresh training or holdout access.
+
+## Reading the [results](../generated/P6_arc_anchor_covariance.md)
+
+For a fixed prediction and trial the score is uᵀ C⁻¹ (r − u/2).
+Even when the measured counts are identical, each exterior fit
+can assign different uncertainty to a spatial pattern. This changes
+both the weight on the residual and the penalty on the trial.
+
+Conditional source uncertainty S led the nested all-pairs comparison
+at every nearby injection and its control. The fitted measurement
+diagonal never led that comparison. Lens uncertainty L led for
+38709/210 injected with the prediction and template fixed at A.
+At 135499/114 injected, S pushed the regional advantage down and L
+partly offset it. L led the change in the corresponding control
+maximum. The question being measured matters.
+
+A descriptive check after the primary analysis exchanged only S
+starting from A. Each nearby injection then favored B's winner over
+A's in a direct comparison. Only 135499/114 selected B's winner
+across the grid. Elsewhere another trial won. Neither fit supplies
+ground truth. These reused scenes do not show better localization.
+
+## Proposed follow-up · D-387
+
+Separate changes inside S. A different fitted lens can move the
+rays used to predict source light. A different fitted brightness
+can also change the precision of the exterior pixels. Keep the
+exterior and held designs (X,H) together for each geometry and
+exchange W between fits. First verify common pixel order, masks,
+units, source coordinates, prior precision P and dimensions. Stop
+on incompatibility. Reproduce both S endpoints before interpreting
+any hybrid.
+
+At each fixed O,T,M,L in D-386, average the marginal changes of
+the design and precision over both orders within the S switch.
+Preserve the outer weights. Require agreement with the signed
+D-386 S contribution across trials and moving regional maxima.
+Report direct winner contrasts alongside full rankings, control
+maxima, and the injected term. Keep both fits and the existing
+detector. Do not use the supplied location for prediction.

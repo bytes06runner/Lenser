@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-21 18:11 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 18:20 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-386 complete. [Weight changes](generated/P6_arc_anchor_covariance.md)
+  on identical pixels were largest for conditional source uncertainty
+  across nearby trial pairs on injections and controls. Lens uncertainty
+  led the injected 38709/210 fixed A comparison. A source-only swap
+  flipped the original winner pairs but only reproduced the full-grid
+  B winner at 135499/114 among nearby injections.
+- [Protocol and interpretation](research/P6_arc_anchor_covariance.md)
+  and [audit](audits/P6_arc_anchor_covariance_review.md). No detector
+  change, fresh validation or active compute job. Holdout sealed.
+
+### Prior checkpoint
 - D-385 complete. [Same mean pixels](generated/P6_arc_anchor_effects.md)
   reproduced D-384. Fitted weighting led all-pair changes at nearby
   injections and controls, with smooth mismatch leading by score term.
@@ -502,11 +513,11 @@ Updated: 2026-12-21 18:11 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-386 proposed. Read the D-385 follow-up design. Cross changes
-  between anchors in held measurement, source uncertainty and
-  incremental lens covariance at each fixed O,T endpoint. Match
-  D-385 C switches, all rival and regional shifts, signed response
-  and controls. This differs from removing uncertainty in D-370.
+- D-387 proposed. Read the [follow-up](research/P6_arc_anchor_covariance.md).
+  Separate the geometry-dependent source designs from exterior pixel
+  precision inside S. Preserve the prior, masks and all D-386 switch
+  contexts. Require endpoint and signed attribution closure. Check
+  controls, regional maxima, full rankings and injected response.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -569,6 +580,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_anchor_covariance.md docs/generated/P6_arc_anchor_covariance.md docs/audits/P6_arc_anchor_covariance_review.md
 cat docs/research/P6_arc_anchor_effects.md docs/generated/P6_arc_anchor_effects.md docs/audits/P6_arc_anchor_effects_review.md
 cat docs/research/P6_arc_paired_regions.md docs/generated/P6_arc_paired_regions.md docs/audits/P6_arc_paired_regions_review.md
 cat docs/research/P6_arc_paired_exterior.md docs/generated/P6_arc_paired_exterior.md docs/audits/P6_arc_paired_exterior_review.md
@@ -584,6 +596,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_anchor_covariance_report.py
 .venv/bin/python scripts/s3_arc_anchor_effects_report.py
 .venv/bin/python scripts/s3_arc_paired_regions_report.py
 .venv/bin/python scripts/s3_arc_paired_exterior_report.py

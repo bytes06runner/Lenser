@@ -874,3 +874,15 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [Protocol and interpretation](research/P6_arc_anchor_effects.md)
   and [audit](audits/P6_arc_anchor_effects_review.md). No active
   compute job. Holdout sealed. Do not select the more favorable fit.
+
+## 2026-12-21 18:20 IST | P6 Stage 3 | D-386 | 7679491
+
+- D-386 complete. [Weight changes](generated/P6_arc_anchor_covariance.md)
+  on identical pixels were largest for conditional source uncertainty
+  across nearby trial pairs on injections and controls. Lens uncertainty
+  led the injected 38709/210 fixed A comparison. A source-only swap
+  flipped the original winner pairs but only reproduced the full-grid
+  B winner at 135499/114 among nearby injections.
+- [Protocol and interpretation](research/P6_arc_anchor_covariance.md)
+  and [audit](audits/P6_arc_anchor_covariance_review.md). No detector
+  change, fresh validation or active compute job. Holdout sealed.

@@ -1053,3 +1053,18 @@ nearby search grids. The other parts still mattered for which
 location won. The same instability appeared on images without
 an added halo. This gives us a way to investigate unreliable
 predictions. It does not establish improved detection.
+
+### D-386 · Why the same picture gets different weights
+
+Imagine filling a gap in a photo from the visible parts. If the
+model thinks a curve of light inside the gap is hard to predict,
+it gives a mismatch along that curve less weight. Another fit
+can be more confident about the same curve.
+
+In the [development replay](../generated/P6_arc_anchor_covariance.md),
+changing how sure the model was about galaxy light had the biggest
+effect overall. This happened even in pictures with no added halo.
+Changing that setting could flip the choice between the original
+favorites while a different location won the full search. We
+still need to learn why those confidence estimates differ and
+whether any change helps find real signals in simulations.
