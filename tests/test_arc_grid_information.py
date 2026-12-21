@@ -42,3 +42,13 @@ def test_center_excluded_before_search_algebra_and_zero_contrast_guard():
     np.testing.assert_array_equal(M.grid_matrix([1,0,1,1e15,-1e15,-1],2), np.eye(2))
     with pytest.raises(ValueError, match='contrast'):
         M.contrasts(np.eye(2), np.ones((2,2)), np.eye(2), 0)
+
+
+def test_covariance_validation_on_ill_conditioned_measurements():
+    rng = np.random.default_rng(912)
+    q, _ = np.linalg.qr(rng.standard_normal((5,5)))
+    v = (q*np.geomspace(1e-9,1,5))@q.T
+    g = (q*np.geomspace(1e-5,1,5))@q.T
+    a, c, _, info = M.operators(g,v)
+    assert info['condition'] > 1e8
+    np.testing.assert_allclose(c, g.T@np.linalg.solve(v,g), atol=1e-7)

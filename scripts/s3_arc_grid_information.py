@@ -47,7 +47,10 @@ def operators(g, v):
     a = solve_triangular(l.T, h, lower=False).T
     cov = h.T@h
     np.testing.assert_allclose(v@a.T, g, rtol=1e-7, atol=1e-9)
-    for m in (a@v@a.T, a@g):
+    # Avoid cancellation from two amplified products with dense V.
+    propagated = a@l
+    np.testing.assert_allclose(propagated, h.T, rtol=1e-7, atol=1e-9)
+    for m in (propagated@propagated.T, a@g):
         np.testing.assert_allclose(m, cov, rtol=1e-7, atol=1e-9)
     return a, cov, h, dict(rank=rank, condition=float(np.linalg.cond(v)))
 
