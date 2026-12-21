@@ -45,3 +45,14 @@ def test_cubic_lens_derivative_each_axis_in_detector_counts():
         h = 1e-6
         fd = (render(x+h*d)-render(x-h*d))/(2*h)
         np.testing.assert_allclose(jac.toarray()[:,i],fd,rtol=1e-6,atol=3e-7)
+
+
+def test_cancellation_precedes_profiling_with_moving_rival():
+    from scripts.s3_arc_source_residuals import separate,contrasts
+    m = dict(scores=[-3.,0.,1.],terms=[[-4.,1.,0.],[3.,0.,0.],[-1.,0.,2.],[-1.,-1.,-1.]])
+    v = separate([m,m],0)
+    assert v['winners']==[[0],[1],[0,2],[2]]
+    np.testing.assert_allclose(v['margin'],[2.25,-.25,0.,-1.],atol=1e-12)
+    np.testing.assert_allclose(contrasts(v['margin']),[-2.5,-1.,-2.25,-.75,1.5])
+    with pytest.raises(ValueError):
+        separate([m],0)
