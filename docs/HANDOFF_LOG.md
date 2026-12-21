@@ -717,3 +717,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [Method and next diagnostic](research/P6_arc_fit_noise.md) and
   [audit](audits/P6_arc_fit_noise_review.md). No active numerical
   or GPU job. No detector changes. Keep v3 sealed.
+
+## 2026-12-21 10:29 IST | P6 Stage 3 | D-369 | 831224f
+
+- D-369 complete. [Crossed filters](generated/P6_arc_filter_cross.md)
+  show the largest variation came from predictive weighting. Changes
+  of direction have mixed attribution and are sensitive to individual
+  regions. No detector change or demonstrated localization gain.
+- [Protocol and proposed next check](research/P6_arc_filter_cross.md)
+  and [independent audit](audits/P6_arc_filter_cross_review.md).
+  No active numerical or GPU job. Development controls only. Keep v3 sealed.

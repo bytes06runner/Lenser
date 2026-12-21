@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-21 10:18 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 10:29 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-369 complete. [Crossed filters](generated/P6_arc_filter_cross.md)
+  show the largest variation came from predictive weighting. Changes
+  of direction have mixed attribution and are sensitive to individual
+  regions. No detector change or demonstrated localization gain.
+- [Protocol and proposed next check](research/P6_arc_filter_cross.md)
+  and [independent audit](audits/P6_arc_filter_cross_review.md).
+  No active numerical or GPU job. Development controls only. Keep v3 sealed.
+
+### Prior checkpoint
 - D-368 complete. [Simulator substitutions](generated/P6_arc_supply.md)
   reproduce control means when rays and light are both supplied.
   Neither substitution alone consistently reduces error. No claim
@@ -362,10 +371,10 @@ Updated: 2026-12-21 10:18 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-369 proposed. Cross unwhitened trial contrasts with covariance
-  factors from both frozen banks at fixed D-368 control residuals.
-  Verify both original projections before interpreting disagreements.
-  Specify the analysis before running. See the [plan](research/P6_arc_fit_noise.md).
+- D-370 proposed. Specify the diagnostic first. Separate the held
+  measurement, source and lens contributions to the predictive
+  covariance. Replay all D-369 projections at fixed raw contrasts
+  and residuals before interpreting hybrids. See the [plan](research/P6_arc_filter_cross.md).
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -432,6 +441,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_filter_cross_report.py
 .venv/bin/python scripts/s3_arc_supply_report.py
 .venv/bin/python scripts/s3_arc_anchor_report.py
 .venv/bin/python scripts/s3_arc_fit_noise_report.py

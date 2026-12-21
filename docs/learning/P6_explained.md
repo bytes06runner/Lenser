@@ -856,3 +856,19 @@ they favor. Those comparisons also leave out parts of the detector
 score. We have no evidence here that a detector found a halo.
 The next question is whether the disagreement comes from the shapes
 we look for or from how we weight the pixels.
+
+### D-369 · Is it the pattern or where we put trust?
+
+Imagine looking for a faint bend in an arc. We can change the outline
+we look for, or change how much we trust different parts of the picture.
+We tried swapping those choices separately while keeping the very same
+picture error. The [larger changes](../generated/P6_arc_filter_cross.md)
+came from how the model weighted the pixels together.
+
+A swap sometimes changed whether a correction looked helpful when
+we averaged different regions of a galaxy. Some regions got better
+while others got worse. Changing their sizes of error could tip the
+average even when no individual region changed direction. We still
+need to find out which estimates of uncertainty are responsible.
+These pictures had no added halo, so we cannot say the detector
+finds smaller halos better.

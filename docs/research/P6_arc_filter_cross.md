@@ -78,3 +78,55 @@ every galaxy reversal with its constituent disk reversals. Recompute
 each after dropping each disk in turn, keeping the same anchor and
 substitution. Count strict reversals retained and unchanged attributions.
 This is an influence check on repeated data, not a confidence interval.
+
+## Interpretation
+
+[Full tables](../generated/P6_arc_filter_cross.md) · [Audit](../audits/P6_arc_filter_cross_review.md)
+
+Predictive weighting leads variation in the signed projections across
+the galaxy summaries. It also explains most of the changes in direction
+between banks. Some depend on which swap is made first, so the reversal
+verdict is mixed. The same disk can get better in both banks by different
+amounts. When other disks get worse, the balance can change the sign of
+the mean even with no individual reversal. This happened for the supplied
+rays. The post hoc omissions show that none of the galaxy reversals
+survives every omission. These comparisons share their images.
+
+A large difference between weight matrices in this calculation says
+nothing about which is more accurate in a new exposure. Both pattern
+banks could share a bias. We did not measure an injected halo, a
+full score, a false alarm rate or a localization improvement.
+
+## Reproduction
+
+With the existing development assets and [thread settings](../HANDOFF.md),
+run the producer at 1774c4b in a clean checkout without its output.
+The report at 831224f reads the committed archive including the parent
+chain and adds the omission check. Existing results are never replaced.
+
+```sh
+.venv/bin/python scripts/s3_arc_filter_cross.py
+.venv/bin/python scripts/s3_arc_filter_cross_report.py
+```
+
+## D-370 proposed · Which uncertainty term changes the weights?
+
+Use the same controls and keep each D-368 residual and D-369 raw
+contrast fixed. Recover the additive blocks in `arc_block.predict`.
+The held measurement block is the diagonal of the held variances.
+The source block is the source-only predictive covariance less the
+measurement block. The lens block is the additional covariance after
+projecting out the source. This ordering is conditional on the source
+model. The lens block can also change when the source changes.
+
+Cross the blocks from both fits in every combination. Check symmetry,
+positive semidefiniteness of each component within numerical tolerance
+and positive definiteness of every total. Never silently repair a failed
+matrix. Replay the native totals and all D-369 endpoints. For each
+fixed pattern, compare main effects and interactions on signed vectors
+before squaring. Keep changes of energy separate. Preserve all offsets,
+anchor and disk exceptions, galaxy means and omission checks. Specify
+routing and near-tie handling before running. These hybrid uncertainty
+budgets cannot calibrate the detector. Require independent exposure
+checks, retained response on paired injections and evaluation at a
+fixed false-alarm budget before any deployment claim.

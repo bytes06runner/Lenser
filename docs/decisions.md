@@ -5130,3 +5130,10 @@ squaring, ordering the pattern first. Average over offsets within
 each disk and weight disks equally within a galaxy. Keep the anchors
 separate. Use all specified galaxy rows and require unanimity.
 Any conflict is mixed. Do not select a bank or change a score.
+
+[D-369 results](generated/P6_arc_filter_cross.md) show predictive
+weighting consistently leads variation in the tested projections.
+Reversals have mixed attribution and depend on the disks included.
+The [post hoc omission check](research/P6_arc_filter_cross.md) changes
+no decision. Retain the detector and test the additive covariance
+blocks before considering a new weighting rule.
