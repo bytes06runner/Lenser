@@ -58,6 +58,10 @@ def path(values, var, e, h, op, projected, cov):
 
 
 def measure(item):
+    return replay(item, path)
+
+
+def replay(item, measurement):
     base, parent = item
     (task, site, records), prior = base
     if any(prior[k]!=parent[k] for k in ('galaxy','scene','stream','digest')):
@@ -98,7 +102,7 @@ def measure(item):
         D.B.D.check(P.statistics(data,t,noise),ref['arms'][name])
         values = np.column_stack((raw[:,:-1],cols[:,2:]))
         projected = t[:,:-1].T@project_columns(values)
-        arms[name] = path(values, shot, e, h, op, projected, noise[:-1,:-1])
+        arms[name] = measurement(values, shot, e, h, op, projected, noise[:-1,:-1])
     if tuple(arms)!=P.MATRICES:
         raise ValueError('missing bank')
     return dict(galaxy=parent['galaxy'], scene=parent['scene'], stream=parent['stream'],
