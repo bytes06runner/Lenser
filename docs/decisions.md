@@ -5296,3 +5296,9 @@ Keep the detector frozen.
 ideal competitors and unchanged observed localization counts.
 Keep the detector unchanged. Trace information from detector pixels
 to the projected scores to locate the limiting operation.
+
+## D-380 · Follow the same finite perturbation through each measurement
+
+Use [nested information checks](research/P6_arc_information_path.md)
+to distinguish missing pixel support, exterior prediction and score
+compression. Hold the D-379 rivals and development fits fixed.
