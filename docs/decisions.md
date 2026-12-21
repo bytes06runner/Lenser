@@ -5302,3 +5302,8 @@ to the projected scores to locate the limiting operation.
 Use [nested information checks](research/P6_arc_information_path.md)
 to distinguish missing pixel support, exterior prediction and score
 compression. Hold the D-379 rivals and development fits fixed.
+
+The [nested replay](generated/P6_arc_information_path.md) locates
+most of the fixed-rival loss before final compression. Retain the
+guard and detector. Separate exterior cancellation from imported
+noise before proposing any change.

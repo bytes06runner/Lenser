@@ -992,3 +992,12 @@ look very similar even with the best linear weighting under the
 assumed noise model. On the actual simulated scenes the new rule
 still misses the nearest trial. Earlier steps may already have
 discarded useful differences between the patterns.
+
+### D-380 · How similar are neighboring guesses?
+
+The [pixel comparison](../generated/P6_arc_information_path.md)
+tracks a single pair of predicted distortions as the analysis drops
+some pixels, subtracts a prediction and turns the remainder into
+scores. The differences shrink most before the final scoring step.
+Some locations look similar from the beginning. These comparisons
+supply the clean galaxy light and cannot be used as blind results.

@@ -58,6 +58,7 @@ images without a halo rose, with no gain in nearby location counts.
 nearest ranking with adjustable strength. Even fully supplied templates missed on observed maps.
 The [whole-grid noise replay](docs/generated/P6_arc_joint_risk.md) shows why the correct neighborhood can survive while the nearest point loses. Removing the smooth error helps unevenly.
 [Noise weighting](docs/generated/P6_arc_grid_information.md) left observed localization counts unchanged. Neighboring trial responses remain hard to distinguish in the compressed scores.
+[Tracing the same neighboring locations](docs/generated/P6_arc_information_path.md) places most of the squared separation loss in pixel exclusion and exterior prediction. The comparison assumes the smooth light is known.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

@@ -1,7 +1,13 @@
 # HANDOFF
-Updated: 2026-12-21 16:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 17:25 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-380 complete. [Information trace](generated/P6_arc_information_path.md)
+  locates most fixed-pair losses before final compression.
+- [Protocol](research/P6_arc_information_path.md) and [audit](audits/P6_arc_information_path_review.md).
+  No active job. Detector unchanged. Keep v3 sealed.
+
+### Prior checkpoint
 - D-379 complete. [Projected likelihood](generated/P6_arc_grid_information.md)
   leaves observed nearby ranking counts unchanged. Closest ideal
   rivals have small separation in both banks.
@@ -453,9 +459,9 @@ Updated: 2026-12-21 16:27 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-380 proposed. Trace the ideal signal distance through raw detector
-  pixels, held and exterior pixels, residualization and template
-  compression. Check the same rivals at every step.
+- D-381 proposed. Separate halo response subtraction and imported
+  noise in the exterior prediction. Retain the original guard and
+  evaluate both effects on the same development fits.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -518,6 +524,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_information_path.md docs/generated/P6_arc_information_path.md docs/audits/P6_arc_information_path_review.md
 cat docs/research/P6_arc_grid_information.md docs/generated/P6_arc_grid_information.md docs/audits/P6_arc_grid_information_review.md
 cat docs/research/P6_arc_joint_risk.md docs/generated/P6_arc_joint_risk.md docs/audits/P6_arc_joint_risk_review.md
 cat docs/research/P6_arc_wide_physics.md docs/generated/P6_arc_wide_physics.md docs/audits/P6_arc_wide_physics_review.md
@@ -527,6 +534,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_information_path_report.py
 .venv/bin/python scripts/s3_arc_grid_information.py --report
 .venv/bin/python scripts/s3_arc_joint_risk.py --report
 .venv/bin/python scripts/s3_arc_wide_physics_report.py

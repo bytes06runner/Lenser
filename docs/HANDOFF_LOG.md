@@ -819,3 +819,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   rivals have small separation in both banks.
 - [Plan](research/P6_arc_grid_information.md) and [verification](audits/P6_arc_grid_information_review.md).
   No deployment change or running job. Keep v3 sealed.
+
+## 2026-12-21 17:25 IST | P6 Stage 3 | D-380 | 6307082
+
+- D-380 complete. [Information trace](generated/P6_arc_information_path.md)
+  locates most fixed-pair losses before final compression.
+- [Protocol](research/P6_arc_information_path.md) and [audit](audits/P6_arc_information_path_review.md).
+  No active job. Detector unchanged. Keep v3 sealed.

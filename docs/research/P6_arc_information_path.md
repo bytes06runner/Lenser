@@ -45,3 +45,17 @@ alone has little scope. If the raw crop itself has weak separation,
 avoid claims that more flexible reconstruction alone will recover it.
 Use only as a simulation diagnostic. No blind search, thresholds,
 training, or holdout access.
+
+## Reading the [nested comparison](../generated/P6_arc_information_path.md)
+
+The guard around exterior training pixels and the prediction step
+together account for most of the fixed-pair squared distance lost
+on these nearby views. Prediction costs more at site 210. The guard
+costs more at site 114. The guard protects against overlap of the
+optical footprint and cannot simply be dropped. Even the original
+crop has weak separation for the close competitors on galaxy 135499.
+
+Knowing the smooth light is a strong privilege. This comparison
+cannot say that a detector can use all those pixels safely. Separate
+the effect of subtracting a halo response predicted from the exterior
+from the variability introduced by the exterior noise.
