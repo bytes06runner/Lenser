@@ -707,3 +707,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   can affect image and trial errors differently. No detection change.
 - [Method](research/P6_arc_fit_noise.md) and [review](audits/P6_arc_fit_noise_review.md).
   No active numerical or GPU job. Keep v3 sealed.
+
+## 2026-12-21 10:18 IST | P6 Stage 3 | D-368 | c01aa42
+
+- D-368 complete. [Simulator substitutions](generated/P6_arc_supply.md)
+  reproduce control means when rays and light are both supplied.
+  Neither substitution alone consistently reduces error. No claim
+  about detection. All runs used reused development controls only.
+- [Method and next diagnostic](research/P6_arc_fit_noise.md) and
+  [audit](audits/P6_arc_fit_noise_review.md). No active numerical
+  or GPU job. No detector changes. Keep v3 sealed.

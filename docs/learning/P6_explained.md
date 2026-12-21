@@ -844,3 +844,14 @@ Making the picture look closer overall and reducing mistakes that
 look like a halo at the wrong location can give different answers.
 We need to check both. We have yet to show that a correction keeps
 the signal from a real injection.
+
+### D-368 · Give the model pieces of the answer
+
+In a simulation we can look up the paths the light really took and
+the original picture of the galaxy. [Giving both to the model](../generated/P6_arc_supply.md)
+recreated the smooth picture. Giving just one sometimes made the
+picture cleaner but made a wrong halo location look more convincing
+in the pattern comparisons. Those comparisons leave out parts of the
+detector score. We have no evidence here that a detector found a halo.
+The next question is whether the disagreement comes from the shapes
+we look for or from how we weight the pixels.

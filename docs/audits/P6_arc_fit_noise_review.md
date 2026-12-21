@@ -33,3 +33,21 @@ bank A exceptions at the same disk under both anchors. This arithmetic
 review did not independently rerun the raw fits. The geometry gap is
 measured on mean input, with geometry learned from noisy data.
 Switching anchors repeats sites and adds no independent galaxies.
+
+## D-368
+
+A separate design and code review checked the restoration of absolute
+source coordinates, the padded initialization, disjoint blur footprints,
+the signed penalty and the order of the bank differences. A synthetic
+test caught a dropped dimension in the single right-hand-side solve.
+The solver now restores the column shape before comparing predictions.
+The interaction test also uses a nonzero last residual to check its sign.
+
+An independent calculation without the report code verified archive
+fingerprints, parent links, disk identities, native D-367 residuals,
+interaction vectors and the [galaxy decisions](../generated/P6_arc_supply.md).
+It confirmed that grid centering changes some outcomes and neither
+substitution qualifies throughout. Only the producer checked both
+absolute coordinate paths against the entire cropped control image.
+The archive contains the held residuals and projections, so the
+arithmetic review cannot certify that full-image replay independently.

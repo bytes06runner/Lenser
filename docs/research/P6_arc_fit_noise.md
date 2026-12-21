@@ -126,3 +126,47 @@ subtraction. This is a difference of differences with no division.
 The [routing rule](../decisions.md) uses each arm's energy separately.
 Geometry learned from noisy exteriors stays frozen. No supplied
 values are deployable and no injected signals are measured here.
+
+[Results](../generated/P6_arc_supply.md) and [review](../audits/P6_arc_fit_noise_review.md).
+The forward calculation closed with both ingredients supplied.
+Supplying rays helped consistently on one galaxy. Supplying light
+sometimes lowered pixel error while increasing error in the halo
+comparisons. Neither substitution consistently reduced the error
+across galaxies. This does not establish a defect in the simulator
+or rule out the effect of a different source prior. Retain the
+current detector.
+
+Reproduce the producer at c6a50bb in a separate clean checkout with
+local development assets and an absent output path. Read the archive
+with the report at c01aa42. Use the thread settings above.
+
+```sh
+.venv/bin/python scripts/s3_arc_supply.py
+.venv/bin/python scripts/s3_arc_supply_report.py
+```
+
+## Proposed D-369 · Why do the trial banks disagree?
+
+Keep each D-368 signed control residual fixed, restoring detector counts
+with the common pixel scale. Compare the same ordered offsets, including
+all disks and both anchors. Each bank changes both the projected trial
+shapes and the covariance used to weight them. Separate those effects.
+
+For bank b with lower covariance factor L_b and already whitened
+template contrasts T_b, recover the unwhitened contrasts U_b = L_b T_b.
+For every pair of banks b and c compute the signed vector
+`(L_c^-1 r)^T (L_c^-1 U_b)` by triangular solves. Also check with a
+direct covariance solve. Both matching pairs must reproduce the D-368
+projections. Compare each plane of the resulting crossed table using
+the D-366 signed effects before squaring. The mean is common by
+construction of the contrast decomposition. To explain variation,
+report the shape, covariance and interaction effects separately.
+Report fit-bound flags, peaks and weight diagnostics alongside them.
+
+Check each bank's change from Padded to Rays, Centered and Light
+with the same residual pairing. Retain per-disk results and equal-disk
+galaxy means. Check whether a reversal persists when only shapes or
+only weights vary. Treat conflicting mechanisms as mixed. No per-site
+choice, new prior or corrected score. A later image-only proposal
+still needs paired controls and injected-signal preservation before
+an independent development evaluation.

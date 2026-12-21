@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-21 10:11 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 10:18 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-368 complete. [Simulator substitutions](generated/P6_arc_supply.md)
+  reproduce control means when rays and light are both supplied.
+  Neither substitution alone consistently reduces error. No claim
+  about detection. All runs used reused development controls only.
+- [Method and next diagnostic](research/P6_arc_fit_noise.md) and
+  [audit](audits/P6_arc_fit_noise_review.md). No active numerical
+  or GPU job. No detector changes. Keep v3 sealed.
+
+### Prior checkpoint
 - D-367 complete. [Anchored source refits](generated/P6_arc_anchor.md)
   still show a leading shared error under both anchors. Lens updates
   can affect image and trial errors differently. No detection change.
@@ -353,10 +362,10 @@ Updated: 2026-12-21 10:11 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-368 proposed. On the same control means, supply true rays or
-  true source light separately and together. Check the padded optics
-  and coordinate origin before attributing errors. Retain both
-  anchors and frozen trial banks. Keep all truth out of the detector.
+- D-369 proposed. Cross unwhitened trial contrasts with covariance
+  factors from both frozen banks at fixed D-368 control residuals.
+  Verify both original projections before interpreting disagreements.
+  Specify the analysis before running. See the [plan](research/P6_arc_fit_noise.md).
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -423,6 +432,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_supply_report.py
 .venv/bin/python scripts/s3_arc_anchor_report.py
 .venv/bin/python scripts/s3_arc_fit_noise_report.py
 .venv/bin/python scripts/s3_arc_grid_error_report.py

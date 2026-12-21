@@ -5111,3 +5111,10 @@ on every galaxy, anchor and metric. Route to the consistently helpful
 ingredient, both or neither. Treat disagreements as evidence against
 a universal substitution. This is conditional attribution with
 simulator assistance, never a correction or a blind search.
+
+[D-368 results](generated/P6_arc_supply.md) route to neither.
+Keep the detector fixed. The supplied rays and light jointly recover
+the simulated mean. Substituting either alone gives conflicting
+results, including disagreements between trial banks. Separate the
+effect of changing the trial shapes from that of changing their
+weights before considering a new source prior.
