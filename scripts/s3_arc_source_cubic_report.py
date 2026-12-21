@@ -82,6 +82,16 @@ def report(rows):
         data = [dict(near=r['near'],Native=r['Native'][method],Cross=r['Cubic'][method]) for r in rows]
         stats,passed = F.screen(data)
         line(method,'pass' if passed else 'fail',*map(count,stats))
+    W.title('Reconstruction and nearest margin')
+    print('Counts use strict improvement over native. The margin comparison uses nearby injected '
+          'sites. Pixel errors include matched controls.\n')
+    line('Lower smooth RMS','Lower observed RMS','Profile margin up','Unit margin up')
+    line(*(['---:']*4))
+    lower = [count([W.I.compare(r['Cubic'][s,k],r['Native'][s,k])=='-' for r in rows
+                    for s in ('control','injected')]) for k in ('smooth','observed')]
+    higher = [count([W.I.compare(r['Cubic'][m]['margin'],r['Native'][m]['margin'])=='+'
+                     for r in rows if r['near']]) for m in ('Profile','Unit')]
+    line(*lower,*higher)
     W.title('Prediction errors')
     print('Root mean square in detector counts over held pixels and both fits to the same mean. '
           'Smooth uses the simulated smooth image at the fitted operator. Observed includes noise '
