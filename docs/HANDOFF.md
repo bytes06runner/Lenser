@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-21 10:06 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 10:11 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-367 complete. [Anchored source refits](generated/P6_arc_anchor.md)
+  still show a leading shared error under both anchors. Lens updates
+  can affect image and trial errors differently. No detection change.
+- [Method](research/P6_arc_fit_noise.md) and [review](audits/P6_arc_fit_noise_review.md).
+  No active numerical or GPU job. Keep v3 sealed.
+
+### Prior checkpoint
 - D-366 complete. [Crossed control fits](generated/P6_arc_fit_noise.md)
   routed to the shared mean in the pixel and both trial summaries.
   This includes realized noise. It does not identify the lens or source
@@ -346,10 +353,10 @@ Updated: 2026-12-21 10:06 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-367 proposed. On D-366 controls hold weights and normalization
-  fixed in turn. Refit signed light at each fitted geometry for
-  each exterior exposure and the smooth mean. Compare native and
-  source-only residuals before testing any change of light prior.
+- D-368 proposed. On the same control means, supply true rays or
+  true source light separately and together. Check the padded optics
+  and coordinate origin before attributing errors. Retain both
+  anchors and frozen trial banks. Keep all truth out of the detector.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -416,6 +423,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_anchor_report.py
 .venv/bin/python scripts/s3_arc_fit_noise_report.py
 .venv/bin/python scripts/s3_arc_grid_error_report.py
 .venv/bin/python scripts/s3_arc_common_bound.py

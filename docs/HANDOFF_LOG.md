@@ -699,3 +699,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   as the cause. No detector, threshold or holdout changes.
 - [Method](research/P6_arc_fit_noise.md) and [audit](audits/P6_arc_fit_noise_review.md).
   No active numerical or GPU job.
+
+## 2026-12-21 10:11 IST | P6 Stage 3 | D-367 | 34f7abc
+
+- D-367 complete. [Anchored source refits](generated/P6_arc_anchor.md)
+  still show a leading shared error under both anchors. Lens updates
+  can affect image and trial errors differently. No detection change.
+- [Method](research/P6_arc_fit_noise.md) and [review](audits/P6_arc_fit_noise_review.md).
+  No active numerical or GPU job. Keep v3 sealed.

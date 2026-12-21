@@ -79,3 +79,19 @@ their energies and twice their inner product in the same common pixel
 scale and both original trial banks. The latter are frozen filters,
 not scores under a new covariance. A shared error can survive here
 because both inferred geometries or both light fits are biased.
+
+[Results](../generated/P6_arc_anchor.md) and [review](../audits/P6_arc_fit_noise_review.md).
+The shared term led under both anchors. Allowing lens increments
+reduced error in trial contrasts more often than it reduced the
+whole disk error. Neither direction holds everywhere. The comparison
+is about a linear correction on control images. It says nothing
+directly about recovery of an injected halo.
+
+Reproduce the producer at 99d7d32 in a separate clean checkout with
+the same local development assets and no output file. The report
+at 34f7abc reads the saved result. Use the thread settings above.
+
+```sh
+.venv/bin/python scripts/s3_arc_anchor.py
+.venv/bin/python scripts/s3_arc_anchor_report.py
+```

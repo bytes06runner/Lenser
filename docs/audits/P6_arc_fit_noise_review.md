@@ -17,3 +17,19 @@ of the archive agreed with the [site and galaxy leaders](../generated/P6_arc_fit
 Only one site received the independent raw replay. The producer's
 native replay covered every control. The shared component is conditional
 on these selected simulations and cannot establish a cause.
+
+## D-367
+
+The design review checked the fixed peak and weights, signed source
+penalty, geometry switch and joint replay. A synthetic end-to-end
+test now exercises the producer with known endpoints. The producer
+also compares the linear predictions with direct coefficient solves.
+
+A separate reviewer recomputed the [summary](../generated/P6_arc_anchor.md)
+from the committed archive, including the parent digest, control
+identities, crossed effects, energy closure, feedback counts and
+unique leaders. The reviewer agreed with the route and located the
+bank A exceptions at the same disk under both anchors. This arithmetic
+review did not independently rerun the raw fits. The geometry gap is
+measured on mean input, with geometry learned from noisy data.
+Switching anchors repeats sites and adds no independent galaxies.

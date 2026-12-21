@@ -833,3 +833,14 @@ including in the comparisons between possible halo positions.
 A shared mistake might come from the lens, the source light or
 noise that affected both estimates. These controls contain no added
 halos, so this experiment cannot tell us how many we can detect.
+
+### D-367 · Can a better picture still mislead the search?
+
+We kept the importance of each pixel fixed and fitted the background
+galaxy again under different estimates of how the lens bends light.
+We also checked the effect of letting the lens move a little.
+[The same error still stood out](../generated/P6_arc_anchor.md).
+Making the picture look closer overall and reducing mistakes that
+look like a halo at the wrong location can give different answers.
+We need to check both. We have yet to show that a correction keeps
+the signal from a real injection.

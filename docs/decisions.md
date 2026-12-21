@@ -5083,3 +5083,8 @@ Treat conflicts as mixed. A persistent shared mean under source-only
 fits does not identify the source as the cause. Before any new prior,
 test whether supplying geometry or light removes that persistent term
 on the same supports. No change to detection, data or holdout access.
+
+[D-367 results](generated/P6_arc_anchor.md) again route to the shared
+mean. The effect of lens increments varies by metric and site.
+Retain the original detector. Compare each fitted ingredient against
+its simulator counterpart before changing either fit.
