@@ -5171,3 +5171,12 @@ The conditional expected error exceeds quoted variance despite fresh
 noise alone falling below it. Retain the current detector. Check whether
 signed smooth mismatch transfers across fits before attempting any
 correction. No new calibration or localization claim.
+
+### D-372 | Test signed transfer of the projected mean mismatch
+
+Use [the archive-only protocol](research/P6_arc_bias_transfer.md).
+Fix one trial bank at a time across both fits. Compare shared and
+differential signed error, then compare full transfer with zero
+correction and the opposite sign at unchanged conditional noise.
+Check every disk omission and retain all exceptions. No correction,
+image generation, weight tuning or holdout access.
