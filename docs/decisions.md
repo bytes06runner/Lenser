@@ -5556,3 +5556,10 @@ fractions. Never use a truth-selected correction to score an image.
 [review](audits/P6_arc_source_feasibility_review.md). Only the cubic
 model allows a shared solution across nearby sites. Check robustness
 and separation from all controls before interpreting feasibility.
+
+## D-401 · Check the size of the possible region
+
+Use the [region plan](research/P6_arc_source_region.md) for all
+controls and reflected direct noise. Before this check the D-400
+review indicated a narrow bound on retained noise. This is an
+exploratory verification on reused development scenes.
