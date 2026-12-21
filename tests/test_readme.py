@@ -49,10 +49,38 @@ def test_classification_and_localization_are_separate():
     lines = _mod().comparison(REPO_ROOT)
     headings = [line for line in lines if line.startswith("### ")]
     assert len(headings) == 2
-    assert "classification" in headings[0] and "locate" in headings[1]
+    assert "locate" in headings[0] and "classification" in headings[1]
     text = "\n".join(lines)
     assert "unpaired" in text and "post hoc" in text
     assert "without an injection" in text and "Simulation-only" in text
     for line in lines:
         for path in re.findall(r"\]\((docs/[^)]+)\)", line):
             assert (REPO_ROOT / path).is_file(), path
+
+
+def test_readme_chart_sources_and_links():
+    from xml.etree import ElementTree as ET
+
+    m = _mod()
+    readme = (REPO_ROOT / "README.md").read_text()
+    for path, build in ((m.FIG_WEIGHTS, m.weighting_chart), (m.FIG_TRAIN, m.training_chart)):
+        assert f"]({path.as_posix()})" in readme
+        root = ET.fromstring(build(REPO_ROOT))
+        assert root.findtext("{*}title") and root.findtext("{*}desc")
+    for link in re.findall(r"\]\(([^)]+)\)", readme):
+        if not link.startswith(("https://", "http://", "#")):
+            assert (REPO_ROOT / link.split("#")[0]).exists(), link
+    assert readme.count("<details>") == readme.count("</details>")
+
+
+def test_weights_chart_rejects_unmatched_scene(tmp_path):
+    import pytest
+
+    source = "docs/generated/P6_arc_anchor_covariance.md"
+    report = (REPO_ROOT / source).read_text()
+    match = next(row for row in report.splitlines() if " | True | Control | " in row)
+    target = tmp_path / source
+    target.parent.mkdir(parents=True)
+    target.write_text(report.replace(match, ""))
+    with pytest.raises(ValueError, match="missing nearby scene or control"):
+        _mod().weighting_chart(tmp_path)

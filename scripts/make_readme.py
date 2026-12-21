@@ -9,7 +9,7 @@ Rule 1: every number in the README comes from a committed results file through t
 and rewrites the text between the README markers below. Claims that are not PASS are listed by ID only.
 
 Figures (written unless --check): docs/generated/figures/p5_accuracy_by_rung.png and
-docs/generated/figures/p5_confident_answers.png.
+docs/generated/figures/p5_confident_answers.png plus checked SVGs for training and weighting.
 
 Usage:
   python scripts/make_readme.py            # rewrite the README section and the figures
@@ -19,6 +19,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+from html import escape
 import re
 import sys
 from pathlib import Path
@@ -28,7 +30,11 @@ END = "<!-- END GENERATED -->"
 CONFIRMATORY = Path("results/p5/confirmatory_v1.json")
 DESCRIPTIVE = Path("results/p5/descriptive_v1.json")
 CLAIMS = Path("docs/claims.md")
+ORIGINAL = Path("results/kaggle/p3_baselines_kaggle/20261115-2133_18ba9ca/p3_baselines_kaggle_v1/results.json")
+REVISED = Path("results/kaggle/p3_baselines_kaggle_v2/20261116-0312_e98efc9/p3_baselines_kaggle_v2/results.json")
 FIG_DIR = Path("docs/generated/figures")
+FIG_WEIGHTS = FIG_DIR / "p6_weighting.svg"
+FIG_TRAIN = FIG_DIR / "p3_resnet_training.svg"
 FIG_ACC = FIG_DIR / "p5_accuracy_by_rung.png"
 FIG_SEL = FIG_DIR / "p5_confident_answers.png"
 
@@ -81,16 +87,118 @@ def pass_claims(text: str) -> tuple[list[tuple[str, str, str]], list[str]]:
     return ok, other
 
 
+def _svg(title, subtitle, height, content):
+    """Self-contained vector charts with an opaque background for both GitHub themes."""
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" viewBox="0 0 960 {height}" role="img">',
+        f'<title>{escape(title)}</title>', f'<desc>{escape(subtitle)}</desc>',
+        '<rect width="100%" height="100%" fill="#102137" rx="14"/>',
+        '<g font-family="Arial, Helvetica, sans-serif" fill="#f6f9fd">',
+        _label(32, 43, title, size=25, bold=True),
+        _label(32, 72, subtitle, size=16, color="#c3d2e4"),
+        *content, '</g>', '</svg>', ''
+    ])
+
+
+def _label(x, y, value, *, size=16, color="#f6f9fd", anchor="start", bold=False):
+    return (f'<text x="{x:g}" y="{y:g}" fill="{color}" font-size="{size}" '
+            f'font-weight="{700 if bold else 400}" text-anchor="{anchor}">{escape(str(value))}</text>')
+
+
+def weighting_chart(repo):
+    """Plot the nested RMS columns of the reviewed D-386 report with a shared zero baseline."""
+    report = (repo / "docs/generated/P6_arc_anchor_covariance.md").read_text()
+    table = report.split("## All-pair magnitudes\n")[1].split("\n## ")[0]
+    head, _, *lines = table.split("Site | Nearby | Scene | ")[1].splitlines()
+    fields = ["Site", "Nearby", "Scene", *head.split(" | ")]
+    groups = {}
+    for line in filter(str.strip, lines):
+        row = dict(zip(fields, line.split(" | "), strict=True))
+        if row["Nearby"] == "True":
+            pair = groups.setdefault(row["Site"], {})
+            if row["Scene"] in pair:
+                raise ValueError("duplicate site and scene")
+            pair[row["Scene"]] = [float(row[k]) for k in ("S", "L", "M")]
+    if not groups or any(set(pair) != {"Injected", "Control"} for pair in groups.values()):
+        raise ValueError("missing nearby scene or control")
+    values = [v for pair in groups.values() for row in pair.values() for v in row]
+    if not all(math.isfinite(v) and v >= 0 for v in values) or not max(values):
+        raise ValueError("invalid score magnitudes")
+    cols = [(310, "Source light", "#60e0c1"), (525, "Lens", "#ffb676"), (740, "Measurement", "#91baff")]
+    items = [_label(32, 116, "Galaxy / site", bold=True), _label(171, 116, "Scene", bold=True)]
+    items += [_label(x, 116, name, color=c, bold=True) for x, name, c in cols]
+    for i, (site, pair) in enumerate(groups.items()):
+        top = 132 + 85*i
+        items.append(f'<path d="M32 {top}H928" stroke="#39506b"/>')
+        items.append(_label(32, top+47, site))
+        for j, scene in enumerate(("Injected", "Control")):
+            y = top + 29 + j*33
+            items.append(_label(171, y, scene, color="#c3d2e4"))
+            for (x, _, color), val in zip(cols, pair[scene], strict=True):
+                items.append(f'<rect x="{x}" y="{y-11}" width="125" height="10" fill="#263d56"/>')
+                items.append(f'<rect x="{x}" y="{y-11}" width="{125*val/max(values):.3f}" height="10" fill="{color}"/>')
+                items.append(_label(x+185, y, f"{val:.3f}", anchor="end"))
+    return _svg("What changed the relative scores of halo locations?",
+                "Same pixels across fits  /  RMS effect on pairwise score differences  /  Shared scale from zero",
+                142 + 85*len(groups), items)
+
+
+def training_chart(repo):
+    """Mean validation accuracy after each full epoch, with no extrapolation."""
+    curves = []
+    original_seeds = None
+    for path in (ORIGINAL, REVISED):
+        d = _load(repo, path)
+        histories = [c for c in d["results"]["chunks"] if c["model"] == "resnet18"]
+        seeds = {c["seed"] for c in histories}
+        if d["provenance"]["git_dirty"] or not seeds or len(seeds) != len(histories):
+            raise ValueError("invalid training archive")
+        if original_seeds is None:
+            original_seeds = seeds
+        elif seeds != original_seeds:
+            raise ValueError("unmatched ResNet seeds")
+        curve = []
+        for epoch, rows in enumerate(zip(*(c["history"] for c in histories), strict=True)):
+            if any(r["epoch"] != epoch or not 0 <= r["val_accuracy"] <= 1 for r in rows):
+                raise ValueError("invalid validation history")
+            curve.append(sum(r["val_accuracy"] for r in rows)/len(seeds))
+        if not curve:
+            raise ValueError("empty validation history")
+        curves.append(curve)
+    end = max(map(len, curves))
+    items = []
+    for rate in range(0, 101, 25):
+        y = 315 - 2.1*rate
+        items += [_label(76, y+5, f"{rate}%", anchor="end", color="#c3d2e4"),
+                  f'<path d="M88 {y:g}H798" stroke="#39506b"/>']
+    for epoch in sorted({1, *range(10, end, 10), end}):
+        items.append(_label(88 + 710*epoch/end, 342, epoch, anchor="middle", color="#c3d2e4"))
+    for curve, name, color, dash in zip(curves, ("Original", "Revised"), ("#ffb676", "#60e0c1"),
+                                        ("7 5", "none"), strict=True):
+        coords = [(88 + 710*i/end, 315 - 210*v) for i, v in enumerate(curve, 1)]
+        points = " ".join(f"{x:.2f},{y:.2f}" for x, y in coords)
+        x, y = coords[-1]
+        label_x = x + 18
+        items += [f'<polyline points="{points}" stroke="{color}" fill="none" stroke-width="3" '
+                  f'stroke-linejoin="round" stroke-dasharray="{dash}"/>',
+                  f'<circle cx="{x:g}" cy="{y:g}" r="5" fill="{color}"/>',
+                  _label(label_x, y-3, name, color=color, bold=True),
+                  _label(label_x, y+19, f"{curve[-1]:.2%}", size=19, bold=True)]
+    items.append(_label(443, 371, "Completed training epochs", anchor="middle"))
+    return _svg("How the ResNet-18 training recipes compare",
+                f"Internal validation accuracy  /  Mean over {len(original_seeds)} matched seeds  /  Labels show the final epoch",
+                394, items)
+
+
 def comparison(repo: Path) -> list[str]:
     """Keep unpaired classification benchmarks separate from site diagnostics."""
-    def benchmark(job, archive):
-        path = Path("results/kaggle") / job / archive / "results.json"
+    def benchmark(path):
         row, = _load(repo, path)["results"]["comparisons"]
         return row
 
-    sim = benchmark("p3_baselines_sim", "20261116-0235_18ba9ca/p3_baselines_sim_v1")
-    first = benchmark("p3_baselines_kaggle", "20261115-2133_18ba9ca/p3_baselines_kaggle_v1")
-    revised = benchmark("p3_baselines_kaggle_v2", "20261116-0312_e98efc9/p3_baselines_kaggle_v2")
+    sim = benchmark(Path("results/kaggle/p3_baselines_sim/20261116-0235_18ba9ca/p3_baselines_sim_v1/results.json"))
+    first = benchmark(ORIGINAL)
+    revised = benchmark(REVISED)
     acc = "ours_accuracy_percent_mean"
     gain = revised[acc] - first[acc]
     lines = [
@@ -119,7 +227,11 @@ def comparison(repo: Path) -> list[str]:
         "[run records](docs/generated/P3_evidence.md) and [audit](docs/audits/P3_audit.md).", "",
     ]
 
-    lines.extend(["#### ResNet follow-up on internal validation", "",
+    lines.extend(["#### ResNet learning curves on internal validation images", "",
+        f"![Mean validation accuracy by epoch for original and revised ResNet-18 training]({FIG_TRAIN.as_posix()})", "",
+        "Each line ends when that training run stopped. These images helped select checkpoints. "
+        "The table above uses separate test images.", "",
+        "<details><summary>What happens when we average rotated and reflected views?</summary>", "",
         "The checkpoint-selection images were reused. These are ensembles, so the scores do not "
         "replace the individual test results above. We averaged class probabilities across seeds "
         "and compared the original view with all square rotations and reflections.", "",
@@ -134,8 +246,8 @@ def comparison(repo: Path) -> list[str]:
                      f"{ensemble['averaged']['accuracy']:.2%} | {ensemble['corrected']} | {ensemble['spoiled']} |")
     lines += ["", "The revised recipe was already ahead at the same training epoch. The optimizer, "
               "decay and schedule changed together. Averaging views reduced log loss but increased "
-              "binned calibration error in both ensembles. The revised accuracy gain was inconclusive. "
-              "[Matched training epochs, class recalls and paired checks](docs/generated/P3_resnet_views.md).", ""]
+              "binned calibration error in both ensembles. For the revised recipe, the extra accuracy gain from averaging views was inconclusive. "
+              "[Matched training epochs, class recalls and paired checks](docs/generated/P3_resnet_views.md).", "", "</details>", ""]
 
     def report(name):
         return (repo / "docs/generated" / f"P6_arc_{name}.md").read_text()
@@ -202,13 +314,29 @@ def comparison(repo: Path) -> list[str]:
             raise ValueError("inconsistent number of positive transfers")
         return removed
 
-    return lines + [
+    report_header = report("anchor_covariance").splitlines()
+    cohort, = (row.split(". ")[0] for row in report_header if "development galaxies." in row)
+    location = [
         "### Can we locate a small halo in a complex galaxy?", "",
         f"**Blind development search.** In the [guarded fine search](docs/generated/P6_arc_scale.md) "
         f"with the smaller template, the detector located **{small['Located']}/{total}** injections "
         f"of {float(small['Injected mass']):,.0f} solar masses before truncation. A location had to exceed the alarm "
         f"threshold and fall within {tol} arcsec. It also flagged **{small['False']}/{total}** matched "
         "images without an injection. These galaxies had been studied before.", "",
+        "#### Why identical pixels can lead to different guesses", "",
+        f"**Development sample** · {cohort}. We scored the same averaged image using galaxy fits from different exposures. "
+        "The [preferred location changed](docs/generated/P6_arc_anchor_effects.md) at every nearby injected site. "
+        "We then changed each part of the uncertainty calculation separately to see which moved the scores most.", "",
+        f"![Source-light uncertainty had the largest overall effect at each nearby injection and matched control]({FIG_WEIGHTS.as_posix()})", "",
+        "Longer bars mean a larger effect on the score gaps between candidate locations. We report "
+        "the root mean square (RMS) across location pairs. The contributions can cancel and do not add. "
+        "Each control has no added halo. The measurement term estimates pixel variance from the fit.", "",
+        "Uncertainty in the reconstructed source light led overall. With the first fit’s predictions and halo "
+        "patterns fixed, the lens term led at site `38709/210`. Swapping source uncertainty alone did not "
+        "consistently recover the second fit’s winning location across the full grid.", "",
+        "[Numerical results](docs/generated/P6_arc_anchor_covariance.md) · "
+        "[Method](docs/research/P6_arc_anchor_covariance.md) · [Independent checks](docs/audits/P6_arc_anchor_covariance_review.md)", "",
+        "<details><summary>Earlier changes to arc matching, reconstruction and the location search</summary>", "",
         "**Local diagnostics.** We then examined selected regions in simulated lenses with COSMOS "
         "galaxy light. The nearby tests reuse locations and noise draws on a small subset. "
         "Counts below describe different checks and cannot be read as independent detections.", "",
@@ -279,7 +407,9 @@ def comparison(repo: Path) -> list[str]:
         "apply only to those archived maps. "
         "[Independent checks](docs/audits/P6_arc_bank_error_review.md). "
         "See the [method](docs/research/P6_arc_trace.md) and [checks](docs/audits/P6_arc_trace_review.md).", "",
+        "</details>", "",
     ]
+    return location + lines
 
 
 def section(repo: Path) -> str:
@@ -288,10 +418,15 @@ def section(repo: Path) -> str:
     ok, other = pass_claims((repo / CLAIMS).read_text())
     out = [BEGIN, "", *comparison(repo)]
 
-    out += ["### Pre-registered tests (stage 1, `prereg-v1`)", "",
-            f"Family `{conf['family']}`: {conf['n_tests']} one-sided tests, Holm correction at alpha = "
+    out += ["### Reliability when observing conditions change", "",
+            "The models can give confident answers even when accuracy drops. "
+            "The [registered replication](docs/preregistration_v2.md) found that none of the tested repairs "
+            "met the overall criteria for transfer to new conditions. "
+            "[Phase 6 audit](docs/audits/P6_audit.md) · [Recheck](docs/audits/P6_recheck.md)", "",
+            "<details><summary>Registered tests and adjusted p-values</summary>", "",
+            f"Family `{conf['family']}` included {conf['n_tests']} one-sided tests, Holm correction at alpha = "
             f"{conf['alpha']}, {conf['bootstrap_resamples']:,} bootstrap resamples. The unit is the 5-seed ensemble "
-            f"of each architecture. Source: `{CONFIRMATORY}`; audit: `docs/audits/P5_audit.md`.", "",
+            f"of each architecture. [Results]({CONFIRMATORY}) · [Audit](docs/audits/P5_audit.md)", "",
             "| Test | What it says | Ensemble | Estimate (C2: share; others: effect size) | Holm p | Supported |", "|---|---|---|---|---|---|"]
     for t in conf["tests"]:
         unit = UNIT_NAMES.get(t["model"], "none (data only)") if t["model"] else "none (data only)"
@@ -299,36 +434,36 @@ def section(repo: Path) -> str:
                    f"{_p(t['p_holm'])} | {'yes' if t['supported'] else 'no'} |")
     n_sup = sum(t["supported"] for t in conf["tests"])
     out += ["", f"{n_sup} of {conf['n_tests']} tests supported. How to read each test (the reading rules of D-115) "
-            "is in `docs/claims.md` (C015).", ""]
+            "is in [the claims register](docs/claims.md) (C015).", "", "</details>", ""]
 
     rungs = _rung_order(desc["rungs"])
     acc, floor = desc["model_accuracy"], desc["blind_floor"]["rungs"]
-    out += ["### Accuracy on every test set (descriptive)", "",
+    out += ["<details><summary>Accuracy, confidence and the brightness-only comparison on each test set</summary>", "",
             f"![Accuracy by rung]({FIG_ACC.as_posix()})", "",
-            "Each row is one sealed test set (a rung of the shift ladder; R0 is the clean training distribution). "
-            "Dots are the 5-seed ensembles; the grey bar is a lensing-blind model that sees only brightness "
-            f"statistics (C017); the dotted line is a random guess. Source: `{DESCRIPTIVE}`.", "",
+            "Each row represents a sealed test set. R0 uses the clean training distribution. "
+            "Dots show the 5-seed ensembles. The grey bar shows a model that sees only brightness "
+            f"statistics (C017). The dotted line marks random guessing. [Source]({DESCRIPTIVE})", "",
             "### When the models are confident, are they right? (descriptive)", "",
             f"![Confident answers]({FIG_SEL.as_posix()})", "",
-            "Left: the share of images on which each ensemble is at least as confident as the threshold that answers "
-            "80% of clean validation images (the registered abstention threshold). Right: accuracy on those "
+            "The left panel shows the share of images on which each ensemble is at least as confident as the threshold that answers "
+            "80% of clean validation images (the registered abstention threshold). The right panel shows accuracy on those "
             "confident answers. On a well-behaved model the share drops when images get harder and accuracy on what "
-            f"remains stays high. Source: `{DESCRIPTIVE}` (`selective`).", "",
-            "<details><summary>Table: accuracy per rung</summary>", "",
+            f"remains stays high. [Source]({DESCRIPTIVE}) (`selective`).", "",
+            "#### Accuracy by test set", "",
             "| Rung | " + " | ".join(UNIT_NAMES[u] for u in UNITS) + " | Lensing-blind |",
             "|---|" + "---|" * (len(UNITS) + 1)]
     for r in rungs:
         out.append(f"| {r} | " + " | ".join(f"{acc[u][r]:.3f}" for u in UNITS) + f" | {floor[r]['accuracy']:.3f} |")
     out += ["", "</details>", ""]
 
-    out += ["### Audited claims", "",
-            "Every claim below passed an independent audit (`docs/audits/`). It is copied from `docs/claims.md`; "
-            "post hoc and descriptive claims are labelled as such.", ""]
+    out += ["<details><summary>Audited findings and their limitations</summary>", "",
+            "The [claims register](docs/claims.md) links each finding to its [audit](docs/audits/). "
+            "Post hoc and descriptive claims are labelled as such.", ""]
     for cid, claim, audit in ok:
         out.append(f"- **{cid}** ({audit}): {claim}")
     if other:
         out += ["", "Not yet verified, so not reported here: " + ", ".join(other) + " (see `docs/claims.md`)."]
-    out += ["", END]
+    out += ["", "</details>", "", END]
     return "\n".join(out)
 
 
@@ -406,7 +541,12 @@ def main(argv: list[str] | None = None) -> int:
     repo = Path(args.repo)
     readme = (repo / "README.md").read_text()
     new = replace(readme, section(repo))
+    charts = {FIG_TRAIN: training_chart(repo), FIG_WEIGHTS: weighting_chart(repo)}
     if args.check:
+        for path, chart in charts.items():
+            if not (repo / path).is_file() or (repo / path).read_text() != chart:
+                print(f"{path} missing or stale. Run make readme")
+                return 1
         if new != readme:
             print("README.md generated section is stale: run python scripts/make_readme.py")
             return 1
@@ -414,8 +554,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     (repo / FIG_DIR).mkdir(parents=True, exist_ok=True)
     figures(repo)
+    for path, chart in charts.items():
+        (repo / path).write_text(chart)
     (repo / "README.md").write_text(new)
-    print(f"wrote README.md section, {FIG_ACC} and {FIG_SEL}")
+    print(f"wrote README.md section, {FIG_ACC}, {FIG_SEL}, {FIG_TRAIN} and {FIG_WEIGHTS}")
     return 0
 
 
