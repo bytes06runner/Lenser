@@ -5508,3 +5508,10 @@ loss of localization from loss of control separation.
 win at 38709/210 requires the direct term for localization. The
 nearest margin moves adversely throughout 135499/113. Screen a
 fixed symmetric rule across sites and keep the detector unchanged.
+
+## D-397 · Reject or retain one symmetric assignment for further study
+
+Apply the [fixed screen](research/P6_arc_source_crossfit.md) to
+the observed gain found during exploration. Use identical strength
+optimization for the paired reference and candidate. The rule was
+chosen after seeing the development data and cannot validate itself.
