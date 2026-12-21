@@ -5399,3 +5399,8 @@ Follow the [prospective diagnostic](research/P6_arc_source_design.md)
 and preserve the D-386 allocation. Record geometry and exterior peak
 scale separately in the same replay. Interpret their split under
 the stated follow-up rule. No detector selection or fresh evaluation.
+
+[Report](generated/P6_arc_source_design.md) and
+[verification](audits/P6_arc_source_design_review.md). Complete design
+led consistently. Proceed to the planned scale check. Leave the
+detector unchanged. The archive includes all switch combinations.

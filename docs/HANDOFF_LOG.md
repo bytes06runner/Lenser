@@ -893,3 +893,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   and the ResNet training histories. Run `make readme` to rebuild
   the charts. No new experiment or holdout access. Resume at D-387
   from the [follow-up design](research/P6_arc_anchor_covariance.md).
+
+## 2026-12-21 22:25 IST | P6 Stage 3 | D-387 | e2d769c
+
+- D-387 complete. [Source design](generated/P6_arc_source_design.md)
+  led exterior precision in nearby injections and controls. The
+  [review](audits/P6_arc_source_design_review.md) covers the separate
+  digest replay and independent numerical check. Holdout sealed.

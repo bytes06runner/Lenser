@@ -229,7 +229,9 @@ We [traced light back to matching regions](docs/generated/P6_arc_sector_trace.md
 
 Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) reduced noise but sometimes made the selected location worse. That led to the [same-image comparison](docs/generated/P6_arc_anchor_effects.md) and the uncertainty analysis above.
 
-**Next question · D-387.** Does the predicted uncertainty change because the fitted lens maps light to different places, or because the reconstruction gives different weights to the surrounding pixels? The [proposed comparison](docs/research/P6_arc_anchor_covariance.md) keeps the existing detector fixed.
+[D-387](docs/generated/P6_arc_source_design.md) separated the source mapping and its brightness scale from the weights assigned to visible pixels. Changing the mapping and scale together had the larger effect across nearby sites and controls.
+
+**Next question · D-388.** Does the result come from the ray mapping or the brightness scale?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

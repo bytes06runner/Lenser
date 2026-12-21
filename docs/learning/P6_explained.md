@@ -1081,3 +1081,12 @@ The [ResNet chart](../generated/figures/p3_resnet_training.svg)
 tracks average validation accuracy at each completed epoch. Its
 endpoint labels can differ from the benchmark table because that
 table evaluates selected checkpoints on a separate test set.
+
+### D-387 · Which input changes the weights?
+
+The fit predicts the missing light from the visible parts of the arc.
+It must decide which points on the background galaxy those pixels
+show and how much to trust each measurement. On these examples,
+changing the map and brightness scale together moved the scores
+much more than changing the trust assigned to the visible pixels.
+This holds even for images with no added halo.

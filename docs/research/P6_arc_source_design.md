@@ -62,3 +62,16 @@ All swaps are diagnostic. They hold correlated downstream quantities
 fixed and cannot by themselves establish which fit is correct.
 These repeated views do not provide independent validation.
 Keep the detector unchanged and the final holdout sealed.
+
+## Reading the [D-387 report](../generated/P6_arc_source_design.md)
+
+Changing the complete source design had a much larger effect than
+changing the exterior precision in every nearby injection and control.
+The lead survived reversing the order. Changing only exterior precision
+left the nearby injected winners unchanged from either original fit.
+The design switch favored B’s winner over A’s in the signed attribution
+at each nearby injected site, yet its regional contribution favored
+outside. A preferred trial in one fit need not be a better location.
+
+D-388 qualifies under the stated rule. Separate the scale from the
+rays before drawing conclusions about the mapping.

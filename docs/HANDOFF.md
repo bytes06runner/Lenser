@@ -1,7 +1,13 @@
 # HANDOFF
-Updated: 2026-12-21 18:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 22:25 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-387 complete. [Source design](generated/P6_arc_source_design.md)
+  led exterior precision in nearby injections and controls. The
+  [review](audits/P6_arc_source_design_review.md) covers the separate
+  digest replay and independent numerical check. Holdout sealed.
+
+### Prior checkpoint
 - Documentation update only. [README](../README.md) now plots D-386
   and the ResNet training histories. Run `make readme` to rebuild
   the charts. No new experiment or holdout access. Resume at D-387
@@ -517,11 +523,9 @@ Updated: 2026-12-21 18:27 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-387 proposed. Read the [follow-up](research/P6_arc_anchor_covariance.md).
-  Separate the geometry-dependent source designs from exterior pixel
-  precision inside S. Preserve the prior, masks and all D-386 switch
-  contexts. Require endpoint and signed attribution closure. Check
-  controls, regional maxima, full rankings and injected response.
+- D-388 qualifies. Use the [planned split](research/P6_arc_source_design.md)
+  in the same score archive. Run the report with --split-design.
+  Compare the ray mapping with the exterior peak in counts.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -584,6 +588,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_source_design.md docs/generated/P6_arc_source_design.md docs/audits/P6_arc_source_design_review.md
 cat docs/research/P6_arc_anchor_covariance.md docs/generated/P6_arc_anchor_covariance.md docs/audits/P6_arc_anchor_covariance_review.md
 cat docs/research/P6_arc_anchor_effects.md docs/generated/P6_arc_anchor_effects.md docs/audits/P6_arc_anchor_effects_review.md
 cat docs/research/P6_arc_paired_regions.md docs/generated/P6_arc_paired_regions.md docs/audits/P6_arc_paired_regions_review.md
@@ -600,6 +605,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_source_design_report.py
 .venv/bin/python scripts/s3_arc_anchor_covariance_report.py
 .venv/bin/python scripts/s3_arc_anchor_effects_report.py
 .venv/bin/python scripts/s3_arc_paired_regions_report.py
