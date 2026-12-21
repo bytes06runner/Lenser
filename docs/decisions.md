@@ -5255,3 +5255,12 @@ fits increase all observed control peaks without improving nearby
 nearest or tolerance counts. Keep the detector fixed. Next check
 physical template fidelity on the wide support and keep exact-center
 closure separate from grid ranking.
+
+### D-377 | Cross physical ingredients on the wide cubic maps
+
+Run the [wide physical comparison](research/P6_arc_wide_physics.md)
+after checking archive identities, exposure hashes and native timing.
+Use the existing development data and local bounded workers. Separate
+pixel sampling and padding, then cross the source, smooth ray mapping
+and halo profile. Verify center closure outside the ranked grid.
+Never change the detector or access the sealed ladder.
