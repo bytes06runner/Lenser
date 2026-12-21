@@ -160,6 +160,17 @@ def report(pairs,tol):
         if r['gap'] is not None:
             x,y,v,signed = r['gap']
             line(label,kind,x,y,fmt(v.sum()),*values(v),*values(signed[0]),*values(signed[1]))
+    W.title('Descriptive check · changing S alone from the A fit')
+    print('Freeze A prediction and template. Compare the two original winners and separately '
+          're-rank the whole grid. Gaps are B winner minus A winner. Only nearby injections '
+          'with distinct unique winners enter this check.\n')
+    line('Site','A winner','B winner','A gap','Gap after S swap','Full-grid winner after S swap')
+    line('---',*(['---:']*5))
+    for label,_,name,r in near:
+        if name=='Injected' and r['gap'] is not None:
+            x,y,_,_ = r['gap']
+            base,swap = (r['scores']['AA'][k] for k in ('AAA','ABA'))
+            line(label,x,y,fmt(base[y]-base[x]),fmt(swap[y]-swap[x]),ids(W.peaks(swap,range(len(swap)))))
     W.title('Regional gap and no-halo maximum')
     print('For injections use best inside minus best outside. Positive favors inside. '
           'N/A means a region has no trial. For controls use maximum score. '
