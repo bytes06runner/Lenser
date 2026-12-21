@@ -5284,3 +5284,10 @@ effects of smooth-residual removal. Exact localization remains weak
 with supplied patterns under fresh direct noise. Keep the current
 detector. Compare noise-aware weighting with intrinsic separation
 of nearby trial responses in the same projected measurements.
+
+## D-379 · Conditional grid separation and noise weighting
+
+Compare the current score with a common-covariance Gaussian rule on
+the same compressed development maps. [Plan](research/P6_arc_grid_information.md).
+Use ideal trial discrimination and actual off-grid rankings separately.
+Keep the detector frozen.
