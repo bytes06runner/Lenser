@@ -28,3 +28,15 @@ def test_paired_regional_scores_and_blinding():
     np.testing.assert_array_equal(scores(y,z+(~(e|h)))['full'],result['full'])
     with pytest.raises(ValueError):
         R.region_scores(y,z,e,e,op,c,x)
+
+
+def test_gate_requires_both_nearest_improvements_and_all_control_safeguards():
+    from scripts import s3_arc_paired_regions_report as R
+    old = dict(inside=True,control=1.,winners=[1])
+    new = dict(old,winners=[0])
+    row = dict(near=True,j=0,base=old,exterior=new,full=new)
+    assert not R.gate([row])
+    row['exterior'] = old
+    assert R.gate([row])
+    row['full'] = dict(new,control=1.1)
+    assert not R.gate([row])
