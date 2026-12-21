@@ -83,7 +83,9 @@ def records():
             if winners!=old['winners'] or len(d)!=len(u['b']):
                 raise ValueError('winner mismatch')
             np.testing.assert_allclose(u['profile'].max(),old['control'],rtol=1e-8,atol=1e-8)
-            v.update(winners=winners,hit=v['flag']==j,
+            v.update(winners=winners,eligible=any(d[k]<=tol for k in winners),
+                     in_radius=v['flag'] is not None and bool(d[v['flag']]<=tol),
+                     hit=v['flag']==j,
                      veto=v['flag'] in [k for k in winners if d[k]<=tol],
                      rise=compare(v['b'][j],u['b'][j])=='+')
         yield dict(site=label,near=ref['near'],j=j,control=control,injected=injected)
@@ -121,6 +123,17 @@ def report(rows):
     for a in E.C.ARMS:
         stats,ok = screen(rows,a)
         line(a,'pass' if ok else 'fail',*[count(s) if s else 'N/A' for s in stats])
+    W.title('Which injected winners could be flagged?')
+    print('The screen above counts all injected disks. Here the first fraction includes only '
+          'disks with at least one measured winner within the inherited tolerance. '
+          'The second is an additional check for any flag within that radius, even away '
+          'from a winning or nearest trial, across all injected disks.\n')
+    line('Basis','Eligible winner flagged','Any flag inside radius')
+    line('---','---:','---:')
+    for a in E.C.ARMS:
+        inj = [r['injected'][a] for r in rows]
+        eligible = [v['veto'] for v in inj if v['eligible']]
+        line(a,count(eligible) if eligible else 'N/A',count([v['in_radius'] for v in inj]))
     W.title('Attribution at unique positive control maxima')
     print('Dominance compares absolute magnitudes in signed projection space. '
           'The last column counts positive noise contributions at those trials.\n')
