@@ -41,7 +41,7 @@ def project(v, y, arm):
     slope = ab/bb
     out = v - slope*y
     c = metric(out, arm)
-    B.F.close(c@b, 0.)
+    B.F.close((c@b)/max(1., np.sqrt(aa*bb)), 0.)
     B.F.close(c@c, aa - ab*slope)
     return out, dict(slope=float(slope), cosine=float(ab/np.sqrt(aa*bb)) if aa else None,
                      removed=float(ab**2/(aa*bb)) if aa else None)
@@ -146,7 +146,7 @@ def run(report):
         if not doc['results']['complete'] or D.B.D.archive(doc, __file__, seed) != plan:
             raise ValueError('invalid archive')
         D.B.D.check(rows, doc['results']['rows'])
-        display(doc['results']['rows'])
+        display(doc['results']['rows'], plan['tolerance'])
         return
     p = provenance.collect(seed=seed, config=dict(plan, fingerprint=stamp), entry_point=__file__,
                            dataset_version='D-361 development pairs and D-372 control patterns',
@@ -164,7 +164,7 @@ def checks(row, arm):
             *(compare(new[k]['value'], old[k]['value']) in ('+', 'tie') for k in ('direct', 'paired'))]
 
 
-def display(rows):
+def display(rows, tol):
     near = [r for r in rows if r['near']]
 
     def count(v):
@@ -191,6 +191,25 @@ def display(rows):
     print('\nSigned nearest values use central-score anchoring. Equal subtraction preserves the '
           'paired response by construction. Projection fits an amplitude per map. '
           'The centered variant changes the metric only.\n')
+    print(f'Additional descriptions for nearby pairs, outside the screen. Within tolerance uses '
+          f'the inherited radius of {tol:.5g} arcsec. An improved margin means the nearest '
+          'trial gained against the strongest rival, which may change between methods. '
+          'Removed fractions summarize contrasts across the grid, not lost light.\n')
+    print('Method | Within tolerance | Improved margin | Direct wins | Paired wins | Median direct removed | Median paired removed')
+    print('---|---:|---:|---:|---:|---:|---:')
+    for arm in ARMS:
+        data = [r['arms'][arm] for r in near]
+        ds = [v['injected']['distance'] for v in data]
+        gains = [compare(v['injected']['margin'], r['arms']['original']['injected']['margin']) == '+'
+                 for v, r in zip(data, near, strict=True)]
+        wins, medians = [], []
+        for k in ('direct', 'paired'):
+            wins.append(count([v[k]['winners'] == [r['nearest']] for v, r in zip(data, near, strict=True)]))
+            removed = [v['overlap'].get(k, {}).get('removed') for v in data]
+            medians.append('N/A' if None in removed else fmt(np.median(removed)))
+        print(arm, count([d is not None and d <= tol for d in ds]),
+              count(gains) if arm != 'original' else '—', *wins, *medians, sep=' | ')
+    print()
     print('Galaxy | Site | Stream | Nearby | Nearest index | Method | Control peak | Distance (arcsec) | Rank | Margin | Direct | Paired')
     print('---|---:|---|---|---:|---|---:|---:|---:|---:|---:|---:')
     for r in rows:
