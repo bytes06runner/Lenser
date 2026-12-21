@@ -40,3 +40,17 @@ B. Mixed effects rule out blanket subtraction. If even supplied,
 residual-free patterns seldom win exactly, quantify resolution versus
 noise before changing reconstruction again. No changes to the detector,
 selection, thresholds or sealed holdout.
+
+## Reading the [replay](../generated/P6_arc_joint_risk.md)
+
+The archived noise-only draws favor the correct neighborhood, yet
+the nearest trial still loses. In the fresh-noise calculation, removing
+the smooth term improves exact ranking probabilities in most nearby
+views but hurts in stream A at site 113. At site 114 the supplied
+bank loses radius probability in both streams even as nearest chances
+rise. Correcting a spatial offset can change which nearby peak wins.
+
+This rules out a uniform benefit on these maps. The supplied bank
+still has weak nearest probabilities without the residual. Compare
+the information in neighboring trials with what the current score
+uses. Keep the no-halo maximum and the original radius in view.

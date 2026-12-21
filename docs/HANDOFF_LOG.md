@@ -803,3 +803,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   factor on the difficult site. Observed ranking still fails.
 - [Plan](research/P6_arc_wide_physics.md) and [checks](audits/P6_arc_wide_physics_review.md).
   Local run complete. No detector change. Keep v3 sealed.
+
+## 2026-12-21 16:23 IST | P6 Stage 3 | D-378 | f23de2e
+
+- D-378 complete. [Conditional noise replay](generated/P6_arc_joint_risk.md)
+  shows weak nearest wins even with supplied inputs and the smooth
+  residual removed. Neighborhood changes vary by stream and site.
+- [Protocol](research/P6_arc_joint_risk.md) and [checks](audits/P6_arc_joint_risk_review.md).
+  Pinned archives only. Detector unchanged. Keep v3 sealed.

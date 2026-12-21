@@ -972,3 +972,13 @@ when strength could vary. Correcting geometry or the halo profile
 alone did not. On the actual noisy simulation the reconstruction
 mistakes are still in the image. Even the ideal pattern failed to
 put the nearest point first there.
+
+### D-378 · A neighborhood and an address
+
+A noisy picture can still put the peak in the right neighborhood
+while swapping the order of neighboring trial locations. The
+[joint replay](../generated/P6_arc_joint_risk.md) changes the noise
+on the whole map together. Nearby guesses share pixels. Clearing
+the smooth reconstruction error sometimes makes the neighborhood
+guess worse. Even with supplied light, picking the nearest point
+remains difficult. The exercise freezes a fit made from noisy data.

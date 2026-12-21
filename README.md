@@ -56,6 +56,7 @@ left a neighboring pattern better aligned in both views of the difficult region.
 images without a halo rose, with no gain in nearby location counts.
 [Supplying the simulated source light](docs/generated/P6_arc_wide_physics.md) restored the isolated
 nearest ranking with adjustable strength. Even fully supplied templates missed on observed maps.
+The [whole-grid noise replay](docs/generated/P6_arc_joint_risk.md) shows why the correct neighborhood can survive while the nearest point loses. Removing the smooth error helps unevenly.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

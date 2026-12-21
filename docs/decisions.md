@@ -5278,3 +5278,9 @@ Use the [fixed-fit protocol](research/P6_arc_joint_risk.md) and
 archived development moments to separate location competition from
 persistent residual bias. Keep controls, repeats and supplied inputs
 explicit. No model selection on these outcomes.
+
+The [whole-grid replay](generated/P6_arc_joint_risk.md) shows mixed
+effects of smooth-residual removal. Exact localization remains weak
+with supplied patterns under fresh direct noise. Keep the current
+detector. Compare noise-aware weighting with intrinsic separation
+of nearby trial responses in the same projected measurements.
