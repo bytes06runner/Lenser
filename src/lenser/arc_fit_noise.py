@@ -82,7 +82,7 @@ def leader(values):
 
 
 def route(groups):
-    if not groups:
-        raise ValueError('no galaxies')
+    if not groups or any(np.shape(v) != (3,len(LABELS)) for v in groups.values()):
+        raise ValueError('missing galaxy metrics')
     winners = {leader(metric) for metrics in groups.values() for metric in metrics}
     return next(iter(winners)) if len(winners) == 1 and 'tie' not in winners else 'mixed'

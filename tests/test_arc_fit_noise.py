@@ -72,3 +72,16 @@ def test_route_requires_unanimous_galaxy_metrics_and_ignores_roundoff():
     assert F.route({1:a,2:a}) == 'interaction'
     assert F.route({1:a,2:[*a[:2],[4,3,2,1]]}) == 'mixed'
     assert F.route({1:[[1,1+np.finfo(float).eps,0,0]]*3}) == 'mixed'
+
+
+def test_equal_site_means_before_galaxy_vote_and_missing_metric_refusal():
+    from scripts.s3_arc_fit_noise_report import aggregate
+    x = np.tile([1,0,0,0], (3,1))
+    y = np.tile([0,2,0,0], (3,1))
+    g = aggregate({(1,1):(x,None),(1,2):(y,None),(2,1):(x,None)})
+    F.close(g[1], (x+y)/2)
+    assert F.route(g) == 'mixed'
+    with pytest.raises(ValueError, match='missing'):
+        F.route({1:x[:2]})
+    with pytest.raises(ValueError, match='incomplete'):
+        aggregate({(1,1):(x[:2],None)})
