@@ -63,7 +63,7 @@ def mask(image, keep):
     return np.where(keep.reshape(image.shape), image, 0.)
 
 
-def frozen(item):
+def frozen(item, *, with_design=False):
     (task, site, records), ref, old = item
     if task[2] != 0:
         raise ValueError('controls only')
@@ -73,7 +73,7 @@ def frozen(item):
     hidden = np.where(keep.reshape(image.shape), image, np.nan)
     masked = mask(image, keep)
     np.testing.assert_array_equal(masked, mask(hidden, keep))
-    x, peak, k, held, var, _, _, op, cov, _, small = E.exterior(masked, site, records)
+    x, peak, k, held, var, prior, source, op, cov, _, small = E.exterior(masked, site, records)
     np.testing.assert_array_equal(k, keep)
     grid = np.asarray(records[-1]['grid'])
     F.close(grid[0], D.B.grid[site])
@@ -107,7 +107,11 @@ def frozen(item):
     state = dict(stream=task[3], digest=task[4], fit=records[2]['digest'], peak=float(peak),
                  weights=np.quantile(1/var[keep], [0,.5,1]).tolist(),
                  bound=np.flatnonzero(bound).tolist(), native=native)
-    return dict(keep=keep, held=held, mean=mu, sky=sky, grid=grid, optics=optics, op=op,
+    extra = {}
+    if with_design:
+        _, _, jac = E.D.P.C.operators(model,x,peak)
+        extra = dict(source=source, peak=peak, var=var, prior=prior, jac=jac)
+    return dict(keep=keep, held=held, mean=mu, sky=sky, grid=grid, optics=optics, op=op, **extra,
                 y=y, lower=lower, templates=templates, scores=bank['scores'], state=state)
 
 
