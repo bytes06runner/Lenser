@@ -90,3 +90,18 @@ def test_clear_win_needs_both_unique_location_and_strict_control_separation():
     assert evaluate(np.array([3.,1.]),c,0)==(True,True,1.)
     for v in ([2.,1.],[3.,3.],[0.,-1.]):
         assert not evaluate(np.array(v),c,0)[1]
+
+
+def test_direct_term_removal_precedes_profiling_and_changes_rival():
+    from scripts.s3_arc_source_transfer import replay,outcome
+    a = dict(scores=[3.,0.,1.],terms=[[-1.,2.,1.],[5.,-1.,1.],[0.,0.,0.],[-1.,-1.,-1.]])
+    b = dict(scores=[3.,0.,1.],terms=[[-1.,2.,1.],[5.,-1.,1.],[0.,0.,0.],[-1.,-1.,-1.]])
+    off,on = replay(a,b)
+    np.testing.assert_allclose(off,[0.,1.,.25])
+    np.testing.assert_allclose(on,[4.,.25,1.])
+    c = np.array([0.,3.,0.])
+    assert outcome(off,c,0)['rivals']==[1]
+    assert outcome(on,c,0)['rivals']==[2]
+    assert not outcome(off,c,0)['win'] and outcome(on,c,0)['clear']
+    with pytest.raises(AssertionError):
+        replay(a,dict(b,scores=[1.,1.,1.]))
