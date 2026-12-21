@@ -231,7 +231,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-387](docs/generated/P6_arc_source_design.md) separated the source mapping and its brightness scale from the weights assigned to visible pixels. Changing the mapping and scale together had the larger effect across nearby sites and controls.
 
-**Next question · D-388.** Does the result come from the ray mapping or the brightness scale?
+[D-388](docs/generated/P6_arc_source_scale.md) found that moving the fitted rays on the source grid changed the scores much more than the exposure’s brightness scale. The same pattern appeared without a halo.
+
+**Next question · D-389.** Does that effect keep its direction when we hold each other setting fixed?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

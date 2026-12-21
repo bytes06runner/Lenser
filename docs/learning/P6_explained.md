@@ -1090,3 +1090,12 @@ show and how much to trust each measurement. On these examples,
 changing the map and brightness scale together moved the scores
 much more than changing the trust assigned to the visible pixels.
 This holds even for images with no added halo.
+
+### D-388 · Brightness or position?
+
+Even after we kept the brightness scale fixed, moving where the
+lens traced the light on the source grid changed the scores. The
+same effect appears without an added halo. Which location wins
+can change even though the telescope recorded the same pixels.
+The result alone cannot distinguish a physically incorrect lens
+from an accurate mapping sampled on a coarse grid.

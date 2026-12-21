@@ -5404,3 +5404,11 @@ the stated follow-up rule. No detector selection or fresh evaluation.
 [verification](audits/P6_arc_source_design_review.md). Complete design
 led consistently. Proceed to the planned scale check. Leave the
 detector unchanged. The archive includes all switch combinations.
+
+## D-388 · Separate ray mapping from peak normalization
+
+The [conditional comparison](generated/P6_arc_source_scale.md)
+qualified under D-387. Fitted mapping led consistently over the
+observed brightness scale. The [review](audits/P6_arc_source_scale_review.md)
+identified context dependence in regional effects. Investigate it
+before changing weights.

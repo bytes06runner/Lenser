@@ -900,3 +900,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   led exterior precision in nearby injections and controls. The
   [review](audits/P6_arc_source_design_review.md) covers the separate
   digest replay and independent numerical check. Holdout sealed.
+
+## 2026-12-21 22:26 IST | P6 Stage 3 | D-388 | e7837e3
+
+- D-388 complete. [Fitted mapping](generated/P6_arc_source_scale.md)
+  led over peak normalization in nearby injections and controls.
+  [Review](audits/P6_arc_source_scale_review.md) notes that an
+  individual regional effect can oppose the aggregate. Holdout sealed.

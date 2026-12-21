@@ -1,7 +1,13 @@
 # HANDOFF
-Updated: 2026-12-21 22:25 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 22:26 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-388 complete. [Fitted mapping](generated/P6_arc_source_scale.md)
+  led over peak normalization in nearby injections and controls.
+  [Review](audits/P6_arc_source_scale_review.md) notes that an
+  individual regional effect can oppose the aggregate. Holdout sealed.
+
+### Prior checkpoint
 - D-387 complete. [Source design](generated/P6_arc_source_design.md)
   led exterior precision in nearby injections and controls. The
   [review](audits/P6_arc_source_design_review.md) covers the separate
@@ -523,9 +529,9 @@ Updated: 2026-12-21 22:25 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-388 qualifies. Use the [planned split](research/P6_arc_source_design.md)
-  in the same score archive. Run the report with --split-design.
-  Compare the ray mapping with the exterior peak in counts.
+- D-389 proposed. Inspect mapping interactions within the existing
+  score archive before new fitting. Separate dependence on peak
+  and precision from changes across the surrounding fit settings.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -588,6 +594,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_source_scale.md docs/generated/P6_arc_source_scale.md docs/audits/P6_arc_source_scale_review.md
 cat docs/research/P6_arc_source_design.md docs/generated/P6_arc_source_design.md docs/audits/P6_arc_source_design_review.md
 cat docs/research/P6_arc_anchor_covariance.md docs/generated/P6_arc_anchor_covariance.md docs/audits/P6_arc_anchor_covariance_review.md
 cat docs/research/P6_arc_anchor_effects.md docs/generated/P6_arc_anchor_effects.md docs/audits/P6_arc_anchor_effects_review.md
@@ -605,6 +612,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_source_design_report.py --split-design
 .venv/bin/python scripts/s3_arc_source_design_report.py
 .venv/bin/python scripts/s3_arc_anchor_covariance_report.py
 .venv/bin/python scripts/s3_arc_anchor_effects_report.py
