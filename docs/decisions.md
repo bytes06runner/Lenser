@@ -5424,3 +5424,10 @@ effect on original winner contrasts kept its direction at nearby
 injections. The regional effect could reverse with the surrounding fit.
 No peak or precision interaction rivaled the average geometry effect
 there. Investigate the remaining fit inputs.
+
+## D-390 · Trace geometry interactions to individual outer inputs
+
+Use the [edge comparison](research/P6_arc_source_outer.md). An
+independent calculation previewed nearby reversal counts while
+reviewing D-389. Treat this extension as exploratory. Check all sites
+and magnitudes through a separate binary expansion.
