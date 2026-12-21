@@ -5436,3 +5436,10 @@ and magnitudes through a separate binary expansion.
 covariance interacts most strongly with geometry across the nearby
 grids. Regional effects disagree by site. A stabilization screen
 is warranted using complete covariance estimates from both fits.
+
+## D-391 · Test a common precision for location scores
+
+Use the [candidate screen and bound](research/P6_arc_source_pool.md).
+Both fits provide a covariance for the same pixels. Preserve complete
+blocks and score every native trial, with separate evaluation of
+signal transfer and control maxima.
