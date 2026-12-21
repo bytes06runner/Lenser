@@ -5545,3 +5545,9 @@ margin. Retain all sites and both bases.
 the direct halo projection is canceled by smooth mismatch in both
 fits. Noise by itself also prevents nearest wins at the tested
 level. Keep the holdout closed.
+
+## D-400 · Bound the effect of partial residual suppression
+
+Use the [feasibility plan](research/P6_arc_source_feasibility.md).
+Test all trial and matched control comparisons at the same retained
+fractions. Never use a truth-selected correction to score an image.
