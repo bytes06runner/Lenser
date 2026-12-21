@@ -75,6 +75,12 @@ def read():
             x.update(control=max(c['scores'][name]),variance=float(v[j,j]+v[k,k]-2*v[j,k]))
             out[name] = x
         D.B.D.check(W.measure(np.array(i['scores']['base']),d,j,plan['tolerance']),prev['observed']['both'])
+        total = M.grid_matrix(m['noise'],len(d))
+        held = total[j,j]+total[k,k]-2*total[j,k]-out['base']['variance']
+        if held<0 or out['base']['variance']<=0:
+            raise ValueError('invalid variance partition')
+        for name in A.ARMS:
+            out[name]['total'] = float(held+out[name]['variance'])
         results.append(out)
     if by_key:
         raise ValueError('extra exposure')
@@ -96,6 +102,17 @@ def report(rows,tol):
         lower = [W.I.compare(r[k]['variance'],r['base']['variance'])=='-' for r in rows if r['near']]
         line(k,count(wins),count(inside),count(lost),count(raised),count(lower),
              ('pass' if ok else 'fail') if k=='source' else 'reference')
+    W.title('Post hoc · How much of the direct variance moved?')
+    print('Mean fractional decrease per nearby view for the same fixed rival score difference. '
+          'Total adds back the unchanged held-pixel noise from D-377. '
+          'This excludes nonlinear refit variability and smooth reconstruction error.\n')
+    line('Arm','Exterior decrease','Total decrease','Rank improved','Rank worsened')
+    line('---','---:','---:','---:','---:')
+    sub = [r for r in rows if r['near']]
+    for name in A.ARMS[1:]:
+        line(name,*(fmt(np.mean([1-r[name][k]/r['base'][k] for r in sub])) for k in ('variance','total')),
+             count([r[name]['rank']<r['base']['rank'] for r in sub]),
+             count([r[name]['rank']>r['base']['rank'] for r in sub]))
     W.title('All paired views')
     print('Distance in arcsec. Exterior variance is for the nearest minus fixed D-379 rival contrast '
           'on the injected map. The variance uses simulator inputs only for diagnosis. '
