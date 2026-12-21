@@ -26,3 +26,13 @@ def test_prediction_can_cancel_common_direction_but_preserve_difference():
     np.testing.assert_allclose(pack['residual'], [0.,0.,2.])
     with pytest.raises(ValueError,match='non-nested'):
         H.path(u,np.ones(2),e,~e,np.ones((1,1)),np.array([[1.,-2.]]),np.array([[2.]]))
+
+
+def test_report_uses_archived_grid_and_excludes_the_injected_center():
+    from scripts import s3_arc_information_path_report as T
+    v = np.array([[2.,1.],[1.,4.]])
+    g = np.array([[1.,.5],[.5,3.]])
+    m = dict(gram=H.P.packed(g)+[81.,99.,200.],noise=H.P.packed(v)+[500.,1.,3.],
+             terms=[[0.,0.,0.],[2.,4.,17.],[1.,2.,31.]])
+    x = np.column_stack([g,[2.,4.],[1.,2.]])
+    np.testing.assert_allclose(T.archived_grid(m,2),x.T@np.linalg.solve(v,x))
