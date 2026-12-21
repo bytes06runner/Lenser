@@ -738,3 +738,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   [independent review](audits/P6_arc_covariance_review.md). Only existing
   development controls were used. No numerical or GPU job is active.
   Keep v3 sealed. No detector or threshold changes.
+
+## 2026-12-21 10:57 IST | P6 Stage 3 | D-371 | 90c0dc0
+
+- D-371 complete. [Opposite-exposure results](generated/P6_arc_directional_risk.md)
+  show positive ranking but inconsistent improvement over measurement
+  alone. Fixed-fit mismatch raises expected error above the quote.
+  These are reused controls, with no new localization result.
+- [Protocol and proposed next step](research/P6_arc_directional_risk.md)
+  and [audit](audits/P6_arc_directional_risk_review.md). No active
+  numerical or GPU job. No reweighting. Keep v3 sealed.

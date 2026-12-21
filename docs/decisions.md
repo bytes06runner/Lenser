@@ -5164,3 +5164,10 @@ fresh-draw risk. Compare within-disk ranks against measurement alone
 and after dividing out that reference. Require agreement across
 galaxies, orders and omissions. Both exposures influenced historical
 site selection. This is a development diagnostic only.
+
+[D-371 results](generated/P6_arc_directional_risk.md) show positive
+rank agreement but inconsistent gain over the measurement reference.
+The conditional expected error exceeds quoted variance despite fresh
+noise alone falling below it. Retain the current detector. Check whether
+signed smooth mismatch transfers across fits before attempting any
+correction. No new calibration or localization claim.

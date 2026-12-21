@@ -80,3 +80,63 @@ Even a pass requires fresh development confirmation. If mixed or
 negative, keep the detector unchanged and separate systematic bias
 from noise propagation before considering any reweighting. Never
 tune weights on these controls.
+
+## Interpretation
+
+[Results and individual omissions](../generated/P6_arc_directional_risk.md) · [Independent checks](../audits/P6_arc_directional_risk_review.md)
+
+The quoted variance ranks positively against opposite-exposure error
+and conditional expected error in every galaxy and order, including
+the omissions. The advantage over the measurement-only reference
+changes sign. Ranking after normalizing by that reference is also
+inconsistent. The incremental warning criterion therefore fails.
+The measurement-only reference shares the full fitted filter. It is
+a control for directional amplitude, not a separately fitted detector.
+
+For the complete galaxy means the quoted variance exceeds fresh
+noise variance but falls below expected squared error. Both directions
+survive the omissions. The projected mean mismatch accounts for the
+difference. Observed opposite-exposure errors also exceed the quote
+on average in each galaxy and order, but one omission reverses this
+comparison. A single global scale adjustment would ignore substantial
+differences between regions. We made no such adjustment.
+
+The smooth mismatch is persistent in expectation **at a fixed fit**.
+Its sign and location may change under a different fit. Nothing here
+establishes that it can be subtracted from an image without removing
+a halo. These ratios concern squared errors in linear contrasts,
+not positions, detection probabilities or physical brightness.
+
+## Reproduction
+
+The producer at e25b2bb requires a separate clean checkout without
+its output, the development assets and [thread settings](../HANDOFF.md).
+The report at 90c0dc0 rechecks the existing archive and its parent
+chain. The descriptive omission table also gives the squared mismatch
+share of expected error and the held share of noise.
+
+```sh
+.venv/bin/python scripts/s3_arc_directional_risk.py
+.venv/bin/python scripts/s3_arc_directional_risk_report.py
+```
+
+## Proposed D-372 · Does the signed mismatch survive a different fit?
+
+Begin with the existing D-366, D-367 and D-371 archives. The D-367
+native mean-input projections in each fixed bank contain both fits
+on the same simulator mean. Replay the matching D-371 bias first.
+For each fixed bank compare the signed projected mismatch under the
+other fit with the native one. Keep the bank, pixel order and offsets
+fixed. Separate the shared signed mean from the half difference and
+check energy closure. Report the change in squared bias from using the
+other fit's projected mean error as a hypothetical correction relative
+to zero correction. Retain the fresh noise floor and compare both
+directions, all regions, equal-disk galaxy summaries and omissions.
+Specify numerical ties, missing cases and routing before calculation.
+
+This diagnostic uses simulator truth. It is deliberately different
+from using an observed second exposure as a correction, which could
+subtract the same halo twice. If signed mismatch fails to transfer,
+do not try to learn a common subtraction. If it transfers, test
+signal preservation with the archived paired injection responses
+before proposing any image-only correction. Keep the holdout sealed.

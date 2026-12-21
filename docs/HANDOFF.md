@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-21 10:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 10:57 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-371 complete. [Opposite-exposure results](generated/P6_arc_directional_risk.md)
+  show positive ranking but inconsistent improvement over measurement
+  alone. Fixed-fit mismatch raises expected error above the quote.
+  These are reused controls, with no new localization result.
+- [Protocol and proposed next step](research/P6_arc_directional_risk.md)
+  and [audit](audits/P6_arc_directional_risk_review.md). No active
+  numerical or GPU job. No reweighting. Keep v3 sealed.
+
+### Prior checkpoint
 - D-370 complete. [Covariance swaps](generated/P6_arc_covariance.md)
   split the baseline between galaxy and lens uncertainty. Measurement
   variance never leads the galaxy averages. Reversal evidence is mixed
@@ -381,10 +390,11 @@ Updated: 2026-12-21 10:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-371 proposed. Specify the directional prediction check in the
-  [plan](research/P6_arc_covariance.md). Verify the simulator noise
-  law, then compare native trial uncertainty to squared bias, propagated
-  noise and the opposite exposure at fixed fit. No weight tuning.
+- D-372 proposed. Use archived native mean projections in both
+  banks to check whether signed mismatch transfers between fits.
+  Specify the [diagnostic](research/P6_arc_directional_risk.md)
+  first. No simulator truth in the detector. Retain the paired
+  signal-preservation requirement before considering a correction.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -451,6 +461,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_directional_risk_report.py
 .venv/bin/python scripts/s3_arc_covariance_report.py
 .venv/bin/python scripts/s3_arc_filter_cross_report.py
 .venv/bin/python scripts/s3_arc_supply_report.py

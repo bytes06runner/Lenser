@@ -887,3 +887,18 @@ The estimate of noise in the measured pixels never led a galaxy
 average. Noise can still make the fits themselves worse. A changing
 weight might be useful if it correctly warns us about a real error.
 Next we need to check that prediction against another exposure.
+
+### D-371 · Does a warning carry over to another picture?
+
+Imagine photographing the same arc twice. We used one picture to set
+the model, then kept it fixed and checked the other picture. We also
+switched their roles. The model generally gave bigger warnings where
+the errors turned out to be larger. A simpler estimate using the same
+pattern and only measurement uncertainty often did nearly as well.
+
+[The size of the errors](../generated/P6_arc_directional_risk.md)
+was the bigger surprise. The model allowed enough uncertainty for the
+random noise on average. It missed a recurring difference between
+the reconstructed and simulated galaxy at a fixed fit. We still need
+to check whether that difference points the same way when we fit the
+other picture. These images contain no added halo.
