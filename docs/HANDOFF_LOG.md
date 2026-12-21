@@ -1023,3 +1023,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Direct held noise was separated. Exterior noise still affects the fits.
   No localization gain, no detector changes. Producer 42b0972, archive
   d76c1bc. Preserve prior results. Holdout sealed. No GPU jobs pending.
+
+## 2026-12-22 00:54 IST | P6 Stage 3 | D-404 research only | f213640
+
+- Planning checkpoint only. Read the [D-404 build sheet](research/P6_D404_plan.md)
+  first. D-403 at `f213640` is the latest experiment. No D-404 code,
+  measurements or jobs yet. No change to the detector or sealed holdout.
+  The sheet covers the literature, DeepLense source review, patent
+  search limitations, checks, decision branches and independent evaluation.
+  Start by freezing the comparison. Keep all existing archives intact.

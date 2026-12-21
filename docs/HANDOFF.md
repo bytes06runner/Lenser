@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-22 00:38 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 00:54 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- Planning checkpoint only. Read the [D-404 build sheet](research/P6_D404_plan.md)
+  first. D-403 at `f213640` is the latest experiment. No D-404 code,
+  measurements or jobs yet. No change to the detector or sealed holdout.
+  The sheet covers the literature, DeepLense source review, patent
+  search limitations, checks, decision branches and independent evaluation.
+  Start by freezing the comparison. Keep all existing archives intact.
+
+### Prior checkpoint
 - D-403 complete. [Shared residuals](generated/P6_arc_shared_residual.md)
   and [audit](audits/P6_arc_shared_residual_review.md). Within each basis
   the signed and positive reconstructions agreed on common-target leaders
@@ -630,7 +638,7 @@ Updated: 2026-12-22 00:38 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-404 proposed. Isolate template transfer versus covariance for
+- [D-404 plan](research/P6_D404_plan.md) ready for implementation. Isolate template transfer versus covariance for
   Native and Cubic on the identical positive refit residual. Revisit
   D-386 and D-398. For each fit swap t = T_H − O T_E and C independently,
   holding µ, trial grids, masks, measured inputs and T fixed. Recompute
@@ -701,6 +709,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D404_plan.md
 cat docs/research/P6_arc_shared_residual.md docs/generated/P6_arc_shared_residual.md docs/audits/P6_arc_shared_residual_review.md
 cat docs/research/P6_arc_exterior_warning.md docs/generated/P6_arc_exterior_warning.md docs/audits/P6_arc_exterior_warning_review.md
 cat docs/research/P6_arc_source_region.md docs/generated/P6_arc_source_region.md docs/audits/P6_arc_source_region_review.md
