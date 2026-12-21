@@ -233,7 +233,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-388](docs/generated/P6_arc_source_scale.md) found that moving the fitted rays on the source grid changed the scores much more than the exposure’s brightness scale. The same pattern appeared without a halo.
 
-**Next question · D-389.** Does that effect keep its direction when we hold each other setting fixed?
+[D-389](docs/generated/P6_arc_source_interactions.md) showed that the apparent effect of changing geometry on the correct neighborhood could reverse with the surrounding fit. The original winner comparison missed this variation.
+
+**Next question · D-390.** Which part of the fit can reverse the regional effect?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

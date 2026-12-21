@@ -38,3 +38,18 @@ measurement uncertainty and incremental lens uncertainty modifies
 that signal before attempting a correction. Otherwise investigate
 the strongest inner interaction. Preserve the original method
 and sealed sample. No tuning on any site.
+
+## Reading the [report](../generated/P6_arc_source_interactions.md)
+
+On nearby injections the geometry change always favors B’s original
+winner over A’s. The sign of the regional change depends on the
+outer setting at 135499/113 and 38709/210. At 135499/114 it stays
+negative. Similarly, matched controls at 135499/114 and 38709/210
+show sign reversals in their maximum. Changing the peak or exterior
+precision at fixed outer settings did not cause these reversals.
+
+The nearest trial actually lost rank across the entire crossing at
+135499/113 and 135499/114 in the A to B direction. Reversing that
+direction exchanges the comparisons. We cannot choose A based on
+those answers. Inspect which outer inputs change the direction of
+the regional effect.

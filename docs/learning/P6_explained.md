@@ -1099,3 +1099,12 @@ same effect appears without an added halo. Which location wins
 can change even though the telescope recorded the same pixels.
 The result alone cannot distinguish a physically incorrect lens
 from an accurate mapping sampled on a coarse grid.
+
+### D-389 · Why comparing just the favorites can mislead
+
+At a given site we compared the locations preferred by the original
+fits. We also let every location compete again, comparing the best
+score near the halo with the best score farther away. A change that
+consistently favors the same original contender can help the correct
+neighborhood in one setting and hurt it in another. That is why we
+keep testing the whole search and the no-halo controls.

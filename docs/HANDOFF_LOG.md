@@ -907,3 +907,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   led over peak normalization in nearby injections and controls.
   [Review](audits/P6_arc_source_scale_review.md) notes that an
   individual regional effect can oppose the aggregate. Holdout sealed.
+
+## 2026-12-21 22:30 IST | P6 Stage 3 | D-389 | b9deb2f
+
+- D-389 complete. [Interactions](generated/P6_arc_source_interactions.md)
+  with exterior peak and precision were small here. Regional changes
+  can reverse across outer settings. [Audit](audits/P6_arc_source_interactions_review.md).
+  The detector and sealed holdout are unchanged.

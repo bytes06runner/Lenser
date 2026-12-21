@@ -5418,3 +5418,9 @@ before changing weights.
 Use the [interaction plan](research/P6_arc_source_interactions.md)
 before considering a change to the detector. Use existing score
 arrays, keep paired controls and report sign reversals explicitly.
+
+[Results](generated/P6_arc_source_interactions.md). The geometry
+effect on original winner contrasts kept its direction at nearby
+injections. The regional effect could reverse with the surrounding fit.
+No peak or precision interaction rivaled the average geometry effect
+there. Investigate the remaining fit inputs.
