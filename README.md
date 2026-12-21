@@ -235,7 +235,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-389](docs/generated/P6_arc_source_interactions.md) showed that the apparent effect of changing geometry on the correct neighborhood could reverse with the surrounding fit. The original winner comparison missed this variation.
 
-**Next question · D-390.** Which part of the fit can reverse the regional effect?
+[D-390](docs/generated/P6_arc_source_outer.md) found that the fitted lens uncertainty interacted most strongly with the ray mapping across nearby grids. The strongest effect on which neighborhood won varied by site.
+
+**Next question · D-391.** Can using both fits for the weights improve location choices without raising no-halo scores?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

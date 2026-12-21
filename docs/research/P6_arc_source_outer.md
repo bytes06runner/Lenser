@@ -35,3 +35,17 @@ Consider a local stabilization test only if an input accounts for
 reversals on multiple nearby sites. Use both fits symmetrically,
 keep inputs image-only and test controls, signal preservation and
 localization together. No picking the better fit for a site.
+
+## Reading the [results](../generated/P6_arc_source_outer.md)
+
+The incremental lens covariance L had the largest interaction with
+geometry over all location contrasts for each nearby injection and
+control. It could reverse the effect on the correct neighborhood at
+135499/113 and 38709/210. The measurement term never did so on the
+nearby injections. But the largest regional interaction was L at
+135499/113, the template at 135499/114 and the exterior predictor
+at 38709/210. Sign counts, size and choice of outcome differ.
+
+Test a symmetric weight rule that keeps the covariance components
+together. Do not carry a preferred exposure from this analysis
+into any score.

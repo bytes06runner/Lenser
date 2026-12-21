@@ -5431,3 +5431,8 @@ Use the [edge comparison](research/P6_arc_source_outer.md). An
 independent calculation previewed nearby reversal counts while
 reviewing D-389. Treat this extension as exploratory. Check all sites
 and magnitudes through a separate binary expansion.
+
+[Results](generated/P6_arc_source_outer.md). The incremental lens
+covariance interacts most strongly with geometry across the nearby
+grids. Regional effects disagree by site. A stabilization screen
+is warranted using complete covariance estimates from both fits.

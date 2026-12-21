@@ -914,3 +914,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   with exterior peak and precision were small here. Regional changes
   can reverse across outer settings. [Audit](audits/P6_arc_source_interactions_review.md).
   The detector and sealed holdout are unchanged.
+
+## 2026-12-21 22:31 IST | P6 Stage 3 | D-390 | c9d7c11
+
+- D-390 complete. [Outer comparisons](generated/P6_arc_source_outer.md)
+  found that incremental lens covariance led the grid interactions.
+  Regional effects varied. [Review](audits/P6_arc_source_outer_review.md).
+  No model change. Holdout sealed.

@@ -1108,3 +1108,11 @@ score near the halo with the best score farther away. A change that
 consistently favors the same original contender can help the correct
 neighborhood in one setting and hurt it in another. That is why we
 keep testing the whole search and the no-halo controls.
+
+### D-390 · Why the same change can help or hurt
+
+Changing our estimate of lens uncertainty can reverse how the
+mapping affects the local search. This setting had the largest
+effect across the grid, but the leading influence on which
+neighborhood wins varied. We therefore check the actual locations
+and no-halo scores before accepting any change.
