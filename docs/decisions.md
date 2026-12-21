@@ -5551,3 +5551,8 @@ level. Keep the holdout closed.
 Use the [feasibility plan](research/P6_arc_source_feasibility.md).
 Test all trial and matched control comparisons at the same retained
 fractions. Never use a truth-selected correction to score an image.
+
+[Bounds](generated/P6_arc_source_feasibility.md) and
+[review](audits/P6_arc_source_feasibility_review.md). Only the cubic
+model allows a shared solution across nearby sites. Check robustness
+and separation from all controls before interpreting feasibility.

@@ -33,3 +33,18 @@ along the equal-scaling line from zero before losing a clear win.
 If even individually optimized fractions fail, stop scalar suppression
 on these maps. A positive result would be an upper bound with truth,
 without identifying a usable method or a physical exposure time.
+
+## Reading the [bounds](../generated/P6_arc_source_feasibility.md)
+
+The nearby sites have no shared solution with the native prediction.
+At 135499/114 no single trial blocks the entire square, but there is
+always some trial that prevents a win. For the cubic prediction there
+is a narrow positive optimum even with the paired controls included.
+The isolated response at 135499/114 already loses, so some residual
+must be helping it. Either error alone at its measured level still
+excludes a clear win.
+
+The linear margin is in model-dependent units. Neither the residual
+components nor their beneficial proportions are observable. Check how
+restricted this feasible region is, and whether comparison with every
+control peak instead of just its paired image eliminates it.

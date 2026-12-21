@@ -255,7 +255,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-399](docs/generated/P6_arc_source_residuals.md) showed that residual galaxy light canceled the nearest halo response at one site. Even after removing that error from the calculation, noise alone still moved the highest score to the wrong point.
 
-**Next question · D-400.** Could jointly reducing both errors recover a clear nearest win, or does the expected halo pattern itself need to change?
+[D-400](docs/generated/P6_arc_source_feasibility.md) found a combination of artificial error reductions where the nearest point wins at each nearby site under cubic reconstruction. This uses hidden simulation information.
+
+**Next question · D-401.** How much error can remain and still allow this result against all controls?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

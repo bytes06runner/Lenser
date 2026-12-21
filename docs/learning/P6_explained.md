@@ -1193,3 +1193,12 @@ to erase its score. In another it made a different spot stand out.
 Removing either the image noise or the reconstruction error alone
 still left the nearest guess wrong on each nearby example. This
 calculation relies on the simulation telling us which part is which.
+
+### D-400 · Can leftover errors ever help?
+
+In the simulation we can turn down the leftover galaxy error and
+the noise separately. With the smoother reconstruction there is a
+combination where all nearby locations win against their own
+controls. Removing both errors entirely loses one of those wins.
+That makes us suspicious of a lucky cancellation. A real detector
+cannot see the separate pieces.

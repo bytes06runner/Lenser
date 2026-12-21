@@ -986,3 +986,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   at 38709/210, competitor amplification at 135499/114 and sensitivity
   to direct noise at 135499/113. [Review](audits/P6_arc_source_residuals_review.md).
   No new independent galaxies. Preserve all scores and the sealed holdout.
+
+## 2026-12-21 23:50 IST | P6 Stage 3 | D-400 | b4c27b9
+
+- D-400 complete. [Feasibility](generated/P6_arc_source_feasibility.md) permits a
+  small positive shared nearby margin only with cubic reconstruction.
+  [Audit](audits/P6_arc_source_feasibility_review.md). This is a
+  mathematical bound. Do not use optimized fractions in a detector.
