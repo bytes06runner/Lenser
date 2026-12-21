@@ -5307,3 +5307,9 @@ The [nested replay](generated/P6_arc_information_path.md) locates
 most of the fixed-rival loss before final compression. Retain the
 guard and detector. Separate exterior cancellation from imported
 noise before proposing any change.
+
+## D-381 · Cross exterior response and exterior measurement noise
+
+[Protocol](research/P6_arc_exterior_split.md) separates response
+subtraction from variability in the external prediction. Use only
+the existing development fits. Preserve the physical guard.
