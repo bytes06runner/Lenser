@@ -47,3 +47,19 @@ If response costs dominate, focus on signal transfer. If imported
 noise dominates, prioritize a lower-variance exterior predictor
 with explicit reconstruction and response checks. If effects vary,
 preserve the disagreement. Do not relax the optical guard.
+
+## Reading the [factorial replay](../generated/P6_arc_exterior_split.md)
+
+Noise imported by the prediction operator costs more separation
+than the response change in every nearby fixed pair. The same
+ordering holds for the actual signal against zero. The latter
+quantity shares its pixels and operator across banks and is counted
+once per view. Response changes can improve separation even while
+noise degrades it. Replacing the profile alone cannot remove this
+noise pathway. The original smooth error was removed here, so the
+diagnostic does not rank that error against the noise.
+
+Disentangle source fitting and the extra lens correction within
+the operator. Both see the same exterior pixels. Their propagated
+noise has a cross term and splitting independent draws would give
+the wrong attribution.

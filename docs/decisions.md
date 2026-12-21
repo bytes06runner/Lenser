@@ -5313,3 +5313,8 @@ noise before proposing any change.
 [Protocol](research/P6_arc_exterior_split.md) separates response
 subtraction from variability in the external prediction. Use only
 the existing development fits. Preserve the physical guard.
+
+[The replay](generated/P6_arc_exterior_split.md) identifies imported
+measurement noise as the larger conditional penalty across nearby
+pairs. Keep the physical guard. Check which part of the exterior
+predictor propagates this noise and how their shared errors interact.

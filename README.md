@@ -59,6 +59,7 @@ nearest ranking with adjustable strength. Even fully supplied templates missed o
 The [whole-grid noise replay](docs/generated/P6_arc_joint_risk.md) shows why the correct neighborhood can survive while the nearest point loses. Removing the smooth error helps unevenly.
 [Noise weighting](docs/generated/P6_arc_grid_information.md) left observed localization counts unchanged. Neighboring trial responses remain hard to distinguish in the compressed scores.
 [Tracing the same neighboring locations](docs/generated/P6_arc_information_path.md) places most of the squared separation loss in pixel exclusion and exterior prediction. The comparison assumes the smooth light is known.
+[Separating response and noise](docs/generated/P6_arc_exterior_split.md) shows a larger cost from imported noise on each nearby pair, conditional on a fixed reconstruction and known smooth light.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

@@ -826,3 +826,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   locates most fixed-pair losses before final compression.
 - [Protocol](research/P6_arc_information_path.md) and [audit](audits/P6_arc_information_path_review.md).
   No active job. Detector unchanged. Keep v3 sealed.
+
+## 2026-12-21 17:29 IST | P6 Stage 3 | D-381 | 2a61d19
+
+- D-381 complete. [Exterior switches](generated/P6_arc_exterior_split.md)
+  show that imported measurement noise dominates the response penalty
+  for nearby views with the original smooth error removed.
+- [Design](research/P6_arc_exterior_split.md) and [review](audits/P6_arc_exterior_split_review.md).
+  Detector unchanged. No active job. Keep v3 sealed.

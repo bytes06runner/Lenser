@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-21 17:25 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 17:29 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-381 complete. [Exterior switches](generated/P6_arc_exterior_split.md)
+  show that imported measurement noise dominates the response penalty
+  for nearby views with the original smooth error removed.
+- [Design](research/P6_arc_exterior_split.md) and [review](audits/P6_arc_exterior_split_review.md).
+  Detector unchanged. No active job. Keep v3 sealed.
+
+### Prior checkpoint
 - D-380 complete. [Information trace](generated/P6_arc_information_path.md)
   locates most fixed-pair losses before final compression.
 - [Protocol](research/P6_arc_information_path.md) and [audit](audits/P6_arc_information_path_review.md).
@@ -459,9 +466,9 @@ Updated: 2026-12-21 17:25 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-381 proposed. Separate halo response subtraction and imported
-  noise in the exterior prediction. Retain the original guard and
-  evaluate both effects on the same development fits.
+- D-382 proposed. Separate exterior noise propagated through the
+  source fit and incremental lens correction. Preserve cross terms
+  and hold response fixed.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -524,6 +531,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_exterior_split.md docs/generated/P6_arc_exterior_split.md docs/audits/P6_arc_exterior_split_review.md
 cat docs/research/P6_arc_information_path.md docs/generated/P6_arc_information_path.md docs/audits/P6_arc_information_path_review.md
 cat docs/research/P6_arc_grid_information.md docs/generated/P6_arc_grid_information.md docs/audits/P6_arc_grid_information_review.md
 cat docs/research/P6_arc_joint_risk.md docs/generated/P6_arc_joint_risk.md docs/audits/P6_arc_joint_risk_review.md
@@ -534,6 +542,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_exterior_split_report.py
 .venv/bin/python scripts/s3_arc_information_path_report.py
 .venv/bin/python scripts/s3_arc_grid_information.py --report
 .venv/bin/python scripts/s3_arc_joint_risk.py --report

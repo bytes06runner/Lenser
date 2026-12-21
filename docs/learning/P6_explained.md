@@ -1001,3 +1001,11 @@ some pixels, subtracts a prediction and turns the remainder into
 scores. The differences shrink most before the final scoring step.
 Some locations look similar from the beginning. These comparisons
 supply the clean galaxy light and cannot be used as blind results.
+
+### D-381 · Why using more pixels can hurt
+
+When we predict one patch from another, the second patch contributes
+both a pattern and random measurement errors. The [separate switches](../generated/P6_arc_exterior_split.md)
+show a larger penalty from carrying in those errors on these nearby
+examples. This calculation supplies clean galaxy light. It does
+not show how to remove errors from a single observed galaxy.
