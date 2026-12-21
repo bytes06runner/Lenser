@@ -48,3 +48,24 @@ def test_reject_bad_matrix_and_data():
 def test_complete_factorial_and_profile_order():
     assert set(P.CUBE) == {'padded', 'S', 'G', 'P', 'SG', 'SP', 'GP', 'SGP'}
     assert len(set(P.ARMS)) == len(P.ARMS) == 10
+
+
+def test_factored_gaps_and_marginal_sign_changes():
+    from scripts import s3_arc_wide_physics_report as R
+    gaps = {k: 5 + 2*('S' in k) - 4*('S' in k and 'P' in k) + 8*(k=='SGP') for k in P.CUBE}
+    assert R.effects(gaps) == dict(S=2,G=0,P=0,SG=0,SP=-4,GP=0,SGP=8)
+    assert dict(R.marginals(gaps, 'S')) == dict(padded=2, P=-2, G=2, GP=6)
+    with pytest.raises(ValueError):
+        R.unpack([1.,2.,1.], 2)
+
+
+def test_center_cannot_enter_peak_or_null_decision():
+    from scripts import s3_arc_wide_physics_report as R
+    data = np.eye(3)
+    t = np.array([[0.,1.,0.],[.5,.25,1.],[0.,0.,0.]])
+    m = P.statistics(data,t)
+    out = R.summarize(m,0,1,np.array([.2,.4]),.3,1.)
+    assert out['observed']['winners']==[1]
+    assert out['isolated']['winners']==[0]
+    assert out['center'] > 0
+    assert out['gap'] > 0
