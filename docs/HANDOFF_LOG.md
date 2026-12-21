@@ -972,3 +972,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   A gain at 38709/210 came with weaker signed responses at 135499/114
   and increased control maxima elsewhere. [Audit](audits/P6_arc_source_crossfit_review.md).
   Stop tuning component swaps. No deployment or holdout use.
+
+## 2026-12-21 23:46 IST | P6 Stage 3 | D-398 | 859b243
+
+- D-398 complete. [Cubic prediction](generated/P6_arc_source_cubic.md)
+  improved held-pixel errors but failed both screens. [Audit](audits/P6_arc_source_cubic_review.md).
+  Producer 93017a5, archive da2f7d4. Replay the report only.
+  Existing detector and sealed holdout unchanged.

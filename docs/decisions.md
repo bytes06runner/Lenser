@@ -5527,3 +5527,9 @@ Use the [cubic reconstruction plan](research/P6_arc_source_cubic.md)
 to change the local design and lens derivative together. Keep the
 finite templates, fitted geometry and variance fixed. No optimization
 over mixtures. The profiled screen is primary.
+
+[Comparison](generated/P6_arc_source_cubic.md) and
+[review](audits/P6_arc_source_cubic_review.md). Errors in counts
+decreased throughout. Both localization screens failed and the
+profile rule lost the radius win at 38709/210. Preserve native
+scoring and check the signed projections of the residuals.

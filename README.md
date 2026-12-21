@@ -251,7 +251,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-397](docs/generated/P6_arc_source_crossfit.md) got closer on one simulated image but weakened the signal on another and increased some control peaks. We rejected the change.
 
-**Next question · D-398.** Can a consistent representation of galaxy light improve the reconstruction and the halo search together?
+[D-398](docs/generated/P6_arc_source_cubic.md) reduced hidden-pixel prediction errors on every development scene. Neither strength rule found the nearest trial on the nearby sites. We kept the original detector.
+
+**Next question · D-399.** Which residuals still resemble a halo after the reconstruction improves?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

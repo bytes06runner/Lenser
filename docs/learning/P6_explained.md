@@ -1176,3 +1176,11 @@ It weakened the signal on another and raised some scores without
 any halo. We kept the old detector. The next check asks whether
 using the same smooth representation of the galaxy throughout
 the calculation avoids this tradeoff.
+
+### D-398 · A better picture can still point to the wrong spot
+
+We made the reconstruction use the same smooth curves as the halo
+patterns. It predicted the hidden pixels more accurately in every
+example. The search still missed the nearest location each time.
+A small leftover error shaped like a halo can matter more for this
+decision than a large error spread across the rest of the image.

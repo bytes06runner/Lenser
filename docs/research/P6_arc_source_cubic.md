@@ -50,3 +50,30 @@ the held pixels using the same units in each comparison. Never use
 these errors to select fits. If the screen fails, identify whether
 any reduction in smooth error translates to better nearest margins
 before considering another reconstruction. Keep the holdout sealed.
+
+## Reading the [results](../generated/P6_arc_source_cubic.md)
+
+The cubic change reduces both prediction errors in every scene.
+The nearest margin improves at 135499/114 and 38709/210 under the
+profile rule. Only 135499/114 improves at unit strength. Neither
+rule gains a nearest win. At 38709/210 the profiled nearest score
+is zero before and after the change. A weaker competitor can
+narrow the gap even while the winning position moves farther away.
+The paired response falls at 135499/114 and some control peaks rise.
+Reject the candidate and preserve the previous detector.
+
+The rms error measures all held pixels. Localization depends on the
+projection along specific patterns. Check which signed contributions
+cancel at the nearest point before changing the fit again.
+
+## Reproduction
+
+The [producer](../../scripts/s3_arc_source_cubic.py) ran at 93017a5
+with the original local development inputs. The [archive](../../results/p6/s3_arc_source_cubic_v1.json)
+was committed at da2f7d4. Use the thread limits in the handoff.
+The producer refuses an existing output. Run only the report when
+the archive is present.
+
+```sh
+.venv/bin/python scripts/s3_arc_source_cubic_report.py
+```
