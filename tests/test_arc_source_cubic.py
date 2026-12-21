@@ -56,3 +56,19 @@ def test_cancellation_precedes_profiling_with_moving_rival():
     np.testing.assert_allclose(contrasts(v['margin']),[-2.5,-1.,-2.25,-.75,1.5])
     with pytest.raises(ValueError):
         separate([m],0)
+
+
+def test_joint_feasibility_and_boundary():
+    from scripts.s3_arc_source_feasibility import bounds,limit
+    gaps = np.array([[.5,.75],[-1.,0.],[0.,-1.]])
+    assert limit(gaps)==pytest.approx(.5)
+    assert bounds(gaps,'Both')[0]==pytest.approx(.5)
+    assert bounds(gaps,'Smooth')[0]==pytest.approx(-.25)
+    assert bounds(gaps,'Noise')[0]==pytest.approx(-.5)
+    # Each corner loses, yet both terms at half strength win.
+    square = np.array([[-.4,.6,-.4,.6],[1.,-1.,0.,0.],[0.,0.,1.,-1.]])
+    assert limit(square) is None
+    assert bounds(square,'Both')[0]==pytest.approx(.1)
+    assert bounds(square,'Smooth')[0]<0
+    blocked = np.column_stack((square,[-1.,.2,.3]))
+    assert bounds(blocked,'Both')[1].tolist()==[4]
