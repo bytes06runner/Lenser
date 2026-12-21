@@ -57,6 +57,10 @@ def leading(x,names):
     return ','.join(names[k] for k in W.peaks(x,range(len(x))))
 
 
+def marginals(values,i):
+    return [values[switch(i,k)]-values[k] for k in A.ARMS if k[i]=='A']
+
+
 def summarize(z,d,j,tol,scene):
     arms = z['arms']
     if set(arms)!=set(A.ARMS):
@@ -163,11 +167,12 @@ def report(pairs,tol):
           'O predicts held pixels from the exterior. C sets their weights. T is the raw halo pattern. '
           'Only AAA and BBB correspond to the original fitted operators.\n')
     print('## Nearby sites\n')
-    line('Scene','Winner changes','O leads','C leads','T leads','Smooth leads','Signal leads','Noise leads','Penalty leads')
-    line('---',*(['---:']*8))
+    line('Scene','Winner set changes','Unique reversals','O leads','C leads','T leads','Smooth leads','Signal leads','Noise leads','Penalty leads')
+    line('---',*(['---:']*9))
     for index,title in enumerate(('Control','Injected')):
         group = [r[index] for r in near]
         line(title,count([x['peaks']['AAA']!=x['peaks']['BBB'] for x in group]),
+             count([x['gap'] is not None for x in group]),
              *(count([leading(x[k],names)==f for x in group])
                for k,names in [('factors',A.FACTORS),('terms',A.TERMS)] for f in names))
     W.title('Endpoint comparisons')
@@ -194,7 +199,7 @@ def report(pairs,tol):
           'Each decomposition adds to the change in that advantage. Positive contributions favor '
           'the B winner. SD is the conditional direct-noise standard deviation of the change including '
           'the shared draw. Winner pairs were selected after observing the maps. No significance test.\n')
-    line('Site','Scene','A advantage gap','B advantage gap','O','C','T','Smooth','Signal','Noise','Penalty','SD')
+    line('Site','Scene','B minus A winner on fit A','B minus A winner on fit B','O','C','T','Smooth','Signal','Noise','Penalty','SD')
     line('---','---',*(['---:']*10))
     for label,r in rows:
         for x,title in [(r[1],'Injected'),(r[0],'Control')]:
@@ -202,6 +207,32 @@ def report(pairs,tol):
             if v:
                 line(label,title,fmt(v['values']['AAA']),fmt(v['values']['BBB']),
                      *map(fmt,v['factors']),*map(fmt,v['terms']),fmt(v['sd']))
+    W.title('Nearby winner changes by switch context')
+    print('For the same fixed winners, range of the signed change in B minus A winner advantage '
+          'when switching each component alone from fit A to B, across all backgrounds. '
+          'A range spanning zero indicates context dependence.\n')
+    line('Site','Scene','O min','O max','C min','C max','T min','T max')
+    line('---','---',*(['---:']*6))
+    for label,r in rows:
+        for x,title in [(r[1],'Injected'),(r[0],'Control')]:
+            if r['near'] and x['gap']:
+                line(label,title,*(fmt(fn(marginals(x['gap']['values'],i)))
+                                   for i in INDEX for fn in (min,max)))
+    W.title('Nearby inside versus outside shifts')
+    print('Descriptive check of the change in the regional gap from fit A to fit B. '
+          'Recompute both regional winners at every switch. Positive values favor the inside.\n')
+    line('Site','B gap minus A gap','O','C','T')
+    line('---',*(['---:']*4))
+    for label,r in rows:
+        if r['near']:
+            values = {k:x['regional'] for k,x in r[1]['rank'].items()}
+            if None in values.values():
+                line(label,*(['N/A']*4))
+                continue
+            effects = allocation({k:np.array([v]) for k,v in values.items()})[:,0]
+            diff = values['BBB']-values['AAA']
+            np.testing.assert_allclose(effects.sum(),diff,rtol=1e-8,atol=1e-9)
+            line(label,fmt(diff),*map(fmt,effects))
     W.title('Winners for every switch combination')
     print('Letters select anchors in O, C, T order. Ties list every winning index.\n')
     line('Site','Scene',*A.ARMS)

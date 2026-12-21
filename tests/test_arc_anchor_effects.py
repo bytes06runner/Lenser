@@ -62,3 +62,10 @@ def test_ties_stay_unassigned_and_injected_control_rejected():
     z['arms']['AAA']['scores'][0] = 1.
     with pytest.raises(AssertionError):
         R.summarize(z,np.arange(2),0,.5,False)
+
+
+def test_context_dependent_switch_and_reverse_anchor_effect():
+    from scripts import s3_arc_anchor_effects_report as R
+    scores = {k:float(k[1]=='B')*(1 if k[0]=='A' else -1) for k in A.ARMS}
+    assert R.marginals(scores,1)==[1.,1.,-1.,-1.]
+    np.testing.assert_allclose(R.allocation({k:np.array([v]) for k,v in scores.items()})[:,0],[-1.,0.,0.])
