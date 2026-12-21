@@ -63,7 +63,7 @@ def mask(image, keep):
     return np.where(keep.reshape(image.shape), image, 0.)
 
 
-def frozen(item, *, with_design=False):
+def frozen(item, *, with_design=False, with_filters=False):
     (task, site, records), ref, old = item
     if task[2] != 0:
         raise ValueError('controls only')
@@ -108,6 +108,8 @@ def frozen(item, *, with_design=False):
                  weights=np.quantile(1/var[keep], [0,.5,1]).tolist(),
                  bound=np.flatnonzero(bound).tolist(), native=native)
     extra = {}
+    if with_filters:
+        extra.update(cov=cov, raw=cubic[held] - op @ cubic[keep])
     if with_design:
         _, _, jac = E.D.P.C.operators(model,x,peak)
         extra = dict(source=source, peak=peak, var=var, prior=prior, jac=jac, x=x, parts=parts)
