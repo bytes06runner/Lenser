@@ -5496,3 +5496,9 @@ with each rule's own control. Do not choose a favored orientation.
 wins depend on fit order. Shared strength retains a subset above
 controls at one site using hybrid fits. Check dependence on the
 direct signal before interpreting these. No candidate selected.
+
+## D-396 · Test direct signal dependence at fixed reconstruction
+
+Follow the [transfer protocol](research/P6_arc_source_transfer.md).
+Reoptimize strength after removing the signal term and distinguish
+loss of localization from loss of control separation.
