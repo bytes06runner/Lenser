@@ -56,3 +56,26 @@ residuals. The observed table mean still contains realized noise, and
 even the mean-input residuals condition on noisy fits. This motivates
 checking the contribution of the signed source fit at fixed lens geometry.
 It does not establish a source error or rule out a lens error.
+
+## D-367 · Keep the weights and scale fixed while refitting light
+
+[Vegetti and Koopmans](https://arxiv.org/abs/0805.0201) motivate a
+joint lens and source treatment. [Vernardos and Koopmans](https://arxiv.org/abs/2202.09378)
+show the importance of prior choices. Here the prior stays fixed.
+Use each stream's variance and exterior peak as a reference, or anchor.
+Holding the peak fixed matters because the gradient penalty acts on
+coefficients measured in peak units. Use the source design at each
+stream's fitted deflections, including its grid origin, rescaled to
+the anchor peak. Refit signed source coefficients for both exterior
+observations and the smooth mean. Check the held prediction by solving
+directly for those coefficients. At the native geometry also solve
+jointly for signed source and lens increments using the original lens
+Jacobian. Check those predictions against the archived joint endpoints.
+
+The crossed effects now vary geometry and counts within each anchor.
+For each native mean input write the joint residual as the source-only
+residual plus the signed change from allowing lens increments. Compare
+their energies and twice their inner product in the same common pixel
+scale and both original trial banks. The latter are frozen filters,
+not scores under a new covariance. A shared error can survive here
+because both inferred geometries or both light fits are biased.

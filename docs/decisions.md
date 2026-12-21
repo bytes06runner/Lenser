@@ -5058,3 +5058,28 @@ D-366 [report](generated/P6_arc_fit_noise.md) routes to the shared mean
 in every galaxy across all metrics. The full masked-state replay passed.
 Keep the detector frozen. Refitting source brightness at fixed geometry
 and fixed scale is the next conditional check.
+
+### D-367 | Refit light while switching the fitted geometry
+
+D-366 routed to the mean. Reuse its control pairs and require the
+full D-366 endpoints to replay. For each stream used as an anchor hold
+its peak, variance, masks and source prior fixed. For each fitted ray
+mapping use that anchor to solve the signed linear light fit from
+each exterior exposure and from the control mean. Do not reoptimize
+the nonlinear lens. Repeat the D-366 contrasts replacing fitted state
+by geometry. Compute all effects on the common pixel scale and in each
+unchanged bank. Check the mean-input predictions against a separate
+coefficient solve. Require restoring the native lens feedback at the
+matching geometry to reproduce both counts and mean endpoints.
+
+Save identifiers, per-anchor cells, effects, mean-input residuals and
+projected equivalents, and compare the mean-input source residual at
+each matching geometry with its native joint residual. Split joint
+energy into source energy, feedback energy and their signed cross term.
+Compare the mean-input changes with the realized table mean. Record
+geometry disagreement under both anchors. Report by site and equal-site
+galaxy. Use the D-366 leadership rule over all metrics and anchors.
+Treat conflicts as mixed. A persistent shared mean under source-only
+fits does not identify the source as the cause. Before any new prior,
+test whether supplying geometry or light removes that persistent term
+on the same supports. No change to detection, data or holdout access.
