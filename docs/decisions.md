@@ -5318,3 +5318,9 @@ the existing development fits. Preserve the physical guard.
 measurement noise as the larger conditional penalty across nearby
 pairs. Keep the physical guard. Check which part of the exterior
 predictor propagates this noise and how their shared errors interact.
+
+## D-382 · Separate the coupled paths of exterior noise
+
+Use the [source-first decomposition](research/P6_arc_noise_paths.md)
+on fixed development fits. Keep the same exterior draw in both
+paths, including the shared covariance. Retain the original guard.
