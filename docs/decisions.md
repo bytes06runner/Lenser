@@ -5533,3 +5533,9 @@ over mixtures. The profiled screen is primary.
 decreased throughout. Both localization screens failed and the
 profile rule lost the radius win at 38709/210. Preserve native
 scoring and check the signed projections of the residuals.
+
+## D-399 · Separate signed error contributions after the basis change
+
+Use the [fixed-fit comparison](research/P6_arc_source_residuals.md)
+to distinguish improved pixel errors from changes in the location
+margin. Retain all sites and both bases.
