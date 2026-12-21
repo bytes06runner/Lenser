@@ -21,3 +21,44 @@ def test_peak_and_variance_are_distinct():
         Y.conditional(design, prior, e, ~e, -v, 1)
     with pytest.raises(AssertionError):
         Y.check_matrix(design, design[[1,0,2,3]])
+
+
+def test_outer_probabilities_interactions_and_null_factors():
+    from scripts import s3_arc_source_design_report as R
+    def table(fn):
+        return {ot:{c: np.array([fn(*[int(k=='B') for k in ot+c]), 0.])
+                    for c in Y.CODES} for ot in Y.X.CONTEXTS}
+    # Endpoints in both nested contexts receive mass 1/3. The product term
+    # is shared between design and W, then between geometry and peak.
+    v = table(lambda o,t,m,g,p,w,l:o*t*m*l*g*p*w)
+    expected = np.array([1/9,0.])
+    for follow, value in [(False,1/18),(True,1/36)]:
+        result, _, orders = R.verify(v, expected, follow)
+        np.testing.assert_allclose(result[:,0], [value,value])
+        np.testing.assert_allclose(orders[0][0],0)
+        np.testing.assert_allclose(orders[1][1],0)
+    for v,expected in [(table(lambda o,t,m,g,p,w,l:g), [1,0]),
+                       (table(lambda o,t,m,g,p,w,l:p), [0,1]),
+                       (table(lambda o,t,m,g,p,w,l:w), [0,0])]:
+        effects = R.verify(v,np.array([1.,0]),True)[0]
+        np.testing.assert_allclose(effects[:,0],expected)
+
+
+def test_common_precision_scale():
+    x = sparse.csr_matrix([[1.,0.],[0.,1.],[.2,.8]])
+    e = np.array([True,True,False])
+    p = sparse.eye(2)
+    v = np.array([7.,3.])
+    base, _ = Y.conditional(x,p,e,~e,v,2.)
+    new, _ = Y.conditional(x,p*3,e,~e,v/3,2.)
+    np.testing.assert_allclose(new,base/3)
+
+
+def test_split_requires_design_lead_without_ties():
+    from scripts import s3_arc_source_design_report as R
+    def row(x,y):
+        return ('site',True,'Injected',dict(effect=np.array([[0,x],[0,y]],dtype=float)))
+    assert not R.eligible([])
+    assert R.eligible([row(2,1)])
+    assert not R.eligible([row(2,1),row(1,1)])
+    assert not R.eligible([row(2,1),row(1,2)])
