@@ -5392,3 +5392,10 @@ D-386 score differences from the reviewed report and the original
 and revised ResNet validation histories from the training archives.
 It checks the committed vector charts alongside the generated text.
 The plots reuse existing measurements. D-387 remains proposed.
+
+## D-387 · Separate the complete source design from exterior precision
+
+Follow the [prospective diagnostic](research/P6_arc_source_design.md)
+and preserve the D-386 allocation. Record geometry and exterior peak
+scale separately in the same replay. Interpret their split under
+the stated follow-up rule. No detector selection or fresh evaluation.
