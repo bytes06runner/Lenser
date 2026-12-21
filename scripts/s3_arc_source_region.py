@@ -82,6 +82,29 @@ def verify(center,cases):
             raise ValueError('witness failed on full grid')
 
 
+def obstruction(gaps):
+    """Return the strongest two-line certificate valid for every noise fraction."""
+    lo,hi = [np.flatnonzero(s*gaps[1]>P.EPS) for s in (1,-1)]
+    def lines(index):
+        g = gaps[:,index]
+        return -g[[0,2]].T/g[1,:,None]
+    if not len(lo) or not len(hi):
+        return None
+    lower,upper = lines(lo),lines(hi)
+    dif = lower[:,None,:]-upper[None,:,:]
+    worst = np.minimum(dif[:,:,0],dif.sum(axis=2))
+    i,j = np.unravel_index(worst.argmax(),worst.shape)
+    if worst[i,j]<=P.EPS:
+        return None
+    for v in (0.,1.):
+        a,b = lower[i]@[1.,v],upper[j]@[1.,v]
+        if not a>b:
+            raise ValueError('invalid separation')
+        np.testing.assert_allclose([np.array([1.,u,v])@gaps[:,k]
+                                    for u,k in ((a,lo[i]),(b,hi[j]))],0.,atol=1e-9)
+    return (lo[i],lower[i]),(hi[j],upper[j])
+
+
 def records():
     rows = R.D.read_results(R.C.PATH)['results']['rows']
     inputs = {}
@@ -97,7 +120,7 @@ def records():
         def normalize(t):
             return t[[1,0,2]]/np.sqrt(-2*t[-1])
         for name in ('Paired','All','All and reflected'):
-            cases,blocks = [],[]
+            cases,blocks,names = [],[],[]
             for label,j in nearby.items():
                 raw = inputs[label,1,arm]
                 x = normalize(raw)
@@ -105,6 +128,11 @@ def records():
                 y = np.hstack([normalize(t) for t in group])
                 np.testing.assert_array_equal(y[0],0.)
                 block = np.column_stack([x[:,j],x[:,[j]]-np.delete(x,j,axis=1),x[:,[j]]-y])
+                if name=='All':
+                    names.extend([label+' vs null']+
+                                 [f'{label} vs trial {i}' for i in range(x.shape[1]) if i!=j]+
+                                 [f'{label} vs control {k} trial {i}' for k,t in controls.items()
+                                  for i in range(t.shape[1])])
                 if name=='Paired':
                     np.testing.assert_allclose(block,previous[label,arm],rtol=1e-12,atol=1e-12)
                 for sign in ((1,-1) if name=='All and reflected' else (1,)):
@@ -113,7 +141,12 @@ def records():
             value,diagonal,result = inspect(np.hstack(blocks))
             if result is not None:
                 verify(result[-1],cases)
-            yield arm,name,value,diagonal,result
+            proof = []
+            if name=='All' and result is None:
+                cert = obstruction(np.hstack(blocks))
+                if cert:
+                    proof = [(names[i],coeff) for i,coeff in cert]
+            yield arm,name,value,diagonal,result,proof
 
 
 def report(rows):
@@ -128,12 +161,23 @@ def report(rows):
           'truth and frozen fits. It gives no probability or exposure-time estimate.\n')
     line('Basis','Controls','Best gap','Diagonal','Smooth range','Noise range','Area','Radius','Center smooth','Center noise')
     line('---','---',*(['---:']*8))
-    for arm,name,value,diag,result in rows:
+    for arm,name,value,diag,result,_ in rows:
         fields = ['N/A','N/A','0','N/A','N/A','N/A']
         if result is not None:
             poly,size,(u,v,r) = result
             fields = [f'{fmt(p.min())} to {fmt(p.max())}' for p in poly.T]+[fmt(x) for x in (size,r,u,v)]
         line(arm,name,fmt(value),fmt(diag),*fields)
+
+
+    W.title('Additional check after review')
+    print('For each available certificate, smooth retention must exceed the lower line and '
+          'fall below the upper line. Each line equals intercept plus slope times noise '
+          'retention. The lower line is higher throughout the unit interval.\n')
+    line('Basis','Bound','Comparison','Intercept','Slope')
+    line('---','---','---','---:','---:')
+    for arm,_,_,_,_,proof in rows:
+        for kind,(label,(a,b)) in zip(('Lower','Upper'),proof):
+            line(arm,kind,label,fmt(a),fmt(b))
 
 
 if __name__=='__main__':

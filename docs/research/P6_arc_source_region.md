@@ -41,3 +41,31 @@ with coordinate-wise perturbations bounded by r. For each normalized
 gap a + b u + c v the smallest possible gap in the square is
 a + b u + c v − r (|b| + |c|). This follows by minimizing over
 each coordinate separately.
+
+## Reading the [region](../generated/P6_arc_source_region.md)
+
+The cubic solution for paired controls occupies a very small
+triangle. It excludes equal suppression and requires almost
+complete removal of the direct noise projection while leaving
+a particular amount of smooth mismatch. No shared solution
+survives comparison with every control. The reflected test is
+then also infeasible by construction. Its failure cannot be
+attributed to the sign change alone.
+
+This rules out common scalar suppression under the stated
+cross-scene score comparison. It does not rule out site-specific
+sensitivity, recalibration, a different source model or new
+measurements. Do not tune the fractions further. For a different
+route, investigate how much of the observed false peak can be
+predicted from exterior-only data in detector units. Require the
+same prediction protocol on injections and controls, and keep
+the simulated smooth image strictly for evaluation.
+
+### Additional check after review
+
+The independent reviewer identified incompatible lower and
+upper bounds for the cubic all-control case. Search all constraints
+for a pair that suffices. Derive the bounds on smooth retention
+by dividing by its coefficient and check separation at both ends
+of the noise interval. Affinity then certifies separation throughout.
+This explanatory check does not change the screen.

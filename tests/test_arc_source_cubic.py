@@ -84,3 +84,14 @@ def test_robust_region_and_diagonal():
     assert inspect(np.column_stack([g,[-1.,0.,0.]]))[-1] is None
     with pytest.raises(ValueError,match='unresolved'):
         inspect(np.column_stack([g,[0.,0.,0.]]))
+
+
+def test_two_line_certificate_checks_both_noise_endpoints():
+    from scripts.s3_arc_source_region import obstruction
+    g = np.array([[-.6,.5],[1.,-1.],[.4,0.]])
+    assert obstruction(g) is None
+    g[2,0] = -.4
+    (i,a),(j,b) = obstruction(g)
+    assert i==0 and j==1
+    np.testing.assert_allclose(a,[.6,.4])
+    np.testing.assert_allclose(b,[.5,0.])
