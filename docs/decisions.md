@@ -5459,3 +5459,9 @@ directions of the margin bound. Leave detector scores unchanged.
 excludes a nearest win for every nearby site even when arbitrary
 mixtures of the full crossing are allowed. Stop tuning convex
 blends of these scores. Proceed to fixed-fit error separation.
+
+## D-393 · Separate errors in the attainable margin
+
+D-392 triggered the planned [term replay](research/P6_arc_source_terms.md).
+An independent reviewer computed nearby counterfactual margins in
+parallel with the D-392 review. Use those for verification only.
