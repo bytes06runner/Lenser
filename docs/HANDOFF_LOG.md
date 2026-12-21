@@ -993,3 +993,15 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   small positive shared nearby margin only with cubic reconstruction.
   [Audit](audits/P6_arc_source_feasibility_review.md). This is a
   mathematical bound. Do not use optimized fractions in a detector.
+
+## 2026-12-21 23:53 IST | P6 Stage 3 | D-401 | fa80c73
+
+- D-401 complete. [Region](generated/P6_arc_source_region.md) and
+  [audit](audits/P6_arc_source_region_review.md) identify incompatible
+  requirements at 135499/114 and 135499/113 against 40818/162.
+  Stop adjusting shared error fractions. No new detector or discovery.
+- Resume from current main. D-394 through D-397 analyzed saved D-387
+  maps. D-398 reprocessed the same development inputs with a cubic
+  source basis. D-399 through D-401 used the new archive. No GPU jobs
+  pending from this work. Do not rerun the D-398 producer over its archive.
+  The localization holdout remains sealed.

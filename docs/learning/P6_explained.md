@@ -1202,3 +1202,16 @@ combination where all nearby locations win against their own
 controls. Removing both errors entirely loses one of those wins.
 That makes us suspicious of a lucky cancellation. A real detector
 cannot see the separate pieces.
+
+### D-401 · A tougher comparison
+
+Beating the empty version of the same picture is easier than
+beating the strongest false signal across the whole collection.
+Even after letting the simulation tell us how to adjust the two
+types of error, no shared adjustment passed the tougher test.
+This is a reason to stop tuning those amounts on these examples.
+
+The reason is visible in two comparisons. One location needs some
+of the leftover light to push it past its neighbor. Keeping that
+much leftover light lets a false peak in a different picture beat
+another location. A single setting cannot satisfy both demands.

@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-21 23:50 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 23:53 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-401 complete. [Region](generated/P6_arc_source_region.md) and
+  [audit](audits/P6_arc_source_region_review.md) identify incompatible
+  requirements at 135499/114 and 135499/113 against 40818/162.
+  Stop adjusting shared error fractions. No new detector or discovery.
+- Resume from current main. D-394 through D-397 analyzed saved D-387
+  maps. D-398 reprocessed the same development inputs with a cubic
+  source basis. D-399 through D-401 used the new archive. No GPU jobs
+  pending from this work. Do not rerun the D-398 producer over its archive.
+  The localization holdout remains sealed.
+
+### Prior checkpoint
 - D-400 complete. [Feasibility](generated/P6_arc_source_feasibility.md) permits a
   small positive shared nearby margin only with cubic reconstruction.
   [Audit](audits/P6_arc_source_feasibility_review.md). This is a
@@ -603,9 +614,14 @@ Updated: 2026-12-21 23:50 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-401 proposed. Check robustness of the shared solution over
-  the whole retention square, comparing against every control
-  and testing whether the result requires a particular noise sign.
+- D-402 proposed. Explain strong peaks in the D-398 controls across
+  the full grid. Compare signed smooth and noise contributions at
+  each moving maximum and matched trial in both bases. Check whether
+  the predictor built from visible exterior pixels can flag unstable
+  positions without using hidden pixels, signal labels or known sites.
+  Review D-365, D-372 to D-374 and D-386 before trying another correction.
+  Treat 40818/162 as a diagnostic example only. Predefine the screen
+  across all sites and keep the existing scoring rule as reference.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -668,6 +684,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_source_region.md docs/generated/P6_arc_source_region.md docs/audits/P6_arc_source_region_review.md
 cat docs/research/P6_arc_source_feasibility.md docs/generated/P6_arc_source_feasibility.md docs/audits/P6_arc_source_feasibility_review.md
 cat docs/research/P6_arc_source_residuals.md docs/generated/P6_arc_source_residuals.md docs/audits/P6_arc_source_residuals_review.md
 cat docs/research/P6_arc_source_cubic.md docs/generated/P6_arc_source_cubic.md docs/audits/P6_arc_source_cubic_review.md
@@ -698,6 +715,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_source_region.py
 .venv/bin/python scripts/s3_arc_source_feasibility.py
 .venv/bin/python scripts/s3_arc_source_residuals.py
 .venv/bin/python scripts/s3_arc_source_cubic_report.py

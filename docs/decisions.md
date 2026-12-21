@@ -5563,3 +5563,10 @@ Use the [region plan](research/P6_arc_source_region.md) for all
 controls and reflected direct noise. Before this check the D-400
 review indicated a narrow bound on retained noise. This is an
 exploratory verification on reused development scenes.
+
+[Region](generated/P6_arc_source_region.md) and
+[verification](audits/P6_arc_source_region_review.md). The cubic
+region vanishes against all controls. Incompatible requirements
+at 135499/114 and 135499/113 against 40818/162 explain the loss.
+Stop global scaling. Inspect the false peak without using the
+control or injection labels to set a correction.

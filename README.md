@@ -257,7 +257,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-400](docs/generated/P6_arc_source_feasibility.md) found a combination of artificial error reductions where the nearest point wins at each nearby site under cubic reconstruction. This uses hidden simulation information.
 
-**Next question · D-401.** How much error can remain and still allow this result against all controls?
+[D-401](docs/generated/P6_arc_source_region.md) found that no shared reduction of the two errors lets all nearby locations beat every no-halo image in this set. One image needs more residual light to win than another can tolerate. The detector remains unchanged.
+
+**Next question · D-402.** Can we predict false peaks from other visible parts of the galaxy while preserving a real halo pattern?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 
