@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-21 15:59 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 16:05 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-376 complete. [Strength and alignment](generated/P6_arc_template_strength.md)
+  show the same nearby competitor fits the isolated pattern better
+  after rescaling. Observed control peaks rise with no nearby gain.
+  Detector unchanged. No training job or holdout access.
+- [Protocol and next comparison](research/P6_arc_template_strength.md)
+  and [independent checks](audits/P6_arc_template_strength_review.md).
+
+### Prior checkpoint
 - D-375 complete. [Wide cubic error replay](generated/P6_arc_wide_rerank.md)
   separates direct noise and reconstruction mismatch. Removing the latter
   restores nearby tolerance in the selected patches. Neither term alone
@@ -424,10 +432,10 @@ Updated: 2026-12-21 15:59 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-376 proposed. Read branch A and the post-run handoff in
-  [the research plan](research/P6_D375_plan.md). Specify the halo
-  template amplitude versus shape check before running. Preserve every
-  control and distinguish beating rivals from beating the null.
+- D-377 proposed. Follow branch B on the wide support. Check the
+  [physical template plan](research/P6_arc_template_strength.md)
+  before running. Separate optics, source, ray mapping and profile.
+  Verify the supplied center outside the grid rankings. Keep v3 sealed.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -490,11 +498,13 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_template_strength.md docs/generated/P6_arc_template_strength.md docs/audits/P6_arc_template_strength_review.md
 cat docs/research/P6_D375_plan.md docs/generated/P6_arc_wide_rerank.md docs/audits/P6_arc_wide_rerank_review.md
 cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_template_strength.py
 .venv/bin/python scripts/s3_arc_wide_rerank.py
 .venv/bin/python scripts/s3_arc_signed_bound.py
 .venv/bin/python scripts/s3_arc_interference.py --report

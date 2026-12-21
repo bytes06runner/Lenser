@@ -5245,3 +5245,13 @@ before running. Replay D-375, preserve all controls and split observed
 from isolated scores. Test exact common strength bounds and per-trial
 nonnegative scaling, distinguishing location preference from preference
 over no halo. Route by isolated alignment. Do not change the detector.
+
+[D-376 results](generated/P6_arc_template_strength.md) and
+[independent checks](audits/P6_arc_template_strength_review.md) support
+branch B. On the previously difficult patch the competing location
+has better alignment under either isolated fit. A positive shared
+strength cannot restore the nearest winner there. Separate amplitude
+fits increase all observed control peaks without improving nearby
+nearest or tolerance counts. Keep the detector fixed. Next check
+physical template fidelity on the wide support and keep exact-center
+closure separate from grid ranking.

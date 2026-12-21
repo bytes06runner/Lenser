@@ -949,3 +949,16 @@ That suggests a new question. Does our predicted halo distortion
 have the right shape but the wrong strength? This is separate from
 adjusting the reconstruction error, which we already tested. A real
 telescope cannot tell us which terms to erase.
+
+### D-376 · Can we fix the pattern by changing its strength?
+
+We let each location choose how strong its predicted distortion
+should be. [The same neighboring spot](../generated/P6_arc_template_strength.md)
+still matched the simulated distortion better in both views of the
+difficult region. It was within the allowed distance, but another
+point on the grid was physically closer to the true position.
+
+Changing strength also raised scores on images without a halo.
+We kept the detector unchanged. Next we can check the predicted
+shape by supplying the known galaxy light, paths of the light rays
+and halo profile separately in the simulation.

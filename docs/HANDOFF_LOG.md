@@ -786,3 +786,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [Research and next protocol](research/P6_D375_plan.md) and
   [independent checks](audits/P6_arc_wide_rerank_review.md).
   Archive analysis only. No detector change or active GPU job. Keep v3 sealed.
+
+## 2026-12-21 16:05 IST | P6 Stage 3 | D-376 | 68d5143
+
+- D-376 complete. [Strength and alignment](generated/P6_arc_template_strength.md)
+  show the same nearby competitor fits the isolated pattern better
+  after rescaling. Observed control peaks rise with no nearby gain.
+  Detector unchanged. No training job or holdout access.
+- [Protocol and next comparison](research/P6_arc_template_strength.md)
+  and [independent checks](audits/P6_arc_template_strength_review.md).

@@ -51,6 +51,9 @@ nearest location win in any nearby development pair, even with the known simulat
 [Separating reconstruction error and noise](docs/generated/P6_arc_wide_rerank.md) in the simulator
 put all nearby winners inside tolerance when reconstruction error was removed. Some nearest
 locations still lost with both terms removed. This check requires simulator information.
+[Letting each location choose the halo strength](docs/generated/P6_arc_template_strength.md)
+left a neighboring pattern better aligned in both views of the difficult region. Scores on
+images without a halo rose, with no gain in nearby location counts.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

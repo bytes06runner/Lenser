@@ -65,3 +65,69 @@ wins above zero after profiling, assess whether shared scaling
 suffices and follow branch C for residual observed instability.
 Keep ambiguous cases explicit. Neither outcome licenses a new
 detector, fresh sample or holdout access.
+
+## Outcome
+
+[Generated comparison](../generated/P6_arc_template_strength.md) · [Independent checks](../audits/P6_arc_template_strength_review.md)
+
+On the observed maps the nearest trial never wins among the nearby
+pairs. Every interval for a shared positive multiplier within a nearby
+map is empty, even without requiring a positive score. Fitting an
+amplitude per trial changes some winners without improving the nearby
+nearest or radius totals. Every observed control maximum rises. Since
+zero amplitude is available, a negative control peak cannot remain
+negative. The changes do not count false alarms.
+
+For the isolated comparison the same alternative trial beats the
+nearest in both views of the remaining difficult site. The bounds
+conflict even within each view. That alternative has a larger energy
+penalty, yet a stronger linear match and a greater cosine. The nearest
+template is weaker than the injected response there, but rescaling
+cannot fix its ranking. Both competing locations are within the
+allowed distance. This is a local alignment discrepancy on selected
+simulations, with no demonstrated improvement in a blind search.
+
+## Reproduce
+
+With full Git history at 68d5143 or later and the [thread limits](../HANDOFF.md)
+use the archive-only report command below. The script verifies the
+D-375 table in memory before calculating the new comparison. It needs
+no new model, image or GPU job.
+
+```sh
+.venv/bin/python scripts/s3_arc_template_strength.py
+```
+
+## D-377 proposal · Identify where the mismatch enters
+
+Follow [branch B](P6_D375_plan.md#b-which-physical-changes-are-worth-trying).
+Adapt [D-357](../../scripts/s3_arc_oracle_grid.py) to the actual D-361
+[wide cubic operator](../../scripts/s3_arc_eligible.py). The earlier
+target-only result cannot supply the wide-support counterfactual.
+
+- Before running, specify the comparison, verify availability and
+  digests of the development assets, and decide compute placement
+  from measured costs. Do not replace unavailable inputs with sealed
+  data. Preserve the original cubic source when building the padded
+  reference. Verify the native maps, fitted operators, and all D-376
+  responses before interpreting changes.
+- Keep exterior and eligible masks, grid, covariance, noise, fits
+  and control pairing fixed. Separate pixel integration and padding
+  from the changes due to source light, ray mapping and halo profile.
+  Cross fitted versus supplied ingredients, anchoring displacements
+  to the same source origin. Use simulator information only in
+  diagnostic arms. Where applying a supplied profile to a control,
+  use the matched injection's profile and label that dependence.
+- Compare every trial in identical whitened coordinates. Require the
+  supplied response at the exact injected center to reproduce the
+  projected injected difference when all physical ingredients match.
+  Keep that center out of the grid rankings. If closure fails, check
+  units, signs, pixel shifts, sampling and convolution before proceeding.
+- Report the nearest, the D-376 rival and the newly strongest rival.
+  Retain every site and report controls. If the fully supplied grid
+  still prefers a neighbor despite exact-center closure, compare
+  spatial sampling and the local distinguishability of the two
+  deflection patterns. A physically closest trial need not be the
+  closest in image space. If an ingredient restores alignment, check
+  its effect across all pairs and interactions before proposing any
+  image-only change. Leave observed rank stability to branch C.
