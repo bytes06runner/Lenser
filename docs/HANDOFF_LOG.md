@@ -690,3 +690,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [D-365 results](generated/P6_arc_grid_error.md) rejected grid shifts.
   Keep the detector unchanged. No numerical or GPU jobs launched,
   no new images, and the independent holdout stays sealed.
+
+## 2026-12-21 10:06 IST | P6 Stage 3 | D-366 | df0aec2
+
+- D-366 complete. [Crossed control fits](generated/P6_arc_fit_noise.md)
+  routed to the shared mean in the pixel and both trial summaries.
+  This includes realized noise. It does not identify the lens or source
+  as the cause. No detector, threshold or holdout changes.
+- [Method](research/P6_arc_fit_noise.md) and [audit](audits/P6_arc_fit_noise_review.md).
+  No active numerical or GPU job.

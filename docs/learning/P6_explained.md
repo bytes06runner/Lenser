@@ -819,3 +819,17 @@ the halo response. Changing the noise changed which sites benefited.
 We left the detector alone. The next question is how much of that
 instability comes from the observed brightness and how much comes
 from the lens and galaxy model fitted to those observations.
+
+### Does the same mistake survive a change of noise? (D-366)
+
+We used two noisy pictures of each simulated scene without a halo.
+We fitted a model on the visible parts of each picture. Each model
+then used both versions of the visible light to predict the covered
+part. That gave us a way to separate what changed with the model,
+what changed with the light, and what stayed similar.
+
+[The shared error was largest](../generated/P6_arc_fit_noise.md),
+including in the comparisons between possible halo positions.
+A shared mistake might come from the lens, the source light or
+noise that affected both estimates. These controls contain no added
+halos, so this experiment cannot tell us how many we can detect.

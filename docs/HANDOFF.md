@@ -1,9 +1,16 @@
 # HANDOFF
-Updated: 2026-12-20 22:38 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 10:06 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
-- **Research handoff only. D-365 is the last experiment. D-366 has
-  not run.** Read the [D-366 plan](research/P6_D366_plan.md) first.
+- D-366 complete. [Crossed control fits](generated/P6_arc_fit_noise.md)
+  routed to the shared mean in the pixel and both trial summaries.
+  This includes realized noise. It does not identify the lens or source
+  as the cause. No detector, threshold or holdout changes.
+- [Method](research/P6_arc_fit_noise.md) and [audit](audits/P6_arc_fit_noise_review.md).
+  No active numerical or GPU job.
+
+### Prior checkpoint
+- The [D-366 plan](research/P6_D366_plan.md) preceded the completed run.
   It covers the literature, pinned public code, formulas, verification
   and what to test next under each outcome.
 - [D-365 results](generated/P6_arc_grid_error.md) rejected grid shifts.
@@ -339,11 +346,10 @@ Updated: 2026-12-20 22:38 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Implement [D-366](research/P6_D366_plan.md) on the existing
-  no-halo controls. Commit the contrasts and checks first. Cross
-  exterior counts and frozen fits, then check the projected effect
-  on competing trial locations. Choose no winner from these sites.
-  Stop for inconsistent replay. Report mixed evidence explicitly.
+- D-367 proposed. On D-366 controls hold weights and normalization
+  fixed in turn. Refit signed light at each fitted geometry for
+  each exterior exposure and the smooth mean. Compare native and
+  source-only residuals before testing any change of light prior.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -405,10 +411,12 @@ Updated: 2026-12-20 22:38 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Read the proposed diagnostic first. The commands below it are optional.
+# Read the completed diagnostic first. Later commands are optional.
+cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_fit_noise_report.py
 .venv/bin/python scripts/s3_arc_grid_error_report.py
 .venv/bin/python scripts/s3_arc_common_bound.py
 .venv/bin/python scripts/s3_arc_common_mode_report.py

@@ -5053,3 +5053,8 @@ and metrics using the specified floating-point tolerance. Any conflict
 is mixed. Record the site rankings without selecting on them. Use the
 plan's branch table only to choose the next diagnostic. No inference
 from repeated sites to population performance. No independent holdout.
+
+D-366 [report](generated/P6_arc_fit_noise.md) routes to the shared mean
+in every galaxy across all metrics. The full masked-state replay passed.
+Keep the detector frozen. Refitting source brightness at fixed geometry
+and fixed scale is the next conditional check.
