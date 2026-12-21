@@ -58,6 +58,14 @@ def read():
         results.append(out)
     if lookup:
         raise ValueError('missing rows')
+    shared = {}
+    for r in results:
+        if r['j'] is not None:
+            shared.setdefault(r['label'],{})[r['bank']] = r['signal']
+    for values in shared.values():
+        if set(values)!=set(P.MATRICES):
+            raise ValueError('unpaired signal')
+        np.testing.assert_allclose(values['native'],values['SGP'],rtol=1e-7,atol=1e-8)
     return results,plan['tolerance']
 
 
