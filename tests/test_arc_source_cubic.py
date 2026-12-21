@@ -18,3 +18,30 @@ def test_cubic_gradient_has_correct_sign_scale_and_padding():
             np.testing.assert_allclose(d,(value(-h)-value(h))/(2*h),rtol=2e-8,atol=5e-9)
     with pytest.raises(ValueError):
         C.negative_gradient(u,v,n,0,coeff)
+
+def test_cubic_lens_derivative_each_axis_in_detector_counts():
+    from types import SimpleNamespace
+    from scipy import sparse
+    from lenser.positive_refit import PositiveRefit
+    rng = np.random.default_rng(398)
+    u = rng.uniform(-1.,1.,100)
+    v = rng.uniform(-1.,1.,100)
+    r = np.hypot(u,v)
+    dx,dy = rng.normal(size=(2,len(u),11))*.04
+    dx[:,2],dy[:,2] = u/r,v/r
+    m = SimpleNamespace(n=7,step=.24,dx=dx,dy=dy,log_r=np.log(r),
+                        f=SimpleNamespace(x=u,y=v),joint=SimpleNamespace(r=r),
+                        fields=np.zeros((1,2,len(r))),
+                        blur=sparse.kron(sparse.eye(25),np.ones((1,4))/4,format='csr'))
+    m.rays = lambda x,field: PositiveRefit.rays(m,x,field)
+    x = np.zeros(13)
+    x[2],x[11] = .55,.11
+    coeff = rng.uniform(0.,370.,m.n**2)
+    jac,_ = C.derivative(m,x,coeff)
+    def render(p):
+        a,b = m.rays(p,m.fields[0])[:2]
+        return m.blur@C.arc_spline.sample(a,b,coeff,m.n,m.step,3)
+    for i,d in enumerate(np.eye(len(x))[:12]):
+        h = 1e-6
+        fd = (render(x+h*d)-render(x-h*d))/(2*h)
+        np.testing.assert_allclose(jac.toarray()[:,i],fd,rtol=1e-6,atol=3e-7)
