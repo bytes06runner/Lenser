@@ -5192,3 +5192,9 @@ Freeze the [paired replay](research/P6_arc_interference.md) before
 computing it. Separate equal subtraction from re-estimating the
 amplitude in each map. Keep every site and both streams, with no
 tuning on injection positions.
+
+[D-373 results](generated/P6_arc_interference.md) reject both equal
+subtraction and fitted removal. Narrower gaps did not produce
+nearest wins. Fitted removal frequently reduced signed responses.
+Keep the original detector. The next question concerns feasibility
+of equal subtraction along this direction, without choosing a weight.

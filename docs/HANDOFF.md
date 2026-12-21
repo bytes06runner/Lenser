@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-21 11:52 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 12:00 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-373 complete. [Paired response replay](generated/P6_arc_interference.md)
+  narrowed the nearest trial's deficit but never made it win. Fitting
+  the amplitude weakened genuine responses. No correction advances.
+- [Protocol and next check](research/P6_arc_interference.md) and
+  [independent review](audits/P6_arc_interference_review.md). Existing
+  development archives only. No active training or GPU job. Keep v3 sealed.
+
+### Prior checkpoint
 - D-372 complete. [Signed mismatch](generated/P6_arc_bias_transfer.md)
   aligns across fits. Truth-assisted transfer lowers galaxy-average
   risk even under omissions, with an individual disk exception.
@@ -399,10 +407,10 @@ Updated: 2026-12-21 11:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-373 proposed. Specify the paired signal-preservation diagnostic
-  first. Check the recurring error against archived direct halo and
-  paired injection contrasts on the same ordered trials. Do not
-  subtract a noisy exposure or select a strength on these cases.
+- D-374 proposed. Specify the signed direction feasibility check first.
+  Use D-364 style rival bounds on the D-372 pattern with D-361 maps.
+  Test equal subtraction on both sides of each pair. Separate impossible
+  rankings from control constraints. Do not tune a strength.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -469,6 +477,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_interference.py --report
 .venv/bin/python scripts/s3_arc_bias_transfer.py --report
 .venv/bin/python scripts/s3_arc_directional_risk_report.py
 .venv/bin/python scripts/s3_arc_covariance_report.py

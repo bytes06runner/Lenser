@@ -42,6 +42,10 @@ to the same background galaxy. We found more matching regions, but errors in the
 galaxy can still resemble a halo. [Removing shared patterns](docs/generated/P6_arc_common_bound.md)
 failed to recover the nearest location. [Shifting the galaxy reconstruction grid](docs/generated/P6_arc_grid_error.md)
 predicted some errors but also weakened some simulated halo signals in a fixed-fit check.
+[Reconstruction errors repeated across fits](docs/generated/P6_arc_bias_transfer.md) on reused
+simulated scenes. [Removing the repeating pattern](docs/generated/P6_arc_interference.md)
+narrowed the score gap without recovering the nearest location. Estimating its strength from
+each image also weakened the response to injected halos in several comparisons.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

@@ -915,3 +915,12 @@ The galaxy averages improved even when we left regions out.
 We knew the simulated galaxy without added noise. A real observation
 does not give us that answer. A genuine halo can make a repeating
 pattern too, so we need to check how much of its signal is at risk.
+
+### D-373 · Can we safely erase that mistake?
+
+Think of a race. The right location closed the gap to the leader,
+but another location still won. Sometimes the new leader was farther
+from the halo. [The paired comparison](../generated/P6_arc_interference.md)
+also shows why lower scores on empty scenes can be misleading. Letting
+each picture decide how much to erase often weakened the response
+to the added halo. We kept the detector unchanged.

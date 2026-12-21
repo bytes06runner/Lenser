@@ -758,3 +758,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [Protocol](research/P6_arc_bias_transfer.md) and
   [independent audit](audits/P6_arc_bias_transfer_review.md). No
   active compute job. Only archived controls used. Keep v3 sealed.
+
+## 2026-12-21 12:00 IST | P6 Stage 3 | D-373 | 1a18891
+
+- D-373 complete. [Paired response replay](generated/P6_arc_interference.md)
+  narrowed the nearest trial's deficit but never made it win. Fitting
+  the amplitude weakened genuine responses. No correction advances.
+- [Protocol and next check](research/P6_arc_interference.md) and
+  [independent review](audits/P6_arc_interference_review.md). Existing
+  development archives only. No active training or GPU job. Keep v3 sealed.

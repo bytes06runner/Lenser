@@ -54,3 +54,50 @@ Report all disks, with location used only for evaluation. No independence
 claim across offsets, disks or streams. A failed screen bars promotion.
 Even a pass would require an image-only error estimate and separate
 development galaxies. No holdout access or changes to the detector.
+
+## Reading the replay
+
+[Generated tables](../generated/P6_arc_interference.md) · [Review](../audits/P6_arc_interference_review.md)
+
+The gap between the nearest trial and the strongest rival narrowed
+in every nearby comparison under each correction. It stayed negative.
+The identity of the strongest rival can change, so a narrower gap
+can coexist with a more distant winner. Equal subtraction also
+raised some control peaks. Estimating amplitude instead protected
+the control maxima here but reduced signed responses and the count
+of winners inside the existing tolerance. Both projection metrics
+gave the same screen decisions in aggregate. The energy fractions
+depend on which metric is used.
+
+The tolerance, rival gap and response-only wins are additional
+descriptions after replay. The screen above is unchanged. Nearby
+disks come from a subset of the galaxies. The archived control and
+injected score maps use separate fits in common trial coordinates.
+No physical light loss, false-positive rate, detection probability
+or new localization success follows from this exercise.
+
+## Reproduction
+
+Use the [thread limits](../HANDOFF.md) and full repository history.
+The producer ran at d2111d0 with the output absent. The archive was
+committed at ba78e4d. Recheck it with the expanded report at 1a18891
+or later. Run only the report command with the archive present.
+
+```sh
+.venv/bin/python scripts/s3_arc_interference.py
+.venv/bin/python scripts/s3_arc_interference.py --report
+```
+
+## Proposed next check
+
+D-374 should distinguish wrong amplitude from wrong pattern. Adapt
+the [D-364 feasibility test](../decisions.md) to the new signed
+control mismatch. For each nearby pair, test whether any nonnegative
+multiple of the fixed D-372 direction subtracted equally from both
+maps can give a unique nearest winner without raising the paired
+control peak. Check partial through full subtraction separately.
+Then intersect all nearby requirements with every control constraint.
+Record incompatible rival bounds and decompose those contrasts into
+smooth mismatch, direct response, noise and template cost. Revisit
+the physical model if even per-pair amplitudes cannot work. Treat
+feasibility as a diagnostic only. Do not select or deploy a weight.
