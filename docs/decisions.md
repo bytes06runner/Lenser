@@ -5448,3 +5448,9 @@ signal transfer and control maxima.
 The radius count improved, but nearest location, signal and control
 criteria failed. A common rival rules out a nearest gain under any
 convex blend of these scores at each fixed start. Close this branch.
+
+## D-392 · Bound nearest wins in the archived map family
+
+Follow the [convex mixture check](research/P6_arc_source_hull.md).
+Supply the true nearest trial only in the diagnostic. Check both
+directions of the margin bound. Leave detector scores unchanged.
