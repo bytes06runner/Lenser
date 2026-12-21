@@ -5264,3 +5264,10 @@ Use the existing development data and local bounded workers. Separate
 pixel sampling and padding, then cross the source, smooth ray mapping
 and halo profile. Verify center closure outside the ranked grid.
 Never change the detector or access the sealed ladder.
+
+[D-377](generated/P6_arc_wide_physics.md) identifies source light as
+the consistent isolated alignment lever at the difficult site.
+Observed localization still fails with fully supplied templates.
+The [audit](audits/P6_arc_wide_physics_review.md) documents the tied
+rival reporting fix. Retain the detector. Use the archived joint
+moments to separate persistent residuals from direct noise.

@@ -962,3 +962,13 @@ Changing strength also raised scores on images without a halo.
 We kept the detector unchanged. Next we can check the predicted
 shape by supplying the known galaxy light, paths of the light rays
 and halo profile separately in the simulation.
+
+### D-377 · What gave the wrong point a better match?
+
+We changed the predicted pattern while keeping the image being
+searched fixed. [Supplying the simulated background galaxy](../generated/P6_arc_wide_physics.md)
+put the closest point ahead of its neighbor in the isolated comparison
+when strength could vary. Correcting geometry or the halo profile
+alone did not. On the actual noisy simulation the reconstruction
+mistakes are still in the image. Even the ideal pattern failed to
+put the nearest point first there.

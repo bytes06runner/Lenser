@@ -70,3 +70,36 @@ If the supplied grid still misses despite center closure, check
 angular sampling versus image-space distinguishability. Otherwise
 inspect the implicated ingredient and test how much of its advantage
 survives observed errors. Retain all controls and the original detector.
+
+## Outcome
+
+[Results](../generated/P6_arc_wide_physics.md) · [Review](../audits/P6_arc_wide_physics_review.md)
+
+Only the supplied background light passes the stated single-ingredient
+test. It improves the difficult site's fixed cosine gap under every
+configuration of rays and profile, in each stream. It restores all
+nearby isolated nearest wins with amplitude fitting. At unit strength
+it still leaves a miss. Neither the sampling change nor the added
+border reverses the difficult ordering. Geometry helps in some
+contexts and hurts in others. Profile changes also have mixed signs.
+
+Even with every ingredient supplied the observed map still misses
+the exact nearest location throughout. Many control maxima rise.
+All arms use the original residual and weighting. In particular,
+supplying true light to construct a template does not remove smooth
+error from the data. The comparison identifies a weakness in the
+response shape on a repeated site. It does not validate an improved
+detector or isolate a universal cause of localization failures.
+
+## Reproduction
+
+Use the [thread limits](../HANDOFF.md). The producer ran at 34fc228
+with the original local development assets. It refuses an existing
+result. The archive is at 74e674f. Replay the report at e995d8e or
+later with full repository history. Run only the last command with
+the archive present.
+
+```sh
+.venv/bin/python scripts/s3_arc_wide_physics.py
+.venv/bin/python scripts/s3_arc_wide_physics_report.py
+```

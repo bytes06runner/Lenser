@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-21 16:05 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 16:17 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-377 complete. [Physical substitutions](generated/P6_arc_wide_physics.md)
+  identify the background light as the consistent isolated alignment
+  factor on the difficult site. Observed ranking still fails.
+- [Plan](research/P6_arc_wide_physics.md) and [checks](audits/P6_arc_wide_physics_review.md).
+  Local run complete. No detector change. Keep v3 sealed.
+
+### Prior checkpoint
 - D-376 complete. [Strength and alignment](generated/P6_arc_template_strength.md)
   show the same nearby competitor fits the isolated pattern better
   after rescaling. Observed control peaks rise with no nearby gain.
@@ -432,10 +439,9 @@ Updated: 2026-12-21 16:05 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-377 proposed. Follow branch B on the wide support. Check the
-  [physical template plan](research/P6_arc_template_strength.md)
-  before running. Separate optics, source, ray mapping and profile.
-  Verify the supplied center outside the grid rankings. Keep v3 sealed.
+- D-378 proposed. Use D-377 joint moments for branch C in the D-375
+  research plan. Separate fixed residual bias and fresh measurement
+  noise across all competitors. Preserve controls and center exclusion.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -498,12 +504,14 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_wide_physics.md docs/generated/P6_arc_wide_physics.md docs/audits/P6_arc_wide_physics_review.md
 cat docs/research/P6_arc_template_strength.md docs/generated/P6_arc_template_strength.md docs/audits/P6_arc_template_strength_review.md
 cat docs/research/P6_D375_plan.md docs/generated/P6_arc_wide_rerank.md docs/audits/P6_arc_wide_rerank_review.md
 cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_wide_physics_report.py
 .venv/bin/python scripts/s3_arc_template_strength.py
 .venv/bin/python scripts/s3_arc_wide_rerank.py
 .venv/bin/python scripts/s3_arc_signed_bound.py

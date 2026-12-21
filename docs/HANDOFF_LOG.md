@@ -795,3 +795,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Detector unchanged. No training job or holdout access.
 - [Protocol and next comparison](research/P6_arc_template_strength.md)
   and [independent checks](audits/P6_arc_template_strength_review.md).
+
+## 2026-12-21 16:17 IST | P6 Stage 3 | D-377 | e995d8e
+
+- D-377 complete. [Physical substitutions](generated/P6_arc_wide_physics.md)
+  identify the background light as the consistent isolated alignment
+  factor on the difficult site. Observed ranking still fails.
+- [Plan](research/P6_arc_wide_physics.md) and [checks](audits/P6_arc_wide_physics_review.md).
+  Local run complete. No detector change. Keep v3 sealed.

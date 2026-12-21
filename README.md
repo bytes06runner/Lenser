@@ -54,6 +54,8 @@ locations still lost with both terms removed. This check requires simulator info
 [Letting each location choose the halo strength](docs/generated/P6_arc_template_strength.md)
 left a neighboring pattern better aligned in both views of the difficult region. Scores on
 images without a halo rose, with no gain in nearby location counts.
+[Supplying the simulated source light](docs/generated/P6_arc_wide_physics.md) restored the isolated
+nearest ranking with adjustable strength. Even fully supplied templates missed on observed maps.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far
