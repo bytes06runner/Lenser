@@ -56,3 +56,20 @@ def test_nested_allocation_reconciles_outer_interactions():
     parent['BBB'] = parent['BBB']+1
     with pytest.raises(AssertionError):
         R.decompose(maps,parent)
+
+
+def test_regional_winners_change_and_empty_regions_are_undefined():
+    from scripts import s3_arc_anchor_covariance_report as R
+    def arm(v):
+        x = np.array(v,dtype=float)
+        return dict(scores=x,terms=np.stack([x+.5,np.zeros(4),np.zeros(4),np.full(4,-.5)]))
+    cells = {k:arm([4,1,2,0] if k[1]=='A' else [0,5,1,6]) for k in X.A.ARMS}
+    row = dict(maps={ot:cells for ot in X.CONTEXTS},conditions={'AAA':1.},inverse_error=0.)
+    parent = dict(arms=cells)
+    result = R.analyze(row,parent,np.arange(4),0,1.,True)
+    # Both regional maxima move. Best-inside minus best-outside goes from 2 to -1.
+    np.testing.assert_allclose(result['region'],[0.,-3.,0.])
+    assert result['gap'][:2]==(0,3)
+    assert R.analyze(row,parent,np.arange(4),0,4.,True)['region'] is None
+    assert R.analyze(row,parent,np.arange(4)+3,0,1.,True)['region'] is None
+    np.testing.assert_allclose(R.analyze(row,parent,np.arange(4),0,1.,False)['peak'],[0.,2.,0.])
