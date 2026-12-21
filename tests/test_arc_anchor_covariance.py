@@ -38,3 +38,21 @@ def test_no_weight_change_and_invalid_matrix():
     assert err==0 and all(c==maps['AA'] for c in maps.values())
     with pytest.raises(np.linalg.LinAlgError):
         X.evaluate(x,-np.eye(3))
+
+
+def test_nested_allocation_reconciles_outer_interactions():
+    from scripts import s3_arc_anchor_covariance_report as R
+    v = np.arange(4.)
+    # M interacts with O and T, S with T, and L with S.
+    maps = {}
+    for o,t in X.CONTEXTS:
+        a,b = int(o=='B'),int(t=='B')
+        maps[o+t] = {k:v*(3*a*b*(k[0]=='B')+2*b*(k[1]=='B')+6*(k[1:]== 'BB'))+a-b
+                     for k in X.A.ARMS}
+    parent = {o+c+t:maps[o+t][c*3] for o,c,t in X.A.ARMS}
+    nested,local = R.decompose(maps,parent)
+    np.testing.assert_allclose(nested,[v,4*v,3*v])
+    np.testing.assert_allclose(local['BB'],[3*v,5*v,3*v])
+    parent['BBB'] = parent['BBB']+1
+    with pytest.raises(AssertionError):
+        R.decompose(maps,parent)
