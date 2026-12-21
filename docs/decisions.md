@@ -5412,3 +5412,9 @@ qualified under D-387. Fitted mapping led consistently over the
 observed brightness scale. The [review](audits/P6_arc_source_scale_review.md)
 identified context dependence in regional effects. Investigate it
 before changing weights.
+
+## D-389 · Test mapping sensitivity in fixed contexts
+
+Use the [interaction plan](research/P6_arc_source_interactions.md)
+before considering a change to the detector. Use existing score
+arrays, keep paired controls and report sign reversals explicitly.
