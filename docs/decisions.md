@@ -5137,3 +5137,13 @@ Reversals have mixed attribution and depend on the disks included.
 The [post hoc omission check](research/P6_arc_filter_cross.md) changes
 no decision. Retain the detector and test the additive covariance
 blocks before considering a new weighting rule.
+
+### D-370 | Split predictive weighting by uncertainty component
+
+Follow the [crossed covariance protocol](research/P6_arc_covariance.md)
+on D-369 controls. Hold residuals and raw patterns fixed. Vary the
+held measurement, conditional source and additional lens covariance
+blocks in all combinations. Replay every endpoint and solve each
+projection independently before interpretation. Compare signed effects,
+energy reversals and disk omissions separately. No new detector or
+threshold, no holdout access.
