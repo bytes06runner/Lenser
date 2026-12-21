@@ -5490,3 +5490,9 @@ Use the [paired comparison](research/P6_arc_source_exchange.md).
 Check each profiled win under relabeling, compare the two possible
 orders of averaging and fitting strength, and require comparison
 with each rule's own control. Do not choose a favored orientation.
+
+[Exchange results](generated/P6_arc_source_exchange.md) and
+[audit](audits/P6_arc_source_exchange_review.md). Individual
+wins depend on fit order. Shared strength retains a subset above
+controls at one site using hybrid fits. Check dependence on the
+direct signal before interpreting these. No candidate selected.

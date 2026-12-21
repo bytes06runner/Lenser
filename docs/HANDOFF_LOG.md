@@ -951,3 +951,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   normalized response at the rival on 135499/114. Fitting strength
   sometimes helps 38709/210 but raises control peaks.
   [Audit](audits/P6_arc_source_alignment_review.md). No detector change.
+
+## 2026-12-21 23:34 IST | P6 Stage 3 | D-395 | 7c39145
+
+- D-395 complete. [Exchange](generated/P6_arc_source_exchange.md) shows order sensitivity.
+  A shared strength retains some wins above matched controls on one
+  image with hybrid components. [Audit](audits/P6_arc_source_exchange_review.md).
+  These are development diagnostics only.

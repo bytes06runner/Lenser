@@ -245,7 +245,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-394](docs/generated/P6_arc_source_alignment.md) found that the wrong point still matched the isolated signal better at the hardest nearby site after fitting strength. Another site gained some nearest wins. Every observed control peak rose.
 
-**Next question · D-395.** Do the new wins survive exchanging the two exposure fits and comparison with matched controls?
+[D-395](docs/generated/P6_arc_source_exchange.md) found that every individual win disappeared when the fits were exchanged. Sharing one strength across both orders retained some wins over paired controls on one image, only with mixed fit components.
+
+**Next question · D-396.** Do these wins depend on the actual simulated halo disturbance?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

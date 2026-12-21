@@ -45,3 +45,19 @@ the original matched fits separately from the hybrid combinations.
 If success requires an arbitrary ordering or fails against controls,
 stop promoting the fitted-strength branch. Investigate changing the
 reconstructed light that produces the template. Keep the holdout sealed.
+
+## Reading the [paired results](../generated/P6_arc_source_exchange.md)
+
+At 38709/210 the individual wins use predictor and source geometry
+from A with incremental lens covariance from B. Exchanging every
+label removes each win. Averaging fitted scores gives no nearest
+wins. With one shared strength a subset of hybrid pairs wins and
+a smaller subset clears the matched control. The internally
+consistent fits never win. Neither symmetric operation gives
+nearest wins at the other nearby sites.
+
+The identity of the favorable fit was learned on one mean image.
+Do not select it for inference. The conditional swaps are mathematical
+diagnostics. Before attributing the remaining common-strength wins
+to the halo, remove only the direct injection term with the fits and
+weights frozen and check whether any of those wins persist.

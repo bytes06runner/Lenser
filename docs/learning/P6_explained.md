@@ -1151,3 +1151,11 @@ the simulated signal more closely. At another site the nearest
 position sometimes wins, but images without an injected halo also
 get higher scores. A higher score alone cannot tell us whether the
 search is more reliable.
+
+### D-395 · What if we swap the two views?
+
+Changing which view supplies each part of the calculation can
+remove a win. Giving both versions the same fitted strength
+helps on one galaxy, but only some mixtures beat the strongest
+spot in the matching image without a halo. We still need to
+check what caused the apparent improvement.
