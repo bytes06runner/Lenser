@@ -5578,3 +5578,11 @@ before calculation. Use disagreement between the positive cubic
 refit and signed joint prediction along each halo template. Keep
 scores untouched and screen control peaks and signal interference
 in both bases. The masks come from previously studied simulations.
+
+The [control comparison](generated/P6_arc_exterior_warning.md)
+rejects this advisory rule for both reconstructions. Signed
+agreement often extends across the grid but the predicted
+maximum misses many control peaks. A stronger warning on some
+injected nearest trials also vetoes subtraction. No automatic
+rejection, score adjustment or candidate selection. Record the
+additional cutoff check separately from the original screen.

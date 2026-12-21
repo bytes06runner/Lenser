@@ -1215,3 +1215,21 @@ The reason is visible in two comparisons. One location needs some
 of the leftover light to push it past its neighbor. Keeping that
 much leftover light lets a false peak in a different picture beat
 another location. A single setting cannot satisfy both demands.
+
+### D-402 · Can the visible arcs warn us about a false peak?
+
+Imagine covering up a patch of an image. We use the visible part
+to predict what should be under the cover in two ways. One draws a
+smooth galaxy with nonnegative brightness. The other allows local
+changes to the galaxy and lens. We compare their predictions in
+the direction of each possible halo pattern. A large positive
+difference is a warning that the reconstruction itself might
+produce a halo-like spot.
+
+Knowing roughly which parts of a map are risky is easier than
+identifying the strongest false spot. The warning missed the
+largest false peak. It also sometimes grew at the true location
+after a simulated halo was added. Subtracting the warning could
+remove some of the response we want. We kept the original scores.
+The previous search chose these patches, so the test describes
+these examples only.

@@ -115,3 +115,20 @@ inputs. Avoid rerunning the producer where its output exists.
 .venv/bin/python scripts/s3_arc_exterior_warning_report.py
 .venv/bin/python scripts/s3_arc_exterior_warning_check.py
 ```
+
+## Reading the [screen](../generated/P6_arc_exterior_warning.md)
+
+Smooth reconstruction error usually contributed more than direct
+noise at the measured control maxima. The warning often ordered
+trial pairs correctly on average, yet missed the largest misleading
+peak in both bases. Shared errors can be invisible when the predictors
+agree. The data do not establish that this caused each miss.
+
+Neither basis flagged an injected nearest trial or a winning trial
+inside tolerance. A broader check added after the screen found flags
+elsewhere inside the same radius. In both bases the signed warning
+also rose at some nearest trials after injection. Subtraction would
+shrink the paired signed contrast there. The cutoff gaps are negative
+even when protecting only nearby injections. Keep the original maps.
+The [review](../audits/P6_arc_exterior_warning_review.md) covers the
+masked replay and the distinction between strength rules.

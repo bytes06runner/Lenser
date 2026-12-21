@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-21 23:53 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 00:24 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-402 complete. [Exterior warnings](generated/P6_arc_exterior_warning.md)
+  missed the strongest control peak in both bases. No veto or subtraction.
+  [Review](audits/P6_arc_exterior_warning_review.md) verified masked replay
+  and common-strength scores. Producer 5978ba3, archive d625bbd.
+  Reuse the archived maps. No GPU work pending. Holdout sealed.
+
+### Prior checkpoint
 - D-401 complete. [Region](generated/P6_arc_source_region.md) and
   [audit](audits/P6_arc_source_region_review.md) identify incompatible
   requirements at 135499/114 and 135499/113 against 40818/162.
@@ -614,14 +621,15 @@ Updated: 2026-12-21 23:53 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-402 proposed. Explain strong peaks in the D-398 controls across
-  the full grid. Compare signed smooth and noise contributions at
-  each moving maximum and matched trial in both bases. Check whether
-  the predictor built from visible exterior pixels can flag unstable
-  positions without using hidden pixels, signal labels or known sites.
-  Review D-365, D-372 to D-374 and D-386 before trying another correction.
-  Treat 40818/162 as a diagnostic example only. Predefine the screen
-  across all sites and keep the existing scoring rule as reference.
+- D-403 proposed. On D-398 and D-402 development archives, subtract
+  the signed warning from the measured signed projection before clipping.
+  This isolates the held residual of the positive predictor along the
+  same weighted template. Check the algebra and compare the remaining
+  peak versus competitor contrasts across both bases and all sites.
+  Separate control smooth and noise terms and paired injection changes.
+  Shared residuals alone cannot assign cause to exterior noise or bias.
+  Verify any such attribution separately before trying a correction.
+  Keep this diagnostic separate from prediction. No score edits.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -684,6 +692,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_exterior_warning.md docs/generated/P6_arc_exterior_warning.md docs/audits/P6_arc_exterior_warning_review.md
 cat docs/research/P6_arc_source_region.md docs/generated/P6_arc_source_region.md docs/audits/P6_arc_source_region_review.md
 cat docs/research/P6_arc_source_feasibility.md docs/generated/P6_arc_source_feasibility.md docs/audits/P6_arc_source_feasibility_review.md
 cat docs/research/P6_arc_source_residuals.md docs/generated/P6_arc_source_residuals.md docs/audits/P6_arc_source_residuals_review.md
@@ -715,6 +724,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_exterior_warning_report.py
 .venv/bin/python scripts/s3_arc_source_region.py
 .venv/bin/python scripts/s3_arc_source_feasibility.py
 .venv/bin/python scripts/s3_arc_source_residuals.py

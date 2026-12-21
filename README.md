@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_anchor_covariance.md) · [Review](docs/audits/P6_arc_anchor_covariance_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_exterior_warning.md) · [Review](docs/audits/P6_arc_exterior_warning_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -259,7 +259,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-401](docs/generated/P6_arc_source_region.md) found that no shared reduction of the two errors lets all nearby locations beat every no-halo image in this set. One image needs more residual light to win than another can tolerate. The detector remains unchanged.
 
-**Next question · D-402.** Can we predict false peaks from other visible parts of the galaxy while preserving a real halo pattern?
+[D-402](docs/generated/P6_arc_exterior_warning.md) compared predictions from visible parts of each galaxy. Both versions missed the strongest false peak. Subtracting the warning could also weaken a real halo response. The detector remains unchanged.
+
+**Next question · D-403.** When the predictions agree and still miss a false peak, how much error do they share?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

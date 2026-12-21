@@ -1005,3 +1005,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   source basis. D-399 through D-401 used the new archive. No GPU jobs
   pending from this work. Do not rerun the D-398 producer over its archive.
   The localization holdout remains sealed.
+
+## 2026-12-22 00:24 IST | P6 Stage 3 | D-402 | 78cad6a
+
+- D-402 complete. [Exterior warnings](generated/P6_arc_exterior_warning.md)
+  missed the strongest control peak in both bases. No veto or subtraction.
+  [Review](audits/P6_arc_exterior_warning_review.md) verified masked replay
+  and common-strength scores. Producer 5978ba3, archive d625bbd.
+  Reuse the archived maps. No GPU work pending. Holdout sealed.
