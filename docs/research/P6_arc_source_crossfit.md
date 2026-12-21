@@ -41,3 +41,18 @@ ties, nearest margins and changes in responses and control maxima.
 Failure stops tuning component assignments here. The next branch
 should test the reconstructed light itself under a physically
 consistent forward model. Keep the holdout sealed.
+
+## Reading the [screen](../generated/P6_arc_source_crossfit.md)
+
+Reject the candidate. At 38709/210 the nearest trial now wins over
+both the other trials and the control. Both methods already place
+every nearby peak inside the radius. At 135499/114 both signed
+responses weaken. The controls at 135499/113 and 135499/199 have
+higher maxima. Stop searching assignments on these examples.
+
+The [original cubic test](../generated/P6_arc_spline.md) changed
+the finite halo pattern alone. The prediction and its uncertainty
+use a piecewise linear brightness basis. Next check a common cubic
+basis in the predictor, propagated uncertainty and template at
+the existing geometry. Separate changes in the local source and
+lens derivatives from fitting a different geometry.

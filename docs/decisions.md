@@ -5515,3 +5515,8 @@ Apply the [fixed screen](research/P6_arc_source_crossfit.md) to
 the observed gain found during exploration. Use identical strength
 optimization for the paired reference and candidate. The rule was
 chosen after seeing the development data and cannot validate itself.
+
+[Screen](generated/P6_arc_source_crossfit.md) and
+[audit](audits/P6_arc_source_crossfit_review.md). Reject the crossed
+assignment despite a nearer winner at 38709/210. The control and
+response vetoes both apply. Stop tuning this branch.

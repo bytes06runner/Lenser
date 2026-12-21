@@ -965,3 +965,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   necessary for the observed wins conditional on the fits. Its
   effect varies across sites. [Audit](audits/P6_arc_source_transfer_review.md).
   This cannot establish accuracy on new images.
+
+## 2026-12-21 23:39 IST | P6 Stage 3 | D-397 | f6f337e
+
+- D-397 complete. [Fixed rule](generated/P6_arc_source_crossfit.md) rejected.
+  A gain at 38709/210 came with weaker signed responses at 135499/114
+  and increased control maxima elsewhere. [Audit](audits/P6_arc_source_crossfit_review.md).
+  Stop tuning component swaps. No deployment or holdout use.

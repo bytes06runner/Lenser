@@ -1,7 +1,13 @@
 # HANDOFF
-Updated: 2026-12-21 23:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 23:39 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-397 complete. [Fixed rule](generated/P6_arc_source_crossfit.md) rejected.
+  A gain at 38709/210 came with weaker signed responses at 135499/114
+  and increased control maxima elsewhere. [Audit](audits/P6_arc_source_crossfit_review.md).
+  Stop tuning component swaps. No deployment or holdout use.
+
+### Prior checkpoint
 - D-396 complete. [Transfer](generated/P6_arc_source_transfer.md) found the direct term
   necessary for the observed wins conditional on the fits. Its
   effect varies across sites. [Audit](audits/P6_arc_source_transfer_review.md).
@@ -579,10 +585,10 @@ Updated: 2026-12-21 23:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-397 proposed. Use one exposure for prediction, measurement and
-  complete source covariance and the other for template and lens
-  covariance. Average both orders before fitting one strength. Test
-  nearby losses, signed responses and all controls against native fits.
+- D-398 proposed. Hold fitted geometry and template fixed. Compare
+  the existing linear source basis with a cubic basis and corresponding
+  lens derivative in the exterior predictor and uncertainty. Check
+  both strength rules, controls, localization and signal preservation.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -645,6 +651,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_source_crossfit.md docs/generated/P6_arc_source_crossfit.md docs/audits/P6_arc_source_crossfit_review.md
 cat docs/research/P6_arc_source_transfer.md docs/generated/P6_arc_source_transfer.md docs/audits/P6_arc_source_transfer_review.md
 cat docs/research/P6_arc_source_exchange.md docs/generated/P6_arc_source_exchange.md docs/audits/P6_arc_source_exchange_review.md
 cat docs/research/P6_arc_source_alignment.md docs/generated/P6_arc_source_alignment.md docs/audits/P6_arc_source_alignment_review.md
@@ -671,6 +678,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_source_crossfit.py
 .venv/bin/python scripts/s3_arc_source_transfer.py
 .venv/bin/python scripts/s3_arc_source_exchange.py
 .venv/bin/python scripts/s3_arc_source_alignment.py

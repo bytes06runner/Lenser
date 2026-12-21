@@ -1168,3 +1168,11 @@ away. That is encouraging for this one image. In another, adding
 the halo's contribution made the wrong spot look even better
 relative to the right one. The same recipe needs to work across
 galaxies before we can trust it.
+
+### D-397 · Does one recipe work across the images?
+
+The same recipe moved the best guess much closer on one image.
+It weakened the signal on another and raised some scores without
+any halo. We kept the old detector. The next check asks whether
+using the same smooth representation of the galaxy throughout
+the calculation avoids this tradeoff.

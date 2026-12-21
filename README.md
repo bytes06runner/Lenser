@@ -249,7 +249,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-396](docs/generated/P6_arc_source_transfer.md) found that the wins at one site disappeared when we removed the simulated halo’s direct contribution. On a different image that contribution favored the wrong position.
 
-**Next question · D-397.** Can one fixed scoring rule keep the gain without harming other sites or controls?
+[D-397](docs/generated/P6_arc_source_crossfit.md) got closer on one simulated image but weakened the signal on another and increased some control peaks. We rejected the change.
+
+**Next question · D-398.** Can a consistent representation of galaxy light improve the reconstruction and the halo search together?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 
