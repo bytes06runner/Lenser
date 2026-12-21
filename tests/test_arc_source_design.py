@@ -69,3 +69,16 @@ def test_scalar_maximum_closure():
     cells = {ot:{c:np.float64(c[1]=='B') for c in Y.CODES} for ot in Y.X.CONTEXTS}
     for follow in (False,True):
         np.testing.assert_allclose(R.verify(cells,1.,follow)[0], [1.,0.])
+
+
+def test_peak_precision_interactions_and_reversals():
+    from scripts import s3_arc_source_interactions as I
+    v = np.array([1.,-1.,3.,5.])
+    mean, effects = I.factorial(v)
+    assert mean == 2
+    np.testing.assert_array_equal(effects,[2.,6.,-2.,2.,4.])
+    inner_only = np.broadcast_to(v,(4,4,4))
+    assert I.summary(inner_only)[:3] == ['reversal','+','16/16']
+    assert I.summary(inner_only.T)[:3] == ['+','reversal','0/16']
+    assert I.direction(np.array([0.,1.])) == 'tie'
+    assert I.summary(None) == ['N/A']*5
