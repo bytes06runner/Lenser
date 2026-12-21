@@ -67,7 +67,7 @@ def frozen(item, *, with_design=False):
     (task, site, records), ref, old = item
     if task[2] != 0:
         raise ValueError('controls only')
-    image, cols, _ = D.scene(task)
+    image, cols, parts = D.scene(task)
     cfg, model = D.B.settings, D.B.S.model
     keep, _, _ = E.R.T.S.layout(model, D.B.grid[site], cfg['widths'], cfg['axes'])
     hidden = np.where(keep.reshape(image.shape), image, np.nan)
@@ -110,7 +110,7 @@ def frozen(item, *, with_design=False):
     extra = {}
     if with_design:
         _, _, jac = E.D.P.C.operators(model,x,peak)
-        extra = dict(source=source, peak=peak, var=var, prior=prior, jac=jac)
+        extra = dict(source=source, peak=peak, var=var, prior=prior, jac=jac, x=x, parts=parts)
     return dict(keep=keep, held=held, mean=mu, sky=sky, grid=grid, optics=optics, op=op, **extra,
                 y=y, lower=lower, templates=templates, scores=bank['scores'], state=state)
 

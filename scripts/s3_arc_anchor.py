@@ -41,7 +41,7 @@ def light(design, prior, keep, held, var, mu, counts):
     weighted = e.T @ sparse.diags(1./var[keep])
     y = np.column_stack([mu[keep], counts.T])
     coeff = spsolve((prior+weighted@e).tocsc(),weighted@y)
-    F.close(design[held]@coeff, op@y)
+    F.close(design[held]@coeff.reshape(design.shape[1], y.shape[1]), op@y)
     return op
 
 
