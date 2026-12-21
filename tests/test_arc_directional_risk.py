@@ -65,3 +65,47 @@ def test_correct_crossed_cell_and_not_native_held_noise():
     T.replay(v,native,0)
     with pytest.raises(AssertionError):
         T.replay(v,native,1)
+
+
+def test_tau_exact_ties_and_undefined():
+    from scipy.stats import kendalltau
+    from scripts.s3_arc_directional_risk_report import tau
+    x = np.array([1.,2.,3.,4.,2.])
+    y = np.array([3.,3.,2.,6.,7.])
+    assert tau(x,y)==pytest.approx(kendalltau(x,y).statistic)
+    assert np.isnan(tau(x,np.ones_like(x)))
+    assert np.isnan(tau(x[:0],y[:0]))
+
+
+def test_scale_ratio_uses_equal_disk_means_and_keeps_zero_offsets():
+    from scripts.s3_arc_directional_risk_report import metrics,average
+    s,blocks = fixture()
+    v = T.directional(s,blocks,s['mean']+1.)
+    entry = metrics(v)
+    assert entry[2:]==(1,3)
+    assert entry[0][0]==pytest.approx(np.mean(v['quoted']))
+    m2 = entry[0].copy()
+    m2[0] *= 5
+    other = (m2,np.full((3,3),np.nan),0,8)
+    means,ranks,z,n = average([entry,other])
+    assert np.isnan(ranks).all() and (z,n)==(1,11)
+    assert means[1]/means[0]==pytest.approx(entry[0][1]/(3*entry[0][0]))
+    v['observed'][0] = 1.
+    with pytest.raises(ValueError):
+        metrics(v)
+
+
+def test_omission_breaks_consistency_and_no_imputation():
+    from scripts.s3_arc_directional_risk_report import groups,summary,checks
+    def row(rank):
+        return np.ones(10),np.tile([rank,0.,.5],(3,1)),0,4
+    data = {(1,i):[row(.7),row(.6)] for i in range(2)}
+    assert summary(*groups(data)[:2])
+    data[1,0][0] = row(-.1)
+    full,omit,_ = groups(data)
+    assert checks(full[1,'all','AB'],0)[1]=='+'
+    assert not summary(full,omit)
+    assert checks(row(np.nan),0)[1]=='undefined'
+    assert checks(row(0.),0)[1]=='tie'
+    with pytest.raises(ValueError):
+        groups({(1,0):[row(.5)]})
