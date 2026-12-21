@@ -87,3 +87,15 @@ def test_aggregate_before_explaining_reversals_and_keep_anchors():
     sites.pop((4,0,'A'))
     with pytest.raises(ValueError):
         group(sites)
+
+
+def test_mean_can_reverse_without_any_individual_reversal():
+    from scripts.s3_arc_filter_cross_report import group, sensitivity, ROWS
+    sites = {}
+    for a in ('A','B'):
+        for d,shift in enumerate(([-2.,-1.,-2.,-1.],[1.,2.,1.,2.])):
+            energy = np.full((4,4),3.)
+            energy[1] += shift
+            sites[4,d,a] = np.zeros((len(ROWS),4)),energy
+    assert list(sensitivity(sites, group(sites))) == [
+        (4,a,'rays','weights',2,0,0,0) for a in ('A','B')]

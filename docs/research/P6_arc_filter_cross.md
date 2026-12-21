@@ -69,3 +69,12 @@ substitutions and anchors, or report mixed. If none reverse, say so.
 Show disk exceptions independently. Do not interpret repeated disks
 or anchors as independent samples. No detector promotion or changes
 to the sealed evaluation.
+
+### Post hoc sensitivity check
+
+The initial report showed different reversal frequencies at the
+disk and galaxy levels. Without changing the decision rule, list
+every galaxy reversal with its constituent disk reversals. Recompute
+each after dropping each disk in turn, keeping the same anchor and
+substitution. Count strict reversals retained and unchanged attributions.
+This is an influence check on repeated data, not a confidence interval.

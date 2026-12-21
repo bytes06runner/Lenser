@@ -115,6 +115,24 @@ def detail(rows):
     print()
 
 
+def sensitivity(sites, galaxies):
+    for (g,_,a),(_,energy) in galaxies.items():
+        disks = [v for (galaxy,_,anchor),(_,v) in sites.items() if (galaxy,anchor)==(g,a)]
+        if len(disks) < 2:
+            raise ValueError('cannot omit the only disk')
+        for j,arm in enumerate(C.ARMS[1:],1):
+            def verdict_for(v):
+                return reversal(v[0],v[j])
+            result = verdict_for(energy)
+            def flips(x):
+                return x not in ('same','tie')
+            if flips(result):
+                omitted = [verdict_for(np.mean(disks[:i]+disks[i+1:], axis=0))
+                           for i in range(len(disks))]
+                yield (g,a,arm,result,len(disks),sum(flips(verdict_for(d)) for d in disks),
+                       sum(map(flips,omitted)),omitted.count(result))
+
+
 def main():
     sites, filters = read()
     galaxies = group(sites)
@@ -147,6 +165,15 @@ def main():
         line(name,*(counts[k] for k in (*C.EFFECTS[1:],'tie')),unanimous(counts))
     print('\n## Galaxy means\n')
     detail(galaxies)
+    print('## Post hoc sensitivity of galaxy reversals\n')
+    print('Each omission drops one disk. The last column requires the reversal and its '
+          'original label to survive. A galaxy mean can reverse even when no disk reverses '
+          'if the size of opposing disk changes shifts between banks.\n')
+    print('Galaxy | Anchor | Substitution | Label | Disks | Disks reversing | Omissions reversing | Same label')
+    print('---|---|---|---|---:|---:|---:|---:')
+    for row in sensitivity(sites,galaxies):
+        line(*row)
+    print()
     print('## Disk results\n')
     detail(sites)
     print('## Frozen fit diagnostics\n')
