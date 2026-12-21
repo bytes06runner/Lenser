@@ -5118,3 +5118,15 @@ the simulated mean. Substituting either alone gives conflicting
 results, including disagreements between trial banks. Separate the
 effect of changing the trial shapes from that of changing their
 weights before considering a new source prior.
+
+### D-369 | Cross projected search patterns with covariance weights
+
+Use the archived D-368 residuals for every control, anchor and arm.
+The [protocol](research/P6_arc_filter_cross.md) separates variation
+of signed projections from reversals of mean square error. Require
+a replay of both native banks and agreement with a direct covariance
+solve before interpreting hybrids. Report signed effects before
+squaring, ordering the pattern first. Average over offsets within
+each disk and weight disks equally within a galaxy. Keep the anchors
+separate. Use all specified galaxy rows and require unanimity.
+Any conflict is mixed. Do not select a bank or change a score.
