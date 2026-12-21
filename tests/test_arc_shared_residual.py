@@ -33,3 +33,30 @@ def test_stacked_cosine_keeps_sign_and_undefined():
     assert S.cosine(x, x*0) is None
     with pytest.raises(ValueError):
         S.cosine(x, x.ravel())
+
+def test_rivals_move_and_tied_rivals_do_not_hide_a_loss():
+    from scripts import s3_arc_shared_residual_report as R
+    z = np.array([5., 4., 4., 0.])
+    r = np.array([2., 0., 1., 3.])
+    assert R.contrast(z, z-r, r, 0) == ('1,2', '3', '1', '1', '-1')
+    with pytest.raises(AssertionError):
+        R.contrast(z, r-z, r, 0)
+    with pytest.raises(ValueError):
+        R.contrast(z, z-r, r, -1)
+
+
+def test_profile_subtraction_is_signed_before_clipping():
+    from scripts import s3_arc_shared_residual_report as R
+    # Two fits with unequal energies. The average projection is normalized once.
+    q = np.zeros((2, 3, 3))
+    q[:, 0, :] = [[1., 3., -1.], [3., 1., -1.]]
+    ref = dict(energy=[[1., 1., 1.], [7., 7., 7.]])
+    smooth = np.array([0., -1., -2.])
+    x = dict(smooth=smooth, signal=smooth*0, noise=smooth*0, total=smooth,
+             b=np.array([-1., -2., -1.5]), peaks=[])
+    R.add_terms(x, dict(held_terms=q, cosine=None), ref, 0)
+    np.testing.assert_allclose(x['r'], [1., 1., -.5])
+    assert x['remain'] == [0, 1]
+    q[0, 1, 1] = 1.
+    with pytest.raises(AssertionError):
+        R.add_terms(x, dict(held_terms=q, cosine=None), ref, 0)
