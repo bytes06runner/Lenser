@@ -22,3 +22,15 @@ def test_hidden_mate_blinding_and_transfer():
         np.testing.assert_allclose(shifted[k]-obs[k],w.T@(t[h,0]-(s+l)@t[e,0]))
         np.testing.assert_allclose(weights[k].shape,(6,4))
     np.testing.assert_allclose(obs['source']+obs['lens'],obs['joint']+obs['base'])
+
+
+def test_gain_requires_preserving_each_radius_win_and_every_control():
+    from scripts import s3_arc_paired_exterior_report as R
+    r = dict(near=True,j=0,base=dict(inside=True,control=1.,winners=[1]),
+             source=dict(inside=True,control=.5,winners=[0]))
+    other = dict(r,near=False)
+    assert R.screen([r,other],'source')[-1]
+    other['source'] = dict(other['source'],control=1.5)
+    assert not R.screen([r,other],'source')[-1]
+    r['source']['inside'] = False
+    assert not R.screen([r],'source')[-1]
