@@ -112,7 +112,7 @@ def frozen(item, *, with_design=False, with_filters=False):
         extra.update(cov=cov, raw=cubic[held] - op @ cubic[keep])
     if with_design:
         _, _, jac = E.D.P.C.operators(model,x,peak)
-        extra = dict(source=source, peak=peak, var=var, prior=prior, jac=jac, x=x, parts=parts)
+        extra.update(source=source, peak=peak, var=var, prior=prior, jac=jac, x=x, parts=parts)
     return dict(keep=keep, held=held, mean=mu, sky=sky, grid=grid, optics=optics, op=op, **extra,
                 y=y, lower=lower, templates=templates, scores=bank['scores'], state=state)
 
