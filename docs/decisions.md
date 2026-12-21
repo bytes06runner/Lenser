@@ -5367,3 +5367,10 @@ the input decomposition. The regional result varies by site.
 Keep the detector unchanged. Separate changes between fitted
 covariance components before attempting stabilization.
 [Verification](audits/P6_arc_anchor_effects_review.md).
+
+## D-386 · Trace fitted weighting to changes in conditional uncertainty
+
+Follow the [common-pixel protocol](research/P6_arc_anchor_covariance.md).
+Retain both anchors and all D-385 contexts. D-370 also exchanged
+blocks. The new diagnostic uses full scores on matched injected
+and no-halo measurements and reconciles the earlier C attribution.
