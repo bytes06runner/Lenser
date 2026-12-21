@@ -114,9 +114,7 @@ def read():
         if j != d.argmin() or prior['near'] != (d[0] <= tol):
             raise ValueError('changed location')
         competitors = prior['isolated']['fit']['rivals']
-        if len(competitors) != 1:
-            raise ValueError('ambiguous fixed competitor')
-        k = competitors[0]
+        k = competitors[0] if len(competitors) == 1 else None
         arms = {}
         for name in P.ARMS:
             v = summarize(i['arms'][name], j, k, d, tol, i['wide'])
@@ -191,7 +189,7 @@ def report(rows, tol):
     print('---|---|---:|---:|---:|---:|---:|---|---:')
     for r in hard:
         for a, v in r['arms'].items():
-            line(r['label'],a,r['j'],r['k'],val(v['cos'][r['j']]),val(v['cos'][r['k']]),
+            line(r['label'],a,r['j'],r['k'],val(v['cos'][r['j']]),val(v['cos'][r['k']]) if r['k'] is not None else 'N/A',
                  val(v['gap']),ids(v['profiled']['winners']),fmt(v['center']))
     W.title('Changes in the fixed gap')
     print('Sampling and border are successive changes. Remaining columns are inclusion-exclusion '
@@ -201,25 +199,25 @@ def report(rows, tol):
     for r in near:
         g = {k:v['gap'] for k,v in r['arms'].items()}
         line(r['label'],val(g['fine']-g['native']),val(g['padded']-g['fine']),*map(val,effects(g).values()))
-    print('\nChanges when adding each ingredient to every context on the difficult views.\n')
+    print('\nChanges when adding each ingredient to every context on nearby views.\n')
     line('Galaxy/site/stream','Added','Base','Change')
     print('---|---|---|---:')
-    for r in hard:
+    for r in near:
         for factor in P.FACTORS:
             for a, v in marginals({k:r['arms'][k]['gap'] for k in P.CUBE},factor):
                 line(r['label'],factor,a,val(v))
     W.title('All paired maps')
     print('Indices are zero-based. Unit and fit refer to isolated rankings. Observed distances '
-          'are in arcsec. The signs compare the nearest observed and isolated unit score with zero. '
+          'are in arcsec. Signs compare nearest scores with zero. Ambiguous prior rivals are N/A. '
           'Control values are raw peaks. Off-region nearest points may be far from the halo.\n')
-    line('Galaxy/site/stream','Nearby','Arm','Nearest','Prior rival','Unit winner','Fit winner',
-         'Fit distance','Observed winner','Observed distance','Observed sign','Unit sign','Control peak')
-    print('---|---|---|---:|---:|---|---|---:|---|---:|---|---|---:')
+    line('Galaxy/site/stream','Nearby','Arm','Nearest','Prior rival','Unit winner','Unit distance','Fit winner',
+         'Fit distance','Observed winner','Observed distance','Observed sign','Unit sign','Fit sign','Control peak')
+    print('---|---|---|---:|---:|---|---:|---|---:|---|---:|---|---|---|---:')
     for r in rows:
         for a, v in r['arms'].items():
             f,o,s = [v[k] for k in ('profiled','observed','isolated')]
-            line(r['label'],r['near'],a,r['j'],r['k'],ids(s['winners']),ids(f['winners']),fmt(f['distance']),
-                 ids(o['winners']),fmt(o['distance']),I.compare(o['value'],0.),I.compare(s['value'],0.),fmt(v['control']))
+            line(r['label'],r['near'],a,r['j'],r['k'] if r['k'] is not None else 'N/A',ids(s['winners']),fmt(s['distance']),ids(f['winners']),fmt(f['distance']),
+                 ids(o['winners']),fmt(o['distance']),I.compare(o['value'],0.),I.compare(s['value'],0.),I.compare(f['value'],0.),fmt(v['control']))
 
 
 if __name__ == '__main__':

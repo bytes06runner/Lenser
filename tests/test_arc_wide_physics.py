@@ -69,3 +69,13 @@ def test_center_cannot_enter_peak_or_null_decision():
     assert out['isolated']['winners']==[0]
     assert out['center'] > 0
     assert out['gap'] > 0
+
+
+def test_ambiguous_rival_keeps_grid_ranking():
+    from scripts import s3_arc_wide_physics_report as R
+    data = np.eye(3)
+    t = np.array([[0.,0.,0.,0.],[1.,-.2,-.3,1.],[0.,0.,0.,0.]])
+    v = R.summarize(P.statistics(data,t),0,None,np.arange(3.),.3,1.)
+    assert np.isnan(v['gap'])
+    assert v['profiled']['rivals']==[1,2]
+    assert v['profiled']['winners']==[0]
