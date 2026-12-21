@@ -850,8 +850,9 @@ the signal from a real injection.
 In a simulation we can look up the paths the light really took and
 the original picture of the galaxy. [Giving both to the model](../generated/P6_arc_supply.md)
 recreated the smooth picture. Giving just one sometimes made the
-picture cleaner but made a wrong halo location look more convincing
-in the pattern comparisons. Those comparisons leave out parts of the
-detector score. We have no evidence here that a detector found a halo.
+picture cleaner while increasing the size of the errors in the
+location comparisons. Squaring those errors hides which location
+they favor. Those comparisons also leave out parts of the detector
+score. We have no evidence here that a detector found a halo.
 The next question is whether the disagreement comes from the shapes
 we look for or from how we weight the pixels.

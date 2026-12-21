@@ -5,7 +5,7 @@ Updated: 2026-12-21 10:18 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - D-368 complete. [Simulator substitutions](generated/P6_arc_supply.md)
   reproduce control means when rays and light are both supplied.
   Neither substitution alone consistently reduces error. No claim
-  about detection. All runs used reused development controls only.
+  about detection. These runs reused development controls only.
 - [Method and next diagnostic](research/P6_arc_fit_noise.md) and
   [audit](audits/P6_arc_fit_noise_review.md). No active numerical
   or GPU job. No detector changes. Keep v3 sealed.
