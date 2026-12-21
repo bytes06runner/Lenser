@@ -5211,3 +5211,16 @@ within every nearby pair even with either sign allowed and controls
 removed. Stop adjusting the amplitude along this direction. Keep
 the detector unchanged. Next check the complete wide cubic ranking
 with smooth mismatch and direct noise separated.
+
+### D-375 | Which errors displace the wide cubic winner?
+
+Follow the [pre-run plan](research/P6_D375_plan.md) on the D-361
+wide cubic maps with D-373 distances and D-374 constraints. Keep the
+operator and template cost fixed. Re-rank all trials for every pair
+with smooth mismatch and direct noise independently present or absent.
+Use D-373 numerical ties. Keep all tied indices and give no unique
+win to a tie. Distances of tied winners are undefined. Compare the
+nearest margin, tolerance margin and fixed rival gaps across arms.
+Check all controls. Summarize nearby views separately. If nearest
+fails in isolation on any nearby pair, route first to halo amplitude
+versus shape. Keep the original detector and v3 seal unchanged.
