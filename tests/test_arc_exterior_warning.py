@@ -67,3 +67,12 @@ def test_screen_vetoes_warning_on_nearest_or_winner():
         assert not R.screen([row([1],1,dict(safe,**{key:True}))],'a')[1]
     for bad in (row([1],0),row([1,2],1),row([],0)):
         assert not R.screen([row([1],1),bad],'a')[1]
+
+
+def test_profile_audit_rejects_a_broken_tie_even_with_same_sort_order():
+    from scripts.s3_arc_exterior_warning_check import check_profile
+    def pair(change):
+        return [dict(scores=[1.,1.+change],terms=[[0.,0.]]*3+[[-1.,-1.]])]*2
+    assert check_profile(pair(0),pair(0))==2
+    with pytest.raises(ValueError,match='ties'):
+        check_profile(pair(1.e-9),pair(0))

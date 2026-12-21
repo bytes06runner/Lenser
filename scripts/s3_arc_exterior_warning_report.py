@@ -123,7 +123,7 @@ def report(rows):
         line(a,'pass' if ok else 'fail',*[count(s) if s else 'N/A' for s in stats])
     W.title('Attribution at unique positive control maxima')
     print('Dominance compares absolute magnitudes in signed projection space. '
-          'The last column counts positive noise contributions at those trials.\\n')
+          'The last column counts positive noise contributions at those trials.\n')
     line('Basis','Smooth larger','Smooth positive','Noise positive')
     line('---','---:','---:','---:')
     for a in E.C.ARMS:
