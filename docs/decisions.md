@@ -5271,3 +5271,10 @@ Observed localization still fails with fully supplied templates.
 The [audit](audits/P6_arc_wide_physics_review.md) documents the tied
 rival reporting fix. Retain the detector. Use the archived joint
 moments to separate persistent residuals from direct noise.
+
+## D-378 · Joint ranking under fresh direct noise
+
+Use the [fixed-fit protocol](research/P6_arc_joint_risk.md) and
+archived development moments to separate location competition from
+persistent residual bias. Keep controls, repeats and supplied inputs
+explicit. No model selection on these outcomes.
