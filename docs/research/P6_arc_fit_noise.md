@@ -95,3 +95,34 @@ at 34f7abc reads the saved result. Use the thread settings above.
 .venv/bin/python scripts/s3_arc_anchor.py
 .venv/bin/python scripts/s3_arc_anchor_report.py
 ```
+
+## D-368 · Check the light paths and the background galaxy separately
+
+[Angular structure in the lens](https://arxiv.org/abs/2310.10714)
+can look like substructure. [Source assumptions](https://arxiv.org/abs/2202.09378)
+affect which changes in the lensed image survive a fit. This motivates
+a controlled substitution before changing either model. The D-354 ray
+and brightness routines already establish the coordinate convention.
+Here the target is the smooth control mean with no added halo.
+
+For each native D-367 fit, replay its signed source prediction on the
+exterior mean. Rebuild the design on the padded simulator grid. Keep
+its blur, integration and crop fixed across the following comparisons.
+
+- **Padded** uses fitted rays and signed gridded light.
+- **Rays** changes the mapping to the simulated one and re-solves
+  light on exterior pixels. **Centered** repeats this relative to
+  the simulated source center to check finite grid effects.
+- **Light** evaluates the simulated brightness at the fitted rays
+  in absolute source coordinates. A lens fit can compensate for an
+  error in light, so this hybrid may be worse even when the light is
+  exact. It cannot isolate a physical cause on its own.
+- **Both** is the forward-model check with both ingredients supplied.
+  Keep the residual to expose any mismatch in units, origin or optics.
+
+For a signed residual or its bank projection, the interaction is
+both minus rays minus light plus padded. Square only after this
+subtraction. This is a difference of differences with no division.
+The [routing rule](../decisions.md) uses each arm's energy separately.
+Geometry learned from noisy exteriors stays frozen. No supplied
+values are deployable and no injected signals are measured here.

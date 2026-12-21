@@ -5088,3 +5088,26 @@ on the same supports. No change to detection, data or holdout access.
 mean. The effect of lens increments varies by metric and site.
 Retain the original detector. Compare each fitted ingredient against
 its simulator counterpart before changing either fit.
+
+### D-368 | Separate light paths and source structure on control means
+
+Repeat the D-367 mean-input source-only residual at each native
+geometry and anchor. Freeze the exterior and held masks, penalty,
+peak, variances and both trial banks. Keep the native result separate
+from its counterpart with simulator sampling and padded blur. Use
+the latter as the comparison baseline. Substitute simulator rays with
+a signed source refit on the exterior or continuous simulator light
+at fitted rays or supply both. Require the last arm to reproduce
+the control mean over the entire image. Retain the fitted grid
+translation for supplied rays and repeat with a source-centered grid
+as a sensitivity check. For continuous light always undo the origin.
+Save signed residuals and projections, including the factorial
+interaction. Use mean squared residuals and mean squared projections
+over noncentral contrasts separately. Average disks equally per galaxy
+and anchor, retaining site rows. Compare supplied rays in each grid
+frame and supplied light with the padded baseline. Call a reduction
+consistent only when lower by more than the D-366 numerical tolerance
+on every galaxy, anchor and metric. Route to the consistently helpful
+ingredient, both or neither. Treat disagreements as evidence against
+a universal substitution. This is conditional attribution with
+simulator assistance, never a correction or a blind search.
