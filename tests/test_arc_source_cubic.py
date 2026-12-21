@@ -72,3 +72,15 @@ def test_joint_feasibility_and_boundary():
     assert bounds(square,'Smooth')[0]<0
     blocked = np.column_stack((square,[-1.,.2,.3]))
     assert bounds(blocked,'Both')[1].tolist()==[4]
+
+
+def test_robust_region_and_diagonal():
+    from scripts.s3_arc_source_region import inspect
+    # Feasible rectangle .1 < u < .4 and .6 < v < .8 excludes the diagonal.
+    g = np.array([[-.1,.4,-.6,.8],[1.,-1.,0.,0.],[0.,0.,1.,-1.]])
+    value,diag,(poly,size,center) = inspect(g)
+    assert value>0 and diag<0
+    assert size==pytest.approx(.06) and center[-1]==pytest.approx(.1)
+    assert inspect(np.column_stack([g,[-1.,0.,0.]]))[-1] is None
+    with pytest.raises(ValueError,match='unresolved'):
+        inspect(np.column_stack([g,[0.,0.,0.]]))
