@@ -5026,3 +5026,30 @@ nearby site with a qualifying smooth-minus-halo gap on both streams.
 Stop this correction before any score change or location search.
 Investigate noise in the exterior fit separately from noise in
 the brightness values before proposing another predictor.
+
+### D-366 | Cross frozen reconstructions and exterior counts
+
+Adopt the [research plan](research/P6_D366_plan.md) fixed at 8286633.
+Use every D-365 control pair, sorted by galaxy and disk, in A/B order.
+Before crossing, verify D-365 native uncorrected risks and D-361 wide
+cubic scores, terms and energies. Require identical ordered support,
+optics, grid, recipe and control mean. Repeat fits with missing hidden
+pixels. Stop on mismatch, missing inputs or incomplete pairs.
+
+Archive per-site identifiers and hashes, native checks, signed AA, AB,
+BA and BB residuals and mean-input residuals in common noise units.
+Store the m,f,c,i coefficients, cell energies including the signed cross
+term, both independent-input risks and shared-input disagreement split
+by mean and variance. Use squared norms per held pixel. For each fixed
+wide cubic bank record every noncentral offset minus center, projected
+cells and effects, held-noise and signed half-cost contributions.
+Check diagonal score reconstruction, interaction sign, vector and
+balanced energy closure. Store fit scale, exterior weight summaries
+and active bounds for identity checks. No model, location or cut changes.
+
+Route by the plan's equal-site galaxy means of pixel energies and each
+bank's offset RMS. Require a unique common leader across all galaxies
+and metrics using the specified floating-point tolerance. Any conflict
+is mixed. Record the site rankings without selecting on them. Use the
+plan's branch table only to choose the next diagnostic. No inference
+from repeated sites to population performance. No independent holdout.
