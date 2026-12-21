@@ -5520,3 +5520,10 @@ chosen after seeing the development data and cannot validate itself.
 [audit](audits/P6_arc_source_crossfit_review.md). Reject the crossed
 assignment despite a nearer winner at 38709/210. The control and
 response vetoes both apply. Stop tuning this branch.
+
+## D-398 · Consistent local light basis
+
+Use the [cubic reconstruction plan](research/P6_arc_source_cubic.md)
+to change the local design and lens derivative together. Keep the
+finite templates, fitted geometry and variance fixed. No optimization
+over mixtures. The profiled screen is primary.
