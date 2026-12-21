@@ -145,6 +145,24 @@ def details(rows):
     print()
 
 
+def sensitivity(full,omit,disks):
+    print('## How much comes from persistent mismatch?\n')
+    print('Bias²/Q is the fraction of expected squared error due to mean mismatch. '
+          'Held/N is the fraction of fresh noise variance from the held pixels. '
+          'The omission columns remove the indicated disk from its galaxy. '
+          'N/A denotes a zero denominator. These are descriptive breakdowns.\n')
+    line('Galaxy','Order','Omitted disk','Observed/V','Expected/V','Noise/V','Bias²/Q','Held/N')
+    line('---','---','---',*(['---:']*5))
+    for key,entry in full.items():
+        g,_,order = key
+        names = [d for galaxy,d,k in disks if (galaxy,k)==(g,order)]
+        for name,(m,_,_,_) in zip(['none',*names],[entry,*omit[key]],strict=True):
+            def ratio(i,j):
+                return fmt(m[i]/m[j]) if m[j] else 'N/A'
+            line(g,order,name,ratio(1,0),ratio(2,0),ratio(3,0),ratio(4,2),ratio(5,3))
+    print()
+
+
 def main():
     full,omit,disks = groups(read())
     print('# D-371 · Does quoted uncertainty predict opposite-exposure error?\n')
@@ -173,6 +191,7 @@ def main():
     print('Ranks use Kendall tau-b within disk. Gain is V rank minus M rank with the '
           'same filter. Scaled rank compares V/M with target/M. Exactly zero contrasts '
           'stay in means but leave ranks. Undefined ranks propagate to galaxy averages.\n')
+    sensitivity(full,omit,disks)
     print('## Galaxy means\n')
     details(full)
     print('## Individual disks\n')
