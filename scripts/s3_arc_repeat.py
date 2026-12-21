@@ -1,81 +1,134 @@
-"""D-243. Targeted validation after the new blind search has been archived."""
-import argparse
-from concurrent.futures import ProcessPoolExecutor
+"""D-371. Compare native directional uncertainties to the other exposure."""
 from pathlib import Path
+import hashlib
 import sys
+
 import numpy as np
+from scipy.linalg import solve_triangular
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from scripts import s3_arc_search_report as R
-from lenser import provenance
-from lenser.hashing import file_sha256
-from lenser.results_io import write_results
+sys.path.insert(0,str(ROOT))
+from scripts import s3_arc_covariance as X
 
-B = R.B
-P = B.P
+D,F,M = X.D,X.F,X.M
 PATH = ROOT/'results/p6/s3_arc_repeat_v1.json'
+ORDERS = ('AB','BA')
 
 
-def plan():
-    return dict(**B.plan(), blind=file_sha256(B.PATH))
+def inputs():
+    plan,jobs,seed = X.inputs()
+    doc = D.read_results(X.PATH)
+    if not doc['results']['complete'] or D.B.D.archive(doc,X.__file__,seed)!=plan:
+        raise ValueError('invalid D-370')
+    work = []
+    for (pair,native,ref,filters),row in zip(jobs,doc['results']['rows'],strict=True):
+        z, = row['records']
+        if (row['galaxy']!=pair[0][0][0][1]['galaxy'] or z['digests']!=ref['digests']
+                or any(z[k]!=native[k] for k in ('site','support','grid'))):
+            raise ValueError('changed control')
+        X.validate(np.asarray(z['cells']),filters)
+        work.append((pair,native,filters,z['blocks']))
+    plan.update(covariance_sha256=D.file_sha256(X.PATH), orders=list(ORDERS),
+                repeat='fixed native contrast, opposite observed image, conditional fresh draw')
+    return plan,work,seed
 
 
-def check(row):
-    import torch
-    from lenser.halo_scan import TNFW
-    model = P.S.model
-    f = model.f
-    data = []
-    P.V.verify_scene(row, data)
-    j = P.S.CASES.index(P.spec['placement'])
-    pos = row['positions'][j-1]
-    core, keep = P.P.masks(f, pos, P.spec['widths_fwhm'])
-    field = np.array(TNFW().derivatives(f.x, f.y, center_x=pos[0], center_y=pos[1], **P.profile))
-    fits, result = [], []
-    for index in (0, j):
-        image = data[index][1]
-        x, peak, record = P.P.fit(model, image, keep, scale_mask=keep, normalize_mask=True)
-        z = P.P.lights(model, x, peak, field)
-        size = f.n*f.sampling
-        rays = torch.as_tensor(z.reshape(-1,size,size), dtype=P.blur.dtype, device=P.blur.device)
-        gpu = ((P.blur@rays)@P.blur.T).flatten(1).cpu().numpy()
-        predicted = (model.blur@z.T).T
-        np.testing.assert_allclose(gpu, predicted, rtol=1.e-5, atol=1.e-4)
-        i,k = (np.asarray(image.shape)-f.n)//2
-        cropped = image[i:i+f.n,k:k+f.n]
-        out = B.D.A.predict(model, x, peak, core, keep, cropped, predicted)
-        patch = predicted[:,core.ravel()]
-        reference = P.P.score(cropped[core],patch,f.sky)
-        np.testing.assert_allclose(out['arms']['noise']['score'], reference['score'], atol=1.e-8)
-        fits.append(dict(**record, **reference, peak=peak, observation=cropped[core].tolist(),
-                         predicted=patch.tolist()))
-        result.append(out)
-    return dict(galaxy=row['galaxy'], position=pos, records=result, arms=dict(outside=fits))
+def exposures(pair,states):
+    cfg = D.B.settings['meta']['base']['config']
+    row = pair[0][0][0][1]
+    mu,_,_ = D.B.D.R.exposures(row)
+    keys = []
+    for i,(item,s) in enumerate(zip(pair,states,strict=True)):
+        task = item[0][0]
+        if task[1]!=row or tuple(task[2:4])!=(0,i):
+            raise ValueError('wrong control or stream')
+        key = (*row['id'],cfg['noise_stream']+i)
+        rng = np.random.default_rng(np.random.SeedSequence(cfg['seed'],spawn_key=key))
+        shot = rng.standard_normal(mu.shape)
+        sky = rng.standard_normal(mu.shape)
+        full = mu+np.sqrt(abs(mu))*shot+s['sky']*sky
+        if hashlib.sha256(full.tobytes()).hexdigest()!=task[4]:
+            raise ValueError('different noise law or stream')
+        for img,vector in ((full,s['y']),(mu,s['mean'])):
+            np.testing.assert_array_equal(D.B.A.crop(img,D.B.S.model.f.n).ravel(),vector)
+        keys.append(list(key))
+    if len(keys)!=2 or keys[0]==keys[1]:
+        raise ValueError('missing distinct exposures')
+    return keys
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('out', type=Path)
-    args = parser.parse_args()
-    meta = plan()
-    cfg, run, _ = R.replay()
-    stamp = provenance.code_fingerprint(ROOT)
-    prov = provenance.collect(seed=cfg['seed'], config=dict(meta, fingerprint=stamp),
-        dataset_version='P6 targeted repeat on blind search development pairs', entry_point=__file__, repo_root=ROOT,
-        packages=provenance.DEFAULT_PACKAGES+('scipy','astropy','numba','scikit-learn'))
-    if prov['git_dirty'] or args.out.exists():
-        parser.error('requires clean code and fresh output')
+def directional(s,blocks,opposite):
+    e,h,mu = s['keep'],s['held'],s['mean']
+    if (e & h).any() or not e.any() or not h.any():
+        raise ValueError('overlapping or empty masks')
+    p = s['op']
+    u = s['raw'][:,1:]-s['raw'][:,:1]
+    F.close(u,X.C.patterns(s))
+    a = np.linalg.solve(s['cov'],u)
+    white = solve_triangular(s['lower'],u,lower=True)
+    v = (a*u).sum(0)
+    F.close(v,(white*white).sum(0))
+    shares = np.stack([(a*(block@a)).sum(0) for block in blocks])
+    F.close(shares.sum(0),v)
+    zero = np.all(u==0.,axis=0)
+    if np.any(v[~zero]<=0) or np.any(shares[0,~zero]<=0):
+        raise ValueError('nonpositive variance')
+    d = abs(mu)+s['sky']**2
+    ext = p.T@a
+    held_var = d[h]@(a*a)
+    exterior_var = d[e]@(ext*ext)
+    full = np.diag(d[h])+(p*d[e])@p.T
+    F.close(held_var+exterior_var,(a*(full@a)).sum(0))
+    bias = (mu[h]-p@mu[e])@a
+    noise = opposite-mu
+    held_noise = noise[h]@a
+    exterior_noise = -noise[e]@ext
+    observed = (opposite[h]-p@opposite[e])@a
+    F.close(observed,bias+held_noise+exterior_noise)
+    values = dict(quoted=v,measurement=shares[0],source=shares[1],lens=shares[2],
+                  bias=bias,held_var=held_var,exterior_var=exterior_var,
+                  held_noise=held_noise,exterior_noise=exterior_noise,observed=observed)
+    if not np.isfinite(list(values.values())).all():
+        raise ValueError('nonfinite directional value')
+    return dict(zero=zero.tolist(),**{k:w.tolist() for k,w in values.items()})
+
+
+def replay(data,native,i):
+    bank = native['banks'][i]
+    F.close(data['bias'],bank['bias'][i])
+    F.close(np.add(data['bias'],data['exterior_noise']),bank['cells'][i+1])
+    F.close(data['observed'],np.add(bank['cells'][i+1],data['held_noise']))
+
+
+def measure(job):
+    pair,native,filters,prior = job
+    states = [M.frozen(item,with_filters=True,with_design=True) for item in pair]
+    F.matched(*states)
+    D.B.D.check([s['state'] for s in states],native['states'])
+    keys = exposures(pair,states)
+    a = states[0]
+    if (M.digest(a['keep'],a['held'])!=native['support'] or M.digest(a['grid'])!=native['grid']
+            or M.digest(a['mean'])!=native['mean'] or a['optics']!=native['optics']
+            or a['sky']!=native['sky']):
+        raise ValueError('changed reference')
     rows = []
-    with ProcessPoolExecutor(3, initializer=P.setup, initargs=(meta,)) as pool:
-        for z in pool.map(check, run['rows'][cfg['cal_groups']:]):
-            rows.append(z)
-            if len(rows)%8==0:
-                print('checked',len(rows),'/',cfg['groups'],flush=True)
-    if stamp != provenance.code_fingerprint(ROOT) or plan() != meta:
-        raise RuntimeError('changed inputs')
-    write_results(args.out, results=dict(rows=rows), provenance=prov)
+    for i,(s,old,diag) in enumerate(zip(states,filters['filters'],prior,strict=True)):
+        blocks,info = X.recover(s,old)
+        D.B.D.check(info,diag)
+        arm = directional(s,blocks,states[1-i]['y'])
+        replay(arm,native,i)
+        raw = s['raw']
+        observed = (s['y'][s['held']]-s['op']@s['y'][s['keep']])
+        weighted = np.linalg.solve(s['cov'],raw)
+        scores = observed@weighted-.5*np.sum(raw*weighted,axis=0)
+        F.close(scores,s['scores'])
+        F.close(scores[1:]-scores[0], np.add(native['banks'][i]['cells'][3*i],
+                native['banks'][i]['noise'])+native['banks'][i]['cost'])
+        rows.append(dict(order=ORDERS[i],values=arm))
+    z = dict(site=native['site'],grid=native['grid'],support=native['support'],
+             keys=keys,digests=[s['state']['digest'] for s in states],orders=rows)
+    return dict(galaxy=pair[0][0][0][1]['galaxy'],records=[z])
 
 
-if __name__ == '__main__':
-    main()
+if __name__=='__main__':
+    D.run(*inputs(),PATH,__file__,measure,X.C.S.A.E.R.T.R.P.M.setup)
