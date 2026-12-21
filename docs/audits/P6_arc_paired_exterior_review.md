@@ -30,3 +30,6 @@ after seeing the results. The original screen is unchanged.
 Both anchor orders reuse each exposure. Control maxima are
 uncalibrated scores. A rising peak is a failed safeguard here,
 without implying an increase in a measured false alarm rate.
+
+As in D-384, the D-383 margin uses the strongest current competitor.
+The rival index identifies the fixed variance contrast.

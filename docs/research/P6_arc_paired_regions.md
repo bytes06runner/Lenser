@@ -38,3 +38,20 @@ and conditional variance changes. Preserve all other views. Both
 orders use the same images and cannot be counted as independent.
 No calibrated alarm or refit inference. If full averaging fails,
 stop the fixed-fit averaging branch. Preserve the original detector.
+
+## Reading the [comparison](../generated/P6_arc_paired_regions.md)
+
+Full averaging halves the modeled direct variance for the fixed
+pair but leaves the observed nearest count unchanged. It loses
+the radius win on site 114 in stream B and raises several matched
+control peaks. The screen fails. Stop fixed-fit regional averaging.
+This does not establish that deeper exposures are unhelpful. The
+original reconstruction still depends on a noisy anchor.
+
+A different question is whether the anchor fit itself causes
+the remaining instability. Compare both archived anchor fits on
+the identical full mean image before trying a new fit. Check the
+same masks and trial grid. Evaluate signed differences for all
+competitors and both controls. Verify the common measurement and
+separate smooth residual, template and noise effects where available.
+Do not select the better anchor after seeing the location.

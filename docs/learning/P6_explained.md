@@ -1027,3 +1027,13 @@ showed that most of the noise in the final score difference remained.
 The new prediction also raised some scores on images without a halo.
 We kept the old detector. Any benefit of combining the tested pixels
 themselves is a different question.
+
+### D-384 · Quieter pictures can still point to the wrong place
+
+The [full comparison](../generated/P6_arc_paired_regions.md)
+averages the counts in both views while keeping the original
+galaxy reconstruction. This reduces random variation in the
+measurement. The predictor still uses a fit made from one noisy
+view. It can consistently prefer the wrong place. We stopped
+this averaging approach after it lost a previous neighborhood
+win and increased some no-halo peaks.

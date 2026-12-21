@@ -853,3 +853,14 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   Both anchor orders checked. The initial report stopped at a join
   mismatch. The corrected report uses the same measurements.
   No active compute job. Holdout sealed.
+
+## 2026-12-21 17:46 IST | P6 Stage 3 | D-384 | 5a0ffa5
+
+- D-384 complete. [Paired regional replay](generated/P6_arc_paired_regions.md)
+  closed fixed-fit averaging. No nearest gain. A previous radius win
+  was lost on site 114 in stream B and some control peaks rose.
+  Keep the original detector. Holdout sealed. No active compute job.
+- [Protocol and interpretation](research/P6_arc_paired_regions.md)
+  and [independent checks](audits/P6_arc_paired_regions_review.md).
+  D-380 through D-382 isolate conditional losses. D-383 and D-384
+  use observed counts and fail their advancement screens.

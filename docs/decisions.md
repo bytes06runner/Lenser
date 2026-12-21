@@ -5347,3 +5347,8 @@ breakdown does not alter the decision.
 [Fixed-anchor protocol](research/P6_arc_paired_regions.md). Use the
 same two images and scoring covariance in every comparison. Keep
 held pixels out of the fit. Preserve prior development safeguards.
+
+[D-384](generated/P6_arc_paired_regions.md) failed all advancement
+requirements except fixed-fit signed transfer. Close the fixed-fit
+averaging branch and retain the original detector. The next open
+question is anchor-dependent reconstruction on identical mean pixels.

@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-21 17:41 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 17:46 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-384 complete. [Paired regional replay](generated/P6_arc_paired_regions.md)
+  closed fixed-fit averaging. No nearest gain. A previous radius win
+  was lost on site 114 in stream B and some control peaks rose.
+  Keep the original detector. Holdout sealed. No active compute job.
+- [Protocol and interpretation](research/P6_arc_paired_regions.md)
+  and [independent checks](audits/P6_arc_paired_regions_review.md).
+  D-380 through D-382 isolate conditional losses. D-383 and D-384
+  use observed counts and fail their advancement screens.
+
+### Prior checkpoint
 - D-383 complete. [Paired exterior test](generated/P6_arc_paired_exterior.md)
   failed on nearest improvement and control peaks. Lower exterior
   variance translated into little change in total score variance.
@@ -483,10 +493,12 @@ Updated: 2026-12-21 17:41 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-384 proposed. Compare exterior-only, held-only and full averaging
-  on matched exposures with identical fixed weights, compact controls
-  and signed transfer checks. Separate averaging from refitting.
-  Use both orders and a matched exposure budget. Do not tune on v3.
+- D-385 proposed. Compare anchor-dependent reconstructions on the
+  same mean pixels using D-384 full scores. Check masks, site pairing,
+  common grid and response identities first. Decompose differences
+  across all rivals and matched controls. Do not choose an anchor
+  using injected locations or restart fixed-fit averaging.
+  Read the D-384 interpretation before any refit.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -549,6 +561,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_paired_regions.md docs/generated/P6_arc_paired_regions.md docs/audits/P6_arc_paired_regions_review.md
 cat docs/research/P6_arc_paired_exterior.md docs/generated/P6_arc_paired_exterior.md docs/audits/P6_arc_paired_exterior_review.md
 cat docs/research/P6_arc_noise_paths.md docs/generated/P6_arc_noise_paths.md docs/audits/P6_arc_noise_paths_review.md
 cat docs/research/P6_arc_exterior_split.md docs/generated/P6_arc_exterior_split.md docs/audits/P6_arc_exterior_split_review.md
@@ -562,6 +575,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_paired_regions_report.py
 .venv/bin/python scripts/s3_arc_paired_exterior_report.py
 .venv/bin/python scripts/s3_arc_noise_paths_report.py
 .venv/bin/python scripts/s3_arc_exterior_split_report.py
