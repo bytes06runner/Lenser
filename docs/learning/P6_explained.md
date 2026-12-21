@@ -1116,3 +1116,12 @@ mapping affects the local search. This setting had the largest
 effect across the grid, but the leading influence on which
 neighborhood wins varied. We therefore check the actual locations
 and no-halo scores before accepting any change.
+
+### D-391 · Closer can still be wrong
+
+Averaging the scores from both sets of weights put more guesses
+in the right neighborhood. The closest tested point still lost
+every time. At each nearby view a competitor beat it under both
+sets of weights, so that competitor also wins their head-to-head
+comparison at every mix. The screen also caught weaker signals and
+higher scores without a halo. We kept the original method.

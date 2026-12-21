@@ -5443,3 +5443,8 @@ Use the [candidate screen and bound](research/P6_arc_source_pool.md).
 Both fits provide a covariance for the same pixels. Preserve complete
 blocks and score every native trial, with separate evaluation of
 signal transfer and control maxima.
+
+[Screen](generated/P6_arc_source_pool.md) and [review](audits/P6_arc_source_pool_review.md).
+The radius count improved, but nearest location, signal and control
+criteria failed. A common rival rules out a nearest gain under any
+convex blend of these scores at each fixed start. Close this branch.

@@ -921,3 +921,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   found that incremental lens covariance led the grid interactions.
   Regional effects varied. [Review](audits/P6_arc_source_outer_review.md).
   No model change. Holdout sealed.
+
+## 2026-12-21 22:33 IST | P6 Stage 3 | D-391 | dab3d46
+
+- D-391 complete. [Pooled precision](generated/P6_arc_source_pool.md)
+  improved the radius count but failed nearest, control and signal
+  criteria. A shared rival excludes a nearest win for any weight
+  between these two maps for each nearby start. [Audit](audits/P6_arc_source_pool_review.md).
+  Preserve the baseline. No detector change or holdout access.

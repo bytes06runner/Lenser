@@ -237,7 +237,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-390](docs/generated/P6_arc_source_outer.md) found that the fitted lens uncertainty interacted most strongly with the ray mapping across nearby grids. The strongest effect on which neighborhood won varied by site.
 
-**Next question · D-391.** Can using both fits for the weights improve location choices without raising no-halo scores?
+[D-391](docs/generated/P6_arc_source_pool.md) put more simulated halos within the target radius by using both fits to weight the scores. The nearest grid point still lost every time, some no-halo peaks rose and some halo responses weakened. We kept the original detector.
+
+**Next question · D-392.** Could any blend of the broader set of archived maps recover the nearest location?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

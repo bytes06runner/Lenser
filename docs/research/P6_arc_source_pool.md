@@ -50,3 +50,18 @@ A common defeating rival must beat the nearest trial strictly at
 both endpoints. If the bound rules out any gain, stop tuning the
 weight. Test whether allowing a broader set of archived patterns
 or predictors could change this limit.
+
+## Reading the [screen](../generated/P6_arc_source_pool.md)
+
+Pooling increased the number of nearby views inside the radius.
+These gains came from fit B at 135499/114 and fit A at 38709/210.
+The former also had a higher control peak and weaker paired
+response. The latter had a weaker direct response. The nearest
+trial never won. This fails the development screen.
+
+Every nearby start has at least one rival scoring above the
+nearest trial with either weighting. Thus no convex blend of
+these complete precision scores at fixed prediction and template
+can produce a nearest win there. Stop this candidate. Do not
+interpret this bound as applying to a refitted model, averaging
+covariance matrices before inversion or a different template family.
