@@ -982,3 +982,13 @@ on the whole map together. Nearby guesses share pixels. Clearing
 the smooth reconstruction error sometimes makes the neighborhood
 guess worse. Even with supplied light, picking the nearest point
 remains difficult. The exercise freezes a fit made from noisy data.
+
+### D-379 · What if we know how noisy every measurement is?
+
+The [weighting experiment](../generated/P6_arc_grid_information.md)
+asks which of two predicted distortions would be easier to tell
+apart if either one were exactly true. Some neighboring patterns
+look very similar even with the best linear weighting under the
+assumed noise model. On the actual simulated scenes the new rule
+still misses the nearest trial. Earlier steps may already have
+discarded useful differences between the patterns.

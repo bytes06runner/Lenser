@@ -51,3 +51,17 @@ separation is small and weights recover little of the nearest gap,
 prioritize additional independent information. Mixed changes with
 B on and off argue against changing the scoring rule alone. Preserve
 controls and no deployment claims. Do not tune the grid or access v3.
+
+## Reading the [result](../generated/P6_arc_grid_information.md)
+
+The least distinguishable pairs remain close under likelihood
+weighting. Ideal pair accuracy assumes the correct template is one
+of the pair. The actual injected center lies off-grid. Reweighting
+does not rescue observed nearest wins or change nearby radius counts.
+Noisy control maxima often rise, with different scales between rules.
+
+Direct averaging can help in the residual-free setting while a
+persistent smooth component can keep favoring a distant location.
+Avoid interpreting this conditional exercise as an observing time
+recommendation. Trace the lost separation back through projection
+and the exterior subtraction before collecting more exposures.

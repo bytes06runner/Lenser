@@ -5291,3 +5291,8 @@ Compare the current score with a common-covariance Gaussian rule on
 the same compressed development maps. [Plan](research/P6_arc_grid_information.md).
 Use ideal trial discrimination and actual off-grid rankings separately.
 Keep the detector frozen.
+
+[D-379 results](generated/P6_arc_grid_information.md) show close
+ideal competitors and unchanged observed localization counts.
+Keep the detector unchanged. Trace information from detector pixels
+to the projected scores to locate the limiting operation.

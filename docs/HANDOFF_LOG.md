@@ -811,3 +811,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   residual removed. Neighborhood changes vary by stream and site.
 - [Protocol](research/P6_arc_joint_risk.md) and [checks](audits/P6_arc_joint_risk_review.md).
   Pinned archives only. Detector unchanged. Keep v3 sealed.
+
+## 2026-12-21 16:27 IST | P6 Stage 3 | D-379 | 1e96ab8
+
+- D-379 complete. [Projected likelihood](generated/P6_arc_grid_information.md)
+  leaves observed nearby ranking counts unchanged. Closest ideal
+  rivals have small separation in both banks.
+- [Plan](research/P6_arc_grid_information.md) and [verification](audits/P6_arc_grid_information_review.md).
+  No deployment change or running job. Keep v3 sealed.
