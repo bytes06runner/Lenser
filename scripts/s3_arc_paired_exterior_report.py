@@ -23,6 +23,11 @@ def screen(rows,arm):
         sum(wins(arm))>sum(wins('base')) and not any(lost) and not any(raised))
 
 
+def archive_key(job):
+    galaxy,site,scene,stream = A.key(job)
+    return galaxy,site,stream,scene
+
+
 def read():
     plan,jobs,seed = A.inputs()
     doc = D.read_results(A.PATH)
@@ -33,7 +38,7 @@ def read():
         prior = job[1]
         z, = row['records']
         old, = prior['records']
-        k = A.key(job)
+        k = archive_key(job)
         if (any(row[key]!=prior[key] for key in ('galaxy','stream','scene','digest'))
                 or z['mate']!=mate[4] or z['site']!=old['site'] or k in by_key):
             raise ValueError('mismatched scene')
@@ -60,6 +65,8 @@ def read():
             raise ValueError('wrong rival')
         key = tuple(keys[:3])
         c,i = [by_key.pop((*key,t)) for t in (0,1)]
+        np.testing.assert_allclose(i['scores']['base'],m['scores'][:-1],rtol=1e-7,atol=1e-7)
+        np.testing.assert_array_equal(c['signal'],np.zeros_like(d))
         k = ref['rivals'][0]['k']
         out = dict(label=ref['label'],near=near,j=j,k=k)
         for name in A.ARMS:

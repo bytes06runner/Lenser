@@ -34,3 +34,12 @@ def test_gain_requires_preserving_each_radius_win_and_every_control():
     assert not R.screen([r,other],'source')[-1]
     r['source']['inside'] = False
     assert not R.screen([r],'source')[-1]
+
+
+def test_scene_and_anchor_are_distinct_join_keys():
+    from scripts import s3_arc_paired_exterior_report as R
+    for stream in (0,1):
+        for scene in (0,1):
+            task = (None,{'galaxy':11},scene,stream)
+            job = (((task,29,None),None),None)
+            assert R.archive_key(job)==(11,29,stream,scene)
