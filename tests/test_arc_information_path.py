@@ -36,3 +36,13 @@ def test_report_uses_archived_grid_and_excludes_the_injected_center():
              terms=[[0.,0.,0.],[2.,4.,17.],[1.,2.,31.]])
     x = np.column_stack([g,[2.,4.],[1.,2.]])
     np.testing.assert_allclose(T.archived_grid(m,2),x.T@np.linalg.solve(v,x))
+
+
+def test_distance_roundoff_and_invalid_input():
+    from scripts import s3_arc_information_path_report as T
+    a = np.eye(4)
+    a[0,1] = a[1,0] = 1 + 1e-15
+    assert T.distances(a,0)[1] == 0
+    a[0,1] = a[1,0] = 2
+    with pytest.raises(ValueError,match='negative'):
+        T.distances(a,0)

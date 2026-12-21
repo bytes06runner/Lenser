@@ -20,6 +20,16 @@ def archived_grid(m, size):
     return H.gram(np.column_stack((g,s,n)),v)
 
 
+def distances(a,j):
+    x = a[:-2,:-2]
+    z = x[j,j]+np.diag(x)-2*x[j,:]
+    if np.any(z < -1e-12*np.maximum(1.,x[j,j]+np.diag(x))):
+        raise ValueError('negative squared distance')
+    z = np.maximum(0.,z)
+    z[j] = np.inf
+    return z
+
+
 def summary(a,d,j,tol):
     g = a[:-2,:-2]
     s,n = a[:-2,-2:].T
@@ -76,8 +86,7 @@ def read():
             D.B.D.check(grid['rank'],ref['fresh']['without']['1']['weighted']['rank'])
             rival = ref['rivals'][0]['k']
             for name,a in mats.items():
-                dist2 = a[j,j]+np.diag(a)[:-2]-2*a[j,:-2]
-                dist2[j] = np.inf
+                dist2 = distances(a,j)
                 stats[name].update(pair=float(np.sqrt(dist2[rival])),hard=int(np.argmin(dist2)))
                 if name=='grid':
                     for r in ref['rivals']:
@@ -111,6 +120,14 @@ def report(rows,tol):
     print('\nLoss columns are successive differences in squared distance. Held and exterior '
           'are disjoint parts of the union. Residual subtracts the exterior prediction on held pixels. '
           'Grid further compresses residuals into the trial scores.\n')
+    print('Mean share of original squared distance across nearby views. Each view has equal weight.\n')
+    line('Bank','Mask loss','Prediction loss','Compression loss','Retained')
+    line('---','---:','---:','---:','---:')
+    for bank in H.P.MATRICES:
+        power = np.array([[r['stats'][k]['pair']**2 for k in H.STAGES]
+                          for r in inj if r['bank']==bank])
+        relative = (power/power[:,[0]]).mean(axis=0)
+        line(bank,*map(fmt,-np.diff(relative)),fmt(relative[-1]))
     W.title('Nearby off-grid injections and all control peaks')
     print(f'Unique winners. Radius {tol} arcsec. Direct noise uses the archived draw after removing '
           'the smooth term. Control maxima are uncalibrated.\n')
