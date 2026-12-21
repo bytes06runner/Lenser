@@ -1013,3 +1013,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   [Review](audits/P6_arc_exterior_warning_review.md) verified masked replay
   and common-strength scores. Producer 5978ba3, archive d625bbd.
   Reuse the archived maps. No GPU work pending. Holdout sealed.
+
+## 2026-12-22 00:38 IST | P6 Stage 3 | D-403 | 6666656
+
+- D-403 complete. [Shared residuals](generated/P6_arc_shared_residual.md)
+  and [audit](audits/P6_arc_shared_residual_review.md). Within each basis
+  the signed and positive reconstructions agreed on common-target leaders
+  on the positive controls. Across bases the leaders often differ.
+  Direct held noise was separated. Exterior noise still affects the fits.
+  No localization gain, no detector changes. Producer 42b0972, archive
+  d76c1bc. Preserve prior results. Holdout sealed. No GPU jobs pending.

@@ -1233,3 +1233,17 @@ after a simulated halo was added. Subtracting the warning could
 remove some of the response we want. We kept the original scores.
 The previous search chose these patches, so the test describes
 these examples only.
+
+### D-403 · When two reconstructions agree on the wrong spot
+
+Imagine covering part of a picture and asking two people to fill
+in the gap. Both might leave out the same bright knot. When we
+uncover the picture, that knot looks surprising to both. Comparing
+their drawings with each other would hardly warn us about it.
+
+In the [development check](../generated/P6_arc_shared_residual.md)
+we know how the picture looked before noise was added. With the same
+scoring rule, the two predictions often left the same spot looking
+like a halo. A different scoring rule could move the strongest spot
+even when the leftover light was identical. The visible parts still
+contained noise, so we cannot yet say why the drawings went wrong.

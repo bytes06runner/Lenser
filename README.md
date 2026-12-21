@@ -261,7 +261,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-402](docs/generated/P6_arc_exterior_warning.md) compared predictions from visible parts of each galaxy. Both versions missed the strongest false peak. Subtracting the warning could also weaken a real halo response. The detector remains unchanged.
 
-**Next question · D-403.** When the predictions agree and still miss a false peak, how much error do they share?
+[D-403](docs/generated/P6_arc_shared_residual.md) found that two reconstructions can agree on the wrong location. When we remove direct noise from the hidden pixels, the same scoring rule favors the same false peak for both predictions on these positive controls. Changing the scoring rule often moves the peak. The detector remains unchanged.
+
+**Next question · D-404.** With the leftover galaxy light held fixed, does the false peak move because the expected halo pattern changes or because the detector weighs the pixels differently?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

@@ -77,3 +77,49 @@ subtract L(n_H) from both z and r. Compare the resulting trial orders,
 signs and leadership at original peaks. Check that their difference
 still equals b. This removes only direct noise on the hidden pixels.
 Exterior noise remains a potential cause in either prediction.
+
+## Reading the [results](../generated/P6_arc_shared_residual.md)
+
+The held smooth errors align in pixel space on every control. Along
+the halo trials the two errors also tend to order positions similarly.
+A positive cosine alone would only indicate a shared direction on
+average. It would say little about which trial wins.
+
+The common-target check gives a sharper result. In each basis,
+once direct held noise is removed from both predictions, the two
+methods favor the same location on every control that had a positive
+measured peak. That location can differ from the original noisy
+winner. For example, at 40818/162 both methods move together when
+direct held noise is removed. This helps explain why disagreement
+alone misses strong false peaks.
+
+We added a descriptive count of matching leaders after inspecting
+those maps. Across Native and Cubic the preferred locations often
+differ. This also holds for the common positive predictor, whose
+residual image is identical across bases by construction. What
+changes is the effective halo template and its covariance weighting.
+This comparison cannot separate those effects or establish why the
+shared image errors arose. Lens geometry, regularization and noise
+in the exterior data are still possible contributors.
+
+The paired contrast can shrink after subtracting b. The nearest
+injected trial still never wins uniquely with positive response.
+Keep this diagnostic out of the search pipeline.
+
+## Reproduction
+
+Producer 42b0972 wrote the [development archive](../../results/p6/s3_arc_shared_residual_v1.json)
+at d76c1bc. Use full Git history and the thread limits in the
+[handoff](../HANDOFF.md). The report reads archives only. The
+exposure audit also needs the original development inputs.
+
+```sh
+.venv/bin/python scripts/s3_arc_shared_residual_report.py
+.venv/bin/python scripts/s3_arc_shared_residual_check.py
+.venv/bin/python -m pytest -q tests/test_arc_shared_residual.py
+```
+
+Only in a separate clean checkout of the producer commit with the
+development inputs available and the output absent, replay with
+`.venv/bin/python scripts/s3_arc_shared_residual.py`. Preserve the
+original archive. See the [audit](../audits/P6_arc_shared_residual_review.md).

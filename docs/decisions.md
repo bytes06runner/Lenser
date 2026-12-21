@@ -5595,3 +5595,11 @@ pixels and in the detector's weighted directions. Verify the
 archived subtraction by a direct solve, separating explicit noise
 from error against smooth light at the existing fits. Use only
 previously examined development inputs.
+
+The [replay](generated/P6_arc_shared_residual.md) finds agreement
+within each basis on the common target. Comparing across bases
+often moves the peak even for the same positive residual. Keep the
+common-target leader count descriptive. The subtraction can reduce
+paired transfer and fails the nearest-location check. Preserve the
+detector. Next isolate template transfer and covariance on a common
+residual before considering any change.

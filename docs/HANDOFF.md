@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-22 00:24 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 00:38 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-403 complete. [Shared residuals](generated/P6_arc_shared_residual.md)
+  and [audit](audits/P6_arc_shared_residual_review.md). Within each basis
+  the signed and positive reconstructions agreed on common-target leaders
+  on the positive controls. Across bases the leaders often differ.
+  Direct held noise was separated. Exterior noise still affects the fits.
+  No localization gain, no detector changes. Producer 42b0972, archive
+  d76c1bc. Preserve prior results. Holdout sealed. No GPU jobs pending.
+
+### Prior checkpoint
 - D-402 complete. [Exterior warnings](generated/P6_arc_exterior_warning.md)
   missed the strongest control peak in both bases. No veto or subtraction.
   [Review](audits/P6_arc_exterior_warning_review.md) verified masked replay
@@ -621,15 +630,15 @@ Updated: 2026-12-22 00:24 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-403 proposed. On D-398 and D-402 development archives, subtract
-  the signed warning from the measured signed projection before clipping.
-  This isolates the held residual of the positive predictor along the
-  same weighted template. Check the algebra and compare the remaining
-  peak versus competitor contrasts across both bases and all sites.
-  Separate control smooth and noise terms and paired injection changes.
-  Shared residuals alone cannot assign cause to exterior noise or bias.
-  Verify any such attribution separately before trying a correction.
-  Keep this diagnostic separate from prediction. No score edits.
+- D-404 proposed. Isolate template transfer versus covariance for
+  Native and Cubic on the identical positive refit residual. Revisit
+  D-386 and D-398. For each fit swap t = T_H − O T_E and C independently,
+  holding µ, trial grids, masks, measured inputs and T fixed. Recompute
+  the energy for every combination. Verify both endpoints against D-403.
+  Compare signed margins, rival changes, ties and interaction across all
+  controls and injections, including paired signal safeguards. Separate
+  direct held noise from exterior dependence. No truth-based tuning.
+  Test exterior noise separately before claiming a cause of shared bias.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -692,6 +701,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_shared_residual.md docs/generated/P6_arc_shared_residual.md docs/audits/P6_arc_shared_residual_review.md
 cat docs/research/P6_arc_exterior_warning.md docs/generated/P6_arc_exterior_warning.md docs/audits/P6_arc_exterior_warning_review.md
 cat docs/research/P6_arc_source_region.md docs/generated/P6_arc_source_region.md docs/audits/P6_arc_source_region_review.md
 cat docs/research/P6_arc_source_feasibility.md docs/generated/P6_arc_source_feasibility.md docs/audits/P6_arc_source_feasibility_review.md
@@ -724,6 +734,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_shared_residual_report.py
 .venv/bin/python scripts/s3_arc_exterior_warning_report.py
 .venv/bin/python scripts/s3_arc_source_region.py
 .venv/bin/python scripts/s3_arc_source_feasibility.py
