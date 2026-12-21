@@ -100,6 +100,11 @@ def ratio(checks):
     return count(values) if values else 'N/A'
 
 
+def common_leader(left, right):
+    a, b = V.positive_peaks(left), V.positive_peaks(right)
+    return len(a) == 1 and a == b
+
+
 def report(rows):
     print('# D-403 · Do the reconstruction errors coincide?\n')
     print('[Plan](../research/P6_arc_shared_residual.md) · [Replay](../../results/p6/s3_arc_shared_residual_v1.json) · '
@@ -112,10 +117,10 @@ def report(rows):
     table('Controls without added halos',
           'The first columns cover all disks. Pixel cosine uses only defined values. Order is '
           'signed rank concordance over smooth trial pairs. Remaining columns condition on '
-          'unique positive measured peaks. Both smooth leaders requires the original trial '
+          'unique positive measured peaks. The shared smooth peak column requires the original trial '
           'to lead uniquely and positively in both smooth maps after excluding direct noise.',
           ['Basis', 'Pixel cosine positive', 'Undefined', 'Order positive', 'Both smooth positive at peak',
-           'Both smooth leaders', 'r positive at peak', 'Same unique positive r peak'])
+           'Shared smooth peak', 'r positive at peak', 'Same unique positive r peak'])
     for a in arms:
         c = [row['control'][a] for row in rows]
         peaks = [(x, x['peaks'][0]) for x in c if len(x['peaks']) == 1]
@@ -168,9 +173,29 @@ def report(rows):
         line(a, ratio(positive(V.concordance(x['total']-x['n'], x['g'])) for x in controls),
              ratio(positive(t[j]) and positive(g[j]) for t, g, j in peaks),
              ratio(V.positive_peaks(t) == V.positive_peaks(g) == [j] for t, g, j in peaks))
+    table('Do the predictions point to the same location?',
+          'Descriptive follow-up for controls with a unique positive measured peak in each '
+          'basis. Remove direct held noise, keep both observed exterior fits and let the '
+          'winner move. Agreement requires a unique positive leader for each prediction. '
+          'The final row compares the signed Native and Cubic predictors across bases. '
+          'They use different weights.',
+          ['Comparison', 'Same leader', 'Same leader away from both measured peaks'])
+    for name, a, other in [('Native vs refit', arms[0], None), ('Cubic vs refit', arms[1], None),
+                           ('Native vs Cubic', arms[0], arms[1])]:
+        agree, moved = [], []
+        for row in rows:
+            x = row['control'][a]
+            y = row['control'][other or a]
+            if len(x['peaks']) != 1 or len(y['peaks']) != 1:
+                continue
+            left, right = x['total']-x['n'], y['total']-y['n'] if other else y['g']
+            same = common_leader(left, right)
+            agree.append(same)
+            moved.append(same and V.positive_peaks(left) not in (x['peaks'], y['peaks']))
+        line(name, ratio(agree), ratio(moved))
     table('Target versus competitor',
           'Target is the measured positive control peak or the nearest injected trial. '
-          'Fixed r gap uses the strongest r among the old rivals tied for first behind the target. '
+          'Fixed r gap uses the strongest r among the original top non-target rivals. '
           'Free r gap allows any rival. A positive gap alone does not require a positive target.',
           ['Site', 'Basis', 'Scene', 'Target', 'z rival', 'r rival', 'z gap', 'Fixed r gap', 'Free r gap',
            'z at target', 'r at target'])

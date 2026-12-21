@@ -60,3 +60,13 @@ def test_profile_subtraction_is_signed_before_clipping():
     q[0, 1, 1] = 1.
     with pytest.raises(AssertionError):
         R.add_terms(x, dict(held_terms=q, cosine=None), ref, 0)
+
+
+def test_leader_agreement_excludes_ties_and_nonpositive_peaks():
+    from scripts.s3_arc_shared_residual_report import common_leader
+    x = np.array([1., 0.])
+    assert common_leader(x, 2*x)
+    assert not common_leader(x, x[::-1])
+    assert not common_leader(-x, -x)
+    assert not common_leader(x+1, np.ones(2))
+    assert not common_leader(np.ones(2), np.ones(2))
