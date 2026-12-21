@@ -27,3 +27,26 @@ negative at the nearest point is clipped to zero by the
 nonnegative fit. These are simulation diagnostics, conditional
 on operators fitted in the presence of noise. Do not interpret
 them as calibrated sensitivities, or choose a candidate by site.
+
+## Reading the [diagnostic](../generated/P6_arc_source_residuals.md)
+
+For 38709/210 the fitted background error projects against the
+halo more strongly than the combined positive signal and direct
+noise. The nearest response is negative in both bases. Its fitted
+strength falls to zero. The improvement in the cubic margin here
+comes entirely from a lower rival peak.
+
+At 135499/113 the smooth error also opposes the signal but noise
+brings the nearest back above zero. A different point benefits
+more. At 135499/114 the smooth error contributes positively at
+both locations, more strongly at the rival. Even the isolated
+nearest loses there. These causes differ across sites.
+
+Each error by itself spoils every nearby nearest win at the
+observed strength. This leaves open whether any joint partial
+reduction could yield a useful margin. The [earlier fixed-strength
+study](../generated/P6_arc_margin.md) addressed a different scoring
+rule. A profile comparison can exploit monotonicity of the positive
+part by testing linear inequalities in normalized projections,
+including those for matched no-halo maxima. A feasible point
+would still require the true signal decomposition.

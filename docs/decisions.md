@@ -5539,3 +5539,9 @@ scoring and check the signed projections of the residuals.
 Use the [fixed-fit comparison](research/P6_arc_source_residuals.md)
 to distinguish improved pixel errors from changes in the location
 margin. Retain all sites and both bases.
+
+[Residual analysis](generated/P6_arc_source_residuals.md) and
+[review](audits/P6_arc_source_residuals_review.md). At 38709/210
+the direct halo projection is canceled by smooth mismatch in both
+fits. Noise by itself also prevents nearest wins at the tested
+level. Keep the holdout closed.

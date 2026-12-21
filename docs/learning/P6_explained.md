@@ -1184,3 +1184,12 @@ patterns. It predicted the hidden pixels more accurately in every
 example. The search still missed the nearest location each time.
 A small leftover error shaped like a halo can matter more for this
 decision than a large error spread across the rest of the image.
+
+### D-399 · Why a cleaner image can still hide a halo
+
+A pattern can add to another pattern or cancel it out. In one
+example a leftover error pointed against the halo strongly enough
+to erase its score. In another it made a different spot stand out.
+Removing either the image noise or the reconstruction error alone
+still left the nearest guess wrong on each nearby example. This
+calculation relies on the simulation telling us which part is which.

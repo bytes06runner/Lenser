@@ -1,7 +1,13 @@
 # HANDOFF
-Updated: 2026-12-21 23:46 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 23:47 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-399 complete. [Residuals](generated/P6_arc_source_residuals.md) show cancellation
+  at 38709/210, competitor amplification at 135499/114 and sensitivity
+  to direct noise at 135499/113. [Review](audits/P6_arc_source_residuals_review.md).
+  No new independent galaxies. Preserve all scores and the sealed holdout.
+
+### Prior checkpoint
 - D-398 complete. [Cubic prediction](generated/P6_arc_source_cubic.md)
   improved held-pixel errors but failed both screens. [Audit](audits/P6_arc_source_cubic_review.md).
   Producer 93017a5, archive da2f7d4. Replay the report only.
@@ -591,9 +597,10 @@ Updated: 2026-12-21 23:46 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-399 proposed. Use D-398's signed terms to isolate cancellation
-  at the nearest trial and its strongest rival. Separate direct
-  noise and smooth mismatch before fitting strength.
+- D-400 proposed. Test feasibility of partial error suppression in
+  normalized projection space, with all rival and control inequalities,
+  for the native and cubic common-strength rules. Preserve the D-399
+  endpoints. Do not fit suppression fractions to use in a detector.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -656,6 +663,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_source_residuals.md docs/generated/P6_arc_source_residuals.md docs/audits/P6_arc_source_residuals_review.md
 cat docs/research/P6_arc_source_cubic.md docs/generated/P6_arc_source_cubic.md docs/audits/P6_arc_source_cubic_review.md
 cat docs/research/P6_arc_source_crossfit.md docs/generated/P6_arc_source_crossfit.md docs/audits/P6_arc_source_crossfit_review.md
 cat docs/research/P6_arc_source_transfer.md docs/generated/P6_arc_source_transfer.md docs/audits/P6_arc_source_transfer_review.md
@@ -684,6 +692,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_source_residuals.py
 .venv/bin/python scripts/s3_arc_source_cubic_report.py
 .venv/bin/python scripts/s3_arc_source_crossfit.py
 .venv/bin/python scripts/s3_arc_source_transfer.py

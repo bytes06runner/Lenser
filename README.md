@@ -253,7 +253,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-398](docs/generated/P6_arc_source_cubic.md) reduced hidden-pixel prediction errors on every development scene. Neither strength rule found the nearest trial on the nearby sites. We kept the original detector.
 
-**Next question · D-399.** Which residuals still resemble a halo after the reconstruction improves?
+[D-399](docs/generated/P6_arc_source_residuals.md) showed that residual galaxy light canceled the nearest halo response at one site. Even after removing that error from the calculation, noise alone still moved the highest score to the wrong point.
+
+**Next question · D-400.** Could jointly reducing both errors recover a clear nearest win, or does the expected halo pattern itself need to change?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

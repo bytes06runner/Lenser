@@ -979,3 +979,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   improved held-pixel errors but failed both screens. [Audit](audits/P6_arc_source_cubic_review.md).
   Producer 93017a5, archive da2f7d4. Replay the report only.
   Existing detector and sealed holdout unchanged.
+
+## 2026-12-21 23:47 IST | P6 Stage 3 | D-399 | 4372acb
+
+- D-399 complete. [Residuals](generated/P6_arc_source_residuals.md) show cancellation
+  at 38709/210, competitor amplification at 135499/114 and sensitivity
+  to direct noise at 135499/113. [Review](audits/P6_arc_source_residuals_review.md).
+  No new independent galaxies. Preserve all scores and the sealed holdout.
