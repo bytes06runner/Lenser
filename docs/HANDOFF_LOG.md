@@ -834,3 +834,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   for nearby views with the original smooth error removed.
 - [Design](research/P6_arc_exterior_split.md) and [review](audits/P6_arc_exterior_split_review.md).
   Detector unchanged. No active job. Keep v3 sealed.
+
+## 2026-12-21 17:35 IST | P6 Stage 3 | D-382 | a3cbe70
+
+- D-382 complete. [Shared noise paths](generated/P6_arc_noise_paths.md)
+  favor source variance control for localization. The lens correction
+  matters for distinguishing a signal from zero.
+- [Design](research/P6_arc_noise_paths.md) and [audit](audits/P6_arc_noise_paths_review.md).
+  All local fits finished. No detector change. Keep v3 sealed.

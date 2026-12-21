@@ -60,6 +60,7 @@ The [whole-grid noise replay](docs/generated/P6_arc_joint_risk.md) shows why the
 [Noise weighting](docs/generated/P6_arc_grid_information.md) left observed localization counts unchanged. Neighboring trial responses remain hard to distinguish in the compressed scores.
 [Tracing the same neighboring locations](docs/generated/P6_arc_information_path.md) places most of the squared separation loss in pixel exclusion and exterior prediction. The comparison assumes the smooth light is known.
 [Separating response and noise](docs/generated/P6_arc_exterior_split.md) shows a larger cost from imported noise on each nearby pair, conditional on a fixed reconstruction and known smooth light.
+[Tracing both noise paths](docs/generated/P6_arc_noise_paths.md) points to the source fit for location errors and a mixed picture for signal presence. These diagnostics supply the smooth background.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

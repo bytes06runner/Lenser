@@ -41,3 +41,17 @@ ranks, direct winners and control peaks. Compare nearby sites within
 each bank. If one path consistently costs more, prioritize that
 path for a variance-controlled image-only experiment. Preserve any
 conflicts across sites or endpoints. No threshold or detector change.
+
+## Reading the [attribution](../generated/P6_arc_noise_paths.md)
+
+The source path usually costs more when the question is which
+neighboring point caused the distortion. The native comparison
+at site 114 in stream B reverses this ordering. For the injected
+change relative to zero, the incremental lens correction costs
+more at sites 113 and 114. Retain that distinction. The shared
+draw can raise or lower separation relative to independent draws.
+
+Prioritize source variance control for localization. A useful
+proposal must preserve smooth reconstruction, lens response and
+the full observed score. A benefit seen with supplied smooth
+light alone is insufficient.

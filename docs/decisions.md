@@ -5324,3 +5324,8 @@ predictor propagates this noise and how their shared errors interact.
 Use the [source-first decomposition](research/P6_arc_noise_paths.md)
 on fixed development fits. Keep the same exterior draw in both
 paths, including the shared covariance. Retain the original guard.
+
+[Reported separately](generated/P6_arc_noise_paths.md), the source
+path tends to cost more for neighboring positions while lens
+corrections often cost more for an injection against zero. Keep
+both paths. Test lower source variance with observed residuals.

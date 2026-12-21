@@ -1009,3 +1009,12 @@ both a pattern and random measurement errors. The [separate switches](../generat
 show a larger penalty from carrying in those errors on these nearby
 examples. This calculation supplies clean galaxy light. It does
 not show how to remove errors from a single observed galaxy.
+
+### D-382 · Two questions about the same picture
+
+Choosing between two nearby locations and distinguishing a halo
+from no halo use different clues. On these [development views](../generated/P6_arc_noise_paths.md)
+the galaxy-light fit usually carries more of the noise that confuses
+nearby locations. Lens corrections often matter more for telling
+whether a halo is present. Both reuse the same pixels. Their noise
+can reinforce or cancel.
