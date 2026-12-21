@@ -748,3 +748,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [Protocol and proposed next step](research/P6_arc_directional_risk.md)
   and [audit](audits/P6_arc_directional_risk_review.md). No active
   numerical or GPU job. No reweighting. Keep v3 sealed.
+
+## 2026-12-21 11:52 IST | P6 Stage 3 | D-372 | 1020963
+
+- D-372 complete. [Signed mismatch](generated/P6_arc_bias_transfer.md)
+  aligns across fits. Truth-assisted transfer lowers galaxy-average
+  risk even under omissions, with an individual disk exception.
+  No image-only method or demonstrated detection gain.
+- [Protocol](research/P6_arc_bias_transfer.md) and
+  [independent audit](audits/P6_arc_bias_transfer_review.md). No
+  active compute job. Only archived controls used. Keep v3 sealed.

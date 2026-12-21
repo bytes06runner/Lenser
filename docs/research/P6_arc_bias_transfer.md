@@ -59,3 +59,32 @@ injections before any image-only proposal. If it fails, keep the
 detector fixed and distinguish direction and magnitude failures. Do
 not fit a scale or select favorable disks. These are truth-assisted
 diagnostics, never a detector or evidence of localization.
+
+## Interpretation
+
+[All results](../generated/P6_arc_bias_transfer.md) · [Independent checks](../audits/P6_arc_bias_transfer_review.md)
+
+The vectors align positively for each disk and in both banks.
+Some individual offsets have opposite signs. Full transfer reduced
+squared mismatch for each galaxy mean under either bank, including
+the omission checks. The disk exception has positive alignment but
+insufficient overlap relative to the size of the subtraction. Its
+conditional risk increases. The wrong sign increases the mismatch.
+
+This is a reason to check signal preservation. It does not show how
+to estimate the error in an observed image. A real halo would also
+repeat. Do not subtract exposures. Before any image-only proposal,
+compare the recurring pattern with archived signed injection responses
+in the same trial coordinates and retain every control and failure.
+
+## Reproduction
+
+Use the [thread settings](../HANDOFF.md). To regenerate, use a clean
+checkout at 2dee4f4 with the result absent. To reproduce the report
+use 1020963 or later with the result present. Full Git history is
+needed for the parent checks. No images or model weights are needed.
+
+```sh
+.venv/bin/python scripts/s3_arc_bias_transfer.py
+.venv/bin/python scripts/s3_arc_bias_transfer.py --report
+```

@@ -902,3 +902,16 @@ random noise on average. It missed a recurring difference between
 the reconstructed and simulated galaxy at a fixed fit. We still need
 to check whether that difference points the same way when we fit the
 other picture. These images contain no added halo.
+
+### D-372 · Do different fits make the same mistake?
+
+We compared how the errors from each fit push the search toward or
+away from the same candidate locations. Imagine two arrows pointing
+roughly the same way. Subtracting one usually shortens the other,
+but an arrow that is too long or too far off angle can make things
+worse. [That happened in an individual region](../generated/P6_arc_bias_transfer.md).
+The galaxy averages improved even when we left regions out.
+
+We knew the simulated galaxy without added noise. A real observation
+does not give us that answer. A genuine halo can make a repeating
+pattern too, so we need to check how much of its signal is at risk.

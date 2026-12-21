@@ -5180,3 +5180,8 @@ differential signed error, then compare full transfer with zero
 correction and the opposite sign at unchanged conditional noise.
 Check every disk omission and retain all exceptions. No correction,
 image generation, weight tuning or holdout access.
+
+[D-372 results](generated/P6_arc_bias_transfer.md) pass the aggregate
+direction and transfer checks, with a disk exception. The oracle uses
+the underlying simulated mean. Check the risk to archived paired halo
+responses next. Keep the detector and thresholds unchanged.

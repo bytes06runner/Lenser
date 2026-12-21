@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-21 10:57 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 11:52 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-372 complete. [Signed mismatch](generated/P6_arc_bias_transfer.md)
+  aligns across fits. Truth-assisted transfer lowers galaxy-average
+  risk even under omissions, with an individual disk exception.
+  No image-only method or demonstrated detection gain.
+- [Protocol](research/P6_arc_bias_transfer.md) and
+  [independent audit](audits/P6_arc_bias_transfer_review.md). No
+  active compute job. Only archived controls used. Keep v3 sealed.
+
+### Prior checkpoint
 - D-371 complete. [Opposite-exposure results](generated/P6_arc_directional_risk.md)
   show positive ranking but inconsistent improvement over measurement
   alone. Fixed-fit mismatch raises expected error above the quote.
@@ -390,11 +399,10 @@ Updated: 2026-12-21 10:57 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-372 proposed. Use archived native mean projections in both
-  banks to check whether signed mismatch transfers between fits.
-  Specify the [diagnostic](research/P6_arc_directional_risk.md)
-  first. No simulator truth in the detector. Retain the paired
-  signal-preservation requirement before considering a correction.
+- D-373 proposed. Specify the paired signal-preservation diagnostic
+  first. Check the recurring error against archived direct halo and
+  paired injection contrasts on the same ordered trials. Do not
+  subtract a noisy exposure or select a strength on these cases.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -461,6 +469,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_bias_transfer.py --report
 .venv/bin/python scripts/s3_arc_directional_risk_report.py
 .venv/bin/python scripts/s3_arc_covariance_report.py
 .venv/bin/python scripts/s3_arc_filter_cross_report.py
