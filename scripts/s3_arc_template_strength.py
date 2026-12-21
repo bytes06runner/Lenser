@@ -111,6 +111,12 @@ def analyze(r, c, inj, power, tol, baseline):
     return out
 
 
+def scene_key(row, site):
+    if any(type(row[k]) is not int or row[k] not in (0, 1) for k in ('stream', 'scene')):
+        raise ValueError('invalid stream or scene')
+    return row['galaxy'], site, 'AB'[row['stream']], row['scene']
+
+
 def read():
     paths = [*I.PARENTS, I.PATH, BASE]
     before = [I.D.file_sha256(p) for p in paths]
@@ -126,10 +132,8 @@ def read():
         raise ValueError('D-375 report differs')
     powers = {}
     for row in I.D.read_results(I.E.E.PATH)['results']['rows']:
-        if row['stream'] not in (0, 1) or row['scene'] not in (0, 1):
-            raise ValueError('invalid stream or scene')
         rec, = row['records']
-        k = (row['galaxy'], rec['site'], 'AB'[row['stream']], row['scene'])
+        k = scene_key(row, rec['site'])
         if k in powers:
             raise ValueError('duplicate power')
         powers[k] = row['digest'], rec['wide']

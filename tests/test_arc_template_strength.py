@@ -72,3 +72,13 @@ def test_control_ties_and_observed_replay():
     c = dict(terms=[[1., 0.], [0., 0.], [1., -1.]], energy=[2., 2.], scores=[1., -2.])
     np.testing.assert_array_equal(T.curve(c, 'isolated', True)['fit'], [0, 0])
     np.testing.assert_array_equal(T.curve(c, 'observed', True)['fit'], [1, 0])
+
+
+@pytest.mark.parametrize('field', ['stream', 'scene'])
+@pytest.mark.parametrize('bad', [-1, 2, True, False, 0.0])
+def test_invalid_scene_ids(field, bad):
+    row = dict(galaxy=10, stream=0, scene=1)
+    assert T.scene_key(row, 5) == (10, 5, 'A', 1)
+    row[field] = bad
+    with pytest.raises(ValueError):
+        T.scene_key(row, 5)
