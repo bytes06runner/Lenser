@@ -5359,3 +5359,11 @@ question is anchor-dependent reconstruction on identical mean pixels.
 fits on their common mean. Cross the exterior prediction, scoring
 covariance and raw response. Check all trial differences and matched
 controls. Do not restart averaging or change the detector.
+
+[D-385 results](generated/P6_arc_anchor_effects.md) reproduce both
+mean-image endpoints. Fitted weighting leads all-pair changes on
+nearby injections and controls, with the smooth residual leading
+the input decomposition. The regional result varies by site.
+Keep the detector unchanged. Separate changes between fitted
+covariance components before attempting stabilization.
+[Verification](audits/P6_arc_anchor_effects_review.md).

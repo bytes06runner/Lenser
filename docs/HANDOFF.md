@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-21 17:46 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 18:11 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-385 complete. [Same mean pixels](generated/P6_arc_anchor_effects.md)
+  reproduced D-384. Fitted weighting led all-pair changes at nearby
+  injections and controls, with smooth mismatch leading by score term.
+  The regional result differs by site. Keep the detector unchanged.
+- [Protocol and interpretation](research/P6_arc_anchor_effects.md)
+  and [audit](audits/P6_arc_anchor_effects_review.md). No active
+  compute job. Holdout sealed. Do not select the more favorable fit.
+
+### Prior checkpoint
 - D-384 complete. [Paired regional replay](generated/P6_arc_paired_regions.md)
   closed fixed-fit averaging. No nearest gain. A previous radius win
   was lost on site 114 in stream B and some control peaks rose.
@@ -493,12 +502,11 @@ Updated: 2026-12-21 17:46 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-385 proposed. Compare anchor-dependent reconstructions on the
-  same mean pixels using D-384 full scores. Check masks, site pairing,
-  common grid and response identities first. Decompose differences
-  across all rivals and matched controls. Do not choose an anchor
-  using injected locations or restart fixed-fit averaging.
-  Read the D-384 interpretation before any refit.
+- D-386 proposed. Read the D-385 follow-up design. Cross changes
+  between anchors in held measurement, source uncertainty and
+  incremental lens covariance at each fixed O,T endpoint. Match
+  D-385 C switches, all rival and regional shifts, signed response
+  and controls. This differs from removing uncertainty in D-370.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -561,6 +569,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_anchor_effects.md docs/generated/P6_arc_anchor_effects.md docs/audits/P6_arc_anchor_effects_review.md
 cat docs/research/P6_arc_paired_regions.md docs/generated/P6_arc_paired_regions.md docs/audits/P6_arc_paired_regions_review.md
 cat docs/research/P6_arc_paired_exterior.md docs/generated/P6_arc_paired_exterior.md docs/audits/P6_arc_paired_exterior_review.md
 cat docs/research/P6_arc_noise_paths.md docs/generated/P6_arc_noise_paths.md docs/audits/P6_arc_noise_paths_review.md
@@ -575,6 +584,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_anchor_effects_report.py
 .venv/bin/python scripts/s3_arc_paired_regions_report.py
 .venv/bin/python scripts/s3_arc_paired_exterior_report.py
 .venv/bin/python scripts/s3_arc_noise_paths_report.py

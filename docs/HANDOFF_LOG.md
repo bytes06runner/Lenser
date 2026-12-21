@@ -864,3 +864,13 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   and [independent checks](audits/P6_arc_paired_regions_review.md).
   D-380 through D-382 isolate conditional losses. D-383 and D-384
   use observed counts and fail their advancement screens.
+
+## 2026-12-21 18:11 IST | P6 Stage 3 | D-385 | 4e61bb8
+
+- D-385 complete. [Same mean pixels](generated/P6_arc_anchor_effects.md)
+  reproduced D-384. Fitted weighting led all-pair changes at nearby
+  injections and controls, with smooth mismatch leading by score term.
+  The regional result differs by site. Keep the detector unchanged.
+- [Protocol and interpretation](research/P6_arc_anchor_effects.md)
+  and [audit](audits/P6_arc_anchor_effects_review.md). No active
+  compute job. Holdout sealed. Do not select the more favorable fit.

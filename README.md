@@ -63,6 +63,7 @@ The [whole-grid noise replay](docs/generated/P6_arc_joint_risk.md) shows why the
 [Tracing both noise paths](docs/generated/P6_arc_noise_paths.md) points to the source fit for location errors and a mixed picture for signal presence. These diagnostics supply the smooth background.
 [Using a second exterior measurement](docs/generated/P6_arc_paired_exterior.md) reduced exterior noise while leaving the nearest result unchanged. Some no-halo peaks rose. The candidate failed the development screen.
 [Full matched averaging](docs/generated/P6_arc_paired_regions.md) also failed. Despite lower direct variance, it lost a previous neighborhood win and raised some no-halo peaks. The fixed-fit averaging branch is closed.
+[Replaying identical measurements](docs/generated/P6_arc_anchor_effects.md) changed the preferred location across the nearby injected scenes. Fitted pixel weighting contributed most to changes across these grids. Smooth reconstruction errors also affected the no-halo controls.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

@@ -1037,3 +1037,19 @@ measurement. The predictor still uses a fit made from one noisy
 view. It can consistently prefer the wrong place. We stopped
 this averaging approach after it lost a previous neighborhood
 win and increased some no-halo peaks.
+
+### D-385 · Same picture, different answers
+
+Both fits see the same averaged picture when they rank possible
+halo locations. Each learned from a different exposure how much
+to trust each pattern of neighboring pixels. A small mismatch
+between the smooth galaxy model and the picture can matter a lot
+under one set of weights and much less under another.
+
+The [swap experiment](../generated/P6_arc_anchor_effects.md)
+tests this by changing the weights, predicted galaxy light and
+halo pattern separately. The weights had the largest effect across
+nearby search grids. The other parts still mattered for which
+location won. The same instability appeared on images without
+an added halo. This gives us a way to investigate unreliable
+predictions. It does not establish improved detection.

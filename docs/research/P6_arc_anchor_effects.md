@@ -63,3 +63,44 @@ in pairwise magnitude. Preserve disagreement with individual winner
 changes and controls. Mixed combinations are interventions on score
 components, not fitted physical alternatives. No anchor selection,
 detection threshold, independent performance inference or holdout use.
+
+## Reading the [attribution](../generated/P6_arc_anchor_effects.md)
+
+**Why the same mean changes rank.** Each exposure supplied a different
+exterior fit before the common pixels were scored. The fits weight
+correlated patterns of residual light differently. Across the whole
+grid C leads the change in pairwise score differences at every nearby
+injection and matched control. In the separate decomposition by
+input light, the contribution of smooth mismatch leads those same
+maps. These are complementary decompositions of the same score
+change. Their magnitudes cannot be added across decompositions.
+
+For the competing endpoint winners the C switch favors the B winner
+under every tested combination at the nearby injections. Even so, at
+site 114 changing C alone from AAA leaves the A winner in place.
+Changing C with the template or prediction can reverse it. The
+descriptive regional comparison identifies C as the largest contributor
+to the inside-to-outside reversal there. The regional margin is more
+sensitive to O at sites 113 and 210. The strongest competitor changes
+with the question. The signed control reversal at site 114 is led by
+the direct noise term despite the whole-grid smooth result.
+
+These results do not establish that the estimated covariance is wrong.
+The two anchors use the same mean measurement and different estimates
+from their original exposures. Changes could reflect genuine uncertainty,
+fit instability or both. Holding the remaining components fixed can
+produce combinations that would never arise from a coherent fit.
+
+### Follow-up design
+
+Distinguish D-370's uncertainty-component removal from changes
+*between anchors*. Reconstruct each fitted covariance from the held
+measurement diagonal, incremental source uncertainty and the extra
+lens term returned by the joint predictor. Check exact closure and
+positive definiteness before computing scores. Replace each component
+by its counterpart from the other exposure, keeping O and T fixed at
+each original endpoint in turn. Compare the same C switches against
+this archive. Report both directions, all rivals, regional margins,
+signed smooth and injection transfer, and every control. Avoid choosing
+a winning anchor or treating the supplied components as available in
+an unseen image. Keep detector changes separate from the diagnosis.
