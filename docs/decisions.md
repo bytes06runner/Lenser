@@ -5352,3 +5352,10 @@ held pixels out of the fit. Preserve prior development safeguards.
 requirements except fixed-fit signed transfer. Close the fixed-fit
 averaging branch and retain the original detector. The next open
 question is anchor-dependent reconstruction on identical mean pixels.
+
+## D-385 · Anchor dependence at fixed measurements
+
+[Protocol](research/P6_arc_anchor_effects.md). Replay both D-384
+fits on their common mean. Cross the exterior prediction, scoring
+covariance and raw response. Check all trial differences and matched
+controls. Do not restart averaging or change the detector.
