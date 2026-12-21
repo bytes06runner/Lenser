@@ -842,3 +842,14 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   matters for distinguishing a signal from zero.
 - [Design](research/P6_arc_noise_paths.md) and [audit](audits/P6_arc_noise_paths_review.md).
   All local fits finished. No detector change. Keep v3 sealed.
+
+## 2026-12-21 17:41 IST | P6 Stage 3 | D-383 | b7c92a8
+
+- D-383 complete. [Paired exterior test](generated/P6_arc_paired_exterior.md)
+  failed on nearest improvement and control peaks. Lower exterior
+  variance translated into little change in total score variance.
+  Keep the original detector. Neither diagnostic arm rescues it.
+- [Protocol](research/P6_arc_paired_exterior.md) and [review](audits/P6_arc_paired_exterior_review.md).
+  Both anchor orders checked. The initial report stopped at a join
+  mismatch. The corrected report uses the same measurements.
+  No active compute job. Holdout sealed.

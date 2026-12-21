@@ -61,6 +61,7 @@ The [whole-grid noise replay](docs/generated/P6_arc_joint_risk.md) shows why the
 [Tracing the same neighboring locations](docs/generated/P6_arc_information_path.md) places most of the squared separation loss in pixel exclusion and exterior prediction. The comparison assumes the smooth light is known.
 [Separating response and noise](docs/generated/P6_arc_exterior_split.md) shows a larger cost from imported noise on each nearby pair, conditional on a fixed reconstruction and known smooth light.
 [Tracing both noise paths](docs/generated/P6_arc_noise_paths.md) points to the source fit for location errors and a mixed picture for signal presence. These diagnostics supply the smooth background.
+[Using a second exterior measurement](docs/generated/P6_arc_paired_exterior.md) reduced exterior noise while leaving the nearest result unchanged. Some no-halo peaks rose. The candidate failed the development screen.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

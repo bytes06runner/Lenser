@@ -5335,3 +5335,9 @@ both paths. Test lower source variance with observed residuals.
 Use the [paired exposure protocol](research/P6_arc_paired_exterior.md)
 on development images. Retain original weights, both anchor orders,
 and no-halo controls. Candidate selection requires all checks.
+
+[D-383](generated/P6_arc_paired_exterior.md) failed the development
+screen. Fewer exterior fluctuations did not translate into improved
+nearest localization. Control peaks rose in some scenes. Preserve
+the baseline and all failed comparisons. The post hoc variance
+breakdown does not alter the decision.

@@ -48,3 +48,25 @@ view. Require a strict nearby nearest gain, no lost nearby radius
 wins, no increase in any control maximum and no lost signed direct
 response to advance. Report all disagreements. Keep the guard and
 v3 sealed. Independent galaxies and nonlinear refits remain required.
+
+## Reading the [comparison](../generated/P6_arc_paired_exterior.md)
+
+The source update lowered exterior variance in each nearby fixed
+contrast, preserved signed transfer and kept the same nearby radius
+wins. It missed the required nearest improvement and raised some
+control peaks. Reject this update. The lens and joint comparisons
+also give no nearest gain. Do not select a favorable anchor.
+
+A post hoc check restores held-pixel noise to the variance budget.
+The exterior term changes much more in percentage terms than the
+total. D-381 compares ideal separation after changing the covariance
+and removing smooth error. This experiment changes an observed
+prediction with fixed weights and the original smooth errors.
+The two effects have different denominators and different questions.
+
+For a possible follow-up use disjoint exterior and held averages
+on both streams. Compare equal exposure budgets, preserve the guard
+and validate the estimated variance for the whole fixed score.
+Specify how a common fit, an anchor fit and the held measurement
+differ before rerunning. Require independent development scenes
+before any promotion.

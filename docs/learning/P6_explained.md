@@ -1018,3 +1018,12 @@ the galaxy-light fit usually carries more of the noise that confuses
 nearby locations. Lens corrections often matter more for telling
 whether a halo is present. Both reuse the same pixels. Their noise
 can reinforce or cancel.
+
+### D-383 · A second picture outside the patch
+
+A second view of the same scene helps average out random errors
+outside the patch. The [paired test](../generated/P6_arc_paired_exterior.md)
+showed that most of the noise in the final score difference remained.
+The new prediction also raised some scores on images without a halo.
+We kept the old detector. Any benefit of combining the tested pixels
+themselves is a different question.

@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-21 17:35 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 17:41 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-383 complete. [Paired exterior test](generated/P6_arc_paired_exterior.md)
+  failed on nearest improvement and control peaks. Lower exterior
+  variance translated into little change in total score variance.
+  Keep the original detector. Neither diagnostic arm rescues it.
+- [Protocol](research/P6_arc_paired_exterior.md) and [review](audits/P6_arc_paired_exterior_review.md).
+  Both anchor orders checked. The initial report stopped at a join
+  mismatch. The corrected report uses the same measurements.
+  No active compute job. Holdout sealed.
+
+### Prior checkpoint
 - D-382 complete. [Shared noise paths](generated/P6_arc_noise_paths.md)
   favor source variance control for localization. The lens correction
   matters for distinguishing a signal from zero.
@@ -473,9 +483,10 @@ Updated: 2026-12-21 17:35 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-383 proposed. Test a lower-variance signed source predictor with
-  the joint lens correction and optical guard intact. Use observed
-  residuals, signed transfer, full rankings and paired controls.
+- D-384 proposed. Compare exterior-only, held-only and full averaging
+  on matched exposures with identical fixed weights, compact controls
+  and signed transfer checks. Separate averaging from refitting.
+  Use both orders and a matched exposure budget. Do not tune on v3.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -538,6 +549,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_paired_exterior.md docs/generated/P6_arc_paired_exterior.md docs/audits/P6_arc_paired_exterior_review.md
 cat docs/research/P6_arc_noise_paths.md docs/generated/P6_arc_noise_paths.md docs/audits/P6_arc_noise_paths_review.md
 cat docs/research/P6_arc_exterior_split.md docs/generated/P6_arc_exterior_split.md docs/audits/P6_arc_exterior_split_review.md
 cat docs/research/P6_arc_information_path.md docs/generated/P6_arc_information_path.md docs/audits/P6_arc_information_path_review.md
@@ -550,6 +562,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_paired_exterior_report.py
 .venv/bin/python scripts/s3_arc_noise_paths_report.py
 .venv/bin/python scripts/s3_arc_exterior_split_report.py
 .venv/bin/python scripts/s3_arc_information_path_report.py
