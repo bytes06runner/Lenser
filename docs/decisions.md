@@ -5198,3 +5198,10 @@ subtraction and fitted removal. Narrower gaps did not produce
 nearest wins. Fitted removal frequently reduced signed responses.
 Keep the original detector. The next question concerns feasibility
 of equal subtraction along this direction, without choosing a weight.
+
+### D-374 | Is a different amplitude sufficient?
+
+Fix the [exact comparison](research/P6_arc_signed_bound.md) before
+reading the outcome. Separate failure against a rival from failure
+on the no-halo controls. Include a signed ranking check to distinguish
+wrong polarity from the need for a different direction.
