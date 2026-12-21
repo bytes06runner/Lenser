@@ -5147,3 +5147,10 @@ blocks in all combinations. Replay every endpoint and solve each
 projection independently before interpretation. Compare signed effects,
 energy reversals and disk omissions separately. No new detector or
 threshold, no holdout access.
+
+[D-370 results](generated/P6_arc_covariance.md) give a split baseline
+and mixed reversal attribution. Neither source nor additional lens
+uncertainty consistently explains the changes. Measurement variance
+does not lead the galaxy means. Keep both fit terms and the detector
+unchanged. Check directional prediction error against the native
+uncertainty before proposing any reweighting.

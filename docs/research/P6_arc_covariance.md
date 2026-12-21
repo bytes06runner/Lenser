@@ -77,3 +77,64 @@ Omissions diagnose sensitivity rather than sampling uncertainty.
 No voting across repeated patterns or anchors. Hybrid covariances are
 diagnostics. This test cannot measure localization, calibrate weights,
 or establish the physical cause of shared error.
+
+## Interpretation
+
+[Results](../generated/P6_arc_covariance.md) · [Independent checks](../audits/P6_arc_covariance_review.md)
+
+For the Padded baseline the lead splits evenly between conditional
+source uncertainty and the added lens term. The measurement block
+never leads a galaxy average. This only concerns the change between
+the fitted variance estimates. The same telescope noise model was
+used throughout. Actual noise can change either fit.
+
+When the residual uses supplied geometry, the source block leads
+across the galaxy summaries, most consistently with the centered grid.
+These substitutions change the residual being projected. They do
+not replace the lens covariance with a known geometry or remove
+dependence between lens and source. The signed changes relative to
+Padded show no universal leader. A result about sensitivity is not
+a measure of predictive accuracy.
+
+The reversal verdict is mixed. No galaxy reversal keeps its original
+label under every disk omission. D-369 changed patterns and weights
+between native endpoints. Here each pattern stays fixed while only
+the covariance changes. The denominators and reversal labels therefore
+answer different questions. Retain the existing detector.
+
+## Reproduction
+
+Use the [handoff thread settings](../HANDOFF.md) and existing local
+development assets. Reproduce the producer at a6eb57b in a separate
+clean checkout without the output file. Run the report at 6c47088
+to read the committed result with its parent chain. Neither command
+requires an independent holdout.
+
+```sh
+.venv/bin/python scripts/s3_arc_covariance.py
+.venv/bin/python scripts/s3_arc_covariance_report.py
+```
+
+## Proposed D-371 · Do the weights predict the errors that matter?
+
+Before altering either block, compare predicted uncertainty with
+observed and expected error in the original trial directions. Use
+the D-366 control pairs. For each frozen fit with transfer P and
+predictive covariance C, let a be the solution of C a = U for a
+raw trial contrast U. Check the predicted variance aᵀ C a against
+the directional noise variance for a fresh input with the fit held
+fixed. For disjoint pixels with independent simulated noise this is
+aᵀ (D_H + P D_E Pᵀ) a. First verify the actual simulator variance
+and independence assumptions. D_H and D_E describe noise on the
+held and exterior pixels respectively. Include the squared projected
+mean mismatch separately. It can persist without a new noise draw.
+
+Check the formula against both ordered opposite-exposure predictions,
+restoring held noise and keeping the fitted operator unchanged. Archive
+all offsets, retaining zero-variance cases without division. Compare
+the source and lens shares along those directions. A single opposite
+exposure cannot establish calibration. Specify aggregates, tie rules,
+omissions and the failure branch before running. Use no simulator
+truth to change a detector. Any eventual image-only candidate still
+needs the [paired signal and control screen](../generated/P6_arc_eligible.md)
+before independent development evaluation.

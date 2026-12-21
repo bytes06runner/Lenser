@@ -727,3 +727,14 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [Protocol and proposed next check](research/P6_arc_filter_cross.md)
   and [independent audit](audits/P6_arc_filter_cross_review.md).
   No active numerical or GPU job. Development controls only. Keep v3 sealed.
+
+## 2026-12-21 10:36 IST | P6 Stage 3 | D-370 | 6c47088
+
+- D-370 complete. [Covariance swaps](generated/P6_arc_covariance.md)
+  split the baseline between galaxy and lens uncertainty. Measurement
+  variance never leads the galaxy averages. Reversal evidence is mixed
+  and sensitive to disk omissions. No demonstrated localization gain.
+- [Method and proposed next check](research/P6_arc_covariance.md) and
+  [independent review](audits/P6_arc_covariance_review.md). Only existing
+  development controls were used. No numerical or GPU job is active.
+  Keep v3 sealed. No detector or threshold changes.

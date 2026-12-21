@@ -872,3 +872,18 @@ average even when no individual region changed direction. We still
 need to find out which estimates of uncertainty are responsible.
 These pictures had no added halo, so we cannot say the detector
 finds smaller halos better.
+
+### D-370 · Why do the weights change?
+
+Imagine tracing a bend in a photograph. You might be unsure about the
+brightness of a pixel, the original shape of the distant galaxy, or
+how the foreground lens bent the light. We swapped those estimates
+one at a time while keeping the picture error and the bend we looked
+for fixed. We repeated the swaps in every order.
+
+[The baseline comparisons](../generated/P6_arc_covariance.md) split
+evenly between uncertainty in the galaxy picture and the lens fit.
+The estimate of noise in the measured pixels never led a galaxy
+average. Noise can still make the fits themselves worse. A changing
+weight might be useful if it correctly warns us about a real error.
+Next we need to check that prediction against another exposure.
