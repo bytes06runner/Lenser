@@ -105,3 +105,17 @@ def test_direct_term_removal_precedes_profiling_and_changes_rival():
     assert not outcome(off,c,0)['win'] and outcome(on,c,0)['clear']
     with pytest.raises(AssertionError):
         replay(a,dict(b,scores=[1.,1.,1.]))
+
+
+def test_fixed_assignment_and_vetoes():
+    from scripts.s3_arc_source_crossfit import ARMS,key_for,screen
+    assert key_for(ARMS['Cross'])=='ABAAAAB'
+    with pytest.raises(ValueError):
+        key_for({'Z'})
+    base = dict(clear=False,win=False,inside=True,control=1.,direct=-1.,paired=-1.)
+    candidate = dict(base,clear=True,win=True)
+    row = dict(near=True,Native=base,Cross=candidate)
+    assert screen([row])[1]
+    for k,v in [('clear',False),('paired',-2.),('direct',-2.),('inside',False)]:
+        assert not screen([dict(row,Cross=dict(candidate,**{k:v}))])[1]
+    assert not screen([row,dict(row,near=False,Cross=dict(candidate,control=2.))])[1]
