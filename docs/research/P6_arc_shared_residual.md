@@ -65,3 +65,15 @@ undo its effect on fitted quantities.
   Keep the signed detector unchanged. These are truth-assisted
   diagnostics on previously selected disks. No rate estimate,
   blind test, fitted correction, or holdout access.
+
+## Additional check for comparable exterior inputs
+
+The smooth term of the signed predictor O g_E uses a smooth
+exterior at a frozen fit, while µ was fitted on measured exterior
+counts. After the archive-only review and before reading replay
+values, add a comparison in which both predictors use their actual
+observed inputs and face the identical smooth held target. On controls,
+subtract L(n_H) from both z and r. Compare the resulting trial orders,
+signs and leadership at original peaks. Check that their difference
+still equals b. This removes only direct noise on the hidden pixels.
+Exterior noise remains a potential cause in either prediction.
