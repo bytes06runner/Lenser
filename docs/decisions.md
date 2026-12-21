@@ -5157,7 +5157,7 @@ uncertainty before proposing any reweighting.
 
 ### D-371 | Directional uncertainty on the opposite exposure
 
-Use the [fixed protocol](research/P6_arc_repeat.md). Evaluate both
+Use the [fixed protocol](research/P6_arc_directional_risk.md). Evaluate both
 exposure orders with the fitting operator and patterns frozen. Compare
 the stated variance with observed squared errors and conditional
 fresh-draw risk. Compare within-disk ranks against measurement alone

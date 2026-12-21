@@ -3,7 +3,7 @@ from itertools import product
 import numpy as np
 import pytest
 
-from scripts import s3_arc_repeat as T
+from scripts import s3_arc_directional_risk as T
 
 
 def fixture():
