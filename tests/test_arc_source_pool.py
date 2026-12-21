@@ -31,3 +31,14 @@ def test_signal_loss_or_distant_control_peak_vetoes_nearest_gain():
     for key in ('paired','direct'):
         assert not P.screen([dict(row,pool=dict(row['pool'],**{key:-2.}))])[1]
     assert not P.screen([row,dict(row,near=False,pool=dict(base,control=1.))])[1]
+
+
+def test_mixture_can_fail_without_shared_rival():
+    from scripts import s3_arc_source_hull as H
+    v = np.array([[0.,3.,-1.],[0.,-1.,3.]])
+    r = H.bounds(v,0)
+    assert r['possible']=='no' and len(r['shared'])==0
+    assert r['upper']==1. and r['hi']==pytest.approx(-1.)
+    assert H.bounds(-v,0)['possible']=='yes'
+    assert H.bounds(v*0,0)['possible']=='uncertain'
+    assert H.bounds(v+np.array([[12.],[-4.]]),0)['lo']==pytest.approx(-1.)
