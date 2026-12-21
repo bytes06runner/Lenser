@@ -27,3 +27,12 @@ def test_noise_order_applies_only_to_signal_block():
     v['noise'][1,1] = 2.
     with pytest.raises(ValueError,match='increased'):
         X.validate(v)
+
+
+def test_report_allocates_interaction_and_preserves_separate_exterior_cost():
+    from scripts import s3_arc_exterior_split_report as T
+    old = dict(exterior=3.,union=7.)
+    mats = dict(held=4., response=9., noise=2., residual=4.5)
+    assert T.costs(mats,old,float) == [4.,9.,2.,4.5,3.,-3.75,3.25,-2.5]
+    with pytest.raises(AssertionError):
+        T.costs(mats,dict(old,union=5.),float)
