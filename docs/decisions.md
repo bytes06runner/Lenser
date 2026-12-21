@@ -5586,3 +5586,12 @@ maximum misses many control peaks. A stronger warning on some
 injected nearest trials also vetoes subtraction. No automatic
 rejection, score adjustment or candidate selection. Record the
 additional cutoff check separately from the original screen.
+
+## D-403 · Test for shared prediction errors
+
+Freeze the [comparison](research/P6_arc_shared_residual.md) before
+replay. Compare signed versus positive reconstructions in held
+pixels and in the detector's weighted directions. Verify the
+archived subtraction by a direct solve, separating explicit noise
+from error against smooth light at the existing fits. Use only
+previously examined development inputs.
