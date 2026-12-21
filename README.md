@@ -46,6 +46,8 @@ predicted some errors but also weakened some simulated halo signals in a fixed-f
 simulated scenes. [Removing the repeating pattern](docs/generated/P6_arc_interference.md)
 narrowed the score gap without recovering the nearest location. Estimating its strength from
 each image also weakened the response to injected halos in several comparisons.
+[Changing the strength or sign](docs/generated/P6_arc_signed_bound.md) could not make the
+nearest location win in any nearby development pair, even with the known simulation pattern.
 The detector is unchanged and the final localization holdout remains sealed.
 
 ## Results so far

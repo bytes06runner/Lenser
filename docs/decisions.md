@@ -5205,3 +5205,9 @@ Fix the [exact comparison](research/P6_arc_signed_bound.md) before
 reading the outcome. Separate failure against a rival from failure
 on the no-halo controls. Include a signed ranking check to distinguish
 wrong polarity from the need for a different direction.
+
+[The ranking constraints](generated/P6_arc_signed_bound.md) conflict
+within every nearby pair even with either sign allowed and controls
+removed. Stop adjusting the amplitude along this direction. Keep
+the detector unchanged. Next check the complete wide cubic ranking
+with smooth mismatch and direct noise separated.

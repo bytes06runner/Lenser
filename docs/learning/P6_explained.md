@@ -924,3 +924,13 @@ from the halo. [The paired comparison](../generated/P6_arc_interference.md)
 also shows why lower scores on empty scenes can be misleading. Letting
 each picture decide how much to erase often weakened the response
 to the added halo. We kept the detector unchanged.
+
+### D-374 · Would turning the correction up or down help?
+
+Imagine adjusting a single volume knob. To beat one wrong location,
+the knob has to go above a mark. To beat another, it has to stay below
+a lower mark. [Those demands conflict](../generated/P6_arc_signed_bound.md)
+in every nearby example, even if we allow the correction to run
+backwards. We need to check which parts of the pattern point the
+wrong way. The experiment tells us nothing about how often we would
+find halos in new galaxies.

@@ -767,3 +767,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 - [Protocol and next check](research/P6_arc_interference.md) and
   [independent review](audits/P6_arc_interference_review.md). Existing
   development archives only. No active training or GPU job. Keep v3 sealed.
+
+## 2026-12-21 12:10 IST | P6 Stage 3 | D-374 | d728341
+
+- D-374 complete. [Exact bounds](generated/P6_arc_signed_bound.md)
+  conflict within every nearby pair even allowing reversal, before
+  imposing controls. Stop tuning this pattern. Detector unchanged.
+- [Plan and interpretation](research/P6_arc_signed_bound.md) and
+  [independent review](audits/P6_arc_signed_bound_review.md).
+  Archive replay only. No active compute job. Keep v3 sealed.
