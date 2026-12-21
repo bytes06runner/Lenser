@@ -5329,3 +5329,9 @@ paths, including the shared covariance. Retain the original guard.
 path tends to cost more for neighboring positions while lens
 corrections often cost more for an injection against zero. Keep
 both paths. Test lower source variance with observed residuals.
+
+## D-383 · Average matched exterior measurements inside the predictor
+
+Use the [paired exposure protocol](research/P6_arc_paired_exterior.md)
+on development images. Retain original weights, both anchor orders,
+and no-halo controls. Candidate selection requires all checks.
