@@ -5483,3 +5483,10 @@ light or decisions on the holdout.
 the nearest at 135499/114 but cannot offset weaker alignment. At
 38709/210 some measured maps gain nearest wins. Check those gains
 under exposure exchange and matched controls. Keep the baseline.
+
+## D-395 · Exchange the exposure fits
+
+Use the [paired comparison](research/P6_arc_source_exchange.md).
+Check each profiled win under relabeling, compare the two possible
+orders of averaging and fitting strength, and require comparison
+with each rule's own control. Do not choose a favored orientation.
