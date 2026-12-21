@@ -5237,3 +5237,11 @@ competitor. Each intervention raises some control peaks.
 Follow branch A of the research plan. Test whether the predicted
 halo template has the wrong amplitude or direction. No new detector
 or localization claim. The original search and holdout stay unchanged.
+
+### D-376 | Test halo template strength versus alignment
+
+Commit the [strength and alignment checks](research/P6_arc_template_strength.md)
+before running. Replay D-375, preserve all controls and split observed
+from isolated scores. Test exact common strength bounds and per-trial
+nonnegative scaling, distinguishing location preference from preference
+over no halo. Route by isolated alignment. Do not change the detector.
