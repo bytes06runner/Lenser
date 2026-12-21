@@ -33,7 +33,6 @@ def test_signed_interaction_and_independent_bank_projection():
     mu = rng.normal(size=8)
     sd = rng.uniform(.2,3.,8)
     values = rng.normal(size=(6,8))
-    values[5] = mu
     ref = dict(bias=[(mu-values[0])/sd],banks=[])
     states, expected = [],[]
     for _ in range(2):
@@ -47,4 +46,22 @@ def test_signed_interaction_and_independent_bank_projection():
     out = S.contrasts(values,mu,sd,states,ref,0)
     for v,q in zip(out['banks'],expected,strict=True):
         np.testing.assert_allclose(v[:-1],q)
-        np.testing.assert_allclose(v[-1],q[1]-q[2]-q[4])
+        np.testing.assert_allclose(v[-1],q[1]-q[2]-q[4]+q[5])
+
+
+def test_consistency_requires_all_metrics_and_both_frames():
+    from scripts.s3_arc_supply_report import summarize
+    sites = {(g,k):np.ones((2,3,len(S.ARMS))) for g,k in ((1,3),(1,4),(2,8))}
+    for v in sites.values():
+        v[...,1] = 2.
+    means, route = summarize(sites)
+    assert route == 'both'
+    sites[2,8][1,2,3] = 2.-np.finfo(float).eps
+    assert summarize(sites)[1] == 'light'
+    sites[1,3][0,0,4] = 4.
+    means, route = summarize(sites)
+    assert route == 'neither' and means[1,'all'][0,0,4] == 2.5
+    sites[2,8][1,2,3] = 1.
+    assert summarize(sites)[1] == 'rays'
+    with pytest.raises(ValueError):
+        summarize({(1,1):sites[1,3][:1]})
