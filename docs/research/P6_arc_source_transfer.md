@@ -33,3 +33,17 @@ Because fits can already encode the signal and the noise depends on
 the scene, removal does not simulate another no-halo observation.
 These conditional effects cannot establish causality for a blind
 search. No component selection, deployment or holdout use.
+
+## Reading the [replay](../generated/P6_arc_source_transfer.md)
+
+Removing the direct projection ends every nearest win at 38709/210,
+including those above the control maximum. It changes the leading
+competitor too. This is conditional evidence that these scores are
+responding to the injected disturbance in this image.
+
+The same conclusion would be misleading for other sites. Adding
+the signal reduces the nearest margin throughout 135499/113. It
+increases the margin throughout 135499/114 without recovering a
+win. No rule has passed a development screen. Examine a single
+symmetric allocation with complete source covariance, keeping
+the matched controls and testing for harm on the other sites.

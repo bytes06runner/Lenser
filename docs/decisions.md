@@ -5502,3 +5502,9 @@ direct signal before interpreting these. No candidate selected.
 Follow the [transfer protocol](research/P6_arc_source_transfer.md).
 Reoptimize strength after removing the signal term and distinguish
 loss of localization from loss of control separation.
+
+[Replay](generated/P6_arc_source_transfer.md) and
+[review](audits/P6_arc_source_transfer_review.md). Each clear
+win at 38709/210 requires the direct term for localization. The
+nearest margin moves adversely throughout 135499/113. Screen a
+fixed symmetric rule across sites and keep the detector unchanged.

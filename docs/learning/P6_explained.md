@@ -1159,3 +1159,12 @@ remove a win. Giving both versions the same fitted strength
 helps on one galaxy, but only some mixtures beat the strongest
 spot in the matching image without a halo. We still need to
 check what caused the apparent improvement.
+
+### D-396 · Was the simulated halo helping?
+
+We held the reconstructed galaxy still and removed the halo's
+direct contribution to the calculation. The apparent wins went
+away. That is encouraging for this one image. In another, adding
+the halo's contribution made the wrong spot look even better
+relative to the right one. The same recipe needs to work across
+galaxies before we can trust it.

@@ -1,7 +1,13 @@
 # HANDOFF
-Updated: 2026-12-21 23:34 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-21 23:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-396 complete. [Transfer](generated/P6_arc_source_transfer.md) found the direct term
+  necessary for the observed wins conditional on the fits. Its
+  effect varies across sites. [Audit](audits/P6_arc_source_transfer_review.md).
+  This cannot establish accuracy on new images.
+
+### Prior checkpoint
 - D-395 complete. [Exchange](generated/P6_arc_source_exchange.md) shows order sensitivity.
   A shared strength retains some wins above matched controls on one
   image with hybrid components. [Audit](audits/P6_arc_source_exchange_review.md).
@@ -573,9 +579,10 @@ Updated: 2026-12-21 23:34 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-396 proposed. Remove only the direct injected signal at fixed fits.
-  Check whether the shared-strength wins survive and where the signal
-  changes the nearest-versus-rival margin.
+- D-397 proposed. Use one exposure for prediction, measurement and
+  complete source covariance and the other for template and lens
+  covariance. Average both orders before fitting one strength. Test
+  nearby losses, signed responses and all controls against native fits.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -638,6 +645,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_source_transfer.md docs/generated/P6_arc_source_transfer.md docs/audits/P6_arc_source_transfer_review.md
 cat docs/research/P6_arc_source_exchange.md docs/generated/P6_arc_source_exchange.md docs/audits/P6_arc_source_exchange_review.md
 cat docs/research/P6_arc_source_alignment.md docs/generated/P6_arc_source_alignment.md docs/audits/P6_arc_source_alignment_review.md
 cat docs/research/P6_arc_source_terms.md docs/generated/P6_arc_source_terms.md docs/audits/P6_arc_source_terms_review.md
@@ -663,6 +671,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_source_transfer.py
 .venv/bin/python scripts/s3_arc_source_exchange.py
 .venv/bin/python scripts/s3_arc_source_alignment.py
 .venv/bin/python scripts/s3_arc_source_terms.py

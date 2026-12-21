@@ -247,7 +247,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-395](docs/generated/P6_arc_source_exchange.md) found that every individual win disappeared when the fits were exchanged. Sharing one strength across both orders retained some wins over paired controls on one image, only with mixed fit components.
 
-**Next question · D-396.** Do these wins depend on the actual simulated halo disturbance?
+[D-396](docs/generated/P6_arc_source_transfer.md) found that the wins at one site disappeared when we removed the simulated halo’s direct contribution. On a different image that contribution favored the wrong position.
+
+**Next question · D-397.** Can one fixed scoring rule keep the gain without harming other sites or controls?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

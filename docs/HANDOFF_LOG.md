@@ -958,3 +958,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   A shared strength retains some wins above matched controls on one
   image with hybrid components. [Audit](audits/P6_arc_source_exchange_review.md).
   These are development diagnostics only.
+
+## 2026-12-21 23:36 IST | P6 Stage 3 | D-396 | 07b3409
+
+- D-396 complete. [Transfer](generated/P6_arc_source_transfer.md) found the direct term
+  necessary for the observed wins conditional on the fits. Its
+  effect varies across sites. [Audit](audits/P6_arc_source_transfer_review.md).
+  This cannot establish accuracy on new images.
