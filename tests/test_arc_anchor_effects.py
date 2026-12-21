@@ -38,3 +38,27 @@ def test_equal_fits_same_mean_and_mismatched_inputs():
     for k in ('grid','e','h','shot','cols'):
         with pytest.raises(AssertionError):
             A.common(a,dict(b,**{k:b[k][::-1]}))
+
+
+def test_interaction_allocation_and_shared_offset():
+    from scripts import s3_arc_anchor_effects_report as R
+    v = np.arange(5.)
+    scores = {}
+    for key in A.ARMS:
+        o,c,t = [int(k=='B') for k in key]
+        scores[key] = 10*o+(2*o+6*o*c+3*o*c*t-2*t)*v
+    np.testing.assert_allclose(R.allocation(scores),[10+6*v,4*v,-v])
+    np.testing.assert_allclose(R.rms(v),R.rms(v+17))
+    np.testing.assert_allclose(R.contrasts(v),[v[i]-v[j] for i in range(5) for j in range(i+1,5)])
+
+
+def test_ties_stay_unassigned_and_injected_control_rejected():
+    from scripts import s3_arc_anchor_effects_report as R
+    import copy
+    x = dict(scores=[0.,0.],terms=np.zeros((4,2)).tolist())
+    z = dict(arms={k:copy.deepcopy(x) for k in A.ARMS},delta=[0.,0.,0.])
+    assert R.summarize(z,np.arange(2),0,.5,False)['gap'] is None
+    z['arms']['AAA']['terms'][1][0] = 1.
+    z['arms']['AAA']['scores'][0] = 1.
+    with pytest.raises(AssertionError):
+        R.summarize(z,np.arange(2),0,.5,False)
