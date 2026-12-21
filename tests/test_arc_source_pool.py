@@ -1,0 +1,33 @@
+import numpy as np
+import pytest
+from scripts import s3_arc_source_pool as P
+
+
+def test_equal_precision_score_and_exchange_symmetry():
+    v = np.array([2.,3.])
+    h = np.array([[2.,-1.],[0.,4.]])
+    x = np.array([[2.,1.],[1.,1.]])
+    y = np.diag([3.,1.])
+    score = lambda q: np.array([t@q@(v-t/2) for t in h])
+    a,b = score(np.linalg.inv(x)), score(np.linalg.inv(y))
+    np.testing.assert_allclose(P.pool(a,b),score((np.linalg.inv(x)+np.linalg.inv(y))/2))
+    np.testing.assert_array_equal(P.pool(a,b),P.pool(b,a))
+    with pytest.raises(ValueError):
+        P.pool(a,b[:1])
+
+
+def test_best_margin_can_be_interior_even_when_both_endpoints_fail():
+    best,shared = P.bound([[0.,1.,-3.],[0.,-3.,1.]],0)
+    assert best==pytest.approx(1.) and not len(shared)
+    for v in (-1.,0.):
+        best,shared = P.bound([[v,0.,-3.],[v,0.,-2.]],0)
+        assert best==pytest.approx(v) and len(shared)==int(v<0)
+
+
+def test_signal_loss_or_distant_control_peak_vetoes_nearest_gain():
+    base = dict(nearest=False,inside=True,direct=1.,paired=-1.,control=0.)
+    row = dict(base=base,pool=dict(base,nearest=True),near=True)
+    assert P.screen([row])[1]
+    for key in ('paired','direct'):
+        assert not P.screen([dict(row,pool=dict(row['pool'],**{key:-2.}))])[1]
+    assert not P.screen([row,dict(row,near=False,pool=dict(base,control=1.))])[1]
