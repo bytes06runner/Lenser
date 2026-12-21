@@ -61,7 +61,7 @@ def measure(item):
     return replay(item, path)
 
 
-def replay(item, measurement, *, prepare=None):
+def replay(item, measurement, *, prepare=None, native_only=False):
     base, parent = item
     (task, site, records), prior = base
     if any(prior[k]!=parent[k] for k in ('galaxy','scene','stream','digest')):
@@ -104,7 +104,10 @@ def replay(item, measurement, *, prepare=None):
         D.B.D.check(P.statistics(data,t,noise),ref['arms'][name])
         values = np.column_stack((raw[:,:-1],cols[:,2:]))
         projected = t[:,:-1].T@project_columns(values)
-        arms[name] = measurement(values, shot, e, h, op, projected, noise[:-1,:-1])
+        if not native_only or name=='native':
+            arms[name] = measurement(values, shot, e, h, op, projected, noise[:-1,:-1])
+        else:
+            arms[name] = {}
     if tuple(arms)!=P.MATRICES:
         raise ValueError('missing bank')
     return dict(galaxy=parent['galaxy'], scene=parent['scene'], stream=parent['stream'],
