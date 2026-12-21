@@ -42,3 +42,13 @@ def test_mixture_can_fail_without_shared_rival():
     assert H.bounds(-v,0)['possible']=='yes'
     assert H.bounds(v*0,0)['possible']=='uncertain'
     assert H.bounds(v+np.array([[12.],[-4.]]),0)['lo']==pytest.approx(-1.)
+
+
+def test_simulation_replay_retains_signal_and_cost():
+    from scripts import s3_arc_source_terms as T
+    cell = dict(scores=[6.,-1.],terms=[[1.,2.],[3.,-1.],[4.,1.],[-2.,-3.]])
+    np.testing.assert_array_equal(T.components(cell,True),[[6.,-1.],[5.,-3.],[2.,-2.],[1.,-4.]])
+    with pytest.raises(ValueError):
+        T.components(cell,False)
+    with pytest.raises(AssertionError):
+        T.components(dict(cell,scores=[0.,0.]),True)
