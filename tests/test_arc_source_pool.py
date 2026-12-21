@@ -70,3 +70,23 @@ def test_rival_at_every_common_strength_requires_consistent_signs():
     np.testing.assert_array_equal(dominates(np.array([-1,0,-1,0,1,-1]),
                                             np.array([0,-1,-1,0,-1,1])),
                                   [True,True,True,False,False,False])
+
+
+def test_exchanging_exposures_preserves_combined_profiles():
+    from scripts.s3_arc_source_exchange import combine
+    s,c = np.array([[1.,-3.],[-3.,1.]]), -np.ones((2,2))
+    individual,symmetric = combine(s,c)
+    np.testing.assert_allclose(individual,[[1.,0.],[0.,1.]])
+    np.testing.assert_allclose(symmetric,[[-1.,-1.],[.5,.5],[0.,0.]])
+    np.testing.assert_array_equal(symmetric,combine(s[::-1],c[::-1])[1])
+    np.testing.assert_allclose(combine(3*(s-c)+9*c,9*c)[1][1:],symmetric[1:])
+    with pytest.raises(ValueError):
+        combine(s[:1],c)
+
+
+def test_clear_win_needs_both_unique_location_and_strict_control_separation():
+    from scripts.s3_arc_source_exchange import evaluate
+    c = np.array([0.,2.])
+    assert evaluate(np.array([3.,1.]),c,0)==(True,True,1.)
+    for v in ([2.,1.],[3.,3.],[0.,-1.]):
+        assert not evaluate(np.array(v),c,0)[1]
