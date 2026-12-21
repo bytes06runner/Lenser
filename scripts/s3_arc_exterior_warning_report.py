@@ -166,5 +166,21 @@ def report(rows):
                  fmt(x['b'][j]),fmt(x['b'][j]-base),x['veto'])
 
 
+    W.title('Additional check after the screen')
+    print('A single increasing cutoff needs the lowest warning at a positive control peak '
+          'to exceed the highest at a protected nearest trial. Gap is lowest minus highest. '
+          'The control set is unchanged in both rows. No cutoff was selected.\n')
+    line('Basis','Protected trials','Control site','Lowest peak warning','Injected site','Highest nearest warning','Gap')
+    line('---','---','---','---:','---','---:','---:')
+    for a in E.C.ARMS:
+        controls = [(r['control'][a]['b'][k],r['site']) for r in rows
+                    for k in r['control'][a]['peaks']]
+        lo,site = min(controls)
+        for near in (False,True):
+            hi,other = max((r['injected'][a]['b'][r['j']],r['site'])
+                           for r in rows if r['near'] or not near)
+            line(a,'Nearby' if near else 'All',site,fmt(lo),other,fmt(hi),fmt(lo-hi))
+
+
 if __name__=='__main__':
     report(list(records()))

@@ -82,3 +82,36 @@ advisory only. Score the following independently for each basis.
 Reject the warning if localization or safety fails. If it fails,
 distinguish lack of direction from lack of exact position using the
 full-grid checks. Leave the localization holdout sealed.
+
+## Numerical conventions and checks
+
+The measured rule is D-398's common nonnegative fit after averaging
+the two quadratic scores. Each rank comparison uses D-373's inherited
+tolerance of one hundred floating-point epsilons times the largest
+of unity and the absolute values compared. A positive control tie
+cannot count as a unique hit. A zero profile across the grid has no
+positive winner. The injection veto checks every tied maximum within
+the radius. The signed observed order includes negative values that
+would otherwise all clip to zero.
+
+After seeing the preliminary screen we added an explanatory check.
+Could a single cutoff on b include all control peak positions and
+exclude all nearest injection trials? For each basis, compare the
+lowest warning at a positive control peak with the highest warning
+at a protected trial. A nonpositive difference rules out strict
+separation for any such increasing cutoff. No cutoff is selected.
+Also show this bound when protection covers nearby injections only.
+This does not test nonlinear classifiers or a different estimator.
+
+## Reproduction
+
+The producer ran at 5978ba3. The [archive](../../results/p6/s3_arc_exterior_warning_v1.json)
+is pinned to d625bbd. Use the [handoff](../HANDOFF.md) thread limits
+and full Git history. The score report uses committed records only.
+The optional masked replay requires the original local development
+inputs. Avoid rerunning the producer where its output exists.
+
+```sh
+.venv/bin/python scripts/s3_arc_exterior_warning_report.py
+.venv/bin/python scripts/s3_arc_exterior_warning_check.py
+```
