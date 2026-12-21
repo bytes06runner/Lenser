@@ -5185,3 +5185,10 @@ image generation, weight tuning or holdout access.
 direction and transfer checks, with a disk exception. The oracle uses
 the underlying simulated mean. Check the risk to archived paired halo
 responses next. Keep the detector and thresholds unchanged.
+
+### D-373 | Check interference before attempting correction
+
+Freeze the [paired replay](research/P6_arc_interference.md) before
+computing it. Separate equal subtraction from re-estimating the
+amplitude in each map. Keep every site and both streams, with no
+tuning on injection positions.
