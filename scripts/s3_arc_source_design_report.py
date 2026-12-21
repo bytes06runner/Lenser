@@ -47,14 +47,14 @@ def verify(table, expected, follow):
     design, contexts = allocate(table)
     np.testing.assert_allclose(design.sum(axis=0), expected, rtol=1e-7, atol=2e-7)
     for k in STATES:
-        parent = {m+u+l: table[k][m+u*3+l] for m,u,l in Y.A.ARMS}
+        parent = {m+u+l: np.atleast_1d(table[k][m+u*3+l]) for m,u,l in Y.A.ARMS}
         np.testing.assert_allclose(contexts[k].sum(axis=0), R.allocation(parent)[1],
                                    rtol=1e-7, atol=2e-7)
         if follow:
             np.testing.assert_allclose(local[k].sum(axis=0), contexts[k][0], rtol=1e-7, atol=2e-7)
     target = design[0] if follow else expected
     np.testing.assert_allclose(effect.sum(axis=0), target, rtol=1e-7, atol=2e-7)
-    if target.ndim:
+    if np.ndim(target):
         np.testing.assert_allclose(R.contrasts(effect).sum(axis=0), R.contrasts(target),
                                    rtol=1e-7, atol=4e-7)
     flip = str.maketrans('AB','BA')
@@ -120,27 +120,47 @@ def eligible(rows):
     return bool(leads) and all(v==[0] for v in leads)
 
 
+def pinned(module, pin, seed):
+    path = module.PATH
+    doc = D.read_results(path)
+    if (not doc['results']['complete'] or D.file_sha256(path) !=
+            D.B.D.committed_sha(pin, str(path.relative_to(ROOT)))):
+        raise ValueError('changed archive')
+    D.B.D.archive(doc,module.__file__,seed)
+    return doc['results']['rows']
+
+
 def read(follow):
-    doc = D.read_results(Y.PATH)
-    cfg, jobs, seed = Y.inputs()
-    if (not doc['results']['complete'] or D.B.D.archive(doc,Y.__file__,seed)!=cfg):
-        raise ValueError('changed source design run')
-    pairs, tol = P.read()
+    # Reuse verified development coordinates without loading the original images.
+    cfg, seed, prior = R.J.load()
+    tol = cfg['tolerance']
+    coords = {tuple(k[:4]):(d,j,near) for k,_,d,j,near in prior if k[-1]==0}
+    latest = pinned(Y,'e883fbcf070657cd6922afc922df2666012a0106',seed)
+    previous = pinned(X,Y.PIN,seed)
+    base = pinned(Y.A,X.PIN,seed)
     rows, primary = [], []
-    for row, (_,old) in zip(doc['results']['rows'], jobs, strict=True):
+    for row, old, original in zip(latest,previous,base,strict=True):
         z, = row['records']
         ref, = old['records']
-        if (any(row[k]!=old[k] for k in ('galaxy','scene','digests'))
-                or any(z[k]!=ref[k] for k in ('site','mean','identity'))
+        end, = original['records']
+        if (any(row[k]!=old[k] or row[k]!=original[k] for k in ('galaxy','scene','digests'))
+                or any(z[k]!=ref[k] or z[k]!=end[k] for k in ('site','mean','identity'))
                 or z['fits'][0]['axes']!=z['fits'][1]['axes']):
             raise ValueError('identity mismatch')
         g,s,i = row['galaxy'],z['site'],row['scene']
-        pair = pairs[g,s]
-        rec = analyze(z,pair[i],pair['d'],tol,i,follow)
+        d,j,near = coords.pop((g,s,0,i))
+        other,index,flag = coords.pop((g,s,1,i))
+        np.testing.assert_array_equal(d,other)
+        if index!=j or flag!=near:
+            raise ValueError('different trial definitions')
+        parent = P.analyze(ref,end,d,j,tol,i)
+        rec = analyze(z,parent,d,tol,i,follow)
         if follow:
-            primary.append((g,pair['near'],'Injected' if i else 'Control',
+            primary.append((g,near,'Injected' if i else 'Control',
                             dict(effect=allocate(rec['scores'])[0])))
-        rows.append((f'{g}/{s}',pair['near'],'Injected' if i else 'Control',rec))
+        rows.append((f'{g}/{s}',near,'Injected' if i else 'Control',rec))
+    if coords:
+        raise ValueError('unmatched development grid')
     if follow and not eligible(primary):
         raise ValueError('design did not lead consistently')
     return rows, tol

@@ -62,3 +62,10 @@ def test_split_requires_design_lead_without_ties():
     assert R.eligible([row(2,1)])
     assert not R.eligible([row(2,1),row(1,1)])
     assert not R.eligible([row(2,1),row(1,2)])
+
+
+def test_scalar_maximum_closure():
+    from scripts import s3_arc_source_design_report as R
+    cells = {ot:{c:np.float64(c[1]=='B') for c in Y.CODES} for ot in Y.X.CONTEXTS}
+    for follow in (False,True):
+        np.testing.assert_allclose(R.verify(cells,1.,follow)[0], [1.,0.])
