@@ -111,6 +111,21 @@ def report(rows,tol):
     for r in rows:
         if r['j'] is not None:
             line(r['label'],r['bank'],r['near'],r['j'],r['k'],*(fmt(r['stats'][k]['rank']) for k in TABLE))
+    W.title('Per-view checks')
+    print('Each cell gives isolated winners / direct winners / direct radius success '
+          'for injections, or direct peak score for controls. Ties list every index.\n')
+    line('View','Bank','Scene',*TABLE)
+    line('---','---','---',*(['---:']*len(TABLE)))
+    for r in rows:
+        labels = []
+        for k in TABLE:
+            x = r['stats'][k]
+            if r['j'] is None:
+                labels.append(fmt(x['peak']))
+            else:
+                labels.append(' / '.join([W.ids(x['pure']['winners']), W.ids(x['observed']['winners']),
+                                          str(x['observed']['inside'])]))
+        line(r['label'],r['bank'],'control' if r['j'] is None else 'injected',*labels)
     print('\nNo blind detection or refit performance is measured. The original noise still affected the fit.')
 
 
