@@ -55,7 +55,7 @@ def digest(x):
     return sha256(np.ascontiguousarray(x).tobytes()).hexdigest()
 
 
-def extract(job):
+def extract(job, *, recover=None):
     task, site, records = job[0][0]
     image, cols, _ = D.scene(task)
     grid = np.asarray(records[-1]['grid'])
@@ -63,6 +63,8 @@ def extract(job):
 
     def prepare(source, prior, e, h, data, var, op, cov):
         np.testing.assert_array_equal(data, image.ravel())
+        if recover is not None:
+            captured['blocks'] = recover(source, prior, e, h, data, var, cov)
 
         def save(values, shot, keep, held, prediction, projected, noise):
             np.testing.assert_array_equal(values[:, -2:], cols[:, 2:])
