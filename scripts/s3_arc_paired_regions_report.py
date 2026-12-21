@@ -97,6 +97,8 @@ def report(rows,tol):
           'The variance reduction is a fraction for the fixed D-379 contrast under independent '
           'matched Gaussian noise, conditional on the original fit. It excludes smooth mismatch.\n')
     W.title('All paired views')
+    print('Rival is the fixed D-379 index for variance. Margin compares the nearest trial '
+          'against its strongest current competitor, which may change across arms.\n')
     line('View','Nearby','Arm','Nearest','Rival','Winner','Rank','Margin','Distance (arcsec)','Control peak','Direct variance')
     line('---','---','---',*(['---:']*8))
     for r in rows:
