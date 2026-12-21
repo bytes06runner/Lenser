@@ -82,3 +82,17 @@ def test_peak_precision_interactions_and_reversals():
     assert I.summary(inner_only.T)[:3] == ['+','reversal','0/16']
     assert I.direction(np.array([0.,1.])) == 'tie'
     assert I.summary(None) == ['N/A']*5
+
+
+def test_reversal_edges_and_conditional_interaction():
+    from scripts import s3_arc_source_outer as U
+    for i in range(4):
+        z = np.array([2*x[i]-1 for x in U.CELLS],dtype=float).reshape(4,4)
+        rms,flips,ties = U.inspect(z)
+        np.testing.assert_allclose(rms,np.eye(4)[i]*2)
+        assert flips[i]=='8/8' and flips.count('0/8')==3
+        assert ties==['0/8']*4
+        assert U.inspect(z+1)[2][i]=='8/8'
+    both = np.array([(2*x[2]-1)*(2*x[3]-1) for x in U.CELLS]).reshape(4,4)
+    np.testing.assert_allclose(U.inspect(both)[0],[0,0,2,2])
+    np.testing.assert_allclose(U.inspect(np.stack([both,-both],axis=-1))[0],[0,0,2,2])
