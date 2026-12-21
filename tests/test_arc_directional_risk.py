@@ -54,8 +54,14 @@ def test_correct_crossed_cell_and_not_native_held_noise():
     s,blocks = fixture()
     v = T.directional(s,blocks,s['mean']+1.)
     crossed = np.add(v['bias'],v['exterior_noise'])
-    bank = dict(bias=[v['bias']]*2,cells=[None,crossed,crossed+1,None],noise=[999]*3)
-    native = dict(banks=[bank,bank])
+    bank = dict(cells=[None,crossed,crossed+1,None],noise=[999]*3)
+    mu = s['mean']
+    h = s['held']
+    bias = (mu[h]-s['op']@mu[s['keep']])/np.sqrt(abs(mu[h])+s['sky']**2)
+    native = dict(banks=[bank,bank],bias=[bias.tolist(),(bias+1).tolist()])
+    T.check_bias(s,native,0,v)
+    with pytest.raises(AssertionError):
+        T.check_bias(s,native,1,v)
     T.replay(v,native,0)
     with pytest.raises(AssertionError):
         T.replay(v,native,1)

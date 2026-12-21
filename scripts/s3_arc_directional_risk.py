@@ -93,9 +93,16 @@ def directional(s,blocks,opposite):
     return dict(zero=zero.tolist(),**{k:w.tolist() for k,w in values.items()})
 
 
+def check_bias(s,native,i,values):
+    # D-366 archives this residual in common pixel units, before projection.
+    sd = np.sqrt(abs(s['mean'][s['held']])+s['sky']**2)
+    white = solve_triangular(s['lower'],sd*native['bias'][i],lower=True)
+    t = s['templates']
+    F.close(white@(t[:,1:]-t[:,:1]),values['bias'])
+
+
 def replay(data,native,i):
     bank = native['banks'][i]
-    F.close(data['bias'],bank['bias'][i])
     F.close(np.add(data['bias'],data['exterior_noise']),bank['cells'][i+1])
     F.close(data['observed'],np.add(bank['cells'][i+1],data['held_noise']))
 
@@ -116,6 +123,7 @@ def measure(job):
         blocks,info = X.recover(s,old)
         D.B.D.check(info,diag)
         arm = directional(s,blocks,states[1-i]['y'])
+        check_bias(s,native,i,arm)
         replay(arm,native,i)
         raw = s['raw']
         observed = (s['y'][s['held']]-s['op']@s['y'][s['keep']])
