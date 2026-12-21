@@ -944,3 +944,10 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   At 38709/210 removing smooth error permits a blend with advance
   knowledge of the location. [Review](audits/P6_arc_source_terms_review.md).
   The detector and holdout are unchanged.
+
+## 2026-12-21 23:32 IST | P6 Stage 3 | D-394 | a0cb751
+
+- D-394 complete. [Alignment](generated/P6_arc_source_alignment.md) found a stronger
+  normalized response at the rival on 135499/114. Fitting strength
+  sometimes helps 38709/210 but raises control peaks.
+  [Audit](audits/P6_arc_source_alignment_review.md). No detector change.

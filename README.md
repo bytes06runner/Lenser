@@ -243,7 +243,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-393](docs/generated/P6_arc_source_terms.md) found that removing both simulated error terms still left one nearby site where the nearest point could never win within this family. This experiment requires knowledge of the simulation.
 
-**Next question · D-394.** Does the persistent rival win because of pattern alignment or the penalty for template strength?
+[D-394](docs/generated/P6_arc_source_alignment.md) found that the wrong point still matched the isolated signal better at the hardest nearby site after fitting strength. Another site gained some nearest wins. Every observed control peak rose.
+
+**Next question · D-395.** Do the new wins survive exchanging the two exposure fits and comparison with matched controls?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

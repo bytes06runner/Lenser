@@ -38,3 +38,26 @@ These are repeated diagnostic calculations with truth supplied
 for evaluation. Larger fitted peaks would require new calibration
 for a search, as discussed by [Gross and Vitells](https://arxiv.org/abs/1005.1891).
 Keep controls free of location labels and leave the detector intact.
+
+## Reading the [results](../generated/P6_arc_source_alignment.md)
+
+At 135499/114 the nearest trial pays a smaller penalty. Its projection
+onto the isolated signal is weaker, and the advantage in cost is too
+small at unit strength. When each trial gets its best strength, the
+same rival wins on every map. A sufficiently large shared scale can
+reverse a pairwise comparison because the quadratic penalty eventually
+dominates. This says nothing about beating the full grid or the null.
+
+There is a new observed nearest win at 38709/210 on a subset of maps.
+The other nearby sites show no such win. At 135499/113 the optimal
+blend margin is indistinguishable from zero. Avoid treating a tie as
+a detection. At the more distant 38709/86 the previous occasional
+nearest wins disappear. Every observed control maximum increases
+relative to its own fixed score. The isolated control has no signal,
+so fitting simply replaces a negative penalty by zero. The observed
+control increase alone cannot estimate a false alarm rate.
+
+The [earlier single-exposure study](../generated/P6_arc_template_strength.md)
+also found a persistent isolated mismatch. Check whether the new
+observed wins depend on which exposure supplies each fitted quantity
+and whether a symmetric rule can preserve an advantage over controls.

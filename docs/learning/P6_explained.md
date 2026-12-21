@@ -1142,3 +1142,12 @@ and separately remove the mismatch in the smooth galaxy light.
 Even with both removed, the nearest point still loses at one
 nearby site. That directs attention to what the halo pattern
 looks like and how heavily the detector penalizes its strength.
+
+### D-394 · Can we turn up the strength of the pattern?
+
+We let each position choose the strength that fits best. At the
+most difficult nearby site, the wrong position still resembles
+the simulated signal more closely. At another site the nearest
+position sometimes wins, but images without an injected halo also
+get higher scores. A higher score alone cannot tell us whether the
+search is more reliable.

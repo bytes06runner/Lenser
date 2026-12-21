@@ -5478,3 +5478,8 @@ Follow the [alignment plan](research/P6_arc_source_alignment.md)
 on all existing conditional maps. Evaluate a common positive scale
 and independent fitted strengths separately. No new fits to galaxy
 light or decisions on the holdout.
+
+[Report](generated/P6_arc_source_alignment.md). The penalty favors
+the nearest at 135499/114 but cannot offset weaker alignment. At
+38709/210 some measured maps gain nearest wins. Check those gains
+under exposure exchange and matched controls. Keep the baseline.
