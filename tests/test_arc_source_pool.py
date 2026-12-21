@@ -52,3 +52,21 @@ def test_simulation_replay_retains_signal_and_cost():
         T.components(cell,False)
     with pytest.raises(AssertionError):
         T.components(dict(cell,scores=[0.,0.]),True)
+
+
+def test_profile_is_scale_invariant_and_includes_null():
+    from scripts.s3_arc_source_alignment import profile
+    q,e = np.array([-3.,0.,4.,1.]), np.array([1.,0.,2.,4.])
+    np.testing.assert_allclose(profile(q,e),[0.,0.,4.,.125])
+    c = np.array([2.,3.,4.,.5])
+    np.testing.assert_allclose(profile(c*q,c*c*e),profile(q,e))
+    for a,b in ((1,0),(0,-1),(np.nan,2),(1,np.inf)):
+        with pytest.raises(ValueError):
+            profile([a],[b])
+
+
+def test_rival_at_every_common_strength_requires_consistent_signs():
+    from scripts.s3_arc_source_alignment import dominates
+    np.testing.assert_array_equal(dominates(np.array([-1,0,-1,0,1,-1]),
+                                            np.array([0,-1,-1,0,-1,1])),
+                                  [True,True,True,False,False,False])
