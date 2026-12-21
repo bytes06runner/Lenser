@@ -5154,3 +5154,13 @@ uncertainty consistently explains the changes. Measurement variance
 does not lead the galaxy means. Keep both fit terms and the detector
 unchanged. Check directional prediction error against the native
 uncertainty before proposing any reweighting.
+
+### D-371 | Directional uncertainty on the opposite exposure
+
+Use the [fixed protocol](research/P6_arc_repeat.md). Evaluate both
+exposure orders with the fitting operator and patterns frozen. Compare
+the stated variance with observed squared errors and conditional
+fresh-draw risk. Compare within-disk ranks against measurement alone
+and after dividing out that reference. Require agreement across
+galaxies, orders and omissions. Both exposures influenced historical
+site selection. This is a development diagnostic only.
