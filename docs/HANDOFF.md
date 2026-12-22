@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-22 11:03 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 11:06 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-410 complete. [Direction test](generated/P6_arc_refit_angles.md)
+  and [review](audits/P6_arc_refit_angles_review.md). Many other
+  directions satisfy the repeating regional match. No direction clears
+  both repeat and mean distinct checks. D-407 through D-410 retain
+  the original detector, selected development scenes and clean hidden
+  light. No GPU jobs. Holdout sealed.
+
+### Prior checkpoint
 - D-409 complete. [Angular offsets](generated/P6_arc_refit_radius.md)
   and [review](audits/P6_arc_refit_radius_review.md). Cubic at 135499/114
   repeatedly leads inside the inherited radius above separate controls.
@@ -681,10 +689,16 @@ Updated: 2026-12-22 11:03 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-410 proposed. Check geometric coincidence by rotating the
-  reference direction at fixed distance from each disk center.
-  Keep maps, paired controls and radius fixed. Do not treat angle
-  coverage as a survey significance or independent validation.
+- D-411 proposed. Check the exterior transfer against the actual
+  positive source fit. Read the D-404 plan and D-407 through D-410
+  first. At fixed geometry, noise and normalization, perturb only
+  visible counts along frozen candidate templates. Compare the
+  resulting finite change in hidden predictions with the current
+  source-only linear response. Keep lens response separate. Audit
+  active constraints, convergence, sign, step stability and cost
+  before a larger run. Evaluate every trial without choosing by truth.
+  Report false peaks, rank changes, paired signal and regional offsets.
+  Stop if the effect is unstable or controls worsen. No holdout use.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -747,6 +761,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_refit_angles.md docs/generated/P6_arc_refit_angles.md docs/audits/P6_arc_refit_angles_review.md
 cat docs/research/P6_arc_refit_radius.md docs/generated/P6_arc_refit_radius.md docs/audits/P6_arc_refit_radius_review.md
 cat docs/research/P6_arc_refit_blend.md docs/generated/P6_arc_refit_blend.md docs/audits/P6_arc_refit_blend_review.md
 cat docs/research/P6_arc_exterior_repeat.md docs/generated/P6_arc_exterior_repeat.md docs/audits/P6_arc_exterior_repeat_review.md
@@ -787,6 +802,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_refit_angles_report.py
 .venv/bin/python scripts/s3_arc_refit_radius_report.py
 .venv/bin/python scripts/s3_arc_refit_blend_report.py
 .venv/bin/python scripts/s3_arc_exterior_repeat_report.py

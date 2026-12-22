@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_refit_radius.md) · [Review](docs/audits/P6_arc_refit_radius_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_refit_angles.md) · [Review](docs/audits/P6_arc_refit_angles_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -275,7 +275,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-409](docs/generated/P6_arc_refit_radius.md) found a repeatable peak inside the older distance limit. The averaged no-halo image also peaks there, and the nearest trial still loses.
 
-**Next question · D-410.** How often would a different direction in the same patch also count as close?
+[D-410](docs/generated/P6_arc_refit_angles.md) checked that apparent match by moving only the reference direction. Many other directions also passed. None satisfied the control check on both separate pairs and their mean.
+
+**Next question · D-411.** Does the model predict how fitting the galaxy changes a real halo pattern?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

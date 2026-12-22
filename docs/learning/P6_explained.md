@@ -1313,3 +1313,12 @@ broad circle can be misleading. It can cover most of a search patch.
 Even a guess that repeats inside the circle can also appear in the
 average of images with no halo. Keep the distances and the matched
 controls next to each apparent success.
+
+### How specific is a close match?
+
+Imagine leaving a pin where the detector pointed. Swing the correct
+answer around the center of the patch, keeping its distance from
+the center fixed. [D-410](../generated/P6_arc_refit_angles.md) asks
+how often the pin would still look close. The encouraging example
+also passes for many other directions. We need a more precise test
+before trusting that pin.

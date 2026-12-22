@@ -1081,3 +1081,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   repeatedly leads inside the inherited radius above separate controls.
   The averaged control also peaks there. No nearest win. No jobs
   running. Holdout sealed.
+
+## 2026-12-22 11:06 IST | P6 Stage 3 | D-410 | 311699e
+
+- D-410 complete. [Direction test](generated/P6_arc_refit_angles.md)
+  and [review](audits/P6_arc_refit_angles_review.md). Many other
+  directions satisfy the repeating regional match. No direction clears
+  both repeat and mean distinct checks. D-407 through D-410 retain
+  the original detector, selected development scenes and clean hidden
+  light. No GPU jobs. Holdout sealed.

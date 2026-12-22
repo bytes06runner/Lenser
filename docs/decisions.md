@@ -5692,3 +5692,10 @@ leaving the maps and peak-strength comparisons fixed.
 Freeze the [angle sweep](research/P6_arc_refit_angles.md).
 Use a common reference angle and the actual injection radius about
 each disk center. This is a geometry check on fixed peaks only.
+
+The [sweep](generated/P6_arc_refit_angles.md) shows limited specificity
+of the recurring regional match. Stop optimizing the radius and map
+mixtures. Check whether the exterior response assumed in the halo
+template actually approximates the positive galaxy reconstruction
+at a fixed lens geometry. Preserve the current detector and all
+control comparisons until the forward response is checked.

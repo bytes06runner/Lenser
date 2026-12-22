@@ -40,3 +40,18 @@ A wide interval indicates low directional specificity. A narrow one
 does not give a false-positive probability. Do not choose a new
 tolerance from this analysis. The scientific priority remains an
 image-only method tested against independent no-halo images.
+
+## [Outcome](../generated/P6_arc_refit_angles.md)
+
+Only the Cubic result at 135499/114 has nonzero directional coverage
+for a distinct regional match on both fresh pairs. A substantial
+arc of alternative directions meets that rule. Its averaged control
+and injection choose the same trial, so no direction can also clear
+the averaged distinct rule. The simultaneous event has zero coverage
+everywhere in this sample. These are nested checks of specificity,
+not independent confirmations or a test of random halo locations.
+
+Use the D-407 development inputs with
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/s3_arc_refit_angles_report.py`.
+The coordinate loader checks development ancestors. It does not fit
+new galaxy models.
