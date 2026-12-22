@@ -5686,3 +5686,9 @@ repeatable regional agreement above separate controls for Cubic at
 135499/114. The averaged control peaks at that very location.
 Test angular specificity at fixed offset from each disk center,
 leaving the maps and peak-strength comparisons fixed.
+
+## D-410 · Directional specificity on the original disks
+
+Freeze the [angle sweep](research/P6_arc_refit_angles.md).
+Use a common reference angle and the actual injection radius about
+each disk center. This is a geometry check on fixed peaks only.
