@@ -5736,3 +5736,11 @@ Keep the joint response. Before further refitting, check whether
 the smooth changes repeat at fixed positions across exposure pairs
 and whether a signal derived from the visible image could identify
 them without using a control or the known position.
+
+## D-413 · Predict the lens switch across fresh exterior refits
+
+Freeze [the repeat check](research/P6_arc_lens_repeat.md) on the
+D-411 archive. Keep the first peak fixed when testing the other fit.
+Compare forecasts to zero and the other map's spatial mean. Audit
+a full-strength transfer separately for signal loss and moving rivals.
+No new fits, thresholds, holdout or changes to the running detector.
