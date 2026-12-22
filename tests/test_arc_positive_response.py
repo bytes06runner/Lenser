@@ -49,3 +49,48 @@ def test_qr_and_reused_factor():
     full = D.physical(src,np.eye(1),np.r_[step,1.],e,~e,op,op)
     assert full['terms']['signed']==full['terms']['joint']
     assert full['terms']['positive']!=full['terms']['signed']
+
+
+def test_pooled_norm_and_alignment():
+    from scripts import s3_arc_positive_response_report as report
+    def probe(a, b, c):
+        return dict(raw=a,terms={k:[b,c] for k in report.F.METHODS},
+                    diagnostics={'steps':[[0,0,0,0,0,1.e-12]]})
+    p = [probe(3,4,-2),probe(4,3,1)]
+    for order in (p,p[::-1]):
+        result = report.physical(order)
+        np.testing.assert_allclose(result['positive'],[1.,-2/25])
+    with pytest.raises(ValueError):
+        report.physical([probe(2,1,2)])
+
+
+def test_stability_checks_ties_positivity_and_rivals():
+    from scripts.s3_arc_positive_response_report import stable
+    err = np.array([0.1,0.2])
+    assert stable(np.array([-2.,-1.]),err)
+    assert not stable(np.array([-2.,-0.1]),err)
+    assert not stable(np.array([0.05,-2.]),err)
+    assert not stable(np.array([2.,2.]),err)
+    assert not stable(np.array([2.,2.29]),err)
+    assert stable(np.array([2.,2.31]),err)
+
+
+def test_score_error_under_template_perturbations():
+    from scripts.s3_arc_positive_response_report import score
+    rng = np.random.default_rng(411)
+    data = rng.normal(size=(2,5))
+    t = rng.normal(size=(2,5,3))
+    dt = rng.normal(size=t.shape)*.001
+    def pair(temps,errors):
+        result = []
+        for y,x,v in zip(data,temps,errors,strict=True):
+            q = y@x
+            terms = dict(energy=(x*x).sum(axis=0),observed=q,q=[q,q*0,q*0])
+            result.append(dict(terms={'positive':terms},observed_norm=np.linalg.norm(y),
+                diagnostics=[{'steps':[[0,0,0,0,0,z]]} for z in np.linalg.norm(v,axis=0)]))
+        return result
+    z,_,bounds = score(pair(t,dt),'positive')
+    alt = score(pair(t+dt,dt),'positive')[0]
+    assert (abs(z-alt)<bounds).all()
+    with pytest.raises(ValueError,match='denominator|normalization'):
+        score(pair(t,t*2),'positive')
