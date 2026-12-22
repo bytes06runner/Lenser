@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_shared_repeat.md) · [Review](docs/audits/P6_arc_shared_repeat_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_exterior_repeat.md) · [Review](docs/audits/P6_arc_exterior_repeat_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -269,7 +269,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-406](docs/generated/P6_arc_shared_repeat.md) held the exterior reconstructions fixed and repeated the noise in the hidden pixels. The nearest trial rarely won, even when it often scored positively. These bounds apply only to the simulated measurements and selected search grids.
 
-**Next question · D-407.** Do the misleading peaks persist when we change the noise in the visible part of the galaxy and reconstruct it again?
+[D-407](docs/generated/P6_arc_exterior_repeat.md) changed the noise in the visible galaxy and rebuilt the fit. The same broad regions stayed suspicious. The exact top location often moved, and neither fresh matched refit found the nearest halo trial.
+
+**Next question · D-408.** Can combining the fresh reconstructions recover a missed location?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

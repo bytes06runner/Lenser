@@ -67,3 +67,46 @@ also compare the fixed OO filters across fresh predictions so the
 direct signal term must remain identical. No probability or independent
 galaxy claims. These positions were selected previously. Keep the
 localization holdout sealed and the original detector unchanged.
+
+## What the [paired results](../generated/P6_arc_exterior_repeat.md) show
+
+The broad ordering survives the fresh noise. The exact winning location
+often moves. A positive peak can also disappear. A no-halo peak is
+a false feature in a simulation. Its sign alone does not establish a
+false alarm at a calibrated detection threshold.
+
+For injected light the fitted filter moves the signed grid contrasts
+more than the positive prediction in the fresh comparison. This holds
+at both endpoints even after dropping each galaxy in turn. Nearby
+controls are sensitive to the endpoint. The filter includes both
+the pattern and the weight matrix, so this comparison cannot assign
+the difference to either ingredient alone.
+
+For every nearby disk the injection lifts the nearest signed value
+above its paired control in each matched fresh refit. Stronger
+competitors or a nonpositive value still prevent a nearest win.
+The exceptional native BA win on 38709/210 uses a prediction and
+a filter fitted to different exposures. Reversing their roles
+loses it. Selecting that combination after seeing the answer would
+bias an evaluation.
+
+## Replay
+
+For new refits use a clean checkout of producer 7ec0f1d with the
+same local development inputs and dependencies, before the new files
+exist. Never rerun over archived results. To review results at the
+current revision skip the first loop. The report checks archive
+fa05fd9 and emits the [trial table](../generated/P6_arc_exterior_repeat.csv).
+
+```bash
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for part in 0 1
+do
+  caffeinate -i .venv/bin/python scripts/s3_arc_exterior_repeat.py "$part" || exit 1
+done
+```
+
+```bash
+.venv/bin/python scripts/s3_arc_exterior_repeat_report.py
+.venv/bin/python scripts/s3_arc_exterior_repeat_report.py --maps
+```

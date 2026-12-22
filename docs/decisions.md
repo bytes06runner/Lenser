@@ -5651,3 +5651,11 @@ dedicated noise keys. A and B are new development exposures of the
 same galaxy. Compare their predictions and full filters independently
 with one another and with the original. The clean hidden target
 separates this question from D-406.
+
+The [fresh refits](generated/P6_arc_exterior_repeat.md) preserve
+much of the ordering without stabilizing the exact peak. Swapping
+the whole filter moves injected contrasts more on aggregate than
+swapping the prediction. A single favorable asymmetric swap does
+not justify changing the search. Check whether a symmetric combination
+can resolve the missed targets and whether any common convex weights
+within a disk could do so, before considering a new reconstruction.

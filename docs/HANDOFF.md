@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-22 10:26 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 10:54 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-407 complete. [New exterior refits](generated/P6_arc_exterior_repeat.md)
+  and [audit](audits/P6_arc_exterior_repeat_review.md). Broad order persists
+  but exact false peaks move. Neither fresh matched refit wins at the
+  nearest position. A crossed-only win fails the reverse swap.
+  Producer 7ec0f1d, archives fa05fd9. Holdout sealed, no pending jobs.
+
+### Prior checkpoint
 - D-406 complete. [Conditional repeat test](generated/P6_arc_shared_repeat.md)
   and [audit](audits/P6_arc_shared_repeat_review.md). Repeating direct
   hidden noise alone rarely recovers the nearest point. Separate
@@ -660,15 +667,11 @@ Updated: 2026-12-22 10:26 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-407 proposed. Test independent exterior noise with a fixed clean
-  hidden target on the same development disks. First audit the noise
-  stream registry, reserve disjoint development draws and freeze the
-  protocol and compute budget. Compare frozen versus newly refitted
-  positive predictions under identical weights, then recompute weights
-  separately. Check positivity, rival gaps, false peaks and paired
-  changes for both endpoints. Distinguish injection response from
-  nuisance movement. Revisit D-371 and D-403 before calibration.
-  No weight tuning or deployment based on these selected disks.
+- D-408 proposed. Test symmetric combinations of the fresh signed
+  maps against each matched refit. Bound what any disk-wide convex
+  combination could do against every rival and zero. Keep truth-assisted
+  bounds separate from fixed rules. Check control maxima and paired
+  transfer before considering a different model.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -731,6 +734,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_exterior_repeat.md docs/generated/P6_arc_exterior_repeat.md docs/audits/P6_arc_exterior_repeat_review.md
 cat docs/research/P6_arc_shared_repeat.md docs/generated/P6_arc_shared_repeat.md docs/audits/P6_arc_shared_repeat_review.md
 cat docs/research/P6_arc_shared_blocks.md docs/generated/P6_arc_shared_blocks.md docs/audits/P6_arc_shared_blocks_review.md
 cat docs/research/P6_arc_shared_transfer.md docs/generated/P6_arc_shared_transfer.md docs/audits/P6_arc_shared_transfer_review.md
@@ -768,6 +772,8 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_exterior_repeat_report.py
+.venv/bin/python scripts/s3_arc_exterior_repeat_report.py --maps
 .venv/bin/python scripts/s3_arc_shared_repeat_report.py
 .venv/bin/python scripts/s3_arc_shared_blocks_report.py
 .venv/bin/python scripts/s3_arc_shared_blocks_report.py --maps

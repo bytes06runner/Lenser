@@ -1057,3 +1057,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   nonpositive targets from stronger rivals. Exterior fits remain frozen.
   Producer 9e86c7f, archive 9c13a11. No detector change or pending GPU job.
   D-404 and D-405 are documented below. Holdout sealed.
+
+## 2026-12-22 10:54 IST | P6 Stage 3 | D-407 | b8d2566
+
+- D-407 complete. [New exterior refits](generated/P6_arc_exterior_repeat.md)
+  and [audit](audits/P6_arc_exterior_repeat_review.md). Broad order persists
+  but exact false peaks move. Neither fresh matched refit wins at the
+  nearest position. A crossed-only win fails the reverse swap.
+  Producer 7ec0f1d, archives fa05fd9. Holdout sealed, no pending jobs.

@@ -1286,3 +1286,13 @@ and still lost to a stronger false spot. Changing noise on the
 hidden pixels alone rarely rescued the nearest point. Taking an
 entirely new picture would also change the visible light used to
 build the reconstruction. That question stays open.
+
+### Would a new picture make the same mistake?
+
+In [D-407](../generated/P6_arc_exterior_repeat.md) we gave the model
+new noisy views of the surrounding galaxy. We kept the patch under
+test perfectly clean. Many places looked suspicious again, even
+without a halo. The exact top spot often changed. Adding a halo
+helped its own location in the nearby comparisons, yet another
+spot could still look more convincing. We need to check the ranking
+of competing locations as well as the score at the known injection.
