@@ -81,3 +81,45 @@ equal-galaxy averages, omissions, per-disk counts and signal reversals.
 Each exposure recurs in multiple comparisons. These are dependent
 diagnostics using the same clean hidden patch. No new galaxies or
 independent detector-noise measurements are introduced.
+
+## Interpretation
+
+The [paired result](../generated/P6_arc_lens_repeat.md) distinguishes
+two questions. The other joint score often predicts the height of the
+smooth peak. Predicting the effect of dropping the lens response is
+harder. At nearby control leaders the opposite change loses to zero
+on average. Each nearby galaxy omission fails against at least one
+baseline. With [individual exposures](../generated/P6_arc_lens_single.md)
+the nearby average improves over both baselines but the advantage
+again depends on the galaxies included. Across the whole nearby
+grid the individual-exposure forecast loses to zero in both scenes.
+
+The correction reduces the nearest score advantage over the matched
+control in every nearby direction in the primary replay. In some cases
+the direct projection increases at the same time. The rest of the
+change includes the way the fitted prediction and the filter change
+between the control and injection. A smaller score difference does
+not establish a loss of light. Nearby regional wins drop and nearest
+wins do not improve. Keep J and do not build an exterior predictor
+from this switch.
+
+There is a narrow algebraic limit. For a common positive multiplier
+t, the change in nearest paired lift is t times the injected D minus
+control D contrast on the opposite fit. Reducing t can shrink a loss
+but cannot turn it into a gain at that fixed trial. This statement
+does not extend to the identity of the winner or a different pattern.
+Averaging X over both directions reproduces average S exactly.
+Repeated comparisons use overlapping disks on the same images.
+
+## Reproduce
+
+From the repository root, compare stdout to the respective linked
+reports. The main design is at 749de26 and the single-exposure
+addendum at b8d15fa. Both final report scripts are available at f541d93.
+The [D-411 input pins](P6_arc_positive_response.md) remain unchanged.
+
+```bash
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_repeat_report.py
+.venv/bin/python scripts/s3_arc_lens_single_report.py
+```

@@ -5744,3 +5744,12 @@ D-411 archive. Keep the first peak fixed when testing the other fit.
 Compare forecasts to zero and the other map's spatial mean. Audit
 a full-strength transfer separately for signal loss and moving rivals.
 No new fits, thresholds, holdout or changes to the running detector.
+
+The [primary replay](generated/P6_arc_lens_repeat.md) fails both
+checks. Forecasts on nearby controls are unstable across galaxies.
+The transfer reduces the nearest paired advantage even in cases
+where the direct projection increases. The [single-exposure check](generated/P6_arc_lens_single.md)
+also fails to preserve the advantage. These are dependent checks
+with clean hidden light and new exterior noise. Keep J. Investigate
+the change in fitted residual separately from the filter change
+before considering another correction. No claim of blind sensitivity.

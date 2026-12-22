@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-22 16:32 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 17:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-413 complete. [Paired forecasts](generated/P6_arc_lens_repeat.md),
+  [single exposures](generated/P6_arc_lens_single.md) and
+  [review](audits/P6_arc_lens_repeat_review.md). Only exterior noise
+  changes. Nearby control forecasts depend on the galaxy. The cross
+  correction reduces nearby paired lift even when the direct projection
+  rises. No nearest wins. Keep J. Holdout sealed. No jobs pending.
+  D-411 archive dcb52b9, primary rules 749de26, secondary rules
+  b8d15fa, report scripts f541d93.
+
+### Prior checkpoint
 - D-412 complete. [Rival analysis](generated/P6_arc_lens_rivals.md)
   and [independent review](audits/P6_arc_lens_rivals_review.md).
   Removing the lens transfer improves the nearby mean margin against
@@ -711,15 +721,16 @@ Updated: 2026-12-22 16:32 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-413 proposed. Freeze a cross-exposure check on the existing
-  D-411 trial maps. Select each joint leader on A without the
-  injection label. Measure the signed-minus-joint change at that
-  exact position on B, then reverse. Include zero, missing leaders
-  and control peaks. Separate direct and smooth terms after selection.
-  Compare with earlier D-372 and D-407 before implementing. Require
-  consistency under galaxy omission before investigating an exterior-only
-  predictor. Never use the simulator decomposition or paired controls
-  as detector inputs. Preserve the holdout and existing scores.
+- D-414 proposed. Explain the paired loss before another correction.
+  For both J and S cross the control and injected fitted smooth
+  predictions with each scene's filter. Hold the underlying smooth
+  light and trial order fixed. Split the change in smooth projection
+  into prediction and filter contributions by averaging the two
+  switch orders. Check closure, interaction, control maxima, direct
+  response, all nearby sites and omissions. Verify which cross terms
+  exist before computing. D-407 crosses exposures, D-411 stores
+  same-scene projections. Missing terms require a pinned dev replay.
+  No truth inputs to the detector or holdout access.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -782,6 +793,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_repeat.md docs/generated/P6_arc_lens_repeat.md docs/audits/P6_arc_lens_repeat_review.md
 cat docs/research/P6_arc_lens_rivals.md docs/generated/P6_arc_lens_rivals.md docs/audits/P6_arc_lens_rivals_review.md
 cat docs/research/P6_arc_positive_response.md docs/generated/P6_arc_positive_response.md docs/audits/P6_arc_positive_response_review.md
 cat docs/research/P6_D411_plan.md
@@ -826,6 +838,8 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_repeat_report.py
+.venv/bin/python scripts/s3_arc_lens_single_report.py
 .venv/bin/python scripts/s3_arc_lens_rivals_report.py
 .venv/bin/python scripts/s3_arc_positive_response_report.py
 .venv/bin/python scripts/s3_arc_positive_cost.py

@@ -1355,3 +1355,18 @@ entire patch. The apparent advantage in nearby patches disappeared.
 The matching pictures without a halo showed a similar change against
 the original rival. A useful correction needs to work across the
 whole patch and keep false alarms under control.
+
+### Can a second picture tell us what to erase?
+
+In [D-413](../generated/P6_arc_lens_repeat.md) we picked the brightest
+spot on a score map and checked the same spot in another fit. The
+fits saw different noise around the patch but shared the same clean
+light inside it. A repeating spot can come from the galaxy model or
+the halo. Seeing it again does not tell us which one to remove.
+
+We checked the score at the true location against the same scene
+without a halo. Our correction often narrowed that difference, even
+when the filter responded more strongly to the injected light alone.
+The model can also change what it thinks the galaxy looks like. We
+kept the existing detector. [Individual exposures](../generated/P6_arc_lens_single.md)
+show the same risk.

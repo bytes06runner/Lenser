@@ -1119,3 +1119,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   The margin worsens when all trials compete. No nearest wins.
   Keep the joint search. Pinned D-411 archives dcb52b9, report
   82fbb7c. Holdout sealed. No numerical jobs pending.
+
+## 2026-12-22 17:36 IST | P6 Stage 3 | D-413 | f541d93
+
+- D-413 complete. [Paired forecasts](generated/P6_arc_lens_repeat.md),
+  [single exposures](generated/P6_arc_lens_single.md) and
+  [review](audits/P6_arc_lens_repeat_review.md). Only exterior noise
+  changes. Nearby control forecasts depend on the galaxy. The cross
+  correction reduces nearby paired lift even when the direct projection
+  rises. No nearest wins. Keep J. Holdout sealed. No jobs pending.
+  D-411 archive dcb52b9, primary rules 749de26, secondary rules
+  b8d15fa, report scripts f541d93.
