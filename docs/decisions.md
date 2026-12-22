@@ -5603,3 +5603,10 @@ common-target leader count descriptive. The subtraction can reduce
 paired transfer and fails the nearest-location check. Preserve the
 detector. Next isolate template transfer and covariance on a common
 residual before considering any change.
+
+## D-404 · Separate the transferred halo pattern and covariance
+
+Use the [fixed comparison](research/P6_arc_shared_transfer.md) after
+D-403. Change one factor at a time with an identical positive refit
+residual. Compare all crossed cells at the same trial locations. No
+hybrid is a calibrated detector. Keep the localization holdout sealed.
