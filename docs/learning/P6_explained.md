@@ -1247,3 +1247,15 @@ scoring rule, the two predictions often left the same spot looking
 like a halo. A different scoring rule could move the strongest spot
 even when the leftover light was identical. The visible parts still
 contained noise, so we cannot yet say why the drawings went wrong.
+
+### D-404 · Same galaxy, different scores
+
+Imagine comparing the same picture with two outlines. You can change
+the outline, or change how much you trust different parts of the
+picture. We tried both changes separately and together. Each version
+used exactly the same leftover light from the galaxy.
+
+In the [nearby examples](../generated/P6_arc_shared_transfer.md),
+changing how we weight the errors generally moved the scores more.
+That still left another location ahead of the halo. The next check
+breaks the weights into measurement, source and lens contributions.

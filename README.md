@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_exterior_warning.md) · [Review](docs/audits/P6_arc_exterior_warning_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_shared_transfer.md) · [Review](docs/audits/P6_arc_shared_transfer_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -263,7 +263,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-403](docs/generated/P6_arc_shared_residual.md) found that two reconstructions can agree on the wrong location. When we remove direct noise from the hidden pixels, the same scoring rule favors the same false peak for both predictions on these positive controls. Changing the scoring rule often moves the peak. The detector remains unchanged.
 
-**Next question · D-404.** With the leftover galaxy light held fixed, does the false peak move because the expected halo pattern changes or because the detector weighs the pixels differently?
+[D-404](docs/generated/P6_arc_shared_transfer.md) found that switching pixel weights moved scores more across the search grid on every nearby injection. Neither change recovered the nearest location.
+
+**Next question · D-405.** Which part of the uncertainty calculation moves the scores?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

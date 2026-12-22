@@ -5610,3 +5610,9 @@ Use the [fixed comparison](research/P6_arc_shared_transfer.md) after
 D-403. Change one factor at a time with an identical positive refit
 residual. Compare all crossed cells at the same trial locations. No
 hybrid is a calibrated detector. Keep the localization holdout sealed.
+
+The [crossed maps](generated/P6_arc_shared_transfer.md) favor the
+weighting branch of the plan for the next diagnostic. The pattern
+still matters at individual rivals. No combination recovered a
+nearest win. Preserve both original methods. Use the fixed positive
+residual to separate uncertainty terms before considering calibration.

@@ -1032,3 +1032,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   The sheet covers the literature, DeepLense source review, patent
   search limitations, checks, decision branches and independent evaluation.
   Start by freezing the comparison. Keep all existing archives intact.
+
+## 2026-12-22 10:16 IST | P6 Stage 3 | D-404 | 9e5397d
+
+- D-404 complete. [Report](generated/P6_arc_shared_transfer.md) and
+  [review](audits/P6_arc_shared_transfer_review.md). Pixel weighting
+  moved the grid contrasts more on every nearby injection. None
+  of the crosses won at the nearest trial. Preserve all scores.
+  Producer ed9a6b1, archive 02ede75. Holdout sealed.
