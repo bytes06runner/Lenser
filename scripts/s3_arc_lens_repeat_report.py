@@ -142,7 +142,7 @@ def positions(rows, data):
                               d[i,k], s[i,k], h[i,k], d[j,k], s[j,k], h[j,k]]
                     line(*prefix, *(fmt(v) for v in values), cmp(s[i,k],0.) == cmp(d[j,k],0.))
 
-def safety(r, data, i):
+def safety(r, data, i, *, paired=True):
     c, f = (data[k] for k in SCENES)
     np.testing.assert_array_equal(c['direct'], 0.)
     j = r['j']
@@ -153,7 +153,7 @@ def safety(r, data, i):
         measures = dict(direct=f['direct'][i,m,j], paired=full[j]-control[j],
                         gap=full[j]-max(0.,np.delete(full,j).max()),
                         control=max(0.,control.max()))
-        if name != 'X':
+        if paired and name != 'X':
             ref = A.assess(r, PAIRS[i], METHODS[m])
             np.testing.assert_allclose(list(measures.values()), [ref[k] for k in measures],
                                        atol=1e-10, rtol=1e-10)

@@ -68,3 +68,18 @@ def test_safety_conjunction_and_strict_improvement():
     assert not L.protected([(base,None,base)])
     for change in [dict(paired=.4),dict(direct=.1),dict(control=1.1),dict(win=False)]:
         assert not L.protected([(base,None,improved),(base,None,dict(base,**change))])
+
+
+def test_single_uses_individual_energies_and_refuses_reused_noise():
+    from scripts import s3_arc_lens_single_report as S
+
+    def exposure(key, e):
+        def t(x):
+            return dict(observed=x,energy=e,q=[x,[0,0],[0,0]])
+        return dict(normals=key,terms=dict(joint=t([2,4]),signed=t([1,6])))
+    a,b = exposure('a',[1,16]),exposure('b',[4,1])
+    z = S.single(a,b)
+    assert z['leaders']==[[0],[1]]
+    np.testing.assert_allclose(z['scores'][:,2],[[1.5,3],[0,4.5]])
+    with pytest.raises(ValueError):
+        S.single(a,a)
