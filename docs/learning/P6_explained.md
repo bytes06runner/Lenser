@@ -1272,3 +1272,17 @@ reason mattered more depended on the galaxy. Sometimes the real
 location gained on its original rival while another spot jumped
 ahead. We need to check how much of this repeats with different
 noise before changing the weights.
+
+### D-406 · Would another picture help?
+
+We kept the reconstruction made from the visible part of the galaxy
+and changed only the simulated noise in the hidden part. All the
+guesses about a halo location see the same picture, so a single
+speck of noise can affect several guesses together.
+
+In the [repeat check](../generated/P6_arc_shared_repeat.md), the
+correct location sometimes scored positively almost every time
+and still lost to a stronger false spot. Changing noise on the
+hidden pixels alone rarely rescued the nearest point. Taking an
+entirely new picture would also change the visible light used to
+build the reconstruction. That question stays open.

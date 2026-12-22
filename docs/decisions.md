@@ -5637,3 +5637,9 @@ Use the existing simulation noise law for fresh hidden measurements,
 respecting the shared measurement across both fitted filters. Compare
 the exact fixed-rival probabilities and bounds with full-grid noise
 draws. Keep both exterior fits and all search choices unchanged.
+
+The [conditional bounds](generated/P6_arc_shared_repeat.md)
+leave little room for nearest recovery from fresh hidden noise
+alone. Separate failure to produce a positive score from losing to
+a competitor. Log probabilities expose tiny Gaussian tails that
+round to zero. Do not infer independent performance or alter weights.

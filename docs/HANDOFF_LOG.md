@@ -1048,3 +1048,12 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   leads across all injections. The nearby lens lead reverses when
   galaxy 38709 is omitted. No cell localizes the nearest trial.
   Producer 6e057ec, archive 8a49410. No score change. Holdout sealed.
+
+## 2026-12-22 10:26 IST | P6 Stage 3 | D-406 | ad56023
+
+- D-406 complete. [Conditional repeat test](generated/P6_arc_shared_repeat.md)
+  and [audit](audits/P6_arc_shared_repeat_review.md). Repeating direct
+  hidden noise alone rarely recovers the nearest point. Separate
+  nonpositive targets from stronger rivals. Exterior fits remain frozen.
+  Producer 9e86c7f, archive 9c13a11. No detector change or pending GPU job.
+  D-404 and D-405 are documented below. Holdout sealed.

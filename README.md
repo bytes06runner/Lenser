@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_shared_blocks.md) · [Review](docs/audits/P6_arc_shared_blocks_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_shared_repeat.md) · [Review](docs/audits/P6_arc_shared_repeat_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -267,7 +267,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-405](docs/generated/P6_arc_shared_blocks.md) found that the background galaxy and the lens both affect the weights. The nearby result depends on which galaxy is included, and no combination recovered the nearest trial.
 
-**Next question · D-406.** Would the same rival still beat the halo in another exposure with different noise in the hidden pixels?
+[D-406](docs/generated/P6_arc_shared_repeat.md) held the exterior reconstructions fixed and repeated the noise in the hidden pixels. The nearest trial rarely won, even when it often scored positively. These bounds apply only to the simulated measurements and selected search grids.
+
+**Next question · D-407.** Do the misleading peaks persist when we change the noise in the visible part of the galaxy and reconstruct it again?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

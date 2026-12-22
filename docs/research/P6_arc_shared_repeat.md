@@ -52,3 +52,41 @@ independent draws as additional galaxies or compare endpoints as paired
 draws. This is a conditional noise check, never a forecast for a new
 galaxy, a calibrated detection rate, or an independent test of the
 exterior fit.
+
+## Reading the [noise check](../generated/P6_arc_shared_repeat.md)
+
+With the selected disks, fits and covariance held fixed, repeating
+the hidden measurement gives the nearest point very little chance
+to win. At 135499/114 the nearest score is usually positive but a
+rival dominates. At 38709/210 in the Native endpoint, positivity
+itself is the tightest constraint. The largest expected rival need
+not give the tightest bound because each contrast has its own
+variance. A log-scale check added after seeing numerical underflow
+reports the limiting condition even for very small probabilities.
+
+The simulated frequencies count numerical unique wins over the full
+grid. The upper bounds use strict signed comparisons. They do not
+assume the rivals are independent. Sampling error can make a measured
+frequency exceed a true bound. A zero plug-in standard error at a
+boundary does not mean the probability is known exactly.
+
+Neither calculation resamples the visible galaxy or re-estimates its
+geometry. It cannot tell us if the exterior errors persist in another
+complete exposure. The same development galaxies and selected positions
+are reused. The bound is specific to the nearest grid trial, which is
+stricter than a location anywhere within an angular tolerance. Leave
+the detector, pooled scores and sealed holdout intact.
+
+## Reproduction
+
+The [producer](../../scripts/s3_arc_shared_repeat.py) at 9e86c7f
+recorded the [noise laws](../../results/p6/s3_arc_shared_repeat_v1.json)
+at 9c13a11. From the project root with full Git history and the
+[handoff](../HANDOFF.md) thread limits, replay the seeded report with
+
+```sh
+.venv/bin/python scripts/s3_arc_shared_repeat_report.py
+```
+
+Only rerun the producer in a separate clean checkout of its commit
+with the original development inputs and an absent destination.
