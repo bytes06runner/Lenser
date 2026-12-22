@@ -5667,3 +5667,9 @@ Compare equal averages and bound the largest possible lead
 over every rival and zero. Retain the distinction between
 exposure-symmetric rules and a favorable choice made with truth.
 Use only the existing development refits.
+
+The [bounds](generated/P6_arc_refit_blend.md) exclude a nearest
+win for every matched full mixture and every exposure-symmetric
+full mixture tested. Stop tuning averages. Check spatial offsets
+under the inherited tolerance. Separate a close rival from a
+distant peak and separate direct light from fitted residuals.

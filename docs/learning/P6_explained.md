@@ -1296,3 +1296,12 @@ without a halo. The exact top spot often changed. Adding a halo
 helped its own location in the nearby comparisons, yet another
 spot could still look more convincing. We need to check the ranking
 of competing locations as well as the score at the known injection.
+
+### What if we could choose the perfect average?
+
+[D-408](../generated/P6_arc_refit_blend.md) lets us see the answer
+and choose how much to trust each reconstruction. The weights have
+to be the same across the whole patch. Even with that advantage,
+the matched maps always leave a competitor ahead or the target
+below zero. There is little reason to spend more time adjusting
+these averages. We still need to know how far off the best guesses are.

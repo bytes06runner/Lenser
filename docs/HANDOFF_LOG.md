@@ -1065,3 +1065,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   but exact false peaks move. Neither fresh matched refit wins at the
   nearest position. A crossed-only win fails the reverse swap.
   Producer 7ec0f1d, archives fa05fd9. Holdout sealed, no pending jobs.
+
+## 2026-12-22 10:59 IST | P6 Stage 3 | D-408 | eec1f3a
+
+- D-408 complete. [Convex limits](generated/P6_arc_refit_blend.md)
+  and [audit](audits/P6_arc_refit_blend_review.md). Neither averaging
+  nor an answer-assisted choice of matched weights rescues a nearest
+  win. The asymmetric exception relies on BA. No promotion, no GPU job,
+  holdout sealed. Report uses D-407 pins.

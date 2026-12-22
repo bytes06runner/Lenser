@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-22 10:54 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 10:59 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-408 complete. [Convex limits](generated/P6_arc_refit_blend.md)
+  and [audit](audits/P6_arc_refit_blend_review.md). Neither averaging
+  nor an answer-assisted choice of matched weights rescues a nearest
+  win. The asymmetric exception relies on BA. No promotion, no GPU job,
+  holdout sealed. Report uses D-407 pins.
+
+### Prior checkpoint
 - D-407 complete. [New exterior refits](generated/P6_arc_exterior_repeat.md)
   and [audit](audits/P6_arc_exterior_repeat_review.md). Broad order persists
   but exact false peaks move. Neither fresh matched refit wins at the
@@ -667,11 +674,10 @@ Updated: 2026-12-22 10:54 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-408 proposed. Test symmetric combinations of the fresh signed
-  maps against each matched refit. Bound what any disk-wide convex
-  combination could do against every rival and zero. Keep truth-assisted
-  bounds separate from fixed rules. Check control maxima and paired
-  transfer before considering a different model.
+- D-409 proposed. On the same development maps measure whether
+  missed nearest points are close rivals or distant competitors using
+  the inherited angular tolerance. Compare control maxima and locations,
+  direct, paired and full maps. Do not move the scoring threshold.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -734,6 +740,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_refit_blend.md docs/generated/P6_arc_refit_blend.md docs/audits/P6_arc_refit_blend_review.md
 cat docs/research/P6_arc_exterior_repeat.md docs/generated/P6_arc_exterior_repeat.md docs/audits/P6_arc_exterior_repeat_review.md
 cat docs/research/P6_arc_shared_repeat.md docs/generated/P6_arc_shared_repeat.md docs/audits/P6_arc_shared_repeat_review.md
 cat docs/research/P6_arc_shared_blocks.md docs/generated/P6_arc_shared_blocks.md docs/audits/P6_arc_shared_blocks_review.md
@@ -772,6 +779,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_refit_blend_report.py
 .venv/bin/python scripts/s3_arc_exterior_repeat_report.py
 .venv/bin/python scripts/s3_arc_exterior_repeat_report.py --maps
 .venv/bin/python scripts/s3_arc_shared_repeat_report.py

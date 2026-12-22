@@ -67,3 +67,23 @@ orbit (AA with BB or AB with BA) with its mean before optimization.
 Declare numerical uncertainty within 1e-8 times the maximum absolute
 entry of G or unity, whichever is larger. Use this tolerance for
 the scaled primal-dual gap as well. Fixed maps retain D-407 ties.
+
+## [Results](../generated/P6_arc_refit_blend.md)
+
+All fixed combinations missed the nearest location. Even choosing
+the weights with the answer in hand fails for every matched full map
+family, as well as for the enlarged family when exposures are treated
+symmetrically. Permitting asymmetric crosses admits a win on 38709/210.
+Its certificate uses only the BA direction already seen in D-407.
+The data give us no reason to prefer that direction in a new image.
+
+[D-392](P6_arc_source_hull.md) bounded an earlier family of maps
+from the original measurements. Here the inputs are newly fitted
+independent exterior draws and the target is clean. Neither result
+excludes redoing the inference jointly, using spatially varying
+weights or changing the physical forward model. A direct-only
+block at 135499/114 deserves closer inspection. The nearest point
+can lose even if its strongest competitor is very close to the halo.
+
+Replay from the [D-407 archives](P6_arc_exterior_repeat.md) with
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/s3_arc_refit_blend_report.py`.
