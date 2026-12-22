@@ -1094,3 +1094,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
 ## 2026-12-22 11:09 IST | P6 Stage 3 | D-411 planning | 58ef308
 
 Reviewed the [source response calculation](research/P6_D411_plan.md). No new run, no change to D-410 or the holdout.
+
+## 2026-12-22 11:48 IST | P6 Stage 3 | D-411 pilot | eda30cd
+
+- D-411 [cost pilot](generated/P6_arc_positive_cost.md) completed. Archive 752e934. [Full protocol](research/P6_arc_positive_response.md) fixed. No holdout access.

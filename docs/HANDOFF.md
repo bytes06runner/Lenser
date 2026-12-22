@@ -1,7 +1,10 @@
 # HANDOFF
-Updated: 2026-12-22 11:09 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 11:48 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-411 [cost pilot](generated/P6_arc_positive_cost.md) completed. Archive 752e934. [Full protocol](research/P6_arc_positive_response.md) fixed. No holdout access.
+
+### Prior checkpoint
 - D-410 complete. [Direction test](generated/P6_arc_refit_angles.md)
   and [review](audits/P6_arc_refit_angles_review.md). Many other
   directions satisfy the repeating regional match. No direction clears
@@ -689,8 +692,8 @@ Updated: 2026-12-22 11:09 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-411 proposed. Read the [reviewed build sheet](research/P6_D411_plan.md).
-  No D-411 numerical results yet. Check the exterior transfer against the actual
+- D-411 full run pending. Read the [reviewed build sheet](research/P6_D411_plan.md).
+  Pilot only. Check the exterior transfer against the actual
   positive source fit. Read the D-404 plan and D-407 through D-410
   first. At fixed geometry, noise and normalization, perturb only
   visible counts along frozen candidate templates. Compare the

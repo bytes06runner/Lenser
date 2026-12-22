@@ -1322,3 +1322,12 @@ the center fixed. [D-410](../generated/P6_arc_refit_angles.md) asks
 how often the pin would still look close. The encouraging example
 also passes for many other directions. We need a more precise test
 before trusting that pin.
+
+### Does the brightness floor change what survives?
+
+Galaxy light cannot be negative. A formula that lets a dark patch
+become darker than zero may predict the wrong change in that patch.
+[D-411](../research/P6_arc_positive_response.md) compares the formula
+with fitting the light again under the brightness rule. The location
+search uses candidate patterns. A separate check uses the known
+simulated disturbance solely to measure what the fit absorbs.

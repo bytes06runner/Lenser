@@ -5706,3 +5706,8 @@ Freeze the [cost pilot](research/P6_arc_positive_response.md).
 Reproduce a fresh development fit before measuring how a brightness
 floor changes the response to an exterior perturbation. Leave both
 the lens and detector unchanged.
+
+The [pilot](generated/P6_arc_positive_cost.md) supports local
+batches. Freeze the full D-411 protocol. Use the true injection only
+to measure response on controls after trial calculation. Separate
+sign and magnitude from ranking, and keep the clean target fixed.
