@@ -63,3 +63,21 @@ radius. Preserve sign as well as magnitude. A decreased direct score
 or paired lift at any nearby target, a higher control maximum, a lost
 regional win or no improvement in nearby nearest wins blocks adoption.
 A passing forecast alone cannot justify changing the detector.
+
+## Secondary check planned after the paired result
+
+The primary comparison failed the nearby control check and the
+safety check. Since averaging exposures can hide single-fit errors,
+repeat the same question with one exposure predicting one other
+exposure. This descriptive extension cannot overturn either gate.
+
+Use every ordered pair of distinct [D-407 noise keys](../../configs/p6_s3_arc_exterior_repeat_v1.yaml)
+within each disk, including within and across A and B. Use individual
+observed projections divided by the square root of individual energies.
+Select J leaders before opening the component split. Reuse the exact
+forecasts, baselines, tie rules, zero, target and protection measures.
+Average eligible ordered comparisons within disks. Show missing leaders,
+equal-galaxy averages, omissions, per-disk counts and signal reversals.
+Each exposure recurs in multiple comparisons. These are dependent
+diagnostics using the same clean hidden patch. No new galaxies or
+independent detector-noise measurements are introduced.
