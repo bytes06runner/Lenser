@@ -5629,3 +5629,11 @@ galaxy dependence. At 38709/210 fixed-rival interactions and a
 moving rival both contribute. The measurement term is shared by
 construction. No weight change or recalibration follows. Examine
 repeatability separately from the assumed model uncertainty.
+
+## D-406 · Check repeatability conditional on the exterior fits
+
+Freeze the [noise comparison](research/P6_arc_shared_repeat.md).
+Use the existing simulation noise law for fresh hidden measurements,
+respecting the shared measurement across both fitted filters. Compare
+the exact fixed-rival probabilities and bounds with full-grid noise
+draws. Keep both exterior fits and all search choices unchanged.
