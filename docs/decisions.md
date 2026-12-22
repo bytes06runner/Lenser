@@ -5643,3 +5643,11 @@ leave little room for nearest recovery from fresh hidden noise
 alone. Separate failure to produce a positive score from losing to
 a competitor. Log probabilities expose tiny Gaussian tails that
 round to zero. Do not infer independent performance or alter weights.
+
+## D-407 · Repeat the exterior reconstruction
+
+Freeze the [comparison](research/P6_arc_exterior_repeat.md) and
+dedicated noise keys. A and B are new development exposures of the
+same galaxy. Compare their predictions and full filters independently
+with one another and with the original. The clean hidden target
+separates this question from D-406.

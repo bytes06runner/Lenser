@@ -1,0 +1,8 @@
+# D-407 development noise only. Separate entropy from scene generation.
+entropy: 2026122207
+namespace: 407
+repeats: [A, B]
+exposures_per_repeat: 2
+key: [namespace, parent_image_id, repeat_index, exposure_index]
+generator: PCG64
+shards: 2
