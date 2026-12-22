@@ -5699,3 +5699,10 @@ mixtures. Check whether the exterior response assumed in the halo
 template actually approximates the positive galaxy reconstruction
 at a fixed lens geometry. Preserve the current detector and all
 control comparisons until the forward response is checked.
+
+## D-411 · Positive source response at fixed geometry
+
+Freeze the [cost pilot](research/P6_arc_positive_response.md).
+Reproduce a fresh development fit before measuring how a brightness
+floor changes the response to an exterior perturbation. Leave both
+the lens and detector unchanged.
