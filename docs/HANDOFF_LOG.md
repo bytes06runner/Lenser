@@ -1130,3 +1130,12 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   rises. No nearest wins. Keep J. Holdout sealed. No jobs pending.
   D-411 archive dcb52b9, primary rules 749de26, secondary rules
   b8d15fa, report scripts f541d93.
+
+## 2026-12-22 18:24 IST | P6 Stage 3 | D-414 | 16b2ed4
+
+- D-414 complete. [Attribution](generated/P6_arc_lens_cross.md)
+  and [review](audits/P6_arc_lens_cross_review.md). Prediction changes
+  contribute more on average to the nearby paired loss in both switch
+  orders and every omission. The two scores separately show larger
+  nearby filter effects. No detector change or holdout access.
+  Producer 27bd5a0, archive 25fb6ca, report 16b2ed4. No refits pending.

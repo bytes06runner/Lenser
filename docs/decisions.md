@@ -5760,3 +5760,10 @@ Freeze the [crossed replay](research/P6_arc_lens_cross.md) before
 recomputing missing cross-scene terms. Retain the original positive
 predictions and entire scene-specific scoring filters. Check both
 switch orders and recover D-413 at every trial before interpretation.
+
+The [D-414 attribution](generated/P6_arc_lens_cross.md) recovers
+the observed paired loss. The prediction contribution to the change
+is larger on average in the nearby group in both orders and across
+omissions. The filter contribution is larger for each endpoint on
+its own in that group. Keep J and distinguish target score recovery
+from actual localization before changing any model.

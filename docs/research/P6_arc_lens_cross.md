@@ -66,3 +66,51 @@ switch order. Do not interpret relative percentages of cancelling
 terms. A filter includes more than pixel variance. A prediction
 includes the full refit. Selected overlapping disks and clean hidden
 pixels limit this experiment to diagnosis.
+
+## [Findings](../generated/P6_arc_lens_cross.md)
+
+At the nearest trial the prediction contribution to D is negative
+for every nearby pair. Its mean magnitude exceeds the filter
+contribution with either switch order and after omitting either
+nearby galaxy. The magnitude depends strongly on galaxy. At 38709/210
+on B the filter term is larger. Across the full roster the signed
+mean lift change goes the other way. Some of those grids cannot
+reach the simulated position.
+
+The comparison is specifically about losing paired advantage when
+the transfer changes. Looking at the scores J and S individually
+gives a different answer. Their nearby filter terms are larger on
+average. Much of the filter effect is shared. A large contribution
+to a score need not drive the difference between two scores.
+
+The lens adjustment changes how a fixed residual is scored. When
+moving from J to S we do not refit the galaxy. The prediction term
+reflects how differently the two filters project the change in
+reconstructed light between the injected scene and its control.
+That change can include fitting the disturbance itself and responding
+to the changed shot amplitude. These results cannot identify an
+incorrect law of gravity or an intrinsic loss of light. Check the
+moving rivals before inferring any benefit to localization.
+
+## Reproduction
+
+The [producer](../../scripts/s3_arc_lens_cross.py) is pinned at
+27bd5a0. In a clean worktree at that revision with the original
+development inputs and dependencies, run only if the destinations
+are absent. The outputs are archived at 25fb6ca. Do not overwrite.
+
+```bash
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for batch in 0 1 2 3
+do
+  caffeinate -i .venv/bin/python scripts/s3_arc_lens_cross.py "$batch" || exit 1
+done
+```
+
+For the [report](../../scripts/s3_arc_lens_cross_report.py) use the
+committed archives at a revision containing the report, retaining
+the same thread limits. No refitting is needed.
+
+```bash
+.venv/bin/python scripts/s3_arc_lens_cross_report.py
+```

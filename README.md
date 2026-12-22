@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_repeat.md) · [Review](docs/audits/P6_arc_lens_repeat_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_cross.md) · [Review](docs/audits/P6_arc_lens_cross_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -283,7 +283,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-413](docs/generated/P6_arc_lens_repeat.md) checked whether another fit could flag misleading peaks. The correction weakened the halo’s advantage over matched controls in every nearby paired comparison. [Single exposures](docs/generated/P6_arc_lens_single.md) showed a similar risk. Both checks shared the same clean light inside the search patch.
 
-**Next question · D-414.** Does the halo lose that advantage because the reconstructed galaxy changes, because the detector changes how it weights the pixels, or both?
+[D-414](docs/generated/P6_arc_lens_cross.md) found that the change in the reconstructed galaxy contributed more on average to the lost score advantage than the change in the filter. This held for the nearby group when either galaxy was left out. Individual patches differed.
+
+**Next question · D-415.** Would avoiding that loss actually make the correct location win?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

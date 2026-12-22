@@ -1370,3 +1370,17 @@ when the filter responded more strongly to the injected light alone.
 The model can also change what it thinks the galaxy looks like. We
 kept the existing detector. [Individual exposures](../generated/P6_arc_lens_single.md)
 show the same risk.
+
+### Why does changing the search pattern cost us a halo clue?
+
+We made two simulated pictures of the same galaxy, one with a halo
+and one without. The model draws a slightly different galaxy in each
+case. It also changes which pixels it trusts in a halo search.
+
+[D-414](../generated/P6_arc_lens_cross.md) let us swap the drawings
+while keeping the scoring rule fixed, then swap the scoring rules
+while keeping the drawing fixed. We also reversed the order. In the
+nearby patches the different drawings explained more of the lost
+advantage on average. We still have to check whether recovering that
+advantage would help the right spot beat every other spot. An observer
+would never have a matching picture with the halo removed.
