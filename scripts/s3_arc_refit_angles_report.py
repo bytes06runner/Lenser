@@ -80,7 +80,9 @@ def coverage(xy, a, tol, data):
 
     def calc(angles):
         x, y = a*np.cos(angles), a*np.sin(angles)
-        hits = {i:np.hypot(x-xy[i,0], y-xy[i,1])<=tol for i in ids}
+        # On the axis the reference stays at exactly the same distance.
+        hits = {i:(np.full(angles.shape, a <= tol) if not xy[i].any() else
+                   np.hypot(x-xy[i,0], y-xy[i,1])<=tol) for i in ids}
         out = events(hits.__getitem__,data,lead)
         if out.ndim == 1:
             out = np.repeat(out[:,None],len(angles),axis=1)

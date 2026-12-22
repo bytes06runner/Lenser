@@ -28,3 +28,9 @@ def test_control_and_full_same_peak():
     d = maps([2,1],[1,0])
     values,_ = A.coverage(np.array([[1.,0],[0.,0]]),1.,1.,d)
     np.testing.assert_allclose(values,[1/3,1/3,0,0,0,1/3,1/3],atol=1e-12)
+
+
+def test_disk_center_boundary_is_inclusive_at_every_angle():
+    d = maps([1,0],[0,0])
+    vals,_ = A.coverage(np.array([[0.,0.],[.1,.1]]),.3,.3,d)
+    np.testing.assert_array_equal(vals, [1,0,1,1,1,1,1])
