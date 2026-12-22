@@ -59,3 +59,12 @@ def test_nearest_gap_distinct_from_regional(monkeypatch):
     monkeypatch.setattr(L.A,'assess',lambda *args: dict(direct=1.,paired=1.,gap=-3.,control=0.))
     for v in L.safety(r,dict(Control=c,Injection=f),0):
         assert v['gap']==-3 and v['win'] and not v['nearest']
+
+
+def test_safety_conjunction_and_strict_improvement():
+    base = dict(paired=.5,direct=.2,win=True,control=1.,nearest=False)
+    improved = dict(base,nearest=True)
+    assert L.protected([(base,None,improved)])
+    assert not L.protected([(base,None,base)])
+    for change in [dict(paired=.4),dict(direct=.1),dict(control=1.1),dict(win=False)]:
+        assert not L.protected([(base,None,improved),(base,None,dict(base,**change))])

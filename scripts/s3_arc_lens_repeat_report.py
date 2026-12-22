@@ -117,6 +117,7 @@ def forecast_table(rows, data):
                          galaxies, *(fmt(x) for x in (v if v is not None else [None]*10)),
                          'check only' if grid else ok)
     print(f'\nLeader forecasts passing both comparisons with galaxy coverage: {ratio(passes)}.\n')
+    return bool(passes) and all(passes)
 
 
 def positions(rows, data):
@@ -163,6 +164,15 @@ def safety(r, data, i):
     return out
 
 
+def protected(pairs):
+    # p[0] is J, p[2] is X. The two counts concern the same nearby roster.
+    for base, _, x in pairs:
+        if (any(cmp(x[k],base[k])=='-' for k in ('paired','direct')) or
+                cmp(x['control'],base['control'])=='+' or (base['win'] and not x['win'])):
+            return False
+    return sum(p[2]['nearest'] for p in pairs) > sum(p[0]['nearest'] for p in pairs)
+
+
 def guard_table(rows, data):
     results = {r['site']:[safety(r, data[r['site']], i) for i in range(2)] for r in rows}
     table('Signal protection', 'Counts over directions, not independent observations. '
@@ -180,6 +190,7 @@ def guard_table(rows, data):
                                                 ('control','+'),('gap','-')]),
                  ratio(p[0]['win'] and not p[m]['win'] for p in pairs),
                  *(ratio(p[m][k] for p in pairs) for k in ('nearest','win','distinct')))
+    nearby = [p for r in rows if r['near'] for p in results[r['site']]]
     table('Paired lift check', 'At the nearest trial, the change in paired lift equals '
           'the change in direct projection plus the change in the remaining paired score. '
           'The remainder includes differences in refits and filters. A reversal starts '
@@ -206,6 +217,7 @@ def guard_table(rows, data):
             for name, v in zip(MAPS, values, strict=True):
                 line(r['site'],r['near'],pair,name,r['j'],fmt(v['direct']),fmt(v['paired']),
                      fmt(v['gap']),v['peak'],fmt(v['offset']),v['ctrl_peak'],fmt(v['control']))
+    return protected(nearby)
 
 
 def report(rows):
@@ -216,11 +228,16 @@ def report(rows):
           '[Input](P6_arc_positive_response.md) · [Previous switch](P6_arc_lens_rivals.md)\n')
     print('Development simulations. A and B have independent exterior noise and share clean '
           'hidden light. J uses joint transfer, S drops lens transfer, D = S − J. '
-          'X adds the other pair’s D to J. Each score uses its own energy normalization. '
+          'X adds the other pair’s D to J. J and S have their own energy normalization. X has no new normalization. '
           'The average X map equals the average S map by construction. Only the directional '
           'comparisons test transfer. No holdout, threshold changes or new fits.\n')
-    forecast_table(rows, data)
-    guard_table(rows, data)
+    forecast = forecast_table(rows, data)
+    guard = guard_table(rows, data)
+    print('\n## Decision\n')
+    print('Fixed-leader forecast across groups and omissions —', 'pass.' if forecast else 'fail.')
+    print('Nearby signal protection and nearest improvement —', 'pass.' if guard else 'fail.')
+    print('Further review required.' if forecast and guard else 'Keep the original joint detector.')
+    print()
     positions(rows, data)
 
 
