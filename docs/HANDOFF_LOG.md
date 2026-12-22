@@ -1090,3 +1090,7 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   both repeat and mean distinct checks. D-407 through D-410 retain
   the original detector, selected development scenes and clean hidden
   light. No GPU jobs. Holdout sealed.
+
+## 2026-12-22 11:09 IST | P6 Stage 3 | D-411 planning | 58ef308
+
+Reviewed the [source response calculation](research/P6_D411_plan.md). No new run, no change to D-410 or the holdout.

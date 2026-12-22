@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-22 11:06 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 11:09 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - D-410 complete. [Direction test](generated/P6_arc_refit_angles.md)
@@ -689,7 +689,8 @@ Updated: 2026-12-22 11:06 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-411 proposed. Check the exterior transfer against the actual
+- D-411 proposed. Read the [reviewed build sheet](research/P6_D411_plan.md).
+  No D-411 numerical results yet. Check the exterior transfer against the actual
   positive source fit. Read the D-404 plan and D-407 through D-410
   first. At fixed geometry, noise and normalization, perturb only
   visible counts along frozen candidate templates. Compare the
@@ -761,6 +762,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D411_plan.md
 cat docs/research/P6_arc_refit_angles.md docs/generated/P6_arc_refit_angles.md docs/audits/P6_arc_refit_angles_review.md
 cat docs/research/P6_arc_refit_radius.md docs/generated/P6_arc_refit_radius.md docs/audits/P6_arc_refit_radius_review.md
 cat docs/research/P6_arc_refit_blend.md docs/generated/P6_arc_refit_blend.md docs/audits/P6_arc_refit_blend_review.md
