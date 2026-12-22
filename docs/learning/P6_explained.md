@@ -1305,3 +1305,11 @@ to be the same across the whole patch. Even with that advantage,
 the matched maps always leave a competitor ahead or the target
 below zero. There is little reason to spend more time adjusting
 these averages. We still need to know how far off the best guesses are.
+
+### Near the halo versus closest to it
+
+The [offset check](../generated/P6_arc_refit_radius.md) shows why a
+broad circle can be misleading. It can cover most of a search patch.
+Even a guess that repeats inside the circle can also appear in the
+average of images with no halo. Keep the distances and the matched
+controls next to each apparent success.

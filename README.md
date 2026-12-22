@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_refit_blend.md) · [Review](docs/audits/P6_arc_refit_blend_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_refit_radius.md) · [Review](docs/audits/P6_arc_refit_radius_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -273,7 +273,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-408](docs/generated/P6_arc_refit_blend.md) found that even with the correct location known, no weighted average of the matched maps could put it first. This limit applies only to those maps and a single set of weights per patch.
 
-**Next question · D-409.** Are the missed positions close to the halo, or do unrelated parts of the image win?
+[D-409](docs/generated/P6_arc_refit_radius.md) found a repeatable peak inside the older distance limit. The averaged no-halo image also peaks there, and the nearest trial still loses.
+
+**Next question · D-410.** How often would a different direction in the same patch also count as close?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

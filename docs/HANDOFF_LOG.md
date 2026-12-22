@@ -1073,3 +1073,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   nor an answer-assisted choice of matched weights rescues a nearest
   win. The asymmetric exception relies on BA. No promotion, no GPU job,
   holdout sealed. Report uses D-407 pins.
+
+## 2026-12-22 11:03 IST | P6 Stage 3 | D-409 | 0ca9be8
+
+- D-409 complete. [Angular offsets](generated/P6_arc_refit_radius.md)
+  and [review](audits/P6_arc_refit_radius_review.md). Cubic at 135499/114
+  repeatedly leads inside the inherited radius above separate controls.
+  The averaged control also peaks there. No nearest win. No jobs
+  running. Holdout sealed.

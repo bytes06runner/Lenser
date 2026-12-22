@@ -5680,3 +5680,9 @@ Freeze the [spatial check](research/P6_arc_refit_radius.md). Preserve
 the nearest criterion and inspect the older localization radius as
 a separate readout on the fresh refits. Compare no-halo peaks against
 the same area before interpreting any apparent regional gain.
+
+The [spatial comparison](generated/P6_arc_refit_radius.md) found
+repeatable regional agreement above separate controls for Cubic at
+135499/114. The averaged control peaks at that very location.
+Test angular specificity at fixed offset from each disk center,
+leaving the maps and peak-strength comparisons fixed.

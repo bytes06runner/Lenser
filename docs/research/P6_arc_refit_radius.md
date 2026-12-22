@@ -40,3 +40,20 @@ peaks are consistently distant despite accessible trials, test the
 pattern transfer. If only full maps shift out, follow the residual
 against the strongest outside rival. No passing result here qualifies
 as blind detection.
+
+## [Measured offsets](../generated/P6_arc_refit_radius.md)
+
+Some grids cannot reach the old tolerance. Conversely the nearby
+grids put much of the search inside it. Direct and paired peaks
+land inside on every nearby fresh refit. The full response rarely
+does so repeatedly while clearing the paired control.
+
+At 135499/114 Cubic selects trial 25 on both fresh pairs, inside
+and above both corresponding controls. The nearest is trial 30.
+The averaged control itself selects 25. This is a reason to check
+spatial coincidence, especially given the broad radius. It does
+not rescue the nearest result. See the geometry table and the
+individual rows for each control, injection and component.
+
+Reproduce with
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/s3_arc_refit_radius_report.py`.
