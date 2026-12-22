@@ -81,3 +81,119 @@ exposures scaled by the same root count. This follows by the triangle
 inequality for unit vectors. Reject an uncertain denominator and
 flag margins within summed errors plus 1e-7. Stop promotion if
 controls rise, wins are fragile or depend on a single galaxy.
+
+## Implementation and interpretation
+
+[He et al., section 2.4.2](https://arxiv.org/pdf/2403.16253#page=5)
+enforce nonnegative source pixel fluxes and Gaussian amplitudes in
+strong lens modelling. This supports the physical motivation for
+a constrained light fit. That work models foreground emission too.
+It does not predict how the current template should rank candidate
+positions. [Nightingale et al.](https://arxiv.org/abs/2209.10566)
+give examples of candidate detections sensitive to assumptions
+about the lens mass. Use the separate lens switch here to avoid
+crediting the source constraint for a change in lens response.
+Neither paper supplies a matched benchmark for these disks.
+
+The template for trial j is the raw finite hidden perturbation minus
+the corresponding exterior-induced prediction change. The signed
+and positive source-only responses share the same exterior counts,
+frozen blurred cubic design, normalization, gradient penalty and
+variance. The positive response uses both a polished unperturbed
+solution and a polished perturbed solution. Score every template
+against the original D-407 residual. The optimization bounds apply
+conditional on that residual. They do not bound the error of the
+galaxy model itself.
+
+For each fixed control let d be the known clean change in hidden
+light, and r the same change after subtracting the motion in the
+prediction. Whiten both with the same triangular covariance factor.
+For an exposure stack, the norm ratio is ‖r‖/‖d‖. The aligned ratio
+is dᵀr/(dᵀd). The first can grow even when the second falls. Values
+above unity can indicate amplified error. The control probe keeps
+noise amplitude fixed. In contrast, the D-407 injected image uses
+the same underlying random numbers, with shot amplitude appropriate
+to the injected image. Keep the fitted scene contrast separate
+from the controlled response probe.
+
+The source energy check uses the full Hessian, including coordinates
+fixed at zero. An unperturbed free-face factorization is reused for
+the first iteration only. A pivot forces a new factorization. The
+full numerical solve uses sparse factors. A dense QR cross-check
+on the original augmented design would require excessive memory.
+The small solver test compares against both QR and an independent
+nonnegative least-squares implementation.
+
+## Reproduction and archive layout
+
+Use a clean checkout of the listed producer before the destination
+results exist, with its original local D-307 development assets.
+Keep the same environment and thread limits throughout. The report
+reads the pinned result files without running an image reconstruction.
+The pilot producer is f05b129 and its archive is 752e934. The full
+producer is 9adb3c8. Checking out the pilot alone cannot replay the
+later batches.
+
+```bash
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+# Pilot checkout only
+caffeinate -i .venv/bin/python scripts/s3_arc_positive_pilot.py
+# Full producer checkout only
+for batch in 0 1 2 3
+do
+  caffeinate -i .venv/bin/python scripts/s3_arc_positive_response.py "$batch" || exit 1
+done
+```
+
+Each exposure record contains raw projection components, energy
+and observed response. The probe stores raw norm and residual norm
+with its projection on the raw unit vector per method. Diagnostics
+follow the step order in the provenance. Each step stores gap, pivot
+iterations, changed coefficients, active coefficients, norm of the
+remainder in hidden counts and the whitened error allowance.
+The slope array gives full and half opposite differences, forward
+and backward halving differences and centered halving difference.
+Per-step vectors and contraction slack are checked during production.
+Recomputing them requires replaying the image fit.
+
+## What the [full results](../generated/P6_arc_positive_response.md) support
+
+There is a small change in the recovered direct signal. Giving each
+galaxy equal weight, both the norm and the projection onto the original
+disturbance decline slightly. The sign of the overall change reverses
+when galaxy 40818 is left out. In the nearby subset the pooled norm
+falls slightly on each disk. The signal ratios and ranking margins
+use different scales and must be interpreted separately. The per-exposure ratios are
+conditional on the fixed control geometry and noise. Neither ratio
+measures the fraction of actual light lost.
+
+The active coefficients change for many perturbations. The constrained
+response differs measurably from the linear approximation, yet the
+winning trial or absence of a positive winner is identical in every
+paired source-only comparison. The nearest trial never wins. Some
+no-halo peaks increase. Preserve the existing detector and stop
+short of a held-noise evaluation of this replacement.
+
+Changing whether the fitted lens contributes to template transfer
+moves the nearest-versus-rival margin more, including on the nearby
+disks and after omitting each galaxy. At 135499/114 the original
+joint template leads inside the old radius on both pairs. Both
+source-only variants put their leader outside. Removing lens
+response therefore has a cost here. This ordered comparison cannot
+show that the fitted lens parameters are wrong or that the effect
+will carry to new galaxies.
+
+### Replay from committed archives
+
+The [first](../../results/p6/s3_arc_positive_response_v1_0.json),
+[second](../../results/p6/s3_arc_positive_response_v1_1.json),
+[third](../../results/p6/s3_arc_positive_response_v1_2.json) and
+[fourth](../../results/p6/s3_arc_positive_response_v1_3.json) batches
+were archived together at dcb52b9. Run these from the project root
+and compare stdout with the generated Markdown files.
+
+```bash
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_positive_cost.py
+.venv/bin/python scripts/s3_arc_positive_response_report.py
+```

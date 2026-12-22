@@ -5711,3 +5711,12 @@ The [pilot](generated/P6_arc_positive_cost.md) supports local
 batches. Freeze the full D-411 protocol. Use the true injection only
 to measure response on controls after trial calculation. Separate
 sign and magnitude from ranking, and keep the clean target fixed.
+
+[Full results](generated/P6_arc_positive_response.md). The constrained
+response changes the signal slightly, with the average direction
+sensitive to the galaxy sample. It changes no injected leader relative
+to the signed source-only response and increases some matched control
+maxima. Do not adopt either source-only replacement. Keep the original
+joint detector. The larger lens response switch warrants separating
+changes in the target, the original competitor and the strongest
+remaining rival on the same archived trial grid.

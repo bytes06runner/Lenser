@@ -1098,3 +1098,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 ## 2026-12-22 11:48 IST | P6 Stage 3 | D-411 pilot | eda30cd
 
 - D-411 [cost pilot](generated/P6_arc_positive_cost.md) completed. Archive 752e934. [Full protocol](research/P6_arc_positive_response.md) fixed. No holdout access.
+
+## 2026-12-22 16:29 IST | P6 Stage 3 | D-411 | ee05e31
+
+- D-411 complete. [Full results](generated/P6_arc_positive_response.md),
+  [audit](audits/P6_arc_positive_response_review.md) and
+  [protocol](research/P6_arc_positive_response.md). Enforcing nonnegative
+  light slightly weakens the mean aligned signal in this sample. The
+  sign reverses without galaxy 40818. No source-only leader changes.
+  The lens adjustment moves margins more and can help regional placement.
+  Some control peaks rise. Keep the original detector. Producer 9adb3c8,
+  archives dcb52b9, report ee05e31. Holdout sealed. No jobs pending.

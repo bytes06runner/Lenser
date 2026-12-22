@@ -1331,3 +1331,17 @@ become darker than zero may predict the wrong change in that patch.
 with fitting the light again under the brightness rule. The location
 search uses candidate patterns. A separate check uses the known
 simulated disturbance solely to measure what the fit absorbs.
+
+### What did the brightness check show?
+
+Picture tracing a faint ripple on a photograph. A rule that keeps
+dark areas from becoming darker than black changes the prediction
+a little. In [our test](../generated/P6_arc_positive_response.md)
+that change never moved the detector's top choice. The apparent
+weakening also depended on which galaxies we included.
+
+Allowing the foreground lens to adjust had a larger effect on the
+contest between the true spot and its rivals. Sometimes it helped.
+The next question is whether that adjustment boosts the true spot,
+suppresses a rival, or simply changes which rival wins. The simulated
+halo position is only available when we check the answer.

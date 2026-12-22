@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-22 11:48 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-22 16:29 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-411 complete. [Full results](generated/P6_arc_positive_response.md),
+  [audit](audits/P6_arc_positive_response_review.md) and
+  [protocol](research/P6_arc_positive_response.md). Enforcing nonnegative
+  light slightly weakens the mean aligned signal in this sample. The
+  sign reverses without galaxy 40818. No source-only leader changes.
+  The lens adjustment moves margins more and can help regional placement.
+  Some control peaks rise. Keep the original detector. Producer 9adb3c8,
+  archives dcb52b9, report ee05e31. Holdout sealed. No jobs pending.
+
+### Prior checkpoint
 - D-411 [cost pilot](generated/P6_arc_positive_cost.md) completed. Archive 752e934. [Full protocol](research/P6_arc_positive_response.md) fixed. No holdout access.
 
 ### Prior checkpoint
@@ -692,17 +702,15 @@ Updated: 2026-12-22 11:48 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-411 full run pending. Read the [reviewed build sheet](research/P6_D411_plan.md).
-  Pilot only. Check the exterior transfer against the actual
-  positive source fit. Read the D-404 plan and D-407 through D-410
-  first. At fixed geometry, noise and normalization, perturb only
-  visible counts along frozen candidate templates. Compare the
-  resulting finite change in hidden predictions with the current
-  source-only linear response. Keep lens response separate. Audit
-  active constraints, convergence, sign, step stability and cost
-  before a larger run. Evaluate every trial without choosing by truth.
-  Report false peaks, rank changes, paired signal and regional offsets.
-  Stop if the effect is unstable or controls worsen. No holdout use.
+- D-412 proposed. Use the D-411 pinned joint and signed source-only
+  trial terms before any new fits. Freeze a comparison of the change
+  in the nearest score and the same original competitor, then let
+  the strongest rival move. Include zero, ties and matched no-halo
+  peaks. Separate direct signal and smooth residual contributions
+  at fixed locations. Report both exposure pairs, nearby and full
+  groups, and leave out each galaxy. Check angular offsets. A large
+  lens response alone cannot identify a geometry error. No search
+  tuning, held-noise promotion or holdout access.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -765,6 +773,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_positive_response.md docs/generated/P6_arc_positive_response.md docs/audits/P6_arc_positive_response_review.md
 cat docs/research/P6_D411_plan.md
 cat docs/research/P6_arc_refit_angles.md docs/generated/P6_arc_refit_angles.md docs/audits/P6_arc_refit_angles_review.md
 cat docs/research/P6_arc_refit_radius.md docs/generated/P6_arc_refit_radius.md docs/audits/P6_arc_refit_radius_review.md
@@ -807,6 +816,8 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_positive_response_report.py
+.venv/bin/python scripts/s3_arc_positive_cost.py
 .venv/bin/python scripts/s3_arc_refit_angles_report.py
 .venv/bin/python scripts/s3_arc_refit_radius_report.py
 .venv/bin/python scripts/s3_arc_refit_blend_report.py
