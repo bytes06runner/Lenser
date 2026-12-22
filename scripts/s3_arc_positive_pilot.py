@@ -39,10 +39,17 @@ def scene(work):
         raise ValueError('changed masks')
     pair = item[0][0][0]
     source = pair[0][0][0][0][0][1]
+    if source != pair[1][0][0][0][0][1] or X.A.digest(mean[:,1])!=a['smooth']:
+        raise ValueError('changed exposure identity')
     base,small,_ = D.B.D.R.exposures(source)
     light = (base,small)[archived['scene']]
     if X.A.digest(light)!=a['light'] or list(source['id'])!=a['image_id']:
         raise ValueError('wrong frame')
+    n = D.B.S.model.f.n
+    S.close(D.B.A.crop(light,n).ravel(),mean[:,1]+mean[:,2])
+    S.close(D.B.A.crop(base,n).ravel(),mean[:,1])
+    if bool(np.any(mean[:,2])) != bool(archived['scene']):
+        raise ValueError('changed scene')
     return a,mean,e,h,fields,light,spec
 
 

@@ -28,3 +28,24 @@ def test_scale_and_kink():
     assert not np.allclose(diff, -src.perturb(-step)[0])
     with pytest.raises(ValueError):
         Source(state,e,e)
+
+
+def test_qr_and_reused_factor():
+    from lenser.bounded_profile import qr_gap
+    from scripts import s3_arc_positive_response as D
+    e = np.array([True, True, False])
+    design = sparse.csr_matrix([[1.,0.],[0.,1.],[.2,.8]])
+    g = sparse.csr_matrix([[-1.,1.]])
+    state = dict(peak=2., design=design, gradient=g, prior=g.T@g, data=np.array([2.,-2.,np.nan]),
+                 coeff=np.array([1.6,0.]), var=np.ones(3))
+    src = Source(state,e,~e)
+    step = np.array([0.,3.])
+    for h in D.U.STEPS:
+        _,x,rhs,d = src.perturb(h*step)
+        qr = qr_gap(src.matrix,rhs[:,None],np.zeros(2),np.full(2,np.inf),x[:,None])
+        assert abs(qr['gaps'][0]-d['gap']) < 1e-15
+        np.testing.assert_allclose(x,nnls(src.matrix.toarray(),rhs)[0],atol=1e-10)
+    op = src.H@np.linalg.solve(src.K.toarray(),src.E.T.toarray())
+    full = D.physical(src,np.eye(1),np.r_[step,1.],e,~e,op,op)
+    assert full['terms']['signed']==full['terms']['joint']
+    assert full['terms']['positive']!=full['terms']['signed']

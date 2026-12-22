@@ -8,14 +8,15 @@ def factor(k):
     return splu(k.tocsc(), permc_spec="MMD_AT_PLUS_A")
 
 
-def active(k, rhs, start, limit=100):
+def active(k, rhs, start, limit=100, first=None):
     """Re-solve the quadratic on each face. Test both KKT conditions."""
     free = start > 0
     best, patience = len(rhs)+1, 3
     for iteration in range(1,limit+1):
         x = np.zeros_like(rhs, dtype=float)
         if free.any():
-            x[free] = factor(k[free][:,free]).solve(rhs[free])
+            solver = first if iteration==1 and first is not None else factor(k[free][:,free])
+            x[free] = solver.solve(rhs[free])
         grad = k@x-rhs
         bad = (free & (x<0)) | (~free & (grad<0))
         count = bad.sum()
@@ -57,6 +58,8 @@ class Source:
         self.lu = factor(self.K)
         self.original = state['coeff']/state['peak']
         self.x, self.steps = active(self.K, self.b, self.original)
+        face = self.x>0
+        self.first = factor(self.K[face][:,face]) if face.any() else None
         self.original_gap = self.check(self.original,self.y)[0]
         self.gap, self.lam, self.rem = self.check(self.x,self.y)
         self.norm(self.x-self.original, self.original_gap, self.gap)
@@ -86,7 +89,7 @@ class Source:
         rhs = self.y.copy()
         rhs[:len(dy)] += dy
         db = self.E.T@dy
-        xp, steps = active(self.K,self.b+db,self.x)
+        xp, steps = active(self.K,self.b+db,self.x,first=self.first)
         gap, lam, rem = self.check(xp,rhs)
         if max(gap,self.gap)>1e-12:
             raise ValueError('inaccurate constrained solve')
