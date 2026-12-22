@@ -5767,3 +5767,10 @@ is larger on average in the nearby group in both orders and across
 omissions. The filter contribution is larger for each endpoint on
 its own in that group. Keep J and distinguish target score recovery
 from actual localization before changing any model.
+
+## D-415 · Check whether the lost advantage explains the wrong location
+
+Freeze [the margin replay](research/P6_arc_lens_margin.md) before
+examining the outcomes. Keep the same competitors and zero rule.
+Use the control prediction in the added change only as a simulation
+diagnostic, with all other terms fixed. No new exposures or fits.
