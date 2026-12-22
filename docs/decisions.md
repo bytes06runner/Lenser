@@ -5720,3 +5720,10 @@ maxima. Do not adopt either source-only replacement. Keep the original
 joint detector. The larger lens response switch warrants separating
 changes in the target, the original competitor and the strongest
 remaining rival on the same archived trial grid.
+
+## D-412 · Trace the lens switch at fixed and moving competitors
+
+Freeze the [rival comparison](research/P6_arc_lens_rivals.md).
+Separate the nearest score, original rival and switching penalty.
+Retain all D-411 exposure pairs and controls and evaluate both
+directions of the switch. Use the original residual throughout.
