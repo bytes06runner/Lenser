@@ -42,7 +42,7 @@ def trial_grid(m,center,radius):
     return center+A.H.E.F.offsets(step,radius)
 
 
-def reconstruct(m,counts,e,h,fields):
+def reconstruct(m,counts,e,h,fields, *, source_state=None):
     """Only a compact visible vector crosses the fitting boundary."""
     if (counts.shape!=(int(e.sum()),) or h.dtype!=bool or e.dtype!=bool or
             np.any(e & h) or not h.any() or not np.isfinite(counts).all()):
@@ -62,6 +62,9 @@ def reconstruct(m,counts,e,h,fields):
     design = m.blur@arc_spline.basis(u,v,m.n,m.step,3)
     gradient = A.H.L.gradient(m.n,m.cfg['smooth_width'])
     coeff,fit = arc_spline.refit(design,gradient,e,data,var,peak,m.cfg['initial_steps'])
+    if source_state is not None:
+        source_state.update(design=design, gradient=gradient, var=var, peak=peak,
+                            coeff=coeff, prior=prior, data=data, limit=m.cfg["initial_steps"])
     mu = design[h]@coeff
     lens,_ = C.derivative(m,x,coeff)
     def sample(a,b):
