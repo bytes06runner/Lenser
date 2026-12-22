@@ -55,7 +55,7 @@ def split(held, exterior, mu, op, cov, template):
     return signed.T @ weights, q, w, energy, signed[:, 0], positive[:, 0]
 
 
-def measure(item):
+def prepare(item):
     ((pair, _), parent), warning = item
     z, = parent['records']
     old, = warning['records']
@@ -92,6 +92,13 @@ def measure(item):
     mean = (images[0][1]+images[1][1])/2
     if A.digest(mean[:, 0]) != z['mean']:
         raise ValueError('changed measurements')
+    np.testing.assert_array_equal(images[0][1][:, 1:3], images[1][1][:, 1:3])
+    return parent, z, old, frozen, fits, mean, h, e
+
+
+def measure(item):
+    parent, z, old, frozen, fits, mean, h, e = prepare(item)
+    site = z['site']
     arms = {}
     for a in E.C.ARMS:
         ref = old['arms'][a]
