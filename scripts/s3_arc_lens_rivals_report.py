@@ -65,7 +65,8 @@ def replay(row, pair):
 def metrics(z):
     a,b = z['terms']
     return np.r_[a[0],b[0],z['penalty'],z['move'],abs(a[0]),abs(b[0]),z['reverse'],
-                 abs(a[1]),abs(a[2]),abs(b[1]),abs(b[2]),abs(a[3]),abs(b[3])]
+                 abs(a[1]),abs(a[2]),abs(b[1]),abs(b[2]),abs(a[3]),abs(b[3]),
+                 a[0]-b[0],a[3]-b[3],(a[0]-a[3])-(b[0]-b[3]),z['peaks'][1]-z['peaks'][0]]
 
 
 def pooled(items):
@@ -103,11 +104,19 @@ def report(rows):
           ['Group','Omission','Target direct','Target smooth','Rival direct','Rival smooth',
            'Target control','Rival control'])
     for group,g,z in groups:
-        line(group,g,*(fmt(v) for v in z[7:]))
+        line(group,g,*(fmt(v) for v in z[7:13]))
+    table('Matched controls at fixed locations',
+          'Fixed gain compares the nearest position with its original J rival. '
+          'Control applies that same contrast at the same indices. Paired gain subtracts '
+          'the control change from the injection change. Peak change compares free clipped '
+          'control maxima. All columns use equal galaxy weights.',
+          ['Group','Omission','Fixed gain','Control','Paired gain','Peak change'])
+    for group,g,z in groups:
+        line(group,g,*(fmt(v) for v in z[13:]))
     table('Search safeguards',
-          'Each ratio counts selected disks within one pair. Changed rival compares sets. '
+          'Each ratio counts selected disks within one pair. Changed rival compares sets. To or from zero includes any changed set involving zero. '
           'Nearest and inside require a unique positive winner. The disks share galaxies.',
-          ['Group','Pair','Margin better','Margin worse','Changed rival','Higher control',
+          ['Group','Pair','Margin better','Margin worse','Changed rival','Between locations','To or from zero','Higher control',
            'J nearest','S nearest','J inside','S inside'])
     for group,sub in P.Q.strata(rows):
         for i,name in enumerate(PAIRS):
@@ -115,6 +124,8 @@ def report(rows):
             line(group,name,ratio(P.V.compare(v['move'],0.)=='+' for v in zz),
                  ratio(P.V.compare(v['move'],0.)=='-' for v in zz),
                  ratio(v['old']!=v['new'] for v in zz),
+                 ratio(v['old']!=v['new'] and 'zero' not in v['old']+v['new'] for v in zz),
+                 ratio(v['old']!=v['new'] and 'zero' in v['old']+v['new'] for v in zz),
                  ratio(P.V.compare(*v['peaks'][::-1])=='+' for v in zz),
                  *(ratio(v['scores'][k][key] for v in zz)
                    for key in ('nearest','win') for k in (0,1)))
