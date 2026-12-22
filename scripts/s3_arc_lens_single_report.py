@@ -40,7 +40,7 @@ def replay(row):
         data = {scene:single(fit[a[0]][a[1]],fit[b[0]][b[1]])
                 for scene,fit in zip(L.SCENES,row['fits'],strict=True)}
         for i in range(2):
-            losses = {k:L.losses(z,i) for k,z in data.items()}
+            losses = {(k,grid):L.losses(z,i,grid) for k,z in data.items() for grid in (False,True)}
             out.append((losses,L.safety(row,data,i,paired=False)))
     if len(out) != len(keys)*(len(keys)-1) or not out:
         raise ValueError('incomplete comparisons')
@@ -67,21 +67,22 @@ def report(rows):
     print('Every ordered pair of distinct exterior noise draws per development disk. '
           'Shared clean hidden pixels. Repeated directions reuse the same fits. '
           'This descriptive check follows the paired result. It cannot reverse it.\n')
-    table('Original positive J leaders', 'Mean absolute forecast errors for smooth D at '
+    table('Forecasts at positive J leaders and across the grid', 'Mean absolute errors for smooth D at '
           'the same trial. Average ties, then available directions per disk, then disks '
           'per galaxy and galaxies equally. Agreement includes zero. Coverage counts '
-          'directions with a positive leader and represented galaxies.',
-          ['Group','Omit','Scene','Coverage','Galaxies','Zero','Other mean','Same trial',
+          'eligible directions and represented galaxies. Grid includes every location.',
+          ['Group','Omit','Scene','Scope','Coverage','Galaxies','Zero','Other mean','Same trial',
            'Sign agreement','Lower than both with coverage'])
     for group, sub in L.P.Q.strata(rows):
         for omit in [None,*sorted({r['galaxy'] for r in sub})]:
             for scene in L.SCENES:
-                items = [(r['galaxy'],[loss[scene] for loss,_ in data[r['site']]])
-                         for r in sub if r['galaxy'] != omit]
-                v,n,g,complete = L.aggregate(items)
-                line(group,omit or 'None',scene,n,g,
-                     *(fmt(a) for a in (v[:4] if v is not None else [None]*4)),
-                     complete and cmp(v[2],min(v[:2]))=='-')
+                for grid in (False,True):
+                    items = [(r['galaxy'],[loss[scene,grid] for loss,_ in data[r['site']]])
+                             for r in sub if r['galaxy'] != omit]
+                    v,n,g,complete = L.aggregate(items)
+                    line(group,omit or 'None',scene,'Grid' if grid else 'Leaders',n,g,
+                         *(fmt(a) for a in (v[:4] if v is not None else [None]*4)),
+                         complete and cmp(v[2],min(v[:2]))=='-')
     table('Counts including absent leaders', 'Changes compare X to J. Reversal means '
           'positive paired lift became negative. Nearest and regional wins require a '
           'unique positive peak. Raw comparison counts are dependent.',
