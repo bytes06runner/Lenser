@@ -56,6 +56,18 @@ def bound(x, j):
     tol = 1e-8*scale
     if not (np.isfinite([lo, hi]).all() and abs(hi-lo) <= tol):
         raise ValueError('uncertified margin')
+    if lo+tol < g.min(axis=1).max() or hi-tol > g.max(axis=0).min():
+        raise ValueError('single-strategy bound failed')
+    if len(g) == 2:
+        # An affine lower envelope peaks at an endpoint or an intersection.
+        i, k = np.triu_indices(g.shape[1], 1)
+        slope = g[1]-g[0]
+        d = slope[i]-slope[k]
+        t = np.divide(g[0,k]-g[0,i], d, out=np.full_like(d, -1.), where=d!=0)
+        points = np.r_[0., t[(t>=0) & (t<=1)], 1.]
+        best = (g[0]+points[:, None]*slope).min(axis=1).max()
+        if abs(best-lo) > tol:
+            raise ValueError('envelope mismatch')
     verdict = 'possible' if lo > tol else 'blocked' if hi < -tol else 'boundary'
     return lo, hi, verdict, w, p
 
