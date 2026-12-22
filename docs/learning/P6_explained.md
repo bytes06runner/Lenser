@@ -1259,3 +1259,16 @@ In the [nearby examples](../generated/P6_arc_shared_transfer.md),
 changing how we weight the errors generally moved the scores more.
 That still left another location ahead of the halo. The next check
 breaks the weights into measurement, source and lens contributions.
+
+### D-405 · Why a different spot can win
+
+When we trust some parts of a picture less, the score can change for
+every possible halo. One reason to trust a patch less is uncertainty
+about how the background galaxy looks. Another is uncertainty about
+how the foreground lens bends its light.
+
+In the [comparison](../generated/P6_arc_shared_blocks.md), which
+reason mattered more depended on the galaxy. Sometimes the real
+location gained on its original rival while another spot jumped
+ahead. We need to check how much of this repeats with different
+noise before changing the weights.

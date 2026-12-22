@@ -43,3 +43,43 @@ the nearest margins visible. Diagnose sensitivity only. Before
 changing any weight require independent exposure calibration on the
 same positive residual. Avoid inferring absolute uncertainty from
 a contrast of two weight models. No shrinkage or deployment here.
+
+## Reading the [report](../generated/P6_arc_shared_blocks.md)
+
+The lens increment leads on the pooled nearby injections, but leaving
+out galaxy 38709 reverses that ordering. The source term leads at
+135499/113. At 135499/114 the grid magnitudes are close and the
+lens term has the larger effect on the current rival. The change in
+the paired target projection there remains negative in every cell.
+
+At 38709/210 the source switch helps against the original rival
+with Native lens uncertainty and hurts slightly with Cubic lens
+uncertainty. The lens switch changes which rival leads. The deficit
+grows further when the competitor can move. Both the fixed-rival
+interaction and the change in competitor matter. These findings hold
+in both template contexts. No crossed map earns a nearest win.
+
+The source term conditions on the lens, and the lens increment
+includes its coupling to source fitting. The common measurement
+diagonal cancels in the block swap, yet it still affects every
+inverse. A larger change in the lens term does not imply a larger
+absolute lens error. Do not tune a universal weight multiplier.
+
+## Reproduction
+
+The producer at 6e057ec saved [per-fit products](../../results/p6/s3_arc_shared_blocks_v1.json)
+at 8a49410. Its inherited cells and factors describe D-404. The
+block_order field describes the D-405 keys. For example, NCN
+uses the Native pattern, Cubic conditional source block and Native
+lens increment. Within each pattern the [CSV](../generated/P6_arc_shared_blocks.csv)
+columns select source then lens. For regeneration use the thread
+limits in the [handoff](../HANDOFF.md) and full Git history.
+
+```sh
+.venv/bin/python scripts/s3_arc_shared_blocks_report.py
+.venv/bin/python scripts/s3_arc_shared_blocks_report.py --maps
+```
+
+Only run the [producer](../../scripts/s3_arc_shared_blocks.py)
+in a separate clean checkout of its original commit with the
+development inputs and an absent destination.

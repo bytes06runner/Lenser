@@ -1040,3 +1040,11 @@ Format: `## <YYYY-MM-DD HH:MM IST> | Account <A/B> | Phase <Px> | <commit>` then
   moved the grid contrasts more on every nearby injection. None
   of the crosses won at the nearest trial. Preserve all scores.
   Producer ed9a6b1, archive 02ede75. Holdout sealed.
+
+## 2026-12-22 10:21 IST | P6 Stage 3 | D-405 | 9b1ad65
+
+- D-405 complete. [Blocks](generated/P6_arc_shared_blocks.md) and
+  [audit](audits/P6_arc_shared_blocks_review.md). Source uncertainty
+  leads across all injections. The nearby lens lead reverses when
+  galaxy 38709 is omitted. No cell localizes the nearest trial.
+  Producer 6e057ec, archive 8a49410. No score change. Holdout sealed.

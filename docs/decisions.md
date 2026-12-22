@@ -5623,3 +5623,9 @@ Follow the [D-405 protocol](research/P6_arc_shared_blocks.md) on the
 same development disks. Test conditional source versus lens uncertainty
 while keeping the common measurement variance visible. Preserve both
 template contexts and verify closure against the D-404 weight term.
+
+The [block comparison](generated/P6_arc_shared_blocks.md) shows
+galaxy dependence. At 38709/210 fixed-rival interactions and a
+moving rival both contribute. The measurement term is shared by
+construction. No weight change or recalibration follows. Examine
+repeatability separately from the assumed model uncertainty.
