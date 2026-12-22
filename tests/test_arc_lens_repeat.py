@@ -49,3 +49,13 @@ def test_coverage_and_hierarchical_weights():
 def test_invalid_maps(bad):
     with pytest.raises(ValueError):
         L.cross(bad)
+
+
+def test_nearest_gap_distinct_from_regional(monkeypatch):
+    r = dict(j=0, d=np.array([.1,.2,.5]), inside=np.array([True,True,False]))
+    x = L.cross(np.array([[[1.,4.,-2.],[1.,4.,-2.]]]*2))
+    f = dict(scores=x, direct=x)
+    c = dict(scores=x*0, direct=x*0)
+    monkeypatch.setattr(L.A,'assess',lambda *args: dict(direct=1.,paired=1.,gap=-3.,control=0.))
+    for v in L.safety(r,dict(Control=c,Injection=f),0):
+        assert v['gap']==-3 and v['win'] and not v['nearest']

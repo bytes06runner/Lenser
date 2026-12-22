@@ -156,7 +156,9 @@ def safety(r, data, i):
             ref = A.assess(r, PAIRS[i], METHODS[m])
             np.testing.assert_allclose(list(measures.values()), [ref[k] for k in measures],
                                        atol=1e-10, rtol=1e-10)
-        out.append(dict(**measures, **a['full'], ctrl_peak=a['control']['peak'],
+        peak = a['full']
+        out.append(dict(**measures, peak=peak['peak'], offset=peak['offset'],
+                        win=peak['win'], nearest=peak['nearest'], ctrl_peak=a['control']['peak'],
                         distinct=a['distinct']))
     return out
 
@@ -178,6 +180,21 @@ def guard_table(rows, data):
                                                 ('control','+'),('gap','-')]),
                  ratio(p[0]['win'] and not p[m]['win'] for p in pairs),
                  *(ratio(p[m][k] for p in pairs) for k in ('nearest','win','distinct')))
+    table('Paired lift check', 'At the nearest trial, the change in paired lift equals '
+          'the change in direct projection plus the change in the remaining paired score. '
+          'The remainder includes differences in refits and filters. A reversal starts '
+          'strictly positive and ends strictly negative. Counts are descriptive.',
+          ['Group','Change','Remainder down','Positive to negative','Direct up but lift down'])
+    for group, sub in P.Q.strata(rows):
+        pairs = [p for r in sub for p in results[r['site']]]
+        for m in (1,2):
+            def rest(v):
+                return v['paired']-v['direct']
+            line(group, 'J to '+MAPS[m],
+                 ratio(cmp(rest(p[m]),rest(p[0]))=='-' for p in pairs),
+                 ratio(cmp(p[0]['paired'],0.)=='+' and cmp(p[m]['paired'],0.)=='-' for p in pairs),
+                 ratio(cmp(p[m]['direct'],p[0]['direct'])=='+' and
+                       cmp(p[m]['paired'],p[0]['paired'])=='-' for p in pairs))
     table('Whole-map replay', 'Direct is the projection of the injected light at the nearest '
           'trial with each filter fixed. Lift subtracts the matched control score there, '
           'including refit effects. Gap compares that trial against all rivals and zero. '
