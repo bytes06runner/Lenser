@@ -5673,3 +5673,10 @@ win for every matched full mixture and every exposure-symmetric
 full mixture tested. Stop tuning averages. Check spatial offsets
 under the inherited tolerance. Separate a close rival from a
 distant peak and separate direct light from fitted residuals.
+
+## D-409 · Check positional offsets and paired control overlap
+
+Freeze the [spatial check](research/P6_arc_refit_radius.md). Preserve
+the nearest criterion and inspect the older localization radius as
+a separate readout on the fresh refits. Compare no-halo peaks against
+the same area before interpreting any apparent regional gain.
