@@ -69,11 +69,12 @@ def reconstruct(m,counts,e,h,fields):
     base = sample(u,v)
     np.testing.assert_allclose((m.blur@base)[h],mu,rtol=1e-8,atol=1e-7)
     bank = np.column_stack([m.blur@(sample(u-a,v-b)-base) for a,b in fields])
-    models = {}
+    models, within = {}, {}
     for name,g,j in (('Native',hats,jac),('Cubic',design*peak,lens)):
-        _,cov,op,_ = arc_block.predict(g,j,prior,e,h,data,var)
+        _,cov,op,within[name] = arc_block.predict(g,j,prior,e,h,data,var)
         models[name] = op,cov
-    return dict(mu=mu,bank=bank,models=models,digest=info['final']['vector_sha256'],fit=fit)
+    return dict(mu=mu,bank=bank,models=models,within=within,variance=var[h],
+                digest=info['final']['vector_sha256'],fit=fit)
 
 
 def project(t,cov,residual):
