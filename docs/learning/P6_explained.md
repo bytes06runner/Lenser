@@ -1345,3 +1345,13 @@ contest between the true spot and its rivals. Sometimes it helped.
 The next question is whether that adjustment boosts the true spot,
 suppresses a rival, or simply changes which rival wins. The simulated
 halo position is only available when we check the answer.
+
+### Why compare every other spot?
+
+Suppose a runner gains on the person in front. A different runner
+can still pass them both. In [D-412](../generated/P6_arc_lens_rivals.md)
+we checked the halo against its original rival and then against the
+entire patch. The apparent advantage in nearby patches disappeared.
+The matching pictures without a halo showed a similar change against
+the original rival. A useful correction needs to work across the
+whole patch and keep false alarms under control.

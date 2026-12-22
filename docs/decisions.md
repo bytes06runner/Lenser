@@ -5727,3 +5727,12 @@ Freeze the [rival comparison](research/P6_arc_lens_rivals.md).
 Separate the nearest score, original rival and switching penalty.
 Retain all D-411 exposure pairs and controls and evaluate both
 directions of the switch. Use the original residual throughout.
+
+The [rival audit](generated/P6_arc_lens_rivals.md) found that
+switching erases the nearby mean gain against the original rival.
+Much of that fixed change appears in controls as well. Smooth
+residual movement dominates direct response movement on average.
+Keep the joint response. Before further refitting, check whether
+the smooth changes repeat at fixed positions across exposure pairs
+and whether a signal derived from the visible image could identify
+them without using a control or the known position.

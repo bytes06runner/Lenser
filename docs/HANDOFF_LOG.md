@@ -1109,3 +1109,13 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   The lens adjustment moves margins more and can help regional placement.
   Some control peaks rise. Keep the original detector. Producer 9adb3c8,
   archives dcb52b9, report ee05e31. Holdout sealed. No jobs pending.
+
+## 2026-12-22 16:32 IST | P6 Stage 3 | D-412 | 82fbb7c
+
+- D-412 complete. [Rival analysis](generated/P6_arc_lens_rivals.md)
+  and [independent review](audits/P6_arc_lens_rivals_review.md).
+  Removing the lens transfer improves the nearby mean margin against
+  the original rival, but the matched control shifts similarly.
+  The margin worsens when all trials compete. No nearest wins.
+  Keep the joint search. Pinned D-411 archives dcb52b9, report
+  82fbb7c. Holdout sealed. No numerical jobs pending.
