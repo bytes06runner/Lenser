@@ -5616,3 +5616,10 @@ weighting branch of the plan for the next diagnostic. The pattern
 still matters at individual rivals. No combination recovered a
 nearest win. Preserve both original methods. Use the fixed positive
 residual to separate uncertainty terms before considering calibration.
+
+## D-405 · Break down the weighting change
+
+Follow the [D-405 protocol](research/P6_arc_shared_blocks.md) on the
+same development disks. Test conditional source versus lens uncertainty
+while keeping the common measurement variance visible. Preserve both
+template contexts and verify closure against the D-404 weight term.
