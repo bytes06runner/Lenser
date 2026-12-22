@@ -43,3 +43,12 @@ def test_repeat_observed_control_and_injection_targets():
     assert check(0)['targets'][0]['hit'] == 10
     assert check(2)['targets'][0]['bound'] == 0
     assert R.bounds(np.array([0., 0.]), np.eye(2), 0)[2] == .5
+
+
+def test_bound_retains_small_tail_and_finds_a_different_rival():
+    from scripts import s3_arc_shared_repeat_report as R
+    m = np.array([1., 4., 2.])
+    h = np.diag([.01, 100., .01])
+    logp, rival = R.log_bound(m, h, 0)
+    assert np.isfinite(logp) and logp < -300 and rival == 'trial 2'
+    assert R.bounds(m, h, 0)[-1] == 0.

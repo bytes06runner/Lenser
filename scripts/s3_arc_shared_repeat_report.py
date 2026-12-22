@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 import numpy as np
-from scipy.special import ndtr
+from scipy.special import log_ndtr, ndtr
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -30,6 +30,19 @@ def root(k):
 
 def prob(gap, sigma):
     return float(ndtr(gap/sigma)) if sigma > 0 else float(gap > 0)
+
+
+def log_bound(m, h, j):
+    """Smallest log probability, retaining tails that underflow as probabilities."""
+    def logp(gap, scale):
+        if scale > 0:
+            return float(log_ndtr(gap/scale)/np.log(10.))
+        return 0. if gap > 0 else -np.inf
+    risks = [(logp(m[j], np.linalg.norm(h[j])), 'positivity')]
+    for i in range(len(m)):
+        if i != j:
+            risks.append((logp(m[j]-m[i], np.linalg.norm(h[j]-h[i])), f'trial {i}'))
+    return min(risks)
 
 
 def bounds(m, h, j):
@@ -134,6 +147,18 @@ def report(rows):
                                                    t['hit'], fmt(t['hit']/n), fmt(t['se'])]
             line(r['site'], r['near'], r['scene'], r['cell'], R.ids(r['peaks']) or 'none',
                  R.ids(r['mean_peaks']) or 'none', fmt(r['alarm']), *values)
+    R.table('Which condition gives the tightest bound?',
+            'Additional numerical check. The closest competitor in probability can differ '
+            'from the largest mean score because the gap variance changes. Log probabilities '
+            'are base ten. A displayed probability of zero above can be numerical underflow. '
+            'A bound is a ceiling on the target winning, not an estimate of the win rate.',
+            ['Site', 'Scene', 'Cell', 'Target', 'Constraint', 'Log10 upper bound'])
+    for r in rows:
+        for t in r['targets']:
+            logp, who = log_bound(r['m'], r['h'], t['j'])
+            if not np.isclose(10.**logp, t['bound'], rtol=1e-8, atol=1e-300):
+                raise ValueError('Gaussian tail mismatch')
+            line(r['site'], r['scene'], r['cell'], t['j'], who, fmt(logp))
     R.table('Fixed competitors',
             'Probabilities are for the signed target minus one rival before clipping. '
             'Observed and mean indicate which map selected the rival. SD accounts for '
