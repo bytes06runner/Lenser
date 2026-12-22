@@ -39,3 +39,7 @@ def test_swap_is_not_a_symmetry_of_truth_assisted_optimum_weights():
     assert out['all'][1][2] == 'possible'
     assert out['symmetric all'][1][2] == 'blocked'
     assert out['matched'][1][2] == 'blocked'
+
+
+def test_binding_includes_all_ties_and_zero():
+    assert B.binding([[0, 0, 0, -1]], 1, np.array([1.])) == '0, zero, 2'

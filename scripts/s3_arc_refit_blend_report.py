@@ -91,7 +91,18 @@ def bounds(row, kind):
             low, high = out[sub][1][0], out[sup][1][1]
             if low > high + 1e-8*max(1., abs(low), abs(high)):
                 raise ValueError('nested feasible sets inconsistent')
+    if kind == 'direct':
+        for prefix in ('', 'symmetric '):
+            P.S.close(np.array(out[prefix+'matched'][1][:2]),
+                      np.array(out[prefix+'all'][1][:2]))
     return out
+
+
+def binding(x, j, w):
+    g = gaps(x, j)
+    v = w @ g
+    indices = np.flatnonzero(v <= v.min()+1e-8*max(1., abs(g).max()))
+    return ', '.join('zero' if i == j else str(i) for i in indices)
 
 
 def sparse(labels, weights):
@@ -103,7 +114,7 @@ def report(rows):
     print('[Plan](../research/P6_arc_refit_blend.md) · [Input grid](P6_arc_exterior_repeat.csv)\n')
     print('Reused simulations with clean hidden light and fresh exterior fits. NN and CC '
           'are the native and cubic endpoints. A and B denote exposure pairs. '
-          'A positive no-halo peak has no calibrated significance.\n')
+          'Disks on one galaxy share light and noise. These are dependent comparisons. A positive no-halo peak has no calibrated significance.\n')
     fixed_rows, oracle = {}, {}
     for row in rows:
         site = row['site']
@@ -152,16 +163,17 @@ def report(rows):
                      fmt(d['paired'][j]))
     table('Margin certificates', 'For each disk compute the worst gap under the listed map '
           'weights and the best gap against the listed distribution over rivals. '
-          'Zero enforces positivity. Omitted entries have zero weight. These weights use '
+          'Zero enforces positivity. Binding lists every rival attaining the minimum within scaled tolerance. Omitted entries have zero weight. These weights use '
           'the answer and cannot serve as a detector.',
-          ['Site','Trial','Input','Family','Lower','Upper','Verdict','Map weights','Rival weights'])
+          ['Site','Trial','Input','Family','Lower','Upper','Verdict','Map weights','Rival weights','Binding'])
     for r in rows:
         site, j = r['site'], r['j']
         for kind in KINDS:
             for name, (keys, (lo, hi, verdict, w, p)) in oracle[site, kind].items():
                 rivals = ['zero' if i==j else str(i) for i in range(len(p))]
                 line(site, j, kind, name, f'{lo:.14g}', f'{hi:.14g}', verdict,
-                     sparse(keys, w), sparse(rivals, p))
+                     sparse(keys, w), sparse(rivals, p),
+                     binding(list(candidates(r, kind)[name].values()), j, w))
 
 
 if __name__ == '__main__':
