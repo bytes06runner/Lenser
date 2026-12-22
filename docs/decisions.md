@@ -5753,3 +5753,10 @@ also fails to preserve the advantage. These are dependent checks
 with clean hidden light and new exterior noise. Keep J. Investigate
 the change in fitted residual separately from the filter change
 before considering another correction. No claim of blind sensitivity.
+
+## D-414 · Separate the prediction and filter in the paired loss
+
+Freeze the [crossed replay](research/P6_arc_lens_cross.md) before
+recomputing missing cross-scene terms. Retain the original positive
+predictions and entire scene-specific scoring filters. Check both
+switch orders and recover D-413 at every trial before interpretation.
