@@ -31,3 +31,27 @@ def test_filter_and_prediction_are_separate():
     assert cells['OA'][0]['observed'][0] == 8.
     assert not np.allclose(vals['OO'][0], vals['AO'][0])
     np.testing.assert_array_equal(vals['OO'][1], vals['AO'][1])
+
+from scripts import s3_arc_exterior_repeat_report as report
+import pytest
+
+
+@pytest.mark.parametrize("a,b,expected", [
+    ([2, 0], [2, 0], "same"), ([1, 0], [0, 2], "moved"),
+    ([-1, 0], [0, 0], "empty"), ([0, 0], [1, 0], "new"),
+    ([1, 0], [0, 0], "lost"), ([2, 2], [1, 0], "tie")
+])
+def test_status(a, b, expected):
+    assert report.status(np.array(a, float), np.array(b, float)) == expected
+
+
+def test_stream_verification():
+    spec = yaml.safe_load(X.CONFIG.read_text())
+    row = dict(image_id=[1, 2, 3], shape=[2, 2], streams={})
+    for k, rep in enumerate(spec["repeats"]):
+        row["streams"][rep] = [X.observation(np.zeros(row["shape"]), 1, row["image_id"], spec, k, j)[1]
+                               for j in range(spec["exposures_per_repeat"])]
+    report.streams(row, spec, {}, {})
+    row["streams"]["A"][0]["normals"] = "corrupt"
+    with pytest.raises(ValueError, match="Gaussian"):
+        report.streams(row, spec, {}, {})
