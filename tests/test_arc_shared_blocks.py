@@ -31,3 +31,15 @@ def test_indefinite_source_is_rejected():
     fit['within']['Native'] = .5*np.eye(2)
     with pytest.raises(ValueError):
         B.blocks(fit)
+
+
+def test_signed_effects_close_before_rms():
+    from scripts import s3_arc_shared_blocks_report as R
+    x = np.array([[1., 2.], [2., -1.], [3., 5.], [5., 7.]])
+    y = np.array([[2., 0.], [3., 2.], [4., -1.], [5., 8.]])
+    original = np.stack([x[0], y[0], x[3], y[3]])
+    v = R.nested([x, y], original)
+    np.testing.assert_allclose(v[-2]+v[-1], [3.5, 6.5])
+    with pytest.raises(AssertionError):
+        R.nested([x, y], original[[0, 2, 1, 3]])
+    np.testing.assert_allclose(R.summary(np.stack([x, -x]))[2], np.zeros(7))
