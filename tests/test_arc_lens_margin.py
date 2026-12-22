@@ -31,3 +31,11 @@ def test_reject_bad_parts_and_unresolved_gain():
     with pytest.raises(AssertionError):
         M.account(np.ones(3),np.zeros(3),np.zeros((4,3)),0)
     assert not M.rises(1+1e-9,1)
+
+
+def test_repeat_gain_excludes_preexisting_wins():
+    def outcome(parent,fixed):
+        return {k:dict(nearest=v,win=v,distinct=v) for k,v in [('M',parent),('F',fixed)]}
+    gain = outcome(False,True)
+    disks = [[gain,gain],[gain,outcome(True,True)],[gain,outcome(True,False)]]
+    assert M.transitions(disks,'F','M') == ['4/6','1/6']*3+['1/3']

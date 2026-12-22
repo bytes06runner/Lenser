@@ -112,6 +112,15 @@ def rises(x,y):
     return x>y and not np.isclose(x,y,atol=1e-7,rtol=1e-7)
 
 
+def transitions(disks, fixed, parent):
+    def gain(v, k, a, b):
+        return v[a][k] and not v[b][k]
+    counts = [ratio(gain(v,k,a,b) for disk in disks for v in disk)
+              for k in ('nearest','win','distinct') for a,b in ((fixed,parent),(parent,fixed))]
+    counts.append(ratio(all(gain(v,'nearest',fixed,parent) for v in disk) for disk in disks))
+    return counts
+
+
 def report(rows):
     # Recheck D-414 identities and all pair labels before building the summary.
     for r in rows:
@@ -139,17 +148,17 @@ def report(rows):
           'on both pairs. Distinct requires a regional win above the control maximum and a '
           'quiet control there. Gains and losses compare fixed against its unfixed map. '
           'Each regional gain or loss refers to an individual direction.',
-          ['Group','Map','Nearest','Repeat','Regional','Distinct','Region gain','Region loss',
+          ['Group','Map','Nearest','Repeat','Regional','Distinct','Nearest gain','Nearest loss','Region gain',
+           'Region loss','Distinct gain','Distinct loss','Repeat nearest gain',
            'Lift up','Lift down','Margin up','Margin down'])
     for group,sub in P.Q.strata(rows):
         disks = [[z[0] for z in data[r['site']]] for r in sub]
         all_maps = [v for disk in disks for v in disk]
         for k in MAPS:
             other = k.removesuffix(' fixed')
-            changes = ['N/A']*6
+            changes = ['N/A']*11
             if other!=k:
-                changes = [ratio(v[a]['win'] and not v[b]['win'] for v in all_maps)
-                           for a,b in ((k,other),(other,k))]
+                changes = transitions(disks,k,other)
                 changes.extend(ratio(rises(v[a][metric],v[b][metric]) for v in all_maps)
                                for metric in ('lift','gap') for a,b in ((k,other),(other,k)))
             line(group,k,ratio(v[k]['nearest'] for v in all_maps),
