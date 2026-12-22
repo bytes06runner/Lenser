@@ -5659,3 +5659,11 @@ swapping the prediction. A single favorable asymmetric swap does
 not justify changing the search. Check whether a symmetric combination
 can resolve the missed targets and whether any common convex weights
 within a disk could do so, before considering a new reconstruction.
+
+## D-408 · Can repeat combinations recover the target?
+
+Freeze the [blend protocol](research/P6_arc_refit_blend.md).
+Compare equal averages and bound the largest possible lead
+over every rival and zero. Retain the distinction between
+exposure-symmetric rules and a favorable choice made with truth.
+Use only the existing development refits.
