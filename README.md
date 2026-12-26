@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_margin.md) · [Review](docs/audits/P6_arc_lens_margin_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_freeze.md) · [Review](docs/audits/P6_arc_lens_freeze_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -285,9 +285,11 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-414](docs/generated/P6_arc_lens_cross.md) found that the change in the reconstructed galaxy contributed more on average to the lost score advantage than the change in the filter. This held for the nearby group when either galaxy was left out. Individual patches differed.
 
-[D-415](docs/generated/P6_arc_lens_margin.md) used the no-halo simulation to correct part of the score. That improved the halo’s advantage over the background in every nearby comparison. Other locations still won.
+[D-415](docs/generated/P6_arc_lens_margin.md) used the no-halo simulation to correct part of the score. That improved the halo’s advantage over the background in every nearby comparison. The nearest location still never won.
 
-**Next question · D-416.** Does the original search pick the right spot if the simulated halo cannot influence the galaxy fit?
+[D-416](docs/generated/P6_arc_lens_freeze.md) found that the halo alone pointed to the right spot in some patches. Even a reconstruction made without the halo left errors that erased those wins. In another patch the isolated halo favored a close neighbor.
+
+**Next question · D-417.** How much background error can remain before the true location loses?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

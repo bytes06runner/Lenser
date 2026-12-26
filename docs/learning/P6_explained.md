@@ -1394,3 +1394,12 @@ every nearby comparison. Some wrong locations gained even more.
 The nearest point still never won. The original search also uses
 a reconstructed galaxy, so it can carry mistakes into the comparison
 before any correction is added.
+
+### Was the halo itself spoiling the galaxy drawing?
+
+[D-416](../generated/P6_arc_lens_freeze.md) used a drawing made
+before adding the halo. Even that drawing had small mistakes. Those
+mistakes could make the wrong spot win even when the isolated halo
+pointed to the right one. On another patch the halo alone pointed
+to a neighbor. Removing background mistakes and telling close
+neighbors apart are separate problems.

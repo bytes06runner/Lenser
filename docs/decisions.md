@@ -5787,3 +5787,10 @@ the prediction, the filter or both. Only simulations provide these twins.
 and rank the isolated halo response under both filters. Retain the
 moving competitors, control maxima, ties and galaxy omissions.
 This uses simulated twins and cannot select a detector.
+
+In the [original-fit comparison](generated/P6_arc_lens_freeze.md),
+even the matched no-halo fit misses every nearest position once its
+smooth residual enters the score. The direct maps locate some nearby
+targets repeatedly, but both filters prefer a neighbor on another
+disk. Keep the detector unchanged. Bound the effect of reducing the
+smooth residual before investing in a suppression method.

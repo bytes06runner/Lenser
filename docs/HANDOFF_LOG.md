@@ -1147,3 +1147,12 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   added prediction improves nearby paired lift in every direction
   but never recovers a nearest win. No detector change. Holdout sealed.
   Archive 25fb6ca, report c991a93, no numerical jobs pending.
+
+## 2026-12-26 21:05 IST | P6 Stage 3 | D-416 | 6817716
+
+- D-416 complete. [Fit freezes](generated/P6_arc_lens_freeze.md) and
+  [audit](audits/P6_arc_lens_freeze_review.md). The direct maps repeatedly
+  locate the nearest trial at 135499/113 and 38709/210. Adding the
+  residual from even a control-only fit erases those wins. At 135499/114
+  the direct signal itself favours a close neighbor. The ordering
+  recheck at 6817716 was identical. No jobs pending. Holdout sealed.

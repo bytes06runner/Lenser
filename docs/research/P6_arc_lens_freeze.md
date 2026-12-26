@@ -50,3 +50,36 @@ the control can obscure the location. If H_C and H_I both miss
 on both pairs, inspect the physical pattern and grid ambiguity
 before targeting reconstruction alone. The direct terms still use
 estimated shapes and weights. They are not exact physical templates.
+
+## [Findings](../generated/P6_arc_lens_freeze.md)
+
+For these nearby disks, the two direct maps agree on which nearest
+points win. Both exposure pairs locate 135499/113 and 38709/210
+when only the injected light is scored. Adding the smooth residual
+removes these wins, including when both prediction and filter were
+built without the halo. A mismatch present even in a no-halo fit
+can therefore defeat localization in this experiment. Changing
+the response of the fit to a halo alone cannot address it here.
+
+The average nearby smooth contrast against the original direct
+rival is positive. Once all rivals can compete, the switch cost
+more than offsets it. This is an accounting identity. It does not
+identify why a particular rival wins. For both CC and IC the sign
+of the mean nearby margin change versus II depends on which galaxy
+is omitted. No full map earns a nearest win anywhere on the roster.
+
+At 135499/114 the direct maps consistently prefer the same neighbor
+under both filters. That neighbor is inside the old radius. Exact
+nearest-trial failure here differs from a distant false peak. The
+evidence does not distinguish off-grid sampling from an imperfect
+physical pattern. A direction outside the nearby group can win the
+nearest available trial and remain far from the injection.
+
+Run the [report](../../scripts/s3_arc_lens_freeze_report.py) at
+6817716 with the [D-414 archive](P6_arc_lens_cross.md) at 25fb6ca.
+Compare stdout to the generated file.
+
+```bash
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_freeze_report.py
+```

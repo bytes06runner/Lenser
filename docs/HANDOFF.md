@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-26 21:00 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 21:05 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-416 complete. [Fit freezes](generated/P6_arc_lens_freeze.md) and
+  [audit](audits/P6_arc_lens_freeze_review.md). The direct maps repeatedly
+  locate the nearest trial at 135499/113 and 38709/210. Adding the
+  residual from even a control-only fit erases those wins. At 135499/114
+  the direct signal itself favours a close neighbor. The ordering
+  recheck at 6817716 was identical. No jobs pending. Holdout sealed.
+
+### Prior checkpoint
 - D-415 complete. [Margin check](generated/P6_arc_lens_margin.md)
   and [audit](audits/P6_arc_lens_margin_review.md). Fixing only the
   added prediction improves nearby paired lift in every direction
@@ -736,12 +744,12 @@ Updated: 2026-12-26 21:00 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-416 proposed. Return to original J. Use the D-414 projections
-  to score the injected light with both predictions and both filters.
-  Compare the direct signal alone under each filter with the full
-  search and underlying smooth mismatch. Check all rivals, control
-  maxima, repeat wins and nearby galaxy omissions. Matched controls
-  and direct-only scores are diagnostic and cannot enter detection.
+- D-417 proposed. Use D-414 projections to bound how much smooth
+  residual can remain while the true nearest trial beats all
+  competitors, zero and matched controls. Compare the original II
+  and control-frozen CC maps. Require both pairs for each disk.
+  Check the blocker at 135499/114 separately. No truth-based tuning
+  or changes to the detector.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -804,6 +812,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_freeze.md docs/generated/P6_arc_lens_freeze.md docs/audits/P6_arc_lens_freeze_review.md
 cat docs/research/P6_arc_lens_margin.md docs/generated/P6_arc_lens_margin.md docs/audits/P6_arc_lens_margin_review.md
 cat docs/research/P6_arc_lens_cross.md docs/generated/P6_arc_lens_cross.md docs/audits/P6_arc_lens_cross_review.md
 cat docs/research/P6_arc_lens_repeat.md docs/generated/P6_arc_lens_repeat.md docs/audits/P6_arc_lens_repeat_review.md
@@ -851,6 +860,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_freeze_report.py
 .venv/bin/python scripts/s3_arc_lens_margin_report.py
 .venv/bin/python scripts/s3_arc_lens_cross_report.py
 .venv/bin/python scripts/s3_arc_lens_repeat_report.py
