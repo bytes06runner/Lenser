@@ -5780,3 +5780,10 @@ nearby paired advantage gain in every direction for the artificial
 maps. Neither produces a nearest win. Keep J and test whether the
 problem persists in the original search when a halo-free fit supplies
 the prediction, the filter or both. Only simulations provide these twins.
+
+## D-416 · Freeze the original fit across matched development scenes
+
+[Cross the original predictions and filters](research/P6_arc_lens_freeze.md)
+and rank the isolated halo response under both filters. Retain the
+moving competitors, control maxima, ties and galaxy omissions.
+This uses simulated twins and cannot select a detector.
