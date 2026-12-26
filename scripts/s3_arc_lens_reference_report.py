@@ -58,7 +58,11 @@ def prepare():
             m = y[:,1].mean(axis=0)/scale
             if c=='CC' and k=='J':
                 R.close(m,ca)
-            out[site,n,c,k] = contrasts(f,m,ca,cb)
+            result = contrasts(f,m,ca,cb)
+            reference = P.fixed_filter(cells['I'+c,k],cells['C'+c,k])
+            for mode in ('F','HP'):
+                R.P.Q.check_order(result[0][mode],reference[mode])
+            out[site,n,c,k] = result
     for (site,n,c,k),(x,v,err) in out.items():
         other, = (p for p in T.PAIRS if p!=n)
         y,u,_ = out[site,other,c,k]
@@ -100,16 +104,16 @@ def inputs():
     return rows,data,filters
 
 
-def individual(rows,data):
-    table('Individual contrasts','II. The direction names the receiving pair. '
+def individual(rows,data,filters):
+    table('Individual contrasts','The direction names the receiving pair. '
           'Columns show the winning trial and gap for each map. V max includes zero. '
           'Clear requires a Cross nearest win above that reference.',
-          ['Disk','Nearby','Pair','Switch','j',*[name+s for name in MODES for s in (' peak',' gap')],
+          ['Disk','Nearby','Pair','Filter','Switch','j',*[name+s for name in MODES for s in (' peak',' gap')],
            'V max','Clear'])
-    for r,n,k in product(rows,T.PAIRS,'BJ'):
-        d = data[r['site'],n,'II',k]
+    for (c,k),r,n in product(filters,rows,T.PAIRS):
+        d = data[r['site'],n,c,k]
         v = d['pos']
-        line(r['site'],r['near'],n,k,r['j'],
+        line(r['site'],r['near'],n,c,k,r['j'],
              *(a for m in MODES for a in (v[m]['leader'],fmt(v[m]['gap']))),fmt(d['ref']),d['clear'])
 
 
@@ -172,6 +176,37 @@ def summary(rows,data,filters):
         line(*row)
 
 
+def gate(pair):
+    def wins(mode):
+        return [d['pos'][mode]['near'] for d in pair]
+    hp,cross = wins('HP'),wins('Cross')
+    preserve = all(not a or b for a,b in zip(hp,cross,strict=True))
+    repeat = not all(hp) or all(cross)
+    recovery = all(d['clear'] for d in pair) and not all(wins('F'))
+    return preserve,repeat,recovery
+
+
+def screen(rows,data,filters):
+    sub = dict(R.P.Q.strata(rows))['Nearby']
+    table('Follow-up screen on nearby disks','Keep requires preserving every HP win. '
+          'Repeat requires preserving HP repeats. Recover means repeated Cross clearance '
+          'on a disk without repeated F nearest wins. Screen requires both RMS checks '
+          'through omissions, both preservation checks on every disk, and some recovery. '
+          'Only II B is primary.',
+          ['Filter','Switch','Disk','Keep','Repeat','Recover','Consistent RMS','Screen'])
+    for c,k in filters:
+        checks = []
+        for omit in [None,*sorted({r['galaxy'] for r in sub})]:
+            subset = [r for r in sub if r['galaxy']!=omit]
+            pairs,rms,_ = pool(subset,data,c,k)
+            checks.extend(T.change_label(a,b)=='-' for a,b in zip(rms[0],rms[2],strict=True))
+            if omit is None:
+                outcomes = [gate(pair) for pair in pairs]
+        ok = all(checks) and all(a and b for a,b,_ in outcomes) and any(z for _,_,z in outcomes)
+        for r,v in zip(sub,outcomes,strict=True):
+            line(c,k,r['site'],*v,all(checks),ok)
+
+
 def report():
     rows,data,filters = inputs()
     print('# D-426 · Can another exterior fit reproduce the misleading control score?\n')
@@ -184,8 +219,9 @@ def report():
           'opposite pair. U is the same-pair filter difference. V is native control '
           'variation. Shift adds only V to HP. These maps require a no-halo twin. '
           'The gap uses the best other trial or zero. No blind performance claim.\n')
-    individual(rows,data)
+    individual(rows,data,filters)
     summary(rows,data,filters)
+    screen(rows,data,filters)
 
 
 if __name__=='__main__':

@@ -41,3 +41,16 @@ def test_pool_squares_before_rooting():
             for i in range(3) for n in M.T.PAIRS}
     _,err,_ = M.pool(rows,data,'II','B')
     np.testing.assert_allclose(err,1.5)
+
+
+def test_preservation_and_repeat_require_the_same_disk():
+    def direction(hp,cross,clear,full=False):
+        pos = {k:dict(near=z) for k,z in [('HP',hp),('Cross',cross),('F',full)]}
+        return dict(pos=pos,clear=clear)
+    good = direction(True,True,True)
+    lost = direction(True,False,False)
+    gain = direction(False,True,True)
+    assert M.gate([good,lost])==(False,False,False)
+    assert M.gate([gain,lost])==(False,True,False)
+    assert M.gate([gain,good])==(True,True,True)
+    assert M.gate([direction(True,True,True,True)]*2)==(True,True,False)
