@@ -5822,3 +5822,11 @@ complete control fit admits a common nearby interval among the
 tested combinations. Keep the original search. Trace the change
 in the physical template and covariance at fixed rival positions
 before considering a method that uses observed pixels alone.
+
+## D-419 · Cross scene-specific joint patterns and pixel weights
+
+Freeze the [matched replay](research/P6_arc_lens_factors.md) before
+reconstruction. Recompute projected energies for each template and
+covariance combination. Check every original endpoint, both prediction
+contexts, all moving rivals and the earlier residual bounds. Keep
+simulation-only interventions outside the detector.
