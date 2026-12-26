@@ -5846,3 +5846,11 @@ Freeze the [matched block experiment](research/P6_arc_lens_blocks.md).
 Vary the measurement, source and lens terms across matched scene
 fits, keeping D-419 map definitions and spatial checks intact. Compare
 all switch orders and hold the detector fixed.
+
+[Results](generated/P6_arc_lens_blocks.md) and
+[review](audits/P6_arc_lens_blocks_review.md). Conditional source
+and lens effects are close for the nearby nearest margin. The source
+term leads on grid contrasts. Only swaps including both terms allow
+a common nearby interval after truth-assisted scaling. No full map
+wins nearest. Keep the detector unchanged. Use archived maps to
+separate additive changes, interactions and changes of rival.

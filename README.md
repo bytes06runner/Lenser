@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_factors.md) · [Review](docs/audits/P6_arc_lens_factors_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_blocks.md) · [Review](docs/audits/P6_arc_lens_blocks_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -295,7 +295,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-419](docs/generated/P6_arc_lens_factors.md) separated the expected halo pattern from the weights given to pixels. Near the halo, changing the weights moved the gap between locations more. It sometimes helped the wrong location. No swap recovered the nearest spot with the reconstruction error still present.
 
-**Next question · D-420.** Which part of the weighting matters most — the estimated measurement noise, uncertainty in the galaxy’s light, or uncertainty in the lens?
+[D-420](docs/generated/P6_arc_lens_blocks.md) traced those weights to uncertainty in the background galaxy and in the foreground lens. Both changed the competition between nearby locations by similar amounts. The estimated measurement noise had a smaller average effect. None of the changes recovered the nearest location.
+
+**Next question · D-421.** When the galaxy and lens estimates change together, do their effects simply add up, or does their combination change which wrong location wins?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

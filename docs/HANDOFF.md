@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-26 21:44 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 22:11 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-420 complete. [Uncertainty terms](generated/P6_arc_lens_blocks.md)
+  and [audit](audits/P6_arc_lens_blocks_review.md). Source and lens
+  uncertainty have similar absolute effects on nearby nearest margins.
+  Source leads over the nearby grid. Fitted measurement variance
+  matters less on average but changes one narrow feasibility result.
+  Every shared nearby interval requires both control source and lens
+  terms plus truth-assisted residual scaling. No unscaled full map
+  wins nearest. Producer 4fb48be, archive 88d3d45, report 5cb7df6.
+  Detector unchanged. No jobs pending. Holdout sealed.
+
+### Prior checkpoint
 - D-419 complete. [Matched switches](generated/P6_arc_lens_factors.md)
   and [review](audits/P6_arc_lens_factors_review.md). Weights move the
   nearby full margins more than patterns across orders and omissions.
@@ -769,18 +780,18 @@ Updated: 2026-12-26 21:44 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-420 proposed. Identify which fitted uncertainty term drives the
-  D-419 weighting effect. Freeze a matched dev replay using D-419
-  fits, draws, pairs and both template and prediction contexts.
-  Review D-405 and scripts/s3_arc_covariance.py first. Split Cubic
-  covariance into the fitted measurement diagonal, source uncertainty
-  conditional on the lens and the lens increment. Unlike D-405 the
-  diagonal changes across scenes. Cross every block combination,
-  check positivity and whitened products, renormalize and reproduce
-  D-419 endpoints. Average marginal contributions over all switch
-  orders and check their sum. Report orders, interactions, omissions,
-  signed nearest margins, trial contrasts, direct-only scores,
-  controls and the 135499/114 rival bounds. Do not tune on truth.
+- D-421 proposed. Use the archived D-420 projections only. Find
+  whether changing S and L together works in the scaled comparison
+  because their effects add up, interact, or change which rival wins.
+  Freeze the analysis before reading new contrasts. At each fixed M,
+  template and prediction, form the additive score map from the
+  S-only and L-only maps minus baseline. Compare to the actual joint
+  map. Separate direct halo and smooth residual terms. Verify the
+  interaction identity per trial, then decompose margin changes into
+  fixed-rival change and cost of reopening all rivals including zero.
+  Check both pairs, controls, 135499/114 rivals 29 and 23, omissions,
+  and D-417 strict bounds. Reproduce D-420 endpoints. No chosen
+  scaling, no new fits or training, no detector or holdout change.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -843,6 +854,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_blocks.md docs/generated/P6_arc_lens_blocks.md docs/audits/P6_arc_lens_blocks_review.md
 cat docs/research/P6_arc_lens_factors.md docs/generated/P6_arc_lens_factors.md docs/audits/P6_arc_lens_factors_review.md
 cat docs/research/P6_arc_lens_conflict.md docs/generated/P6_arc_lens_conflict.md docs/audits/P6_arc_lens_conflict_review.md
 cat docs/research/P6_arc_lens_bound.md docs/generated/P6_arc_lens_bound.md docs/audits/P6_arc_lens_bound_review.md
@@ -894,6 +906,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_blocks_report.py
 .venv/bin/python scripts/s3_arc_lens_factors_report.py
 .venv/bin/python scripts/s3_arc_lens_conflict_report.py
 .venv/bin/python scripts/s3_arc_lens_bound_report.py

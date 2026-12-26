@@ -66,3 +66,78 @@ disks and 135499/114 with rivals 29 and 23. Require independent
 optimization checks. No chosen scaling, tuning or promotion. These
 hybrids measure sensitivity to fitted quantities on examined scenes.
 They cannot establish calibration, physical causation or blind gains.
+
+## Reading the [results](../generated/P6_arc_lens_blocks.md)
+
+Look at Nearby II for the primary comparison. The absolute source
+and lens effects on the nearest margin are close. Which is larger
+changes with switch order and with the galaxy left out. The source
+term leads in contrast RMS over the whole nearby grid for every
+full context. A grid average and the competition for the best
+location answer different questions. The all-disk comparison includes
+places where the trial grid misses the halo neighborhood entirely.
+
+At 135499/114 in the original context, switching S alone or L alone
+makes the unscaled gap worse on both pairs. On 38709/210 the direction
+of each of these changes reverses between pairs. Averaging can hide
+these opposing movements. The measurement term has a smaller primary
+magnitude than either fitted model term.
+
+Every shared nearby interval in this experiment requires control S
+and control L. With the original prediction and template, changing
+them together opens a narrow interval even with M left alone. This
+requires using known simulated light to remove almost the entire
+smooth residual. With the alternate template and original prediction,
+switching M on top of those changes closes the interval again
+(compare ICICC with ICCCC). A small average effect can still move
+a boundary between close alternatives.
+
+No full unscaled map wins nearest anywhere. The isolated halo maps
+keep their nearby wins, yet a telescope cannot supply that separation.
+The need to switch S and L together for the interval could arise
+from additive changes crossing a threshold. The feasible sets alone
+do not establish a physical interaction. Retain the original detector.
+
+## Reproduction
+
+The [producer](../../scripts/s3_arc_lens_blocks.py) uses the local
+development assets from D-419. The [report](../../scripts/s3_arc_lens_blocks_report.py)
+needs only tracked inputs and full Git history. Verify the saved
+results at archive `88d3d45` from the completed checkout with
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_blocks_report.py | diff -u docs/generated/P6_arc_lens_blocks.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_blocks.py
+```
+
+To reproduce the raw projections, use a separate clean checkout
+of `4fb48be` without D-420 outputs, with those local assets and
+the same thread settings. The producer refuses an existing target.
+Each result records the seed, versions, parent hash and fit settings.
+
+```sh
+for batch in 0 1 2 3
+do
+    .venv/bin/python scripts/s3_arc_lens_blocks.py "$batch" || exit 1
+done
+```
+
+## Which uncertainties are being switched?
+
+In [the exterior fit](../../scripts/s3_arc_exterior_warning.py), the
+measurement diagonal uses the sky variance and absolute predicted
+brightness from the initial fit. The Cubic source is refitted using
+those variances. In particular, M does not use the injected sky truth
+or the final Cubic light estimate. The same Gaussian deviates can
+lead to different shot amplitudes. The hidden measurement itself is
+clean in this diagnostic.
+
+The [source solve](../../src/lenser/arc_context.py) propagates fitted
+source coefficients to the hidden pixels at fixed geometry. The
+[joint solve](../../src/lenser/arc_block.py) propagates additional
+lens variation after accounting for the source response. Each hybrid
+changes the matrix used to weight pixels. No hybrid refits the
+prediction or the transferred template. These dependencies prevent
+reading a large switch effect as proof of a particular physical error.

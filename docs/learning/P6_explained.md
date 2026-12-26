@@ -1436,3 +1436,18 @@ signal on its own sometimes led the search to the nearest spot.
 After the galaxy reconstruction error was added back, none of the
 nearby searches did. We know how to separate the two here because
 we made the simulation. A telescope gives us the combined image.
+
+### D-420 · Why did the pixel weights change?
+
+The detector estimates how much to trust a patch using the expected
+measurement noise, the uncertainty in the background galaxy and
+the uncertainty in how the foreground lens bends its light.
+
+In the [matched simulations](../generated/P6_arc_lens_blocks.md),
+changing the galaxy and lens estimates separately moved the contest
+between the true spot and its closest scoring rival by similar amounts.
+Changing the measurement estimate usually mattered less. The direction
+could change with the exposure. We still could not locate the nearest
+spot with the galaxy reconstruction error present. Swapping estimates
+from a simulation without a halo tells us what the calculation reacts
+to. It does not tell us which estimate is physically correct.

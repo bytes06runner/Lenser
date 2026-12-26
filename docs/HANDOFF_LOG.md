@@ -1184,3 +1184,15 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   admits a narrow shared interval only with truth-assisted residual
   scaling. No unscaled full map wins nearest. Producer 217a1fe,
   archive 6a30083, report b093dc7. No jobs pending. Holdout sealed.
+
+## 2026-12-26 22:11 IST | P6 Stage 3 | D-420 | 5cb7df6
+
+- D-420 complete. [Uncertainty terms](generated/P6_arc_lens_blocks.md)
+  and [audit](audits/P6_arc_lens_blocks_review.md). Source and lens
+  uncertainty have similar absolute effects on nearby nearest margins.
+  Source leads over the nearby grid. Fitted measurement variance
+  matters less on average but changes one narrow feasibility result.
+  Every shared nearby interval requires both control source and lens
+  terms plus truth-assisted residual scaling. No unscaled full map
+  wins nearest. Producer 4fb48be, archive 88d3d45, report 5cb7df6.
+  Detector unchanged. No jobs pending. Holdout sealed.
