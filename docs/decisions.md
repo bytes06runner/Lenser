@@ -5839,3 +5839,10 @@ pattern allows a common nearby interval only under a simulation-only
 reduction of the smooth residual. No unscaled swap locates the nearest
 trial there. Preserve the search and separate the covariance terms
 before attempting to change any weights.
+
+## D-420 · Separate the sources of fitted pixel weighting
+
+Freeze the [matched block experiment](research/P6_arc_lens_blocks.md).
+Vary the measurement, source and lens terms across matched scene
+fits, keeping D-419 map definitions and spatial checks intact. Compare
+all switch orders and hold the detector fixed.
