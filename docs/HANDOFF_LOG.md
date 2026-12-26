@@ -1232,3 +1232,12 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   nearby target changes, alignment leads direct gap changes. Direct
   and full nearest wins unchanged. Producer bd83e4c, archive 7d8ec0e,
   report 96e1928. No holdout or detector change.
+
+## 2026-12-26 23:08 IST | P6 Stage 3 | D-425 | 479c938
+
+- D-425 complete. [Paired response](generated/P6_arc_lens_response.md)
+  and [audit](audits/P6_arc_lens_response_review.md). The baseline
+  control-fit residual removes every nearby direct win. Prediction
+  changes alone lose some and gain another under the original filter.
+  Report 479c938 uses D-420 archive 88d3d45. No detector change.
+  Holdout sealed.

@@ -56,3 +56,37 @@ A rival switch can cause nonadditivity in the margin even though the
 maps add exactly. Retain the inherited tolerance for near ties.
 Never optimize a subtraction or select a filter here. Previously
 examined development simulations only. No training or holdout use.
+
+## [Findings](../generated/P6_arc_lens_response.md)
+
+The residual left by the control prediction dominates changes in
+the nearest margin and target in mean absolute magnitude. This holds
+over both orders, the order mean, contexts and omissions. The signed
+nearby margin contribution of the prediction change depends on which
+term is added first. Different rivals make that possible.
+
+Adding just the baseline residual removes every nearby direct win.
+The prediction change alone also loses both direct wins at 135499/113
+despite raising the target. At 38709/210 it preserves the direct
+wins. At 135499/114 the nearest trial already trails a neighbor on
+the direct signal. With the primary filter the prediction change
+rescues the second pair in isolation. Both full maps prefer a
+different trial. The individual rows retain each winning index.
+
+The filter in the primary comparison came from the injected fit.
+Consequently M is the control prediction error seen through that
+filter. It need not equal the score observed in a no-halo run.
+Removing it requires information from a matched twin. To assess
+whether its misleading pattern repeats, compare that term with
+the native control score on the same and opposite exposure pairs.
+Keep the remaining response HP separate from the transfer error.
+
+Reproduce at 479c938 or later with full history and the D-420
+archives at 88d3d45. No local refitting or new observations.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_response_report.py | diff -u docs/generated/P6_arc_lens_response.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_response.py
+```

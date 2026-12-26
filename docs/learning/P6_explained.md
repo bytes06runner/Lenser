@@ -1493,3 +1493,13 @@ the winner. Changing which pixels count most can affect both
 quantities, even with exactly the same light. In the [replay](../generated/P6_arc_lens_norm.md)
 a nearby candidate sometimes lost points but gained ground because
 its rival lost more. The reconstruction can still overwhelm both.
+
+### D-425 · The galaxy fit can favor the wrong spot before a halo is added
+
+[Compare the same positions](../generated/P6_arc_lens_response.md)
+using the same filter. H is the signal alone. HM adds the error
+left by fitting the no-halo image. HP adds only the change caused
+by using the other prediction. F includes both. The baseline
+error can favor the wrong spot even when the signal by itself
+picks the right one. A smaller change in the galaxy fit can also
+swap close rivals. A real image comes without its no-halo twin.

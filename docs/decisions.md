@@ -5911,3 +5911,8 @@ separate the prediction change from the original background error.
 Freeze the [paired response comparison](research/P6_arc_lens_response.md)
 on existing D-420 development projections. Hold the filter fixed
 and compare the target and competing locations in both orders.
+
+The [comparison](generated/P6_arc_lens_response.md) finds a larger
+absolute effect from the baseline residual than from the change in
+prediction. A prediction change can still reverse a close contest.
+The matched control is a diagnostic. No subtraction enters the search.

@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_norm.md) · [Review](docs/audits/P6_arc_lens_norm_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_response.md) · [Review](docs/audits/P6_arc_lens_response_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -305,7 +305,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-424](docs/generated/P6_arc_lens_norm.md) found that changing pixel weights mostly affected the strength of the nearby halo score. How well the weighted pattern matched the signal mattered more for the gap to competing locations. The full search still missed the nearest location.
 
-**Next question · D-425.** Was the misleading signal already present in the smooth reconstruction before adding a halo?
+[D-425](docs/generated/P6_arc_lens_response.md) found that the error left by fitting the no-halo image alone was enough to erase every nearby win in the simulation. Changes to the reconstruction after injection could still change close decisions.
+
+**Next question · D-426.** Does that error repeat closely enough in a separate exposure pair to preserve the location?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

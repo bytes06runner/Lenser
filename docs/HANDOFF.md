@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-26 23:03 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 23:08 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-425 complete. [Paired response](generated/P6_arc_lens_response.md)
+  and [audit](audits/P6_arc_lens_response_review.md). The baseline
+  control-fit residual removes every nearby direct win. Prediction
+  changes alone lose some and gain another under the original filter.
+  Report 479c938 uses D-420 archive 88d3d45. No detector change.
+  Holdout sealed.
+
+### Prior checkpoint
 - D-424 complete. [Results](generated/P6_arc_lens_norm.md) and
   [review](audits/P6_arc_lens_norm_review.md). Weighted length leads
   nearby target changes, alignment leads direct gap changes. Direct
@@ -812,10 +820,10 @@ Updated: 2026-12-26 23:03 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-425 proposed. Separate the baseline smooth residual under a
-  fixed filter from the fitted prediction change between twins.
-  Compare their individual and joint effects on the direct location
-  and its strongest rival. Use the development archives only.
+- D-426 proposed. Compare the D-425 baseline residual against the
+  native control score from the same and opposite exterior pairs.
+  Separate filter mismatch from repeatability. Keep HP, zero and
+  the strongest alternative explicit. Use only existing archives.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -878,6 +886,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_response.md docs/generated/P6_arc_lens_response.md docs/audits/P6_arc_lens_response_review.md
 cat docs/research/P6_arc_lens_norm.md docs/generated/P6_arc_lens_norm.md docs/audits/P6_arc_lens_norm_review.md
 cat docs/research/P6_arc_lens_pairing.md docs/generated/P6_arc_lens_pairing.md docs/audits/P6_arc_lens_pairing_review.md
 cat docs/research/P6_arc_lens_scale.md docs/generated/P6_arc_lens_scale.md docs/audits/P6_arc_lens_scale_review.md
@@ -934,6 +943,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_response_report.py
 .venv/bin/python scripts/s3_arc_lens_norm_report.py
 .venv/bin/python scripts/s3_arc_lens_pairing_report.py
 .venv/bin/python scripts/s3_arc_lens_scale_report.py
