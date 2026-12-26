@@ -50,3 +50,51 @@ cosine at the true nearest trial against the best rival and report
 unchanged full wins and matched control clearance. Separate the
 contribution to score changes from a persistent wrong location.
 No threshold, chosen scale, training or holdout.
+
+## [What the replay shows](../generated/P6_arc_lens_norm.md)
+
+In nearby III, switching both uncertainty terms changes the target
+mostly through weighted signal length. This also holds within the
+exposures after accounting for the change of exposure weights.
+The nearest margin is more sensitive to alignment. Both magnitude
+orderings survive the omissions and the alternate paths in this
+comparison. Direction is less consistent. In particular the average
+target change reverses sign depending on the remaining galaxy.
+
+A drop at the target need not make its location less competitive.
+The direct gap improves in most of the pairs with a declining
+target. At 135499/114 the direct competitor at 29 still beats the
+nearest trial at 30 on both pairs. This happens before adding
+the smooth error. Elsewhere nearby the isolated signal picks the
+nearest trial but the full map loses it. See the individual rows.
+Neither switch is an improvement in nearest wins.
+
+The angle measures alignment in a fitted metric. It is sensitive
+to pixel weighting even with fixed physical templates. A location
+that aligns better than the nearest grid point need not indicate
+incorrect halo physics. The injected position lies off grid.
+
+## Reproduction
+
+Use a clean checkout at bd83e4c with the original D-420 local
+development inputs in place and all new output paths absent.
+The [producer](../../scripts/s3_arc_lens_norm.py) checks the original
+draws, fits and projections. Never replace an existing result.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for batch in 0 1 2 3
+do
+    .venv/bin/python scripts/s3_arc_lens_norm.py "$batch" || exit 1
+done
+```
+
+For archive-only verification use the same thread limits with a
+checkout containing the [report](../../scripts/s3_arc_lens_norm_report.py)
+and full history. It verifies the power files at 7d8ec0e.
+
+```sh
+.venv/bin/python scripts/s3_arc_lens_norm_report.py | diff -u docs/generated/P6_arc_lens_norm.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_norm.py
+```

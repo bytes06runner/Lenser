@@ -1483,3 +1483,13 @@ We gave each exposure equal influence. The nearby drops in the
 halo score persisted. The main change came from how the search
 scored each exposure before combining them. The [diagnostic](../generated/P6_arc_lens_pairing.md)
 still uses the same simulated light behind the hidden patch.
+
+### D-424 · A weaker score can still win
+
+Imagine turning down the volume equally on every song. The loudest
+song stays the loudest. For the isolated halo a common positive
+length multiplies every match. Only the relative matches can change
+the winner. Changing which pixels count most can affect both
+quantities, even with exactly the same light. In the [replay](../generated/P6_arc_lens_norm.md)
+a nearby candidate sometimes lost points but gained ground because
+its rival lost more. The reconstruction can still overwhelm both.

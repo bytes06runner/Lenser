@@ -5898,3 +5898,10 @@ not remove them. Retain the existing combination.
 Freeze the [length and alignment replay](research/P6_arc_lens_norm.md).
 Reproduce every D-420 endpoint and augment the development record
 with signal energy only. Compare individual and stacked exposures.
+
+The [replay](generated/P6_arc_lens_norm.md) separates the amplitude
+question from the location question. In the primary comparison
+weighted length leads changes of the direct target in magnitude,
+while weighted alignment leads changes of its competitive margin.
+The nearest winners are unchanged. Preserve the detector and
+separate the prediction change from the original background error.

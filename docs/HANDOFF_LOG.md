@@ -1224,3 +1224,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   response leads nearby declines in the joint comparison. Equal
   weights leave them in place. No nearest gain. Archive 88d3d45,
   report 422c247. Detector unchanged and holdout sealed.
+
+## 2026-12-26 23:03 IST | P6 Stage 3 | D-424 | 96e1928
+
+- D-424 complete. [Results](generated/P6_arc_lens_norm.md) and
+  [review](audits/P6_arc_lens_norm_review.md). Weighted length leads
+  nearby target changes, alignment leads direct gap changes. Direct
+  and full nearest wins unchanged. Producer bd83e4c, archive 7d8ec0e,
+  report 96e1928. No holdout or detector change.
