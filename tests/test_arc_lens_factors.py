@@ -71,3 +71,14 @@ def test_galaxies_have_equal_weight_despite_unequal_site_counts():
                     for cell,v in zip(M.CELLS,[0.,t,0.,t])} for n in R.PAIRS})
     signed,mag,grid = R.aggregate([row(1,1.),row(1,-1.),row(2,3.)],'I')
     np.testing.assert_allclose([signed[5],mag[5],grid[5]],[1.5,2.,np.sqrt(5)])
+
+
+def test_grid_contrasts_ignore_trial_independent_map_offsets():
+    from scripts import s3_arc_lens_factors_report as R
+    maps = np.array([[1.,3.,2.],[3.,2.,1.],[4.,7.,2.],[2.,1.,0.]])
+    shifted = maps+np.array([11.,1.,-3.,7.])[:,None]
+    rms2 = R.metrics(maps,0)[2]
+    np.testing.assert_allclose(rms2,R.metrics(shifted,0)[2])
+    effect = ((maps[2]-maps[0])+(maps[3]-maps[1]))/2
+    contrasts = [x-y for i,x in enumerate(effect) for y in effect[i+1:]]
+    np.testing.assert_allclose(rms2[6],np.mean(np.square(contrasts)))
