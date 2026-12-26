@@ -1476,3 +1476,10 @@ second pattern reversed which part appeared responsible while the
 final score stayed the same. The [experiment](../generated/P6_arc_lens_scale.md)
 gives us a reason to check quantities that stay the same under this
 change of units.
+
+### D-423 · Does one photograph get too much say?
+
+We gave each exposure equal influence. The nearby drops in the
+halo score persisted. The main change came from how the search
+scored each exposure before combining them. The [diagnostic](../generated/P6_arc_lens_pairing.md)
+still uses the same simulated light behind the hidden patch.

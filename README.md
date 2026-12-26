@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_scale.md) · [Review](docs/audits/P6_arc_lens_scale_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_pairing.md) · [Review](docs/audits/P6_arc_lens_pairing_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -301,7 +301,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-422](docs/generated/P6_arc_lens_scale.md) found that changing the units of one template could reverse which part of the calculation seemed responsible for a weaker halo score. The score itself stayed identical.
 
-**Next question · D-423.** Does each exposure respond differently, or does the search change how much it relies on each exposure?
+[D-423](docs/generated/P6_arc_lens_pairing.md) gave both exposures equal weight. The nearby score drops persisted. They arose mainly within individual exposures.
+
+**Next question · D-424.** Does the signal look weaker after weighting, or does its shape line up less well with the expected pattern?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

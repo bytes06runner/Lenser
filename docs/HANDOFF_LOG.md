@@ -1216,3 +1216,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   scaling the destination alone changes attribution without moving
   a score. Common rescaling leaves the split unchanged. Report
   2d33666, archive 88d3d45. Detector unchanged. Holdout sealed.
+
+## 2026-12-26 22:48 IST | P6 Stage 3 | D-423 | 422c247
+
+- D-423 complete. [Pairing](generated/P6_arc_lens_pairing.md)
+  and [review](audits/P6_arc_lens_pairing_review.md). Within-exposure
+  response leads nearby declines in the joint comparison. Equal
+  weights leave them in place. No nearest gain. Archive 88d3d45,
+  report 422c247. Detector unchanged and holdout sealed.

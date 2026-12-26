@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-26 22:44 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 22:48 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-423 complete. [Pairing](generated/P6_arc_lens_pairing.md)
+  and [review](audits/P6_arc_lens_pairing_review.md). Within-exposure
+  response leads nearby declines in the joint comparison. Equal
+  weights leave them in place. No nearest gain. Archive 88d3d45,
+  report 422c247. Detector unchanged and holdout sealed.
+
+### Prior checkpoint
 - D-422 complete. [Projection and scale](generated/P6_arc_lens_scale.md)
   and [audit](audits/P6_arc_lens_scale_review.md). The weighted
   projection leads the primary nearby declines at native scale, but
@@ -798,13 +805,14 @@ Updated: 2026-12-26 22:44 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-423 proposed. Resolve paired scores into normalized response
-  within each exposure and relative exposure weights using the
-  D-420 archive. Preserve all D-422 endpoints, both orders and
-  omissions. Verify positive endpoint scaling invariance. Compare
-  an equal average of normalized responses as a diagnostic only,
-  rescore matched controls consistently and check direct losses.
-  No new fits, selected scale, training or detector change.
+- D-424 proposed. Recover the missing inverse-covariance norm of
+  the true hidden injection by replaying the D-420 development fits
+  with identical keys and no tuning. Verify all archived projections
+  before using truth. At fixed template separate weighted signal
+  length from cosine alignment for each exposure and paired score.
+  Check direct target, all competitors and zero, both orders, all
+  contexts, matched controls, galaxy omissions and D-423 endpoints.
+  No physical light-loss or detection claim.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -867,6 +875,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_pairing.md docs/generated/P6_arc_lens_pairing.md docs/audits/P6_arc_lens_pairing_review.md
 cat docs/research/P6_arc_lens_scale.md docs/generated/P6_arc_lens_scale.md docs/audits/P6_arc_lens_scale_review.md
 cat docs/research/P6_arc_lens_interaction.md docs/generated/P6_arc_lens_interaction.md docs/audits/P6_arc_lens_interaction_review.md
 cat docs/research/P6_arc_lens_blocks.md docs/generated/P6_arc_lens_blocks.md docs/audits/P6_arc_lens_blocks_review.md
@@ -921,6 +930,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_pairing_report.py
 .venv/bin/python scripts/s3_arc_lens_scale_report.py
 .venv/bin/python scripts/s3_arc_lens_interaction_report.py
 .venv/bin/python scripts/s3_arc_lens_blocks_report.py

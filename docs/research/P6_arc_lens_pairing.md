@@ -40,3 +40,33 @@ comparisons are dependent simulations on existing D-420 outputs.
 No fitted weights, new observations, change to the live search or
 holdout. A response change still combines geometry and weighting
 within an exposure. It is not a pure shape measurement.
+
+## [Result](../generated/P6_arc_lens_pairing.md)
+
+In the primary joint switch, the change of response within the
+exposures leads every nearby decline. Weight changes partly offset
+each of them. In some pairs the individual responses move in
+opposite directions. The lead in absolute magnitude persists across
+orders and omissions. The sign of the average change depends on
+which nearby galaxy remains.
+
+Equal weighting preserves every primary nearby decline and recovers
+no full nearest wins. The direct wins stay the same. Equal weighting
+can still alter margins and the no-halo maximum. Keep the original
+combination. The next distinction is between the noise-weighted
+length of the actual injected signal and its alignment with the
+transferred template. They cannot be recovered separately from the
+D-420 projection and template energy alone.
+
+## Reproduction
+
+Use the [report](../../scripts/s3_arc_lens_pairing_report.py) in a
+checkout with Git history. It checks the D-420 archive at `88d3d45`
+and earlier verification inputs.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_pairing_report.py | diff -u docs/generated/P6_arc_lens_pairing.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_pairing.py
+```

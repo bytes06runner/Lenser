@@ -5887,3 +5887,8 @@ within individual exposures separately from exposure weights.
 Freeze the [paired score analysis](research/P6_arc_lens_pairing.md).
 Use D-420 draws only. Check both orders and equal weighting with
 the same aggregation applied to the no-halo reference.
+
+The [report](generated/P6_arc_lens_pairing.md) and
+[review](audits/P6_arc_lens_pairing_review.md) locate the primary
+nearby declines within the exposure responses. Equal weights do
+not remove them. Retain the existing combination.
