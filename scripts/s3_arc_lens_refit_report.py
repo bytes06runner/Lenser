@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts import s3_arc_lens_reference_report as L
 from scripts import s3_arc_exterior_repeat_report as X
+from scripts import s3_arc_refit_radius_report as G
 
 P,T,U,R,W = L.P,L.T,L.U,L.R,L.W
 fmt,ratio,line,table = T.fmt,T.ratio,T.line,T.table
@@ -46,6 +47,7 @@ def nested(gaps,outer):
 def inputs():
     maps,filters = L.prepare()
     rows = X.records()
+    G.locations(rows)
     prior,old,old_filters = L.inputs()
     if filters!=old_filters or [r['site'] for r in rows]!=[r['site'] for r in prior]:
         raise ValueError('roster mismatch')

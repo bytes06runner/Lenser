@@ -29,3 +29,16 @@ def test_repeated_wins_and_reversals():
         return {'cells':[[dict(near=a),dict(near=b)]]}
     pairs = [[d(True,False),d(False,True)],[d(True,True),d(True,True)]]
     assert M.transitions(pairs,0,1)==('3/4','1/2','1/4','1/4')
+
+
+def test_geometry_join_before_comparison(monkeypatch):
+    rows = [{'site':'example'}]
+    monkeypatch.setattr(M.L,'prepare',lambda:({},()))
+    monkeypatch.setattr(M.X,'records',lambda:rows)
+    monkeypatch.setattr(M.G,'locations',lambda r:r[0].update(d=np.array([0.,1.])))
+    def prior():
+        np.testing.assert_array_equal(rows[0]['d'],[0.,1.])
+        return [],{},()
+    monkeypatch.setattr(M.L,'inputs',prior)
+    with pytest.raises(ValueError,match='roster mismatch'):
+        M.inputs()
