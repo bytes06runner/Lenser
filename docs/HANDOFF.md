@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-26 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 21:11 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-418 complete. [Crossed limits](generated/P6_arc_lens_conflict.md)
+  and [review](audits/P6_arc_lens_conflict_review.md). The entire
+  no-halo filter resolves the 135499/114 B conflict in isolation.
+  With the original prediction A and B still have disjoint limits.
+  Only the complete control fit permits a shared nearby range among
+  tested swaps. No observable fix. Archive 25fb6ca, report 1465161.
+  No jobs pending. Holdout sealed.
+
+### Prior checkpoint
 - D-417 complete. [Bounds](generated/P6_arc_lens_bound.md) and
   [review](audits/P6_arc_lens_bound_review.md). At 135499/114 B the
   original fit cannot beat both rivals for any common retained
@@ -751,11 +760,16 @@ Updated: 2026-12-26 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-418 proposed. Use the same mathematical bounds on the crossed
-  prediction and filter maps CI and IC. Check which substitution
-  removes the conflict, whether the effect survives both exposure
-  pairs and omissions, and how the winning intervals change when
-  the direct halo term is held fixed. Do not tune a detector on truth.
+- D-419 proposed. Explain which part of the fitted filter changes
+  close competitor gaps. Review D-404 and D-405 first. The D-414
+  projections do not include cross-scene template and covariance
+  products. Freeze a matched development replay on all disks with
+  U.restore as in s3_arc_lens_cross.py, using the same noise keys.
+  Cross each transferred J template with each scene covariance and
+  recompute energies. Check original endpoints and D-418 bounds.
+  Keep all trials, both predictions, both exposure pairs, controls,
+  target vs rivals 29 and 23 at 135499/114 after scoring, and
+  omissions. No truth in the detector. No new score tuning.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -818,6 +832,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_conflict.md docs/generated/P6_arc_lens_conflict.md docs/audits/P6_arc_lens_conflict_review.md
 cat docs/research/P6_arc_lens_bound.md docs/generated/P6_arc_lens_bound.md docs/audits/P6_arc_lens_bound_review.md
 cat docs/research/P6_arc_lens_freeze.md docs/generated/P6_arc_lens_freeze.md docs/audits/P6_arc_lens_freeze_review.md
 cat docs/research/P6_arc_lens_margin.md docs/generated/P6_arc_lens_margin.md docs/audits/P6_arc_lens_margin_review.md
@@ -867,6 +882,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_conflict_report.py
 .venv/bin/python scripts/s3_arc_lens_bound_report.py
 .venv/bin/python scripts/s3_arc_lens_freeze_report.py
 .venv/bin/python scripts/s3_arc_lens_margin_report.py

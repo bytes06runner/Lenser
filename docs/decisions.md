@@ -5814,3 +5814,11 @@ Freeze the [conflict check](research/P6_arc_lens_conflict.md).
 Keep the matched no-halo scores fixed before scaling. Separate
 whole-filter substitutions from changes in the direct projection.
 Use the latter only for numerical attribution.
+
+The [component comparison](generated/P6_arc_lens_conflict.md)
+shows that the full control filter can remove the conflict within
+B while leaving incompatible limits between A and B. Only the
+complete control fit admits a common nearby interval among the
+tested combinations. Keep the original search. Trace the change
+in the physical template and covariance at fixed rival positions
+before considering a method that uses observed pixels alone.

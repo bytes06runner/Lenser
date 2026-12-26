@@ -1164,3 +1164,13 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   original fit cannot beat both rivals for any common retained
   fraction. CC permits a narrow nearby interval only in simulation.
   Archive 25fb6ca, report 4189731. No detector or holdout change.
+
+## 2026-12-26 21:11 IST | P6 Stage 3 | D-418 | 1465161
+
+- D-418 complete. [Crossed limits](generated/P6_arc_lens_conflict.md)
+  and [review](audits/P6_arc_lens_conflict_review.md). The entire
+  no-halo filter resolves the 135499/114 B conflict in isolation.
+  With the original prediction A and B still have disjoint limits.
+  Only the complete control fit permits a shared nearby range among
+  tested swaps. No observable fix. Archive 25fb6ca, report 1465161.
+  No jobs pending. Holdout sealed.

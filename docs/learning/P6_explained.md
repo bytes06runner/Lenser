@@ -1412,3 +1412,12 @@ removing it completely. In one patch, turning it down enough to
 beat one wrong answer let another wrong answer win. A narrow range
 worked when we also borrowed the fit from a no-halo simulation.
 We cannot borrow that picture for a real observation.
+
+### Why check both pictures together?
+
+[D-418](../generated/P6_arc_lens_conflict.md) tried the scoring
+filter from the no-halo simulation while keeping the drawing from
+the injected picture. Each pair could put the right spot first
+at some setting. A setting that worked for one failed on the other.
+Choosing a different setting after looking up each correct answer
+would make a test look better without helping on a new galaxy.
