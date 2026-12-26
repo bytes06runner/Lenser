@@ -88,16 +88,16 @@ def inputs():
     return rows,out,filters
 
 
-def individual(rows,data):
-    table('Original filter and joint switch', 'All disk pairs. H is direct, HM '
+def individual(rows,data,filters):
+    table('Every filter and switch', 'All disk pairs. H is direct, HM '
           'adds the control-fit residual, HP adds the prediction change instead, '
           'and F includes both. Leaders use the original tie rule. Control clearance '
           'applies only to the full map.',
-          ['Disk','Nearby','Pair','Map','j','Mode','Leader','Rivals','Target','Gap','Win','Clear'])
-    for r,n,k in product(rows,T.PAIRS,'BJ'):
-        item = data[r['site'],n,'II',k]
+          ['Disk','Nearby','Pair','Filter','Map','j','Mode','Leader','Rivals','Target','Gap','Win','Clear'])
+    for (c,k),r,n in product(filters,rows,T.PAIRS):
+        item = data[r['site'],n,c,k]
         for m,v in item['pos'].items():
-            line(r['site'],r['near'],n,k,r['j'],m,v['leader'],v['rivals'],fmt(v['target']),
+            line(r['site'],r['near'],n,c,k,r['j'],m,v['leader'],v['rivals'],fmt(v['target']),
                  fmt(v['gap']),v['near'],item['clear'] if m=='F' else 'N/A')
 
 
@@ -105,15 +105,15 @@ def summary(rows,data,filters):
     table('Nearest wins','Each entry counts pairs, except Repeat which counts disks '
           'winning both times. Lost and gained are relative to H. Clear compares F '
           'against the actual matched control and zero.',
-          ['Group','Filter','Switch','Mode','Win','Repeat','Lost','Gained','Clear'])
+          ['Group','Filter','Switch','Omit','Mode','Win','Repeat','Lost','Gained','Clear'])
     for group,sub in R.P.Q.strata(rows):
-        for c,k in filters:
-            pairs = [[data[r['site'],n,c,k] for n in T.PAIRS] for r in sub]
+        for (c,k),omit in product(filters,[None,*sorted({r['galaxy'] for r in sub})]):
+            pairs = [[data[r['site'],n,c,k] for n in T.PAIRS] for r in sub if r['galaxy']!=omit]
             seq = [d for pair in pairs for d in pair]
             old = [d['pos']['H']['near'] for d in seq]
             for m in MODES:
                 new = [d['pos'][m]['near'] for d in seq]
-                line(group,c,k,m,ratio(new),ratio(all(d['pos'][m]['near'] for d in pair) for pair in pairs),
+                line(group,c,k,omit if omit is not None else 'none',m,ratio(new),ratio(all(d['pos'][m]['near'] for d in pair) for pair in pairs),
                      ratio(a and not b for a,b in zip(old,new,strict=True)),
                      ratio(b and not a for a,b in zip(old,new,strict=True)),
                      ratio(d['clear'] for d in seq) if m=='F' else 'N/A')
@@ -153,7 +153,7 @@ def report():
           'P is the effect of changing the prediction from control to injected. '
           'The finite response HP requires the matched twin. It cannot be used as a '
           'blind search. The gap compares the nearest trial with the best rival or zero.\n')
-    individual(rows,data)
+    individual(rows,data,filters)
     summary(rows,data,filters)
 
 

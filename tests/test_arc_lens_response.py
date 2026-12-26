@@ -59,3 +59,26 @@ def test_parent_context_join(monkeypatch):
     assert seen==rows and len(out)==len(filters)*len(M.T.PAIRS)
     for v in out.values():
         np.testing.assert_allclose(v['HP']-v['H'],[-4.,0.])
+
+
+
+@pytest.mark.parametrize('peak,clear',[(1.,True),(2.,False),(3.,False)])
+def test_ties_and_control_cut(peak,clear):
+    r = dict(j=0,d=np.arange(3.),inside=np.array([True,False,False]))
+    maps = dict(H=np.array([1.,1.,0.]),HM=np.array([1.,.5,0.]),
+                HP=np.array([2.,1.,0.]),F=np.array([2.,.5,0.]))
+    ref = dict(gap=1.5,direct=dict(gap=0.),clear=clear)
+    d = dict(modes={'B':ref},control=np.array([peak,0.,0.]))
+    z = M.evaluate(maps,r,d,'B')
+    assert not z['pos']['H']['near'] and z['pos']['F']['near']
+    assert z['clear']==clear
+    ref['clear'] = not clear
+    with pytest.raises(ValueError,match='control comparison'):
+        M.evaluate(maps,r,d,'B')
+
+
+def test_disk_pooling_and_mixed_leads():
+    assert M.R.pooled([(1,[1.,3.]),(1,[4.,6.]),(2,[0.,0.])])==pytest.approx(1.75)
+    assert M.W.stable({'M','P'})=='mixed'
+    assert M.W.stable({'M','?'})=='mixed'
+    assert M.W.stable({'P'})=='P'
