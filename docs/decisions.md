@@ -5794,3 +5794,10 @@ smooth residual enters the score. The direct maps locate some nearby
 targets repeatedly, but both filters prefer a neighbor on another
 disk. Keep the detector unchanged. Bound the effect of reducing the
 smooth residual before investing in a suppression method.
+
+## D-417 · Bound smooth residual tolerance on the fresh exterior fits
+
+Use the [interval protocol](research/P6_arc_lens_bound.md). Keep
+the halo projection fixed and scale the smooth score in the matched
+control by the same fraction. Verify feasibility with an independent
+optimization. No fraction is proposed for deployment.
