@@ -5892,3 +5892,9 @@ The [report](generated/P6_arc_lens_pairing.md) and
 [review](audits/P6_arc_lens_pairing_review.md) locate the primary
 nearby declines within the exposure responses. Equal weights do
 not remove them. Retain the existing combination.
+
+## D-424 · Recover the hidden injection norm
+
+Freeze the [length and alignment replay](research/P6_arc_lens_norm.md).
+Reproduce every D-420 endpoint and augment the development record
+with signal energy only. Compare individual and stacked exposures.
