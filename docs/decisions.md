@@ -5905,3 +5905,9 @@ weighted length leads changes of the direct target in magnitude,
 while weighted alignment leads changes of its competitive margin.
 The nearest winners are unchanged. Preserve the detector and
 separate the prediction change from the original background error.
+
+## D-425 · Separate the control-fit residual from the prediction change
+
+Freeze the [paired response comparison](research/P6_arc_lens_response.md)
+on existing D-420 development projections. Hold the filter fixed
+and compare the target and competing locations in both orders.
