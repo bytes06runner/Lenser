@@ -5830,3 +5830,12 @@ reconstruction. Recompute projected energies for each template and
 covariance combination. Check every original endpoint, both prediction
 contexts, all moving rivals and the earlier residual bounds. Keep
 simulation-only interventions outside the detector.
+
+[Results](generated/P6_arc_lens_factors.md) and
+[review](audits/P6_arc_lens_factors_review.md). Pixel weighting moves
+the nearby full margins more consistently than the halo pattern.
+The sign varies by disk. The control weighting with the original
+pattern allows a common nearby interval only under a simulation-only
+reduction of the smooth residual. No unscaled swap locates the nearest
+trial there. Preserve the search and separate the covariance terms
+before attempting to change any weights.

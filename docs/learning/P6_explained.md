@@ -1421,3 +1421,18 @@ the injected picture. Each pair could put the right spot first
 at some setting. A setting that worked for one failed on the other.
 Choosing a different setting after looking up each correct answer
 would make a test look better without helping on a new galaxy.
+
+### D-419 · Which pixels does the search trust?
+
+The search compares a picture with the shape a halo might leave.
+It also decides which pixel differences to trust together. We
+changed those choices separately, borrowing each from a simulation
+of the galaxy without a halo. Near the injection, changing pixel
+weights moved the contest between locations more. Sometimes it
+favored the wrong location even more strongly.
+
+In the [comparison](../generated/P6_arc_lens_factors.md), the halo
+signal on its own sometimes led the search to the nearest spot.
+After the galaxy reconstruction error was added back, none of the
+nearby searches did. We know how to separate the two here because
+we made the simulation. A telescope gives us the combined image.

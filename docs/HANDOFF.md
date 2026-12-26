@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-26 21:11 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 21:44 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-419 complete. [Matched switches](generated/P6_arc_lens_factors.md)
+  and [review](audits/P6_arc_lens_factors_review.md). Weights move the
+  nearby full margins more than patterns across orders and omissions.
+  The sign varies by disk. The original pattern with control weights
+  admits a narrow shared interval only with truth-assisted residual
+  scaling. No unscaled full map wins nearest. Producer 217a1fe,
+  archive 6a30083, report b093dc7. No jobs pending. Holdout sealed.
+
+### Prior checkpoint
 - D-418 complete. [Crossed limits](generated/P6_arc_lens_conflict.md)
   and [review](audits/P6_arc_lens_conflict_review.md). The entire
   no-halo filter resolves the 135499/114 B conflict in isolation.
@@ -760,16 +769,18 @@ Updated: 2026-12-26 21:11 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-419 proposed. Explain which part of the fitted filter changes
-  close competitor gaps. Review D-404 and D-405 first. The D-414
-  projections do not include cross-scene template and covariance
-  products. Freeze a matched development replay on all disks with
-  U.restore as in s3_arc_lens_cross.py, using the same noise keys.
-  Cross each transferred J template with each scene covariance and
-  recompute energies. Check original endpoints and D-418 bounds.
-  Keep all trials, both predictions, both exposure pairs, controls,
-  target vs rivals 29 and 23 at 135499/114 after scoring, and
-  omissions. No truth in the detector. No new score tuning.
+- D-420 proposed. Identify which fitted uncertainty term drives the
+  D-419 weighting effect. Freeze a matched dev replay using D-419
+  fits, draws, pairs and both template and prediction contexts.
+  Review D-405 and scripts/s3_arc_covariance.py first. Split Cubic
+  covariance into the fitted measurement diagonal, source uncertainty
+  conditional on the lens and the lens increment. Unlike D-405 the
+  diagonal changes across scenes. Cross every block combination,
+  check positivity and whitened products, renormalize and reproduce
+  D-419 endpoints. Average marginal contributions over all switch
+  orders and check their sum. Report orders, interactions, omissions,
+  signed nearest margins, trial contrasts, direct-only scores,
+  controls and the 135499/114 rival bounds. Do not tune on truth.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -832,6 +843,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_factors.md docs/generated/P6_arc_lens_factors.md docs/audits/P6_arc_lens_factors_review.md
 cat docs/research/P6_arc_lens_conflict.md docs/generated/P6_arc_lens_conflict.md docs/audits/P6_arc_lens_conflict_review.md
 cat docs/research/P6_arc_lens_bound.md docs/generated/P6_arc_lens_bound.md docs/audits/P6_arc_lens_bound_review.md
 cat docs/research/P6_arc_lens_freeze.md docs/generated/P6_arc_lens_freeze.md docs/audits/P6_arc_lens_freeze_review.md
@@ -882,6 +894,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_factors_report.py
 .venv/bin/python scripts/s3_arc_lens_conflict_report.py
 .venv/bin/python scripts/s3_arc_lens_bound_report.py
 .venv/bin/python scripts/s3_arc_lens_freeze_report.py

@@ -1174,3 +1174,13 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   Only the complete control fit permits a shared nearby range among
   tested swaps. No observable fix. Archive 25fb6ca, report 1465161.
   No jobs pending. Holdout sealed.
+
+## 2026-12-26 21:44 IST | P6 Stage 3 | D-419 | ba82ed3
+
+- D-419 complete. [Matched switches](generated/P6_arc_lens_factors.md)
+  and [review](audits/P6_arc_lens_factors_review.md). Weights move the
+  nearby full margins more than patterns across orders and omissions.
+  The sign varies by disk. The original pattern with control weights
+  admits a narrow shared interval only with truth-assisted residual
+  scaling. No unscaled full map wins nearest. Producer 217a1fe,
+  archive 6a30083, report b093dc7. No jobs pending. Holdout sealed.

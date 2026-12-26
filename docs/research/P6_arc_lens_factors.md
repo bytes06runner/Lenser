@@ -76,3 +76,78 @@ by the same retained fraction. Verify D-418 matched-filter bounds
 and winners. Give each nearby pair and their common interval, galaxy
 omissions and both-pair results for every disk. These bounds diagnose
 conflicting rivals using truth. Do not select a fraction or a detector.
+
+## What the [replay](../generated/P6_arc_lens_factors.md) resolves
+
+With the original prediction, weighting changed the nearby full
+margin more than the pattern in absolute terms. The same ordering
+holds for grid contrasts and the alternate prediction, including
+the omission checks. It fails to generalize across the entire disk
+set. On the isolated nearby halo signal, even the margin ordering
+depends on which galaxy is included.
+
+A large change is not a reliable correction. With prediction I the
+average signed weighting effect hurts at 135499/114 and helps at
+38709/210. None of the full maps wins nearest in the nearby group.
+The direct halo maps win on the same subset across filter choices.
+The smooth residual can still overwhelm those peaks.
+
+With prediction I and no change to the pattern, borrowing only the
+control covariance (IIC) opens a narrow common interval against both
+rivals, both pairs and the other nearby disks, including the control
+check. This also requires artificially removing nearly all the smooth
+residual. The control pattern alone (ICI) leaves the conflict in
+place. Borrowing the whole filter (ICC) closes the common interval
+again. A control weighting is necessary among the tested common
+solutions and insufficient on its own at the actual residual level.
+The previous D-418 result covers matched patterns and weights only.
+
+The comparison isolates the influence of switching fitted quantities.
+It cannot tell us that the weights are miscalibrated, that the
+physical halo profile is correct or that a real observer could
+make these substitutions. Retain the original detector.
+
+## Physical interpretation and replay
+
+The pattern is the predicted change in brightness after bending the
+source light, applying the telescope blur and subtracting the change
+predicted from outside the hidden patch. It depends on the fitted
+galaxy even with a fixed physical halo. The weighting is a matrix,
+so it can downweight correlated errors across pixels. It includes
+a fitted hidden measurement variance as well as uncertainty in the
+reconstruction. The draws share Gaussian deviates across scene twins.
+Their shot amplitudes and fitted variances need not agree.
+
+There are precedents for taking both dependencies seriously.
+[Ephremidze et al.](https://arxiv.org/abs/2502.18571) found an apparent
+perturber in a cluster arc that did not persist under a different
+source model. [Nightingale et al.](https://arxiv.org/abs/2209.10566)
+found that changing the smooth lens mass model changed the candidate
+list in a Hubble survey. These are checks on modelling assumptions.
+Neither study measures the nearest-grid margin used here.
+
+The [producer](../../scripts/s3_arc_lens_factors.py) at `217a1fe`
+reads the development assets required by D-414. Run the following
+only in a clean checkout of that producer with the local inputs in
+place and no D-419 outputs. The seed, parent hashes, pair labels and
+configuration are in each archive's provenance. Keep the archives
+intact in a checkout of the completed experiment.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for batch in 0 1 2 3
+do
+    .venv/bin/python scripts/s3_arc_lens_factors.py "$batch" || exit 1
+done
+```
+
+To check just the archived results, use the same thread settings in
+a checkout containing the [report script](../../scripts/s3_arc_lens_factors_report.py)
+and full Git history. The script verifies the D-419 archive against
+`6a30083` and the D-414 inputs against their earlier pin.
+
+```sh
+.venv/bin/python scripts/s3_arc_lens_factors_report.py | diff -u docs/generated/P6_arc_lens_factors.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_factors.py
+```

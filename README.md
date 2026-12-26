@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_conflict.md) · [Review](docs/audits/P6_arc_lens_conflict_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_factors.md) · [Review](docs/audits/P6_arc_lens_factors_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -293,7 +293,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-418](docs/generated/P6_arc_lens_conflict.md) showed why success on a single exposure pair could mislead us. Borrowing the scoring filter from a no-halo simulation gave a possible setting for each pair separately, but the settings did not overlap.
 
-**Next question · D-419.** How much do the expected halo pattern and the way the detector weights pixels each change the competition between close locations?
+[D-419](docs/generated/P6_arc_lens_factors.md) separated the expected halo pattern from the weights given to pixels. Near the halo, changing the weights moved the gap between locations more. It sometimes helped the wrong location. No swap recovered the nearest spot with the reconstruction error still present.
+
+**Next question · D-420.** Which part of the weighting matters most — the estimated measurement noise, uncertainty in the galaxy’s light, or uncertainty in the lens?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 
