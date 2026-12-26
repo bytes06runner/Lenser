@@ -5807,3 +5807,10 @@ common fraction for the original nearby search. Conflicting rivals
 on a single exposure pair suffice. Freezing both parts at the
 no-halo twin permits a narrow interval. This is a simulation
 diagnostic with truth labels. Keep the detector unchanged.
+
+## D-418 · Cross the components of the residual bounds
+
+Freeze the [conflict check](research/P6_arc_lens_conflict.md).
+Keep the matched no-halo scores fixed before scaling. Separate
+whole-filter substitutions from changes in the direct projection.
+Use the latter only for numerical attribution.
