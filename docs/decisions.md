@@ -5881,3 +5881,9 @@ The projection leads the nearby joint declines at physical scale.
 Relative scale changes can reverse the attribution while preserving
 the final scores. Keep the filter and investigate normalized responses
 within individual exposures separately from exposure weights.
+
+## D-423 · Separate normalized response and exposure weighting
+
+Freeze the [paired score analysis](research/P6_arc_lens_pairing.md).
+Use D-420 draws only. Check both orders and equal weighting with
+the same aggregation applied to the no-halo reference.
