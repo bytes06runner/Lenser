@@ -5916,3 +5916,9 @@ The [comparison](generated/P6_arc_lens_response.md) finds a larger
 absolute effect from the baseline residual than from the change in
 prediction. A prediction change can still reverse a close contest.
 The matched control is a diagnostic. No subtraction enters the search.
+
+## D-426 · Check native control transfer across exterior refits
+
+Freeze the [control comparison](research/P6_arc_lens_reference.md).
+Measure same-pair filter mismatch and opposite-pair variation
+separately while keeping their effect on the strongest rival.
