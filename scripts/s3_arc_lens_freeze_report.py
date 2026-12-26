@@ -52,8 +52,30 @@ def contrast(direct,full,j):
     return change,cost
 
 
-def replay(r,name):
-    control,x = maps(C.average(r['cross'][name])[0])
+def build():
+    """Construct the maps from pinned projections before loading spatial labels."""
+    out = {}
+    for batch in range(2*len(C.L.PAIRS)):
+        path = C.C.path(batch)
+        if C.D.file_sha256(path)!=C.D.B.D.committed_sha(C.PIN,str(path.relative_to(ROOT))):
+            raise ValueError('changed projection archive')
+        doc = C.D.read_results(path)
+        name = doc['provenance']['config']['pair414']
+        for row in doc['results']['rows']:
+            z, = row['records']
+            key = (z['site'],name)
+            if key in out:
+                raise ValueError('duplicate projection')
+            out[key] = maps(C.average(z['exposures'])[0])
+    return out
+
+
+def replay(r,name,prepared):
+    control,x = prepared
+    check,other = maps(C.average(r['cross'][name])[0])
+    np.testing.assert_array_equal(check,control)
+    for k in NAMES:
+        np.testing.assert_array_equal(x[k],other[k])
     # CC is the upstream Cubic/Cubic choice here, not the scene label.
     ref = E.terms(r,'CC',name*2)
     for a,b in ((control,ref['control']),(x['HI'],ref['direct']),(x['II'],ref['full'])):
@@ -88,10 +110,14 @@ def measures(v,k):
                      z.get('change',0.),z.get('cost',0.)])
 
 
-def report(rows):
+def report():
+    prepared = build()
+    rows = C.read()
     for r in rows:
         C.replay(r)
-    data = {r['site']:[replay(r,n) for n in C.L.PAIRS] for r in rows}
+    data = {r['site']:[replay(r,n,prepared.pop((r['site'],n))) for n in C.L.PAIRS] for r in rows}
+    if prepared:
+        raise ValueError('unmatched projections')
     print('# D-416 · Does freezing the original fit recover the location?\n')
     print('[Protocol](../research/P6_arc_lens_freeze.md) · [Projections](P6_arc_lens_cross.md)\n')
     print('Development diagnostics. C uses the control fit and I the injected fit. '
@@ -138,4 +164,4 @@ def report(rows):
 
 
 if __name__=='__main__':
-    report(C.read())
+    report()

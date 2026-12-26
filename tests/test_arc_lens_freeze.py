@@ -35,3 +35,17 @@ def test_repeated_and_control_checks():
     pairs = [[arm(True),arm(False)],[arm(True),arm(True)]]
     assert F.compare(pairs,'CC')==['3/4','1/2','4/4','0/4','3/4','0/4','0/4','1/4']
     assert F.compare(pairs,'HC')[3]=='N/A'
+
+
+def test_all_maps_before_coordinate_loader(monkeypatch):
+    called = []
+    def prepared():
+        called.append('maps')
+        return {}
+    def labels():
+        assert called==['maps']
+        raise RuntimeError('label boundary')
+    monkeypatch.setattr(F,'build',prepared)
+    monkeypatch.setattr(F.C,'read',labels)
+    with pytest.raises(RuntimeError,match='label boundary'):
+        F.report()
