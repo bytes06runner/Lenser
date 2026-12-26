@@ -57,15 +57,32 @@ def equal(pair):
     return z,r[:,0]
 
 
+def controls():
+    out = {}
+    for batch in range(2*len(T.PAIRS)):
+        src = U.W.G.path(batch)
+        if U.W.D.file_sha256(src)!=U.W.D.B.D.committed_sha(U.W.PIN,str(src.relative_to(ROOT))):
+            raise ValueError('changed archive')
+        doc = U.W.D.read_results(src)
+        n = doc['provenance']['config']['pair414']
+        for row in doc['results']['rows']:
+            rec, = row['records']
+            ref = [item['cells']['CCCC'] for item in rec['exposures']]
+            out[rec['site'],n] = np.mean([np.array(v['q'][0])/np.sqrt(v['energy'])
+                                         for v in ref],axis=0)
+    return out
+
+
 def inputs():
     # Transform all pairs before the parent supplies any location labels.
     pairs = U.archive()
+    independent = controls()
     flat = {key:{mode:equal(pair) for mode,pair in cells.items()} for key,cells in pairs.items()}
     rows,data = U.inputs(paths)
     for r,n in product(rows,T.PAIRS):
         cells = flat.pop((r['site'],n))
         # CCC + J = CCCCC, row 1 is smooth score with control prediction.
-        ctrl = cells['CCC','J'][0][1]
+        ctrl = independent.pop((r['site'],n))
         for c in T.CTX:
             d = data[r['site'],n,c]
             out = d['equal'] = {}
@@ -79,7 +96,7 @@ def inputs():
                 out[k] = z
                 if c=='CCC' and k=='J':
                     R.close(m,ctrl)
-    if flat:
+    if flat or independent:
         raise ValueError('unused pairs')
     return rows,data
 
@@ -113,13 +130,14 @@ def comparison(rows,data):
           'means only equal declines. Loss and gain compare nearest wins under equal '
           'weighting against native for the listed map. Clear requires a full nearest '
           'win beating zero and the matched control using the corresponding weights.',
-          ['Group','Context','Map','Keep','Removed','New','Direct','Equal direct',
+          ['Group','Drop','Context','Map','Keep','Removed','New','Direct','Equal direct',
            'Lost','Gained','Full','Equal full','Lost','Gained','Clear','Equal clear'])
     for group,sub in R.P.Q.strata(rows):
-        for c in T.CTX:
-            seq = [data[r['site'],n,c] for r in sub for n in T.PAIRS]
-            for k in T.SUFFIX:
-                line(group,c,k,*counts(seq,k))
+        for omit in [None,*sorted({r['galaxy'] for r in sub})]:
+            for c in T.CTX:
+                seq = [data[r['site'],n,c] for r in sub if r['galaxy']!=omit for n in T.PAIRS]
+                for k in T.SUFFIX:
+                    line(group,'none' if omit is None else omit,c,k,*counts(seq,k))
     table('Equal minus native','Mean signed score changes for a given map. Pairs '
           'are averaged within disks, disks within galaxies and galaxies equally. '
           'Down counts are before pooling.',
