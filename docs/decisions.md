@@ -5869,3 +5869,9 @@ but lowers some direct scores relative to baseline and leaves every
 full nearest search unsuccessful. Keep the detector unchanged.
 Before altering the weighting, separate changes in the projected
 halo response from changes in score normalization.
+
+## D-422 · Separate projected halo response and score normalization
+
+Freeze the [projection audit](research/P6_arc_lens_scale.md) on
+D-420. Check both replacement orders, common and endpoint-dependent
+scaling, all ranks and the earlier direct and full gap changes.
