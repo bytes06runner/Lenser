@@ -5928,3 +5928,9 @@ prediction error still leaves differences large enough to displace
 the peak. Exterior refit variation dominates mean absolute margin
 changes. Reject cross-pair subtraction. Diagnose the variation
 using the archived prediction and filter crosses.
+
+## D-427 · Split the native control variation
+
+Freeze the [nested attribution](research/P6_arc_lens_refit.md).
+Compare changes of control prediction and control scoring filter
+while holding the receiving injection fixed.
