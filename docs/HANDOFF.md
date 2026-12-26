@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-26 21:05 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-417 complete. [Bounds](generated/P6_arc_lens_bound.md) and
+  [review](audits/P6_arc_lens_bound_review.md). At 135499/114 B the
+  original fit cannot beat both rivals for any common retained
+  fraction. CC permits a narrow nearby interval only in simulation.
+  Archive 25fb6ca, report 4189731. No detector or holdout change.
+
+### Prior checkpoint
 - D-416 complete. [Fit freezes](generated/P6_arc_lens_freeze.md) and
   [audit](audits/P6_arc_lens_freeze_review.md). The direct maps repeatedly
   locate the nearest trial at 135499/113 and 38709/210. Adding the
@@ -744,12 +751,11 @@ Updated: 2026-12-26 21:05 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-417 proposed. Use D-414 projections to bound how much smooth
-  residual can remain while the true nearest trial beats all
-  competitors, zero and matched controls. Compare the original II
-  and control-frozen CC maps. Require both pairs for each disk.
-  Check the blocker at 135499/114 separately. No truth-based tuning
-  or changes to the detector.
+- D-418 proposed. Use the same mathematical bounds on the crossed
+  prediction and filter maps CI and IC. Check which substitution
+  removes the conflict, whether the effect survives both exposure
+  pairs and omissions, and how the winning intervals change when
+  the direct halo term is held fixed. Do not tune a detector on truth.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -812,6 +818,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_bound.md docs/generated/P6_arc_lens_bound.md docs/audits/P6_arc_lens_bound_review.md
 cat docs/research/P6_arc_lens_freeze.md docs/generated/P6_arc_lens_freeze.md docs/audits/P6_arc_lens_freeze_review.md
 cat docs/research/P6_arc_lens_margin.md docs/generated/P6_arc_lens_margin.md docs/audits/P6_arc_lens_margin_review.md
 cat docs/research/P6_arc_lens_cross.md docs/generated/P6_arc_lens_cross.md docs/audits/P6_arc_lens_cross_review.md
@@ -860,6 +867,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_bound_report.py
 .venv/bin/python scripts/s3_arc_lens_freeze_report.py
 .venv/bin/python scripts/s3_arc_lens_margin_report.py
 .venv/bin/python scripts/s3_arc_lens_cross_report.py

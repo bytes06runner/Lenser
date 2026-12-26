@@ -1403,3 +1403,12 @@ mistakes could make the wrong spot win even when the isolated halo
 pointed to the right one. On another patch the halo alone pointed
 to a neighbor. Removing background mistakes and telling close
 neighbors apart are separate problems.
+
+### Could we just turn down the background errors?
+
+[D-417](../generated/P6_arc_lens_bound.md) checked every possible
+strength between leaving all the background error in place and
+removing it completely. In one patch, turning it down enough to
+beat one wrong answer let another wrong answer win. A narrow range
+worked when we also borrowed the fit from a no-halo simulation.
+We cannot borrow that picture for a real observation.

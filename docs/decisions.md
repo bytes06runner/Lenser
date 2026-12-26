@@ -5801,3 +5801,9 @@ Use the [interval protocol](research/P6_arc_lens_bound.md). Keep
 the halo projection fixed and scale the smooth score in the matched
 control by the same fraction. Verify feasibility with an independent
 optimization. No fraction is proposed for deployment.
+
+The [interval check](generated/P6_arc_lens_bound.md) rejects any
+common fraction for the original nearby search. Conflicting rivals
+on a single exposure pair suffice. Freezing both parts at the
+no-halo twin permits a narrow interval. This is a simulation
+diagnostic with truth labels. Keep the detector unchanged.

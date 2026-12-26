@@ -1156,3 +1156,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   residual from even a control-only fit erases those wins. At 135499/114
   the direct signal itself favours a close neighbor. The ordering
   recheck at 6817716 was identical. No jobs pending. Holdout sealed.
+
+## 2026-12-26 21:09 IST | P6 Stage 3 | D-417 | 4189731
+
+- D-417 complete. [Bounds](generated/P6_arc_lens_bound.md) and
+  [review](audits/P6_arc_lens_bound_review.md). At 135499/114 B the
+  original fit cannot beat both rivals for any common retained
+  fraction. CC permits a narrow nearby interval only in simulation.
+  Archive 25fb6ca, report 4189731. No detector or holdout change.

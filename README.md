@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_freeze.md) · [Review](docs/audits/P6_arc_lens_freeze_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_bound.md) · [Review](docs/audits/P6_arc_lens_bound_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -289,7 +289,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-416](docs/generated/P6_arc_lens_freeze.md) found that the halo alone pointed to the right spot in some patches. Even a reconstruction made without the halo left errors that erased those wins. In another patch the isolated halo favored a close neighbor.
 
-**Next question · D-417.** How much background error can remain before the true location loses?
+[D-417](docs/generated/P6_arc_lens_bound.md) found a patch where reducing the background error enough to beat one wrong location let another win. No uniform reduction worked there with the original fit.
+
+**Next question · D-418.** Which part of the no-halo reference changes that conflict?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 
