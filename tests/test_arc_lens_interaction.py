@@ -52,3 +52,8 @@ def test_better_full_gap_can_hide_weaker_halo():
     np.testing.assert_allclose(T.movement(x,y,0),[-2.,6.,0.,4.])
     assert T.change_label(x[0,0],y[0,0])=='-'
     assert T.change_label(2.,2.+1e-9)=='='
+
+
+def test_exact_rivals_distinguish_near_tie_and_include_zero():
+    assert T.exact_label(np.array([1.,0.,-1e-12]),0)=='1, zero'
+    assert T.exact_label(np.array([1.,-1e-12,-2.]),0)=='zero'

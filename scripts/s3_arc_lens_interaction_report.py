@@ -50,6 +50,17 @@ def assemble(grid,pred,c):
     return out
 
 
+def exact_rivals(z,j):
+    other = np.arange(len(z))!=j
+    top = z[other].max()
+    return np.flatnonzero(other & (z==top)),top
+
+
+def exact_label(z,j):
+    indices,_ = exact_rivals(np.r_[z,0.],j)
+    return F.B.labels(indices,len(z))
+
+
 def movement(before,after,j):
     """Separate the fixed-competitor contributions from the cost of reopening."""
     if (before.ndim!=2 or before.shape!=after.shape or before.shape[0]!=2
@@ -58,12 +69,8 @@ def movement(before,after,j):
         raise ValueError('invalid score components')
     a,b = np.pad(np.stack([before,after]),((0,0),(0,0),(0,1)))
     x,y = a.sum(axis=0),b.sum(axis=0)
-    def rivals(z):
-        other = np.arange(len(z))!=j
-        top = z[other].max()
-        return np.flatnonzero(other & (z==top)),top
-    i,u = rivals(x)
-    k,v = rivals(y)
+    i,u = exact_rivals(x,j)
+    k,v = exact_rivals(y,j)
     delta = b-a
     fixed = delta[:,j]-delta[:,i].mean(axis=1)
     reverse = delta[:,j]-delta[:,k].mean(axis=1)
@@ -177,7 +184,8 @@ def components(rows,data):
           ['Group','Drop','Context','Step','Fixed h','Fixed m','Cost','Full change',
            'Abs change','Cost positive','Direct target change','Direct fixed','Direct cost',
            'Direct gap change','Target down','Direct gap down','Direct wins lost',
-           'Direct wins gained','Selection','Abs selection'])
+           'Direct wins gained','Selection','Abs selection','Abs direct target change',
+           'Abs direct gap change'])
     for group,sub in R.P.Q.strata(rows):
         for omit in [None,*sorted({r['galaxy'] for r in sub})]:
             keep = [r for r in sub if r['galaxy']!=omit]
@@ -185,7 +193,7 @@ def components(rows,data):
                 def stats(d):
                     a = d['changes'][step]
                     s = d['selection']
-                    return np.r_[a,abs(a[3]),s,abs(s)]
+                    return np.r_[a,abs(a[3]),s,abs(s),abs(a[4]),abs(a[7])]
                 v = R.pooled([(r['galaxy'],[stats(data[r['site'],n,c]) for n in PAIRS]) for r in keep])
                 seq = [data[r['site'],n,c] for r in keep for n in PAIRS]
                 pairs = [(d['modes'][step[0]],d['modes'][step[1]]) for d in seq]
@@ -195,15 +203,18 @@ def components(rows,data):
                      ratio(change_label(a['direct']['gap'],b['direct']['gap'])=='-' for a,b in pairs),
                      ratio(a['direct']['near'] and not b['direct']['near'] for a,b in pairs),
                      ratio(b['direct']['near'] and not a['direct']['near'] for a,b in pairs),
-                     fmt(v[9]),fmt(v[10]))
+                     *map(fmt,v[9:]))
 
 
 def details(rows,data):
     table('Primary comparison by pair','III keeps the original prediction, pattern '
           'and measurement variance. The change goes from additive A to joint J. '
-          'A negative gap means the nearest candidate loses. The control uses the '
+          'A negative gap means the nearest candidate loses. Exact rival labels use '
+          'the ties in the decomposition. Other labels use the earlier tolerance. '
+          'The control uses the '
           'original no-halo filter and includes zero.',
-          ['Disk','Nearby','Pair','Target','A rival','J rival','B gap','A gap','J gap',
+          ['Disk','Nearby','Pair','Target','Exact A','Exact J','A rival','J rival',
+           'B gap','A gap','J gap',
            'Fixed h','Fixed m','Cost','AJ change','Selection','Control maximum',
            'B direct target','A direct target','J direct target',
            'B direct gap','A direct gap','J direct gap'])
@@ -211,7 +222,9 @@ def details(rows,data):
         for n in PAIRS:
             d = data[r['site'],n,'III']
             z = d['modes']
-            line(r['site'],r['near'],n,r['j'],z['A']['rivals'],z['J']['rivals'],
+            line(r['site'],r['near'],n,r['j'],
+                 *[exact_label(z[k]['full'],r['j']) for k in 'AJ'],
+                 z['A']['rivals'],z['J']['rivals'],
                  *[fmt(z[k]['gap']) for k in 'BAJ'],*map(fmt,d['changes']['AJ'][:4]),
                  fmt(d['selection']),fmt(max(0.,d['control'].max())),
                  *[fmt(z[k]['target']) for k in 'BAJ'],
@@ -245,6 +258,22 @@ def bounds(rows,data,index):
         line(site,n,c,k,j,i,fmt(h),fmt(m),fmt(h+m))
 
 
+def primary(rows,data):
+    table('Nearby, original context','The unscaled full margin must be positive for '
+          'a unique nearest win. A decline compares the isolated halo response with B. '
+          'Counts use both pairs on each nearby disk. Mean scores weight galaxies equally.',
+          ['Map','Full gap','Full wins','Direct wins','Direct target down','Direct gap down'])
+    nearby = [r for r in rows if r['near']]
+    for k in MODES:
+        disks = [[data[r['site'],n,'III']['modes'] for n in PAIRS] for r in nearby]
+        pairs = [(x['B'],x[k]) for disk in disks for x in disk]
+        mean = R.pooled([(r['galaxy'],[x[k]['gap'] for x in disk])
+                         for r,disk in zip(nearby,disks,strict=True)])
+        line(k,fmt(mean),ratio(z['near'] for _,z in pairs),ratio(z['direct']['near'] for _,z in pairs),
+             ratio(change_label(b['target'],z['target'])=='-' for b,z in pairs),
+             ratio(change_label(b['direct']['gap'],z['direct']['gap'])=='-' for b,z in pairs))
+
+
 def report():
     rows,data,index = inputs()
     print('# D-421 · Do source and lens effects add up?\n')
@@ -259,6 +288,7 @@ def report():
           'score changes (S + L − B). H restores only the direct interaction to A. '
           'M restores only the smooth interaction to A. Direct means isolated halo '
           'score h. Full means h plus smooth residual m. A, H and M are artificial.\n')
+    primary(rows,data)
     details(rows,data)
     summary(rows,data)
     components(rows,data)
