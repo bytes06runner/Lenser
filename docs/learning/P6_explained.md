@@ -1451,3 +1451,18 @@ could change with the exposure. We still could not locate the nearest
 spot with the galaxy reconstruction error present. Swapping estimates
 from a simulation without a halo tells us what the calculation reacts
 to. It does not tell us which estimate is physically correct.
+
+### D-421 · Can the score improve while the halo looks weaker?
+
+Imagine the right spot and the wrong spot both lose points. If the
+wrong spot loses more, the right spot catches up even though its own
+score fell. That is why we check the halo score separately from its
+lead over the strongest alternative.
+
+In the [simulation comparison](../generated/P6_arc_lens_interaction.md),
+we measured how changing the galaxy and lens uncertainties together
+differed from adding the individual effects. Most of the average
+extra gain near the halo came from how the leftover galaxy image
+was scored. Some isolated halo scores fell relative to the original
+method. No full search picked the nearest spot. We kept the detector
+unchanged.

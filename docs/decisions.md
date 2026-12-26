@@ -5861,3 +5861,11 @@ Freeze the [archived comparison](research/P6_arc_lens_interaction.md).
 Test additivity before maximizing over locations. Keep direct halo
 response, smooth reconstruction errors and competition from other
 positions separate. Preserve the original detector and all earlier runs.
+
+The [comparison](generated/P6_arc_lens_interaction.md) finds that
+additive scores suffice for the primary shared interval only with
+truth-assisted residual reduction. The joint map widens that interval
+but lowers some direct scores relative to baseline and leaves every
+full nearest search unsuccessful. Keep the detector unchanged.
+Before altering the weighting, separate changes in the projected
+halo response from changes in score normalization.

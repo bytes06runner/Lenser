@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-26 22:11 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 22:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-421 complete. [Interaction](generated/P6_arc_lens_interaction.md)
+  and [audit](audits/P6_arc_lens_interaction_review.md). In III the
+  additive map already admits a narrow shared interval with artificial
+  smooth suppression. The joint map widens it. Its extra full margin
+  over the additive map comes mainly from smooth scoring. Direct
+  target scores sometimes fall relative to baseline despite unchanged
+  nearby direct wins. No full nearest win. Archive 88d3d45, report
+  68da4e4. No pending jobs. Original detector unchanged, holdout sealed.
+
+### Prior checkpoint
 - D-420 complete. [Uncertainty terms](generated/P6_arc_lens_blocks.md)
   and [audit](audits/P6_arc_lens_blocks_review.md). Source and lens
   uncertainty have similar absolute effects on nearby nearest margins.
@@ -780,18 +790,18 @@ Updated: 2026-12-26 22:11 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-421 proposed. Use the archived D-420 projections only. Find
-  whether changing S and L together works in the scaled comparison
-  because their effects add up, interact, or change which rival wins.
-  Freeze the analysis before reading new contrasts. At each fixed M,
-  template and prediction, form the additive score map from the
-  S-only and L-only maps minus baseline. Compare to the actual joint
-  map. Separate direct halo and smooth residual terms. Verify the
-  interaction identity per trial, then decompose margin changes into
-  fixed-rival change and cost of reopening all rivals including zero.
-  Check both pairs, controls, 135499/114 rivals 29 and 23, omissions,
-  and D-417 strict bounds. Reproduce D-420 endpoints. No chosen
-  scaling, no new fits or training, no detector or holdout change.
+- D-422 proposed. Use only D-420 projections to trace where the
+  direct halo score falls. Freeze the comparison first. For B to J
+  and each single switch, separate the paired numerator mean(q) and
+  normalization 1/sqrt(mean(E)) by averaging both replacement orders.
+  Verify exact recomposition for each trial and compare to D-421.
+  A common template rescaling cancels in the normalized endpoint
+  but changes the attribution, so keep the physical bank scale fixed,
+  check rescaling sensitivity and avoid claiming physical light loss.
+  Compare direct and smooth terms, target and fixed or moving rivals,
+  both pairs, contexts, matched control clearance and galaxy omissions.
+  Do not treat the artificial A map as a filter with a unique energy.
+  No selected scaling, new fits or detector change.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -854,6 +864,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_interaction.md docs/generated/P6_arc_lens_interaction.md docs/audits/P6_arc_lens_interaction_review.md
 cat docs/research/P6_arc_lens_blocks.md docs/generated/P6_arc_lens_blocks.md docs/audits/P6_arc_lens_blocks_review.md
 cat docs/research/P6_arc_lens_factors.md docs/generated/P6_arc_lens_factors.md docs/audits/P6_arc_lens_factors_review.md
 cat docs/research/P6_arc_lens_conflict.md docs/generated/P6_arc_lens_conflict.md docs/audits/P6_arc_lens_conflict_review.md
@@ -906,6 +917,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_interaction_report.py
 .venv/bin/python scripts/s3_arc_lens_blocks_report.py
 .venv/bin/python scripts/s3_arc_lens_factors_report.py
 .venv/bin/python scripts/s3_arc_lens_conflict_report.py

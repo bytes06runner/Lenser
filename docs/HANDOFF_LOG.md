@@ -1196,3 +1196,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   terms plus truth-assisted residual scaling. No unscaled full map
   wins nearest. Producer 4fb48be, archive 88d3d45, report 5cb7df6.
   Detector unchanged. No jobs pending. Holdout sealed.
+
+## 2026-12-26 22:28 IST | P6 Stage 3 | D-421 | 68da4e4
+
+- D-421 complete. [Interaction](generated/P6_arc_lens_interaction.md)
+  and [audit](audits/P6_arc_lens_interaction_review.md). In III the
+  additive map already admits a narrow shared interval with artificial
+  smooth suppression. The joint map widens it. Its extra full margin
+  over the additive map comes mainly from smooth scoring. Direct
+  target scores sometimes fall relative to baseline despite unchanged
+  nearby direct wins. No full nearest win. Archive 88d3d45, report
+  68da4e4. No pending jobs. Original detector unchanged, holdout sealed.

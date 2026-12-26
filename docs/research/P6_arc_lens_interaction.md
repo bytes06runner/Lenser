@@ -64,3 +64,49 @@ A feasible A means additive score changes suffice for that bound.
 A difference between J and A implicates nonadditivity in the score,
 without establishing a physical cause. No selected fraction, threshold,
 new fit, detector change, blind search or holdout.
+
+## What the [report](../generated/P6_arc_lens_interaction.md) shows
+
+**The primary scaled result does not require a nonlinear score effect.**
+In context III, adding the separate score changes gives a narrow
+shared interval even against the matched control. Using the joint
+map widens it. Restoring the interaction on the direct term alone
+also allows an interval. Restoring it on the smooth term alone
+closes the interval. The limiting rivals come from 135499/114.
+The upper constraint moves from pair A to pair B between the
+additive and joint maps. Other contexts differ, so this finding
+does not extend to every choice of fitted components.
+
+**At full residual strength, the joint score changes the gap without
+solving the search.** Compared with A, J helps the nearby mean under
+each galaxy omission. The gain in the original context comes mainly
+from moving the smooth residual relative to the existing rival.
+The competing location stays the same there. In contrast, going
+from B to J incurs a cost from moving rivals and the net change
+reverses sign depending on which nearby galaxy is omitted. Even
+the source switch alone has a better mean full gap than J here.
+None gives a full nearest win.
+
+**The halo response is not protected.** B, A and J give the same
+nearby direct wins. Yet J lowers the isolated target score in some
+pairs relative to B and reduces its separation from the best
+competitor in others. A change in this normalized score does not
+measure a loss of physical light. A positive average or a wider
+interval cannot certify safe subtraction. The scaling test uses
+information only available in simulations and would require removing
+almost all the smooth residual.
+
+## Reproduction
+
+The [report script](../../scripts/s3_arc_lens_interaction_report.py)
+uses the D-420 projections committed at `88d3d45`. Earlier archives
+supply inherited geometry, provenance and endpoint checks. No new
+fit or noise draw is needed. Use a checkout with full Git history
+and the project environment.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_interaction_report.py | diff -u docs/generated/P6_arc_lens_interaction.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_interaction.py
+```
