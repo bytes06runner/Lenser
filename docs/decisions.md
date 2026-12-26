@@ -5854,3 +5854,10 @@ term leads on grid contrasts. Only swaps including both terms allow
 a common nearby interval after truth-assisted scaling. No full map
 wins nearest. Keep the detector unchanged. Use archived maps to
 separate additive changes, interactions and changes of rival.
+
+## D-421 · Distinguish score interaction from rival changes
+
+Freeze the [archived comparison](research/P6_arc_lens_interaction.md).
+Test additivity before maximizing over locations. Keep direct halo
+response, smooth reconstruction errors and competition from other
+positions separate. Preserve the original detector and all earlier runs.
