@@ -5875,3 +5875,9 @@ halo response from changes in score normalization.
 Freeze the [projection audit](research/P6_arc_lens_scale.md) on
 D-420. Check both replacement orders, common and endpoint-dependent
 scaling, all ranks and the earlier direct and full gap changes.
+
+[Results](generated/P6_arc_lens_scale.md) and [audit](audits/P6_arc_lens_scale_review.md).
+The projection leads the nearby joint declines at physical scale.
+Relative scale changes can reverse the attribution while preserving
+the final scores. Keep the filter and investigate normalized responses
+within individual exposures separately from exposure weights.

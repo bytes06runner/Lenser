@@ -1207,3 +1207,12 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   target scores sometimes fall relative to baseline despite unchanged
   nearby direct wins. No full nearest win. Archive 88d3d45, report
   68da4e4. No pending jobs. Original detector unchanged, holdout sealed.
+
+## 2026-12-26 22:44 IST | P6 Stage 3 | D-422 | 2d33666
+
+- D-422 complete. [Projection and scale](generated/P6_arc_lens_scale.md)
+  and [audit](audits/P6_arc_lens_scale_review.md). The weighted
+  projection leads the primary nearby declines at native scale, but
+  scaling the destination alone changes attribution without moving
+  a score. Common rescaling leaves the split unchanged. Report
+  2d33666, archive 88d3d45. Detector unchanged. Holdout sealed.

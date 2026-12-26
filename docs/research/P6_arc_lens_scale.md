@@ -48,3 +48,37 @@ averaging galaxies equally. Call an absolute lead stable at native
 scale only across orders, order average and omissions. This is a
 sensitivity calculation. No tuning, new fits, detector change or
 holdout access. A weakened score does not measure physical light loss.
+
+## Reading the [tables](../generated/P6_arc_lens_scale.md)
+
+At the archived physical scale the weighted projection has the
+larger mean absolute contribution to the primary direct target
+change. It leads in every nearby decline on the joint switch.
+The average signed target change is positive nearby but reverses
+when one of the nearby galaxies is omitted. A mean gain can coexist
+with several declines. The inverse norm partly cancels the mean
+direct margin gain against the old rival. For the full margin, the
+largest positive signed contribution comes from the smooth projection
+and reopening rivals costs part of that gain.
+
+The template stays fixed across this switch. The weighted projection
+can change because the metric changes. It cannot identify an error
+in the physical shape. Doubling only the destination template swaps
+the assigned driver in every nearby decline without changing any
+endpoint. This reflects the units chosen for artificial intermediate
+products. Neither a scoring defect nor a physical signal loss follows.
+Keep the detector unchanged. Separate within-exposure responses from
+the relative energy weights of the exposures next.
+
+## Replay
+
+The [report](../../scripts/s3_arc_lens_scale_report.py) verifies the
+D-420 archive at `88d3d45` and replays D-421. Use a checkout with
+full Git history and the project environment.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_scale_report.py | diff -u docs/generated/P6_arc_lens_scale.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_scale.py
+```

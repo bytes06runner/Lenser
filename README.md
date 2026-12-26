@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_interaction.md) · [Review](docs/audits/P6_arc_lens_interaction_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_scale.md) · [Review](docs/audits/P6_arc_lens_scale_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -299,7 +299,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-421](docs/generated/P6_arc_lens_interaction.md) checked whether the galaxy and lens effects add up. Combining them improved the average gap over simple addition near the halo, mostly through the leftover galaxy image. Some isolated halo scores fell relative to the original method. No full search found the nearest spot.
 
-**Next question · D-422.** When the halo score falls, how much comes from the match to the expected pattern and how much comes from the way that match is scaled?
+[D-422](docs/generated/P6_arc_lens_scale.md) found that changing the units of one template could reverse which part of the calculation seemed responsible for a weaker halo score. The score itself stayed identical.
+
+**Next question · D-423.** Does each exposure respond differently, or does the search change how much it relies on each exposure?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

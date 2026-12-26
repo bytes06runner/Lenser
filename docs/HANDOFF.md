@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-26 22:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 22:44 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-422 complete. [Projection and scale](generated/P6_arc_lens_scale.md)
+  and [audit](audits/P6_arc_lens_scale_review.md). The weighted
+  projection leads the primary nearby declines at native scale, but
+  scaling the destination alone changes attribution without moving
+  a score. Common rescaling leaves the split unchanged. Report
+  2d33666, archive 88d3d45. Detector unchanged. Holdout sealed.
+
+### Prior checkpoint
 - D-421 complete. [Interaction](generated/P6_arc_lens_interaction.md)
   and [audit](audits/P6_arc_lens_interaction_review.md). In III the
   additive map already admits a narrow shared interval with artificial
@@ -790,18 +798,13 @@ Updated: 2026-12-26 22:28 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-422 proposed. Use only D-420 projections to trace where the
-  direct halo score falls. Freeze the comparison first. For B to J
-  and each single switch, separate the paired numerator mean(q) and
-  normalization 1/sqrt(mean(E)) by averaging both replacement orders.
-  Verify exact recomposition for each trial and compare to D-421.
-  A common template rescaling cancels in the normalized endpoint
-  but changes the attribution, so keep the physical bank scale fixed,
-  check rescaling sensitivity and avoid claiming physical light loss.
-  Compare direct and smooth terms, target and fixed or moving rivals,
-  both pairs, contexts, matched control clearance and galaxy omissions.
-  Do not treat the artificial A map as a filter with a unique energy.
-  No selected scaling, new fits or detector change.
+- D-423 proposed. Resolve paired scores into normalized response
+  within each exposure and relative exposure weights using the
+  D-420 archive. Preserve all D-422 endpoints, both orders and
+  omissions. Verify positive endpoint scaling invariance. Compare
+  an equal average of normalized responses as a diagnostic only,
+  rescore matched controls consistently and check direct losses.
+  No new fits, selected scale, training or detector change.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -864,6 +867,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_scale.md docs/generated/P6_arc_lens_scale.md docs/audits/P6_arc_lens_scale_review.md
 cat docs/research/P6_arc_lens_interaction.md docs/generated/P6_arc_lens_interaction.md docs/audits/P6_arc_lens_interaction_review.md
 cat docs/research/P6_arc_lens_blocks.md docs/generated/P6_arc_lens_blocks.md docs/audits/P6_arc_lens_blocks_review.md
 cat docs/research/P6_arc_lens_factors.md docs/generated/P6_arc_lens_factors.md docs/audits/P6_arc_lens_factors_review.md
@@ -917,6 +921,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_scale_report.py
 .venv/bin/python scripts/s3_arc_lens_interaction_report.py
 .venv/bin/python scripts/s3_arc_lens_blocks_report.py
 .venv/bin/python scripts/s3_arc_lens_factors_report.py

@@ -1466,3 +1466,13 @@ extra gain near the halo came from how the leftover galaxy image
 was scored. Some isolated halo scores fell relative to the original
 method. No full search picked the nearest spot. We kept the detector
 unchanged.
+
+### D-422 · Can we blame the scoring formula?
+
+The detector measures a weighted match and divides by the size of
+the expected pattern. The match moved more in the nearby cases
+where the halo score fell. But changing the units of only the
+second pattern reversed which part appeared responsible while the
+final score stayed the same. The [experiment](../generated/P6_arc_lens_scale.md)
+gives us a reason to check quantities that stay the same under this
+change of units.
