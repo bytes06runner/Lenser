@@ -136,10 +136,10 @@ def inputs(decompose=paths):
         raise ValueError('incomplete roster')
     return rows,data
 
-def direction(x,y):
+def direction(x,y,labels='QN'):
     if np.isclose(x,y,atol=T.B.TOL,rtol=T.B.TOL):
         return '?'
-    return 'Q' if x>y else 'N'
+    return labels[0] if x>y else labels[1]
 
 
 def pool(rows,data,c,k,s):
@@ -158,7 +158,7 @@ def down(d,k):
     return T.change_label(d['modes']['B']['target'],d['modes'][k]['target'])=='-'
 
 
-def headline(rows,data,scales=SCALES,orders=ORDERS):
+def headline(rows,data,scales=SCALES,orders=ORDERS,labels='QN'):
     table('Direct halo target','III is primary. Compare each destination to B. '
           'Signed columns sum to the change. Absolute values follow order averaging '
           'within each comparison. Each code reads order mean, first factor first, '
@@ -177,18 +177,18 @@ def headline(rows,data,scales=SCALES,orders=ORDERS):
                     keep = [r for r in sub if r['galaxy']!=omit]
                     stats,seq = pool(keep,data,c,k,scale)
                     target = stats['target']
-                    codes = ''.join(direction(*v[2:]) for v in target)
+                    codes = ''.join(direction(*v[2:],labels) for v in target)
                     leads.update(codes)
                     if omit is None:
                         main,lead = target[0],codes
                         declines = [d for d in seq if down(d,k)]
-                        drivers = [direction(*(-d['trace'][k,scale]['target'][0])) for d in declines]
-                        counts = (ratio(down(d,k) for d in seq),*[drivers.count(v) for v in 'QN?'],
+                        drivers = [direction(*(-d['trace'][k,scale]['target'][0]),labels) for d in declines]
+                        counts = (ratio(down(d,k) for d in seq),*[drivers.count(v) for v in labels+'?'],
                                   ratio(d['modes'][k]['clear'] for d in seq))
                     if scale==1. or (c=='III' and k=='J'):
                         for name,v in zip(orders,target,strict=True):
                             details.append((group,'none' if omit is None else omit,c,k,scale,name,
-                                            *map(fmt,v),direction(*v[2:])))
+                                            *map(fmt,v),direction(*v[2:],labels)))
                 stable = W.stable(leads) if scale==1. else 'N/A'
                 line(group,c,k,scale,*map(fmt,main),lead,stable,*counts)
     table('Orders and omissions','Drop omits one galaxy. Signed and absolute '
@@ -218,6 +218,27 @@ def margins(rows,data):
                 fields = [*stats['direct'][0,:2],*costs('direct'),*stats['smooth'][0,:2],
                           *stats['fixed h'][0,:2],*stats['fixed m'][0,:2],*costs('full')]
                 line(group,'none' if omit is None else omit,c,k,*map(fmt,fields))
+
+
+def margin_paths(rows,data,orders=ORDERS):
+    table('Order checks on margins','Native scale. The two effects compare to the '
+          'fixed baseline rival. Net includes reopening cost. Down counts actual '
+          'gap declines after reopening relative to B. Absolute values measure '
+          'magnitude before pooling over pairs and galaxies.',
+          ['Group','Context','Change','Map','Order','First','Second','Abs first',
+           'Abs second','Net','Down'])
+    for group,sub in R.P.Q.strata(rows):
+        for c,k in product(T.CTX,SWITCH):
+            stats,seq = pool(sub,data,c,k,1.)
+            for mode in ('direct','full'):
+                def gap(d,i):
+                    v = d['modes'][i]
+                    return (v if mode=='full' else v['direct'])['gap']
+                down_count = ratio(T.change_label(gap(d,'B'),gap(d,k))=='-' for d in seq)
+                net = R.pooled([(r['galaxy'],[data[r['site'],n,c]['trace'][k,1.][mode+'_gap']
+                                              for n in T.PAIRS]) for r in sub])
+                for name,v in zip(orders,stats[mode],strict=True):
+                    line(group,c,k,mode,name,*map(fmt,v),fmt(net),down_count)
 
 
 def details(rows,data):
@@ -251,6 +272,7 @@ def report():
     details(rows,data)
     headline(rows,data)
     margins(rows,data)
+    margin_paths(rows,data)
 
 
 if __name__=='__main__':
