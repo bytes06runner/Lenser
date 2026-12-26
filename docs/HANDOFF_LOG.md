@@ -1241,3 +1241,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   changes alone lose some and gain another under the original filter.
   Report 479c938 uses D-420 archive 88d3d45. No detector change.
   Holdout sealed.
+
+## 2026-12-26 23:12 IST | P6 Stage 3 | D-426 | 7eff310
+
+- D-426 complete. [Control reference](generated/P6_arc_lens_reference.md)
+  and [audit](audits/P6_arc_lens_reference_review.md). Opposite-pair
+  error falls on average nearby but all primary HP nearest wins are
+  lost. Screening failed. No subtraction adopted. Report 7eff310.
+  Development only. Holdout sealed.

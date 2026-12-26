@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_response.md) · [Review](docs/audits/P6_arc_lens_response_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_reference.md) · [Review](docs/audits/P6_arc_lens_reference_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -307,7 +307,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-425](docs/generated/P6_arc_lens_response.md) found that the error left by fitting the no-halo image alone was enough to erase every nearby win in the simulation. Changes to the reconstruction after injection could still change close decisions.
 
-**Next question · D-426.** Does that error repeat closely enough in a separate exposure pair to preserve the location?
+[D-426](docs/generated/P6_arc_lens_reference.md) used a second simulated no-halo reference. It reduced average background error but lost every nearby win in the primary paired comparison. We rejected this correction.
+
+**Next question · D-427.** When the exterior is refitted, does changing the prediction or the scoring filter move the winner more?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

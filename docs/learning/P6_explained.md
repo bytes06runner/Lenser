@@ -1503,3 +1503,11 @@ by using the other prediction. F includes both. The baseline
 error can favor the wrong spot even when the signal by itself
 picks the right one. A smaller change in the galaxy fit can also
 swap close rivals. A real image comes without its no-halo twin.
+
+### D-426 · A good average can hide the wrong winner
+
+The [opposite control](../generated/P6_arc_lens_reference.md)
+resembles the background across much of the grid. The winning spot
+depends on whether one rival beats the target. Even a small remaining
+error can move it. The comparison also needs a simulated twin without
+a halo. A second picture of a real lens would contain the same halo.

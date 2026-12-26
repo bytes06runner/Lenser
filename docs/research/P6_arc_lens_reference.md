@@ -59,3 +59,34 @@ before considering a follow-up using a predicted background.
 These gates only guide research. Even success requires an
 image-only method and independent development tests. No training,
 new fits, tuning, or holdout access.
+
+## [Findings](../generated/P6_arc_lens_reference.md)
+
+The opposite control predicts the nearby background better than
+zero in both RMS measures, including galaxy omissions. This does
+not extend to every all-disk comparison. In the CC B context the
+raw error slightly increases when leaving out 38709.
+
+The same-pair control gives more primary nearest wins than HP,
+but loses the HP win at 135499/114 B. The opposite-pair control
+fails to preserve any primary HP win. It also fails the repeated
+clearance requirement. The occasional Cross win in other contexts
+does not repeat. The [screen](../generated/P6_arc_lens_reference.md#follow-up-screen-on-nearby-disks)
+therefore blocks development of a subtraction based on this transfer.
+
+Variation of the native control across exterior refits moves the
+nearest margin more in absolute terms than switching filters on
+the same pair. It includes both the prediction and the scoring
+filter. Examine the existing D-407 crosses to separate them.
+Averaging both directions would cancel V exactly and obscure this
+failure. No independent observation or control prediction was made.
+
+Use full history, the D-420 archives at 88d3d45 and the
+[report](../../scripts/s3_arc_lens_reference_report.py) at 7eff310 or later.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_reference_report.py | diff -u docs/generated/P6_arc_lens_reference.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_reference.py
+```

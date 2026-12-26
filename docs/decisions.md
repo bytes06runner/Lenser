@@ -5922,3 +5922,9 @@ The matched control is a diagnostic. No subtraction enters the search.
 Freeze the [control comparison](research/P6_arc_lens_reference.md).
 Measure same-pair filter mismatch and opposite-pair variation
 separately while keeping their effect on the strongest rival.
+
+The [screen](generated/P6_arc_lens_reference.md) fails. Lower average
+prediction error still leaves differences large enough to displace
+the peak. Exterior refit variation dominates mean absolute margin
+changes. Reject cross-pair subtraction. Diagnose the variation
+using the archived prediction and filter crosses.
