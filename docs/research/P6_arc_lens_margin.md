@@ -53,3 +53,32 @@ same disk. Use all and nearby strata, equal pair, disk and galaxy
 weighting in turn, and all galaxy omissions for signed mean margin
 changes. Report raw counts as dependent directions. A higher paired
 score alone never counts as localization. Keep the original detector.
+
+## [What the replay showed](../generated/P6_arc_lens_margin.md)
+
+The gain at the nearest trial relative to its matched control rises
+in every nearby direction when we fix the prediction in the added
+change. Those gains have identical averages for S and X by construction.
+Swapping which pair supplies the change only reorders the gains.
+
+The nearest location still never wins. At 135499/113 A, fixing X
+restores a positive paired advantage but the strongest competitor
+pulls further ahead. Even when the old rival loses ground, another
+location or zero can take over. The nearby mean margin recovery
+for S changes sign under omission. The nearby mean recovery for X
+stays negative. A distinct regional win for fixed X at 135499/114 A
+does not repeat. Keep the original detector.
+
+The original J already contains a prediction error and a fitted
+filter. Replacing a prediction only in the extra term leaves both
+in place. This result rules out that particular rescue on these
+selected scenes. It does not establish an intrinsic resolution limit.
+
+Reproduce from the project root with the [D-414 inputs](P6_arc_lens_cross.md)
+at archive 25fb6ca and the [report script](../../scripts/s3_arc_lens_margin_report.py)
+at c991a93. Compare stdout with the generated report.
+
+```bash
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_margin_report.py
+```

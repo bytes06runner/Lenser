@@ -5774,3 +5774,9 @@ Freeze [the margin replay](research/P6_arc_lens_margin.md) before
 examining the outcomes. Keep the same competitors and zero rule.
 Use the control prediction in the added change only as a simulation
 diagnostic, with all other terms fixed. No new exposures or fits.
+
+The [D-415 comparison](generated/P6_arc_lens_margin.md) shows a
+nearby paired advantage gain in every direction for the artificial
+maps. Neither produces a nearest win. Keep J and test whether the
+problem persists in the original search when a halo-free fit supplies
+the prediction, the filter or both. Only simulations provide these twins.

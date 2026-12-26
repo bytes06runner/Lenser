@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-22 18:24 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-26 21:00 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-415 complete. [Margin check](generated/P6_arc_lens_margin.md)
+  and [audit](audits/P6_arc_lens_margin_review.md). Fixing only the
+  added prediction improves nearby paired lift in every direction
+  but never recovers a nearest win. No detector change. Holdout sealed.
+  Archive 25fb6ca, report c991a93, no numerical jobs pending.
+
+### Prior checkpoint
 - D-414 complete. [Attribution](generated/P6_arc_lens_cross.md)
   and [review](audits/P6_arc_lens_cross_review.md). Prediction changes
   contribute more on average to the nearby paired loss in both switch
@@ -729,13 +736,12 @@ Updated: 2026-12-22 18:24 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-415 proposed. Use D-414 archives to split the nearest margin
-  change against the original J rival into matched control, prediction,
-  filter and direct contributions. Subtract the cost of switching
-  competitors. Check S and reversed-pair X including ties and zero.
-  In a simulation-only diagnostic hold the prediction in the change
-  term at its matched control value. Check whether the target can win
-  against every trial. No paired controls or truth in the detector.
+- D-416 proposed. Return to original J. Use the D-414 projections
+  to score the injected light with both predictions and both filters.
+  Compare the direct signal alone under each filter with the full
+  search and underlying smooth mismatch. Check all rivals, control
+  maxima, repeat wins and nearby galaxy omissions. Matched controls
+  and direct-only scores are diagnostic and cannot enter detection.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -798,6 +804,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_margin.md docs/generated/P6_arc_lens_margin.md docs/audits/P6_arc_lens_margin_review.md
 cat docs/research/P6_arc_lens_cross.md docs/generated/P6_arc_lens_cross.md docs/audits/P6_arc_lens_cross_review.md
 cat docs/research/P6_arc_lens_repeat.md docs/generated/P6_arc_lens_repeat.md docs/audits/P6_arc_lens_repeat_review.md
 cat docs/research/P6_arc_lens_rivals.md docs/generated/P6_arc_lens_rivals.md docs/audits/P6_arc_lens_rivals_review.md
@@ -844,6 +851,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_margin_report.py
 .venv/bin/python scripts/s3_arc_lens_cross_report.py
 .venv/bin/python scripts/s3_arc_lens_repeat_report.py
 .venv/bin/python scripts/s3_arc_lens_single_report.py

@@ -1384,3 +1384,13 @@ nearby patches the different drawings explained more of the lost
 advantage on average. We still have to check whether recovering that
 advantage would help the right spot beat every other spot. An observer
 would never have a matching picture with the halo removed.
+
+### What happens if we give the correction the right background?
+
+In [D-415](../generated/P6_arc_lens_margin.md) we let a correction
+borrow a prediction from a matching simulation without a halo.
+The true location scored better against its own background in
+every nearby comparison. Some wrong locations gained even more.
+The nearest point still never won. The original search also uses
+a reconstructed galaxy, so it can carry mistakes into the comparison
+before any correction is added.

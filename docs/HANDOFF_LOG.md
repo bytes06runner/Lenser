@@ -1139,3 +1139,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   orders and every omission. The two scores separately show larger
   nearby filter effects. No detector change or holdout access.
   Producer 27bd5a0, archive 25fb6ca, report 16b2ed4. No refits pending.
+
+## 2026-12-26 21:00 IST | P6 Stage 3 | D-415 | c991a93
+
+- D-415 complete. [Margin check](generated/P6_arc_lens_margin.md)
+  and [audit](audits/P6_arc_lens_margin_review.md). Fixing only the
+  added prediction improves nearby paired lift in every direction
+  but never recovers a nearest win. No detector change. Holdout sealed.
+  Archive 25fb6ca, report c991a93, no numerical jobs pending.
