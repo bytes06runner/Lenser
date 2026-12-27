@@ -173,3 +173,19 @@ the ACS sampling. Verify each product against its header. Do not
 assume the photometry grid is the original ACS grid. Account for
 drizzle correlations and native blur before applying a second
 optical operator. Require separate clearance for any image products.
+
+### 3D-HST optical photometry · catalogue-only check, D-437
+
+Public [MAST 3D-HST products](https://doi.org/10.17909/T9JW9Z),
+3D-HST team and MAST, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Skelton et al.](https://arxiv.org/abs/1403.3689) and
+[field-specific documentation](https://irsa.ipac.caltech.edu/data/COSMOS/images/3D-HST/3dhst_readme_v4.1.pdf).
+Approved catalogue transfer only. The [manifest](../data/manifests/3dhst_v4_1_photometry.json)
+records date, exact file URLs, versions, sizes, header and file
+hashes. Original ASCII files retained locally without alteration.
+The [derived counts](generated/P6_field_photometry.md) apply the
+documented optical cuts. AEGIS uses v4.1, UDS uses the v4.2 correction.
+GOODS-N lacks the required optical band in this release. No images,
+labels, official holdout sources, training or selection assignments.
+The near-infrared detection and optical coverage cuts limit the
+population. Morphology, aliases and source-level eligibility remain open.

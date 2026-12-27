@@ -1614,3 +1614,11 @@ clears this test still needs individual identity checks.
 earlier targets for a catalogue check. Some objects in them may
 be stars, too faint, blended together or too small to resolve.
 Counting plausible galaxies first can save an entire imaging run.
+
+### D-437 · How many possible galaxies are bright enough?
+
+We checked just the [catalogue entries](../generated/P6_field_photometry.md).
+There are enough rows to keep checking. A telescope can record
+separate parts of the same galaxy as different objects. We need
+to find out how many entries might have that problem before
+treating them as independent examples.

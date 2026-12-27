@@ -1357,3 +1357,15 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   catalogue approval before fetching tables. No images, fitting
   or allocation. Keep GOODS-South excluded. Use projects/Lenser
   and leave AGENTS.md untracked.
+
+## 2026-12-27 15:01 IST | P6 Stage 3 | D-437 | 04dd316
+
+- D-437 complete. [Photometry](generated/P6_field_photometry.md)
+  and [independent check](audits/P6_field_photometry_review.md).
+  Approved tables only. AEGIS and corrected UDS downloaded and
+  verified. GOODS-N lacks F814W in this release. The row ceiling
+  permits a metadata check. No source qualified. Detector frozen,
+  holdout sealed. Inputs df930a0, archive 2441a0a, report 04dd316.
+- **Resume at [D-438](research/P6_D438_plan.md)**. Use existing
+  local catalogues only. No images, no new downloads. Use the
+  projects/Lenser checkout. Leave AGENTS.md untracked.

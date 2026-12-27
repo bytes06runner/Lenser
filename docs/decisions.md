@@ -6048,3 +6048,11 @@ counts once. Use one catalogue family, check its photometric
 upper bound against the frozen group requirements and stop if
 it cannot meet them. Defer fitting, downloading images and detector
 development until the source gate permits them.
+
+## D-437 · Keep the optical filter fixed and screen public catalogues
+
+Use the field-specific release schemas. Retain corrected UDS and
+AEGIS tables, with no substitute passband for GOODS-N. The
+[photometric ceiling](generated/P6_field_photometry.md) permits
+an ambiguity audit. No individual galaxy has yet passed all checks.
+Retain the original detector. Keep the final holdout sealed.

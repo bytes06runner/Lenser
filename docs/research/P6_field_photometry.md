@@ -34,3 +34,33 @@ twin fit. This is a ceiling for the fixed catalogue selection.
 It cannot establish independent membership or support a claim
 about the number of galaxies in the sky. No detector scores
 or images enter this decision.
+
+## Result
+
+The [screen](../generated/P6_field_photometry.md) leaves more
+rows than the design requires. This removes an immediate reason
+to reject the survey. It does not clear the independence gate.
+The next [ambiguity review](P6_D438_plan.md) must include faint
+neighbors and objects outside the cap when checking each candidate.
+
+## Reproduce
+
+Use the [input manifest](../../data/manifests/3dhst_v4_1_photometry.json)
+to verify the original tables under data/raw/3dhst_v4_1.
+Raw tables stay local. The AEGIS table transferred in one complete
+response. The UDS transfer resumed using a byte range with matching
+ETag. The complete sizes agree with the original Content-Length
+headers. SHA-256 values pin the received bytes locally. The archive
+did not supply an independently verified cryptographic checksum.
+The release identifiers, headers, counts and classification domains
+provide further checks. No datasets were uploaded.
+
+Use the clean producer checkout df930a0, the original tables and
+`.venv/bin/python scripts/s3_field_photometry.py` to replay.
+Existing results are never replaced. The report uses committed
+history without the raw tables.
+
+```sh
+.venv/bin/python scripts/s3_field_photometry_report.py | diff -u docs/generated/P6_field_photometry.md -
+.venv/bin/python -m pytest -q tests/test_s3_field_photometry.py
+```

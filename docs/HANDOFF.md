@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-27 14:50 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 15:01 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-437 complete. [Photometry](generated/P6_field_photometry.md)
+  and [independent check](audits/P6_field_photometry_review.md).
+  Approved tables only. AEGIS and corrected UDS downloaded and
+  verified. GOODS-N lacks F814W in this release. The row ceiling
+  permits a metadata check. No source qualified. Detector frozen,
+  holdout sealed. Inputs df930a0, archive 2441a0a, report 04dd316.
+- **Resume at [D-438](research/P6_D438_plan.md)**. Use existing
+  local catalogues only. No images, no new downloads. Use the
+  projects/Lenser checkout. Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-436 complete. [Spatial margins](generated/P6_fields.md) and
   [independent verification](audits/P6_fields_review.md). AEGIS,
   GOODS-N and UDS clear the same field veto. Individual galaxies
@@ -925,9 +936,9 @@ Updated: 2026-12-27 14:50 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-437. [Check candidate counts](research/P6_D437_plan.md)
-  against the independent group requirement. Use approved catalogue
-  metadata only. Stop on insufficient or incomplete evidence.
+- D-438. [Assess flag and identity ambiguity](research/P6_D438_plan.md)
+  on frozen rows. No cutoff fitting. Stop before assigning identities
+  if uncertainties or footprints are unresolved.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -990,6 +1001,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D438_plan.md
+cat docs/research/P6_field_photometry.md docs/generated/P6_field_photometry.md docs/audits/P6_field_photometry_review.md
 cat docs/research/P6_D437_plan.md
 cat docs/research/P6_fields.md docs/generated/P6_fields.md docs/audits/P6_fields_review.md
 cat docs/research/P6_D436_plan.md
@@ -1063,6 +1076,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_field_photometry_report.py
 .venv/bin/python scripts/s3_fields_report.py
 .venv/bin/python scripts/s3_field_report.py
 .venv/bin/python scripts/s3_arc_correspondence_report.py

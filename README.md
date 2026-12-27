@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_fields.md) · [Review](docs/audits/P6_fields_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_photometry.md) · [Review](docs/audits/P6_field_photometry_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -329,7 +329,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-436](docs/generated/P6_fields.md) identified AEGIS, GOODS-N and UDS as spatially separate from the recorded targets. Individual galaxy eligibility is still open.
 
-**Next question · [D-437](docs/research/P6_D437_plan.md).** Can the available photometry support enough independent sources to justify image work?
+[D-437](docs/generated/P6_field_photometry.md) found enough bright catalogue rows for a closer check. Only AEGIS and UDS have the required F814W columns in this release. No galaxy is approved for tuning.
+
+**Next question · [D-438](docs/research/P6_D438_plan.md).** How much of the candidate pool could be affected by blending and uncertain identities?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 
