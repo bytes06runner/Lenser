@@ -84,3 +84,17 @@ def test_weights_chart_rejects_unmatched_scene(tmp_path):
     target.write_text(report.replace(match, ""))
     with pytest.raises(ValueError, match="missing nearby scene or control"):
         _mod().weighting_chart(tmp_path)
+
+
+def test_transformer_ceiling_uses_only_archived_supervised_model_i():
+    import json
+
+    records = json.loads((REPO_ROOT / "results/p3/published_baselines.json").read_text())
+    scores = {r["model"]: r["accuracy_percent"] for r in records["results"]["transformers_supervised"]
+              if r["dataset"] == "Model I"}
+    model = max(scores, key=scores.get)
+    row, = [s for s in _mod().comparison(REPO_ROOT) if "highest Model I accuracy" in s]
+    _, category, score, reference, gap, _ = map(str.strip, row.split("|"))
+    assert "post hoc" in category
+    assert reference.startswith(f"{scores[model]:.2f}% {model} ")
+    assert abs(float(score.rstrip("%")) - scores[model] - float(gap)) < 0.011

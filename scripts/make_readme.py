@@ -3,6 +3,7 @@
 Rule 1: every number in the README comes from a committed results file through this script. It reads
   results/p5/confirmatory_v1.json   the pre-registered tests of prereg-v1 (audited in docs/audits/P5_audit.md)
   results/p5/descriptive_v1.json    per-rung accuracy, the lensing-blind floor, confident-answer accuracy
+  results/p3/published_baselines.json   archived supervised Model I transformer results
   results/kaggle/p3_baselines*      model comparisons to published reference scores
   results/p6 and docs/generated     exploratory scores, kept separate from audited claims
   docs/claims.md                    the claims register; only rows whose audit column starts with PASS are shown
@@ -201,6 +202,15 @@ def comparison(repo: Path) -> list[str]:
     revised = benchmark(REVISED)
     acc = "ours_accuracy_percent_mean"
     gain = revised[acc] - first[acc]
+    published = _load(repo, Path("results/p3/published_baselines.json"))
+    if published["provenance"]["git_dirty"]:
+        raise ValueError("unclean upstream score archive")
+    records = published["results"]
+    model_i = [r for r in records["transformers_supervised"] if r["dataset"] == "Model I"]
+    top = max(model_i, key=lambda r: r["accuracy_percent"])
+    score = top["accuracy_percent"]
+    if score != records["transformers_accuracy_summary"]["Model I"]["max"]:
+        raise ValueError("inconsistent Model I maximum")
     lines = [
         "### Image classification compared with ML4SCI DeepLense", "",
         "Accuracy measures how often the model labels a whole simulated image correctly. "
@@ -209,6 +219,9 @@ def comparison(repo: Path) -> list[str]:
         "|---|---:|---:|---:|",
         f"| ViT-Tiny on regenerated Model I images | {sim[acc]:.2f}% | "
         f"{sim['published_median_percent']:.3f}% transformer median | {sim['delta_accuracy_pp']:+.2f} |",
+        f"| Same ViT-Tiny run, post hoc comparison | {sim[acc]:.2f}% | "
+        f"{score:.2f}% {top['model']} (highest Model I accuracy in that table) | "
+        f"{sim[acc] - score:+.2f} |",
     ]
     for title, row in (("original recipe", first), ("revised recipe, post hoc", revised)):
         lines.append(f"| ResNet-18 on the Kaggle copy, {title} | {row[acc]:.2f}% | "
@@ -218,11 +231,13 @@ def comparison(repo: Path) -> list[str]:
         f"Changing the training recipe and duration gained **{gain:.2f} points** on the same Lenser split "
         f"and seeds. The revised model still trails the reference. Its macro AUC was "
         f"{revised['ours_macro_auc_mean']:.4f} versus a reported AUROC of {revised['published_auroc']:.3f}. "
-        "The averaging conventions may differ.", "",
+        "The [reference paper, Table III](https://arxiv.org/pdf/2112.12121#page=7) "
+        "also reports macro averaging.", "",
         f"The [transformer median](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Transformers_Classification_DeepLense_Kartik_Sachdev) "
         f"covers {sim['published_n_models_used']} published runs after excluding scores below "
-        f"{sim['published_excluded_below_percent']:g}%. Exceeding that median does not establish a win over "
-        "the best model. The external comparisons use unpaired test sets. "
+        f"{sim['published_excluded_below_percent']:g}%. The maximum uses the entire supervised Model I table. "
+        "The external comparisons use unpaired test sets. The regenerated images and different "
+        "training recipes prevent a controlled ranking or any conclusion about halo locations. "
         "See the [ResNet reference](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Domain_Adaptation_for_DeepLense_Marcos_Tidball), "
         "[run records](docs/generated/P3_evidence.md) and [audit](docs/audits/P3_audit.md).", "",
     ]
