@@ -1511,3 +1511,12 @@ resembles the background across much of the grid. The winning spot
 depends on whether one rival beats the target. Even a small remaining
 error can move it. The comparison also needs a simulated twin without
 a halo. A second picture of a real lens would contain the same halo.
+
+### D-427 · What changed between fits?
+
+The prediction is the picture of the smooth galaxy. The filter
+specifies which distortion to look for and how much each pixel
+counts. In the [comparison](../generated/P6_arc_lens_refit.md)
+changing the control filter alone removed the nearby wins. The
+prediction could also move the winner, and which change mattered
+more depended on the galaxy. This test needs simulated pairs.

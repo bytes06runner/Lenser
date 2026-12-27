@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_reference.md) · [Review](docs/audits/P6_arc_lens_reference_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_refit.md) · [Review](docs/audits/P6_arc_lens_refit_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -309,7 +309,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-426](docs/generated/P6_arc_lens_reference.md) used a second simulated no-halo reference. It reduced average background error but lost every nearby win in the primary paired comparison. We rejected this correction.
 
-**Next question · D-427.** When the exterior is refitted, does changing the prediction or the scoring filter move the winner more?
+[D-427](docs/generated/P6_arc_lens_refit.md) found that changing just the way a simulated reference was scored could erase every nearby win. Changing the reconstructed galaxy also mattered. The ranking of their effects depended on the galaxy.
+
+**Next question · D-428.** Which part of the reference filter moves the peak, the predicted distortion pattern or the pixel weights?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-26 23:12 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 09:14 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-427 complete. [Control refits](generated/P6_arc_lens_refit.md)
+  and [audit](audits/P6_arc_lens_refit_review.md). The filter alone
+  loses all primary nearby wins. Its average lead reverses for a
+  galaxy omission and switch path. No detector change. Report
+  504f804. Holdout sealed.
+
+### Prior checkpoint
 - D-426 complete. [Control reference](generated/P6_arc_lens_reference.md)
   and [audit](audits/P6_arc_lens_reference_review.md). Opposite-pair
   error falls on average nearby but all primary HP nearest wins are
@@ -827,10 +834,10 @@ Updated: 2026-12-26 23:12 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-427 proposed. Use D-407 Cubic control crosses to split the
-  variation V in D-426 into refitted prediction and filter changes.
-  Evaluate both orders with the receiving injection fixed. Retain all
-  rivals and exact checks against Same and Cross. No new detector.
+- D-428 proposed. Split the D-427 control filter into transferred
+  pattern and pixel weighting using matched D-407 exterior refits.
+  Retain both prediction owners, all rivals and D-426 directions.
+  Verify projections and energies before interpreting any changes.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -893,6 +900,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_refit.md docs/generated/P6_arc_lens_refit.md docs/audits/P6_arc_lens_refit_review.md
 cat docs/research/P6_arc_lens_reference.md docs/generated/P6_arc_lens_reference.md docs/audits/P6_arc_lens_reference_review.md
 cat docs/research/P6_arc_lens_response.md docs/generated/P6_arc_lens_response.md docs/audits/P6_arc_lens_response_review.md
 cat docs/research/P6_arc_lens_norm.md docs/generated/P6_arc_lens_norm.md docs/audits/P6_arc_lens_norm_review.md
@@ -951,6 +959,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_refit_report.py
 .venv/bin/python scripts/s3_arc_lens_reference_report.py
 .venv/bin/python scripts/s3_arc_lens_response_report.py
 .venv/bin/python scripts/s3_arc_lens_norm_report.py

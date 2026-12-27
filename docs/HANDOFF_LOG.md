@@ -1249,3 +1249,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   error falls on average nearby but all primary HP nearest wins are
   lost. Screening failed. No subtraction adopted. Report 7eff310.
   Development only. Holdout sealed.
+
+## 2026-12-27 09:14 IST | P6 Stage 3 | D-427 | 504f804
+
+- D-427 complete. [Control refits](generated/P6_arc_lens_refit.md)
+  and [audit](audits/P6_arc_lens_refit_review.md). The filter alone
+  loses all primary nearby wins. Its average lead reverses for a
+  galaxy omission and switch path. No detector change. Report
+  504f804. Holdout sealed.

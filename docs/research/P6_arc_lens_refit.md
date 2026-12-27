@@ -45,3 +45,32 @@ component within a context. Compare the mean absolute margin effect
 with the D-407 control contrast RMS ordering, keeping the statistics
 distinct. Do not choose a hybrid. No new data, fits, training,
 calibration, blind evaluation or holdout.
+
+## [Findings](../generated/P6_arc_lens_refit.md)
+
+Under the original receiving filter, changing just the reference
+filter loses every nearby nearest win from both starts. Switching
+just the prediction preserves some wins. Both changes together
+recover no repeated nearest win. These are comparisons against a
+simulated reference with a clean hidden target.
+
+The filter leads in mean absolute margin change when both nearby
+galaxies are represented. Omit 38709 and add prediction first, and
+prediction has the larger effect. The overall nearby control RMS
+ordering also reverses under this omission. The primary comparison
+fails the stability rule. The joint switch gives a stable filter
+lead, but uses control uncertainties unavailable in a blind search.
+Keep both mechanisms in view. A filter bundles the transferred
+pattern and the pixel weighting. Separate those while keeping the
+control prediction fixed in each contrast.
+
+Use the D-407 and D-420 development archives and full history.
+The [report](../../scripts/s3_arc_lens_refit_report.py) at 504f804
+or later joins D-409 locations before comparing the maps.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_refit_report.py | diff -u docs/generated/P6_arc_lens_refit.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_refit.py
+```

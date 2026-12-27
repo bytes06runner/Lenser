@@ -5934,3 +5934,9 @@ using the archived prediction and filter crosses.
 Freeze the [nested attribution](research/P6_arc_lens_refit.md).
 Compare changes of control prediction and control scoring filter
 while holding the receiving injection fixed.
+
+The [control crosses](generated/P6_arc_lens_refit.md) show that a
+filter change can remove every nearby starting win. Prediction
+also matters and the primary magnitude ordering fails an omission
+check. Split the filter while retaining both prediction contexts.
+No change to the detector.
