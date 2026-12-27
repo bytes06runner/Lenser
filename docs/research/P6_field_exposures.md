@@ -43,3 +43,15 @@ calculating source coverage. For a deliberately generous comparison
 also count all same-band exposure footprints outside the parent
 union regardless of date. Keep this separate from the primary
 screen and never use it to qualify an object.
+
+## Follow-up verification
+
+Independent reviewers identified which programmes could supply
+same-band repeats. Check those programmes against the archived
+STScI visit windows. For each candidate and band, require different
+observation sets with disjoint visit windows and individual exposure
+times contained in their respective windows. Count a centre only
+once across all pairs. Report unverified or failed checks separately.
+Perform a leave-one-programme-out check of repeat opportunities.
+This is an audit selected after the footprint counts. It cannot
+measure galaxy positions or independently validate detector scores.
