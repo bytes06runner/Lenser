@@ -1412,3 +1412,19 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   existing detector, retired sample exclusion and sealed holdout.
   Working checkout projects/Lenser. AGENTS.md remains untracked.
   D-439 pushed at 302467a.
+
+## 2026-12-27 16:00 IST | P6 Stage 3 | D-441 | 3cac48a
+
+- D-441 complete. [Exposure ledger and visit pairs](generated/P6_field_exposures.md)
+  and [independent field checks](audits/P6_field_exposures_review.md).
+  Disjoint exposure IDs under the published programme inventory.
+  Later same-filter repeats cover too few centres for direct repeats
+  throughout the sample. No validated position errors or membership.
+  Primary producer 84f12a0, archive 2a6cb9f. Follow-up producer
+  558f40d, archive b7bb610. Report 3cac48a.
+- **Resume at [D-442](research/P6_D442_plan.md)** using existing
+  metadata. Internal epochs can share inputs with the full stack.
+  Do not count them as new external observations. Preserve frozen
+  detector, retired sample exclusions and sealed holdout. No new
+  data transfer needed or active run. Use projects/Lenser and leave
+  AGENTS.md untracked.

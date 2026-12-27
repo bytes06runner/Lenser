@@ -201,3 +201,21 @@ URLs and digests. Local unmodified copies only. See the
 These near-infrared detection lists cannot independently
 calibrate the associated photometric positions. Flag differences
 remain unresolved. No masks, science images or model inputs.
+
+### D-441 · HST exposure and visit metadata
+
+The [CADC HST archive](https://www4.cadc.hia.nrc.gc.ca/en/hst/)
+provides public observation metadata from STScI, ESAC and CADC.
+This research used Canadian Astronomy Data Centre facilities operated
+by the National Research Council of Canada with Canadian Space Agency
+support. See [archive credits](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/hst/credits.html).
+STScI published the visit status reports. Metadata-only use under
+the respective public archive access terms. No redistribution of
+raw tables or status pages and no additional licence assumed.
+
+[CADC query log](../data/manifests/cadc_hst_d441.json) ·
+[STScI visit sources](../data/manifests/stsci_visits_d441.json) ·
+[Derived records and transfer size](generated/P6_field_exposures.md).
+The local inputs retain the original response bytes. This was a
+bounded metadata retrieval. No new object catalogue, masks, pixels,
+credentials, holdout data or galaxy IDs are included in these outputs.

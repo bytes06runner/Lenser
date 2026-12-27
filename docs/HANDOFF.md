@@ -1,7 +1,22 @@
 # HANDOFF
-Updated: 2026-12-27 15:20 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 16:00 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-441 complete. [Exposure ledger and visit pairs](generated/P6_field_exposures.md)
+  and [independent field checks](audits/P6_field_exposures_review.md).
+  Disjoint exposure IDs under the published programme inventory.
+  Later same-filter repeats cover too few centres for direct repeats
+  throughout the sample. No validated position errors or membership.
+  Primary producer 84f12a0, archive 2a6cb9f. Follow-up producer
+  558f40d, archive b7bb610. Report 3cac48a.
+- **Resume at [D-442](research/P6_D442_plan.md)** using existing
+  metadata. Internal epochs can share inputs with the full stack.
+  Do not count them as new external observations. Preserve frozen
+  detector, retired sample exclusions and sealed holdout. No new
+  data transfer needed or active run. Use projects/Lenser and leave
+  AGENTS.md untracked.
+
+### Prior checkpoint
 - D-440 complete as a [documentation review](research/P6_field_visits.md).
   [Independent check](audits/P6_field_visits_review.md). Filter rows
   can repeat one position. A complete parent exposure list for
@@ -976,11 +991,11 @@ Updated: 2026-12-27 15:20 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Verify access to complete, metadata-only original exposure lists
-  for both fields. [Decision and missing evidence](research/P6_field_visits.md).
-  No survey downloads, positions query, masks or repeat photometry screen.
-- Require disjoint inputs, validated registration, footprints and
-  group-level independence before detector work. No radius chosen.
+- [D-442](research/P6_D442_plan.md) check whether separate original
+  epochs can support an internal repeatability study using only
+  [local metadata](../data/manifests/cadc_hst_d441.json).
+- Keep the [D-441 limitations](research/P6_field_exposures.md) explicit.
+  No calibration from coverage alone. No masks, image ingest or tuning.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1043,6 +1058,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D442_plan.md
+cat docs/research/P6_field_exposures.md docs/generated/P6_field_exposures.md docs/audits/P6_field_exposures_review.md
 cat docs/research/P6_field_visits.md docs/audits/P6_field_visits_review.md
 cat docs/research/P6_D440_plan.md
 cat docs/research/P6_field_positions.md docs/generated/P6_field_positions.md docs/audits/P6_field_positions_review.md
@@ -1123,6 +1140,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_field_exposures_report.py
 .venv/bin/python scripts/s3_field_positions_report.py
 .venv/bin/python scripts/s3_field_ambiguity_report.py
 .venv/bin/python scripts/s3_field_photometry_report.py

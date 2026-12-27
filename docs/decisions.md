@@ -6086,3 +6086,14 @@ Require complete exposure lineage before estimating repeatability.
 A date screen alone does not replace this requirement. Keep the
 position and footprint checks blocked. No further transfer, tuning
 or holdout access.
+
+## D-441 · Verify individual Hubble exposures before using repeat positions
+
+Exclude whole parent programmes from the published detection
+inventory. Require later matched-filter imaging and a raw exposure
+counterpart. Collapse repeated products and check observation sets
+against archived visit times. The [coverage report](generated/P6_field_exposures.md)
+shows that later visits cannot give direct same-band repeats for
+the full sample. This establishes a coverage limitation. No model
+decision, source assignment or holdout use. The [next plan](research/P6_D442_plan.md)
+assesses internal epoch splits separately from external repeats.

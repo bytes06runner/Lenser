@@ -1647,3 +1647,13 @@ A telescope team can combine views in different colours to mark
 a galaxy's centre once and reuse that mark in each colour's table.
 We need [separate observations](../research/P6_field_visits.md)
 before using the spread of those marks to judge positional accuracy.
+
+### D-441 · Did Hubble really look again?
+
+A raw photograph and its cleaned copy contain the same light.
+We checked the original exposure names and the times when Hubble
+looked again. Some galaxy centres fall in separate visits through
+the same filter, but far too few for that test on every galaxy.
+The [visit list](../generated/P6_field_exposures.md) tells us where
+we might measure a position again. It cannot tell us if the galaxy
+was clear enough to measure or if both visits share a mapping error.
