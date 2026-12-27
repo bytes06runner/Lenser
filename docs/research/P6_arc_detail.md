@@ -93,3 +93,57 @@ Shared). Require paired coverage too. Draws reuse scenes. No
 independent significance claim. No tuning, original hidden scores
 or sealed data. If this fails keep Native. Only a pass motivates
 a separate D-429 style finite injection and localization test.
+
+## [Finding](../generated/P6_arc_detail.md)
+
+Keep the existing detector. Sharing the field reduced average
+squared error slightly relative to independent fields. Removing
+40818 reversed the gain against both comparators. The shared
+model also gave worse predictive log density than independent
+fields overall and after every galaxy omission. The large log
+scores warrant checking the error model. A better log density
+could come from wider uncertainty alone.
+
+The overlap requirement failed on 38709/167. Other disks from
+that galaxy did pass. These are opposite strips, which may cross
+a critical curve. They are not known images of identical source
+pixels. The overlap calculation drops mass outside the finite
+grid, while the Gaussian kernel extends beyond it. This is a
+conservative support diagnostic and a reason to examine coverage
+before attributing the failure to the physics. None of the poor
+matches were removed.
+
+The observations here reuse the D-407 simulated exterior shot and
+sky draws. A matched injection shares standard-normal draws with
+its control but its shot term can differ. Overlapping disks and
+reciprocal folds do not provide independent replications. The
+experiment cannot determine halo retention or localization.
+The rule for opening a separate development localization test
+failed. No change to the live score, no holdout access.
+
+## Reproduce
+
+Use the original local development inputs in a clean checkout at
+780a6e3 without D-433 results. Run a single batch at a time. The
+producer refuses to overwrite archives. The inherited steps411
+field describes parent history.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for batch in 0 1 2 3
+do
+    .venv/bin/python scripts/s3_arc_detail.py "$batch" || exit 1
+done
+```
+
+For archive analysis use full history including 6f406f1 and the
+[report](../../scripts/s3_arc_detail_report.py) at 660abbe or later.
+The last command requires local simulation inputs to rerun the
+[masked fit check](../../scripts/s3_arc_detail_check.py).
+
+```sh
+.venv/bin/python scripts/s3_arc_detail_report.py | diff -u docs/generated/P6_arc_detail.md -
+.venv/bin/python -m pytest -q tests/test_arc_detail.py
+.venv/bin/python -W error::RuntimeWarning scripts/s3_arc_detail_check.py
+```

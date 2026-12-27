@@ -5997,3 +5997,19 @@ throughout the square on the pinned development products. A separate
 concavity check confirms the conclusion. Retire this direction and
 its scalar tuning. The next experiment should test whether the
 visible arcs predict source structure missing from both fits.
+
+## D-433 · Test shared source detail on reciprocal exterior predictions
+
+Freeze [the validation design](research/P6_arc_detail.md) and
+its settings before fitting. Reconstruct on the remaining pixels,
+then condition once on the opposite strip. Compare the baseline,
+independent detail and shared detail under the same optical masks.
+Score the entire roster, including poor matches.
+
+The [results](generated/P6_arc_detail.md) fail both the support
+and prediction requirements. Sharing explains little of the
+average reduction in squared error. The sign depends on the
+galaxies included. The log score favors independent detail over
+shared detail under every omission. Retain the original detector
+and keep the localization screen closed. Audit the geometry and
+the error model before considering another source prior.

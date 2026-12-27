@@ -1302,3 +1302,18 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   projects/Lenser working copy. The reports and archive checks
   are linked above. Run local batches sequentially because each
   replay launches its own worker pool. Leave AGENTS.md untracked.
+
+## 2026-12-27 10:20 IST | P6 Stage 3 | D-433 | 660abbe
+
+- D-433 complete. [Reciprocal prediction](generated/P6_arc_detail.md)
+  and [independent audit](audits/P6_arc_detail_review.md). Shared
+  detail did not reliably improve on independent detail. The
+  coverage and predictive score gates failed. No localization
+  test or claim of signal preservation. Native remains unchanged.
+  Holdout sealed. Protocol db83e21, producer 780a6e3, archive
+  6f406f1, report 660abbe. Masked refit check passed.
+- **Resume at [D-434](research/P6_D434_plan.md)**. No active
+  experiment to resume. Use the projects/Lenser working copy.
+  The [D-433 reproduction commands](research/P6_arc_detail.md#reproduce)
+  include a fast archive check and a separate local fit check.
+  Run only one worker pool at a time. Leave AGENTS.md untracked.

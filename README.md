@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_square.md) · [Review](docs/audits/P6_arc_lens_square_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_detail.md) · [Review](docs/audits/P6_arc_detail_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -321,7 +321,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-432](docs/generated/P6_arc_lens_square.md) ruled out weaker versions of the same correction on these simulations, even with a separate setting for each exposure. We kept the original detector.
 
-**Next question · [D-433](docs/research/P6_D433_plan.md).** Can one arc predict missing detail in a different image of the same galaxy?
+[D-433](docs/generated/P6_arc_detail.md) let each arc predict the other. Sharing the extra detail barely changed the average pixel error compared with separate detail, and the predictive log score was worse. The test stopped before halo localization.
+
+**Next question · [D-434](docs/research/P6_D434_plan.md).** Are the arcs actually showing the same part of the source, and are the predicted errors realistic?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

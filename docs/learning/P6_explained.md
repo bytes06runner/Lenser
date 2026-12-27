@@ -1568,3 +1568,19 @@ correct score never turns positive, even the option of no signal
 blocks it. The [comparison](../generated/P6_arc_lens_square.md)
 ruled out the whole range for these simulated pairs. A different
 source of information is needed.
+
+### D-433 · Does the other arc fill in the missing detail?
+
+Imagine looking at a painting in two curved mirrors. Cover both
+reflections and use the rest of the picture to estimate the curves
+and the painting. Now uncover one reflection and predict the other.
+Reverse the roles. A fair check lets both drawings have extra
+texture, then asks whether using the same texture actually helps.
+
+We checked both the pixel errors and whether the predictions were
+as precise as they claimed. Shared texture made little difference
+to the average pixel error compared with independent texture.
+Its uncertainty predictions scored worse. One pair of regions
+also had poor overlap. The [test](../generated/P6_arc_detail.md)
+stopped before looking for halos. We still need to learn whether
+the mirrors pointed us to the same part of the painting.
