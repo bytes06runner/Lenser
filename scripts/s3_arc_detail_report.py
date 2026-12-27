@@ -127,6 +127,13 @@ def report():
         passed.append(ok)
         line(g,s,z['axis'],*z['sizes'],z['source_step']*cfg['length_source_steps'],
              z['sky']*cfg['detail_rms_sky_units'],f'{good}/{total}',minimum,ok)
+    totals = [coverage(pair,cfg) for pair in rows.values()]
+    draws = [v for pair in rows.values() for r in pair.values() for v in r['draws']]
+    folds = [z for draw in draws for z in draw['folds']]
+    print(f'\n{sum(passed)}/{len(rows)} disks pass. '
+          f'{sum(x[0] for x in totals)}/{sum(x[1] for x in totals)} matched draws qualify. '
+          f'{len(draws)} fits, {len(folds)} directional folds, '
+          f'{sum(z["size"] for z in folds)} pixel evaluations. Repeated pixels are dependent.')
     table('Detail flexibility','Mean retained columns per view and incremental effective degrees '
           'of freedom across scenes and draws. Same marginal detail covariance in both arms.',
           'Galaxy','Disk','Rank',*MODES)
@@ -148,6 +155,12 @@ def report():
     for g,m in zip([*gals,'All'],[*means,means.mean(axis=0)],strict=True):
         for scene,risk in zip(('Control','Injection','Both'),[*m,m.mean(axis=0)],strict=True):
             line(g,scene,*risk.mean(axis=0).ravel())
+    overall = means.mean(axis=(0,1,2))
+    table('Relative changes','Descriptive percentages on unrounded aggregate scores. '
+          'Positive is lower error for Shared. The gate below uses absolute gains with '
+          'a scaled tolerance.', 'Comparator','MSE reduction (%)','NLL reduction (%)')
+    for m,values in zip(MODES[:-1],overall[:-1],strict=True):
+        line(m,*[100*(v-s)/v if v>0 else 'N/A' for v,s in zip(values,overall[-1],strict=True)])
     table('Decision','Gains are comparator minus Shared, before rounding. Positive favors '
           'Shared. Pass requires all gains above tolerance in that row.',
           'Omit',*[s+' gain' for s in labels[:4]],'Pass')

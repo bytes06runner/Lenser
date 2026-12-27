@@ -40,9 +40,14 @@ def check():
     block[:n,n:] = 0
     block[n:,:n] = 0
     def deviance(w,v):
-        sign,logdet = np.linalg.slogdet(w)
-        if sign!=1:
-            raise ValueError('bad determinant')
+        spectrum = np.linalg.eigvalsh(w)
+        if not np.isfinite(spectrum).all() or spectrum.min()<=0:
+            raise ValueError('bad spectrum')
+        logdet = np.log(spectrum).sum()
+        diag = np.abs(np.diag(np.linalg.qr(w,mode='r')))
+        if not np.isfinite(diag).all() or diag.min()<=0:
+            raise ValueError('bad QR')
+        np.testing.assert_allclose(logdet,np.log(diag).sum(),rtol=1e-9,atol=1e-8)
         return v@np.linalg.solve(w,v)+logdet+len(v)*np.log(2*np.pi)
     for name,w in [('Shared',k+cov),('Unshared',k+block),('Native',k)]:
         prec = np.linalg.inv(w)
@@ -50,6 +55,8 @@ def check():
             predicted = -np.linalg.solve(prec[v,v],prec[v,t]@r[t])
             mse = np.mean((r[v]-predicted)**2)
             nll = (deviance(w,r)-deviance(w[t,t],r[t]))/(2*len(r[v]))
+            if not np.isfinite([mse,nll]).all():
+                raise ValueError('nonfinite score')
             np.testing.assert_allclose([mse,nll],sample['folds'][i]['risk'][name],rtol=1e-7,atol=1e-7)
     print('Masked refits identical. Independent conditional scores match.')
 
