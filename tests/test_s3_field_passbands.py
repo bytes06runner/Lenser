@@ -71,3 +71,29 @@ def test_reject_invalid_or_unsupported_inputs(bad):
               lower=[1], upper=[1])
     with pytest.raises((ValueError, TypeError)):
         certified_light(**(kw | bad))
+
+
+def test_intersection_from_midpoint_not_pivot():
+    from scripts import s3_field_overlap as O
+
+    parent = dict(detector_average_half_power_um={"a": ["1", "2"], "b": ["3", "4"]},
+                  vacuum_angstrom={"line": "1"})
+    cfg = dict(hst_midpoint_fwhm={"H": ["20000", "2000"]},
+               additional_half_power_um={"m": ["2.05", "2.4"]},
+               scenarios={"extra": {"add": ["m"]}})
+    result = O.study(cfg, parent)
+    assert result["hst_edges_nm"] == {"H": ["1900", "2100"]}
+    assert [r["overlap_nm"]["H"] for r in result["rows"]] == ["100", "50", "0"]
+
+
+def test_added_filters_cannot_increase_uncovered_length():
+    from scripts import s3_field_overlap as O
+
+    cfg = yaml.safe_load(O.CONFIG.read_text())
+    parent = yaml.safe_load(P.CONFIG.read_text())
+    rows = O.study(cfg, parent)["rows"]
+    for hst in cfg["hst_midpoint_fwhm"]:
+        def uncovered(case):
+            return sum(F(r["overlap_nm"][hst]) for r in rows if r["scenario"] == case)
+        for name in cfg["scenarios"]:
+            assert uncovered(name) <= uncovered("base")
