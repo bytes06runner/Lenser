@@ -1730,3 +1730,17 @@ to check that effect. A filter still lets some light through near its
 edges. The table cannot tell us how bright a patch actually is.
 The calculation checks a proposed range for the centre if the inputs
 are reliable. We still need to establish that for actual galaxies.
+
+### D-450 · Can a colour map tell us where a galaxy is?
+
+Imagine balancing a photo on your fingertip, with brighter patches
+weighing more. The balance point is the centre we want. A spectrum at
+each patch can reveal that a bright knot belongs to a neighbour.
+But the map can end before the galaxy does. Even a faint patch far
+from your finger can tip the balance.
+
+Our [calculation](../research/P6_field_spectroscopy.md) checks whether
+different pictures could give identical measurements and still balance
+at different places. If we can limit how much light the map missed and
+how far away it lies, we can limit how far the balance point moves.
+We have not measured those limits for the galaxy pairs in either field.

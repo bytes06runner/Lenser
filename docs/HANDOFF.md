@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-27 22:44 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 23:13 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-450 complete. [Spatial spectroscopy](research/P6_field_spectroscopy.md),
+  [settings and examples](generated/P6_field_spectroscopy.md) and
+  [independent review](audits/P6_field_spectroscopy_review.md).
+  Prior handoff fe8aa90. Producer 20b6d14, archive c5a7438, report
+  ac1cc37, omitted-light bound and report clarification e93b480.
+- Published maps in AEGIS and UDS distinguish structure. Neither field
+  supplied a verified bound on the relative positions of the required
+  neighbours. Source identity remains blocked. No new field files, fits,
+  detector changes or holdout access. No research jobs pending.
+  Use projects/Lenser and leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-449 complete. [Method](research/P6_field_passbands.md),
   [line centres](generated/P6_field_passbands.md), [follow-up](generated/P6_field_overlap.md)
   and [independent checks](audits/P6_field_passbands_review.md).
@@ -1077,12 +1089,12 @@ Updated: 2026-12-27 22:44 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Read [D-450 evidence requirements](research/P6_D450_plan.md).
-  Seek independently validated spatial information about line and
-  continuum light in the shared interval. Check field-specific support.
-- No new retrieval, fitting, group assignment or detector change on this
-  evidence. Do not repeat the filter or coverage screens. Preserve the
-  reserved validation requirements and all other gates.
+- Read [D-451](research/P6_D451_plan.md). Look for independent bounds
+  on the positional effect of light outside the spectral map. Check
+  extended-source recovery and background bias separately by field.
+- Documentation only. Stop this route if calibration remains absent.
+  No new downloads, fitting or assignments. Preserve the original
+  identity and validation rules. Avoid repeating the coverage screens.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1145,6 +1157,9 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D451_plan.md docs/research/P6_field_spectroscopy.md docs/audits/P6_field_spectroscopy_review.md
+.venv/bin/python scripts/s3_field_spectroscopy_report.py | diff -u docs/generated/P6_field_spectroscopy.md -
+.venv/bin/python -m pytest -q tests/test_s3_field_spectroscopy.py
 cat docs/research/P6_D450_plan.md docs/research/P6_field_passbands.md docs/audits/P6_field_passbands_review.md
 .venv/bin/python scripts/s3_field_passbands_report.py | diff -u docs/generated/P6_field_passbands.md -
 .venv/bin/python scripts/s3_field_overlap_report.py | diff -u docs/generated/P6_field_overlap.md -

@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_passbands.md) · [Review](docs/audits/P6_field_passbands_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_spectroscopy.md) · [Review](docs/audits/P6_field_spectroscopy_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -355,7 +355,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-449](docs/research/P6_field_passbands.md) compared the published Webb and Hubble filter ranges. [Extra filters](docs/generated/P6_field_overlap.md) could help in AEGIS. Both fields still need a check on how the colour of individual bright regions affects the measured centre. The calculation used published specifications only.
 
-**Current limit · [Independent position calibration](docs/research/P6_D450_plan.md).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
+[D-450](docs/research/P6_field_spectroscopy.md) found spatial spectra in AEGIS and UDS. They reveal bright knots, but a map can miss faint light far from the centre. We derived and tested a way to bound that shift. Neither field yet has the required measurements for our galaxy pairs in the studies reviewed.
+
+**Current limit · [Independent position calibration](docs/research/P6_D451_plan.md).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

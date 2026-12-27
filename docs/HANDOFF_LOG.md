@@ -1522,3 +1522,16 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   verified. Identity remains blocked. No detector or holdout changes,
   new field data or active research jobs. Use projects/Lenser.
   Leave AGENTS.md untracked.
+
+## 2026-12-27 23:13 IST | P6 Stage 3 | D-450 | e93b480
+
+- D-450 complete. [Spatial spectroscopy](research/P6_field_spectroscopy.md),
+  [settings and examples](generated/P6_field_spectroscopy.md) and
+  [independent review](audits/P6_field_spectroscopy_review.md).
+  Prior handoff fe8aa90. Producer 20b6d14, archive c5a7438, report
+  ac1cc37, omitted-light bound and report clarification e93b480.
+- Published maps in AEGIS and UDS distinguish structure. Neither field
+  supplied a verified bound on the relative positions of the required
+  neighbours. Source identity remains blocked. No new field files, fits,
+  detector changes or holdout access. No research jobs pending.
+  Use projects/Lenser and leave AGENTS.md untracked.

@@ -163,3 +163,11 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Plug-in score** uses a fitted quantity, here the background galaxy's brightness, as if it were known. Any uncertainty in that fit can change the interpretation of the score.
 - **Log likelihood ratio** compares how well two models explain the measured pixels. For the conditional halo scan a positive value favours the tested halo over the smooth lens.
 - **Counterimage** is another image of the same source formed by gravitational lensing. The same patch of source light can appear at different sizes and orientations.
+
+### D-450 · Spatial spectroscopy
+
+- **Spatially resolved spectroscopy** measures how light varies with
+  wavelength at different places in an image.
+- **Light centroid** is the brightness-weighted average position over
+  an assigned region. Its first moment sums each position times its
+  assigned light. Divide that sum by the total light to get the centre.

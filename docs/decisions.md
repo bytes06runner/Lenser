@@ -6168,3 +6168,15 @@ scenarios. The conditional checker distinguishes a brightness change
 from a centre shift under supplied assumptions. No validated operator,
 component match or position accuracy was established. Keep the identity
 screen closed. No new observations, fitting, training or holdout access.
+
+## D-450 · Spatial spectra help distinguish knots, pair accuracy remains open
+
+[Field review](research/P6_field_spectroscopy.md) and [audit](audits/P6_field_spectroscopy_review.md).
+The settings calculation checks wavelength margins and printed-redshift
+rounding. The coordinate checker tests whether measurements preserve
+the total and first moment for a fixed component. The missed-light
+bound shows how to turn independent limits on omitted flux and distance
+into a limit on position error. Neither field has those validated inputs
+for the required pairs in the evidence reviewed. Preserve the identity
+rules and [require independent bounds](research/P6_D451_plan.md).
+No field acquisition, detector work or holdout access.
