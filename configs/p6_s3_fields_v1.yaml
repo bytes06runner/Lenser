@@ -1,0 +1,7 @@
+# Rodney et al. 2014 survey table, EGS-A/B shared centre, GOODS-N Deep, UDS.
+# Quoted sexagesimal hours and degrees in J2000. Same cap as D-435.
+release: 3D-HST_v4.1
+centres:
+  AEGIS: ["14:19:18", "+52:49:30"]
+  GOODS-N: ["12:36:55", "+62:14:19"]
+  UDS: ["02:17:38", "-05:12:00"]
