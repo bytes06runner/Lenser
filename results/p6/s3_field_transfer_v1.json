@@ -1,0 +1,211 @@
+{
+  "provenance": {
+    "config": {
+      "internal": "5a696fe951c631ca858ee3a74f082d1dec8e0efb",
+      "ledger": "2a6cb9f6e8abbb587b05053f684d3da801ea0410",
+      "visits": "b7bb610e77c443de109c70e037e6b50da7fe74d2"
+    },
+    "config_sha256": "a0be1cc20580cea744393c0b5adff8d89c9ecf1f64d4e4897f77afbabfca0fbe",
+    "created_utc": "2026-12-27T10:53:50+00:00",
+    "dataset_version": "CADC/HST/3649deeb6a94366dbc9a3fd424677ec6c144c998",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_transfer.py",
+      "sha256": "693df0e551852b6bb3db951080f0523b876ec68184834896c4a5807ef857aaf9",
+      "tracked": true
+    },
+    "git_commit": "240e2439baa8887762dfd96afb63144ae2317734",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "fields": {
+      "AEGIS": {
+        "0": {
+          "bands": {
+            "F125W": {
+              "backup": 59,
+              "paired": 59,
+              "single": 60
+            },
+            "F160W": {
+              "backup": 68,
+              "paired": 57,
+              "single": 69
+            }
+          },
+          "compatible": {
+            "backup": 68,
+            "paired": 59,
+            "single": 69
+          },
+          "other_band_pairs": 0,
+          "paired_before_internal": 67,
+          "strict": 718,
+          "without_program": {
+            "13868": 60,
+            "15103": 9,
+            "17708": 69
+          }
+        },
+        "1": {
+          "bands": {
+            "F125W": {
+              "backup": 56,
+              "paired": 56,
+              "single": 57
+            },
+            "F160W": {
+              "backup": 65,
+              "paired": 56,
+              "single": 65
+            }
+          },
+          "compatible": {
+            "backup": 65,
+            "paired": 56,
+            "single": 66
+          },
+          "other_band_pairs": 0,
+          "paired_before_internal": 63,
+          "strict": 704,
+          "without_program": {
+            "13868": 57,
+            "15103": 9,
+            "17708": 66
+          }
+        },
+        "3": {
+          "bands": {
+            "F125W": {
+              "backup": 52,
+              "paired": 49,
+              "single": 53
+            },
+            "F160W": {
+              "backup": 58,
+              "paired": 51,
+              "single": 61
+            }
+          },
+          "compatible": {
+            "backup": 61,
+            "paired": 51,
+            "single": 61
+          },
+          "other_band_pairs": 0,
+          "paired_before_internal": 58,
+          "strict": 657,
+          "without_program": {
+            "13868": 53,
+            "15103": 8,
+            "17708": 61
+          }
+        }
+      },
+      "UDS": {
+        "0": {
+          "bands": {
+            "F125W": {
+              "backup": 34,
+              "paired": 0,
+              "single": 34
+            },
+            "F160W": {
+              "backup": 0,
+              "paired": 0,
+              "single": 0
+            }
+          },
+          "compatible": {
+            "backup": 34,
+            "paired": 0,
+            "single": 34
+          },
+          "other_band_pairs": 22,
+          "paired_before_internal": 22,
+          "strict": 631,
+          "without_program": {
+            "14721": 34,
+            "15115": 34,
+            "15862": 0,
+            "16641": 34,
+            "16879": 34,
+            "17226": 34
+          }
+        },
+        "1": {
+          "bands": {
+            "F125W": {
+              "backup": 34,
+              "paired": 0,
+              "single": 34
+            },
+            "F160W": {
+              "backup": 0,
+              "paired": 0,
+              "single": 0
+            }
+          },
+          "compatible": {
+            "backup": 34,
+            "paired": 0,
+            "single": 34
+          },
+          "other_band_pairs": 19,
+          "paired_before_internal": 19,
+          "strict": 616,
+          "without_program": {
+            "14721": 34,
+            "15115": 34,
+            "15862": 0,
+            "16641": 34,
+            "16879": 34,
+            "17226": 34
+          }
+        },
+        "3": {
+          "bands": {
+            "F125W": {
+              "backup": 31,
+              "paired": 0,
+              "single": 31
+            },
+            "F160W": {
+              "backup": 0,
+              "paired": 0,
+              "single": 0
+            }
+          },
+          "compatible": {
+            "backup": 31,
+            "paired": 0,
+            "single": 31
+          },
+          "other_band_pairs": 16,
+          "paired_before_internal": 17,
+          "strict": 562,
+          "without_program": {
+            "14721": 31,
+            "15115": 31,
+            "15862": 0,
+            "16641": 31,
+            "16879": 31,
+            "17226": 31
+          }
+        }
+      }
+    },
+    "qualified_ids": []
+  },
+  "schema": "lenser.results/v1"
+}
