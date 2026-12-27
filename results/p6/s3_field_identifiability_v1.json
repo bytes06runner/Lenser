@@ -1,0 +1,651 @@
+{
+  "provenance": {
+    "config": {
+      "method": "exact rational row rank",
+      "order": [
+        "early",
+        "late",
+        "later A",
+        "later B"
+      ],
+      "parent": "0862b66f136216b6508bf098343fbcc481b3372f"
+    },
+    "config_sha256": "bc1beeffdcdb13ccf2869d7434fa679d02f2b1e8789185b7224ad034f9b37c10",
+    "created_utc": "2026-12-27T10:56:23+00:00",
+    "dataset_version": "design only/0862b66f136216b6508bf098343fbcc481b3372f",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_identifiability.py",
+      "sha256": "4abd34b05c03f2fcc8e9f169be953f6bf363339c020407bcd734a9a1e6def6fd",
+      "tracked": true
+    },
+    "git_commit": "74fb905e8ffffc5452cb5c97a4a55b13bfd7302f",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "designs": {
+      "2": {
+        "internal": {
+          "differences": [
+            [
+              0,
+              1
+            ]
+          ],
+          "free": [
+            [
+              0,
+              1
+            ]
+          ],
+          "identified": [],
+          "nullity": 2,
+          "operator": [
+            [
+              1,
+              1,
+              -2
+            ]
+          ],
+          "rank": 1,
+          "unknowns": 3
+        },
+        "uncorrelated": {
+          "differences": [
+            [
+              0,
+              1
+            ]
+          ],
+          "free": [],
+          "identified": [],
+          "nullity": 1,
+          "operator": [
+            [
+              1,
+              1
+            ]
+          ],
+          "rank": 1,
+          "unknowns": 2
+        },
+        "unrestricted": {
+          "differences": [
+            [
+              0,
+              1
+            ]
+          ],
+          "free": [
+            [
+              0,
+              1
+            ]
+          ],
+          "identified": [],
+          "nullity": 2,
+          "operator": [
+            [
+              1,
+              1,
+              -2
+            ]
+          ],
+          "rank": 1,
+          "unknowns": 3
+        }
+      },
+      "3": {
+        "internal": {
+          "differences": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "free": [
+            [
+              0,
+              1
+            ]
+          ],
+          "identified": [],
+          "nullity": 1,
+          "operator": [
+            [
+              1,
+              1,
+              0,
+              -2
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "rank": 3,
+          "unknowns": 4
+        },
+        "uncorrelated": {
+          "differences": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "free": [],
+          "identified": [
+            0,
+            1,
+            2
+          ],
+          "nullity": 0,
+          "operator": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "rank": 3,
+          "unknowns": 3
+        },
+        "unrestricted": {
+          "differences": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "free": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "identified": [],
+          "nullity": 3,
+          "operator": [
+            [
+              1,
+              1,
+              0,
+              -2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              -2,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              -2
+            ]
+          ],
+          "rank": 3,
+          "unknowns": 6
+        }
+      },
+      "4": {
+        "internal": {
+          "differences": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "free": [
+            [
+              0,
+              1
+            ]
+          ],
+          "identified": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "nullity": 0,
+          "operator": [
+            [
+              1,
+              1,
+              0,
+              0,
+              -2
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "rank": 5,
+          "unknowns": 5
+        },
+        "uncorrelated": {
+          "differences": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "free": [],
+          "identified": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "nullity": 0,
+          "operator": [
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "rank": 4,
+          "unknowns": 4
+        },
+        "unrestricted": {
+          "differences": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "free": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "identified": [],
+          "nullity": 4,
+          "operator": [
+            [
+              1,
+              1,
+              0,
+              0,
+              -2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              -2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              -2,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              -2,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -2
+            ]
+          ],
+          "rank": 6,
+          "unknowns": 10
+        },
+        "within pairs": {
+          "differences": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "free": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "identified": [],
+          "nullity": 1,
+          "operator": [
+            [
+              1,
+              1,
+              0,
+              0,
+              -2,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              -2
+            ]
+          ],
+          "rank": 5,
+          "unknowns": 6
+        }
+      }
+    },
+    "qualified_ids": []
+  },
+  "schema": "lenser.results/v1"
+}
