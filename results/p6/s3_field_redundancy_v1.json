@@ -1,0 +1,254 @@
+{
+  "provenance": {
+    "config": {
+      "minimum_exposures": 2,
+      "parent": "9609c4d41404eb6dfda97642817c2abb9e602774",
+      "protocol": "c7f25665333b9b49574fb334146b25a493acb199af74a7e0b078e90c50933400"
+    },
+    "config_sha256": "1cdac62b534e5a42cf2ee914d5198f4ccc1f38400d96c917296f3a15d2cce062",
+    "created_utc": "2026-12-27T10:51:32+00:00",
+    "dataset_version": "CADC/HST/3649deeb6a94366dbc9a3fd424677ec6c144c998",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_redundancy.py",
+      "sha256": "277f7ffc20e66920da27278f1d2e1a23bc0d187af6e31072462903ee31294e44",
+      "tracked": true
+    },
+    "git_commit": "a568b1a196615d4080d323fd6b5199043e4d259c",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "fields": {
+      "AEGIS": {
+        "0": {
+          "any_band": 769,
+          "balance": {
+            "EGS-A": {
+              "count": 430,
+              "ratios": {
+                "F125W": [
+                  0.4448123620309051,
+                  1.0,
+                  1.0
+                ],
+                "F160W": [
+                  0.44033153837131805,
+                  1.0,
+                  1.0
+                ]
+              }
+            },
+            "EGS-B": {
+              "count": 290,
+              "ratios": {
+                "F125W": [
+                  0.436289500509684,
+                  0.9476987447698745,
+                  1.0
+                ],
+                "F160W": [
+                  0.47231450719822815,
+                  0.9031007751937985,
+                  1.0
+                ]
+              }
+            }
+          },
+          "both_bands": 718,
+          "by_band": {
+            "F125W": 743,
+            "F160W": 744
+          },
+          "once": 771,
+          "once_joint": 743,
+          "within_visit": 718
+        },
+        "1": {
+          "any_band": 755,
+          "balance": {
+            "EGS-A": {
+              "count": 420,
+              "ratios": {
+                "F125W": [
+                  0.4448123620309051,
+                  1.0,
+                  1.0
+                ],
+                "F160W": [
+                  0.44033153837131805,
+                  1.0,
+                  1.0
+                ]
+              }
+            },
+            "EGS-B": {
+              "count": 284,
+              "ratios": {
+                "F125W": [
+                  0.5,
+                  0.9476987447698745,
+                  1.0
+                ],
+                "F160W": [
+                  0.5,
+                  0.9077522698219942,
+                  1.0
+                ]
+              }
+            }
+          },
+          "both_bands": 704,
+          "by_band": {
+            "F125W": 729,
+            "F160W": 730
+          },
+          "once": 761,
+          "once_joint": 731,
+          "within_visit": 704
+        },
+        "3": {
+          "any_band": 707,
+          "balance": {
+            "EGS-A": {
+              "count": 394,
+              "ratios": {
+                "F125W": [
+                  0.4448123620309051,
+                  1.0,
+                  1.0
+                ],
+                "F160W": [
+                  0.44033153837131805,
+                  1.0,
+                  1.0
+                ]
+              }
+            },
+            "EGS-B": {
+              "count": 263,
+              "ratios": {
+                "F125W": [
+                  0.5,
+                  0.9476987447698745,
+                  1.0
+                ],
+                "F160W": [
+                  0.5,
+                  0.9262465108510758,
+                  1.0
+                ]
+              }
+            }
+          },
+          "both_bands": 657,
+          "by_band": {
+            "F125W": 682,
+            "F160W": 682
+          },
+          "once": 720,
+          "once_joint": 684,
+          "within_visit": 657
+        }
+      },
+      "UDS": {
+        "0": {
+          "any_band": 632,
+          "balance": {
+            "UDS": {
+              "count": 631,
+              "ratios": {
+                "F125W": [
+                  0.4989539748953975,
+                  0.9989539748953975,
+                  1.0
+                ],
+                "F160W": [
+                  0.44485429730726667,
+                  0.9407971864009379,
+                  1.0
+                ]
+              }
+            }
+          },
+          "both_bands": 631,
+          "by_band": {
+            "F125W": 632,
+            "F160W": 631
+          },
+          "once": 635,
+          "once_joint": 635,
+          "within_visit": 631
+        },
+        "1": {
+          "any_band": 629,
+          "balance": {
+            "UDS": {
+              "count": 627,
+              "ratios": {
+                "F125W": [
+                  0.6561427590940289,
+                  0.9989539748953975,
+                  1.0
+                ],
+                "F160W": [
+                  0.6873834679925419,
+                  0.9407971864009379,
+                  1.0
+                ]
+              }
+            }
+          },
+          "both_bands": 627,
+          "by_band": {
+            "F125W": 628,
+            "F160W": 628
+          },
+          "once": 631,
+          "once_joint": 630,
+          "within_visit": 616
+        },
+        "3": {
+          "any_band": 570,
+          "balance": {
+            "UDS": {
+              "count": 562,
+              "ratios": {
+                "F125W": [
+                  0.997907949790795,
+                  0.9989539748953975,
+                  1.0
+                ],
+                "F160W": [
+                  0.8881506090808416,
+                  0.9413833528722158,
+                  1.0
+                ]
+              }
+            }
+          },
+          "both_bands": 562,
+          "by_band": {
+            "F125W": 566,
+            "F160W": 566
+          },
+          "once": 580,
+          "once_joint": 569,
+          "within_visit": 562
+        }
+      }
+    },
+    "qualified_ids": [],
+    "required": 923
+  },
+  "schema": "lenser.results/v1"
+}
