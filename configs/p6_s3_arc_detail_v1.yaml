@@ -1,0 +1,10 @@
+# D-433. Existing D-407 exterior exposure pairs only.
+strip_half_width_detector_steps: 1
+length_source_steps: 1
+detail_rms_sky_units: 1
+inducing_radius_lengths: 0.5
+kernel_relative_cut: 1.0e-10
+overlap_minimum: 0.10
+minimum_view_fraction: 0.25
+minimum_paired_fraction: 0.75
+change_tolerance: 1.0e-7
