@@ -1,0 +1,90 @@
+{
+  "provenance": {
+    "config": {
+      "alpha": 0.05,
+      "center_deg": [
+        53.12083333333333,
+        -27.805
+      ],
+      "clean_mse_reduction": 0.1,
+      "cosmos_center_deg": [
+        150.11916667,
+        2.20583333
+      ],
+      "cosmos_veto_deg": 3,
+      "field": "HLF_GOODS_S_v2.1",
+      "guard_arcmin": 1,
+      "half_width": 0.1,
+      "paired_localization_gain": 0.15,
+      "pre_assignment_attrition": 0.2,
+      "seed": 20261227,
+      "side_arcmin": 25,
+      "target_veto_arcmin": 1
+    },
+    "config_sha256": "d3732f0261cd049ad52f52657b17a281eb29899ff691cd8608bede1a00afcbd6",
+    "created_utc": "2026-12-27T09:14:43+00:00",
+    "dataset_version": "HLF_GOODS_S_v2.1-footprint/f194b9fe5d0748a20d5d4b774f9c8cf93ac4e33b",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field.py",
+      "sha256": "0421eea9948f04e4ddc11d927276e07dfdbdaeca3d73135966621f2a2fdf513e",
+      "tracked": true
+    },
+    "git_commit": "044c15e3a4cf462e7b193fe6670ceae4849e7018",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "candidate_radius_deg": 0.3112944921610614,
+    "clear": false,
+    "design": {
+      "evaluation": 738,
+      "geometry": 185,
+      "planning_pool": 1154,
+      "required": 923
+    },
+    "fields": {
+      "COSMOS field": {
+        "clearance_deg": 93.90682191064069,
+        "min_deg": 97.21811640280175,
+        "positions": 1,
+        "veto_deg": 3
+      },
+      "Euclid Q1 catalogue": {
+        "clearance_deg": -0.25122101076975356,
+        "min_deg": 0.07674014805797454,
+        "positions": 2584,
+        "veto_deg": 0.016666666666666666
+      },
+      "SLACS targets": {
+        "clearance_deg": 21.330932609946224,
+        "min_deg": 21.65889376877395,
+        "positions": 112,
+        "veto_deg": 0.016666666666666666
+      }
+    },
+    "metadata_sha256": {
+      "data/raw/euclid_q1_sled/q1_discovery_engine_lens_catalog.csv": "ee5e60cd507413eabf3da8ffa37a3c527212da00feb29083cf516a86d6f26877",
+      "results/p6/s3_sources_train_v1.json": "ef33426ff52c69d77c17cbaa52df01bd0fd4d3d6f5a133cdcab607e5adfee5ff",
+      "results/p6/s3_sources_val_v1.json": "88afd42c393569e0708739a27aa65eba8521967d1823a0666032ba8c01914262",
+      "results/p6/stage2_data_k1_real_v1.json": "bcff7fbea35e9687d4547376d04f460f0f8b197a68cea36cca112fc002537bd1",
+      "results/u11/fetch_euclid_q1_v1.json": "76d6a0e867a13d843378fc318cfaa51b15be6d092b9e8829db0ad27d6c62a579",
+      "results/u11/fetch_hst_slacs_v1.json": "60b42d05c83a82c3a9b2d211532a947f8155c48df522be26f0fc7d1755a48072"
+    },
+    "outside_k1": 0,
+    "packed": 11500,
+    "parent": "f194b9fe5d0748a20d5d4b774f9c8cf93ac4e33b",
+    "qualified_ids": [],
+    "stage": "field review only"
+  },
+  "schema": "lenser.results/v1"
+}
