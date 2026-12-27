@@ -43,3 +43,22 @@ def test_projection_ignores_truth_split_and_disagreement_amplitude():
         np.testing.assert_allclose(a['Null'][key],c['Null'][key])
     assert a['Native']['observed']!=c['Native']['observed']
     assert a['Null']['q']!=b['Null']['q']
+
+
+def test_information_sums_not_mean_of_ratios():
+    from scripts.s3_arc_lens_null_report import information
+    pair = [dict(Native=dict(energy=[1.,b]),Null=dict(energy=[.5,1.])) for b in (1.,4.)]
+    low,frac = information(pair)
+    assert low==.25
+    np.testing.assert_allclose(frac,[.5,.4])
+    pair[0]['Null']['energy'][0]=2.
+    with pytest.raises(ValueError):
+        information(pair)
+
+
+def test_gate_slot_reuses_null_and_never_the_prior_pool():
+    from scripts.s3_arc_lens_null_report import for_screen
+    row = dict(Native={'gap':-2},Pool={'gap':3},Null={'gap':-1},delta=[1])
+    item = for_screen({'a':row})['a']
+    assert item['Pool'] is row['Null'] and item['Native'] is row['Native']
+    assert row['Pool']['gap']==3
