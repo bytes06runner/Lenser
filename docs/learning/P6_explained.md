@@ -1697,3 +1697,13 @@ A sharper picture can show us both knots and still give a different
 centre. We checked [possible references](../research/P6_field_references.md)
 and found no verified way to transfer their position accuracy to
 our combined Hubble measurement.
+
+### D-447 · When moving the map matters
+
+Slide or turn a paper map and the distance between towns stays the
+same. Stretch one corner and the distance can change. Repeat photos
+of the same stretched map can agree every time. Neighbouring light
+can also pull a galaxy's measured centre towards a bright knot.
+Our [calculation](../research/P6_field_relative.md) tells us how much
+room to allow for such errors **if** we can bound them. We still
+need evidence for those bounds in both fields.

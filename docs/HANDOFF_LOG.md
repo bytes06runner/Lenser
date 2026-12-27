@@ -1487,3 +1487,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   filters. No source admitted. Detector frozen, holdout sealed. No
   active research job. Working checkout projects/Lenser. Leave
   AGENTS.md untracked.
+
+## 2026-12-27 21:38 IST | P6 Stage 3 | D-447 | 65dc98e
+
+- D-447 complete. [Pair geometry](research/P6_field_relative.md)
+  and [independent checks](audits/P6_field_relative_review.md).
+  D-446 pushed at 30c9c03. D-447 derivation and tests at 65dc98e.
+  A shared translation cancels. Neither field has a validated limit
+  on differential error in the reviewed evidence.
+- Identity remains blocked. No new data, assignment, training or
+  detector change. Holdout sealed. No research job running. Use
+  projects/Lenser and leave AGENTS.md untracked.

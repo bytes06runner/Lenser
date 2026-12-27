@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_identifiability.md) · [Review](docs/audits/P6_field_identifiability_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_relative.md) · [Review](docs/audits/P6_field_relative_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -348,6 +348,8 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 [D-445](docs/generated/P6_field_identifiability.md) showed that repeated positions can hide shared errors. The available observations cannot tell us how accurate the combined galaxy positions are without additional assumptions or an independent reference.
 
 [D-446](docs/research/P6_field_references.md) reviewed published Hubble and JWST references. Different detection filters or shared observations prevent us from assuming that their position errors apply to our galaxies.
+
+[D-447](docs/research/P6_field_relative.md) shows how to bound the distance between neighbouring galaxies if local distortions and errors from nearby light are known. A shift of the whole image cancels. Repeated images can still share the same local mistake.
 
 **Current limit · [Independent position calibration](docs/research/P6_field_references.md#reopen-only-with-new-evidence).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
 

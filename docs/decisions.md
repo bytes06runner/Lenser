@@ -6138,3 +6138,13 @@ alignment and source-specific uncertainty answer different
 questions. Keep identity assignment blocked. Reopen only with
 evidence for the relevant relative positions and measurement
 procedure. No new input, transfer, detector change or holdout access.
+
+## D-447 · Check relative errors directly before any grouping
+
+The [pair calculation](research/P6_field_relative.md) gives the
+range of possible true distances under explicit limits on local
+distortion and remaining error. The [review](audits/P6_field_relative_review.md)
+confirmed the strict exclusion rule. The helper has no connection
+to the detector or source assignment. Published alignment scatter
+does not establish those limits. Keep the identity screen closed
+and preserve the original protocol.
