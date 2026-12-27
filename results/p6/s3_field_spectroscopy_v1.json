@@ -1,0 +1,101 @@
+{
+  "provenance": {
+    "config": {
+      "examples_source": "https://arxiv.org/html/2408.08350",
+      "interval_filters": [
+        "F115W",
+        "F150W"
+      ],
+      "line": "H-alpha",
+      "parent": "c246dbc3bea1a4293d4e15f9fa33af8582df8c92",
+      "printed_z": {
+        "10107": "1.01",
+        "9424": "0.98"
+      },
+      "settings": {
+        "AEGIS / GO-7014 G140M": {
+          "range_um": [
+            "0.970",
+            "1.890"
+          ],
+          "source": "https://arxiv.org/html/2612.24664"
+        },
+        "AEGIS / MSA-3D G140H F100LP": {
+          "range_um": [
+            "0.97",
+            "1.82"
+          ],
+          "source": "https://arxiv.org/html/2408.08350"
+        },
+        "UDS / KMOS YJ": {
+          "field_evidence": "https://arxiv.org/html/1707.02302",
+          "range_um": [
+            "1.025",
+            "1.344"
+          ],
+          "source": "https://www.eso.org/sci/facilities/paranal/instruments/kmos/doc/KMOS_User_Manual_P97.pdf#page=18"
+        }
+      }
+    },
+    "config_sha256": "8a0e94aaa24d86f719368d52091b809defd1bfb445b40ed9cb9f99e3d972e9a8",
+    "created_utc": "2026-12-27T17:34:54+00:00",
+    "dataset_version": "D-450 published settings/c246dbc3bea1a4293d4e15f9fa33af8582df8c92",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_spectroscopy.py",
+      "sha256": "491ac743afaeefd2ab588ac9f8437d2f8636750e83cc8e7a39b47aa9e96a07c1",
+      "tracked": true
+    },
+    "git_commit": "20b6d14ad9da7bec81bb3123875e592ff578df30",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "examples": {
+      "10107": {
+        "inside": true,
+        "wavelengths_nm": [
+          "263240861/200000",
+          "131948661/100000",
+          "264553783/200000"
+        ]
+      },
+      "9424": {
+        "inside": true,
+        "wavelengths_nm": [
+          "51860419/40000",
+          "64989639/50000",
+          "260615017/200000"
+        ]
+      }
+    },
+    "interval_nm": [
+      "1282",
+      "1331"
+    ],
+    "margins_nm": {
+      "AEGIS / GO-7014 G140M": [
+        "312",
+        "559"
+      ],
+      "AEGIS / MSA-3D G140H F100LP": [
+        "312",
+        "489"
+      ],
+      "UDS / KMOS YJ": [
+        "257",
+        "13"
+      ]
+    }
+  },
+  "schema": "lenser.results/v1"
+}
