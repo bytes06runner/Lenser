@@ -74,12 +74,13 @@ Accuracy measures how often the model labels a whole simulated image correctly. 
 | Experiment | Lenser | Published reference | Difference |
 |---|---:|---:|---:|
 | ViT-Tiny on regenerated Model I images | 93.76% | 90.395% transformer median | +3.36 |
+| Same ViT-Tiny run, post hoc comparison | 93.76% | 91.64% LeViT (highest Model I accuracy in that table) | +2.12 |
 | ResNet-18 on the Kaggle copy, original recipe | 76.29% | 96.84% ResNet-18 | -20.55 |
 | ResNet-18 on the Kaggle copy, revised recipe, post hoc | 95.64% | 96.84% ResNet-18 | -1.20 |
 
-Changing the training recipe and duration gained **19.35 points** on the same Lenser split and seeds. The revised model still trails the reference. Its macro AUC was 0.9941 versus a reported AUROC of 0.996. The averaging conventions may differ.
+Changing the training recipe and duration gained **19.35 points** on the same Lenser split and seeds. The revised model still trails the reference. Its macro AUC was 0.9941 versus a reported AUROC of 0.996. The [reference paper, Table III](https://arxiv.org/pdf/2112.12121#page=7) also reports macro averaging.
 
-The [transformer median](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Transformers_Classification_DeepLense_Kartik_Sachdev) covers 8 published runs after excluding scores below 50%. Exceeding that median does not establish a win over the best model. The external comparisons use unpaired test sets. See the [ResNet reference](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Domain_Adaptation_for_DeepLense_Marcos_Tidball), [run records](docs/generated/P3_evidence.md) and [audit](docs/audits/P3_audit.md).
+The [transformer median](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Transformers_Classification_DeepLense_Kartik_Sachdev) covers 8 published runs after excluding scores below 50%. The maximum uses the entire supervised Model I table. The external comparisons use unpaired test sets. The regenerated images and different training recipes prevent a controlled ranking or any conclusion about halo locations. See the [ResNet reference](https://github.com/ML4SCI/DeepLense/tree/0f17e80b4e8e5a720aeeea563573881ccd70adb0/Domain_Adaptation_for_DeepLense_Marcos_Tidball), [run records](docs/generated/P3_evidence.md) and [audit](docs/audits/P3_audit.md).
 
 #### ResNet learning curves on internal validation images
 
@@ -220,7 +221,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_spectroscopy.md) · [Review](docs/audits/P6_field_spectroscopy_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_outskirts.md) · [Review](docs/audits/P6_field_outskirts_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -357,7 +358,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-450](docs/research/P6_field_spectroscopy.md) found spatial spectra in AEGIS and UDS. They reveal bright knots, but a map can miss faint light far from the centre. We derived and tested a way to bound that shift. Neither field yet has the required measurements for our galaxy pairs in the studies reviewed.
 
-**Current limit · [Independent position calibration](docs/research/P6_D451_plan.md).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
+[D-451](docs/research/P6_field_outskirts.md) checked wider images. A faint patch on the left and the same patch on the right can look identical in a radial brightness profile while pulling the centre in opposite directions. Neither field supplied a validated limit on that shift for individual neighbouring galaxies.
+
+**Current limit · [Phase 6 scope review](docs/research/P6_D452_plan.md).** The position calibration route is closed pending new evidence. [Catalogue candidates](docs/generated/P6_field_photometry.md) still need independent verification. The detector remains frozen. The next review separates the audited reliability results from the unfinished localization study.
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

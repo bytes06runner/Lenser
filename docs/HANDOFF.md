@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-27 23:13 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 23:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-451 complete. [Wider imaging](research/P6_field_outskirts.md),
+  [independent review](audits/P6_field_outskirts_review.md) and
+  [historical benchmarks](../README.md#image-classification-compared-with-ml4sci-deeplense).
+  Previous handoff 23471b9. README generator and comparison test e69ea67.
+- Calibration route closed on present evidence in AEGIS and UDS.
+  Neither supplies simultaneous bounds for light missed around individual
+  neighbours. No numerical tolerance chosen or new data acquired. No
+  source assignment, detector change or holdout access. No running
+  research jobs. Use projects/Lenser and leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-450 complete. [Spatial spectroscopy](research/P6_field_spectroscopy.md),
   [settings and examples](generated/P6_field_spectroscopy.md) and
   [independent review](audits/P6_field_spectroscopy_review.md).
@@ -1089,12 +1100,12 @@ Updated: 2026-12-27 23:13 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Read [D-451](research/P6_D451_plan.md). Look for independent bounds
-  on the positional effect of light outside the spectral map. Check
-  extended-source recovery and background bias separately by field.
-- Documentation only. Stop this route if calibration remains absent.
-  No new downloads, fitting or assignments. Preserve the original
-  identity and validation rules. Avoid repeating the coverage screens.
+- Read [D-452 scope review](research/P6_D452_plan.md). Reconcile the
+  audited classifier evidence with the claims and unresolved Stage 3
+  tasks using existing documentation and results only.
+- No repeat instrument screening, new data, model runs, retired-scene
+  tuning or source assignment. Keep the holdout sealed. Obtain owner
+  review of any proposed scope change before advancing to the paper.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1157,6 +1168,9 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D452_plan.md docs/research/P6_field_outskirts.md docs/audits/P6_field_outskirts_review.md
+.venv/bin/python scripts/make_readme.py --check
+.venv/bin/python -m pytest -q tests/test_readme.py
 cat docs/research/P6_D451_plan.md docs/research/P6_field_spectroscopy.md docs/audits/P6_field_spectroscopy_review.md
 .venv/bin/python scripts/s3_field_spectroscopy_report.py | diff -u docs/generated/P6_field_spectroscopy.md -
 .venv/bin/python -m pytest -q tests/test_s3_field_spectroscopy.py

@@ -6180,3 +6180,18 @@ into a limit on position error. Neither field has those validated inputs
 for the required pairs in the evidence reviewed. Preserve the identity
 rules and [require independent bounds](research/P6_D451_plan.md).
 No field acquisition, detector work or holdout access.
+
+## D-451 · Stop the wide-image calibration route
+
+[Field evidence](research/P6_field_outskirts.md) and [independent checks](audits/P6_field_outskirts_review.md).
+The two fields have complementary studies of light recovery. Neither
+provides the required individual limits through sky subtraction,
+component assignment and transfer into the Hubble detection image.
+The regional inequality gives a sufficient check for future calibrated
+bounds. No limits were inferred from stacks or a chosen matching radius.
+Preserve all results, source rules, retired scenes and sealed holdout.
+
+The README generator now reads the archived supervised Model I rows,
+checks their maximum against the saved summary and labels that comparison
+post hoc. The reference paper resolves the macro averaging question.
+No new detector run or performance claim. [Next scope review](research/P6_D452_plan.md).

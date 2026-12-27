@@ -1744,3 +1744,22 @@ different pictures could give identical measurements and still balance
 at different places. If we can limit how much light the map missed and
 how far away it lies, we can limit how far the balance point moves.
 We have not measured those limits for the galaxy pairs in either field.
+
+### D-451 · Why a wider photo can still leave us unsure
+
+Imagine a dim patch just outside the map. Put the same patch on the
+opposite side of the galaxy. Both photos now have the same total light
+and the same amount at each distance from the centre. Yet the balance
+point moves in opposite directions.
+
+A wider photo can still help if we know how much light it might have
+missed in each ring, including where neighbours overlap. Our
+[calculation](../research/P6_field_outskirts.md) asks how far the
+balance point could move in the worst allowed arrangement. A stack
+of many galaxies cannot tell us that limit for one particular pair.
+
+The [classifier table](../../README.md#image-classification-compared-with-ml4sci-deeplense)
+now shows the strongest entry in the archived Model I transformer table
+as well as its filtered median. We compare the same Lenser run twice.
+Recognizing the kind of image and pointing to the right spot in it
+are different tests.

@@ -1535,3 +1535,15 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   neighbours. Source identity remains blocked. No new field files, fits,
   detector changes or holdout access. No research jobs pending.
   Use projects/Lenser and leave AGENTS.md untracked.
+
+## 2026-12-27 23:28 IST | P6 Stage 3 | D-451 | e69ea67
+
+- D-451 complete. [Wider imaging](research/P6_field_outskirts.md),
+  [independent review](audits/P6_field_outskirts_review.md) and
+  [historical benchmarks](../README.md#image-classification-compared-with-ml4sci-deeplense).
+  Previous handoff 23471b9. README generator and comparison test e69ea67.
+- Calibration route closed on present evidence in AEGIS and UDS.
+  Neither supplies simultaneous bounds for light missed around individual
+  neighbours. No numerical tolerance chosen or new data acquired. No
+  source assignment, detector change or holdout access. No running
+  research jobs. Use projects/Lenser and leave AGENTS.md untracked.
