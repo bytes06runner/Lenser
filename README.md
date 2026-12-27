@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_metric.md) · [Review](docs/audits/P6_arc_lens_metric_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_pool.md) · [Review](docs/audits/P6_arc_lens_pool_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -313,7 +313,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-428](docs/generated/P6_arc_lens_metric.md) separated the pattern from the weights inside that filter. Pixel weighting had the larger effect on nearby margins. Some wider comparisons reversed the ordering.
 
-**Next question · D-429.** Can a common set of pixel weights across exposures protect the location without a no-halo reference?
+[D-429](docs/generated/P6_arc_lens_pool.md) tested shared pixel weights on each image without using its twin for scoring. The correct spot came closer to winning on average. The halo response weakened, and the detector still missed the nearest location. We kept the original rule.
+
+**Next question · D-430.** Could partial mixing of the original and pooled pixel weights recover a location?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

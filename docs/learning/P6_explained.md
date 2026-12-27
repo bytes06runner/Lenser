@@ -1529,3 +1529,11 @@ second part of a simulated reference moved the nearby contest more
 on average across the [checks](../generated/P6_arc_lens_metric.md).
 The wider group was less consistent. Scoring a real galaxy cannot
 depend on having a copy without the halo.
+
+### D-429 · More consistent weights did not find the halo
+
+The [trial](../generated/P6_arc_lens_pool.md) used a single estimate
+of how pixel errors vary together across pictures of each scene.
+The correct spot got closer to winning on average. Yet the part
+of its score coming from the halo itself weakened on every nearby
+comparison. The winner still landed elsewhere. Keep the old rule.

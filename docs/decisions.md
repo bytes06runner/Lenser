@@ -5959,3 +5959,8 @@ Freeze the [shared covariance screen](research/P6_arc_lens_pool.md).
 Use only the original development exterior refits. Keep predictions
 and transferred templates fixed and change the scoring covariance.
 No twin or target position is available to the scoring operation.
+
+The [screen](generated/P6_arc_lens_pool.md) rejects pooling. The
+improved mean margin reflects the smooth component. Direct target
+scores fall nearby and no nearest wins appear. Check the whole
+precision interpolation family before spending time on partial mixes.

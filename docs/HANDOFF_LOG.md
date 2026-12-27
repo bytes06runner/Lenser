@@ -1265,3 +1265,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   filter, weighting dominates the nearby margin changes across
   omissions. The full roster is mixed. Producer 7bc4c58, archive
   35f7646, report be6b41a. No correction adopted. Holdout sealed.
+
+## 2026-12-27 09:34 IST | P6 Stage 3 | D-429 | 4fafecb
+
+- D-429 complete. [Within-scene pooling](generated/P6_arc_lens_pool.md)
+  and [review](audits/P6_arc_lens_pool_review.md). Mean margin
+  improved, but nearby direct scores fell and nearest wins did not
+  improve. Screen failed. Native retained. Producer 70cb3b8,
+  archive bfc1127, report 4fafecb. Holdout sealed.

@@ -58,3 +58,48 @@ tolerance for response changes. No tuning, selection among weights,
 new training or holdout. Even a pass is only a reason for independent
 development testing. These clean hidden targets omit detector noise
 at the searched pixels and use previously selected disks.
+
+## [Screen result](../generated/P6_arc_lens_pool.md)
+
+Reject pooling. The nearby mean margin improves even after leaving
+out each galaxy, yet the full winner never reaches the closest trial.
+The change in the smooth residual contribution accounts for the gain
+against the original competitor. The direct contribution opposes it.
+Reopening the rivals reduces the gain further.
+
+Every nearby signed direct target declines. The location within the
+inherited radius is preserved where it previously won. This does
+not ensure exact recovery. A control peak can rise even when an
+injected margin improves, as on 38709/167 B. A larger control score
+is a warning sign, not an estimated false-alarm probability.
+
+These are repeated fits to the same simulated objects and a clean
+hidden image. The results cannot support claims about new galaxies.
+Before testing other weights, check whether any convex mixture of
+the two **precision** matrices could recover the nearest location.
+That question can be addressed from unnormalized archived products.
+
+## Reproduction
+
+Use a clean checkout at 70cb3b8 for the [producer](../../scripts/s3_arc_lens_pool.py)
+with the original D-407 local inputs and no D-429 files in place.
+Keep existing archives intact. The earlier steps411 field is inherited
+provenance. Only the covariance changes in the new score.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for batch in 0 1 2 3
+do
+    .venv/bin/python scripts/s3_arc_lens_pool.py "$batch" || exit 1
+done
+```
+
+Use the same thread settings with full history and the
+[report](../../scripts/s3_arc_lens_pool_report.py) at 4fafecb or later
+to verify the archives at bfc1127.
+
+```sh
+.venv/bin/python scripts/s3_arc_lens_pool_report.py | diff -u docs/generated/P6_arc_lens_pool.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_pool.py
+```
