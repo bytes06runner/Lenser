@@ -5964,3 +5964,11 @@ The [screen](generated/P6_arc_lens_pool.md) rejects pooling. The
 improved mean margin reflects the smooth component. Direct target
 scores fall nearby and no nearest wins appear. Check the whole
 precision interpolation family before spending time on partial mixes.
+
+## D-430 · Bound partial precision mixtures before trying more weights
+
+Commit the [continuous-path test](research/P6_arc_lens_path.md).
+Use exact comparisons on the stored D-429 products with positive
+energies. Give the trial nearest the injection the benefit of any
+mixture on each pair. Keep the location test separate from the
+direct-response constraint.
