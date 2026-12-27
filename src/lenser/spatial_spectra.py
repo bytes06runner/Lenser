@@ -84,7 +84,7 @@ def check_coordinate(*, response, total, moment) -> CoordinateCheck:
     # Start strictly positive. If the two ratios coincide, a shared unit
     # increment in any coordinate with nonzero cross term separates them.
     delta_t, delta_m = _dot(t, direction), _dot(m, direction)
-    first = tuple(1 + max(-v, 0) for v in direction)
+    first = tuple(1 + max(-v, Fraction()) for v in direction)
     if delta_m * _dot(t, first) == delta_t * _dot(m, first):
         k = next(j for j in range(len(t)) if delta_m*t[j] != delta_t*m[j])
         first = tuple(v + (j == k) for j, v in enumerate(first))
