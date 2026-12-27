@@ -1,0 +1,28 @@
+{
+  "doi": "10.17909/T9JW9Z",
+  "files": {
+    "AEGIS": {
+      "etag": "\"2a2dfad-4f45ac3706680\"",
+      "header_sha256": "27a609f8979c86251d3e084f64f4967c2e8c6c2c6bdac6179c9321cff045c47e",
+      "modified": "Tue, 11 Mar 2014 20:42:50 GMT",
+      "name": "aegis_3dhst.v4.1.cat",
+      "rows": 41200,
+      "sha256": "fbb5dabb14f41298e8cbb49df4ac998ee258fac46b6d764ca3e3e0030ed463c7",
+      "size": 44228525,
+      "url": "https://archive.stsci.edu/missions/hlsp/3d-hst/RELEASE_V4.0/Photometry/AEGIS/aegis_3dhst.v4.1.cats/Catalog/aegis_3dhst.v4.1.cat"
+    },
+    "UDS": {
+      "etag": "\"240a28a-5013e58fb0800\"",
+      "header_sha256": "f0b470f371aea57dc2b168f2226e82c6a5233c727b8856c80a5695f7337e23f1",
+      "modified": "Fri, 22 Aug 2014 21:16:16 GMT",
+      "name": "uds_3dhst.v4.2.cat",
+      "rows": 44102,
+      "sha256": "f066e4890570601ec5d60087cf0f97e6689c08cfef7e66fb92197ccf9f48a4a7",
+      "size": 37790346,
+      "url": "https://archive.stsci.edu/missions/hlsp/3d-hst/RELEASE_V4.0/Photometry/UDS/uds_3dhst.v4.2.cats/Catalog/uds_3dhst.v4.2.cat"
+    }
+  },
+  "license": "CC-BY-4.0",
+  "release": "3D-HST_v4.1",
+  "retrieved_ist": "2026-12-27"
+}
