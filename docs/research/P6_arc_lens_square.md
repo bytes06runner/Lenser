@@ -75,3 +75,26 @@ uses exact squared comparisons after checking signs. This check
 keeps the projections at the same point, avoiding a pessimistic
 comparison across incompatible positions in the square. It does
 not change the original verdict or choose a suppression strength.
+
+## [Result](../generated/P6_arc_lens_square.md)
+
+Every nearest win is excluded. On 135499/113 B the original bound
+needed subdivision. The shared-corner check settled the same pair
+on the whole square. This rejects adjustment of the discrepancy
+strength within this family. The arithmetic treats the saved products
+as fixed. It makes no statement about other galaxies, different
+templates, nonlinear refits or trial-dependent coefficients.
+
+## Reproduction
+
+Use the full history including the D-431 archive at 1c3f17a and
+the [report](../../scripts/s3_arc_lens_square_report.py) at 3be0fa9.
+The original interval test at f40605a gives the same rows before
+the additional verification section. No new images are required.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_square_report.py | diff -u docs/generated/P6_arc_lens_square.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_null.py tests/test_arc_lens_square.py
+```

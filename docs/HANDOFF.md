@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-27 09:55 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 09:59 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-432 complete. [Exposure-specific bounds](generated/P6_arc_lens_square.md)
+  and [review](audits/P6_arc_lens_square_review.md). Even choosing
+  the suppression strength separately per exposure cannot recover
+  nearest wins on these pairs. The extra concavity check agrees.
+  D-431 archive 1c3f17a, report 3be0fa9. Native retained. Holdout sealed.
+- **Resume with [D-433](research/P6_D433_plan.md)**. Plan only. No
+  active jobs to resume and no need to regenerate D-431. Use the
+  projects/Lenser working copy. The reports and archive checks
+  are linked above. Run local batches sequentially because each
+  replay launches its own worker pool. Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-431 complete. [Constrained filter](generated/P6_arc_lens_null.md)
   and [review](audits/P6_arc_lens_null_review.md). Ignoring disagreement
   between exterior predictions did not recover nearest wins. Some
@@ -862,10 +874,12 @@ Updated: 2026-12-27 09:55 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-432 proposed. Test the full range of partial suppression
-  using the archived D-431 endpoints, allowing a different strength
-  for each exposure. Check exact nearest-location feasibility
-  without choosing weights or reopening the simulations.
+- D-433 proposed. Start with geometry-only fold coverage, leakage
+  fixtures and the dense conditional reference in the
+  [build sheet](research/P6_D433_plan.md). Freeze the protocol
+  before scoring. Test shared source detail on exterior validation
+  pixels against both fold Native and unshared detail. No new
+  localization run until that comparison passes.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -928,6 +942,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_square.md docs/generated/P6_arc_lens_square.md docs/audits/P6_arc_lens_square_review.md
+cat docs/research/P6_D433_plan.md
 cat docs/research/P6_arc_lens_null.md docs/generated/P6_arc_lens_null.md docs/audits/P6_arc_lens_null_review.md
 cat docs/research/P6_arc_lens_path.md docs/generated/P6_arc_lens_path.md docs/audits/P6_arc_lens_path_review.md
 cat docs/research/P6_arc_lens_pool.md docs/generated/P6_arc_lens_pool.md docs/audits/P6_arc_lens_pool_review.md
@@ -991,6 +1007,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_square_report.py
 .venv/bin/python scripts/s3_arc_lens_null_report.py
 .venv/bin/python scripts/s3_arc_lens_path_report.py
 .venv/bin/python scripts/s3_arc_lens_pool_report.py

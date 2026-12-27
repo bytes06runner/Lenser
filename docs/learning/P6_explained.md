@@ -1557,3 +1557,14 @@ keep the filter fixed. Both drawings can still be wrong in the same
 place. Also, part of a real disturbance might look like the tracing.
 The [test](../generated/P6_arc_lens_null.md) found no recovery of
 the nearest location. We kept the original detector.
+
+### D-432 · Was the correction just too strong?
+
+Give each exposure a separate dial, from doing nothing to ignoring
+the entire pattern. Instead of trying a few settings, bound how high
+the correct location can score and how low its rivals can score.
+If a rival always wins, changing the dials cannot help. When the
+correct score never turns positive, even the option of no signal
+blocks it. The [comparison](../generated/P6_arc_lens_square.md)
+ruled out the whole range for these simulated pairs. A different
+source of information is needed.

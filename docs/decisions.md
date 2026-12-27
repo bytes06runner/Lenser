@@ -5987,3 +5987,13 @@ counts and joint Cubic operator. Keep the D-429 screen. The
 average nearby margin does not yield nearest wins. The direct
 response, paired lift and control safeguards also fail. Reject
 the change. Test partial suppression from archived products.
+
+## D-432 · Test partial suppression separately by exposure
+
+Allow each exposure any strength in the [specified square](research/P6_arc_lens_square.md).
+Every trial in a given exposure shares its strength. The
+[bound](generated/P6_arc_lens_square.md) excludes nearest recovery
+throughout the square on the pinned development products. A separate
+concavity check confirms the conclusion. Retire this direction and
+its scalar tuning. The next experiment should test whether the
+visible arcs predict source structure missing from both fits.

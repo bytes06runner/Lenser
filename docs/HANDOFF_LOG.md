@@ -1289,3 +1289,16 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   between exterior predictions did not recover nearest wins. Some
   injected scores fell and some control peaks rose. Native retained.
   Producer 5bfd7e3, archive 1c3f17a, report 09d308b. Holdout sealed.
+
+## 2026-12-27 09:59 IST | P6 Stage 3 | D-432 | 3be0fa9
+
+- D-432 complete. [Exposure-specific bounds](generated/P6_arc_lens_square.md)
+  and [review](audits/P6_arc_lens_square_review.md). Even choosing
+  the suppression strength separately per exposure cannot recover
+  nearest wins on these pairs. The extra concavity check agrees.
+  D-431 archive 1c3f17a, report 3be0fa9. Native retained. Holdout sealed.
+- **Resume with [D-433](research/P6_D433_plan.md)**. Plan only. No
+  active jobs to resume and no need to regenerate D-431. Use the
+  projects/Lenser working copy. The reports and archive checks
+  are linked above. Run local batches sequentially because each
+  replay launches its own worker pool. Leave AGENTS.md untracked.
