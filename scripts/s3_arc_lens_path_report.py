@@ -173,11 +173,11 @@ def report():
           'mixture per pair and disk. Each coefficient is shared by all positions '
           'and exposures of that map. A strict positive nearest win must beat '
           'every alternative and zero. Excluded covers the entire interval. '
-          'Possible requires a witness. Unresolved gives no verdict.\n')
+          'Possible means a strict arithmetic witness, with no tolerance qualification or coefficient selection. Unresolved gives no verdict.\n')
     table('Per pair','Rivals are sufficient blockers, not necessarily the peak. '
           'Zero blocks a nonpositive target. Separation is a rounded lower bound '
-          'on rival minus target on positive-rival pieces only. Close flags the '
-          'original comparison tolerance there. Direct decrease means the positive '
+          'on rival minus target on positive-rival pieces only. Close flags the conservative D-419 '
+          'response tolerance there. The peak tie rule is tighter. Direct decrease means the positive '
           'isolated response is strictly below Native for every nonzero mix in '
           'exact arithmetic. It need not be measurably smaller for tiny changes.',
           ['Disk','Nearby','Pair','Nearest','Verdict','Pieces','Depth','Zero pieces',
@@ -188,11 +188,13 @@ def report():
              sum(p[0]=='Zero' for p in parts),', '.join(map(str,ids)) or 'N/A',
              fmt(gap) if gap is not None else 'N/A','N/A' if close is None else close,drops)
     table('Counts','These development pairs share galaxies. No fitted mixing value or holdout.',
-          ['Group','Excluded','Possible','Unresolved','Direct decrease'])
+          ['Group','Excluded','Zero alone','Rival alone','Possible','Unresolved','Direct decrease'])
     for name,sub in B.R.P.Q.strata(rows):
         sites = {r['site'] for r in sub}
         values = [row for row in records if row[0]['site'] in sites]
-        line(name,*(ratio(v[2]==s for v in values) for s in ('Excluded','Possible','Unresolved')),
+        line(name,ratio(v[2]=='Excluded' for v in values),
+             *(ratio({p[0] for p in v[3]}=={s} for v in values) for s in ('Zero','Rival')),
+             *(ratio(v[2]==s for v in values) for s in ('Possible','Unresolved')),
              ratio(v[-1] for v in values))
 
 

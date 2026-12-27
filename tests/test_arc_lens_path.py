@@ -39,3 +39,15 @@ def test_endpoint_interior_null_and_tied_cases():
     assert z[0]=='Excluded' and z[1][0][0]=='Zero'
     with pytest.raises(ValueError):
         M.result([target,path(1,0,1,1)],0)
+
+
+def test_close_and_mixed_partitions(monkeypatch):
+    target = path(1,1,1,1)
+    near = (Q(1)+Q(1,10**9),Q(1))
+    status,_,_,close = M.result([target,(near,near)],0)
+    assert status=='Excluded' and close
+    paths = [path(-1,1,1,1),path(-1,1,5,1)]
+    status,parts,_,_ = M.result(paths,0)
+    assert status=='Excluded' and {p[0] for p in parts}=={'Rival','Zero'}
+    monkeypatch.setattr(M,'MAX_DEPTH',0)
+    assert M.result(paths,0)[0]=='Unresolved'
