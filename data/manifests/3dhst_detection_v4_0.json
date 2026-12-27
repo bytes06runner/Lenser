@@ -1,0 +1,23 @@
+{
+  "doi": "10.17909/T9JW9Z",
+  "files": {
+    "AEGIS": {
+      "etag": "\"15ac415-4e8fa1e243500\"",
+      "modified": "Fri, 18 Oct 2013 01:47:32 GMT",
+      "name": "aegis_3dhst.v4.0.F125W_F140W_F160W_det.cat",
+      "sha256": "3edd48b3e3ae043488c581b203760076e8a296d58b53e6bf396804988465d9c8",
+      "size": 22725653,
+      "url": "https://archive.stsci.edu/missions/hlsp/3d-hst/RELEASE_V4.0/Photometry/AEGIS/Detection/aegis_3dhst.v4.0.F125W_F140W_F160W_det.cat"
+    },
+    "UDS": {
+      "etag": "\"1983681-4e90a4fc38100\"",
+      "modified": "Fri, 18 Oct 2013 21:06:44 GMT",
+      "name": "uds_3dhst.v4.0.F125W_F140W_F160W_det.cat",
+      "sha256": "3fca0c2cef2952f54add1da6b822d0a625fddaa02b061656d9e87b861c9180c2",
+      "size": 26752641,
+      "url": "https://archive.stsci.edu/missions/hlsp/3d-hst/RELEASE_V4.0/Photometry/UDS/Detection/uds_3dhst.v4.0.F125W_F140W_F160W_det.cat"
+    }
+  },
+  "license": "CC-BY-4.0",
+  "retrieved_ist": "2026-12-27"
+}
