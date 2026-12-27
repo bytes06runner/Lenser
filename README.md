@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_redundancy.md) · [Review](docs/audits/P6_field_redundancy_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_transfer.md) · [Review](docs/audits/P6_field_transfer_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -343,7 +343,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-443](docs/generated/P6_field_redundancy.md) found backup frames for most centres in both periods. Differences in exposure time and shared position errors still matter.
 
-**Next question · [D-444](docs/research/P6_D444_plan.md).** Which centres have a later observation in the same filter?
+[D-444](docs/generated/P6_field_transfer.md) found matching later visit pairs in AEGIS. The repeated UDS visits used a different filter, which can shift the apparent centre of a galaxy.
+
+**Next question · [D-445](docs/research/P6_D445_plan.md).** Which position errors can repeated observations actually measure?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

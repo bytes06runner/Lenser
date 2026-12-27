@@ -232,3 +232,9 @@ tables or pixels acquired. Exposure geometry only.
 Reuses the D-442 roster and CADC exposure records. Durations are
 sums of individual exposure times at candidate centres. No new
 data acquired. No pixel-quality or noise estimate.
+
+### D-444 · Position overlap
+
+The D-441 and D-443 input snapshots are unchanged. Coverage is
+joined on existing catalogue centres and filter identity. No
+additional data or measurements.

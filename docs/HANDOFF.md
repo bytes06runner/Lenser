@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-27 16:22 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 16:25 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-444 complete. [External comparison](generated/P6_field_transfer.md)
+  and [review](audits/P6_field_transfer_review.md). UDS has no
+  compatible external repeat pair. Do not substitute F140W or
+  transfer an AEGIS calibration. D-443 pushed at ece4447.
+  Producer 240e243, archive 0862b66, report 16a816c.
+- **Resume [D-445](research/P6_D445_plan.md)** with design algebra only.
+  No new empirical work, no transfer, no model change. Holdout
+  sealed. Working checkout projects/Lenser. Leave AGENTS.md alone.
+
+### Prior checkpoint
 - D-443 complete. [Redundancy](generated/P6_field_redundancy.md)
   and [review](audits/P6_field_redundancy_review.md). Internal
   duplicate-frame support survives the edge checks. Exposure time
@@ -1011,10 +1021,9 @@ Updated: 2026-12-27 16:22 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- [D-444](research/P6_D444_plan.md) cross-check positions against
-  later observations through the same filter.
-- Separate external, internal and full-mosaic measurements. Stop
-  if evidence is insufficient.
+- [D-445](research/P6_D445_plan.md) determine which errors are
+  identifiable before seeking more data.
+- Keep empirical calibration blocked. No allocation, tuning or images.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1077,6 +1086,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D445_plan.md
+cat docs/research/P6_field_transfer.md docs/generated/P6_field_transfer.md docs/audits/P6_field_transfer_review.md
 cat docs/research/P6_D444_plan.md
 cat docs/research/P6_field_redundancy.md docs/generated/P6_field_redundancy.md docs/audits/P6_field_redundancy_review.md
 cat docs/research/P6_D443_plan.md
@@ -1163,6 +1174,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_field_transfer_report.py
 .venv/bin/python scripts/s3_field_redundancy_report.py
 .venv/bin/python scripts/s3_field_epochs_report.py
 .venv/bin/python scripts/s3_field_exposures_report.py

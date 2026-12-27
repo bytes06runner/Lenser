@@ -1673,3 +1673,10 @@ measurement.
 covering the same spot in the same colour and period. This protects
 against losing a frame. It cannot protect against a mistake that
 affects both frames, such as the same error in the sky map.
+
+### D-444 · Is the later picture comparable?
+
+A galaxy can look brighter on one side in a different colour.
+That can move its apparent centre. The [comparison](../generated/P6_field_transfer.md)
+requires the same filter. UDS has later matching frames, but
+they do not give another pair of visits in the same colour.

@@ -6112,3 +6112,11 @@ external repeats separate. No admission or model decision.
 to examine a possible external control. Nearby visits can provide
 backup in some cases. Duration differences and correlated errors
 still require measurement. Keep all selection rules unchanged.
+
+## D-444 · Require the same filter for the external check
+
+The [comparison](generated/P6_field_transfer.md) shows limited
+later coverage even for the centres with internal backups. UDS has
+no compatible repeat pair. Reject a cross-filter substitution.
+Stop empirical calibration and check identifiability before
+any request for more observations.

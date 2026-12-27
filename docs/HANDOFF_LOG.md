@@ -1450,3 +1450,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 - **Resume [D-444](research/P6_D444_plan.md)** on existing records.
   No images or new transfer. No galaxy membership or model change.
   Leave AGENTS.md untracked, use projects/Lenser and keep the holdout sealed.
+
+## 2026-12-27 16:25 IST | P6 Stage 3 | D-444 | 16a816c
+
+- D-444 complete. [External comparison](generated/P6_field_transfer.md)
+  and [review](audits/P6_field_transfer_review.md). UDS has no
+  compatible external repeat pair. Do not substitute F140W or
+  transfer an AEGIS calibration. D-443 pushed at ece4447.
+  Producer 240e243, archive 0862b66, report 16a816c.
+- **Resume [D-445](research/P6_D445_plan.md)** with design algebra only.
+  No new empirical work, no transfer, no model change. Holdout
+  sealed. Working checkout projects/Lenser. Leave AGENTS.md alone.
