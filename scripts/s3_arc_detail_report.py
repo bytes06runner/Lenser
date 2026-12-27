@@ -156,11 +156,12 @@ def report():
         for scene,risk in zip(('Control','Injection','Both'),[*m,m.mean(axis=0)],strict=True):
             line(g,scene,*risk.mean(axis=0).ravel())
     overall = means.mean(axis=(0,1,2))
-    table('Relative changes','Descriptive percentages on unrounded aggregate scores. '
+    table('Relative changes','Descriptive changes on unrounded aggregates. '
           'Positive is lower error for Shared. The gate below uses absolute gains with '
-          'a scaled tolerance.', 'Comparator','MSE reduction (%)','NLL reduction (%)')
+          'a scaled tolerance.', 'Comparator','MSE reduction (%)','NLL reduction (nats per pixel)')
     for m,values in zip(MODES[:-1],overall[:-1],strict=True):
-        line(m,*[100*(v-s)/v if v>0 else 'N/A' for v,s in zip(values,overall[-1],strict=True)])
+        reduction = values-overall[-1]
+        line(m,100*reduction[0]/values[0] if values[0]>0 else 'N/A',reduction[1])
     table('Decision','Gains are comparator minus Shared, before rounding. Positive favors '
           'Shared. Pass requires all gains above tolerance in that row.',
           'Omit',*[s+' gain' for s in labels[:4]],'Pass')
