@@ -1,0 +1,132 @@
+{
+  "provenance": {
+    "config": {
+      "bits": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "method": "all-row nearest neighbour",
+      "parent": "2441a0a2a8dbe6254b1e3af6b74582f735474ca8",
+      "photometry_sha256": "b72773455c18b19d0d0b1b527209aa76ef3eab7d5b7e6d93fec8612a1649b733",
+      "quantiles": [
+        0,
+        0.1,
+        0.5,
+        0.9,
+        1
+      ]
+    },
+    "config_sha256": "73a15aa96c3e0369d0b0262bb9e3ead6b1e4b7092d501a11ded63e30cfb28986",
+    "created_utc": "2026-12-27T09:32:18+00:00",
+    "dataset_version": "3D-HST_v4.1/9125b7bb8ac5f6f42f08e310f26002cbd76b45caa6bef0c469103fbaca23d346",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_ambiguity.py",
+      "sha256": "8256dbdf95b70353ad195ea43da5bc97f4aaa257aeb76edfb6d70e82c27ee39b",
+      "tracked": true
+    },
+    "git_commit": "3fe80fd11101097931c5ad45c22f0435b5097b86",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "bright": 1476,
+    "fields": {
+      "AEGIS": {
+        "bright": 836,
+        "edge_arcsec": [
+          2.8300878202504265,
+          156.6785846771948,
+          624.0168864838151,
+          968.6472372154258,
+          1103.3354532921096
+        ],
+        "exact_repeat_rows": 0,
+        "histogram": {
+          "0": 498,
+          "1": 4,
+          "19": 1,
+          "2": 168,
+          "3": 165
+        },
+        "nearest_arcsec": [
+          0.5637794003381058,
+          1.640575925825952,
+          2.700635296799459,
+          4.0538116288893615,
+          7.528012403482804
+        ],
+        "roster_sha256": "a8e5a8629b23aa2645f5450e513cfdb424244d553b77a7064172ec1d22e898a6",
+        "unflagged": 498,
+        "warnings": {
+          "1": 170,
+          "128": 0,
+          "16": 1,
+          "2": 334,
+          "32": 0,
+          "4": 0,
+          "64": 0,
+          "8": 0
+        }
+      },
+      "UDS": {
+        "bright": 640,
+        "edge_arcsec": [
+          413.7173078538735,
+          543.0157984921765,
+          845.4645505865777,
+          1016.1511280895935,
+          1113.3422271396503
+        ],
+        "exact_repeat_rows": 0,
+        "histogram": {
+          "0": 353,
+          "19": 1,
+          "2": 150,
+          "3": 136
+        },
+        "nearest_arcsec": [
+          0.6474199150438054,
+          1.4779555890362501,
+          2.484498068362255,
+          3.871179095843151,
+          5.760698181528495
+        ],
+        "roster_sha256": "9711886ccdb6989659031d7693eeb0e2b8a6a07eb70a7620ecb57994d1e92139",
+        "unflagged": 353,
+        "warnings": {
+          "1": 137,
+          "128": 0,
+          "16": 1,
+          "2": 287,
+          "32": 0,
+          "4": 0,
+          "64": 0,
+          "8": 0
+        }
+      }
+    },
+    "matching_radius_arcsec": null,
+    "numeric_id_collisions": 19,
+    "qualified_ids": [],
+    "required": 923,
+    "unflagged": 851
+  },
+  "schema": "lenser.results/v1"
+}
