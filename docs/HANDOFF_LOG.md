@@ -1474,3 +1474,16 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   in both fields. No further fitting, downloads, membership, detector
   changes or holdout access. No active research run. Use projects/Lenser
   and leave AGENTS.md alone.
+
+## 2026-12-27 16:32 IST | P6 Stage 3 | D-446 | cab604b
+
+- D-446 documentation review complete. [Reference comparison](research/P6_field_references.md)
+  and [independent review](audits/P6_field_references_review.md).
+  No verified equivalent extended-galaxy position reference in the
+  reviewed releases. No data retrieved. D-445 pushed at cab604b.
+- **Blocked at [source identity](research/P6_field_references.md#reopen-only-with-new-evidence)**.
+  Require an independent calibration or validated bound on the relevant
+  relative positions. Do not repeat the screens or substitute other
+  filters. No source admitted. Detector frozen, holdout sealed. No
+  active research job. Working checkout projects/Lenser. Leave
+  AGENTS.md untracked.

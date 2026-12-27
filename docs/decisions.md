@@ -6129,3 +6129,12 @@ share errors. An arbitrary shared displacement is also invisible.
 Stop before setting any positional threshold. Require
 [independent calibration evidence](research/P6_D446_plan.md).
 The detector and holdout remain unchanged.
+
+## D-446 · No verified independent position calibration in the reviewed products
+
+[Reference review](research/P6_field_references.md) and
+[independent check](audits/P6_field_references_review.md). Frame
+alignment and source-specific uncertainty answer different
+questions. Keep identity assignment blocked. Reopen only with
+evidence for the relevant relative positions and measurement
+procedure. No new input, transfer, detector change or holdout access.

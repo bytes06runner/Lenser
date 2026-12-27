@@ -1688,3 +1688,12 @@ Comparing the photographs can tell us how much the marks move
 relative to each other. It cannot tell us how far the grid moved.
 The [calculation](../generated/P6_field_identifiability.md) shows
 why we need a separate reference to check the map.
+
+### D-446 · Why a sharper telescope is not enough
+
+Imagine two bright knots in one galaxy. If the left knot is redder,
+it can pull the measured centre to the left in a redder image.
+A sharper picture can show us both knots and still give a different
+centre. We checked [possible references](../research/P6_field_references.md)
+and found no verified way to transfer their position accuracy to
+our combined Hubble measurement.

@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-27 16:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 16:32 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-446 documentation review complete. [Reference comparison](research/P6_field_references.md)
+  and [independent review](audits/P6_field_references_review.md).
+  No verified equivalent extended-galaxy position reference in the
+  reviewed releases. No data retrieved. D-445 pushed at cab604b.
+- **Blocked at [source identity](research/P6_field_references.md#reopen-only-with-new-evidence)**.
+  Require an independent calibration or validated bound on the relevant
+  relative positions. Do not repeat the screens or substitute other
+  filters. No source admitted. Detector frozen, holdout sealed. No
+  active research job. Working checkout projects/Lenser. Leave
+  AGENTS.md untracked.
+
+### Prior checkpoint
 - D-445 complete. [Design calculation](generated/P6_field_identifiability.md)
   and [independent checks](audits/P6_field_identifiability_review.md).
   Shared errors prevent recovery of individual uncertainties under
@@ -1033,10 +1045,11 @@ Updated: 2026-12-27 16:27 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- [D-446](research/P6_D446_plan.md) verify an independent reference
-  and uncertainty model before proposing any new transfers.
-- Do not rerun screens or alter the group target. Keep the
-  [empirical limits](generated/P6_field_transfer.md) explicit.
+- [Reopening conditions](research/P6_field_references.md#reopen-only-with-new-evidence)
+  and [evidence checklist](research/P6_D446_plan.md). Scope a specific
+  new reference or validated equivalent before proposing transfers.
+- No further modelling, data retrieval or assignment on this route
+  until the identity evidence is sufficient. Preserve all other gates.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1099,6 +1112,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_field_references.md docs/audits/P6_field_references_review.md
 cat docs/research/P6_D446_plan.md
 cat docs/research/P6_field_identifiability.md docs/generated/P6_field_identifiability.md docs/audits/P6_field_identifiability_review.md
 cat docs/research/P6_D445_plan.md

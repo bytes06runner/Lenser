@@ -347,7 +347,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-445](docs/generated/P6_field_identifiability.md) showed that repeated positions can hide shared errors. The available observations cannot tell us how accurate the combined galaxy positions are without additional assumptions or an independent reference.
 
-**Next question · [D-446 evidence gate](docs/research/P6_D446_plan.md).** Is there an independently calibrated reference for extended galaxies in both fields?
+[D-446](docs/research/P6_field_references.md) reviewed published Hubble and JWST references. Different detection filters or shared observations prevent us from assuming that their position errors apply to our galaxies.
+
+**Current limit · [Independent position calibration](docs/research/P6_field_references.md#reopen-only-with-new-evidence).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
 
 <details><summary>Follow the experiments that led to the current question</summary>
 
