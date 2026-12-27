@@ -41,3 +41,22 @@ retaining every alternative pointing. These losses need not add.
 Compare the primary result with D-441 on the same parent roster.
 No independence relative to the combined image or qualification
 of physical sources follows. Preserve the [stopping rule](P6_D442_plan.md).
+
+## Findings and reproduction
+
+The [report](../generated/P6_field_epochs.md) shows enough possible
+centres to examine robustness. The early and late halves may
+contribute directly to the original source selection. Rebuilding
+them separately would test internal consistency. D-441 external
+visits cannot be pooled with them as extra galaxies. Visit absence
+is relative to this query footprint. Blank quality flags and
+geometric inclusion never certify pixel quality.
+
+The [review](../audits/P6_field_epochs_review.md) covered the
+programme dates and the numerical results. To regenerate the archive
+in a separate clean checkout of producer `46dab1f`, supply the original
+D-441 CADC files and D-437 photometry in their original paths, then
+run `.venv/bin/python scripts/s3_field_epochs.py`. The current checkout
+can reproduce the report from tracked records alone with
+`.venv/bin/python scripts/s3_field_epochs_report.py | diff -u docs/generated/P6_field_epochs.md -`.
+No existing result is to be replaced.

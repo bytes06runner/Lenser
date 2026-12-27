@@ -6097,3 +6097,11 @@ shows that later visits cannot give direct same-band repeats for
 the full sample. This establishes a coverage limitation. No model
 decision, source assignment or holdout use. The [next plan](research/P6_D442_plan.md)
 assesses internal epoch splits separately from external repeats.
+
+## D-442 · Pair CANDELS periods within each sky block
+
+Fix observation sets from the [schedule](research/P6_field_epochs.md)
+before counting positions. Exclude the failed UDS visit. The
+[footprints](generated/P6_field_epochs.md) support checking frame
+redundancy. The original mosaic shares these observations. Keep
+external repeats separate. No admission or model decision.

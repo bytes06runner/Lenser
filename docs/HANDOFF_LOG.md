@@ -1428,3 +1428,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   detector, retired sample exclusions and sealed holdout. No new
   data transfer needed or active run. Use projects/Lenser and leave
   AGENTS.md untracked.
+
+## 2026-12-27 16:20 IST | P6 Stage 3 | D-442 | 8ce6097
+
+- D-442 complete. [Internal coverage](generated/P6_field_epochs.md)
+  and [review](audits/P6_field_epochs_review.md). Internal paired
+  coverage clears the count screen. Same-year EGS blocks only.
+  UDS 5K excluded, EK retained. No independent identities.
+  Schedule 0cfe2b3, producer 46dab1f, archive 9609c4d, report 8ce6097.
+- **Resume [D-443](research/P6_D443_plan.md)** on local metadata.
+  Keep the detector frozen and the holdout sealed. No images,
+  downloads or membership. Use projects/Lenser. Leave AGENTS.md alone.

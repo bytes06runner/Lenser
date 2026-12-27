@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_exposures.md) · [Review](docs/audits/P6_field_exposures_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_epochs.md) · [Review](docs/audits/P6_field_epochs_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -339,7 +339,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-441](docs/generated/P6_field_exposures.md) verified separate Hubble visits through the same filter in both fields. The repeats cover too few candidate centres to check every galaxy this way. Shared errors in mapping the sky remain possible.
 
-**Next question · [D-442](docs/research/P6_D442_plan.md).** Can separate observing periods from the original survey support an internal check of how reliably we measure galaxy positions?
+[D-442](docs/generated/P6_field_epochs.md) found much wider coverage by pairing separate periods of the original survey. Both periods can contribute to the catalogue that selected the galaxies.
+
+**Next question · [D-443](docs/research/P6_D443_plan.md).** How many centres would still have coverage if a frame were unusable?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

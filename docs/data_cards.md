@@ -219,3 +219,10 @@ raw tables or status pages and no additional licence assumed.
 The local inputs retain the original response bytes. This was a
 bounded metadata retrieval. No new object catalogue, masks, pixels,
 credentials, holdout data or galaxy IDs are included in these outputs.
+
+### D-442 · Reuse of the frozen Hubble inventory
+
+Same [CADC snapshot](../data/manifests/cadc_hst_d441.json) and
+photometric release as D-441. The [schedule](research/P6_field_epochs.md)
+documents the visit exclusions and links to STScI. No additional
+tables or pixels acquired. Exposure geometry only.

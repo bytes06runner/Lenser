@@ -1657,3 +1657,12 @@ the same filter, but far too few for that test on every galaxy.
 The [visit list](../generated/P6_field_exposures.md) tells us where
 we might measure a position again. It cannot tell us if the galaxy
 was clear enough to measure or if both visits share a mapping error.
+
+### D-442 · Did the telescope cover the same spot twice?
+
+For each part of the sky, compare earlier and later visits through
+the same filter. A galaxy centre counts once even if several frames
+cover it. [Many centres overlap](../generated/P6_field_epochs.md).
+The original catalogue can include light from both visits, so each
+half must be measured separately. A bad pixel can still spoil a
+measurement.

@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-27 16:00 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 16:20 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-442 complete. [Internal coverage](generated/P6_field_epochs.md)
+  and [review](audits/P6_field_epochs_review.md). Internal paired
+  coverage clears the count screen. Same-year EGS blocks only.
+  UDS 5K excluded, EK retained. No independent identities.
+  Schedule 0cfe2b3, producer 46dab1f, archive 9609c4d, report 8ce6097.
+- **Resume [D-443](research/P6_D443_plan.md)** on local metadata.
+  Keep the detector frozen and the holdout sealed. No images,
+  downloads or membership. Use projects/Lenser. Leave AGENTS.md alone.
+
+### Prior checkpoint
 - D-441 complete. [Exposure ledger and visit pairs](generated/P6_field_exposures.md)
   and [independent field checks](audits/P6_field_exposures_review.md).
   Disjoint exposure IDs under the published programme inventory.
@@ -991,11 +1001,9 @@ Updated: 2026-12-27 16:00 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- [D-442](research/P6_D442_plan.md) check whether separate original
-  epochs can support an internal repeatability study using only
-  [local metadata](../data/manifests/cadc_hst_d441.json).
-- Keep the [D-441 limitations](research/P6_field_exposures.md) explicit.
-  No calibration from coverage alone. No masks, image ingest or tuning.
+- [D-443](research/P6_D443_plan.md) check repeated frame support,
+  time balance and sensitivity to neighboring pointings.
+- Keep external and internal repeats distinct. No new data or fits.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1058,6 +1066,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D443_plan.md
+cat docs/research/P6_field_epochs.md docs/generated/P6_field_epochs.md docs/audits/P6_field_epochs_review.md
 cat docs/research/P6_D442_plan.md
 cat docs/research/P6_field_exposures.md docs/generated/P6_field_exposures.md docs/audits/P6_field_exposures_review.md
 cat docs/research/P6_field_visits.md docs/audits/P6_field_visits_review.md
@@ -1140,6 +1150,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_field_epochs_report.py
 .venv/bin/python scripts/s3_field_exposures_report.py
 .venv/bin/python scripts/s3_field_positions_report.py
 .venv/bin/python scripts/s3_field_ambiguity_report.py
