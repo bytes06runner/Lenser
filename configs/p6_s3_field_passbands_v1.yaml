@@ -1,0 +1,15 @@
+# D-449. Published specifications only. Decimal strings are the printed values.
+# Ordered common short-wave filters under review, not an inventory of all programmes.
+nircam_table: https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters
+detector_average_half_power_um:
+  F115W: ['1.013', '1.282']
+  F150W: ['1.331', '1.668']
+  F200W: ['1.755', '2.227']
+line_table: https://classic.sdss.org/dr7/algorithms/linestable.php
+vacuum_angstrom:
+  H-alpha: '6564.61'
+  '[O III]': '5008.240'
+  H-beta: '4862.68'
+programme_descriptions:
+  AEGIS: https://ceers.github.io/dr06.html
+  UDS: https://primer-jwst.github.io/observations.html
