@@ -1,0 +1,42 @@
+{
+  "endpoint": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync",
+  "files": {
+    "aegis.csv": {
+      "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.time_bounds_lower,p.time_bounds_upper,p.time_exposure,p.position_bounds,p.quality_flag,o.requirements_flag,o.instrument_keywords FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.instrument_name='WFC3/IR' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',214.825,52.825,0.312))",
+      "sha256": "854edc581f76ccc23762f573c8f86bff69cb2b7c23e38a5953d5531b0553e6c0",
+      "size": 936464
+    },
+    "sample": {
+      "query": "SELECT TOP 2 o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.time_bounds_lower,p.time_bounds_upper,p.time_exposure,p.position_bounds,p.quality_flag,o.requirements_flag,o.instrument_keywords FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.instrument_name='WFC3/IR' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',214.825,52.825,0.312))",
+      "sha256": "f26f477fe698cd318ca2a7face73fe0ab5f6a95ea868c96e215b1f243c9c7c2d",
+      "size": 1046
+    },
+    "schema": {
+      "query": "SELECT table_name,column_name FROM TAP_SCHEMA.columns WHERE table_name LIKE 'caom2.%'",
+      "sha256": "a68a8686184a31c05a897a6ec0a2c5abaf678cb3b2932414eba82868607f4b5c",
+      "size": 11272
+    },
+    "totalsA": {
+      "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.instrument_name='WFC3/IR' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',214.825,52.825,0.312))",
+      "sha256": "5901bf7cd085cd702f1e61c124d86a7b98bdc9487bec3f72ee34bfc5ee4d12a7",
+      "size": 11
+    },
+    "totalsU": {
+      "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.instrument_name='WFC3/IR' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',34.40833333333333,-5.2,0.312))",
+      "sha256": "e24774ad240d7e94c9fe9fba19995934fca5dbfd58bef2dc8bf3e4ea45c12f71",
+      "size": 11
+    },
+    "uds.csv": {
+      "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.time_bounds_lower,p.time_bounds_upper,p.time_exposure,p.position_bounds,p.quality_flag,o.requirements_flag,o.instrument_keywords FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.instrument_name='WFC3/IR' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',34.40833333333333,-5.2,0.312))",
+      "sha256": "cf52e5348453007ee4fa6647c2c79056e5a10479dd751960dc4fcd8e26c713b7",
+      "size": 1074070
+    }
+  },
+  "parameters": {
+    "FORMAT": "csv",
+    "LANG": "ADQL",
+    "MAXREC": 50000,
+    "REQUEST": "doQuery"
+  },
+  "retrieved_ist": "2026-12-27"
+}

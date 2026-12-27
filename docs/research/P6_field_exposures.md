@@ -37,3 +37,9 @@ visit stack or independent errors. No combined catalogue product
 inherits this screen. No change to the identity rule or detector.
 Compare coverage with the frozen group requirement only for this
 route. No images, masks, new object catalogues or holdout.
+
+Additional diagnostic after seeing the programme lists, before
+calculating source coverage. For a deliberately generous comparison
+also count all same-band exposure footprints outside the parent
+union regardless of date. Keep this separate from the primary
+screen and never use it to qualify an object.
