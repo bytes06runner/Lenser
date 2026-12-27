@@ -29,7 +29,9 @@ def report():
     print("Setting | Blue margin (nm) | Red margin (nm)")
     print("---|---:|---:")
     for name, pair in data["margins_nm"].items():
-        print(f"[{name}]({cfg['settings'][name]['source']})", *pair, sep=" | ")
+        spec = cfg["settings"][name]
+        label = name + (" (ESO common coverage)" if "KMOS YJ" in name else "")
+        print(f"[{label}]({spec['source']})", *pair, sep=" | ")
     print(f"\n[{cfg['line']} examples]({cfg['examples_source']}) from MSA-3D. "
           "Low and high assume rounding by half a last printed digit. "
           "These limits describe rounding alone.\n")

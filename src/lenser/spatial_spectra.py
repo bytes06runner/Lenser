@@ -90,3 +90,16 @@ def check_coordinate(*, response, total, moment) -> CoordinateCheck:
         first = tuple(v + (j == k) for j, v in enumerate(first))
     second = tuple(v + d for v, d in zip(first, direction, strict=True))
     return CoordinateCheck(collision=(first, second))
+
+
+def missing_light_shift_bound(*, captured_floor, missing_ceiling, reach) -> Fraction:
+    """Worst centroid displacement from omitted nonnegative light.
+
+    Assumes a fixed component and common target weights. Reach bounds the
+    distance between the captured and missing centres. All inputs are
+    simultaneous bounds. No allowance for contamination or membership change.
+    """
+    low, high, distance = map(_exact, (captured_floor, missing_ceiling, reach))
+    if low <= 0 or high < 0 or distance < 0:
+        raise ValueError("need positive captured floor and nonnegative limits")
+    return distance * high / (low + high)

@@ -77,3 +77,20 @@ def test_margin_sign_and_print_precision():
     assert S.example(F(100), "1.0") == (195, 200, 205)
     with pytest.raises(ValueError):
         S.margins((2, 4), (1, 1))
+
+
+def test_missing_light_bound_against_pixel_extrema():
+    from lenser.centroid_reference import Pixel, centroid_box
+    from lenser.spatial_spectra import missing_light_shift_bound
+
+    # Either direction can attain the bound. No sign or flux-ratio assumption.
+    for low, high, reach in product([1, 4], [0, F(1, 3), 5], [F(1, 2), 3]):
+        radius = missing_light_shift_bound(captured_floor=low, missing_ceiling=high,
+                                           reach=reach)
+        for offset in (-reach, reach):
+            x, _ = centroid_box((Pixel(0, 0, low, low+1), Pixel(offset, 0, 0, high)))
+            assert max(abs(x.lower), abs(x.upper)) == radius
+    assert missing_light_shift_bound(captured_floor=1, missing_ceiling=5, reach=0) == 0
+    for low, high, reach in [(0, 1, 1), (1, -1, 1), (1, 1, -1), (1, True, 1)]:
+        with pytest.raises((ValueError, TypeError)):
+            missing_light_shift_bound(captured_floor=low, missing_ceiling=high, reach=reach)
