@@ -32,6 +32,12 @@ def row_ids(d):
     return unique(r["galaxy"] for r in d["rows"])
 
 
+def roster(d):
+    check(d["complete"] is True, "Incomplete development archive")
+    return [(r["galaxy"], r["scene"], rec["site"])
+            for r in d["rows"] for rec in r["records"]]
+
+
 def report():
     val = read("s3_sources_val_v1")
     train = read("s3_sources_train_v1")
@@ -90,7 +96,9 @@ def report():
     retired = set()
     for i in range(4):
         d = read("s3_arc_detail_v1_" + str(i))
-        check(d["complete"] is True, "Incomplete D-433 archive")
+        prior = read("s3_arc_lens_pool_v1_" + str(i))
+        check(roster(d) == roster(prior) and len(roster(d)) == len(d["rows"]),
+              "D-433 roster differs from D-429")
         retired.update(r["galaxy"] for r in d["rows"])
     check(retired and retired <= choice - row_ids(parts[0]),
           "Unexpected D-433 roster")
