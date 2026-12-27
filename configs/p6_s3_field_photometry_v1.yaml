@@ -1,0 +1,13 @@
+# Skelton et al. 2014, arXiv:1403.3689, p.22. Table sizes are input checks.
+release: 3D-HST_v4.1
+ab_zeropoint: 25.0
+tables:
+  AEGIS: {name: aegis_3dhst.v4.1.cat, rows: 41200}
+  UDS: {name: uds_3dhst.v4.1.cat, rows: 44102}
+excluded:
+  GOODS-N: F814W flux, error and weight absent from v4.1 field schema
+# Release 4.1 documentation, pages 16-18 and 33-34.
+flags:
+  use_phot: [0, 1]
+  star_flag: [0, 1, 2]
+  near_star: [0, 1]
