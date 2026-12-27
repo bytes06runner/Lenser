@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-27 14:47 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 14:50 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-436 complete. [Spatial margins](generated/P6_fields.md) and
+  [independent verification](audits/P6_fields_review.md). AEGIS,
+  GOODS-N and UDS clear the same field veto. Individual galaxies
+  remain unverified. No transfer, tuning or holdout access.
+  Producer aeb4bf4, archive b8941e7, report 122f3d7.
+- **Resume at [D-437](research/P6_D437_plan.md)**. Confirm explicit
+  catalogue approval before fetching tables. No images, fitting
+  or allocation. Keep GOODS-South excluded. Use projects/Lenser
+  and leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-435 complete. [Field review](generated/P6_field.md) and
   [audit](audits/P6_field_review.md). GOODS-South fails whole-field
   clearance against the Euclid target list. No individual duplicate
@@ -914,9 +925,9 @@ Updated: 2026-12-27 14:47 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-436. Check all remaining non-COSMOS CANDELS fields using the
-  [fixed veto](research/P6_D436_plan.md). Retired galaxies stay
-  closed to tuning. No method work before independent eligibility.
+- D-437. [Check candidate counts](research/P6_D437_plan.md)
+  against the independent group requirement. Use approved catalogue
+  metadata only. Stop on insufficient or incomplete evidence.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -979,6 +990,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D437_plan.md
+cat docs/research/P6_fields.md docs/generated/P6_fields.md docs/audits/P6_fields_review.md
 cat docs/research/P6_D436_plan.md
 cat docs/research/P6_field.md docs/generated/P6_field.md docs/audits/P6_field_review.md
 cat docs/research/P6_arc_correspondence.md docs/generated/P6_arc_correspondence.md docs/audits/P6_arc_correspondence_review.md
@@ -1050,6 +1063,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_fields_report.py
 .venv/bin/python scripts/s3_field_report.py
 .venv/bin/python scripts/s3_arc_correspondence_report.py
 .venv/bin/python scripts/s3_arc_detail_report.py

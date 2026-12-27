@@ -1607,3 +1607,10 @@ We checked where earlier targets were before asking for new
 images. [GOODS-South](../generated/P6_field.md) overlaps a
 previous target list. We skipped that field. Even a field that
 clears this test still needs individual identity checks.
+
+### D-436 · Which parts of the sky remain available?
+
+[These areas](../generated/P6_fields.md) are far enough from the
+earlier targets for a catalogue check. Some objects in them may
+be stars, too faint, blended together or too small to resolve.
+Counting plausible galaxies first can save an entire imaging run.

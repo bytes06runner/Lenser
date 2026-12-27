@@ -6039,3 +6039,12 @@ packed train and development galaxies are also accounted for in
 earlier training. Keep the detector frozen. Use the [fixed precision
 plan](research/P6_field.md) for both development and evaluation.
 Only separate sky fields remain eligible for a metadata screen.
+
+## D-436 · Keep the remaining fields together and check feasibility first
+
+All [candidate caps](generated/P6_fields.md) clear the unchanged
+prior-use veto. The same galaxy observed by multiple surveys still
+counts once. Use one catalogue family, check its photometric
+upper bound against the frozen group requirements and stop if
+it cannot meet them. Defer fitting, downloading images and detector
+development until the source gate permits them.

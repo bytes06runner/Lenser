@@ -152,3 +152,24 @@ a weight image does not provide its full covariance. See
 [STScI guidance](https://hst-docs.stsci.edu/drizzpac). The
 [screen](generated/P6_field.md) uses the published field centre,
 the all-COSMOS veto and existing U11 target metadata only.
+
+### 3D-HST photometric release v4.1 · candidate fields only, D-436
+
+[MAST release](https://archive.stsci.edu/hlsp/3dhst) ·
+[Collection DOI](https://doi.org/10.17909/T9JW9Z) ·
+[Skelton et al.](https://arxiv.org/abs/1403.3689) ·
+[Release documentation](https://irsa.ipac.caltech.edu/data/COSMOS/images/3D-HST/3dhst_readme_v4.1.pdf).
+The MAST high-level science products carry CC BY 4.0. Credit the
+3D-HST team and MAST, cite the collection and appropriate survey
+papers, preserve attribution and indicate modifications. No
+photometric tables or pixels ingested in D-436. Only AEGIS,
+GOODS-N and UDS within the [screened caps](generated/P6_fields.md)
+are considered. Do not pool aliases from other releases.
+
+The imaging for future consideration is native ACS F814W with
+its field-specific PSF, weight map, scale and astrometric solution.
+The [CANDELS reduction](https://arxiv.org/abs/1105.3754) describes
+the ACS sampling. Verify each product against its header. Do not
+assume the photometry grid is the original ACS grid. Account for
+drizzle correlations and native blur before applying a second
+optical operator. Require separate clearance for any image products.

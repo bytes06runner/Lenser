@@ -1345,3 +1345,15 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 - **Resume at [D-436](research/P6_D436_plan.md)**. Screen the
   remaining fields in a single metadata pass. No downloads, images
   or training. Use projects/Lenser. Leave AGENTS.md untracked.
+
+## 2026-12-27 14:50 IST | P6 Stage 3 | D-436 | 122f3d7
+
+- D-436 complete. [Spatial margins](generated/P6_fields.md) and
+  [independent verification](audits/P6_fields_review.md). AEGIS,
+  GOODS-N and UDS clear the same field veto. Individual galaxies
+  remain unverified. No transfer, tuning or holdout access.
+  Producer aeb4bf4, archive b8941e7, report 122f3d7.
+- **Resume at [D-437](research/P6_D437_plan.md)**. Confirm explicit
+  catalogue approval before fetching tables. No images, fitting
+  or allocation. Keep GOODS-South excluded. Use projects/Lenser
+  and leave AGENTS.md untracked.
