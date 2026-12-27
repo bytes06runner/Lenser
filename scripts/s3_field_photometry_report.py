@@ -25,7 +25,7 @@ def read():
 def report():
     c, d, meta = read()
     print("# D-437 · Optical photometry screen\n")
-    print("[Method](../research/P6_photometry.md) · [Audit](../audits/P6_photometry_review.md) · "
+    print("[Method](../research/P6_field_photometry.md) · [Audit](../audits/P6_field_photometry_review.md) · "
           "[Input versions and hashes](../../data/manifests/3dhst_v4_1_photometry.json)\n")
     print(f"Field-specific ASCII tables. F814W AB magnitude at most {c['magnitude_limit']}. "
           "A row passing these cuts might still be a blend or an unusable source.\n")
