@@ -22,3 +22,20 @@ Before reporting counts, require the saved schedule, roster,
 single-frame baseline and pointing geometry to reproduce. The
 shared catalogue and exposure processing remain sources of
 dependence. No images, downloads or detector operations.
+
+## Finding and reproduction
+
+[Geometric redundancy](../generated/P6_field_redundancy.md) is
+widespread even at the largest illustrative margin. In UDS
+some positions at the intermediate margin require pooling
+neighboring visits. A time ratio near unity does not establish
+matching precision. Detector persistence, roll, dither offsets,
+masks and source structure can affect centroids. These observations
+are inputs to the original survey. Keep internal and external
+checks separate.
+
+At producer `a568b1a` in a separate clean checkout with the
+same D-442 inputs and no existing result, run
+`.venv/bin/python scripts/s3_field_redundancy.py`. For an
+archive-only comparison in the current checkout run
+`.venv/bin/python scripts/s3_field_redundancy_report.py | diff -u docs/generated/P6_field_redundancy.md -`.

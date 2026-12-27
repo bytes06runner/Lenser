@@ -6105,3 +6105,10 @@ before counting positions. Exclude the failed UDS visit. The
 [footprints](generated/P6_field_epochs.md) support checking frame
 redundancy. The original mosaic shares these observations. Keep
 external repeats separate. No admission or model decision.
+
+## D-443 · Separate backup coverage from photometric precision
+
+[Redundancy](generated/P6_field_redundancy.md) remains sufficient
+to examine a possible external control. Nearby visits can provide
+backup in some cases. Duration differences and correlated errors
+still require measurement. Keep all selection rules unchanged.

@@ -1666,3 +1666,10 @@ cover it. [Many centres overlap](../generated/P6_field_epochs.md).
 The original catalogue can include light from both visits, so each
 half must be measured separately. A bad pixel can still spoil a
 measurement.
+
+### D-443 · What if one frame is spoiled?
+
+[Check for another frame](../generated/P6_field_redundancy.md)
+covering the same spot in the same colour and period. This protects
+against losing a frame. It cannot protect against a mistake that
+affects both frames, such as the same error in the sky map.

@@ -226,3 +226,9 @@ Same [CADC snapshot](../data/manifests/cadc_hst_d441.json) and
 photometric release as D-441. The [schedule](research/P6_field_epochs.md)
 documents the visit exclusions and links to STScI. No additional
 tables or pixels acquired. Exposure geometry only.
+
+### D-443 · Exposure times
+
+Reuses the D-442 roster and CADC exposure records. Durations are
+sums of individual exposure times at candidate centres. No new
+data acquired. No pixel-quality or noise estimate.

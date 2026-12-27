@@ -1439,3 +1439,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 - **Resume [D-443](research/P6_D443_plan.md)** on local metadata.
   Keep the detector frozen and the holdout sealed. No images,
   downloads or membership. Use projects/Lenser. Leave AGENTS.md alone.
+
+## 2026-12-27 16:22 IST | P6 Stage 3 | D-443 | 556263d
+
+- D-443 complete. [Redundancy](generated/P6_field_redundancy.md)
+  and [review](audits/P6_field_redundancy_review.md). Internal
+  duplicate-frame support survives the edge checks. Exposure time
+  does not certify precision. Producer a568b1a, archive 5a696fe,
+  report 556263d. D-442 pushed at ab9472f.
+- **Resume [D-444](research/P6_D444_plan.md)** on existing records.
+  No images or new transfer. No galaxy membership or model change.
+  Leave AGENTS.md untracked, use projects/Lenser and keep the holdout sealed.
