@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-27 09:14 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 09:22 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-428 complete. [Control metric](generated/P6_arc_lens_metric.md)
+  and [audit](audits/P6_arc_lens_metric_review.md). Within the control
+  filter, weighting dominates the nearby margin changes across
+  omissions. The full roster is mixed. Producer 7bc4c58, archive
+  35f7646, report be6b41a. No correction adopted. Holdout sealed.
+
+### Prior checkpoint
 - D-427 complete. [Control refits](generated/P6_arc_lens_refit.md)
   and [audit](audits/P6_arc_lens_refit_review.md). The filter alone
   loses all primary nearby wins. Its average lead reverses for a
@@ -834,10 +841,10 @@ Updated: 2026-12-27 09:14 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-428 proposed. Split the D-427 control filter into transferred
-  pattern and pixel weighting using matched D-407 exterior refits.
-  Retain both prediction owners, all rivals and D-426 directions.
-  Verify projections and energies before interpreting any changes.
+- D-429 proposed. Pool fitted covariances across exterior draws
+  within each scene separately. Score without access to a control,
+  preserve each transferred pattern and prediction, then compare
+  signed response, nearest wins and control peaks with D-407.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -900,6 +907,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_metric.md docs/generated/P6_arc_lens_metric.md docs/audits/P6_arc_lens_metric_review.md
 cat docs/research/P6_arc_lens_refit.md docs/generated/P6_arc_lens_refit.md docs/audits/P6_arc_lens_refit_review.md
 cat docs/research/P6_arc_lens_reference.md docs/generated/P6_arc_lens_reference.md docs/audits/P6_arc_lens_reference_review.md
 cat docs/research/P6_arc_lens_response.md docs/generated/P6_arc_lens_response.md docs/audits/P6_arc_lens_response_review.md
@@ -959,6 +967,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_metric_report.py
 .venv/bin/python scripts/s3_arc_lens_refit_report.py
 .venv/bin/python scripts/s3_arc_lens_reference_report.py
 .venv/bin/python scripts/s3_arc_lens_response_report.py

@@ -5947,3 +5947,8 @@ Freeze the [metric replay](research/P6_arc_lens_metric.md). Refit
 only the original development controls. Cross the transferred bank
 and fitted covariance between exterior draws under both prediction
 owners. Retain both D-427 paths.
+
+The [replay](generated/P6_arc_lens_metric.md) identifies weighting
+as the larger nearby contribution within the control filter.
+The full roster fails the same stability check. Test one shared
+covariance within each scene without using a control to score it.

@@ -1520,3 +1520,12 @@ counts. In the [comparison](../generated/P6_arc_lens_refit.md)
 changing the control filter alone removed the nearby wins. The
 prediction could also move the winner, and which change mattered
 more depended on the galaxy. This test needs simulated pairs.
+
+### D-428 · Where the filter is sensitive
+
+One part predicts the pattern of an extra distortion. Another tells
+us how much to trust different combinations of pixels. Changing the
+second part of a simulated reference moved the nearby contest more
+on average across the [checks](../generated/P6_arc_lens_metric.md).
+The wider group was less consistent. Scoring a real galaxy cannot
+depend on having a copy without the halo.

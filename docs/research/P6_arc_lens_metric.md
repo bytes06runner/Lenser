@@ -66,3 +66,51 @@ switch orders, their averages and every omission within a context.
 Show how often a single switch displaces the nearest point even if
 the magnitude order varies. No choice of hybrid, fitted scale,
 threshold, new training, performance claim or holdout access.
+
+## [Findings](../generated/P6_arc_lens_metric.md)
+
+Within the reference filter the weights dominate nearby absolute
+margin changes across both paths, starting maps, prediction owners,
+their averages and galaxy omissions. The ordering survives the
+alternate nearby contexts. It fails the stability requirement on
+the full roster. This says nothing about which term should be
+trusted on a new galaxy.
+
+In Nearby II B with Same and Receiving, switching only weights loses
+every starting win. The pattern change loses some and gains another.
+Neither change preserves a repeated win. This result is conditional
+on having the simulated twin. It does not overturn the mixed
+prediction-versus-filter comparison in D-427. The different
+question here is what happens *within* the filter.
+
+Test a fixed weighting rule built separately from each scene's
+exterior fits. A common covariance is a candidate, with no access
+to a no-halo counterpart when making a score. Keep the original
+direct response, paired response, control and location checks.
+
+## Reproduction
+
+The [producer](../../scripts/s3_arc_lens_metric.py) at 7bc4c58 needs
+the original local D-407 development assets. Use a clean checkout
+with no D-428 outputs and never replace existing files. Configuration
+inherits earlier fit metadata including steps411 for provenance.
+Only codes428 and order428 specify this cross. There is no new
+finite perturbation step.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for part in 0 1
+do
+    .venv/bin/python scripts/s3_arc_lens_metric.py "$part" || exit 1
+done
+```
+
+For archive verification use the same limits, full history and
+the [report](../../scripts/s3_arc_lens_metric_report.py) at be6b41a
+or later. It checks the archives against 35f7646.
+
+```sh
+.venv/bin/python scripts/s3_arc_lens_metric_report.py | diff -u docs/generated/P6_arc_lens_metric.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_metric.py
+```

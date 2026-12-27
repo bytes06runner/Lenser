@@ -1257,3 +1257,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   loses all primary nearby wins. Its average lead reverses for a
   galaxy omission and switch path. No detector change. Report
   504f804. Holdout sealed.
+
+## 2026-12-27 09:22 IST | P6 Stage 3 | D-428 | be6b41a
+
+- D-428 complete. [Control metric](generated/P6_arc_lens_metric.md)
+  and [audit](audits/P6_arc_lens_metric_review.md). Within the control
+  filter, weighting dominates the nearby margin changes across
+  omissions. The full roster is mixed. Producer 7bc4c58, archive
+  35f7646, report be6b41a. No correction adopted. Holdout sealed.
