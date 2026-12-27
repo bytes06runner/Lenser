@@ -97,3 +97,31 @@ def test_added_filters_cannot_increase_uncovered_length():
             return sum(F(r["overlap_nm"][hst]) for r in rows if r["scenario"] == case)
         for name in cfg["scenarios"]:
             assert uncovered(name) <= uncovered("base")
+
+
+def test_shared_unknown_brightness_cancels_in_coordinate():
+    from lenser.spectral_transfer import certify_coordinate
+
+    # The same positive latent intensity illuminates both pixels equally.
+    kw = dict(response=[[(1, 1)]], measurements=[(1, 9)],
+              pixels=[[(1, 1)], [(1, 1)]], coordinates=[-1, 1],
+              proposed=(0, 0), total_lower=[2], below=[0], above=[0])
+    assert certify_coordinate(**kw) == (0, 0)
+    for bad in [dict(measurements=[(0, 9)]), dict(proposed=(1, 1)),
+                dict(pixels=[[(1, 1)], [(1, 2)]]), dict(above=[]),
+                dict(total_lower=[3]), dict(pixels=[[], []]), dict(coordinates=[1]),
+                dict(response=[[(1, 1), (0, 1)]])]:
+        with pytest.raises(ValueError):
+            certify_coordinate(**(kw | bad))
+
+
+def test_unresolved_light_allocation_requires_wider_coordinate_range():
+    from lenser.spectral_transfer import certify_coordinate
+
+    # Only the sum is known. Light may move between the two locations.
+    kw = dict(response=[[(1, 1), (1, 1)]], measurements=[(1, 1)],
+              pixels=[[(1, 1), (0, 0)], [(0, 0), (1, 1)]], coordinates=[0, 1],
+              proposed=(0, 1), total_lower=[1], below=[0], above=[0])
+    assert certify_coordinate(**kw) == (0, 1)
+    with pytest.raises(ValueError):
+        certify_coordinate(**(kw | dict(proposed=(0, F(1, 2)), above=[F(1, 2)])))

@@ -13,6 +13,8 @@ PIN = "6ffba06734708b8a416b443dab71ec87f6be81e9"
 
 def report():
     cfg, result = O.R.verified(O.OUT, PIN)
+    if O.parent_config(cfg) != yaml.safe_load(O.P.CONFIG.read_text()):
+        raise ValueError("changed parent input table")
     if cfg != yaml.safe_load(O.CONFIG.read_text()) or result != O.study(cfg, O.parent_config(cfg)):
         raise ValueError("changed overlap calculation")
     print("# D-449 · Where additional Webb bands could help\n")
