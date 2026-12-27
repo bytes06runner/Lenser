@@ -1,0 +1,17 @@
+# D-435, metadata-only. No access to source stamps or reserved IDs.
+seed: 20261227
+field: HLF_GOODS_S_v2.1
+# HLF GOODS-S J2000 03:32:29 -27:48:18. Restrict to this cap even if coverage extends farther.
+center_deg: [53.12083333333333, -27.805]
+side_arcmin: 25
+guard_arcmin: 1
+cosmos_center_deg: [150.11916667, 2.20583333]
+cosmos_veto_deg: 3
+# Include the whole stamp and a margin, not just its central crop.
+target_veto_arcmin: 1
+# Per primary contrast. Hoeffding precision planning for independent source groups.
+alpha: 0.05
+half_width: 0.10
+pre_assignment_attrition: 0.20
+clean_mse_reduction: 0.10
+paired_localization_gain: 0.15
