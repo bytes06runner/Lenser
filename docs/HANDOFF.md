@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-27 10:44 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 14:47 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-435 complete. [Field review](generated/P6_field.md) and
+  [audit](audits/P6_field_review.md). GOODS-South fails whole-field
+  clearance against the Euclid target list. No individual duplicate
+  established. No eligible identities or detector change. Producer
+  044c15e, archive 51da31b, report 2c7fe3a. Holdout sealed.
+- **Resume at [D-436](research/P6_D436_plan.md)**. Screen the
+  remaining fields in a single metadata pass. No downloads, images
+  or training. Use projects/Lenser. Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-434 complete. [Results](generated/P6_arc_correspondence.md),
   [independent review](audits/P6_arc_correspondence_review.md)
   and [source inventory](generated/P6_arc_source_inventory.md).
@@ -904,10 +914,9 @@ Updated: 2026-12-27 10:44 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-435 proposed. [Check independent development eligibility](research/P6_D435_plan.md)
-  before any new fitting or method selection. No borrowing held-out
-  sources, no tuning on the retired roster, no downloads or new image
-  runs during this review. If blocked, document the shortfall.
+- D-436. Check all remaining non-COSMOS CANDELS fields using the
+  [fixed veto](research/P6_D436_plan.md). Retired galaxies stay
+  closed to tuning. No method work before independent eligibility.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -970,6 +979,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D436_plan.md
+cat docs/research/P6_field.md docs/generated/P6_field.md docs/audits/P6_field_review.md
 cat docs/research/P6_arc_correspondence.md docs/generated/P6_arc_correspondence.md docs/audits/P6_arc_correspondence_review.md
 cat docs/research/P6_D435_plan.md docs/generated/P6_arc_source_inventory.md
 cat docs/research/P6_arc_detail.md docs/generated/P6_arc_detail.md docs/audits/P6_arc_detail_review.md
@@ -1039,6 +1050,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_field_report.py
 .venv/bin/python scripts/s3_arc_correspondence_report.py
 .venv/bin/python scripts/s3_arc_detail_report.py
 .venv/bin/python scripts/s3_arc_lens_square_report.py

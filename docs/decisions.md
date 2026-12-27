@@ -6029,3 +6029,13 @@ no verified unused galaxy in the packed development pool after
 accounting for prior training. Require an [independent cohort
 review](research/P6_D435_plan.md) before further method selection.
 The holdout stays sealed.
+
+## D-435 · Require new source identities before changing the detector
+
+The [field check](generated/P6_field.md) excludes HLF GOODS-South
+because its proposed area intersects the conservative Euclid
+exclusion list. This does not establish a duplicate. Existing
+packed train and development galaxies are also accounted for in
+earlier training. Keep the detector frozen. Use the [fixed precision
+plan](research/P6_field.md) for both development and evaluation.
+Only separate sky fields remain eligible for a metadata screen.

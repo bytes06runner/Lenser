@@ -1334,3 +1334,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   training manifests. No active runs to resume. Use projects/Lenser.
   See [reproduction](research/P6_arc_correspondence.md#reproduce).
   Leave AGENTS.md untracked.
+
+## 2026-12-27 14:47 IST | P6 Stage 3 | D-435 | 2c7fe3a
+
+- D-435 complete. [Field review](generated/P6_field.md) and
+  [audit](audits/P6_field_review.md). GOODS-South fails whole-field
+  clearance against the Euclid target list. No individual duplicate
+  established. No eligible identities or detector change. Producer
+  044c15e, archive 51da31b, report 2c7fe3a. Holdout sealed.
+- **Resume at [D-436](research/P6_D436_plan.md)**. Screen the
+  remaining fields in a single metadata pass. No downloads, images
+  or training. Use projects/Lenser. Leave AGENTS.md untracked.

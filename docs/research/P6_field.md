@@ -85,3 +85,22 @@ attrition allowance before allocation only. Freeze non-overlapping
 membership by deterministic seeded group ordering after eligibility.
 No peeking or replacement. Stop for unresolved provenance, inadequate
 independent groups or rights. See the [research on adaptive reuse](https://arxiv.org/abs/1506.02629).
+
+## Decision and reproduction
+
+[The field fails](../generated/P6_field.md). The Euclid veto
+intersects the proposed cap. We included all catalogue entries,
+even those never evaluated in U11. Thus this is a conservative
+exclusion, not evidence of a shared galaxy. Do not trim the
+field or substitute a different catalogue covering the same sky.
+No source files were fetched or qualified. Keep the detector frozen.
+
+Verify with full history, or replay at 044c15e in a clean separate
+checkout with the checksummed local U11 catalogue already present.
+The replay command is `.venv/bin/python scripts/s3_field.py`.
+Do not remove existing results.
+
+```sh
+.venv/bin/python scripts/s3_field_report.py | diff -u docs/generated/P6_field.md -
+.venv/bin/python -m pytest -q tests/test_s3_field.py
+```

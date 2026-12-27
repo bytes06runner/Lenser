@@ -1599,3 +1599,11 @@ take both problems seriously. It did not test a better way to
 find halos. We have studied these paintings too often to use
 them as a fair new test. The [source audit](../generated/P6_arc_source_inventory.md)
 shows why a different exposure does not solve that problem.
+
+### D-435 · Does a different catalogue give us new galaxies?
+
+Several telescopes may have looked at the same patch of sky.
+We checked where earlier targets were before asking for new
+images. [GOODS-South](../generated/P6_field.md) overlaps a
+previous target list. We skipped that field. Even a field that
+clears this test still needs individual identity checks.

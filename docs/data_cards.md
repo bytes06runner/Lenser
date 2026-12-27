@@ -136,3 +136,19 @@ Numbers and statuses below come from `docs/generated/P2_evidence.md` (E1-E5), ge
 ### Stage-2 K1 real-galaxy check sets (F4 and R4a conditions; D-156)
 - Source: rendered on the Mac from COSMOS galaxies (buckets 0-7) with the registered configs; records `results/p6/stage2_data_k1_real_v1.json`; uploaded only as the private Kaggle dataset `lenser-p6-stage2-k1-real` (training and validation files).
 - Known issue (P6 audit row 4.4): the training and validation splits of each K1 real-galaxy set share almost all their source galaxies (registered that way; image content hashes are disjoint). This affects only K1's checkpoint choice (best validation NLL), which may be optimistic. K1's test images use held-out galaxies (COSMOS bucket 8, the v2 test bucket), so K1's reported test numbers are on unseen galaxies. K1 is descriptive.
+
+### Hubble Legacy Field GOODS-South · metadata review only, D-435
+
+The [release description](https://archive.stsci.edu/prepds/hlf/)
+separates the southern v2.0 mosaics from the v2.1 catalogue.
+Credit the HLF team, Illingworth et al. and [Whitaker et al.](https://arxiv.org/abs/1908.05682).
+Check product-specific rights under [MAST terms](https://archive.stsci.edu/publishing/data-use)
+before use. No product ingested or redistributed. Excluded on sky
+overlap before rights clearance. Use of multiband detections and
+PSF-matched photometry would change selection. The native ACS
+F814W science mosaic has a fine sampling option. Matching pixel
+size alone cannot match blur. Resampling correlates noise and
+a weight image does not provide its full covariance. See
+[STScI guidance](https://hst-docs.stsci.edu/drizzpac). The
+[screen](generated/P6_field.md) uses the published field centre,
+the all-COSMOS veto and existing U11 target metadata only.
