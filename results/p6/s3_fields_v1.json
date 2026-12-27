@@ -1,0 +1,176 @@
+{
+  "provenance": {
+    "config": {
+      "centres": {
+        "AEGIS": [
+          "14:19:18",
+          "+52:49:30"
+        ],
+        "GOODS-N": [
+          "12:36:55",
+          "+62:14:19"
+        ],
+        "UDS": [
+          "02:17:38",
+          "-05:12:00"
+        ]
+      },
+      "foundation": {
+        "alpha": 0.05,
+        "center_deg": [
+          53.12083333333333,
+          -27.805
+        ],
+        "clean_mse_reduction": 0.1,
+        "cosmos_center_deg": [
+          150.11916667,
+          2.20583333
+        ],
+        "cosmos_veto_deg": 3,
+        "field": "HLF_GOODS_S_v2.1",
+        "guard_arcmin": 1,
+        "half_width": 0.1,
+        "paired_localization_gain": 0.15,
+        "pre_assignment_attrition": 0.2,
+        "seed": 20261227,
+        "side_arcmin": 25,
+        "target_veto_arcmin": 1
+      },
+      "parent_sha256": "e4886113f81bbe1f8317233388948c302afbba9bbd39e96478ffc9f09fc05a00",
+      "release": "3D-HST_v4.1"
+    },
+    "config_sha256": "27e3ac12148d5ed3b3725196a01539f66c69377f8831aee0fa03820d8fbbbbf4",
+    "created_utc": "2026-12-27T09:18:01+00:00",
+    "dataset_version": "3D-HST_v4.1-footprints/51da31b4cb23216d34f37b8618c68cb65eba2edd",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_fields.py",
+      "sha256": "66ce3422d179d894cf2bd41bbb7c970faf921e05c2291bf0620ecc065d41af4a",
+      "tracked": true
+    },
+    "git_commit": "aeb4bf4eba0b4e9cf3f970f126d41dbbd2edb46a",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "design": {
+      "evaluation": 738,
+      "geometry": 185,
+      "planning_pool": 1154,
+      "required": 923
+    },
+    "field_checks": {
+      "AEGIS": {
+        "center_deg": [
+          214.82500000000002,
+          52.825
+        ],
+        "clear": true,
+        "fields": {
+          "COSMOS field": {
+            "clearance_deg": 69.91137945144575,
+            "min_deg": 73.22267394360682,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 26.367187305289843,
+            "min_deg": 26.69514846411757,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 0.9685961474720036,
+            "min_deg": 1.2965573062997318,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "GOODS-N": {
+        "center_deg": [
+          189.22916666666666,
+          62.23861111111111
+        ],
+        "clear": true,
+        "fields": {
+          "COSMOS field": {
+            "clearance_deg": 63.40931540996068,
+            "min_deg": 66.72060990212175,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 29.827960710951416,
+            "min_deg": 30.155921869779142,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 2.3921716863332074,
+            "min_deg": 2.7201328451609355,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "UDS": {
+        "center_deg": [
+          34.40833333333333,
+          -5.2
+        ],
+        "clear": true,
+        "fields": {
+          "COSMOS field": {
+            "clearance_deg": 112.48750559833552,
+            "min_deg": 115.79880009049658,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 26.31658213999514,
+            "min_deg": 26.644543298822867,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 2.7071226779978708,
+            "min_deg": 3.035083836825599,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      }
+    },
+    "metadata_sha256": {
+      "data/raw/euclid_q1_sled/q1_discovery_engine_lens_catalog.csv": "ee5e60cd507413eabf3da8ffa37a3c527212da00feb29083cf516a86d6f26877",
+      "results/p6/s3_sources_train_v1.json": "ef33426ff52c69d77c17cbaa52df01bd0fd4d3d6f5a133cdcab607e5adfee5ff",
+      "results/p6/s3_sources_val_v1.json": "88afd42c393569e0708739a27aa65eba8521967d1823a0666032ba8c01914262",
+      "results/p6/stage2_data_k1_real_v1.json": "bcff7fbea35e9687d4547376d04f460f0f8b197a68cea36cca112fc002537bd1",
+      "results/u11/fetch_euclid_q1_v1.json": "76d6a0e867a13d843378fc318cfaa51b15be6d092b9e8829db0ad27d6c62a579",
+      "results/u11/fetch_hst_slacs_v1.json": "60b42d05c83a82c3a9b2d211532a947f8155c48df522be26f0fc7d1755a48072"
+    },
+    "pairwise_margin_deg": {
+      "AEGIS / GOODS-N": 15.858687948819037,
+      "AEGIS / UDS": 131.7511769218413,
+      "GOODS-N / UDS": 119.37723414899213
+    },
+    "passing_caps": [
+      "AEGIS",
+      "GOODS-N",
+      "UDS"
+    ],
+    "qualified_ids": [],
+    "stage": "candidate footprints only"
+  },
+  "schema": "lenser.results/v1"
+}
