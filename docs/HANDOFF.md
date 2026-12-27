@@ -1,7 +1,14 @@
 # HANDOFF
-Updated: 2026-12-27 09:34 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 09:38 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-430 complete. [Interval bounds](generated/P6_arc_lens_path.md)
+  and [review](audits/P6_arc_lens_path_review.md). No convex mix
+  of the tested precisions can make the nearest trial win on the
+  archived pairs. This excludes a specific family only. Report
+  a71bcf3, archive bfc1127. Native retained. Holdout sealed.
+
+### Prior checkpoint
 - D-429 complete. [Within-scene pooling](generated/P6_arc_lens_pool.md)
   and [review](audits/P6_arc_lens_pool_review.md). Mean margin
   improved, but nearby direct scores fell and nearest wins did not
@@ -848,10 +855,11 @@ Updated: 2026-12-27 09:34 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-430 proposed. Bound the entire precision interpolation path
-  from Native to Pool using the D-429 unnormalized projections
-  and energies. Check signed scores and all rivals without tuning
-  or opening the holdout.
+- D-431 proposed. Test a constrained matched filter on D-407.
+  Null the exterior-only difference between the positive prediction
+  and the signed joint prediction. Protect response to the template,
+  check lost information and actual injected response separately,
+  and reuse D-429 gates. Do not assume D-402 disagreement is bias.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -914,6 +922,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_lens_path.md docs/generated/P6_arc_lens_path.md docs/audits/P6_arc_lens_path_review.md
 cat docs/research/P6_arc_lens_pool.md docs/generated/P6_arc_lens_pool.md docs/audits/P6_arc_lens_pool_review.md
 cat docs/research/P6_arc_lens_metric.md docs/generated/P6_arc_lens_metric.md docs/audits/P6_arc_lens_metric_review.md
 cat docs/research/P6_arc_lens_refit.md docs/generated/P6_arc_lens_refit.md docs/audits/P6_arc_lens_refit_review.md
@@ -975,6 +984,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_path_report.py
 .venv/bin/python scripts/s3_arc_lens_pool_report.py
 .venv/bin/python scripts/s3_arc_lens_metric_report.py
 .venv/bin/python scripts/s3_arc_lens_refit_report.py

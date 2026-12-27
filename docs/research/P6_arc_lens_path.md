@@ -54,3 +54,35 @@ any nonzero coefficient. That strict inequality cannot establish
 failure within numerical tolerance for arbitrarily small changes.
 The location bound uses the full observed score, independent of this
 direct-response diagnostic. No new fit, detector or holdout access.
+
+## [Exclusion on the archived maps](../generated/P6_arc_lens_path.md)
+
+The whole segment fails on every pair, including every nearby
+comparison. No subdivision was needed. At 135499/113 A and
+38709/210 A the nearest score stays nonpositive. In the other
+nearby comparisons a positive rival stays ahead. At 135499/114
+trial 25 blocks the nearest trial 30 in both directions. These are
+sufficient blockers. Another position can have an even larger score.
+
+The direct signed response at each nearby target is positive at
+both endpoints and strictly smaller at Pool. Every nonzero mixture
+therefore has a smaller direct score than Native in exact arithmetic.
+The location exclusion does not rely on that loss. The conclusion
+does not cover mixing covariance before inversion, different
+weights for each trial or a different physical pattern.
+
+Do not search this segment. A different test would constrain a
+specific error direction while preserving nominal template response.
+[D-402](P6_arc_exterior_warning.md) already showed the limits of
+using disagreement as a warning. Such a test must account for
+misalignment and reduced information even at unit nominal response.
+
+Replay with full history and D-429 inputs at bfc1127 using the
+[script](../../scripts/s3_arc_lens_path_report.py) at a71bcf3 or later.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_lens_path_report.py | diff -u docs/generated/P6_arc_lens_path.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_path.py
+```

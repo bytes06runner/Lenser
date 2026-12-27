@@ -1537,3 +1537,13 @@ of how pixel errors vary together across pictures of each scene.
 The correct spot got closer to winning on average. Yet the part
 of its score coming from the halo itself weakened on every nearby
 comparison. The winner still landed elsewhere. Keep the old rule.
+
+### D-430 · Checking every mix at once
+
+For the [tested mixture](../generated/P6_arc_lens_path.md), we
+can bound the highest score the nearest point could reach and
+the lowest score a rival could reach. When the rival always stays
+above the target, trying more percentages cannot change the answer.
+A target that never has a positive score also cannot win. This
+conclusion applies only to mixing these inverse covariances on
+these development images.

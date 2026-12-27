@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_pool.md) · [Review](docs/audits/P6_arc_lens_pool_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_lens_path.md) · [Review](docs/audits/P6_arc_lens_path_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -315,7 +315,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-429](docs/generated/P6_arc_lens_pool.md) tested shared pixel weights on each image without using its twin for scoring. The correct spot came closer to winning on average. The halo response weakened, and the detector still missed the nearest location. We kept the original rule.
 
-**Next question · D-430.** Could partial mixing of the original and pooled pixel weights recover a location?
+[D-430](docs/generated/P6_arc_lens_path.md) ruled out every partial mix of those inverse covariances on these development pairs. Either the closest trial stays nonpositive or a rival always scores higher.
+
+**Next question · D-431.** Can we suppress one specific reconstruction error while preserving the expected halo pattern?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

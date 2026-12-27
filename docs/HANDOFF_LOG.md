@@ -1273,3 +1273,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   improved, but nearby direct scores fell and nearest wins did not
   improve. Screen failed. Native retained. Producer 70cb3b8,
   archive bfc1127, report 4fafecb. Holdout sealed.
+
+## 2026-12-27 09:38 IST | P6 Stage 3 | D-430 | a71bcf3
+
+- D-430 complete. [Interval bounds](generated/P6_arc_lens_path.md)
+  and [review](audits/P6_arc_lens_path_review.md). No convex mix
+  of the tested precisions can make the nearest trial win on the
+  archived pairs. This excludes a specific family only. Report
+  a71bcf3, archive bfc1127. Native retained. Holdout sealed.

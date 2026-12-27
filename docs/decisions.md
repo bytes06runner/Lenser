@@ -5972,3 +5972,8 @@ Use exact comparisons on the stored D-429 products with positive
 energies. Give the trial nearest the injection the benefit of any
 mixture on each pair. Keep the location test separate from the
 direct-response constraint.
+
+The [interval bounds](generated/P6_arc_lens_path.md) exclude nearest
+wins throughout the precision segment, even with separate choices
+for each disk and pair. Retire this search. Keep the native method
+as the reference and investigate a constrained filter separately.
