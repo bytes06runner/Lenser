@@ -1547,3 +1547,15 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   neighbours. No numerical tolerance chosen or new data acquired. No
   source assignment, detector change or holdout access. No running
   research jobs. Use projects/Lenser and leave AGENTS.md untracked.
+
+## 2026-12-27 23:46 IST | P6 Stage 3 | D-452 | 958b875
+
+- D-452 records review complete. [Evidence and unresolved work](research/P6_D452_scope.md)
+  and [comparison and conference plan](research/P6_D453_plan.md).
+  D-451 checkpoint 958b875. Owner prioritizes a defensible model gain.
+  No decision to defer Stage 3 or advance to Phase 7.
+- The reliability study is audited. No matched external superiority
+  claim. Independent development groups remain unqualified. D-451
+  closes the current imaging route. No new experiment, data retrieval,
+  model changes, holdout access, submission or pending research job.
+  Use projects/Lenser and leave AGENTS.md untracked.

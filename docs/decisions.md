@@ -6195,3 +6195,13 @@ The README generator now reads the archived supervised Model I rows,
 checks their maximum against the saved summary and labels that comparison
 post hoc. The reference paper resolves the macro averaging question.
 No new detector run or performance claim. [Next scope review](research/P6_D452_plan.md).
+
+## D-452 · Keep the stronger-model objective and separate the paper decision
+
+[Evidence review](research/P6_D452_scope.md) and [comparison plan](research/P6_D453_plan.md).
+The audited reliability results and post hoc model diagnostics answer
+different questions. Retain the owner's goal of superior measured
+performance. No controlled external win has been established. Keep
+Stage 3 open, the D-451 stop in force and v3 sealed. A narrower paper
+requires explicit review. The next task is a documentation-only check
+of comparator feasibility and the evidence needed to resume.
