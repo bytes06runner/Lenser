@@ -6120,3 +6120,12 @@ later coverage even for the centres with internal backups. UDS has
 no compatible repeat pair. Reject a cross-filter substitution.
 Stop empirical calibration and check identifiability before
 any request for more observations.
+
+## D-445 · Repeated positions alone cannot calibrate the combined image
+
+The [exact calculation](generated/P6_field_identifiability.md)
+finds an unresolved variance tradeoff when both visit pairs can
+share errors. An arbitrary shared displacement is also invisible.
+Stop before setting any positional threshold. Require
+[independent calibration evidence](research/P6_D446_plan.md).
+The detector and holdout remain unchanged.

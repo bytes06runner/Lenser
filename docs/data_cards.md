@@ -238,3 +238,8 @@ data acquired. No pixel-quality or noise estimate.
 The D-441 and D-443 input snapshots are unchanged. Coverage is
 joined on existing catalogue centres and filter identity. No
 additional data or measurements.
+
+### D-445 · Design calculation only
+
+The contrast matrices describe possible measurement designs.
+No galaxy measurements or external records were acquired.

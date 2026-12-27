@@ -34,3 +34,52 @@ and systematic differences in astrometric catalogue comparisons.
 distinguishes alignment scatter from accuracy. Neither supplies a
 numerical calibration for our sources. This exercise makes no
 inference from the data beyond the earlier sampling design.
+
+## Result and interpretation
+
+The [rank table](../generated/P6_field_identifiability.md) describes
+structural identification assuming the difference variances were
+known exactly. It does not assume any have been measured. For
+uncorrelated errors the combination D(E,L) + D(E,A) − D(L,A)
+equals twice the early variance. A shared early–late covariance
+changes this combination. With a separate later pair assumed
+uncorrelated with everything else, use E,A,B instead to recover
+the early variance, and similarly for L. The [review](../audits/P6_field_identifiability_review.md)
+gives a counterexample when both pairs may share errors.
+
+A fixed common sky-map bias disappears in every difference. A
+random common displacement adds the same variance to every
+entry of C and also disappears. More frames using the same
+reference cannot reveal this term just by disagreeing less.
+It may cancel for some relative positions. That cancellation
+must be demonstrated for the intended frames and sources.
+
+**UDS.** [D-444](../generated/P6_field_transfer.md) found only
+one compatible later observation set on supported centres.
+Allowing internal correlation removes individual identifiability
+from the resulting design. Extra frames within that visit cannot
+be counted as uncorrelated registrations without separate evidence.
+
+**AEGIS.** Compatible later pairs make a richer design possible
+on part of the field. Within-pair dependence in both programmes
+is plausible. The restricted full-rank case relies on assumptions
+the exposure inventory cannot test. Do not project those errors
+onto UDS, crowded sources or the rest of AEGIS.
+
+For a fixed linear estimator with weights w, its variance is
+wᵀ C w. The original [3D-HST detection procedure](https://doi.org/10.1088/0067-0049/214/2/24)
+combines multiple bands and extracts sources. Its position is
+not established to be a linear average of the available epoch
+positions. Even a full-rank per-coordinate model would not
+validate a per-source uncertainty ellipse for that procedure.
+Do not use a point-source precision or a difference variance
+as an automatic matching radius.
+
+## Reproduce
+
+Run `.venv/bin/python scripts/s3_field_identifiability.py` at
+`74fb905` in a clean separate checkout predating the result.
+The calculation reads tracked records only. At current HEAD
+compare `.venv/bin/python scripts/s3_field_identifiability_report.py | diff -u docs/generated/P6_field_identifiability.md -`.
+See [requirements to reopen](P6_D446_plan.md). No new
+measurements, assignments or selection changes.

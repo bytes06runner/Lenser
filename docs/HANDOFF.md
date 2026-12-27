@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-27 16:25 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 16:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-445 complete. [Design calculation](generated/P6_field_identifiability.md)
+  and [independent checks](audits/P6_field_identifiability_review.md).
+  Shared errors prevent recovery of individual uncertainties under
+  the unrestricted design. D-444 pushed at 99a8370. Producer 74fb905,
+  archive aa82dfc, report 6b65ec3.
+- **[D-446 evidence gate](research/P6_D446_plan.md)**. Need independent
+  calibration for extended positions and the combined-image estimator
+  in both fields. No further fitting, downloads, membership, detector
+  changes or holdout access. No active research run. Use projects/Lenser
+  and leave AGENTS.md alone.
+
+### Prior checkpoint
 - D-444 complete. [External comparison](generated/P6_field_transfer.md)
   and [review](audits/P6_field_transfer_review.md). UDS has no
   compatible external repeat pair. Do not substitute F140W or
@@ -1021,9 +1033,10 @@ Updated: 2026-12-27 16:25 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- [D-445](research/P6_D445_plan.md) determine which errors are
-  identifiable before seeking more data.
-- Keep empirical calibration blocked. No allocation, tuning or images.
+- [D-446](research/P6_D446_plan.md) verify an independent reference
+  and uncertainty model before proposing any new transfers.
+- Do not rerun screens or alter the group target. Keep the
+  [empirical limits](generated/P6_field_transfer.md) explicit.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1086,6 +1099,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D446_plan.md
+cat docs/research/P6_field_identifiability.md docs/generated/P6_field_identifiability.md docs/audits/P6_field_identifiability_review.md
 cat docs/research/P6_D445_plan.md
 cat docs/research/P6_field_transfer.md docs/generated/P6_field_transfer.md docs/audits/P6_field_transfer_review.md
 cat docs/research/P6_D444_plan.md
@@ -1174,6 +1189,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_field_identifiability_report.py
 .venv/bin/python scripts/s3_field_transfer_report.py
 .venv/bin/python scripts/s3_field_redundancy_report.py
 .venv/bin/python scripts/s3_field_epochs_report.py

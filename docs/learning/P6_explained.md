@@ -1680,3 +1680,11 @@ A galaxy can look brighter on one side in a different colour.
 That can move its apparent centre. The [comparison](../generated/P6_field_transfer.md)
 requires the same filter. UDS has later matching frames, but
 they do not give another pair of visits in the same colour.
+
+### D-445 · Can all the pictures be wrong together?
+
+Imagine putting the same misplaced grid over every photograph.
+Comparing the photographs can tell us how much the marks move
+relative to each other. It cannot tell us how far the grid moved.
+The [calculation](../generated/P6_field_identifiability.md) shows
+why we need a separate reference to check the map.

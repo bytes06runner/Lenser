@@ -1461,3 +1461,16 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 - **Resume [D-445](research/P6_D445_plan.md)** with design algebra only.
   No new empirical work, no transfer, no model change. Holdout
   sealed. Working checkout projects/Lenser. Leave AGENTS.md alone.
+
+## 2026-12-27 16:27 IST | P6 Stage 3 | D-445 | 6b65ec3
+
+- D-445 complete. [Design calculation](generated/P6_field_identifiability.md)
+  and [independent checks](audits/P6_field_identifiability_review.md).
+  Shared errors prevent recovery of individual uncertainties under
+  the unrestricted design. D-444 pushed at 99a8370. Producer 74fb905,
+  archive aa82dfc, report 6b65ec3.
+- **[D-446 evidence gate](research/P6_D446_plan.md)**. Need independent
+  calibration for extended positions and the combined-image estimator
+  in both fields. No further fitting, downloads, membership, detector
+  changes or holdout access. No active research run. Use projects/Lenser
+  and leave AGENTS.md alone.
