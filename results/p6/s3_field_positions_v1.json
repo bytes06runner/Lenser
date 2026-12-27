@@ -1,0 +1,177 @@
+{
+  "provenance": {
+    "config": {
+      "envelope": "per-axis printed half increments plus half binary32 steps",
+      "manifest": "ecb86e3051dba44ec2840027b938fbce66e7efbdd1f5443e17e3ac95fecdf646",
+      "origin": "dual-image combined infrared detection",
+      "parent": "1e8156dab3c8b9500a40142297346715adc705b8",
+      "photometry": "9125b7bb8ac5f6f42f08e310f26002cbd76b45caa6bef0c469103fbaca23d346"
+    },
+    "config_sha256": "16c8885e47a9d56442e194c9eb212b3c8237698939b655f10ed0b290cc71059d",
+    "created_utc": "2026-12-27T09:43:59+00:00",
+    "dataset_version": "3D-HST detection v4.0/82139153b82e04c72d7dbeec14a881f0af3372e6",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_positions.py",
+      "sha256": "7b1a729125257b94d22bffc0e58b1adf9b7b5eff4dafd2491c2ed4a6a0507cad",
+      "tracked": true
+    },
+    "git_commit": "1849ee8893cf47703e2d79989d5864d59537ba81",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "combined_bytes": 131497165,
+    "detection_bytes": 49478294,
+    "fields": {
+      "AEGIS": {
+        "columns": 52,
+        "direct_mismatch": [
+          51,
+          145,
+          41181,
+          41087
+        ],
+        "error_columns": [],
+        "extractor_schema": [
+          "NUMBER",
+          "X_IMAGE",
+          "Y_IMAGE",
+          "CXX_IMAGE",
+          "CYY_IMAGE",
+          "CXY_IMAGE",
+          "THETA_IMAGE",
+          "THETA_WORLD",
+          "ELLIPTICITY",
+          "KRON_RADIUS",
+          "A_IMAGE",
+          "B_IMAGE",
+          "ALPHA_J2000",
+          "DELTA_J2000",
+          "BACKGROUND",
+          "FLUX_APER",
+          "FLUXERR_APER",
+          "MAG_APER",
+          "MAGERR_APER",
+          "FLUX_AUTO",
+          "FLUXERR_AUTO",
+          "MAG_AUTO",
+          "MAGERR_AUTO",
+          "FLUX_BEST",
+          "FLUXERR_BEST",
+          "MAG_BEST",
+          "MAGERR_BEST",
+          "FLUX_RADIUS",
+          "ISOAREA_IMAGE",
+          "FWHM_IMAGE",
+          "FLAGS",
+          "CLASS_STAR"
+        ],
+        "flag_differences": 152,
+        "float32_mismatch": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "identical_sky": 0,
+        "identical_xy": 7,
+        "max_abs_pixels": [
+          0.05000000000291038,
+          0.050000000001091394
+        ],
+        "outside_sky": 0,
+        "outside_xy": 0,
+        "rows": 41200,
+        "sky_arcsec": [
+          0.009220161514747721,
+          0.01794580951474938
+        ],
+        "sky_columns": [
+          "ALPHA_J2000",
+          "DELTA_J2000"
+        ]
+      },
+      "UDS": {
+        "columns": 56,
+        "direct_mismatch": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "error_columns": [],
+        "extractor_schema": [
+          "NUMBER",
+          "X_IMAGE",
+          "Y_IMAGE",
+          "CXX_IMAGE",
+          "CYY_IMAGE",
+          "CXY_IMAGE",
+          "THETA_IMAGE",
+          "THETA_WORLD",
+          "ELLIPTICITY",
+          "KRON_RADIUS",
+          "A_IMAGE",
+          "B_IMAGE",
+          "X_WORLD",
+          "Y_WORLD",
+          "BACKGROUND",
+          "FLUX_APER",
+          "FLUXERR_APER",
+          "MAG_APER",
+          "MAGERR_APER",
+          "FLUX_AUTO",
+          "FLUXERR_AUTO",
+          "MAG_AUTO",
+          "MAGERR_AUTO",
+          "FLUX_BEST",
+          "FLUXERR_BEST",
+          "MAG_BEST",
+          "MAGERR_BEST",
+          "FLUX_RADIUS",
+          "ISOAREA_IMAGE",
+          "FWHM_IMAGE",
+          "FLAGS",
+          "CLASS_STAR"
+        ],
+        "flag_differences": 78,
+        "float32_mismatch": [
+          43560,
+          43618,
+          32479,
+          5232
+        ],
+        "identical_sky": 0,
+        "identical_xy": 44102,
+        "max_abs_pixels": [
+          0.0,
+          0.0
+        ],
+        "outside_sky": 0,
+        "outside_xy": 0,
+        "rows": 44102,
+        "sky_arcsec": [
+          0.0014330371033829067,
+          0.0025168505864359815
+        ],
+        "sky_columns": [
+          "X_WORLD",
+          "Y_WORLD"
+        ]
+      }
+    },
+    "matching_radius_arcsec": null,
+    "qualified_ids": []
+  },
+  "schema": "lenser.results/v1"
+}
