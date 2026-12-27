@@ -46,3 +46,31 @@ def test_score_split_and_validation_invariance():
     assert C.prediction(k,r,1)[0][0]==pytest.approx(2.)
     with pytest.raises(ValueError):
         C.density(-k,r)
+
+
+def test_reciprocal_assignment_in_asymmetric_strips():
+    w = np.array([[.9,.1,.8],[.1,.9,.2]])
+    entries = {m:(w,np.zeros(5),np.zeros(5,bool)) for m in C.MAPS}
+    ids = np.arange(5)
+    a,b = [C.match(entries,i,ids,2,3,CFG) for i in (0,1)]
+    assert a['extended']==[0,1,0] and b['extended']==[0,1]
+    from scripts import s3_arc_correspondence_report as R
+    for x,size in ((a,2),(b,3)):
+        x['errors'] = {}
+        R.check(x,size)
+        x['extended'][0] = size
+        with pytest.raises(ValueError,match='invalid donor'):
+            R.check(x,size)
+
+
+def test_no_common_partners_undefined():
+    from scripts import s3_arc_correspondence_report as R
+    assert R.partners([dict(size=3,both=0,same=0,fit_only=1,smooth_only=1,distance_sum=0.)])[-2:]==('N/A','N/A')
+
+
+def test_prior_use_rejects_overlap_and_invalid_ids():
+    from scripts import s3_arc_source_inventory as I
+    assert I.unique([1,2])=={1,2}
+    for bad in ([1,1],[-1],[True]):
+        with pytest.raises(ValueError):
+            I.unique(bad)
