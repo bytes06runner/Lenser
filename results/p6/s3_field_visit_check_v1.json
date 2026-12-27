@@ -1,0 +1,270 @@
+{
+  "provenance": {
+    "config": {
+      "manifest": "2e4b3f0eeb2e7db623530b27490150ba8dfc1be2b338ca6ffb8ef620e516b437",
+      "parent": "2a6cb9f6e8abbb587b05053f684d3da801ea0410"
+    },
+    "config_sha256": "99970145b9735a08d125e828abf1f7990f75ab473f8264e6b3c16e4cb109ea39",
+    "created_utc": "2026-12-27T10:28:35+00:00",
+    "dataset_version": "STScI/HST/dd6046d089e9279e81ccd8da31dc387b83c54837",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_visit_check.py",
+      "sha256": "5ac50335bc9190df534b45c3cbf1c2f6d863ce7fb2b220c78cff67ba355b3d73",
+      "tracked": true
+    },
+    "git_commit": "558f40dbe2b62c4501fca1f8f02adf7a9b861d89",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "fields": {
+      "AEGIS": {
+        "by_band": {
+          "F125W": 67,
+          "F160W": 65
+        },
+        "outside_check": [
+          "icnqa6lvq",
+          "icnqa6lxq",
+          "icnqa6lyq",
+          "icnqa6lzq",
+          "icp908ysq",
+          "icp908ytq",
+          "icp908yvq",
+          "icp908z7q",
+          "icp910qnq",
+          "icp910qoq",
+          "icp910qqq",
+          "icp910qsq",
+          "icp912tgq",
+          "icp912thq",
+          "icp912tjq",
+          "icp912tlq",
+          "icp914tgq",
+          "icp914thq",
+          "icp914tjq",
+          "icp914tlq",
+          "ie3d03hgq",
+          "ie3d03hkq",
+          "ie3d03hoq",
+          "ie3d03hsq",
+          "ie3d03hwq",
+          "ie3d03i0q",
+          "ie3d03i4q",
+          "ie3d03i8q"
+        ],
+        "pairs": [
+          {
+            "a": [
+              15103,
+              "01"
+            ],
+            "b": [
+              15103,
+              "02"
+            ],
+            "band": "F125W",
+            "centres": 30
+          },
+          {
+            "a": [
+              15103,
+              "04"
+            ],
+            "b": [
+              15103,
+              "05"
+            ],
+            "band": "F125W",
+            "centres": 19
+          },
+          {
+            "a": [
+              15103,
+              "07"
+            ],
+            "b": [
+              15103,
+              "08"
+            ],
+            "band": "F125W",
+            "centres": 18
+          },
+          {
+            "a": [
+              15103,
+              "02"
+            ],
+            "b": [
+              15103,
+              "03"
+            ],
+            "band": "F160W",
+            "centres": 28
+          },
+          {
+            "a": [
+              15103,
+              "05"
+            ],
+            "b": [
+              15103,
+              "06"
+            ],
+            "band": "F160W",
+            "centres": 19
+          },
+          {
+            "a": [
+              15103,
+              "08"
+            ],
+            "b": [
+              15103,
+              "09"
+            ],
+            "band": "F160W",
+            "centres": 18
+          }
+        ],
+        "verified": 67,
+        "visits": [
+          {
+            "end": "2019-04-04T13:13:11",
+            "program": 15103,
+            "start": "2019-04-04T10:12:48",
+            "visit": "01"
+          },
+          {
+            "end": "2019-04-21T15:18:39",
+            "program": 15103,
+            "start": "2019-04-21T12:32:30",
+            "visit": "02"
+          },
+          {
+            "end": "2019-04-21T18:29:20",
+            "program": 15103,
+            "start": "2019-04-21T15:43:10",
+            "visit": "03"
+          },
+          {
+            "end": "2019-05-20T12:12:44",
+            "program": 15103,
+            "start": "2019-05-20T09:08:03",
+            "visit": "04"
+          },
+          {
+            "end": "2019-05-21T19:38:31",
+            "program": 15103,
+            "start": "2019-05-21T16:53:49",
+            "visit": "05"
+          },
+          {
+            "end": "2019-05-22T11:50:32",
+            "program": 15103,
+            "start": "2019-05-22T08:46:40",
+            "visit": "06"
+          },
+          {
+            "end": "2019-04-20T20:15:18",
+            "program": 15103,
+            "start": "2019-04-20T17:27:42",
+            "visit": "07"
+          },
+          {
+            "end": "2019-05-15T15:57:12",
+            "program": 15103,
+            "start": "2019-05-15T13:10:33",
+            "visit": "08"
+          },
+          {
+            "end": "2019-05-16T12:56:26",
+            "program": 15103,
+            "start": "2019-05-16T09:49:23",
+            "visit": "09"
+          }
+        ],
+        "without_program": {
+          "15103": 0
+        }
+      },
+      "UDS": {
+        "by_band": {
+          "F140W": 22
+        },
+        "outside_check": [
+          "ie3d09vxq",
+          "ie3d09w1q",
+          "ie3d09w5q",
+          "ie3d09w9q",
+          "ie3d09wsq",
+          "ie3d09wwq",
+          "ie3d09x0q",
+          "ie3d09x4q",
+          "ie3d10awq",
+          "ie3d10axq",
+          "ie3d10azq",
+          "ie3d10b1q",
+          "ie3d10b3q",
+          "ie3d10b5q",
+          "ie3d10b7q",
+          "ie3d10b9q",
+          "ie3d10bbq",
+          "ie3d10bdq",
+          "ie3d10bfq",
+          "ie3d10bhq",
+          "ie3d10bjq",
+          "ie3d10blq",
+          "ie3d10bnq",
+          "ie3d10bpq",
+          "ifyea5mtq"
+        ],
+        "pairs": [
+          {
+            "a": [
+              15363,
+              "10"
+            ],
+            "b": [
+              15363,
+              "45"
+            ],
+            "band": "F140W",
+            "centres": 22
+          }
+        ],
+        "verified": 22,
+        "visits": [
+          {
+            "end": "2020-02-06T10:37:51",
+            "program": 15363,
+            "start": "2020-02-06T09:31:19",
+            "visit": "10"
+          },
+          {
+            "end": "2021-07-30T00:14:21",
+            "program": 15363,
+            "start": "2021-07-29T23:10:33",
+            "visit": "45"
+          }
+        ],
+        "without_program": {
+          "15363": 0
+        }
+      }
+    },
+    "qualified_ids": [],
+    "transfer_bytes": 37534
+  },
+  "schema": "lenser.results/v1"
+}
