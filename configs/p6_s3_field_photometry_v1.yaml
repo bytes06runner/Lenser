@@ -2,8 +2,9 @@
 release: 3D-HST_v4.1
 ab_zeropoint: 25.0
 tables:
-  AEGIS: {name: aegis_3dhst.v4.1.cat, rows: 41200}
-  UDS: {name: uds_3dhst.v4.1.cat, rows: 44102}
+  AEGIS: {name: aegis_3dhst.v4.1.cat, rows: 41200, columns: 104, flux_index: 28}
+  # The release manual corrects UDS to v4.2 on p.31.
+  UDS: {name: uds_3dhst.v4.2.cat, rows: 44102, columns: 89, flux_index: 31}
 excluded:
   GOODS-N: F814W flux, error and weight absent from v4.1 field schema
 # Release 4.1 documentation, pages 16-18 and 33-34.
