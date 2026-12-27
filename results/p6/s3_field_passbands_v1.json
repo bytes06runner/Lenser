@@ -1,0 +1,108 @@
+{
+  "provenance": {
+    "config": {
+      "detector_average_half_power_um": {
+        "F115W": [
+          "1.013",
+          "1.282"
+        ],
+        "F150W": [
+          "1.331",
+          "1.668"
+        ],
+        "F200W": [
+          "1.755",
+          "2.227"
+        ]
+      },
+      "line_table": "https://classic.sdss.org/dr7/algorithms/linestable.php",
+      "nircam_table": "https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-instrumentation/nircam-filters",
+      "programme_descriptions": {
+        "AEGIS": "https://ceers.github.io/dr06.html",
+        "UDS": "https://primer-jwst.github.io/observations.html"
+      },
+      "vacuum_angstrom": {
+        "H-alpha": "6564.61",
+        "H-beta": "4862.68",
+        "[O III]": "5008.240"
+      }
+    },
+    "config_sha256": "5b38f0c659d2aba9a6d175632669dd1cf589ea23913c27c2b9250d0c12043f77",
+    "created_utc": "2026-12-27T17:10:05+00:00",
+    "dataset_version": "D-449 published filter and line tables v1",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_passbands.py",
+      "sha256": "c309295317afb150e6effd54fd2f7ab06afbd9a7066b296606f6a28610138114",
+      "tracked": true
+    },
+    "git_commit": "9432d3d437e3349f5cd1af82bdcd59ac6ed9ea81",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "qualified_ids": [],
+    "windows": [
+      {
+        "between": [
+          "F115W",
+          "F150W"
+        ],
+        "edges_nm": [
+          "1282",
+          "1331"
+        ],
+        "redshift": {
+          "H-alpha": [
+            "625539/656461",
+            "674539/656461"
+          ],
+          "H-beta": [
+            "198933/121567",
+            "211183/121567"
+          ],
+          "[O III]": [
+            "97647/62603",
+            "103772/62603"
+          ]
+        },
+        "width_nm": "49"
+      },
+      {
+        "between": [
+          "F150W",
+          "F200W"
+        ],
+        "edges_nm": [
+          "1668",
+          "1755"
+        ],
+        "redshift": {
+          "H-alpha": [
+            "1011539/656461",
+            "84503/50497"
+          ],
+          "H-beta": [
+            "295433/121567",
+            "317183/121567"
+          ],
+          "[O III]": [
+            "145897/62603",
+            "156772/62603"
+          ]
+        },
+        "width_nm": "87"
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
