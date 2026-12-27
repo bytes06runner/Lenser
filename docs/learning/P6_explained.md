@@ -1640,3 +1640,10 @@ We still need separate observations to measure how far a
 galaxy's estimated centre can move between exposures.
 Counting a bright knot twice would make a test look more
 independent than it really is.
+
+### D-440 · How many measurements are there?
+
+A telescope team can combine views in different colours to mark
+a galaxy's centre once and reuse that mark in each colour's table.
+We need [separate observations](../research/P6_field_visits.md)
+before using the spread of those marks to judge positional accuracy.

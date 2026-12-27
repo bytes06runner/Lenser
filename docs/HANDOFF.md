@@ -1,7 +1,20 @@
 # HANDOFF
-Updated: 2026-12-27 15:17 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 15:20 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-440 complete as a [documentation review](research/P6_field_visits.md).
+  [Independent check](audits/P6_field_visits_review.md). Filter rows
+  can repeat one position. A complete parent exposure list for
+  the original AEGIS and UDS stacks remains unverified. Coverage
+  by independent visits is unknown. No data query or model run.
+- **Resume at the [exposure ledger check](research/P6_field_visits.md#smallest-useful-follow-up)**.
+  Look for metadata-only per-band input inventories before any query.
+  No approval for new downloads. Mask condition unmet. Preserve the
+  existing detector, retired sample exclusion and sealed holdout.
+  Working checkout projects/Lenser. AGENTS.md remains untracked.
+  D-439 pushed at 302467a.
+
+### Prior checkpoint
 - D-439 complete. [Position check](generated/P6_field_positions.md)
   and [independent review](audits/P6_field_positions_review.md).
   Different coordinate precision explains all offsets. Flags
@@ -963,12 +976,11 @@ Updated: 2026-12-27 15:17 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- [D-440](research/P6_D440_plan.md) first check the visit and
-  mosaic exposure lineage. Stop if untraceable. No reruns of the
-  original screens. No external catalogue or mask transfer now.
-- Preserve [D-439](generated/P6_field_positions.md) and its inputs
-  and require validated extended-source uncertainties before
-  footprint or identity work.
+- Verify access to complete, metadata-only original exposure lists
+  for both fields. [Decision and missing evidence](research/P6_field_visits.md).
+  No survey downloads, positions query, masks or repeat photometry screen.
+- Require disjoint inputs, validated registration, footprints and
+  group-level independence before detector work. No radius chosen.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1031,6 +1043,7 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_field_visits.md docs/audits/P6_field_visits_review.md
 cat docs/research/P6_D440_plan.md
 cat docs/research/P6_field_positions.md docs/generated/P6_field_positions.md docs/audits/P6_field_positions_review.md
 cat docs/research/P6_D439_plan.md

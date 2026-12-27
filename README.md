@@ -335,7 +335,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-439](docs/generated/P6_field_positions.md) found that rounding and numeric precision can explain the position differences across both fields. The original detection tables give no independent estimate of how accurate each position is.
 
-**Next question · [D-440](docs/research/P6_D440_plan.md).** Can separate telescope visits tell us how reliably we can locate each galaxy?
+[D-440](docs/research/P6_field_visits.md) checked Hubble's catalogue procedure. Several filter entries can use the same position measurement. We still need to verify which exposures contributed to the original mosaics.
+
+**Next question · [Exposure records](docs/research/P6_field_visits.md#smallest-useful-follow-up).** Can we verify separate observation histories before testing how much each galaxy's measured position changes?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

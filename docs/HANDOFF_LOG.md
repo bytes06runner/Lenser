@@ -1398,3 +1398,17 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   check for disjoint exposures. No additional data authorized.
   No current run. Use projects/Lenser, leave AGENTS.md untracked.
   No membership, tuning, retired galaxy reuse or holdout access.
+
+## 2026-12-27 15:20 IST | P6 Stage 3 | D-440 | 302467a
+
+- D-440 complete as a [documentation review](research/P6_field_visits.md).
+  [Independent check](audits/P6_field_visits_review.md). Filter rows
+  can repeat one position. A complete parent exposure list for
+  the original AEGIS and UDS stacks remains unverified. Coverage
+  by independent visits is unknown. No data query or model run.
+- **Resume at the [exposure ledger check](research/P6_field_visits.md#smallest-useful-follow-up)**.
+  Look for metadata-only per-band input inventories before any query.
+  No approval for new downloads. Mask condition unmet. Preserve the
+  existing detector, retired sample exclusion and sealed holdout.
+  Working checkout projects/Lenser. AGENTS.md remains untracked.
+  D-439 pushed at 302467a.

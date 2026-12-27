@@ -6076,3 +6076,13 @@ independent positions or centroid uncertainties were established.
 Keep the original flags separate and stop before mask retrieval
 or assigning physical groups. Check [visit provenance](research/P6_D440_plan.md)
 before proposing more data. Detector frozen and holdout sealed.
+
+## D-440 · Require distinct observation histories
+
+[Archive documentation](research/P6_field_visits.md) shows why
+filter entries can duplicate position measurements. The original
+mosaic input lists could not be verified from the reviewed sources.
+Require complete exposure lineage before estimating repeatability.
+A date screen alone does not replace this requirement. Keep the
+position and footprint checks blocked. No further transfer, tuning
+or holdout access.
