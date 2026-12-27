@@ -1,0 +1,20 @@
+# Published nominal mode descriptions, no source catalogue or sampled spectra.
+parent: c246dbc3bea1a4293d4e15f9fa33af8582df8c92
+interval_filters: [F115W, F150W]
+settings:
+  AEGIS / MSA-3D G140H F100LP:
+    source: https://arxiv.org/html/2408.08350
+    range_um: ['0.97', '1.82']
+  AEGIS / GO-7014 G140M:
+    source: https://arxiv.org/html/2612.24664
+    range_um: ['0.970', '1.890']
+  UDS / KMOS YJ:
+    source: https://www.eso.org/sci/facilities/paranal/instruments/kmos/doc/KMOS_User_Manual_P97.pdf#page=18
+    field_evidence: https://arxiv.org/html/1707.02302
+    range_um: ['1.025', '1.344']
+# Named examples in MSA-3D Table 1. H-alpha coverage, not a selection list.
+examples_source: https://arxiv.org/html/2408.08350
+line: H-alpha
+printed_z:
+  '9424': '0.98'
+  '10107': '1.01'
