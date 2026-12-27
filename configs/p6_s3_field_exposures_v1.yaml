@@ -1,0 +1,12 @@
+# Skelton et al. 2014 Table 2. Exclude entire programmes, including other filters.
+parents:
+  AEGIS:
+    F125W: [12063]
+    F140W: [12177]
+    F160W: [12063]
+  UDS:
+    F125W: [12064, 12099]
+    F140W: [12328]
+    F160W: [12064, 12099]
+publication_year: 2014
+instrument: WFC3/IR
