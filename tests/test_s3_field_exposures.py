@@ -52,3 +52,22 @@ def test_different_bands_in_two_sets():
     r = E.coverage(entries, 2)
     assert r["repeated"] == 1 and r["same_band"] == 0
     assert not any(E.coverage([], 2).values())
+
+
+def test_visit_windows_reject_same_time_and_missing_parent():
+    from scripts.s3_field_visit_check import check_pairs, windows
+    html = """Visit Status Report for HST 4
+    <tr><td>01</td><td><a>Archived</a></td><td>target</td><td>WFC3/IR<br></td>
+    <td>1</td><td>Jan 1, 2015 00:00:00</td><td>Jan 1, 2015 00:20:00</td></tr>"""
+    times = windows(html,4)
+    times[4,"02"] = times[4,"01"]
+    pts = E.A.unit_vectors([[.5,.5]])
+    data = E.exposures(pair("iddd01abq",4)+pair("iddd02abq",4),"WFC3/IR")
+    ledger = [dict(root=k,program=4,band="F125W",centres=1,start_mjd=57023) for k in data]
+    assert check_pairs(ledger,data,pts,times)["verified"] == 0
+    del times[4,"02"]
+    assert check_pairs(ledger,data,pts,times)["outside_check"] == ["iddd02abq"]
+    times.update(windows(html.replace(">01<",">02<").replace("Jan 1,", "Jan 2,"),4))
+    data["iddd02abq"] = pair("iddd02abq",4,start=57024)[0]
+    ledger[1]["start_mjd"] += 1
+    assert check_pairs(ledger,data,pts,times)["verified"] == 1
