@@ -5952,3 +5952,10 @@ The [replay](generated/P6_arc_lens_metric.md) identifies weighting
 as the larger nearby contribution within the control filter.
 The full roster fails the same stability check. Test one shared
 covariance within each scene without using a control to score it.
+
+## D-429 · Test within-scene covariance pooling
+
+Freeze the [shared covariance screen](research/P6_arc_lens_pool.md).
+Use only the original development exterior refits. Keep predictions
+and transferred templates fixed and change the scoring covariance.
+No twin or target position is available to the scoring operation.
