@@ -1,7 +1,20 @@
 # HANDOFF
-Updated: 2026-12-27 15:04 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 15:17 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-439 complete. [Position check](generated/P6_field_positions.md)
+  and [independent review](audits/P6_field_positions_review.md).
+  Different coordinate precision explains all offsets. Flags
+  differ, so keep photometric flags unchanged. No validated
+  centroid errors or repeat observations. Producer 1849ee8,
+  archive cfeebde, report 5dd6fa0. Approved detection files
+  retained locally. The condition for masks failed.
+- **[Resume at D-440](research/P6_D440_plan.md)** with a documentation
+  check for disjoint exposures. No additional data authorized.
+  No current run. Use projects/Lenser, leave AGENTS.md untracked.
+  No membership, tuning, retired galaxy reuse or holdout access.
+
+### Prior checkpoint
 - D-438 complete. [Ambiguity audit](generated/P6_field_ambiguity.md)
   and [independent verification](audits/P6_field_ambiguity_review.md).
   The zero-warning scenario is short. Deblending flags alone do
@@ -950,10 +963,12 @@ Updated: 2026-12-27 15:04 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- [D-439](research/P6_D439_plan.md) needs source-specific identity
-  evidence. Scope the minimum release-matched evidence before any
-  further transfer. No detector work before physical independence
-  and minimum membership are established.
+- [D-440](research/P6_D440_plan.md) first check the visit and
+  mosaic exposure lineage. Stop if untraceable. No reruns of the
+  original screens. No external catalogue or mask transfer now.
+- Preserve [D-439](generated/P6_field_positions.md) and its inputs
+  and require validated extended-source uncertainties before
+  footprint or identity work.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1016,6 +1031,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D440_plan.md
+cat docs/research/P6_field_positions.md docs/generated/P6_field_positions.md docs/audits/P6_field_positions_review.md
 cat docs/research/P6_D439_plan.md
 cat docs/research/P6_field_ambiguity.md docs/generated/P6_field_ambiguity.md docs/audits/P6_field_ambiguity_review.md
 cat docs/research/P6_D438_plan.md
@@ -1093,6 +1110,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_field_positions_report.py
 .venv/bin/python scripts/s3_field_ambiguity_report.py
 .venv/bin/python scripts/s3_field_photometry_report.py
 .venv/bin/python scripts/s3_fields_report.py

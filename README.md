@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_ambiguity.md) · [Review](docs/audits/P6_field_ambiguity_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_positions.md) · [Review](docs/audits/P6_field_positions_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -333,7 +333,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-438](docs/generated/P6_field_ambiguity.md) found that discarding every row with a warning would leave too few candidates. The catalogue alone cannot tell whether split detections are separate galaxies. Detector development is paused at the source identity check.
 
-**Next question · [D-439](docs/research/P6_D439_plan.md).** Can we establish which detections belong together using position errors and the pixels assigned to each object?
+[D-439](docs/generated/P6_field_positions.md) found that rounding and numeric precision can explain the position differences across both fields. The original detection tables give no independent estimate of how accurate each position is.
+
+**Next question · [D-440](docs/research/P6_D440_plan.md).** Can separate telescope visits tell us how reliably we can locate each galaxy?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

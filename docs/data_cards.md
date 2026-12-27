@@ -189,3 +189,15 @@ GOODS-N lacks the required optical band in this release. No images,
 labels, official holdout sources, training or selection assignments.
 The near-infrared detection and optical coverage cuts limit the
 population. Morphology, aliases and source-level eligibility remain open.
+
+### D-439 · Original detection lists
+
+[3D-HST team via MAST](https://doi.org/10.17909/T9JW9Z),
+[Skelton et al.](https://arxiv.org/abs/1403.3689), CC BY 4.0.
+The [manifest](../data/manifests/3dhst_detection_v4_0.json)
+records the original field-specific ASCII files, lengths,
+URLs and digests. Local unmodified copies only. See the
+[derived comparisons and transfer totals](generated/P6_field_positions.md).
+These near-infrared detection lists cannot independently
+calibrate the associated photometric positions. Flag differences
+remain unresolved. No masks, science images or model inputs.

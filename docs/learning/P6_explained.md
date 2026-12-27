@@ -1630,3 +1630,13 @@ correctly separate two real neighbors. The [flag check](../generated/P6_field_am
 shows why automatically trusting or rejecting every split would
 be risky. We need to know which pixels belong to each spot and
 how accurate its position is before counting independent galaxies.
+
+### D-439 · Why do the positions look different?
+
+A map can print the same location with more decimal places.
+That is enough to explain the differences in the
+[original tables](../generated/P6_field_positions.md).
+We still need separate observations to measure how far a
+galaxy's estimated centre can move between exposures.
+Counting a bright knot twice would make a test look more
+independent than it really is.

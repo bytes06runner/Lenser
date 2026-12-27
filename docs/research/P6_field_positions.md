@@ -43,3 +43,47 @@ centroid errors plus registration evidence. If absent, do not
 estimate a match radius from rounding scatter or use shape as
 an error ellipse. Stop before masks or membership. Preserve the
 sealed holdout and the original detector.
+
+## Finding and scope
+
+The [full comparison](../generated/P6_field_positions.md) includes
+every row, even those excluded from the bright roster. Both fields
+pass the numerical compatibility check. No position-error columns
+were present. Object size and flux errors do not provide this
+missing information. Extraction flags sometimes differ. Their
+cause is unresolved, so retain the release-specific flags used by
+[D-438](../generated/P6_field_ambiguity.md).
+
+An independent reviewer suggested a stronger **post hoc** check.
+For each field try printing the detection values directly at
+the decimal precision of each photometry cell and also after
+conversion through binary32. The latter reproduces AEGIS and
+the former reproduces UDS across all axes. The conversion
+establishes a possible explanation, without identifying the
+actual software path. There is no basis for treating the offsets
+as repeated measurements or estimating a match radius from them.
+
+Stop before masks. The identity question remains unresolved.
+No eligible group list, detector evaluation or new exposures.
+See [review](../audits/P6_field_positions_review.md) and
+[the next evidence check](P6_D440_plan.md).
+
+## Reproduction
+
+With the [detection](../../data/manifests/3dhst_detection_v4_0.json)
+and [photometry](../../data/manifests/3dhst_v4_1_photometry.json)
+files under `data/raw/3dhst_detection_v4_0` and `data/raw/3dhst_v4_1`,
+respectively, the clean producer at `1849ee8` ran the following
+command before the archive existed. Only reproduce in a separate
+checkout with those inputs. Do not replace the stored result.
+
+```sh
+.venv/bin/python scripts/s3_field_positions.py
+```
+
+The current checkout needs only the tracked archive and Git history
+to compare the report.
+
+```sh
+.venv/bin/python scripts/s3_field_positions_report.py | diff -u docs/generated/P6_field_positions.md -
+```

@@ -6067,3 +6067,12 @@ selection until individual position and footprint evidence is
 available. Do not reuse retired sources, start new fitting or
 open the holdout. The [next step](research/P6_D439_plan.md) is
 conditional on obtaining the missing evidence.
+
+## D-439 · Catalogue precision cannot calibrate position errors
+
+The [full-field check](generated/P6_field_positions.md) found
+that formatting explains the coordinate differences. No
+independent positions or centroid uncertainties were established.
+Keep the original flags separate and stop before mask retrieval
+or assigning physical groups. Check [visit provenance](research/P6_D440_plan.md)
+before proposing more data. Detector frozen and holdout sealed.

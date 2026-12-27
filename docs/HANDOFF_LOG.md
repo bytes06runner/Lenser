@@ -1384,3 +1384,17 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   access. No active job. Use projects/Lenser, leave AGENTS.md alone.
   Retain both [approved local tables](../data/manifests/3dhst_v4_1_photometry.json).
   Do not repeat prior searches.
+
+## 2026-12-27 15:17 IST | P6 Stage 3 | D-439 | 5dd6fa0
+
+- D-439 complete. [Position check](generated/P6_field_positions.md)
+  and [independent review](audits/P6_field_positions_review.md).
+  Different coordinate precision explains all offsets. Flags
+  differ, so keep photometric flags unchanged. No validated
+  centroid errors or repeat observations. Producer 1849ee8,
+  archive cfeebde, report 5dd6fa0. Approved detection files
+  retained locally. The condition for masks failed.
+- **[Resume at D-440](research/P6_D440_plan.md)** with a documentation
+  check for disjoint exposures. No additional data authorized.
+  No current run. Use projects/Lenser, leave AGENTS.md untracked.
+  No membership, tuning, retired galaxy reuse or holdout access.
