@@ -5977,3 +5977,13 @@ The [interval bounds](generated/P6_arc_lens_path.md) exclude nearest
 wins throughout the precision segment, even with separate choices
 for each disk and pair. Retire this search. Keep the native method
 as the reference and investigate a constrained filter separately.
+
+## D-431 · Remove the direction separating two exterior predictions
+
+Test a [constrained filter](research/P6_arc_lens_null.md) on the
+D-407 development disks. Use each exposure's measured exterior
+counts and joint Cubic operator. Keep the D-429 screen. The
+[report](generated/P6_arc_lens_null.md) shows that the better
+average nearby margin does not yield nearest wins. The direct
+response, paired lift and control safeguards also fail. Reject
+the change. Test partial suppression from archived products.

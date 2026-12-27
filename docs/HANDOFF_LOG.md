@@ -1281,3 +1281,11 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   of the tested precisions can make the nearest trial win on the
   archived pairs. This excludes a specific family only. Report
   a71bcf3, archive bfc1127. Native retained. Holdout sealed.
+
+## 2026-12-27 09:55 IST | P6 Stage 3 | D-431 | 09d308b
+
+- D-431 complete. [Constrained filter](generated/P6_arc_lens_null.md)
+  and [review](audits/P6_arc_lens_null_review.md). Ignoring disagreement
+  between exterior predictions did not recover nearest wins. Some
+  injected scores fell and some control peaks rose. Native retained.
+  Producer 5bfd7e3, archive 1c3f17a, report 09d308b. Holdout sealed.

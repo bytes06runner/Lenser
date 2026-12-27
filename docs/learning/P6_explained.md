@@ -1547,3 +1547,13 @@ above the target, trying more percentages cannot change the answer.
 A target that never has a positive score also cannot win. This
 conclusion applies only to mixing these inverse covariances on
 these development images.
+
+### D-431 · What if we ignore the pattern the predictions disagree about?
+
+Imagine tracing the difference between two drawings of the same
+arc. The new filter ignores anything shaped exactly like that
+tracing. This makes its score agree under either drawing when we
+keep the filter fixed. Both drawings can still be wrong in the same
+place. Also, part of a real disturbance might look like the tracing.
+The [test](../generated/P6_arc_lens_null.md) found no recovery of
+the nearest location. We kept the original detector.

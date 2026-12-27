@@ -47,3 +47,39 @@ margins with fixed and reopened rivals. Score clean hidden counts
 after noisy exterior fits. Injection truth is evaluation only.
 Repeated pairs on selected simulations are dependent. No holdout,
 threshold fitting, fresh training or changes to Native.
+
+## [Outcome](../generated/P6_arc_lens_null.md)
+
+Keep Native. The mean nearby gap improves under each galaxy omission.
+Individual improvements are mixed. The average direct effect at the
+target changes sign between omissions and some targets lose signal.
+The difference between target scores in the injected and control
+scenes also falls in some comparisons. No nearest win is recovered,
+and some controls get stronger peaks. The filter can be insensitive
+to the specified discrepancy while both predictions share a bias.
+The next check is whether partial suppression could ever recover a
+nearest win on these maps.
+
+## Reproduce
+
+With the local D-407 development inputs, in a clean checkout at
+5bfd7e3 without the D-431 outputs, run sequentially. Never replace
+an archive. The inherited steps411 field records parent provenance.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for batch in 0 1 2 3
+do
+    .venv/bin/python scripts/s3_arc_lens_null.py "$batch" || exit 1
+done
+```
+
+For archive-only verification use full history including 1c3f17a,
+the [report](../../scripts/s3_arc_lens_null_report.py) from 09d308b
+and the same thread settings.
+
+```sh
+.venv/bin/python scripts/s3_arc_lens_null_report.py | diff -u docs/generated/P6_arc_lens_null.md -
+.venv/bin/python -m pytest -q tests/test_arc_lens_null.py
+```
