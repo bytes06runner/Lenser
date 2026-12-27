@@ -1498,3 +1498,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 - Identity remains blocked. No new data, assignment, training or
   detector change. Holdout sealed. No research job running. Use
   projects/Lenser and leave AGENTS.md untracked.
+
+## 2026-12-27 22:28 IST | P6 Stage 3 | D-448 | e6a3db8
+
+- D-448 complete. [Field evidence and method](research/P6_field_centroid.md)
+  and [independent review](audits/P6_field_centroid_review.md).
+  Prior handoff 969494d. Conditional arithmetic and tests e6a3db8.
+  CEERS and PRIMER alignment histories vary. No verified transfer to the
+  combined Hubble position for extended neighbours in either field.
+- Identity blocked. No new field data, assignments, detector changes,
+  holdout access or pending research jobs. Use projects/Lenser.
+  Leave AGENTS.md untracked.

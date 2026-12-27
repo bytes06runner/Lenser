@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_relative.md) · [Review](docs/audits/P6_field_relative_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_centroid.md) · [Review](docs/audits/P6_field_centroid_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -351,7 +351,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-447](docs/research/P6_field_relative.md) shows how to bound the distance between neighbouring galaxies if local distortions and errors from nearby light are known. A shift of the whole image cancels. Repeated images can still share the same local mistake.
 
-**Current limit · [Independent position calibration](docs/research/P6_field_references.md#reopen-only-with-new-evidence).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
+[D-448](docs/research/P6_field_centroid.md) traced how Webb images were aligned in AEGIS and UDS. Some reductions use Hubble positions as references. We tested a way to calculate how uncertain light affects a galaxy’s measured centre. Neither field has the independent calibration needed to apply it yet.
+
+**Current limit · [Independent position calibration](docs/research/P6_D449_plan.md).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-27 21:38 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 22:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-448 complete. [Field evidence and method](research/P6_field_centroid.md)
+  and [independent review](audits/P6_field_centroid_review.md).
+  Prior handoff 969494d. Conditional arithmetic and tests e6a3db8.
+  CEERS and PRIMER alignment histories vary. No verified transfer to the
+  combined Hubble position for extended neighbours in either field.
+- Identity blocked. No new field data, assignments, detector changes,
+  holdout access or pending research jobs. Use projects/Lenser.
+  Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-447 complete. [Pair geometry](research/P6_field_relative.md)
   and [independent checks](audits/P6_field_relative_review.md).
   D-446 pushed at 30c9c03. D-447 derivation and tests at 65dc98e.
@@ -1055,13 +1065,12 @@ Updated: 2026-12-27 21:38 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Read [the pair calculation](research/P6_field_relative.md) and
-  [calibration requirements](research/P6_D446_plan.md). Require a
-  specific independent validation of the combined detection procedure
-  on extended neighbours, including missed or merged components.
-- Check each field separately. Record population, reference, bias,
-  dependence and coverage. If there is no new evidence, stop here.
-  No new retrieval, fitting, membership or repeat coverage screens.
+- [D-449 feasibility](research/P6_D449_plan.md). Check for new evidence
+  that constrains the Hubble light from independent observations, including
+  spectral gaps, component ambiguity and calibration ancestry.
+- Require field-specific validation on reserved extended neighbours.
+  Without sufficient evidence stop before any retrieval, fitting,
+  assignment or detector work. Do not repeat the coverage screens.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1124,6 +1133,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D449_plan.md docs/research/P6_field_centroid.md docs/audits/P6_field_centroid_review.md
+.venv/bin/python -m pytest -q tests/test_s3_field_centroid.py
 cat docs/research/P6_field_relative.md docs/audits/P6_field_relative_review.md
 .venv/bin/python -m pytest -q tests/test_s3_field_relative.py
 cat docs/research/P6_field_references.md docs/audits/P6_field_references_review.md

@@ -1707,3 +1707,13 @@ can also pull a galaxy's measured centre towards a bright knot.
 Our [calculation](../research/P6_field_relative.md) tells us how much
 room to allow for such errors **if** we can bound them. We still
 need evidence for those bounds in both fields.
+
+### D-448 · Checking two bright knots
+
+Imagine a galaxy with a red knot and a blue knot. A telescope that
+sees more red light puts the centre closer to the red knot. To check
+Hubble with Webb, we need to work out where Hubble could have placed
+the centre given what Webb saw. Our [calculation](../research/P6_field_centroid.md)
+tracks the possible centres when the light is uncertain. If the
+software merged two galaxies, we must flag the pair. Even a small
+distance between reported centres cannot settle which object is which.

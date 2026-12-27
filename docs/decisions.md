@@ -6148,3 +6148,13 @@ confirmed the strict exclusion rule. The helper has no connection
 to the detector or source assignment. Published alignment scatter
 does not establish those limits. Keep the identity screen closed
 and preserve the original protocol.
+
+## D-448 · Require an independent position for the same light
+
+[Research and method](research/P6_field_centroid.md) ·
+[Independent review](audits/P6_field_centroid_review.md).
+The Webb alignment history varies by reduction. Published recovery
+experiments do not establish the required extended-component position
+limits in either field. Keep the interval calculation isolated from the
+detector. Require [transfer evidence](research/P6_D449_plan.md) before
+any use. No source assignment, new field data or holdout access.
