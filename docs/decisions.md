@@ -5940,3 +5940,10 @@ filter change can remove every nearby starting win. Prediction
 also matters and the primary magnitude ordering fails an omission
 check. Split the filter while retaining both prediction contexts.
 No change to the detector.
+
+## D-428 · Separate reference patterns from weights
+
+Freeze the [metric replay](research/P6_arc_lens_metric.md). Refit
+only the original development controls. Cross the transferred bank
+and fitted covariance between exterior draws under both prediction
+owners. Retain both D-427 paths.
