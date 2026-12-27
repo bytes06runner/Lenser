@@ -1584,3 +1584,18 @@ Its uncertainty predictions scored worse. One pair of regions
 also had poor overlap. The [test](../generated/P6_arc_detail.md)
 stopped before looking for halos. We still need to learn whether
 the mirrors pointed us to the same part of the painting.
+
+### D-434 · Were the mirrors showing the same detail?
+
+Imagine trying to restore a patch of a painting by looking at
+another reflection. Making the canvas larger changed nothing.
+Using the simulation's smooth lens changed which patches seemed
+to match. The restored picture was also much farther from the
+clean picture than our error estimates suggested, even when the
+simulation contained no added halo.
+
+The [check](../generated/P6_arc_correspondence.md) tells us to
+take both problems seriously. It did not test a better way to
+find halos. We have studied these paintings too often to use
+them as a fair new test. The [source audit](../generated/P6_arc_source_inventory.md)
+shows why a different exposure does not solve that problem.

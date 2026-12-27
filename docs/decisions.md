@@ -6013,3 +6013,19 @@ galaxies included. The log score favors independent detail over
 shared detail under every omission. Retain the original detector
 and keep the localization screen closed. Audit the geometry and
 the error model before considering another source prior.
+
+## D-434 · Retire the reused sources and check geometry before adding detail
+
+The [diagnostic](generated/P6_arc_correspondence.md) found unstable
+region matches and prediction errors far beyond the stated uncertainty. Expanding the grid did not change paired coverage. Switching
+the mapping changed support in both directions. Prediction errors
+relative to clean validation data dominate the expected noise scale
+even on controls. Geometry was varied only in the mapping diagnostic,
+so this does not attribute the prediction errors to a specific cause.
+
+Keep the detector unchanged. Retire this roster to regression tests.
+The [source inventory](generated/P6_arc_source_inventory.md) found
+no verified unused galaxy in the packed development pool after
+accounting for prior training. Require an [independent cohort
+review](research/P6_D435_plan.md) before further method selection.
+The holdout stays sealed.

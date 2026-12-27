@@ -1,7 +1,23 @@
 # HANDOFF
-Updated: 2026-12-27 10:20 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 10:44 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-434 complete. [Results](generated/P6_arc_correspondence.md),
+  [independent review](audits/P6_arc_correspondence_review.md)
+  and [source inventory](generated/P6_arc_source_inventory.md).
+  Padding preserved coverage. Changing ray geometry changed donor
+  assignments. Prediction errors exceeded the model's uncertainty
+  even on controls. No causal attribution or new localization result.
+  Detector unchanged, holdout sealed. Protocol 8c222a0, producer
+  e6f48bf, archive f024bb3, verification b297f58 and a5dc412.
+- **Resume at [D-435](research/P6_D435_plan.md)**. Metadata only.
+  The current roster is retired to regression tests. All remaining
+  packed candidates from the location inventory appeared in K1
+  training manifests. No active runs to resume. Use projects/Lenser.
+  See [reproduction](research/P6_arc_correspondence.md#reproduce).
+  Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-433 complete. [Reciprocal prediction](generated/P6_arc_detail.md)
   and [independent audit](audits/P6_arc_detail_review.md). Shared
   detail did not reliably improve on independent detail. The
@@ -888,10 +904,10 @@ Updated: 2026-12-27 10:20 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-434 proposed. [Audit overlap and error sources](research/P6_D434_plan.md)
-  on unchanged D-433 folds before trying another kernel. Separate
-  grid clipping from ray geometry, and predictive spread from
-  errors in the predicted image. No original search pixels.
+- D-435 proposed. [Check independent development eligibility](research/P6_D435_plan.md)
+  before any new fitting or method selection. No borrowing held-out
+  sources, no tuning on the retired roster, no downloads or new image
+  runs during this review. If blocked, document the shortfall.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -954,6 +970,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_arc_correspondence.md docs/generated/P6_arc_correspondence.md docs/audits/P6_arc_correspondence_review.md
+cat docs/research/P6_D435_plan.md docs/generated/P6_arc_source_inventory.md
 cat docs/research/P6_arc_detail.md docs/generated/P6_arc_detail.md docs/audits/P6_arc_detail_review.md
 cat docs/research/P6_D434_plan.md
 cat docs/research/P6_arc_lens_square.md docs/generated/P6_arc_lens_square.md docs/audits/P6_arc_lens_square_review.md
@@ -1021,6 +1039,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_arc_correspondence_report.py
 .venv/bin/python scripts/s3_arc_detail_report.py
 .venv/bin/python scripts/s3_arc_lens_square_report.py
 .venv/bin/python scripts/s3_arc_lens_null_report.py

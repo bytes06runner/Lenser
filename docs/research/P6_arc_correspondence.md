@@ -84,3 +84,75 @@ per-draw details. Report coverage and errors side by side without
 fitting a correction. No failure on a development galaxy authorizes
 another tuning round on these sources. Next, audit eligibility for
 a new independent development cohort using metadata only.
+
+## Findings
+
+[Paired coverage and donor agreement](../generated/P6_arc_correspondence.md#paired-coverage)
+show negligible off-grid loss. Padding left every disk's coverage
+count unchanged. Switching to the simulator's smooth mapping
+changed which disks cleared the rule. In particular it restored
+coverage on the original failure while removing support elsewhere.
+On the subset where both mappings give a unique, supported partner,
+the exact donor usually changes. Inspect the displacement and
+unsupported counts alongside that fraction. A telescope blurs
+neighboring pixels together, and a best pixel is a summary of a
+footprint. Disagreement is evidence of sensitivity to geometry.
+It cannot tell us that every different pairing is physically wrong.
+
+[Error accounting](../generated/P6_arc_correspondence.md#prediction-error)
+also flags the predictive model. Even on controls, squared residuals
+in the model's uncertainty units are far larger than expected.
+Error relative to the clean validation image dominates both total
+energies. This term includes noise from the donor and the lens fit.
+Validation noise alone cannot explain the discrepancy. Sharing
+detail reduces the log determinant slightly relative to separate
+detail, but increases Q by much more. Its worse log score survives
+every single-galaxy omission. Its small average squared-error
+advantage changes sign under omission.
+
+The supplied rays were never used to refit or rescore the image.
+Grid boundaries did not explain the coverage failures on these folds.
+We did not test whether padding changes refitted predictions.
+It leaves the causal link between geometry and prediction unresolved.
+A biased prediction, underestimated covariance and inaccurate ray
+mapping can coexist. The smooth reference omits the injected halo
+and even the controls depend on the simulator. No halo search,
+signal-retention measurement or promotion.
+
+The [inventory](../generated/P6_arc_source_inventory.md) closes this
+roster to method selection. Start with the [independence gate](P6_D435_plan.md).
+If an independent cohort becomes available, test geometry before
+changing the amount of source detail.
+
+## Reproduce
+
+For verification with tracked files use full history through
+a5dc412 and the generated reports in this checkout. The inventory
+reads pinned development and training metadata only.
+
+```sh
+.venv/bin/python scripts/s3_arc_correspondence_report.py | diff -u docs/generated/P6_arc_correspondence.md -
+.venv/bin/python scripts/s3_arc_source_inventory.py | diff -u docs/generated/P6_arc_source_inventory.md -
+.venv/bin/python -m pytest -q tests/test_arc_correspondence.py
+```
+
+Optional replay needs the same local simulation inputs as
+[D-433](P6_arc_detail.md#reproduce). Use a separate clean
+checkout of e6f48bf before the D-434 archives were committed.
+Run batches sequentially. The producer refuses to overwrite results.
+
+```sh
+export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for batch in 0 1 2 3
+do
+    .venv/bin/python scripts/s3_arc_correspondence.py "$batch" || exit 1
+done
+```
+
+For the additional native ray check use the same environment
+and simulation inputs with the later verification code at b297f58.
+
+```sh
+.venv/bin/python -W error::RuntimeWarning scripts/s3_arc_correspondence_check.py
+```

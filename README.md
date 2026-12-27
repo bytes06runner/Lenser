@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_detail.md) · [Review](docs/audits/P6_arc_detail_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_arc_correspondence.md) · [Review](docs/audits/P6_arc_correspondence_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -323,7 +323,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-433](docs/generated/P6_arc_detail.md) let each arc predict the other. Sharing the extra detail barely changed the average pixel error compared with separate detail, and the predictive log score was worse. The test stopped before halo localization.
 
-**Next question · [D-434](docs/research/P6_D434_plan.md).** Are the arcs actually showing the same part of the source, and are the predicted errors realistic?
+[D-434](docs/generated/P6_arc_correspondence.md) found that changing the lens mapping changed which regions appeared to match. Making the grid larger left coverage unchanged. Prediction errors far exceeded the stated uncertainty even without an added halo. We retired these galaxies from tuning. The [source inventory](docs/generated/P6_arc_source_inventory.md) found no verified unused galaxy in the current development pack.
+
+**Next question · [D-435](docs/research/P6_D435_plan.md).** Can we identify an independent development sample before changing the detector again?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

@@ -1317,3 +1317,20 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   The [D-433 reproduction commands](research/P6_arc_detail.md#reproduce)
   include a fast archive check and a separate local fit check.
   Run only one worker pool at a time. Leave AGENTS.md untracked.
+
+## 2026-12-27 10:44 IST | P6 Stage 3 | D-434 | a5dc412
+
+- D-434 complete. [Results](generated/P6_arc_correspondence.md),
+  [independent review](audits/P6_arc_correspondence_review.md)
+  and [source inventory](generated/P6_arc_source_inventory.md).
+  Padding preserved coverage. Changing ray geometry changed donor
+  assignments. Prediction errors exceeded the model's uncertainty
+  even on controls. No causal attribution or new localization result.
+  Detector unchanged, holdout sealed. Protocol 8c222a0, producer
+  e6f48bf, archive f024bb3, verification b297f58 and a5dc412.
+- **Resume at [D-435](research/P6_D435_plan.md)**. Metadata only.
+  The current roster is retired to regression tests. All remaining
+  packed candidates from the location inventory appeared in K1
+  training manifests. No active runs to resume. Use projects/Lenser.
+  See [reproduction](research/P6_arc_correspondence.md#reproduce).
+  Leave AGENTS.md untracked.
