@@ -125,3 +125,19 @@ def test_unresolved_light_allocation_requires_wider_coordinate_range():
     assert certify_coordinate(**kw) == (0, 1)
     with pytest.raises(ValueError):
         certify_coordinate(**(kw | dict(proposed=(0, F(1, 2)), above=[F(1, 2)])))
+
+
+def test_coordinate_witness_with_uncertain_gains_and_mixed_signs():
+    from lenser.spectral_transfer import certify_coordinate
+
+    third = F(1, 3)
+    kw = dict(response=[[(1, 2), (0, 0)], [(0, 0), (1, 2)]],
+              measurements=[(1, 1), (1, 1)],
+              pixels=[[(1, 1), (0, 0)], [(0, 0), (1, 1)]], coordinates=[0, 1],
+              proposed=(third, 2 * third), total_lower=[F(1, 2)] * 2,
+              below=[third, -third], above=[-third, third])
+    # With unit measurements the two intensities are reciprocal gains.
+    corners = [F(a, a + b) for a, b in product((1, 2), repeat=2)]
+    assert certify_coordinate(**kw) == (min(corners), max(corners))
+    with pytest.raises(ValueError, match="witness"):
+        certify_coordinate(**(kw | dict(proposed=(third, F(3, 5)))))

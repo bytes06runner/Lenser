@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_centroid.md) · [Review](docs/audits/P6_field_centroid_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/research/P6_field_passbands.md) · [Review](docs/audits/P6_field_passbands_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -353,7 +353,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-448](docs/research/P6_field_centroid.md) traced how Webb images were aligned in AEGIS and UDS. Some reductions use Hubble positions as references. We tested a way to calculate how uncertain light affects a galaxy’s measured centre. Neither field has the independent calibration needed to apply it yet.
 
-**Current limit · [Independent position calibration](docs/research/P6_D449_plan.md).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
+[D-449](docs/research/P6_field_passbands.md) compared the published Webb and Hubble filter ranges. [Extra filters](docs/generated/P6_field_overlap.md) could help in AEGIS. Both fields still need a check on how the colour of individual bright regions affects the measured centre. The calculation used published specifications only.
+
+**Current limit · [Independent position calibration](docs/research/P6_D450_plan.md).** We need a validated bound on relative position errors before grouping sources. The detector remains frozen.
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

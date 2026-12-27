@@ -1717,3 +1717,16 @@ the centre given what Webb saw. Our [calculation](../research/P6_field_centroid.
 tracks the possible centres when the light is uncertain. If the
 software merged two galaxies, we must flag the pair. Even a small
 distance between reported centres cannot settle which object is which.
+
+### D-449 · When a patch of colour matters
+
+Imagine the same galaxy getting twice as bright everywhere. Its centre
+stays put if we keep the same outline. Now brighten just one patch on
+the left. The centre moves left. The two telescopes give different
+weight to each colour, so a bright patch can affect them differently.
+
+Our [filter comparison](../generated/P6_field_overlap.md) shows where
+to check that effect. A filter still lets some light through near its
+edges. The table cannot tell us how bright a patch actually is.
+The calculation checks a proposed range for the centre if the inputs
+are reliable. We still need to establish that for actual galaxies.

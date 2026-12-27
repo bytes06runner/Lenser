@@ -1509,3 +1509,16 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 - Identity blocked. No new field data, assignments, detector changes,
   holdout access or pending research jobs. Use projects/Lenser.
   Leave AGENTS.md untracked.
+
+## 2026-12-27 22:44 IST | P6 Stage 3 | D-449 | 069b143
+
+- D-449 complete. [Method](research/P6_field_passbands.md),
+  [line centres](generated/P6_field_passbands.md), [follow-up](generated/P6_field_overlap.md)
+  and [independent checks](audits/P6_field_passbands_review.md).
+  Prior handoff 9eed7b3. Specifications archive c246dbc and follow-up
+  6ffba06. Conditional coordinate check 069b143.
+- Both fields retain a shared spectral uncertainty. The public UDS-2
+  listing and the wider survey plan differ. No individual positions
+  verified. Identity remains blocked. No detector or holdout changes,
+  new field data or active research jobs. Use projects/Lenser.
+  Leave AGENTS.md untracked.

@@ -6158,3 +6158,13 @@ experiments do not establish the required extended-component position
 limits in either field. Keep the interval calculation isolated from the
 detector. Require [transfer evidence](research/P6_D449_plan.md) before
 any use. No source assignment, new field data or holdout access.
+
+## D-449 · Filter overlap cannot certify galaxy positions
+
+[Report](research/P6_field_passbands.md) and [review](audits/P6_field_passbands_review.md).
+SPAM offers additional spectral leverage in AEGIS. A shorter interval
+between nominal Webb bands intersects the Hubble stack in both release
+scenarios. The conditional checker distinguishes a brightness change
+from a centre shift under supplied assumptions. No validated operator,
+component match or position accuracy was established. Keep the identity
+screen closed. No new observations, fitting, training or holdout access.

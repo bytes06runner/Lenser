@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-27 22:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-27 22:44 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-449 complete. [Method](research/P6_field_passbands.md),
+  [line centres](generated/P6_field_passbands.md), [follow-up](generated/P6_field_overlap.md)
+  and [independent checks](audits/P6_field_passbands_review.md).
+  Prior handoff 9eed7b3. Specifications archive c246dbc and follow-up
+  6ffba06. Conditional coordinate check 069b143.
+- Both fields retain a shared spectral uncertainty. The public UDS-2
+  listing and the wider survey plan differ. No individual positions
+  verified. Identity remains blocked. No detector or holdout changes,
+  new field data or active research jobs. Use projects/Lenser.
+  Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-448 complete. [Field evidence and method](research/P6_field_centroid.md)
   and [independent review](audits/P6_field_centroid_review.md).
   Prior handoff 969494d. Conditional arithmetic and tests e6a3db8.
@@ -1065,12 +1077,12 @@ Updated: 2026-12-27 22:28 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- [D-449 feasibility](research/P6_D449_plan.md). Check for new evidence
-  that constrains the Hubble light from independent observations, including
-  spectral gaps, component ambiguity and calibration ancestry.
-- Require field-specific validation on reserved extended neighbours.
-  Without sufficient evidence stop before any retrieval, fitting,
-  assignment or detector work. Do not repeat the coverage screens.
+- Read [D-450 evidence requirements](research/P6_D450_plan.md).
+  Seek independently validated spatial information about line and
+  continuum light in the shared interval. Check field-specific support.
+- No new retrieval, fitting, group assignment or detector change on this
+  evidence. Do not repeat the filter or coverage screens. Preserve the
+  reserved validation requirements and all other gates.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1133,6 +1145,10 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D450_plan.md docs/research/P6_field_passbands.md docs/audits/P6_field_passbands_review.md
+.venv/bin/python scripts/s3_field_passbands_report.py | diff -u docs/generated/P6_field_passbands.md -
+.venv/bin/python scripts/s3_field_overlap_report.py | diff -u docs/generated/P6_field_overlap.md -
+.venv/bin/python -m pytest -q tests/test_s3_field_passbands.py
 cat docs/research/P6_D449_plan.md docs/research/P6_field_centroid.md docs/audits/P6_field_centroid_review.md
 .venv/bin/python -m pytest -q tests/test_s3_field_centroid.py
 cat docs/research/P6_field_relative.md docs/audits/P6_field_relative_review.md
