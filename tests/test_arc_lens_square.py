@@ -58,3 +58,12 @@ def test_singular_limit_matches_exact_projection():
     q,e = S.projections([trial((11,8),(11,8),((5,4),(5,4)))],(Q(3,4),Q(1,2)))[0]
     assert q==8+Q(3,2)*(Q(1,4)+Q(1,2))
     assert e==4+Q(1,2)*(Q(1,4)+Q(1,2))
+
+
+def test_concave_check_handles_shared_motion_without_subdivision():
+    x = trial((1,6),(1,6))
+    y = trial((2,7),(2,7))
+    assert status([x,y],limit=0)=='Unresolved'
+    assert S.corner_certificate([x,y],0)==('Rival',1)
+    assert S.corner_certificate([y,x],0)==('Unknown',None)
+    assert S.corner_certificate([trial((-1,0),(0,0)),y],0)==('Zero',None)

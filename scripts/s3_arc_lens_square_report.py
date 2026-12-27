@@ -78,6 +78,23 @@ def summarize(pieces):
     return 'Excluded',bound,close if gaps else None
 
 
+def corner_certificate(pair,j):
+    """Post-check using a concave lower bound with common energy extrema."""
+    corners = [projections(pair,p) for p in product(*SQUARE)]
+    trials = list(zip(*corners,strict=True))
+    target = trials[j]
+    if max(q for q,_ in target)<=0:
+        return 'Zero',None
+    emin = min(e for _,e in target)
+    for k,t in enumerate(trials):
+        if k==j or min(q for q,_ in t)<=0:
+            continue
+        emax = max(e for _,e in t)
+        if all(q*q*emin>max(h,0)**2*emax for (q,_),(h,_) in zip(t,target,strict=True)):
+            return 'Rival',k
+    return 'Unknown',None
+
+
 def raw():
     # Validate all pinned controls and injections and compare both endpoints in report().
     spec = yaml.safe_load(N.M.X.CONFIG.read_text())
@@ -111,7 +128,7 @@ def report():
             'Close flags the inherited response tolerance. A witness stops the search.',
             ['Disk','Nearby','Pair','Nearest','Verdict','Pieces','Depth','Zero pieces',
              'Blockers','Bound','Close'])
-    verdicts = {}
+    verdicts,checks = {},{}
     for r,n in product(rows,N.M.PAIRS):
         key = r['site'],n
         pair = values.pop(key)
@@ -121,6 +138,10 @@ def report():
         pieces = search(pair,r['j'])
         status,bound,close = summarize(pieces)
         verdicts[key] = status
+        check,_ = corner_certificate(pair,r['j'])
+        if check!='Unknown' and status=='Possible':
+            raise ValueError('contradictory certificates')
+        checks[key] = check
         rivals = sorted({v[2] for v in pieces if v[2] is not None})
         N.line(r['site'],r['near'],n,r['j'],status,len(pieces),max(p[1] for p in pieces),
                sum(p[0]=='Zero' for p in pieces),', '.join(map(str,rivals)) or 'N/A',
@@ -132,6 +153,12 @@ def report():
     for label,sub in N.R.P.Q.strata(rows):
         outcomes = [verdicts[r['site'],n] for r,n in product(sub,N.M.PAIRS)]
         N.line(label,*(N.ratio(v==name for v in outcomes) for name in names))
+    N.table('Additional check','Whole-square concave lower bound with fixed energy '
+            'extrema. Zero means a nonpositive target everywhere. Unknown would give '
+            'no additional evidence.', ['Group','Zero','Rival','Unknown'])
+    for label,sub in N.R.P.Q.strata(rows):
+        outcomes = [checks[r['site'],n] for r,n in product(sub,N.M.PAIRS)]
+        N.line(label,*(N.ratio(v==name for v in outcomes) for name in ('Zero','Rival','Unknown')))
 
 
 if __name__=='__main__':

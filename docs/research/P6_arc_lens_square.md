@@ -60,3 +60,18 @@ Report any unresolved regions and flag small separations as in
 [D-430](P6_arc_lens_path.md). Report each pair and the nearby group.
 A witness is arithmetic only. No coefficient fitting, new scores
 on controls, changes to Native, training or holdout.
+
+## Additional verification after the primary result
+
+A separate calculation suggested a stronger check for a rival
+positive at every corner. For the whole square, bound its score
+minus the clipped target score from below by
+
+    q_r / sqrt(max E_r) − max(q_t,0) / sqrt(min E_t).
+
+This is an affine function minus a convex one. By concavity, if it
+is positive at every corner, it is positive throughout. The report
+uses exact squared comparisons after checking signs. This check
+keeps the projections at the same point, avoiding a pessimistic
+comparison across incompatible positions in the square. It does
+not change the original verdict or choose a suppression strength.
