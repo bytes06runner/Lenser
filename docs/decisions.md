@@ -6056,3 +6056,14 @@ AEGIS tables, with no substitute passband for GOODS-N. The
 [photometric ceiling](generated/P6_field_photometry.md) permits
 an ambiguity audit. No individual galaxy has yet passed all checks.
 Retain the original detector. Keep the final holdout sealed.
+
+## D-438 · Do not infer physical identity from extraction flags
+
+The [ambiguity audit](generated/P6_field_ambiguity.md) shows that
+a zero-warning rule would leave too few candidates. A deblending
+flag is compatible with multiple physical explanations. We do
+not use the target count to set rejection thresholds. Freeze all
+selection until individual position and footprint evidence is
+available. Do not reuse retired sources, start new fitting or
+open the holdout. The [next step](research/P6_D439_plan.md) is
+conditional on obtaining the missing evidence.

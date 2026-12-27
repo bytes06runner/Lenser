@@ -220,7 +220,7 @@ The [claims register](docs/claims.md) links each finding to its [audit](docs/aud
 | P3 · Classifier baselines | Audited | [Benchmarks](docs/generated/P3_evidence.md) · [Review](docs/audits/P3_audit.md) |
 | P4–P5 · Freeze the models and change the observations | Audited | [Study plan](docs/preregistration.md) · [Findings explained](docs/learning/P5_explained.md) |
 | P6 · Repairs and replication | Audited | [Replication plan](docs/preregistration_v2.md) · [Diagnosis](docs/generated/P6_diagnosis.md) |
-| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_photometry.md) · [Review](docs/audits/P6_field_photometry_review.md) |
+| P6 · Small-halo localization | **In progress** | [Latest analysis](docs/generated/P6_field_ambiguity.md) · [Review](docs/audits/P6_field_ambiguity_review.md) |
 | P7–P8 · Paper and contribution drafts | Planned | [Project handoff](docs/HANDOFF.md) |
 
 ### What changed in the halo search
@@ -331,7 +331,9 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-437](docs/generated/P6_field_photometry.md) found enough bright catalogue rows for a closer check. Only AEGIS and UDS have the required F814W columns in this release. No galaxy is approved for tuning.
 
-**Next question · [D-438](docs/research/P6_D438_plan.md).** How much of the candidate pool could be affected by blending and uncertain identities?
+[D-438](docs/generated/P6_field_ambiguity.md) found that discarding every row with a warning would leave too few candidates. The catalogue alone cannot tell whether split detections are separate galaxies. Detector development is paused at the source identity check.
+
+**Next question · [D-439](docs/research/P6_D439_plan.md).** Can we establish which detections belong together using position errors and the pixels assigned to each object?
 
 <details><summary>Follow the experiments that led to the current question</summary>
 

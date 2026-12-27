@@ -1369,3 +1369,18 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 - **Resume at [D-438](research/P6_D438_plan.md)**. Use existing
   local catalogues only. No images, no new downloads. Use the
   projects/Lenser checkout. Leave AGENTS.md untracked.
+
+## 2026-12-27 15:04 IST | P6 Stage 3 | D-438 | d2b3be2
+
+- D-438 complete. [Ambiguity audit](generated/P6_field_ambiguity.md)
+  and [independent verification](audits/P6_field_ambiguity_review.md).
+  The zero-warning scenario is short. Deblending flags alone do
+  not determine physical identity. No matching radius chosen.
+  Producer 3fe80fd, archive 1e8156d, report d2b3be2.
+- **[D-439 is blocked on identity evidence](research/P6_D439_plan.md)**.
+  Missing validated positional uncertainties, local registration
+  and object and stamp footprints. Current approval covers catalogue
+  tables only. No tuning, no membership assignments and no holdout
+  access. No active job. Use projects/Lenser, leave AGENTS.md alone.
+  Retain both [approved local tables](../data/manifests/3dhst_v4_1_photometry.json).
+  Do not repeat prior searches.

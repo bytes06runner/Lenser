@@ -1622,3 +1622,11 @@ There are enough rows to keep checking. A telescope can record
 separate parts of the same galaxy as different objects. We need
 to find out how many entries might have that problem before
 treating them as independent examples.
+
+### D-438 · Are two spots two galaxies?
+
+A catalogue can split two bright knots in one galaxy. It can also
+correctly separate two real neighbors. The [flag check](../generated/P6_field_ambiguity.md)
+shows why automatically trusting or rejecting every split would
+be risky. We need to know which pixels belong to each spot and
+how accurate its position is before counting independent galaxies.
