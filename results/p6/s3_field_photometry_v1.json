@@ -1,0 +1,99 @@
+{
+  "provenance": {
+    "config": {
+      "ab_zeropoint": 25.0,
+      "excluded": {
+        "GOODS-N": "F814W flux, error and weight absent from v4.1 field schema"
+      },
+      "flags": {
+        "near_star": [
+          0,
+          1
+        ],
+        "star_flag": [
+          0,
+          1,
+          2
+        ],
+        "use_phot": [
+          0,
+          1
+        ]
+      },
+      "inputs_sha256": "9125b7bb8ac5f6f42f08e310f26002cbd76b45caa6bef0c469103fbaca23d346",
+      "magnitude_limit": 22.5,
+      "parent_sha256": "bee69d56f257f5e346616d097e99d41f9aa2c3ce2941afcb0db686c425df021d",
+      "release": "3D-HST_v4.1",
+      "selection_sha256": "3e7d3e0aad8ef24dfdd75cee4707a83a246fb973a957b3a211304df0ec3666a3",
+      "tables": {
+        "AEGIS": {
+          "columns": 104,
+          "flux_index": 28,
+          "name": "aegis_3dhst.v4.1.cat",
+          "rows": 41200
+        },
+        "UDS": {
+          "columns": 89,
+          "flux_index": 31,
+          "name": "uds_3dhst.v4.2.cat",
+          "rows": 44102
+        }
+      }
+    },
+    "config_sha256": "0c273675b2a39264284a7c1ac16d583dff8bb92e92b28915c8ab656a90f4bdeb",
+    "created_utc": "2026-12-27T09:29:03+00:00",
+    "dataset_version": "3D-HST_v4.1/9125b7bb8ac5f6f42f08e310f26002cbd76b45caa6bef0c469103fbaca23d346",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_photometry.py",
+      "sha256": "cdf5c0dc63c0ff37f5bb8f5004c7ec04745077d1c50bc0dec27f8a086d5dd3a0",
+      "tracked": true
+    },
+    "git_commit": "df930a0fa1127d61e84bec56819449a110f976b6",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "counts": {
+      "AEGIS": {
+        "bright": 836,
+        "galaxy": 12963,
+        "inside": 37731,
+        "max_separation_deg": 0.37454590697466333,
+        "median_separation_deg": 0.13139872106355657,
+        "missing_band": 0,
+        "total": 41200,
+        "valid_band": 12932
+      },
+      "UDS": {
+        "bright": 640,
+        "galaxy": 13382,
+        "inside": 44102,
+        "max_separation_deg": 0.2009396370362012,
+        "median_separation_deg": 0.0927476381700498,
+        "missing_band": 3009,
+        "total": 44102,
+        "valid_band": 10357
+      }
+    },
+    "design": {
+      "evaluation": 738,
+      "geometry": 185,
+      "planning_pool": 1154,
+      "required": 923
+    },
+    "insufficient": false,
+    "qualified_ids": [],
+    "upper_bound": 1476
+  },
+  "schema": "lenser.results/v1"
+}
