@@ -109,3 +109,23 @@ def test_fit_boundary_and_validation_invariance(monkeypatch):
     # Forward prediction must stay at one when only the validation value changes.
     assert original['folds'][0]['risk']['Shared'][0]==pytest.approx(4.)
     assert changed['folds'][0]['risk']['Shared'][0]==pytest.approx(4.)
+
+
+def test_coverage_requires_both_scenes_both_directions_and_whole_draw():
+    from scripts import s3_arc_detail_report as R
+    cfg = dict(minimum_view_fraction=.25,minimum_paired_fraction=.75)
+    pair = {s:dict(draws=[dict(folds=[dict(covered=1,size=4) for _ in range(2)])
+                          for _ in range(4)]) for s in (0,1)}
+    assert R.coverage(pair,cfg)==(4,4,.25,True)
+    pair[1]['draws'][0]['folds'][0]['covered']=0
+    assert R.coverage(pair,cfg)==(3,4,0.,True)
+    pair[0]['draws'][1]['folds'][1]['covered']=0
+    assert R.coverage(pair,cfg)==(2,4,0.,False)
+
+
+def test_equal_galaxy_weight_and_tolerance():
+    from scripts import s3_arc_detail_report as R
+    g,x = R.aggregate({('a',0):np.array([1.]),('a',1):np.array([3.]),('b',0):np.array([0.])})
+    assert g==['a','b'] and x.mean()==1.
+    s = np.array([[1.,3.],[1.2,2.],[1.-1e-10,1.]])
+    np.testing.assert_array_equal(R.improves(s,1e-7),[[False,True],[True,True]])
