@@ -1,0 +1,1912 @@
+{
+  "provenance": {
+    "config": {
+      "manifest": "74ff6a41ab29252dceb9c8e69122a997b0f551231fc336ab3aebef00e3a7cd82",
+      "parent": "cfeebde38fbde0bf78dfa8f4302ace0eace0d9c8",
+      "protocol": "12fce9b29eb054f12d5bf55c703bb2e1f821860846599f9a5f9730a7fd0fc89d",
+      "roster": "1904f77be7bcbde7c872512befb14519c0f776a051abdd5336dd64d185fb9593",
+      "selection": {
+        "instrument": "WFC3/IR",
+        "parents": {
+          "AEGIS": {
+            "F125W": [
+              12063
+            ],
+            "F140W": [
+              12177
+            ],
+            "F160W": [
+              12063
+            ]
+          },
+          "UDS": {
+            "F125W": [
+              12064,
+              12099
+            ],
+            "F140W": [
+              12328
+            ],
+            "F160W": [
+              12064,
+              12099
+            ]
+          }
+        },
+        "publication_year": 2014
+      }
+    },
+    "config_sha256": "c44eb99fa3fef377de06db6da8a19e2475704e7a2dc42fb0f1549c0f27d5a25f",
+    "created_utc": "2026-12-27T10:26:32+00:00",
+    "dataset_version": "CADC/HST/3649deeb6a94366dbc9a3fd424677ec6c144c998",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_exposures.py",
+      "sha256": "a984281214bb22f0c82b83e87266d14e4101761a5c682f3ce342126060d7c11b",
+      "tracked": true
+    },
+    "git_commit": "84f12a0fbbcccd65580d8411b25808fefeabde39",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "fields": {
+      "AEGIS": {
+        "all_dates": {
+          "covered": 210,
+          "exposures": 202,
+          "repeated": 104,
+          "same_band": 92,
+          "sets": 43
+        },
+        "ledger": [
+          {
+            "band": "F140W",
+            "centres": 22,
+            "program": 13792,
+            "root": "icnqa6lvq",
+            "start_mjd": 57172.87088703704
+          },
+          {
+            "band": "F140W",
+            "centres": 24,
+            "program": 13792,
+            "root": "icnqa6lxq",
+            "start_mjd": 57172.87400038195
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 13792,
+            "root": "icnqa6lyq",
+            "start_mjd": 57172.87713703704
+          },
+          {
+            "band": "F140W",
+            "centres": 21,
+            "program": 13792,
+            "root": "icnqa6lzq",
+            "start_mjd": 57172.88082890047
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp905lmq",
+            "start_mjd": 57112.933802280095
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp905lnq",
+            "start_mjd": 57112.94265633102
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp905lpq",
+            "start_mjd": 57112.951510416664
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp905luq",
+            "start_mjd": 57113.00536446759
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp906xeq",
+            "start_mjd": 57044.551346493055
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp906xfq",
+            "start_mjd": 57044.5602005787
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp906xhq",
+            "start_mjd": 57044.56905466435
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp906xjq",
+            "start_mjd": 57044.61435578704
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp907jqq",
+            "start_mjd": 57217.96011226852
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp907jrq",
+            "start_mjd": 57217.98398966435
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp907jtq",
+            "start_mjd": 57217.99284375
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp907k1q",
+            "start_mjd": 57218.02646635417
+          },
+          {
+            "band": "F160W",
+            "centres": 5,
+            "program": 13868,
+            "root": "icp908ysq",
+            "start_mjd": 57044.821902048614
+          },
+          {
+            "band": "F160W",
+            "centres": 5,
+            "program": 13868,
+            "root": "icp908ytq",
+            "start_mjd": 57044.83075613426
+          },
+          {
+            "band": "F160W",
+            "centres": 5,
+            "program": 13868,
+            "root": "icp908yvq",
+            "start_mjd": 57044.839610219904
+          },
+          {
+            "band": "F160W",
+            "centres": 5,
+            "program": 13868,
+            "root": "icp908z7q",
+            "start_mjd": 57044.87941354167
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp909cxq",
+            "start_mjd": 57205.13243857639
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp909cyq",
+            "start_mjd": 57205.14129262731
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp909d0q",
+            "start_mjd": 57205.150147071756
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp909d2q",
+            "start_mjd": 57205.196813738425
+          },
+          {
+            "band": "F160W",
+            "centres": 1,
+            "program": 13868,
+            "root": "icp910qnq",
+            "start_mjd": 57057.746867974536
+          },
+          {
+            "band": "F160W",
+            "centres": 1,
+            "program": 13868,
+            "root": "icp910qoq",
+            "start_mjd": 57057.75572202546
+          },
+          {
+            "band": "F160W",
+            "centres": 1,
+            "program": 13868,
+            "root": "icp910qqq",
+            "start_mjd": 57057.76457612269
+          },
+          {
+            "band": "F160W",
+            "centres": 1,
+            "program": 13868,
+            "root": "icp910qsq",
+            "start_mjd": 57057.77343055556
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp911qkq",
+            "start_mjd": 57206.45687152778
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp911qmq",
+            "start_mjd": 57206.46572561342
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp911qoq",
+            "start_mjd": 57206.474579664355
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 13868,
+            "root": "icp911qqq",
+            "start_mjd": 57206.4834341088
+          },
+          {
+            "band": "F160W",
+            "centres": 3,
+            "program": 13868,
+            "root": "icp912tgq",
+            "start_mjd": 57043.827469097225
+          },
+          {
+            "band": "F160W",
+            "centres": 3,
+            "program": 13868,
+            "root": "icp912thq",
+            "start_mjd": 57043.83632318287
+          },
+          {
+            "band": "F160W",
+            "centres": 3,
+            "program": 13868,
+            "root": "icp912tjq",
+            "start_mjd": 57043.845177233794
+          },
+          {
+            "band": "F160W",
+            "centres": 3,
+            "program": 13868,
+            "root": "icp912tlq",
+            "start_mjd": 57043.885246875
+          },
+          {
+            "band": "F160W",
+            "centres": 1,
+            "program": 13868,
+            "root": "icp914tgq",
+            "start_mjd": 57261.80436126157
+          },
+          {
+            "band": "F160W",
+            "centres": 1,
+            "program": 13868,
+            "root": "icp914thq",
+            "start_mjd": 57261.813215358794
+          },
+          {
+            "band": "F160W",
+            "centres": 1,
+            "program": 13868,
+            "root": "icp914tjq",
+            "start_mjd": 57261.865703854164
+          },
+          {
+            "band": "F160W",
+            "centres": 1,
+            "program": 13868,
+            "root": "icp914tlq",
+            "start_mjd": 57261.87455795139
+          },
+          {
+            "band": "F125W",
+            "centres": 28,
+            "program": 15103,
+            "root": "idhr01ueq",
+            "start_mjd": 58577.43118248843
+          },
+          {
+            "band": "F125W",
+            "centres": 30,
+            "program": 15103,
+            "root": "idhr01upq",
+            "start_mjd": 58577.45736284722
+          },
+          {
+            "band": "F125W",
+            "centres": 27,
+            "program": 15103,
+            "root": "idhr01utq",
+            "start_mjd": 58577.49699247685
+          },
+          {
+            "band": "F125W",
+            "centres": 30,
+            "program": 15103,
+            "root": "idhr01v5q",
+            "start_mjd": 58577.523173229165
+          },
+          {
+            "band": "F125W",
+            "centres": 27,
+            "program": 15103,
+            "root": "idhr02igq",
+            "start_mjd": 58594.528127743055
+          },
+          {
+            "band": "F125W",
+            "centres": 29,
+            "program": 15103,
+            "root": "idhr02irq",
+            "start_mjd": 58594.554308101855
+          },
+          {
+            "band": "F160W",
+            "centres": 28,
+            "program": 15103,
+            "root": "idhr02ivq",
+            "start_mjd": 58594.59359070602
+          },
+          {
+            "band": "F160W",
+            "centres": 28,
+            "program": 15103,
+            "root": "idhr02j7q",
+            "start_mjd": 58594.61977106481
+          },
+          {
+            "band": "F160W",
+            "centres": 27,
+            "program": 15103,
+            "root": "idhr03jcq",
+            "start_mjd": 58594.66053515046
+          },
+          {
+            "band": "F160W",
+            "centres": 30,
+            "program": 15103,
+            "root": "idhr03jnq",
+            "start_mjd": 58594.68671550926
+          },
+          {
+            "band": "F160W",
+            "centres": 27,
+            "program": 15103,
+            "root": "idhr03jrq",
+            "start_mjd": 58594.72600960648
+          },
+          {
+            "band": "F160W",
+            "centres": 29,
+            "program": 15103,
+            "root": "idhr03k3q",
+            "start_mjd": 58594.75218996528
+          },
+          {
+            "band": "F125W",
+            "centres": 17,
+            "program": 15103,
+            "root": "idhr04cvq",
+            "start_mjd": 58623.384956979164
+          },
+          {
+            "band": "F125W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr04d6q",
+            "start_mjd": 58623.411137731484
+          },
+          {
+            "band": "F125W",
+            "centres": 17,
+            "program": 15103,
+            "root": "idhr04daq",
+            "start_mjd": 58623.450639965275
+          },
+          {
+            "band": "F125W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr04dmq",
+            "start_mjd": 58623.47682033565
+          },
+          {
+            "band": "F125W",
+            "centres": 17,
+            "program": 15103,
+            "root": "idhr05jlq",
+            "start_mjd": 58624.70841770833
+          },
+          {
+            "band": "F125W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr05jwq",
+            "start_mjd": 58624.73459811343
+          },
+          {
+            "band": "F160W",
+            "centres": 17,
+            "program": 15103,
+            "root": "idhr05k0q",
+            "start_mjd": 58624.77410069444
+          },
+          {
+            "band": "F160W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr05kcq",
+            "start_mjd": 58624.80028105324
+          },
+          {
+            "band": "F160W",
+            "centres": 17,
+            "program": 15103,
+            "root": "idhr06npq",
+            "start_mjd": 58625.37011921297
+          },
+          {
+            "band": "F160W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr06o0q",
+            "start_mjd": 58625.39629957176
+          },
+          {
+            "band": "F160W",
+            "centres": 17,
+            "program": 15103,
+            "root": "idhr06o4q",
+            "start_mjd": 58625.43581365741
+          },
+          {
+            "band": "F160W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr06ogq",
+            "start_mjd": 58625.4619940162
+          },
+          {
+            "band": "F125W",
+            "centres": 18,
+            "program": 15103,
+            "root": "idhr07dnq",
+            "start_mjd": 58593.73312774306
+          },
+          {
+            "band": "F125W",
+            "centres": 18,
+            "program": 15103,
+            "root": "idhr07dyq",
+            "start_mjd": 58593.75930810185
+          },
+          {
+            "band": "F125W",
+            "centres": 17,
+            "program": 15103,
+            "root": "idhr07e2q",
+            "start_mjd": 58593.79959737269
+          },
+          {
+            "band": "F125W",
+            "centres": 18,
+            "program": 15103,
+            "root": "idhr07eeq",
+            "start_mjd": 58593.825778125
+          },
+          {
+            "band": "F125W",
+            "centres": 18,
+            "program": 15103,
+            "root": "idhr08piq",
+            "start_mjd": 58618.55459811343
+          },
+          {
+            "band": "F125W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr08ptq",
+            "start_mjd": 58618.58077881944
+          },
+          {
+            "band": "F160W",
+            "centres": 18,
+            "program": 15103,
+            "root": "idhr08pxq",
+            "start_mjd": 58618.620408449075
+          },
+          {
+            "band": "F160W",
+            "centres": 17,
+            "program": 15103,
+            "root": "idhr08q9q",
+            "start_mjd": 58618.646588854164
+          },
+          {
+            "band": "F160W",
+            "centres": 18,
+            "program": 15103,
+            "root": "idhr09tvq",
+            "start_mjd": 58619.41489918982
+          },
+          {
+            "band": "F160W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr09u6q",
+            "start_mjd": 58619.44107994213
+          },
+          {
+            "band": "F160W",
+            "centres": 18,
+            "program": 15103,
+            "root": "idhr09uaq",
+            "start_mjd": 58619.48070957176
+          },
+          {
+            "band": "F160W",
+            "centres": 16,
+            "program": 15103,
+            "root": "idhr09umq",
+            "start_mjd": 58619.506889965276
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15077,
+            "root": "idiu01gsq",
+            "start_mjd": 58036.03620204861
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15077,
+            "root": "idiu01h0q",
+            "start_mjd": 58036.06797314815
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15077,
+            "root": "idiu02ibq",
+            "start_mjd": 58155.79105482639
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15077,
+            "root": "idiu02iiq",
+            "start_mjd": 58155.8228255787
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15077,
+            "root": "idiu03c8q",
+            "start_mjd": 58151.80516373843
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15077,
+            "root": "idiu03cfq",
+            "start_mjd": 58151.83693445602
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20igq",
+            "start_mjd": 59090.46711582176
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20iiq",
+            "start_mjd": 59090.46881693287
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20ijq",
+            "start_mjd": 59090.47051840278
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20ilq",
+            "start_mjd": 59090.47221987269
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20inq",
+            "start_mjd": 59090.47444209491
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20ioq",
+            "start_mjd": 59090.47614359954
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20iqq",
+            "start_mjd": 59090.47784471065
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20isq",
+            "start_mjd": 59090.479546180555
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20itq",
+            "start_mjd": 59090.48174545139
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20ivq",
+            "start_mjd": 59090.4834465625
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20ixq",
+            "start_mjd": 59090.48514803241
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20iyq",
+            "start_mjd": 59090.48684953704
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20j0q",
+            "start_mjd": 59090.489071724536
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20j1q",
+            "start_mjd": 59090.49077322917
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20j2q",
+            "start_mjd": 59090.49247434028
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20j3q",
+            "start_mjd": 59090.494175810185
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20j4q",
+            "start_mjd": 59090.49637508102
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20j5q",
+            "start_mjd": 59090.49760173611
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20j6q",
+            "start_mjd": 59090.49880543981
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k20j7q",
+            "start_mjd": 59090.500032488424
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24q1q",
+            "start_mjd": 59374.43815188658
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24q3q",
+            "start_mjd": 59374.4398533912
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24q4q",
+            "start_mjd": 59374.441554861114
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24q6q",
+            "start_mjd": 59374.44325633102
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24q8q",
+            "start_mjd": 59374.44547855324
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24q9q",
+            "start_mjd": 59374.44717966435
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qbq",
+            "start_mjd": 59374.44888116898
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qdq",
+            "start_mjd": 59374.45058263889
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qeq",
+            "start_mjd": 59374.45278151621
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qgq",
+            "start_mjd": 59374.45448302083
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qiq",
+            "start_mjd": 59374.456184490744
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qjq",
+            "start_mjd": 59374.45788596065
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qkq",
+            "start_mjd": 59374.46010818287
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qlq",
+            "start_mjd": 59374.46180929398
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qmq",
+            "start_mjd": 59374.46351079861
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qnq",
+            "start_mjd": 59374.46521226852
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qoq",
+            "start_mjd": 59374.46741114583
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qpq",
+            "start_mjd": 59374.468499305556
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qqq",
+            "start_mjd": 59374.46956412037
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15849,
+            "root": "ie2k24qrq",
+            "start_mjd": 59374.47065188657
+          },
+          {
+            "band": "F140W",
+            "centres": 24,
+            "program": 15862,
+            "root": "ie3d03hgq",
+            "start_mjd": 59007.17921728009
+          },
+          {
+            "band": "F140W",
+            "centres": 24,
+            "program": 15862,
+            "root": "ie3d03hkq",
+            "start_mjd": 59007.18786319444
+          },
+          {
+            "band": "F140W",
+            "centres": 24,
+            "program": 15862,
+            "root": "ie3d03hoq",
+            "start_mjd": 59007.196508761575
+          },
+          {
+            "band": "F140W",
+            "centres": 24,
+            "program": 15862,
+            "root": "ie3d03hsq",
+            "start_mjd": 59007.245478784724
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15862,
+            "root": "ie3d03hwq",
+            "start_mjd": 59007.25420578704
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15862,
+            "root": "ie3d03i0q",
+            "start_mjd": 59007.262851354164
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15862,
+            "root": "ie3d03i4q",
+            "start_mjd": 59007.311647650466
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15862,
+            "root": "ie3d03i8q",
+            "start_mjd": 59007.320293599536
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17708,
+            "root": "ifev02g3q",
+            "start_mjd": 61029.81803001157
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17708,
+            "root": "ifev02g7q",
+            "start_mjd": 61029.82538001157
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17708,
+            "root": "ifev02gbq",
+            "start_mjd": 61029.8327059375
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17708,
+            "root": "ifev02gfq",
+            "start_mjd": 61029.8400559375
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17708,
+            "root": "ifev14lhq",
+            "start_mjd": 61025.960252233795
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17708,
+            "root": "ifev14llq",
+            "start_mjd": 61025.96760185185
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17708,
+            "root": "ifev14lpq",
+            "start_mjd": 61025.974928159725
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17708,
+            "root": "ifev14ltq",
+            "start_mjd": 61025.98227777778
+          }
+        ],
+        "parent_veto": 482,
+        "primary": {
+          "covered": 117,
+          "exposures": 138,
+          "repeated": 69,
+          "same_band": 67,
+          "sets": 27
+        },
+        "records": 2230,
+        "roster": 836,
+        "unique": 1089
+      },
+      "UDS": {
+        "all_dates": {
+          "covered": 104,
+          "exposures": 358,
+          "repeated": 52,
+          "same_band": 52,
+          "sets": 51
+        },
+        "ledger": [
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i04diq",
+            "start_mjd": 57759.25475910879
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i04djq",
+            "start_mjd": 57759.2630346875
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i04dlq",
+            "start_mjd": 57759.271310219905
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i04dnq",
+            "start_mjd": 57759.27958541667
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i06t9q",
+            "start_mjd": 57933.785423877314
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i06taq",
+            "start_mjd": 57933.79369907407
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i06tcq",
+            "start_mjd": 57933.837692395835
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i06teq",
+            "start_mjd": 57933.84596759259
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i10khq",
+            "start_mjd": 58076.04567063657
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i10l3q",
+            "start_mjd": 58076.0907284375
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i10l5q",
+            "start_mjd": 58076.11155026621
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i10l7q",
+            "start_mjd": 58076.15694359953
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i12lfq",
+            "start_mjd": 57740.31261716435
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i12lgq",
+            "start_mjd": 57740.32089274305
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i12liq",
+            "start_mjd": 57740.32916790509
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i12lkq",
+            "start_mjd": 57740.3374434838
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i52ilq",
+            "start_mjd": 58001.52429155092
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i52imq",
+            "start_mjd": 58001.53256709491
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i52ioq",
+            "start_mjd": 58001.54084267361
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 14719,
+            "root": "id5i52iqq",
+            "start_mjd": 58001.58759008102
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 14721,
+            "root": "id6p11h3q",
+            "start_mjd": 58074.9919784375
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 14721,
+            "root": "id6p11hcq",
+            "start_mjd": 58075.051851006945
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 14721,
+            "root": "id6p11hyq",
+            "start_mjd": 58075.09744140046
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 14721,
+            "root": "id6p11i0q",
+            "start_mjd": 58075.119432141204
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 15115,
+            "root": "idnl22frq",
+            "start_mjd": 58301.76292207176
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 15115,
+            "root": "idnl22fsq",
+            "start_mjd": 58301.768338738424
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 15115,
+            "root": "idnl22fuq",
+            "start_mjd": 58301.77375540509
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 15115,
+            "root": "idnl22fwq",
+            "start_mjd": 58301.77917207176
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 15115,
+            "root": "idnl22fyq",
+            "start_mjd": 58301.784588738425
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 15115,
+            "root": "idnl22g0q",
+            "start_mjd": 58301.79000540509
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq07l1q",
+            "start_mjd": 58886.26370459491
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq07l2q",
+            "start_mjd": 58886.267882719905
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq07l4q",
+            "start_mjd": 58886.27206087963
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq07l6q",
+            "start_mjd": 58886.27623938657
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15363,
+            "root": "idpq10fdq",
+            "start_mjd": 58885.40291755787
+          },
+          {
+            "band": "F140W",
+            "centres": 22,
+            "program": 15363,
+            "root": "idpq10feq",
+            "start_mjd": 58885.40709568287
+          },
+          {
+            "band": "F140W",
+            "centres": 22,
+            "program": 15363,
+            "root": "idpq10fgq",
+            "start_mjd": 58885.41127384259
+          },
+          {
+            "band": "F140W",
+            "centres": 24,
+            "program": 15363,
+            "root": "idpq10fiq",
+            "start_mjd": 58885.41545234954
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq36qmq",
+            "start_mjd": 58863.75515049769
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq36qoq",
+            "start_mjd": 58863.759329016204
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq36qyq",
+            "start_mjd": 58863.77935200231
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq36r0q",
+            "start_mjd": 58863.783530127315
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq37ecq",
+            "start_mjd": 58889.37540605324
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq37edq",
+            "start_mjd": 58889.37958422454
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq37efq",
+            "start_mjd": 58889.383762349535
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq37ehq",
+            "start_mjd": 58889.38794050926
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq42p4q",
+            "start_mjd": 59549.59951597222
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq42p5q",
+            "start_mjd": 59549.60369413195
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq42pfq",
+            "start_mjd": 59549.62371709491
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq42phq",
+            "start_mjd": 59549.62789560185
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15363,
+            "root": "idpq45wyq",
+            "start_mjd": 59424.97182653935
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15363,
+            "root": "idpq45wzq",
+            "start_mjd": 59424.97600466435
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15363,
+            "root": "idpq45x9q",
+            "start_mjd": 59424.99602762731
+          },
+          {
+            "band": "F140W",
+            "centres": 23,
+            "program": 15363,
+            "root": "idpq45xbq",
+            "start_mjd": 59425.00020578704
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq46a4q",
+            "start_mjd": 59433.93217357639
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq46a6q",
+            "start_mjd": 59433.93635170139
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq46zsq",
+            "start_mjd": 59433.90797207176
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq46ztq",
+            "start_mjd": 59433.912150613425
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq48g3q",
+            "start_mjd": 59482.88567091435
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq48g4q",
+            "start_mjd": 59482.889849039355
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq48geq",
+            "start_mjd": 59482.90987199074
+          },
+          {
+            "band": "F140W",
+            "centres": 0,
+            "program": 15363,
+            "root": "idpq48ggq",
+            "start_mjd": 59482.91405054398
+          },
+          {
+            "band": "F140W",
+            "centres": 11,
+            "program": 15862,
+            "root": "ie3d09vxq",
+            "start_mjd": 59025.15882438658
+          },
+          {
+            "band": "F140W",
+            "centres": 11,
+            "program": 15862,
+            "root": "ie3d09w1q",
+            "start_mjd": 59025.166891782406
+          },
+          {
+            "band": "F140W",
+            "centres": 12,
+            "program": 15862,
+            "root": "ie3d09w5q",
+            "start_mjd": 59025.17495883102
+          },
+          {
+            "band": "F140W",
+            "centres": 12,
+            "program": 15862,
+            "root": "ie3d09w9q",
+            "start_mjd": 59025.183025844904
+          },
+          {
+            "band": "F140W",
+            "centres": 12,
+            "program": 15862,
+            "root": "ie3d09wsq",
+            "start_mjd": 59025.22514401621
+          },
+          {
+            "band": "F140W",
+            "centres": 12,
+            "program": 15862,
+            "root": "ie3d09wwq",
+            "start_mjd": 59025.23321107639
+          },
+          {
+            "band": "F140W",
+            "centres": 12,
+            "program": 15862,
+            "root": "ie3d09x0q",
+            "start_mjd": 59025.24127809028
+          },
+          {
+            "band": "F140W",
+            "centres": 12,
+            "program": 15862,
+            "root": "ie3d09x4q",
+            "start_mjd": 59025.24934548611
+          },
+          {
+            "band": "F125W",
+            "centres": 31,
+            "program": 15862,
+            "root": "ie3d10awq",
+            "start_mjd": 59033.827030671295
+          },
+          {
+            "band": "F125W",
+            "centres": 32,
+            "program": 15862,
+            "root": "ie3d10axq",
+            "start_mjd": 59033.83096585648
+          },
+          {
+            "band": "F125W",
+            "centres": 32,
+            "program": 15862,
+            "root": "ie3d10azq",
+            "start_mjd": 59033.834901041664
+          },
+          {
+            "band": "F125W",
+            "centres": 31,
+            "program": 15862,
+            "root": "ie3d10b1q",
+            "start_mjd": 59033.83883622685
+          },
+          {
+            "band": "F125W",
+            "centres": 33,
+            "program": 15862,
+            "root": "ie3d10b3q",
+            "start_mjd": 59033.84285216435
+          },
+          {
+            "band": "F125W",
+            "centres": 33,
+            "program": 15862,
+            "root": "ie3d10b5q",
+            "start_mjd": 59033.84678734954
+          },
+          {
+            "band": "F125W",
+            "centres": 33,
+            "program": 15862,
+            "root": "ie3d10b7q",
+            "start_mjd": 59033.85072253472
+          },
+          {
+            "band": "F125W",
+            "centres": 33,
+            "program": 15862,
+            "root": "ie3d10b9q",
+            "start_mjd": 59033.85465771991
+          },
+          {
+            "band": "F125W",
+            "centres": 32,
+            "program": 15862,
+            "root": "ie3d10bbq",
+            "start_mjd": 59033.89332696759
+          },
+          {
+            "band": "F125W",
+            "centres": 32,
+            "program": 15862,
+            "root": "ie3d10bdq",
+            "start_mjd": 59033.89726215278
+          },
+          {
+            "band": "F125W",
+            "centres": 32,
+            "program": 15862,
+            "root": "ie3d10bfq",
+            "start_mjd": 59033.90119733796
+          },
+          {
+            "band": "F125W",
+            "centres": 33,
+            "program": 15862,
+            "root": "ie3d10bhq",
+            "start_mjd": 59033.90513252315
+          },
+          {
+            "band": "F125W",
+            "centres": 31,
+            "program": 15862,
+            "root": "ie3d10bjq",
+            "start_mjd": 59033.90914846065
+          },
+          {
+            "band": "F125W",
+            "centres": 31,
+            "program": 15862,
+            "root": "ie3d10blq",
+            "start_mjd": 59033.913083645835
+          },
+          {
+            "band": "F125W",
+            "centres": 31,
+            "program": 15862,
+            "root": "ie3d10bnq",
+            "start_mjd": 59033.917018831016
+          },
+          {
+            "band": "F125W",
+            "centres": 31,
+            "program": 15862,
+            "root": "ie3d10bpq",
+            "start_mjd": 59033.920954016205
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq701c6q",
+            "start_mjd": 59547.41974710648
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq701c7q",
+            "start_mjd": 59547.42356674768
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq701cbq",
+            "start_mjd": 59547.43575451389
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq701ccq",
+            "start_mjd": 59547.43957376157
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq701cpq",
+            "start_mjd": 59547.48602040509
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq701cqq",
+            "start_mjd": 59547.4898400463
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq701cuq",
+            "start_mjd": 59547.50202746528
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq701cvq",
+            "start_mjd": 59547.50584672454
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq707zfq",
+            "start_mjd": 59560.323983368056
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq707zgq",
+            "start_mjd": 59560.32780300926
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq707zkq",
+            "start_mjd": 59560.33999042824
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq707zlq",
+            "start_mjd": 59560.3438096875
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq707zpq",
+            "start_mjd": 59560.39027966435
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq707zqq",
+            "start_mjd": 59560.39409930556
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq707zuq",
+            "start_mjd": 59560.40628672454
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16641,
+            "root": "ieq707zvq",
+            "start_mjd": 59560.4101059838
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16879,
+            "root": "ies421duq",
+            "start_mjd": 59568.528011145834
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16879,
+            "root": "ies421dvq",
+            "start_mjd": 59568.53761782408
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16879,
+            "root": "ies421e0q",
+            "start_mjd": 59568.544157094904
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16879,
+            "root": "ies421e2q",
+            "start_mjd": 59568.54971265046
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16879,
+            "root": "ies422eoq",
+            "start_mjd": 59568.59419189815
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16879,
+            "root": "ies422epq",
+            "start_mjd": 59568.60379818287
+          },
+          {
+            "band": "F125W",
+            "centres": 0,
+            "program": 16879,
+            "root": "ies422erq",
+            "start_mjd": 59568.61033746528
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 16879,
+            "root": "ies422etq",
+            "start_mjd": 59568.61589302083
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17226,
+            "root": "iey001dqq",
+            "start_mjd": 60114.96584247685
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17226,
+            "root": "iey001drq",
+            "start_mjd": 60114.973550613424
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17226,
+            "root": "iey001duq",
+            "start_mjd": 60114.98124765046
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17226,
+            "root": "iey001dzq",
+            "start_mjd": 60114.98895582176
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17226,
+            "root": "iey011cbq",
+            "start_mjd": 60146.921375694445
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17226,
+            "root": "iey011ccq",
+            "start_mjd": 60146.92908422454
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17226,
+            "root": "iey011ceq",
+            "start_mjd": 60146.936780868054
+          },
+          {
+            "band": "F160W",
+            "centres": 0,
+            "program": 17226,
+            "root": "iey011cgq",
+            "start_mjd": 60146.94448938657
+          },
+          {
+            "band": "F140W",
+            "centres": 10,
+            "program": 18396,
+            "root": "ifyea5mtq",
+            "start_mjd": 61348.4663255787
+          }
+        ],
+        "parent_veto": 540,
+        "primary": {
+          "covered": 82,
+          "exposures": 119,
+          "repeated": 22,
+          "same_band": 22,
+          "sets": 24
+        },
+        "records": 2560,
+        "roster": 640,
+        "unique": 1270
+      }
+    },
+    "qualified_ids": [],
+    "required": 923,
+    "transfer_bytes": 2022874
+  },
+  "schema": "lenser.results/v1"
+}
