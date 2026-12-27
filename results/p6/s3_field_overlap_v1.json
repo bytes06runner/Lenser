@@ -1,0 +1,190 @@
+{
+  "provenance": {
+    "config": {
+      "additional_half_power_um": {
+        "F140M": [
+          "1.331",
+          "1.479"
+        ],
+        "F162M": [
+          "1.542",
+          "1.713"
+        ],
+        "F182M": [
+          "1.722",
+          "1.968"
+        ]
+      },
+      "hst_midpoint_fwhm": {
+        "F125W": [
+          "12503.91",
+          "2993.79"
+        ],
+        "F140W": [
+          "13983.36",
+          "3933.32"
+        ],
+        "F160W": [
+          "15437.71",
+          "2876.73"
+        ]
+      },
+      "parent": "c246dbc3bea1a4293d4e15f9fa33af8582df8c92",
+      "scenarios": {
+        "CEERS+SPAM": {
+          "add": [
+            "F140M",
+            "F162M",
+            "F182M"
+          ],
+          "source": "https://arxiv.org/html/2610.35570"
+        },
+        "PRIMER+MINERVA-UDS-2": {
+          "add": [
+            "F140M",
+            "F182M"
+          ],
+          "source": "https://minerva.colorado.edu/data-release.html"
+        }
+      },
+      "svo_definition": "https://svo2.cab.inta-csic.es/theory/NOTE-SVOFPS-1.0.20121015.pdf",
+      "svo_profile_url": "https://svo2.cab.inta-csic.es/theory/fps/index.php?id=HST/WFC3_IR."
+    },
+    "config_sha256": "2c7e3f0dc099cb004f71162a04b1443037c2b47ccb37c3acf7e4246b8349dd1e",
+    "created_utc": "2026-12-27T17:11:49+00:00",
+    "dataset_version": "D-449 summary overlap/c246dbc3bea1a4293d4e15f9fa33af8582df8c92",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_field_overlap.py",
+      "sha256": "b2a355e5ef13389fcc0a612a34063eac2d7fd6286cefb30588ff455507377e6b",
+      "tracked": true
+    },
+    "git_commit": "4b9115daa85a54a2b59c00c1798ba3db5fafda55",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "hst_edges_nm": {
+      "F125W": [
+        "2201403/2000",
+        "2800161/2000"
+      ],
+      "F140W": [
+        "120167/100",
+        "797501/500"
+      ],
+      "F160W": [
+        "2799869/2000",
+        "675043/400"
+      ]
+    },
+    "rows": [
+      {
+        "between": [
+          "F115W",
+          "F150W"
+        ],
+        "edges_nm": [
+          "1282",
+          "1331"
+        ],
+        "overlap_nm": {
+          "F125W": "49",
+          "F140W": "49",
+          "F160W": "0"
+        },
+        "scenario": "base"
+      },
+      {
+        "between": [
+          "F150W",
+          "F200W"
+        ],
+        "edges_nm": [
+          "1668",
+          "1755"
+        ],
+        "overlap_nm": {
+          "F125W": "0",
+          "F140W": "0",
+          "F160W": "7843/400"
+        },
+        "scenario": "base"
+      },
+      {
+        "between": [
+          "F115W",
+          "F140M"
+        ],
+        "edges_nm": [
+          "1282",
+          "1331"
+        ],
+        "overlap_nm": {
+          "F125W": "49",
+          "F140W": "49",
+          "F160W": "0"
+        },
+        "scenario": "CEERS+SPAM"
+      },
+      {
+        "between": [
+          "F162M",
+          "F182M"
+        ],
+        "edges_nm": [
+          "1713",
+          "1722"
+        ],
+        "overlap_nm": {
+          "F125W": "0",
+          "F140W": "0",
+          "F160W": "0"
+        },
+        "scenario": "CEERS+SPAM"
+      },
+      {
+        "between": [
+          "F115W",
+          "F140M"
+        ],
+        "edges_nm": [
+          "1282",
+          "1331"
+        ],
+        "overlap_nm": {
+          "F125W": "49",
+          "F140W": "49",
+          "F160W": "0"
+        },
+        "scenario": "PRIMER+MINERVA-UDS-2"
+      },
+      {
+        "between": [
+          "F150W",
+          "F182M"
+        ],
+        "edges_nm": [
+          "1668",
+          "1722"
+        ],
+        "overlap_nm": {
+          "F125W": "0",
+          "F140W": "0",
+          "F160W": "7843/400"
+        },
+        "scenario": "PRIMER+MINERVA-UDS-2"
+      }
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
