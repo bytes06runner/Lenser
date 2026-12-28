@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-28 11:12 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 11:34 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-456 complete from 8e396de. [Design and evidence](research/P6_comparison_budget.md),
+  [calculation](generated/P6_comparison_budget.md), [audit](audits/P6_comparison_budget_review.md)
+  and [next plan](research/P6_D457_plan.md). Generator 02f8c62.
+  Optimizing the error allocation lowers the illustrative cost but the
+  strict cutoff may erase weak hits. No sample or threshold adopted.
+- No groups qualified, detector unchanged, v3 sealed. No field scan,
+  acquisition, training or submission. No active research job. Use
+  projects/Lenser. Keep AGENTS.md untracked.
+
+### Prior checkpoint
 - D-455 complete from 7492162. [Spectral evidence and exclusion test](research/P6_field_spectral_overlap.md),
   [independent review](audits/P6_field_spectral_overlap_review.md) and
   [exact interval calculation](../src/lenser/spectral_overlap.py).
@@ -1143,16 +1153,15 @@ Updated: 2026-12-28 11:12 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Read the [D-455 evidence gate](research/P6_field_spectral_overlap.md#evidence-required-to-reopen).
-  Stop pending new independent component-recovery evidence, including
-  difficult cases outside strict repeats, or equivalent verified support
-  for a new licensed release. Do not rerun the instrument or field survey.
-- If new evidence arrives, check its provenance, trace ownership, missing
-  neighbours, differential Hubble errors, simultaneous risk and coverage
-  before requesting an approved crosswalk. Keep aliases together under
-  [D-437](research/P6_D437_plan.md). No assignments, downloads or training
-  from the algebra alone. Preserve [D-453](research/P6_D453_comparison.md)
-  and the conditional geometry diagnostic before changing the model.
+- D-457 is a prospective [power sensitivity analysis](research/P6_D457_plan.md)
+  only. Check calibration uncertainty, ties, useful effects and independent
+  group assumptions. No prior outcomes for tuning, no roster optimization.
+- In parallel require new [independent evidence](research/P6_field_spectral_overlap.md#evidence-required-to-reopen)
+  before any intake. No repeated field searches. Require both missed
+  companions and same-host knot controls, provenance, differential errors
+  and signed position validation beyond strict repeats. Preserve D-437,
+  D-453 and the conditional geometry diagnostic. Review allocation and
+  get approval before any new crosswalk.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1328,6 +1337,9 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+cat docs/research/P6_D457_plan.md docs/research/P6_comparison_budget.md docs/audits/P6_comparison_budget_review.md
+.venv/bin/python scripts/s3_field_comparison_budget.py | diff -u docs/generated/P6_comparison_budget.md -
+.venv/bin/python -m pytest -q tests/test_s3_field_comparison_budget.py
 .venv/bin/python scripts/s3_field_identifiability_report.py
 .venv/bin/python scripts/s3_field_transfer_report.py
 .venv/bin/python scripts/s3_field_redundancy_report.py

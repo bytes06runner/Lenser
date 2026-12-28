@@ -1594,3 +1594,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   galaxy measurements, field screen, model run, detector change,
   submission or v3 access. No active research job. Use projects/Lenser
   and leave AGENTS.md untracked.
+
+## 2026-12-28 11:34 IST | P6 Stage 3 | D-456 | 02f8c62
+
+- D-456 complete from 8e396de. [Design and evidence](research/P6_comparison_budget.md),
+  [calculation](generated/P6_comparison_budget.md), [audit](audits/P6_comparison_budget_review.md)
+  and [next plan](research/P6_D457_plan.md). Generator 02f8c62.
+  Optimizing the error allocation lowers the illustrative cost but the
+  strict cutoff may erase weak hits. No sample or threshold adopted.
+- No groups qualified, detector unchanged, v3 sealed. No field scan,
+  acquisition, training or submission. No active research job. Use
+  projects/Lenser. Keep AGENTS.md untracked.

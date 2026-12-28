@@ -6239,3 +6239,14 @@ a common host. Missing counterparts or inconsistent measurements leave
 the case unresolved. Even a conditional exclusion cannot certify a
 catalogue partition. No transferable validation outside strict repeat
 support was established. Keep the intake stop, group rules and v3 seal.
+
+## D-456 · Account for unequal alarm thresholds before testing superiority
+
+[Design](research/P6_comparison_budget.md) · [Calculation](generated/P6_comparison_budget.md) ·
+[Audit](audits/P6_comparison_budget_review.md). Retain D-435 and D-453.
+Bound the paired alarm-plus-location gap across smooth quantile brackets
+with fixed predicted positions. Allocate independent groups to reduce
+the joint error bound without consulting the roster. The strict maximum
+can miss genuine signals. Study [power sensitivity](research/P6_D457_plan.md)
+before any adoption. No new eligibility evidence, no revised allocation,
+no detector change or sealed access.

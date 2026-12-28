@@ -362,6 +362,8 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 **Current limit · [Independent galaxy checks](docs/research/P6_field_spectral_overlap.md).** The [reliability study](docs/research/P6_D452_scope.md) has been audited. The [sample calculation](docs/generated/P6_field_capacity.md) requires evidence for overlapping light beyond our strict repeat visits. Spectra can reveal distinct emitters, but we still need to verify which patch of light belongs to each. The detector stays frozen before the [matched comparison](docs/research/P6_D453_comparison.md).
 
+[Comparison planning](docs/generated/P6_comparison_budget.md) now accounts for uncertain alarm thresholds. The smallest illustrative design could miss real haloes if one smooth image sets an unusually high cutoff. The [next step](docs/research/P6_D457_plan.md) checks how much that could weaken a fair comparison. No detector gain has been measured here.
+
 <details><summary>Follow the experiments that led to the current question</summary>
 
 | Investigation | What it ruled out or revealed |

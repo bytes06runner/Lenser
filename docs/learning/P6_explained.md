@@ -1801,3 +1801,16 @@ asks whether a single galaxy could still explain the measurements.
 It keeps uncertain interpretations open. Even if we could rule out
 one galaxy, we would still need to connect each spectrum to the
 correct patch of light before counting separate galaxies.
+
+### Can the alarm setting make one detector look better?
+
+Suppose both detectors point to the right place, but only one raises
+an alarm. The quieter detector may have learned an unusually strict
+cutoff from a strange image with no halo. It would lose the comparison
+even if it ranked the right locations just as well.
+
+Our [planning calculation](../research/P6_comparison_budget.md) gives
+each cutoff a range. To test a win, make the decision harder for Lenser
+and easier for its rival within those ranges. Count every injected halo,
+including misses. A smaller control sample can save effort but leave so
+much doubt about the cutoffs that the comparison cannot resolve a win.
