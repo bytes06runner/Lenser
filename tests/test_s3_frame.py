@@ -1,0 +1,51 @@
+"""Tiny synthetic metadata only. No public archive requests or galaxy data."""
+import pytest
+from scripts import s3_frame as S, s3_frame_tap as T
+
+
+def test_distinct_edges_and_components():
+    assert S.graph({"a":["x","y"],"b":["y"],"c":["z"]}) == dict(
+        cubes=3, exposures=3, edges=4, matching=3, blocks=2)
+    # Even the smaller side can overstate capacity when two cubes
+    # compete for a single exposure.
+    g = S.graph({"a":["x"],"b":["x"],"c":["x","y","z"]})
+    assert (g["matching"], g["blocks"]) == (2,1)
+    assert S.graph({})["matching"] == 0
+    with pytest.raises(ValueError):
+        S.graph({"x":["a","a"]})
+
+
+def test_request_and_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "RAW", tmp_path)
+    cfg = S.yaml.safe_load(S.CONFIG.read_text())
+    s,k,q = next(S.queries(cfg))
+    monkeypatch.setattr(T,"request",lambda req,cap:b"nrows\n7\n")
+    assert T.part(cfg,s,k,q,True)[0] == 7
+    with pytest.raises(ValueError):
+        T.part(cfg,s,k,q+" ")
+    (tmp_path/"hst_count.csv").write_bytes(b"nrows\n8\n")
+    with pytest.raises(ValueError):
+        T.part(cfg,s,k,q)
+    for bad in (b"wrong\n2\n",b"nrows\n1",b"nrows\n1\n2\n"):
+        with pytest.raises(ValueError):
+            T.parsed(bad,k,s,cfg)
+
+
+def test_projected_polygon_intersection():
+    pytest.importorskip("shapely",minversion="2.1")
+    def p(s):
+        return S.polygon("polygon "+s,1.0)
+    a = p("359.9 0 0.1 0 0.1 0.1 359.9 0.1")
+    inside = p("0 .02 .02 .02 .02 .05 0 .05")
+    cross = p("0.01 -0.1 .02 -0.1 .02 0.2 .01 0.2")
+    touch = p("359.9 0 359.9 -0.1 0.1 -0.1 0.1 0")
+    far = p("10 0 10.1 0 10.1 0.1")
+    links,_ = S.intersect({"inside":inside, "touch":touch, "cross":cross, "far":far},
+                          {"m":a},1.e-8)
+    assert links == {"m":["cross","inside"]}
+    with pytest.raises(ValueError):
+        p("0 0 0.1 0.1 0 0.1 0.1 0")
+    with pytest.raises(ValueError):
+        S.polygon("POINT J2000 100 20", 1)
+    pole = p("0 89.9 90 89.9 180 89.9 270 89.9")
+    assert S.intersect({"h":pole},{"m":pole},1.e-8)[0] == {"m":["h"]}

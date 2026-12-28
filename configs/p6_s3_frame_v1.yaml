@@ -1,0 +1,35 @@
+# Closed observation metadata experiment. All release dates are UTC.
+released_before: "2026-12-28T00:00:00"
+maxrec: 500000
+max_bytes_per_response: 150000000
+hst:
+  endpoint: https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync
+  columns: o.observationID,o.proposal_id,o.requirements_flag,p.time_exposure,p.quality_flag,p.dataRelease,p.productID,p.position_bounds
+  where: >-
+    FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID
+    WHERE o.collection='HST' AND o.instrument_name='ACS/WFC' AND o.algorithm_name='exposure'
+    AND p.energy_bandpassName='F814W' AND p.productID LIKE '%-CALIBRATED'
+    AND p.dataRelease < '{cut}'
+muse:
+  endpoint: https://archive.eso.org/tap_obs/async
+  columns: dp_id,obs_id,proposal_id,s_pixel_scale,obs_release_date,t_exptime,s_region
+  where: >-
+    FROM ivoa.ObsCore WHERE instrument_name='MUSE' AND dataproduct_type='cube'
+    AND obs_release_date < '{cut}'
+# ESO nominal 0.2 arcsec/pixel. Scale is only a compatibility screen.
+wfm_arcsec: 0.2
+scale_tolerance: 0.001
+max_cap_deg: 1.0
+projection_floor_arcsec2: 1.0e-8
+# Veto both cluster and parallel directions as whole fields, D-435 radius.
+other_fields_source: https://arxiv.org/pdf/1605.06567#page=7
+other_fields:
+  - ["Abell 2744", "00:14:21.2", "-30:23:50.1"]
+  - ["Abell 2744 parallel", "00:13:53.6", "-30:22:54.3"]
+  - ["MACSJ0717", "07:17:34.0", "+37:44:49.0"]
+  - ["MACSJ0717 parallel", "07:17:17.0", "+37:49:47.3"]
+# No component labels, validation or scientific images are part of the frame.
+required_reference:
+  - independently selected component adjudications and attempted denominator
+  - separate validation blocks and simultaneous identity and light-assignment error bounds
+  - traceable rights for adjudications including rejects
