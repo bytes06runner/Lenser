@@ -1570,3 +1570,15 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   unqualified. No new data, selected sources, model changes, measurements,
   research jobs, submissions or holdout access. Work in projects/Lenser.
   Leave AGENTS.md untracked.
+
+## 2026-12-28 10:58 IST | P6 Stage 3 | D-454 | cf8027f
+
+- D-454 complete. [Targeted evidence review](research/P6_field_capacity.md),
+  [minimum coverage needed](generated/P6_field_capacity.md) and
+  [independent checks](audits/P6_field_capacity_review.md). Prior checkpoint
+  faac7e6. Generator cf8027f. Both fields and some deblended rows
+  beyond strict repeat support are necessary for the current roster.
+- No new groups qualified. No field rescreen, raw catalogue download,
+  new survey data, model change, training, submission or v3 access.
+  The comparison in D-453 remains untested. No active research jobs.
+  Use projects/Lenser and leave AGENTS.md untracked.

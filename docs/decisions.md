@@ -6217,3 +6217,14 @@ test alarm plus location on all injections at a common smooth alarm
 budget. Keep the classifier and external spatial claims separate.
 Reopen intake only for new qualifying evidence. No detector change,
 threshold selection, v3 access or phase promotion.
+
+## D-454 · Require evidence outside strict repeat support
+
+[Methods review](research/P6_field_capacity.md), [capacity bounds](generated/P6_field_capacity.md)
+and [independent checks](audits/P6_field_capacity_review.md).
+A feasible sample from this roster alone would require both fields.
+Even maximal overlap with the compatible later visit pairs leaves some
+required deblended representatives outside that support. No threshold
+or identity follows from this count. Reopen only for independently
+validated error and correspondence evidence under D-453. Preserve the
+cohort rules, detector and sealed holdout.

@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-28 10:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 10:58 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-454 complete. [Targeted evidence review](research/P6_field_capacity.md),
+  [minimum coverage needed](generated/P6_field_capacity.md) and
+  [independent checks](audits/P6_field_capacity_review.md). Prior checkpoint
+  faac7e6. Generator cf8027f. Both fields and some deblended rows
+  beyond strict repeat support are necessary for the current roster.
+- No new groups qualified. No field rescreen, raw catalogue download,
+  new survey data, model change, training, submission or v3 access.
+  The comparison in D-453 remains untested. No active research jobs.
+  Use projects/Lenser and leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-453 complete at parent e10ff6e. [Comparison and decision](research/P6_D453_comparison.md)
   and [independent checks](audits/P6_D453_review.md). Keep the superior-model
   objective. No matched performance gain established. Native on selected
@@ -1121,15 +1132,16 @@ Updated: 2026-12-28 10:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Read [D-453](research/P6_D453_comparison.md) and its [review](audits/P6_D453_review.md).
-  Reopen intake only for new documented calibration and provenance
-  evidence. Otherwise stop. No repeated survey, downloads, retired-scene
-  selection, training or holdout access.
-- If that evidence arrives, audit rights, prior use, physical grouping
-  and the expanded precision and power requirements before allocating
-  anything. Preserve locked surplus and separate learning and calibration.
-  Only after approval and qualification, run the [geometry diagnostic](research/P6_field.md)
-  before changing the detector. Keep the classifier registration separate.
+- Start with the [D-454 evidence checklist](research/P6_field_capacity.md#what-evidence-would-change-the-decision).
+  Stop unless new, documented independent calibration becomes available
+  for difficult pairs outside strict repeat support in both populations,
+  or a new licensed release supplies equivalent evidence. No repeat
+  footprint or instrument survey, downloads or retired-scene selection.
+- With new evidence only, review reference ancestry, blind component
+  recovery, transfer to real neighbours, simultaneous risks and usable
+  coverage. Reconcile prior use and the expanded [D-453 design](research/P6_D453_comparison.md)
+  before allocation. Preserve separate learning and calibration groups,
+  locked surplus and the [geometry-first test](research/P6_field.md).
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1188,6 +1200,9 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_field_capacity.md docs/generated/P6_field_capacity.md docs/audits/P6_field_capacity_review.md
+.venv/bin/python scripts/s3_field_capacity_report.py | diff -u docs/generated/P6_field_capacity.md -
+.venv/bin/python -m pytest -q tests/test_s3_field_capacity.py
 cat docs/research/P6_D453_comparison.md docs/audits/P6_D453_review.md
 cat docs/research/P6_field.md docs/research/P6_D437_plan.md docs/research/P6_field_outskirts.md
 .venv/bin/python scripts/make_readme.py --check

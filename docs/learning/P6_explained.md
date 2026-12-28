@@ -1776,3 +1776,15 @@ the hidden marks and the false alarms on photos without a mark.
 Both methods have to use the same observations. We need galaxies
 that played no part in designing the search before we can tell
 whether a change really helps.
+
+### Why the easiest galaxies cannot fill the sample
+
+Imagine a photo where two bright patches touch. They could be two
+galaxies, or two bright knots in one galaxy. If two catalogues agree
+that light is there but disagree about how many objects it belongs
+to, counting names can give us the wrong answer.
+
+We [counted how far the simpler cases could take us](../generated/P6_field_capacity.md).
+Even giving the repeat observations every possible advantage leaves
+some difficult cases without that check. We need an independent way
+to tell when the software split one object or merged several.
