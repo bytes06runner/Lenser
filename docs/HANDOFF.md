@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-29 00:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 01:02 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-467 from `5fbdbf5`. **BLOCKED for foreground measurement and geometry.**
+  [Spectral evidence and test](research/P6_D467.md) ·
+  [Independent review](audits/P6_D467_review.md).
+  VLT/X-shooter OB2 shows foreground light between S1 and S2. Hubble
+  information enters the published extraction and galaxy light can
+  enter the offset sky. [Code](../src/lenser/foreground_share.py)
+  introduced in `bd023c5` bounds a common-aperture fraction given
+  independent contrast and colour intervals. No Refsdal fraction,
+  position, new group or detector improvement measured. No acquisition,
+  outreach, training, GPU or holdout access. Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-466 from `4c1d1f2`. **BLOCKED for reference use and geometry.**
   [Decision and conditional pilot](research/P6_D466.md),
   [ancestry](generated/P6_refsdal_ancestry.md), [review](audits/P6_D466_review.md).
@@ -1268,23 +1280,23 @@ Updated: 2026-12-29 00:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- STOP at D-466 for owner review of the [single expert question](research/P6_D466.md#one-expert-question-for-owner-review-only).
-  No contact, archive request, fresh search or data acquisition. Keep
-  the v3 holdout sealed and all previous cohort exclusions intact.
-- Only with explicit approval and a viable independent measurement,
-  verify visit and reduction ancestry, reuse rights and prior-use
-  exclusions before any [pilot](research/P6_D466.md#smallest-decisive-experiment-proposed-only).
-  Require independent foreground and host constraints, registered
-  bounds and separate pixel approval. Retire any pilot block.
-- Only a licensed, independently validated component record can reopen
-  [D-465](research/P6_D465.md#the-single-item-needed-to-proceed). Keep
-  the [D-459 geometry rule](generated/P6_D459_geometry.md) and disjoint
-  [D-453 blind comparison](research/P6_D453_comparison.md). No pilot
-  counts toward either sample. Neither run is authorized.
+- STOP at D-467. Only with explicit owner approval, check metadata
+  for [X-shooter OB2](research/P6_D467.md#one-proposed-test-subject-to-approval).
+  Require original on and offset exposures, independent acquisition
+  astrometry, sky and calibration support, lineage and rights. No
+  contact, generic search, data request or pixel access now.
+- If that gate passes, register the bounded spectral test, controls
+  and uncertainty limits before separate pixel approval. An aperture
+  constraint alone cannot qualify a map. Preserve the [D-466 spatial
+  checks and block retirement](research/P6_D466.md#evidence-required-before-reopening).
+- Keep the [D-465 reopening rule](research/P6_D465.md#the-single-item-needed-to-proceed),
+  [D-459 geometry gate](generated/P6_D459_geometry.md) and disjoint
+  [D-453 comparison](research/P6_D453_comparison.md). No pilot source
+  may enter those samples. No detector changes. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- The unresolved expert issue is how to bound foreground light without
-  using the hidden image or the Refsdal fit. No pending run or outreach.
+- The only pending owner decision is whether to authorize a metadata-only
+  check of the OB2 inputs. No pending run or outreach.
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1303,6 +1315,9 @@ Updated: 2026-12-29 00:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-467 focused tests and pinned report replays passed. Independent
+  reviewers checked the literature and conditional mathematics. All
+  kept execution blocked. [Scope](audits/P6_D467_review.md).
 - D-466 baseline suite passed in an isolated checkout. Independent
   reconstruction matched the exposure lists and offline replay. Both
   science reviewers rechecked the revised design and kept the gate
@@ -1353,7 +1368,10 @@ Updated: 2026-12-29 00:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Read the next build sheet first. Later commands are optional.
+# Start here. The evidence gate is closed. Older commands below are historical.
+cat docs/research/P6_D467.md docs/audits/P6_D467_review.md docs/research/P6_D466.md
+.venv/bin/python -m pytest -q tests/test_foreground_share.py tests/test_s3_refsdal_ancestry.py
+# Older development checks follow. Do not run this whole block.
 cat docs/research/P6_field_spectral_overlap.md docs/audits/P6_field_spectral_overlap_review.md
 .venv/bin/python -m pytest -q tests/test_s3_field_spectral_overlap.py
 cat docs/research/P6_field_capacity.md docs/generated/P6_field_capacity.md docs/audits/P6_field_capacity_review.md

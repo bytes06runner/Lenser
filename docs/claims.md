@@ -99,3 +99,9 @@ paper claim.
 and documented UVIS visits. Usable overlap and independently validated
 F814W component light remain UNCLEAR. No host qualified. The proposed
 test has no experimental result. No geometry or localization claim.
+
+[D-467](research/P6_D467.md) · [Review](audits/P6_D467_review.md).
+PASS for a published foreground trace and the conditional aperture
+calculation. The foreground share of the ACS image and the host
+centre remain UNCLEAR. No independent component map, eligible group,
+detector improvement or new paper claim.

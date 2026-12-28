@@ -1742,3 +1742,16 @@ No new source assignment, model change or sealed access.
   design only. [Expert question for owner review](research/P6_D466.md#one-expert-question-for-owner-review-only).
   No acquisition, outreach, training, GPU or holdout access. Leave
   AGENTS.md untracked.
+
+## 2026-12-29 01:02 IST | P6 Stage 3 | D-467 | bd023c5
+
+- D-467 from `5fbdbf5`. **BLOCKED for foreground measurement and geometry.**
+  [Spectral evidence and test](research/P6_D467.md) ·
+  [Independent review](audits/P6_D467_review.md).
+  VLT/X-shooter OB2 shows foreground light between S1 and S2. Hubble
+  information enters the published extraction and galaxy light can
+  enter the offset sky. [Code](../src/lenser/foreground_share.py)
+  introduced in `bd023c5` bounds a common-aperture fraction given
+  independent contrast and colour intervals. No Refsdal fraction,
+  position, new group or detector improvement measured. No acquisition,
+  outreach, training, GPU or holdout access. Leave AGENTS.md untracked.

@@ -405,3 +405,15 @@ No figure, reconstructed map or labels were copied or adapted. Neither
 the preprint nor archive policy establishes rights to a complete
 adjudication record. Require explicit terms for annotation, processing,
 reproduction and sharing of decisions, disagreements and rejects.
+
+## D-467 · Refsdal spectroscopy literature
+
+[Sources and scope](research/P6_D467.md#what-the-published-measurements-establish).
+Literature review and original algebra only. No external code, image,
+spectrum, figure, table or annotation ingested. No archive query.
+Publication establishes neither product availability nor permission
+to redistribute derived records. Before any intake, check the particular
+ESO science, acquisition and calibration products and any ancillary
+templates for release status, acknowledgement requirements and rights
+to process, reproduce and share derivatives, including failed attempts.
+The same checks apply to any proposed independent comparison.

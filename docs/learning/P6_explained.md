@@ -1966,3 +1966,19 @@ mistake our error for a halo. We need an independent way to limit that
 shift. [The observation list](../generated/P6_refsdal_ancestry.md)
 shows which files belong together. [The proposal](../research/P6_D466.md)
 explains what would have to be measured. No new galaxies were approved.
+
+### D-467 · Using a spectrum to separate overlapping light
+
+The light from the foreground galaxy has dips at wavelengths where
+stars absorb light. The distant spiral has its own pattern, shifted by
+a different amount. If we know how strong a dip could be in each galaxy,
+we can ask which mixtures explain the dip we see. The [calculator](../../src/lenser/foreground_share.py)
+keeps the full range of answers. A weak or shared feature may tell us
+very little. To estimate what Hubble sees through its wider filter, we
+also need to know each galaxy's colour.
+
+A slit collects light across a narrow strip of sky. Even with the right
+amount for the strip, we can assign too much light on the left and too
+little on the right. That can move the apparent centre. [D-467](../research/P6_D467.md)
+explains why seeing the foreground in the published spectrum helps
+choose a test but leaves the small-halo search unchanged.

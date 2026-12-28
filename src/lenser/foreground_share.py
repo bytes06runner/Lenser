@@ -23,7 +23,8 @@ def continuum_share(*, observed: Interval, foreground: Interval, host: Interval)
 
     Each contrast is a ratio of the same two linear measurements L/C.
     Contributions to C are nonnegative with positive total. Templates
-    bound the contrasts of components when present. Signed L is allowed.
+    bound contrasts for positive C. At zero C require zero L or handle
+    the extra signal separately before this calculation. Signed L is allowed.
     Raise on an inconsistent mixture, never return a best-fitting split.
     """
     t, f, h = map(_checked, (observed, foreground, host))

@@ -6419,3 +6419,25 @@ licence covering the required failed cases. Geometry remains blocked.
 Stop for owner review. A masked prediction pilot can falsify a proposed
 reference only after independent provenance, physical constraints,
 rights and approval. No change to source, detector or holdout rules.
+
+## D-467 · Test a spectral measurement before using a foreground model
+
+[Evidence and calculation](research/P6_D467.md) · [Audit](audits/P6_D467_review.md)
+
+The OB2 spectrum shows the foreground lens between S1 and S2. Its
+published extraction uses Hubble information, and the offset frames
+can contain galaxy light. The priority is to learn whether independent
+sky estimation, slit placement and light calibration are possible
+before seeking spectra. Use the existing Hubble profile only as a
+comparison after unblinding.
+
+`foreground_share.py` bounds how much of a spectrum can come from
+the foreground by checking which mixtures of line strengths could
+give the observed contrast. It converts that range to a band fraction
+only with bounded, positive colour conversions for the same aperture.
+It uses exact fractions to preserve endpoint cases. A contradictory
+mixture raises an error. The tests use algebraic examples only.
+
+BLOCKED for measurement and geometry. Even an exact aperture sum can
+hide a shift of the host centre. Keep the original block intact, the
+detector frozen and the holdout sealed. No acquisition or outreach.
