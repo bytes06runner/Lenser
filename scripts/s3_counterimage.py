@@ -112,7 +112,7 @@ def average(items):
     return {key: float(np.mean([row[key] for row in items])) for key in METRICS}
 
 
-def evaluate(systems, bins, cfg):
+def evaluate(systems, bins, cfg, *, image_metric=False):
     if len(bins) < 3:
         raise ValueError("insufficient blocks")
     folds = []
@@ -123,7 +123,7 @@ def evaluate(systems, bins, cfg):
         for arm in cfg["arms"]:
             rec = dict(attempts={}, failures=0)
             try:
-                p, active = model.fit(train, arm, cfg)
+                p, active = model.fit(train, arm, cfg, image_metric=image_metric)
                 rec.update(params=p.tolist(), bounds=active)
             except (ValueError, RuntimeError, np.linalg.LinAlgError) as err:
                 rec["fit_error"] = str(err)

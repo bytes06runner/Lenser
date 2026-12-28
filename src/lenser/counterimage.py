@@ -81,7 +81,30 @@ def predict(anchor, ratio, p):
     return x[~known]
 
 
-def fit(systems, arm, cfg):
+def jacobian(x, ratio, p):
+    """Derivative of the source location with respect to the observed position."""
+    q, shear = matrices(p)
+    v = x @ q
+    r = np.sqrt(p[1]**2 + np.sum(x*v, axis=-1))[..., None, None]
+    outer = v[..., :, None] * v[..., None, :]
+    return np.eye(2) - np.asarray(ratio)[..., None, None]*(shear + p[0]*(q/r - outer/r**3))
+
+
+def shifts(beta, jac):
+    """Least image-plane shifts to a common source, linearized at measured rays."""
+    n = len(beta)
+    idx = np.arange(n-1)
+    a = np.zeros((n-1, 2, n, 2))
+    a[:, :, 0] = -jac[0]
+    a[idx, :, idx+1] = jac[1:]
+    delta, _, rank, _ = np.linalg.lstsq(a.reshape(2*(n-1), 2*n),
+                                         (beta[0]-beta[1:]).ravel(), rcond=None)
+    if n < 2 or rank != 2*(n-1) or not np.isfinite(delta).all():
+        raise ValueError("rank-deficient image shifts")
+    return delta.reshape(n, 2)
+
+
+def fit(systems, arm, cfg, *, image_metric=False):
     """Fit only training systems. Marginal source location is the group mean."""
     axes = {"round_shear": [0, 1, 4, 5], "oval_shear": list(range(6)),
             "oval_only": [0, 1, 2, 3]}[arm]
@@ -103,6 +126,10 @@ def fit(systems, arm, cfg):
 
     def residual(v):
         b = trace(x, ratio, full(v))
+        if image_metric:
+            jac = jacobian(x, ratio, full(v))
+            delta = np.vstack([shifts(b[i:i+k], jac[i:i+k]) for i, k in zip(start, n)])
+            return (delta/np.sqrt(n[group, None])).ravel()
         mean = np.add.reduceat(b, start, axis=0)/n[:, None]
         return ((b-mean[group])/np.sqrt(n[group, None])).ravel()
 

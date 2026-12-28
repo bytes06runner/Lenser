@@ -65,3 +65,26 @@ def test_no_duplicate_repair_and_transitive_partition():
     assert log["5"]["reasons"] == ["duplicate_tag"]
     assert log["4"]["reasons"] == ["redshift_conflict"]
     assert m.blocks(kept, cfg) == [["0", "1", "2"], ["3"]]
+
+
+def test_linearized_image_correction_and_anchor_invariance():
+    p = [18., 1.7, .1, -.17, .12, -.04]
+    x = np.array([[1., -8.], [11., 4.], [3., 8.]])
+    ratio = .8
+    jac = c.jacobian(x, ratio, p)
+    h = 1e-5
+    for i, direction in enumerate(np.eye(2)):
+        diff = (c.trace(x+h*direction, ratio, p)-c.trace(x-h*direction, ratio, p))/(2*h)
+        np.testing.assert_allclose(diff, jac[:, :, i], atol=1e-8)
+    b = c.trace(x, ratio, p)
+    delta = c.shifts(b, jac)
+    np.testing.assert_allclose(c.shifts(b[::-1], jac[::-1])[::-1], delta, atol=1e-9)
+    m = np.linalg.inv(jac)
+    w = m.transpose(0, 2, 1) @ m
+    source = np.linalg.solve(w.sum(axis=0), np.einsum("nij,nj->i", w, b))
+    np.testing.assert_allclose(delta, np.einsum("nij,nj->ni", m, source-b), atol=1e-9)
+
+
+def test_singular_system_fails():
+    with pytest.raises(ValueError, match="rank"):
+        c.shifts(np.zeros((2, 2)), np.zeros((2, 2, 2)))
