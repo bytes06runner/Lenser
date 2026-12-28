@@ -1,0 +1,1101 @@
+{
+  "provenance": {
+    "config": {
+      "cluster_config_sha256": "ba3d097e6aaa3b82a69463390c7b667b16476f3622acd20404e2cadf71ccc24c",
+      "endpoint": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync",
+      "extra_pin": "b8941e7e89fdbad8d695f7b63751e7e2a55a27ad",
+      "extra_sha256": "bee69d56f257f5e346616d097e99d41f9aa2c3ce2941afcb0db686c425df021d",
+      "literature": {
+        "cone_arcsec": 60,
+        "fields": [
+          [
+            "HE 0435-5304",
+            "04:36:50.8",
+            "-52:58:49"
+          ],
+          [
+            "HE 0153-4520",
+            "01:55:13.2",
+            "-45:06:12"
+          ],
+          [
+            "RXS J02282-4057",
+            "02:28:15.2",
+            "-40:57:16"
+          ],
+          [
+            "PKS 0405-12",
+            "04:07:48.5",
+            "-12:11:36"
+          ],
+          [
+            "HE 0238-1904",
+            "02:40:32.6",
+            "-18:51:51"
+          ],
+          [
+            "3C 57",
+            "02:01:57.1",
+            "-11:32:34"
+          ],
+          [
+            "PKS 0552-640",
+            "05:52:24.6",
+            "-64:02:11"
+          ],
+          [
+            "PB 6291",
+            "01:10:16.3",
+            "-02:18:51"
+          ],
+          [
+            "Q 0107-0235",
+            "01:10:13.2",
+            "-02:19:53"
+          ],
+          [
+            "HE 0439-5254",
+            "04:40:11.9",
+            "-52:48:18"
+          ],
+          [
+            "HE 1003+0149",
+            "10:05:35.2",
+            "+01:34:44"
+          ],
+          [
+            "TEX 0206-048",
+            "02:09:30.8",
+            "-04:38:27"
+          ],
+          [
+            "Q 1354+048",
+            "13:57:26.2",
+            "+04:35:41"
+          ],
+          [
+            "Q 1435-0134",
+            "14:37:48.2",
+            "-01:47:11"
+          ],
+          [
+            "PG 1522+101",
+            "15:24:24.5",
+            "+09:58:30"
+          ],
+          [
+            "PKS 0232-04",
+            "02:35:07.2",
+            "-04:02:05"
+          ]
+        ],
+        "fields_source": "https://arxiv.org/pdf/2303.16933v2#page=4",
+        "max_shift_arcsec": 5,
+        "parent_galaxies": 413,
+        "parent_source": "https://arxiv.org/pdf/2409.15423v1#page=3",
+        "published_fields": 16,
+        "side_arcmin": 1
+      },
+      "literature_sha256": "0d7826a602eed926457d031a60f52e59cdd839595f1fe7251198f0029535b754",
+      "parameters": {
+        "FORMAT": "csv",
+        "LANG": "ADQL",
+        "MAXREC": 50000,
+        "REQUEST": "doQuery"
+      },
+      "parent": "51da31b4cb23216d34f37b8618c68cb65eba2edd",
+      "parent_sha256": "e4886113f81bbe1f8317233388948c302afbba9bbd39e96478ffc9f09fc05a00",
+      "previous": {
+        "data/raw/euclid_q1_sled/q1_discovery_engine_lens_catalog.csv": "ee5e60cd507413eabf3da8ffa37a3c527212da00feb29083cf516a86d6f26877",
+        "results/p6/s3_sources_train_v1.json": "ef33426ff52c69d77c17cbaa52df01bd0fd4d3d6f5a133cdcab607e5adfee5ff",
+        "results/p6/s3_sources_val_v1.json": "88afd42c393569e0708739a27aa65eba8521967d1823a0666032ba8c01914262",
+        "results/p6/stage2_data_k1_real_v1.json": "bcff7fbea35e9687d4547376d04f460f0f8b197a68cea36cca112fc002537bd1",
+        "results/u11/fetch_euclid_q1_v1.json": "76d6a0e867a13d843378fc318cfaa51b15be6d092b9e8829db0ad27d6c62a579",
+        "results/u11/fetch_hst_slacs_v1.json": "60b42d05c83a82c3a9b2d211532a947f8155c48df522be26f0fc7d1755a48072"
+      },
+      "receipts": {
+        "00_count.csv": {
+          "bytes": 8,
+          "field": "HE 0435-5304",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',69.21166667,-52.98027778,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:00.408313+00:00",
+          "sha256": "82642275942d0079f6033d8b3780bc8c4530e33a9427672b426261bb848d347c"
+        },
+        "00_rows.csv": {
+          "bytes": 1305,
+          "field": "HE 0435-5304",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',69.21166667,-52.98027778,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:15:01.242362+00:00",
+          "sha256": "84d0b81dbb8b13a21b988cf9fa432a07e54442f8d26aa0c2f30db32207d374b7"
+        },
+        "01_count.csv": {
+          "bytes": 8,
+          "field": "HE 0153-4520",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',28.80500000,-45.10333333,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:13:59.122366+00:00",
+          "sha256": "82642275942d0079f6033d8b3780bc8c4530e33a9427672b426261bb848d347c"
+        },
+        "01_rows.csv": {
+          "bytes": 1325,
+          "field": "HE 0153-4520",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',28.80500000,-45.10333333,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:15:00.954713+00:00",
+          "sha256": "31985f777927b4ec94c54987ae319126b27f31c70d1b126dc5a57a1a7a4c8534"
+        },
+        "02_count.csv": {
+          "bytes": 8,
+          "field": "RXS J02282-4057",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',37.06333333,-40.95444444,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:13:57.413815+00:00",
+          "sha256": "82642275942d0079f6033d8b3780bc8c4530e33a9427672b426261bb848d347c"
+        },
+        "02_rows.csv": {
+          "bytes": 1309,
+          "field": "RXS J02282-4057",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',37.06333333,-40.95444444,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:13:51.994369+00:00",
+          "sha256": "d69772957bd1bc0f25746d52c91d7432933564ef6f6f913436c74d1e0295b38d"
+        },
+        "03_count.csv": {
+          "bytes": 8,
+          "field": "PKS 0405-12",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',61.95208333,-12.19333333,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:13:57.893095+00:00",
+          "sha256": "82642275942d0079f6033d8b3780bc8c4530e33a9427672b426261bb848d347c"
+        },
+        "03_rows.csv": {
+          "bytes": 1329,
+          "field": "PKS 0405-12",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',61.95208333,-12.19333333,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:13:53.160387+00:00",
+          "sha256": "7880de384321c5c0e2784beeaedd459c950f68201a47b7fe6ff5f38f37914bb2"
+        },
+        "04_count.csv": {
+          "bytes": 8,
+          "field": "HE 0238-1904",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',40.13583333,-18.86416667,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:09.578077+00:00",
+          "sha256": "531eeb168972c1b835c39759b7fa7b86feeafa08f6cb30a8d3c62c8d1c6b59fc"
+        },
+        "04_rows.csv": {
+          "bytes": 2533,
+          "field": "HE 0238-1904",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',40.13583333,-18.86416667,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:04.741286+00:00",
+          "sha256": "1fb2ab78d49775b070a7ce26bf7e3acc5f195dbc6d62dab4c19cc4c25161fc7a"
+        },
+        "05_count.csv": {
+          "bytes": 8,
+          "field": "3C 57",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',30.48791667,-11.54277778,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:11.581114+00:00",
+          "sha256": "531eeb168972c1b835c39759b7fa7b86feeafa08f6cb30a8d3c62c8d1c6b59fc"
+        },
+        "05_rows.csv": {
+          "bytes": 2563,
+          "field": "3C 57",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',30.48791667,-11.54277778,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:07.692133+00:00",
+          "sha256": "c2b431ec0514b747a86dfff004e85f4b723e8cc221787b7259a8b604e2b32a0a"
+        },
+        "06_count.csv": {
+          "bytes": 8,
+          "field": "PKS 0552-640",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',88.10250000,-64.03638889,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:16:46.136246+00:00",
+          "sha256": "531eeb168972c1b835c39759b7fa7b86feeafa08f6cb30a8d3c62c8d1c6b59fc"
+        },
+        "06_rows.csv": {
+          "bytes": 2483,
+          "field": "PKS 0552-640",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',88.10250000,-64.03638889,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:16:24.291038+00:00",
+          "sha256": "70392ccfa44a30a609e813e6b18ec673058a7cab2a037efbcb714286623da42f"
+        },
+        "07_count.csv": {
+          "bytes": 8,
+          "field": "PB 6291",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',17.56791667,-2.31416667,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:15.233521+00:00",
+          "sha256": "531eeb168972c1b835c39759b7fa7b86feeafa08f6cb30a8d3c62c8d1c6b59fc"
+        },
+        "07_rows.csv": {
+          "bytes": 2547,
+          "field": "PB 6291",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',17.56791667,-2.31416667,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:11.435564+00:00",
+          "sha256": "82aacd7ae0d5b1937ea056379fe2fa7000974439f89d703f4e1e44c0d7892766"
+        },
+        "08_count.csv": {
+          "bytes": 8,
+          "field": "Q 0107-0235",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',17.55500000,-2.33138889,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:17.601797+00:00",
+          "sha256": "531eeb168972c1b835c39759b7fa7b86feeafa08f6cb30a8d3c62c8d1c6b59fc"
+        },
+        "08_rows.csv": {
+          "bytes": 2547,
+          "field": "Q 0107-0235",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',17.55500000,-2.33138889,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:13.493547+00:00",
+          "sha256": "82aacd7ae0d5b1937ea056379fe2fa7000974439f89d703f4e1e44c0d7892766"
+        },
+        "09_count.csv": {
+          "bytes": 9,
+          "field": "HE 0439-5254",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',70.04958333,-52.80500000,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:28.646094+00:00",
+          "sha256": "19be88c00845c0a42f749840ed8f4bff28cb6d96db26cc4ef09be1d1614e35f6"
+        },
+        "09_rows.csv": {
+          "bytes": 3699,
+          "field": "HE 0439-5254",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',70.04958333,-52.80500000,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:21.612032+00:00",
+          "sha256": "b77966e64a85083d571b8cd971b98e622bdd8ba2e878be5d7f8c50a287158863"
+        },
+        "11_count.csv": {
+          "bytes": 9,
+          "field": "TEX 0206-048",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',32.37833333,-4.64083333,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:26.668894+00:00",
+          "sha256": "a075e1f3d64d9bf3400c33461f0cda95b355af26d9ec3b79570745be84d108e0"
+        },
+        "11_rows.csv": {
+          "bytes": 14415,
+          "field": "TEX 0206-048",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',32.37833333,-4.64083333,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:21.242924+00:00",
+          "sha256": "10398711fea70199ab122238d473c0e1ede22264961bba5701ec0719bcc046a5"
+        },
+        "12_count.csv": {
+          "bytes": 8,
+          "field": "Q 1354+048",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',209.35916667,4.59472222,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:22.618982+00:00",
+          "sha256": "531eeb168972c1b835c39759b7fa7b86feeafa08f6cb30a8d3c62c8d1c6b59fc"
+        },
+        "12_rows.csv": {
+          "bytes": 2479,
+          "field": "Q 1354+048",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',209.35916667,4.59472222,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:20.715833+00:00",
+          "sha256": "34df3d2f32b5c183dbd728413eddcb03ab429f13ab33446014f903f2bd37a692"
+        },
+        "13_count.csv": {
+          "bytes": 8,
+          "field": "Q 1435-0134",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',219.45083333,-1.78638889,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:29.911610+00:00",
+          "sha256": "82642275942d0079f6033d8b3780bc8c4530e33a9427672b426261bb848d347c"
+        },
+        "13_rows.csv": {
+          "bytes": 1339,
+          "field": "Q 1435-0134",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',219.45083333,-1.78638889,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:27.658625+00:00",
+          "sha256": "826484b17792b7642898a231dfb3eb4ece6b9df1d453da554fd493ce929c5e4f"
+        },
+        "14_count.csv": {
+          "bytes": 8,
+          "field": "PG 1522+101",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',231.10208333,9.97500000,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:31.421755+00:00",
+          "sha256": "531eeb168972c1b835c39759b7fa7b86feeafa08f6cb30a8d3c62c8d1c6b59fc"
+        },
+        "14_rows.csv": {
+          "bytes": 2475,
+          "field": "PG 1522+101",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',231.10208333,9.97500000,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:29.582045+00:00",
+          "sha256": "ffab959ce0ce0cae4d359557bab91e5191f383a2cec5706da06eef9fcf9d034a"
+        },
+        "15_count.csv": {
+          "bytes": 8,
+          "field": "PKS 0232-04",
+          "query": "SELECT COUNT(*) AS nrows FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',38.78000000,-4.03472222,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:35.814396+00:00",
+          "sha256": "531eeb168972c1b835c39759b7fa7b86feeafa08f6cb30a8d3c62c8d1c6b59fc"
+        },
+        "15_rows.csv": {
+          "bytes": 2507,
+          "field": "PKS 0232-04",
+          "query": "SELECT o.observationID,o.proposal_id,o.instrument_name,o.algorithm_name,p.productID,p.energy_bandpassName,p.position_bounds,p.time_exposure FROM caom2.Observation AS o JOIN caom2.Plane AS p ON o.obsID=p.obsID WHERE o.collection='HST' AND o.algorithm_name='exposure' AND 1=INTERSECTS(p.position_bounds,CIRCLE('ICRS',38.78000000,-4.03472222,0.0166666667)) AND p.energy_bandpassName LIKE '%F814W%' AND o.instrument_name='ACS/WFC'",
+          "retrieved_utc": "2026-12-28T11:14:32.788624+00:00",
+          "sha256": "01c98a8c53299868cd25150959e48e6beb0ef246c6a9ce20c177e6a3679c770b"
+        }
+      }
+    },
+    "config_sha256": "865b53ee28f106c07b91607c5df34503f808323846b553a588c6f3dfe0f9ee22",
+    "created_utc": "2026-12-28T11:18:27+00:00",
+    "dataset_version": "MUSEQuBES-CADC/0d7826a602eed926457d031a60f52e59cdd839595f1fe7251198f0029535b754",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_muse_fields.py",
+      "sha256": "9f88fd15d005fb727c7e5803b5586f1aea7bef519d890d6947d3cce5f3229a46",
+      "tracked": true
+    },
+    "git_commit": "f510bc249250b742ab6f8538bffb334c8cde26b1",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "fields": {
+      "3C 57": {
+        "center": [
+          30.487916666666663,
+          -11.542777777777777
+        ],
+        "clear": true,
+        "other_margin": 7.093841498055564,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 116.42784496281533,
+            "min_deg": 119.45629674250178,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 24.349936551980154,
+            "min_deg": 24.39505499833326,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 4.903140974193141,
+            "min_deg": 4.94825942054625,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "HE 0153-4520": {
+        "center": [
+          28.804999999999996,
+          -45.10333333333333
+        ],
+        "clear": true,
+        "other_margin": 25.582992025496438,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 110.16487781566845,
+            "min_deg": 113.1933295953549,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 18.361749355184436,
+            "min_deg": 18.406867801537544,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 37.125493081335804,
+            "min_deg": 37.17061152768891,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "HE 0238-1904": {
+        "center": [
+          40.13583333333332,
+          -18.86416666666667
+        ],
+        "clear": true,
+        "other_margin": 14.42229249533466,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 106.58032187961345,
+            "min_deg": 109.6087736592999,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 12.53152927019651,
+            "min_deg": 12.576647716549619,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 12.041118670322414,
+            "min_deg": 12.086237116675523,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "HE 0435-5304": {
+        "center": [
+          69.21166666666666,
+          -52.98027777777778
+        ],
+        "clear": true,
+        "other_margin": 27.5136000844822,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 83.28225056570741,
+            "min_deg": 86.31070234539386,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 2.413175656641769,
+            "min_deg": 2.458294102994878,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 46.908429270644916,
+            "min_deg": 46.953547716998024,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "HE 0439-5254": {
+        "center": [
+          70.04958333333333,
+          -52.805
+        ],
+        "clear": true,
+        "other_margin": 27.637176002811565,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 82.75564519175896,
+            "min_deg": 85.78409697144541,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 1.8785713609437333,
+            "min_deg": 1.9236898072968425,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 46.86880348280175,
+            "min_deg": 46.91392192915486,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "HE 1003+0149": {
+        "center": [
+          151.39666666666665,
+          1.5788888888888888
+        ],
+        "clear": false,
+        "other_margin": 31.453142349595982,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": -1.6060349760655728,
+            "min_deg": 1.4224168036208698,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 65.11127636417422,
+            "min_deg": 65.15639481052733,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 2.5770112554043467,
+            "min_deg": 2.622129701757456,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "PB 6291": {
+        "center": [
+          17.567916666666665,
+          -2.3141666666666665
+        ],
+        "clear": true,
+        "other_margin": 16.708438499624755,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 129.56185052105133,
+            "min_deg": 132.59030230073776,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 40.0657327418061,
+            "min_deg": 40.11085118815921,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 7.401556912501751,
+            "min_deg": 7.4466753588548595,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "PG 1522+101": {
+        "center": [
+          231.1020833333333,
+          9.975
+        ],
+        "clear": true,
+        "other_margin": 44.48365726391372,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 77.71168544751262,
+            "min_deg": 80.74013722719907,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 58.83420685495808,
+            "min_deg": 58.87932530131119,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 8.699619884030673,
+            "min_deg": 8.744738330383782,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "PKS 0232-04": {
+        "center": [
+          38.779999999999994,
+          -4.034722222222222
+        ],
+        "clear": true,
+        "other_margin": 4.170770839554341,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 108.40531105263891,
+            "min_deg": 111.43376283232536,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 25.42663817479467,
+            "min_deg": 25.47175662114778,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 6.131491499662372,
+            "min_deg": 6.176609946015481,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "PKS 0405-12": {
+        "center": [
+          61.95208333333332,
+          -12.193333333333333
+        ],
+        "clear": true,
+        "other_margin": 17.323191183012455,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 85.64727759385326,
+            "min_deg": 88.67572937353971,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 15.894906696280476,
+            "min_deg": 15.940025142633585,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 6.197119980278956,
+            "min_deg": 6.242238426632064,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "PKS 0552-640": {
+        "center": [
+          88.1025,
+          -64.0363888888889
+        ],
+        "clear": true,
+        "other_margin": 42.211399442090595,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 77.14505050395255,
+            "min_deg": 80.173502283639,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 4.848240129510058,
+            "min_deg": 4.893358575863167,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 60.90851880906535,
+            "min_deg": 60.95363725541846,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "Q 0107-0235": {
+        "center": [
+          17.555,
+          -2.3313888888888887
+        ],
+        "clear": true,
+        "other_margin": 16.718090992433368,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 129.5750140373555,
+            "min_deg": 132.60346581704192,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 40.064249721065835,
+            "min_deg": 40.10936816741894,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 7.398377299921682,
+            "min_deg": 7.443495746274791,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "Q 1354+048": {
+        "center": [
+          209.35916666666665,
+          4.594722222222222
+        ],
+        "clear": true,
+        "other_margin": 30.452255963746005,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 56.14072016429631,
+            "min_deg": 59.169171943982754,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 71.29857098645881,
+            "min_deg": 71.34368943281193,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 4.686217870334473,
+            "min_deg": 4.731336316687582,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "Q 1435-0134": {
+        "center": [
+          219.45083333333332,
+          -1.7863888888888888
+        ],
+        "clear": true,
+        "other_margin": 38.015213805525505,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 66.40316987982072,
+            "min_deg": 69.43162165950717,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 73.70185812086167,
+            "min_deg": 73.74697656721479,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 1.7646304435273263,
+            "min_deg": 1.8097488898804355,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "RXS J02282-4057": {
+        "center": [
+          37.06333333333333,
+          -40.95444444444445
+        ],
+        "clear": true,
+        "other_margin": 18.269582957926357,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 105.68157230315198,
+            "min_deg": 108.71002408283843,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 15.039955563647032,
+            "min_deg": 15.085074010000142,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 32.77754573923413,
+            "min_deg": 32.822664185587236,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      },
+      "TEX 0206-048": {
+        "center": [
+          32.37833333333333,
+          -4.640833333333333
+        ],
+        "clear": true,
+        "other_margin": 1.7586374563070732,
+        "radius": 0.02845177968644246,
+        "vetoes": {
+          "COSMOS field": {
+            "clearance_deg": 114.79296366570057,
+            "min_deg": 117.82141544538702,
+            "positions": 1,
+            "veto_deg": 3
+          },
+          "Euclid Q1 catalogue": {
+            "clearance_deg": 28.220669854374396,
+            "min_deg": 28.265788300727504,
+            "positions": 2584,
+            "veto_deg": 0.016666666666666666
+          },
+          "SLACS targets": {
+            "clearance_deg": 3.982387018957508,
+            "min_deg": 4.027505465310617,
+            "positions": 112,
+            "veto_deg": 0.016666666666666666
+          }
+        }
+      }
+    },
+    "hits": {
+      "3C 57": {
+        "jd8e06b2q": "14660",
+        "jd8e06b3q": "14660",
+        "jd8e06b5q": "14660",
+        "jd8e06b7q": "14660"
+      },
+      "HE 0153-4520": {
+        "jbz019thq": "13024",
+        "jbz019tjq": "13024"
+      },
+      "HE 0238-1904": {
+        "jd8e01fyq": "14660",
+        "jd8e01fzq": "14660",
+        "jd8e01g1q": "14660",
+        "jd8e01g3q": "14660"
+      },
+      "HE 0435-5304": {
+        "jbz022vqq": "13024",
+        "jbz022vsq": "13024"
+      },
+      "HE 0439-5254": {
+        "jbz023pfq": "13024",
+        "jbz023pkq": "13024",
+        "jcwi12ldq": "14269",
+        "jcwi12leq": "14269",
+        "jcwi12lgq": "14269",
+        "jcwi12liq": "14269"
+      },
+      "PB 6291": {
+        "jd8e02lrq": "14660",
+        "jd8e02lsq": "14660",
+        "jd8e02m0q": "14660",
+        "jd8e02m2q": "14660"
+      },
+      "PG 1522+101": {
+        "jcwi08idq": "14269",
+        "jcwi08ilq": "14269",
+        "jcwi08inq": "14269",
+        "jcwi08ipq": "14269"
+      },
+      "PKS 0232-04": {
+        "jcwi09brq": "14269",
+        "jcwi09bsq": "14269",
+        "jcwi09buq": "14269",
+        "jcwi09bwq": "14269"
+      },
+      "PKS 0405-12": {
+        "jbz042a8q": "13024",
+        "jbz042aaq": "13024"
+      },
+      "PKS 0552-640": {
+        "jcwi10q9q": "14269",
+        "jcwi10qaq": "14269",
+        "jcwi10qcq": "14269",
+        "jcwi10qeq": "14269"
+      },
+      "Q 0107-0235": {
+        "jd8e02lrq": "14660",
+        "jd8e02lsq": "14660",
+        "jd8e02m0q": "14660",
+        "jd8e02m2q": "14660"
+      },
+      "Q 1354+048": {
+        "jd8e03lkq": "14660",
+        "jd8e03llq": "14660",
+        "jd8e03lnq": "14660",
+        "jd8e03lpq": "14660"
+      },
+      "Q 1435-0134": {
+        "jbz027i4s": "13024",
+        "jbz027i5s": "13024"
+      },
+      "RXS J02282-4057": {
+        "jbz020kcq": "13024",
+        "jbz020kdq": "13024"
+      },
+      "TEX 0206-048": {
+        "j8qc23txq": "9760",
+        "j8qc23tyq": "9760",
+        "j8qc23ucq": "9760",
+        "j8qc23ueq": "9760",
+        "j8qc23uvq": "9760",
+        "j8qc23uxq": "9760",
+        "j8qc24lsq": "9760",
+        "j8qc24ltq": "9760",
+        "j8qc24maq": "9760",
+        "j8qc24mcq": "9760",
+        "j8qc25mmq": "9760",
+        "j8qc25mnq": "9760",
+        "j8qc25n4q": "9760",
+        "j8qc25n6q": "9760",
+        "jbsr01qdq": "12564",
+        "jbsr01qfq": "12564",
+        "jbsr01qiq": "12564",
+        "jbsr01qmq": "12564",
+        "jbsr02pzq": "12564",
+        "jbsr02q1q": "12564",
+        "jd8e05i5q": "14660",
+        "jd8e05i6q": "14660",
+        "jd8e05ibq": "14660",
+        "jd8e05idq": "14660"
+      }
+    },
+    "pairwise": {
+      "3C 57 / HE 0439-5254": 51.916597419323956,
+      "3C 57 / HE 1003+0149": 120.51410975219927,
+      "3C 57 / PB 6291": 15.731779063280218,
+      "3C 57 / PG 1522+101": 159.63524637561116,
+      "3C 57 / PKS 0232-04": 11.067955021929766,
+      "3C 57 / PKS 0552-640": 65.76009089566094,
+      "3C 57 / Q 0107-0235": 15.73196989198306,
+      "3C 57 / Q 1354+048": 172.9058507094536,
+      "3C 57 / Q 1435-0134": 163.9103054173196,
+      "3C 57 / TEX 0206-048": 7.093984891700867,
+      "HE 0153-4520 / 3C 57": 33.53455563693351,
+      "HE 0153-4520 / HE 0238-1904": 27.821983619293647,
+      "HE 0153-4520 / HE 0439-5254": 27.67716152125006,
+      "HE 0153-4520 / HE 1003+0149": 113.49428308314435,
+      "HE 0153-4520 / PB 6291": 43.86069917132614,
+      "HE 0153-4520 / PG 1522+101": 139.9291037721907,
+      "HE 0153-4520 / PKS 0232-04": 41.93150994989282,
+      "HE 0153-4520 / PKS 0405-12": 43.28623189216998,
+      "HE 0153-4520 / PKS 0552-640": 37.31980444375379,
+      "HE 0153-4520 / Q 0107-0235": 43.84638047513186,
+      "HE 0153-4520 / Q 1354+048": 139.43158268761513,
+      "HE 0153-4520 / Q 1435-0134": 132.1076232288766,
+      "HE 0153-4520 / RXS J02282-4057": 7.262299927019577,
+      "HE 0153-4520 / TEX 0206-048": 40.5262058427971,
+      "HE 0238-1904 / 3C 57": 11.780539191157963,
+      "HE 0238-1904 / HE 0439-5254": 41.05705428534618,
+      "HE 0238-1904 / HE 1003+0149": 110.5476381488659,
+      "HE 0238-1904 / PB 6291": 27.54738740806873,
+      "HE 0238-1904 / PG 1522+101": 166.10382029967613,
+      "HE 0238-1904 / PKS 0232-04": 14.831587957989406,
+      "HE 0238-1904 / PKS 0552-640": 55.32644255149539,
+      "HE 0238-1904 / Q 0107-0235": 27.54681416856155,
+      "HE 0238-1904 / Q 1354+048": 162.21489681064196,
+      "HE 0238-1904 / Q 1435-0134": 159.28156196377856,
+      "HE 0238-1904 / TEX 0206-048": 16.05664302688953,
+      "HE 0435-5304 / 3C 57": 51.627093334148206,
+      "HE 0435-5304 / HE 0153-4520": 27.171109657560116,
+      "HE 0435-5304 / HE 0238-1904": 40.82141556348419,
+      "HE 0435-5304 / HE 0439-5254": 0.47814088305606745,
+      "HE 0435-5304 / HE 1003+0149": 86.51254184421478,
+      "HE 0435-5304 / PB 6291": 66.01679104531709,
+      "HE 0435-5304 / PG 1522+101": 134.52406120779048,
+      "HE 0435-5304 / PKS 0232-04": 54.91109551735454,
+      "HE 0435-5304 / PKS 0405-12": 41.14210103792626,
+      "HE 0435-5304 / PKS 0552-640": 14.648939066239214,
+      "HE 0435-5304 / Q 0107-0235": 66.00871189729638,
+      "HE 0435-5304 / Q 1354+048": 121.59092557491027,
+      "HE 0435-5304 / Q 1435-0134": 119.78005102756605,
+      "HE 0435-5304 / RXS J02282-4057": 24.667032009690754,
+      "HE 0435-5304 / TEX 0206-048": 56.92371591842693,
+      "HE 0439-5254 / HE 1003+0149": 85.9884092307664,
+      "HE 0439-5254 / PG 1522+101": 134.45951544146726,
+      "HE 0439-5254 / PKS 0232-04": 55.089598126856714,
+      "HE 0439-5254 / Q 1354+048": 121.32361600160115,
+      "HE 0439-5254 / Q 1435-0134": 119.63037091263574,
+      "HE 0439-5254 / TEX 0206-048": 57.16508148897164,
+      "HE 1003+0149 / PG 1522+101": 79.53176587303832,
+      "HE 1003+0149 / PKS 0232-04": 112.61190661667591,
+      "HE 1003+0149 / Q 1354+048": 57.885205325831194,
+      "HE 1003+0149 / Q 1435-0134": 68.07028266673021,
+      "HE 1003+0149 / TEX 0206-048": 118.99127046863879,
+      "PB 6291 / HE 0439-5254": 66.3628814454588,
+      "PB 6291 / HE 1003+0149": 133.79449285430968,
+      "PB 6291 / PG 1522+101": 145.76351669620183,
+      "PB 6291 / PKS 0232-04": 21.191225152376635,
+      "PB 6291 / Q 0107-0235": -0.035382147645171905,
+      "PB 6291 / Q 1354+048": 167.95520914537425,
+      "PB 6291 / Q 1435-0134": 157.68413430829574,
+      "PB 6291 / TEX 0206-048": 14.907049192357208,
+      "PG 1522+101 / PKS 0232-04": 166.3521562731466,
+      "PKS 0405-12 / 3C 57": 30.724517328086925,
+      "PKS 0405-12 / HE 0238-1904": 21.97331669970611,
+      "PKS 0405-12 / HE 0439-5254": 41.070623782815915,
+      "PKS 0405-12 / HE 1003+0149": 89.73386046185828,
+      "PKS 0405-12 / PB 6291": 44.99206121619587,
+      "PKS 0405-12 / PG 1522+101": 169.06816807237257,
+      "PKS 0405-12 / PKS 0232-04": 24.268386520178918,
+      "PKS 0405-12 / PKS 0552-640": 54.912383036763906,
+      "PKS 0405-12 / Q 0107-0235": 45.00008328534821,
+      "PKS 0405-12 / Q 1354+048": 146.85006451492814,
+      "PKS 0405-12 / Q 1435-0134": 153.58104563443212,
+      "PKS 0405-12 / TEX 0206-048": 30.128548216918208,
+      "PKS 0552-640 / HE 0439-5254": 14.518015909754801,
+      "PKS 0552-640 / HE 1003+0149": 80.04451840759786,
+      "PKS 0552-640 / PB 6291": 79.4523853544627,
+      "PKS 0552-640 / PG 1522+101": 119.94914587992729,
+      "PKS 0552-640 / PKS 0232-04": 69.58350939550567,
+      "PKS 0552-640 / Q 0107-0235": 79.44217250645887,
+      "PKS 0552-640 / Q 1354+048": 107.30790506585863,
+      "PKS 0552-640 / Q 1435-0134": 105.07598161590533,
+      "PKS 0552-640 / TEX 0206-048": 71.37121108657722,
+      "Q 0107-0235 / HE 0439-5254": 66.35495772515648,
+      "Q 0107-0235 / HE 1003+0149": 133.80738628112974,
+      "Q 0107-0235 / PG 1522+101": 145.75530203422238,
+      "Q 0107-0235 / PKS 0232-04": 21.20252931372292,
+      "Q 0107-0235 / Q 1354+048": 167.9459070867844,
+      "Q 0107-0235 / Q 1435-0134": 157.66831825436333,
+      "Q 0107-0235 / TEX 0206-048": 14.916998800347185,
+      "Q 1354+048 / PG 1522+101": 22.161328808286935,
+      "Q 1354+048 / PKS 0232-04": 170.53238477406538,
+      "Q 1354+048 / Q 1435-0134": 11.875972531116345,
+      "Q 1435-0134 / PG 1522+101": 16.462940229797173,
+      "Q 1435-0134 / PKS 0232-04": 174.08350675770436,
+      "RXS J02282-4057 / 3C 57": 29.91776357578193,
+      "RXS J02282-4057 / HE 0238-1904": 22.18936937146077,
+      "RXS J02282-4057 / HE 0439-5254": 25.10772282359954,
+      "RXS J02282-4057 / HE 1003+0149": 109.15911763984221,
+      "RXS J02282-4057 / PB 6291": 42.39720156484129,
+      "RXS J02282-4057 / PG 1522+101": 146.57306610155948,
+      "RXS J02282-4057 / PKS 0232-04": 36.8950569546976,
+      "RXS J02282-4057 / PKS 0405-12": 36.034819640079874,
+      "RXS J02282-4057 / PKS 0552-640": 37.078810831170124,
+      "RXS J02282-4057 / Q 0107-0235": 42.38604727306291,
+      "RXS J02282-4057 / Q 1354+048": 142.93167628506347,
+      "RXS J02282-4057 / Q 1435-0134": 137.14697315741213,
+      "RXS J02282-4057 / TEX 0206-048": 36.49934523242312,
+      "TEX 0206-048 / PG 1522+101": 160.62865783820283,
+      "TEX 0206-048 / PKS 0232-04": 6.355087542966616,
+      "TEX 0206-048 / Q 1354+048": 176.93337924221117,
+      "TEX 0206-048 / Q 1435-0134": 170.39082815561952
+    },
+    "summary": {
+      "distinct_exposures": 68,
+      "fields_with_hits": 15,
+      "geometry": 185,
+      "intersections": 72,
+      "minimum_gap": 170,
+      "robust_cap": 15,
+      "stack_cap": 14,
+      "stacks": [
+        [
+          "3C 57"
+        ],
+        [
+          "HE 0153-4520"
+        ],
+        [
+          "HE 0238-1904"
+        ],
+        [
+          "HE 0435-5304"
+        ],
+        [
+          "HE 0439-5254"
+        ],
+        [
+          "PB 6291",
+          "Q 0107-0235"
+        ],
+        [
+          "PG 1522+101"
+        ],
+        [
+          "PKS 0232-04"
+        ],
+        [
+          "PKS 0405-12"
+        ],
+        [
+          "PKS 0552-640"
+        ],
+        [
+          "Q 1354+048"
+        ],
+        [
+          "Q 1435-0134"
+        ],
+        [
+          "RXS J02282-4057"
+        ],
+        [
+          "TEX 0206-048"
+        ]
+      ]
+    }
+  },
+  "schema": "lenser.results/v1"
+}
