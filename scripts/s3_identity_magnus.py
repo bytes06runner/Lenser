@@ -23,10 +23,14 @@ def keys(payload):
     text = payload.decode()
     fields, programmes = {}, {}
     field = ""
-    for name, cube, *_ in table(text, "S2.T1"):
-        field = name.upper() or field
-        if not cube:  # continuation of the previous row's proposal list
+    for name, cube, *rest in table(text, "S2.T1"):
+        if not cube:
+            # The proposal list can wrap and carry a citation on the next line.
+            # A new field or measurement on a blank cube row is ambiguous.
+            if not field or name or not rest or not rest[0] or any(rest[1:3]):
+                raise ValueError("ambiguous continuation")
             continue
+        field = name.upper() or field
         if not field or not cube.startswith("ADP.") or cube in fields:
             raise ValueError("ambiguous cube")
         fields[cube] = field

@@ -62,7 +62,7 @@ def test_publication_layout_and_bandpass():
             "<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>"
             for row in rows) + "</table></figure>")
 
-    cubes = figure("S2.T1", [["Field", "ADP.a"], ["", "", "other"], ["", "ADP.b"]])
+    cubes = figure("S2.T1", [["Field", "ADP.a"], ["", "", "other", "", "", "citation"], ["", "ADP.b"]])
     hubble = figure("S3.T2", [["FIELD", "", "", camera, band, key, ""]
                                for camera, band, key in [("ACS/WFC", "F814W", "1"),
                                                          ("ACS/WFC", "F606W", "2"),
@@ -74,3 +74,6 @@ def test_publication_layout_and_bandpass():
         extract.keys((cubes + cubes + hubble).encode())
     with pytest.raises(ValueError, match="ambiguous"):
         extract.keys((cubes.replace("ADP.b", "ADP.a") + hubble).encode())
+    bad = figure("S2.T1", [["Field", "ADP.a"], ["Other", "", "programme"]])
+    with pytest.raises(ValueError, match="continuation"):
+        extract.keys((bad + hubble).encode())
