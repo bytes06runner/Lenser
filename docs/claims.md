@@ -52,3 +52,7 @@ qualifies no new groups. No performance claim added or upgraded.
 A future claim requires independent identities and a locked comparison
 of detection with correct position at controlled smooth-image alarms
 against the [matched rivals](research/P6_D453_comparison.md).
+
+The [atlas check](research/P6_D459_source_check.md) found no verified
+independent group roster. Agreement on redshifts does not validate
+assignment of light to neighbouring galaxies. The claim remains blocked.

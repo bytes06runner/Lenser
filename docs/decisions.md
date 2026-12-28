@@ -6285,3 +6285,12 @@ records the block. Preserve allocation, decision thresholds and phase.
 After qualification, compare the same hidden smooth light under both
 ray mappings. A failed coverage or precision check leaves the cause
 unresolved. No detector training follows from this review.
+
+### D-459 follow-up · Check the inspection history before using the catalogue
+
+The [atlas evidence](research/P6_D459_source_check.md) identifies an
+inspection database worth asking about. Even a complete list of review
+decisions needs independent validation. Keep intake closed. Preserve
+the geometry minimum, disjoint evaluation and sealed v3. No new
+experiment, model claim or authorization follows. The
+[question for the curator](upstream/D459_atlas_request.md) remains unsent.

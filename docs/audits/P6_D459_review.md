@@ -50,3 +50,18 @@ The historical [blind summary](../generated/P6_arc_scale.md#guarded)
 was reproduced from archived development records. This checks the
 reporting chain only. No simulated image was regenerated. No claim
 was promoted in the [register](../claims.md).
+
+
+## Source follow-up from ac121b4
+
+[Evidence check](../research/P6_D459_source_check.md) and
+[owner draft](../upstream/D459_atlas_request.md). Separate physics,
+selection-bias and statistics reviewers agreed on BLOCKED for the
+experiment. Each checked the revisions. Physics required bounds on
+tracer motion, local shear, magnification and their uncertainties.
+The selection review separated spectral confirmation of surviving
+candidates from verification of rejected fragments. The statistics
+review required validation blocks independent of both methods and
+simultaneous risk bounds. The paper supports storage before consensus.
+Preservation of records before merges remains an open question.
+No object counts were used to assign sources.

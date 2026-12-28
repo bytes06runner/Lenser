@@ -1,7 +1,15 @@
 # HANDOFF
-Updated: 2026-12-28 14:45 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 15:41 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-459 source follow-up from ac121b4. [Atlas check](research/P6_D459_source_check.md)
+  and [review](audits/P6_D459_review.md#source-follow-up-from-ac121b4).
+  BLOCKED. MUSE Lensing Clusters records decisions before consensus.
+  Retention of pre-merge candidates and independent labels remains
+  unverified. No new sources, training, geometry run, sealed access
+  or outreach. No research job running. Keep AGENTS.md untracked.
+
+### Prior checkpoint
 - D-459 complete from 4f0cc02. [Research Director’s Report](research/P6_D459_director.md),
   [geometry calculation](generated/P6_D459_geometry.md) from b45a09c,
   [review](audits/P6_D459_review.md) and [unsent request](upstream/D459_reference_request.md).
@@ -1184,7 +1192,10 @@ Updated: 2026-12-28 14:45 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 ## Next 3 steps
 - Pause until an independent component record arrives for both fields or
   a distinct release meets the same [D-455 requirements](research/P6_field_spectral_overlap.md#evidence-required-to-reopen).
-  See the [owner draft](upstream/D459_reference_request.md). No automatic
+  The [atlas question](upstream/D459_atlas_request.md) is the most
+  specific lead. A public redshift catalogue or an unvalidated inspection
+  log alone cannot reopen intake. Retain the [original field request](upstream/D459_reference_request.md).
+  Both drafts are unsent. No automatic
   outreach, further survey, size sweep or training. No retired-source tuning.
 - Only after positive evidence review and separate approvals, verify
   rights, ancestry, full recovery attempts and signed error bounds,

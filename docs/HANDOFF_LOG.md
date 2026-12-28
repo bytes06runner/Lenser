@@ -1645,3 +1645,12 @@ Completed the interrupted [audit](audits/P6_D459_review.md) and
 the earlier evidence stop. The next useful input is the licensed
 independent component record specified in the [unsent draft](upstream/D459_reference_request.md).
 No new source assignment, model change or sealed access.
+
+## 2026-12-28 15:41 IST | P6 Stage 3 | D-459 source follow-up | ac121b4
+
+- D-459 source follow-up from ac121b4. [Atlas check](research/P6_D459_source_check.md)
+  and [review](audits/P6_D459_review.md#source-follow-up-from-ac121b4).
+  BLOCKED. MUSE Lensing Clusters records decisions before consensus.
+  Retention of pre-merge candidates and independent labels remains
+  unverified. No new sources, training, geometry run, sealed access
+  or outreach. No research job running. Keep AGENTS.md untracked.

@@ -256,3 +256,12 @@ and [mission acknowledgements](https://archive.stsci.edu/publishing/mission-ackn
 Check all dependencies separately. The [evidence review](research/P6_D459_director.md)
 also discusses EGS and UDS studies. No rights to reuse their underlying
 component annotations were established. No data acquired or admitted.
+
+### D-459 · Additional release documentation only
+
+[MUSE Lensing Clusters](https://doi.org/10.26093/cds/vizier.36460083)
+and [CLASH](https://archive.stsci.edu/prepds/clash/) are leads only.
+No independent component labels, rights for the underlying inspection
+history or eligible source lists have been verified. The
+[source review](research/P6_D459_source_check.md) links the comparison
+records. No catalogue, image, annotation, spectrum or model was acquired.
