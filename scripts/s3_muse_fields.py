@@ -1,7 +1,6 @@
 """D-463. Metadata only. The survey's shared cube is the finest allowed block."""
 from concurrent.futures import ThreadPoolExecutor
 import csv
-from datetime import datetime, timezone
 from io import StringIO
 import hashlib
 import re
@@ -97,8 +96,29 @@ def read_csv(blob, count):
     return rows
 
 
+ARCHIVE = "499a9b9c7bdaf2ac3c1ac51e98729cfead43c9e5"
+
+
+def receipts():
+    """D-463 is a closed snapshot. A new query requires a new study."""
+    config, _ = P.verified(OUT, ARCHIVE)
+    if config["endpoint"] != TAP or config["parameters"] != PARAMS:
+        raise ValueError("changed TAP endpoint or parameters")
+    return config["receipts"]
+
+
+def verify_request(records, path, name, q, blob=None):
+    record = records.get(path.name)
+    if not record or record["field"] != name or record["query"] != q:
+        raise ValueError("request differs from archived field or query")
+    if blob is not None and (len(blob) != record["bytes"]
+                             or hashlib.sha256(blob).hexdigest() != record["sha256"]):
+        raise ValueError("response differs from archived payload")
+
+
 def fetch():
     _, _, info, fields = setup()
+    records = receipts()
     RAW.mkdir(exist_ok=True, parents=True)
 
     def request(item):
@@ -108,10 +128,13 @@ def fetch():
             return
         for count in (False, True):
             path = RAW / f"{index:02d}_{'count' if count else 'rows'}.csv"
-            if path.exists():
-                read_csv(path.read_bytes(), count)
-                continue
             q = query(fields[name]["center"], info["cone_arcsec"], count)
+            verify_request(records, path, name, q)
+            if path.exists():
+                blob = path.read_bytes()
+                verify_request(records, path, name, q, blob)
+                read_csv(blob, count)
+                continue
             url = TAP + "?" + urlencode(dict(QUERY=q, **PARAMS))
             result = subprocess.run(["curl", "-fsS", "--max-time", "80",
                                      "--max-filesize", "1500000", url], capture_output=True)
@@ -123,6 +146,7 @@ def fetch():
             except ValueError:
                 print(name, count, "schema error", result.stdout[:120], flush=True)
                 continue
+            verify_request(records, path, name, q, result.stdout)
             with path.open("xb") as stream:
                 stream.write(result.stdout)
             print(name, count, data if count else len(data), flush=True)
@@ -216,7 +240,7 @@ def check_pointing(xy, radius, row):
 
 
 def snapshot(fields, info):
-    hits, receipts = {}, {}
+    hits, records = {}, receipts()
     for index, (name, field) in enumerate(fields.items()):
         if not field["clear"]:
             continue
@@ -224,16 +248,15 @@ def snapshot(fields, info):
         for count in (False, True):
             path = RAW / f"{index:02d}_{'count' if count else 'rows'}.csv"
             blob = path.read_bytes()
+            q = query(field["center"], info["cone_arcsec"], count)
+            verify_request(records, path, name, q, blob)
             items.append(read_csv(blob, count))
-            receipts[path.name] = dict(field=name, bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest(),
-                retrieved_utc=datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(),
-                query=query(field["center"], info["cone_arcsec"], count))
         hits[name] = exposures(*items)
         for row in items[0]:
             check_pointing(field["center"], info["cone_arcsec"], row)
-    if set(receipts) != {p.name for p in RAW.glob("*.csv")}:
+    if set(records) != {p.name for p in RAW.glob("*.csv")} or set(hits) != {r["field"] for r in records.values()}:
         raise ValueError("unexpected cached response")
-    return hits, receipts
+    return hits, records
 
 
 def intake():
@@ -263,9 +286,14 @@ def run():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--fetch"]:
+    if sys.argv[1:] == ["--verify-cache"]:
+        _, config, data = intake()
+        if (config, data) != P.verified(OUT, ARCHIVE):
+            raise ValueError("local reconstruction differs from archive")
+        print("Verified cached responses, field screens and capacity.")
+    elif sys.argv[1:] == ["--fetch"]:
         fetch()
     elif sys.argv[1:] == ["--archive"]:
         run()
     else:
-        raise SystemExit("Use --fetch for public exposure metadata or --archive for local input")
+        raise SystemExit("Use --verify-cache for the local replay or --fetch to recover missing pinned metadata")

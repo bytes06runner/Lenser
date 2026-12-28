@@ -71,3 +71,27 @@ def test_stale_or_misfiled_result():
     m.check_pointing([2.1, 1.1], 60, product("CALIBRATED"))
     with pytest.raises(ValueError):
         m.check_pointing([180, 1.1], 60, product("CALIBRATED"))
+
+
+def test_cache_binds_queries_even_with_no_rows(monkeypatch, tmp_path):
+    field = {"center": [10, -30], "clear": True}
+    info = {"cone_arcsec": 60}
+    archive = {}
+    for count, filename in ((False, "00_rows.csv"), (True, "00_count.csv")):
+        header = ",".join(c.split(".")[-1] for c in m.COLS.split(","))
+        blob = b"nrows\n0\n" if count else (header+"\n").encode()
+        (tmp_path/filename).write_bytes(blob)
+        archive[filename] = dict(field="A", query=m.query(field["center"], 60, count),
+                                 bytes=len(blob), sha256=m.hashlib.sha256(blob).hexdigest())
+    monkeypatch.setattr(m, "RAW", tmp_path)
+    monkeypatch.setattr(m, "receipts", lambda: archive)
+    assert m.snapshot({"A": field}, info)[0] == {"A": {}}
+    with pytest.raises(ValueError, match="query"):
+        m.snapshot({"A": dict(field, center=[10.07, -30])}, info)
+    with pytest.raises(ValueError, match="query"):
+        m.snapshot({"A": field}, dict(info, cone_arcsec=61))
+    with pytest.raises(ValueError, match="field"):
+        m.snapshot({"B": field}, info)
+    (tmp_path/"00_count.csv").write_bytes(b"nrows\n1\n")
+    with pytest.raises(ValueError, match="payload"):
+        m.snapshot({"A": field}, info)
