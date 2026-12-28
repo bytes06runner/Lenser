@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-28 11:56 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 12:00 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-458 complete from 4846980. [Direct pilot design](research/P6_localization_pilot.md),
+  [analytic implementation](../src/lenser/localization_pilot.py) and
+  [independent review](audits/P6_localization_pilot_review.md). A paired
+  adverse comparison can bound threshold sensitivity without assuming
+  a slope. No pilot data, estimates, model changes, acquisition or v3
+  access. No new group qualified. No active research job. Keep AGENTS.md
+  untracked and work in projects/Lenser.
+
+### Prior checkpoint
 - D-457 complete from a33b705. [Conditional power](research/P6_comparison_power.md),
   [calculation](generated/P6_comparison_power.md), [review](audits/P6_comparison_power_review.md).
   Generator 7f31570. Additional controls can help, but matching false
@@ -1161,13 +1170,16 @@ Updated: 2026-12-28 11:56 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- D-458 is [analytic feasibility only](research/P6_comparison_power.md#next-decision--d-458).
-  Check direct paired interval costs with fixed thresholds, pilot
-  independence, ties and shared controls. No score-based selection.
-- Preserve [independent qualification](research/P6_field_spectral_overlap.md#evidence-required-to-reopen),
-  [D-453](research/P6_D453_comparison.md) and the [research programme](research/P6_D457_plan.md).
-  No new allocation, repeated field search or model work until the evidence
-  and rights hold, the design is reviewed and the ingest is approved.
+- Stop until a new independent component-recovery reference or a licensed
+  alternative with equivalent support appears. See the [D-455 requirements](research/P6_field_spectral_overlap.md#evidence-required-to-reopen)
+  and [D-456 review](research/P6_comparison_budget.md). Require both missed
+  companions and false splits on independent real light, beyond strict
+  repeats. No more hypothetical size sweeps or repeated instrument surveys.
+- Before any approved crosswalk check rights, ancestry, position errors,
+  prior use and risk. Before assignment, compare the cost of an additional
+  disjoint [pilot](research/P6_localization_pilot.md) with a single
+  evaluation. Preserve D-435, D-437, D-453, the [geometry-first plan](research/P6_D457_plan.md)
+  and owner approval gates. No tuning on retired scenes or v3.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1343,6 +1355,8 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+cat docs/research/P6_localization_pilot.md docs/audits/P6_localization_pilot_review.md
+.venv/bin/python -m pytest -q tests/test_localization_pilot.py
 cat docs/research/P6_comparison_power.md docs/audits/P6_comparison_power_review.md
 .venv/bin/python scripts/s3_field_comparison_power.py | diff -u docs/generated/P6_comparison_power.md -
 .venv/bin/python -m pytest -q tests/test_s3_field_comparison_power.py

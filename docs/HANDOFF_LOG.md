@@ -1614,3 +1614,13 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   alarm rates alone cannot protect correct hits across cutoff gaps.
   No actual slopes or gains measured. No training, downloads, group
   selection or v3 access. Keep AGENTS.md untracked in projects/Lenser.
+
+## 2026-12-28 12:00 IST | P6 Stage 3 | D-458 | 4846980
+
+- D-458 complete from 4846980. [Direct pilot design](research/P6_localization_pilot.md),
+  [analytic implementation](../src/lenser/localization_pilot.py) and
+  [independent review](audits/P6_localization_pilot_review.md). A paired
+  adverse comparison can bound threshold sensitivity without assuming
+  a slope. No pilot data, estimates, model changes, acquisition or v3
+  access. No new group qualified. No active research job. Keep AGENTS.md
+  untracked and work in projects/Lenser.

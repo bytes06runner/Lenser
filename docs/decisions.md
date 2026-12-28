@@ -6260,3 +6260,13 @@ assumptions. Correct hits may change across a gap that smooth examples
 never occupy. [Review](audits/P6_comparison_power_review.md) accepts the
 algebra only. Investigate a direct fixed-bracket check without estimating
 an unsupported slope. Preserve all field, model and holdout stops.
+
+## D-458 · Measure correct locations that can switch at fixed cutoffs
+
+[Design](research/P6_localization_pilot.md) and [review](audits/P6_localization_pilot_review.md).
+Use the adverse paired endpoint directly to assess a future fixed
+comparison. Keep switch sums as a sensitivity diagnostic. Separate
+and combined upper bounds can trade places. Preselect the procedure.
+Require a separate budget and disjoint groups before any pilot. Stop
+pending independent component and position evidence. No more assumed
+sample-size sweeps, detector changes or v3 access.

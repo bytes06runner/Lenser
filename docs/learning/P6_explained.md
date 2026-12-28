@@ -1822,3 +1822,15 @@ the cutoff appears harmless on smooth images. But every real hit could
 score in that gap. Raising the cutoff would lose them all. The
 [calculation](../research/P6_comparison_power.md) shows exactly where
 we would need evidence about correct positions on injected images.
+
+### How would we check whether the cutoff hides an advantage?
+
+On the same images give Lenser the harder cutoff and its rival the
+easier one. Count correct alarms, including every miss in the denominator.
+Separately count how often a correct location disappears when we raise
+the cutoff. Both detectors could lose a hit on the same image.
+
+A detector that never finds anything would also lose nothing. That is
+why the [proposed pilot](../research/P6_localization_pilot.md) compares
+actual correct hits. We have checked the arithmetic only. A future
+pilot needs fresh galaxies that will never enter the final evaluation.
