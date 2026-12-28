@@ -6331,3 +6331,7 @@ nor a spectral extraction using the same image boundaries supplies
 independent identities. Intake blocked. The parent spectroscopic survey
 is an approval-dependent metadata lead only. No changes to D-459 or
 the detector. [Audit](audits/P6_D462_review.md).
+
+The reviewer identified a frame label error. The final replay uses
+ICRS and records Astropy. Keep both archives. The [current report](generated/P6_public_sample.md)
+checks agreement to angular roundoff and requires identical decisions.

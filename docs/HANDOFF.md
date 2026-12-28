@@ -1,7 +1,11 @@
 # HANDOFF
-Updated: 2026-12-28 16:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 16:30 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-462 review complete at generator `85b3bf3`. ICRS replay agrees
+  with the initial numerical result. Use [v2](../results/p6/s3_public_sample_v2.json).
+  Keep v1 as history. Before future geometry tests, require shared
+  coverage across mappings on the same draws. The approval stop stands.
 - D-462 from 03f4ee0. [Eligibility decision](research/P6_D462.md),
   [capacity check](generated/P6_public_sample.md) and [audit](audits/P6_D462_review.md).
   BLOCKED. The selected quasar sample cannot fill geometry. The Hubble

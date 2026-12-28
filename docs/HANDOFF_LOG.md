@@ -1684,3 +1684,10 @@ No new source assignment, model change or sealed access.
   groups added. No science data acquisition, geometry or detector run,
   outreach, retired-scene reuse or sealed access. No pending GPU job.
   Leave AGENTS.md untracked.
+
+## 2026-12-28 16:30 IST | P6 Stage 3 | D-462 review | 85b3bf3
+
+- D-462 review complete at generator `85b3bf3`. ICRS replay agrees
+  with the initial numerical result. Use [v2](../results/p6/s3_public_sample_v2.json).
+  Keep v1 as history. Before future geometry tests, require shared
+  coverage across mappings on the same draws. The approval stop stands.
