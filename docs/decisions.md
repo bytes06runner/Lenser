@@ -6400,3 +6400,22 @@ recovery evidence. No host admitted. The unknown remainder is not a
 rejection count. Stop until the licensed blind reference described
 in the decision is available. Existing geometry and detector criteria
 stand. No holdout or outreach.
+
+## D-466 · Refsdal cannot certify component ownership
+
+[Evidence, proposed falsification test and unsent question](research/P6_D466.md) ·
+[Recorded lineage](generated/P6_refsdal_ancestry.md) · [Review](audits/P6_D466_review.md).
+
+The [offline reader](../scripts/s3_refsdal_ancestry_report.py) verifies
+the pinned graph and programme archive, takes the MACS1149 publication
+link, and follows each shared Hubble exposure and ESO observation
+until no new cubes remain. It checks the D-465 block label before
+printing the identifiers. It never selects galaxies. A separate
+camera supplies distinct possible inputs, while the published map
+shares observational constraints and excludes difficult light.
+No verified independent component labels, signed light errors or
+licence covering the required failed cases. Geometry remains blocked.
+
+Stop for owner review. A masked prediction pilot can falsify a proposed
+reference only after independent provenance, physical constraints,
+rights and approval. No change to source, detector or holdout rules.

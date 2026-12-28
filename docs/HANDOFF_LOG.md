@@ -1729,3 +1729,16 @@ No new source assignment, model change or sealed access.
   publication extraction `b9f8a19`. No data intake beyond public
   documentation, population selection, detector change, GPU, outreach
   or holdout access. Leave AGENTS.md untracked.
+
+## 2026-12-29 00:36 IST | P6 Stage 3 | D-466 | 2cb2da7
+
+- D-466 from `4c1d1f2`. **BLOCKED for reference use and geometry.**
+  [Decision and conditional pilot](research/P6_D466.md),
+  [ancestry](generated/P6_refsdal_ancestry.md), [review](audits/P6_D466_review.md).
+  Reader `2cb2da7` traces the Refsdal block from the pinned archives.
+  Separate UVIS visits exist. The published reconstruction does not
+  establish independent ownership of overlapping F814W light. No new
+  groups or detector result. Reviewers accepted the revised pilot as a
+  design only. [Expert question for owner review](research/P6_D466.md#one-expert-question-for-owner-review-only).
+  No acquisition, outreach, training, GPU or holdout access. Leave
+  AGENTS.md untracked.

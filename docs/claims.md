@@ -93,3 +93,9 @@ The number of independently eligible galaxies remains UNCLEAR.
 The reviewed releases establish no qualifying group. The other
 blocks have unknown reference support. No detector result or new
 paper claim.
+
+[D-466](research/P6_D466.md) · [Ancestry](generated/P6_refsdal_ancestry.md) ·
+[Review](audits/P6_D466_review.md). PASS for the recorded graph links
+and documented UVIS visits. Usable overlap and independently validated
+F814W component light remain UNCLEAR. No host qualified. The proposed
+test has no experimental result. No geometry or localization claim.

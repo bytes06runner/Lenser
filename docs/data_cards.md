@@ -384,3 +384,24 @@ lead. The [source review](research/P6_D465.md) records their limits.
 - No rights inferred from a paper, public programme or image licence for
   a separate record containing failed or rejected identifications. The
   latter record would need its own provenance and reuse check.
+
+## D-466 · Refsdal documentation
+
+Only the pinned [D-464 observation graph](../results/p6/s3_frame_v1.json),
+[ESO links](../results/p6/s3_frame_links_v1.json), [D-465 programme map](../results/p6/s3_identity_reference_v1.json)
+and their existing configuration and provenance checks enter the
+[ancestry report](generated/P6_refsdal_ancestry.md). The D-464 CADC,
+Hubble and ESO credits and terms remain applicable. No new acquisition,
+observing archive query, image read or catalogue ingest.
+
+The [observing programme](https://www.stsci.edu/hst/phase2-public/13790.pro)
+and [visit report](https://www.stsci.edu/hst-program-info/visits/?program=13790)
+were consulted as documentation. [MAST's policy](https://archive.stsci.edu/publishing/data-use)
+describes public-domain availability for most mission data with
+exceptions and acknowledgement requirements. Verify specific product
+terms before any intake. [Schuldt et al., arXiv:2602.12329](https://arxiv.org/abs/2602.12329v1)
+links to [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+No figure, reconstructed map or labels were copied or adapted. Neither
+the preprint nor archive policy establishes rights to a complete
+adjudication record. Require explicit terms for annotation, processing,
+reproduction and sharing of decisions, disagreements and rejects.

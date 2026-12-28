@@ -1951,3 +1951,18 @@ The exact spectrum file and a compatible camera programme still cannot
 tell us which galaxy supplied the light. We need a separate reference
 that checked whole patches of sky, including missed and ambiguous
 objects. [Evidence and decision](../research/P6_D465.md).
+
+### D-466 · Why another picture can help
+
+A cluster can bend light from the same spiral galaxy into several
+images. One image might lie behind a bright foreground galaxy while
+another shows the same spiral arm more clearly. A useful test would
+hide the overlap and predict how much light the arm contributes there.
+
+Two guesses can give the same total brightness. Moving a little light
+on one side from the spiral to the foreground and doing the reverse on
+the other side can shift the spiral's centre. A detector might then
+mistake our error for a halo. We need an independent way to limit that
+shift. [The observation list](../generated/P6_refsdal_ancestry.md)
+shows which files belong together. [The proposal](../research/P6_D466.md)
+explains what would have to be measured. No new galaxies were approved.
