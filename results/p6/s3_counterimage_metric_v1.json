@@ -1,0 +1,4211 @@
+{
+  "provenance": {
+    "config": {
+      "H0": 70,
+      "Om0": 0.3,
+      "arms": [
+        "round_shear",
+        "oval_shear",
+        "oval_only"
+      ],
+      "baseline": "3b82963c3dc29c1edfdc8df1d6a71689ed40504c692a6068d654ef953ff5e9cc",
+      "block_dz_over_1pz": 0.01,
+      "center_deg": [
+        181.5506,
+        -8.8009
+      ],
+      "confidence_min": 2,
+      "core_range": [
+        0.001,
+        0.5
+      ],
+      "input": {
+        "doi": "10.26093/cds/vizier.36460083",
+        "download_bytes": 370880,
+        "expected_rows": 442,
+        "raw_sha256": "abaa5b65c01e56961880ce1cd560c599dd6f134258b9122fad329a8d1d44af38",
+        "table": "J/A+A/646/A83/mc1206",
+        "table_sha256": "150929c716547e139acd0b9d916742f21d7b518361fe2c713efb8c9ba2165c0a",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/646/A83/mc1206&-out.max=unlimited&-out.all"
+      },
+      "lens_z": 0.44,
+      "local_sha256": "abaa5b65c01e56961880ce1cd560c599dd6f134258b9122fad329a8d1d44af38",
+      "match_arcsec": 1.0,
+      "max_group_dz_over_1pz": 0.01,
+      "max_nfev": 400,
+      "metric": "joint_linearized_image_shift",
+      "min_relative_reduction": 0.1,
+      "plan": "b9edd09",
+      "plan461": "955a61b",
+      "seed": 20261228,
+      "shape_component_limit": 0.22,
+      "shear_component_limit": 0.25,
+      "strength_range": [
+        0.2,
+        5.0
+      ]
+    },
+    "config_sha256": "3bc0c127acb0feea1ad98936a8333bd4f9a16b527307316a5b43167f89c51e8f",
+    "created_utc": "2026-12-28T10:33:16+00:00",
+    "dataset_version": "10.26093/cds/vizier.36460083/150929c716547e139acd0b9d916742f21d7b518361fe2c713efb8c9ba2165c0a",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_counterimage_metric.py",
+      "sha256": "3f3e6e6c499db261d20c890d3fb2d29e7021d5580670c43773703f8b2f979201",
+      "tracked": true
+    },
+    "git_commit": "269ba863180868f6a8c77a3c1f2ce4d2ad715f8a",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261228
+  },
+  "results": {
+    "blocks": [
+      [
+        "1"
+      ],
+      [
+        "2"
+      ],
+      [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      [
+        "8"
+      ],
+      [
+        "9"
+      ],
+      [
+        "10"
+      ],
+      [
+        "11",
+        "28"
+      ],
+      [
+        "12",
+        "13"
+      ],
+      [
+        "14",
+        "15",
+        "16"
+      ],
+      [
+        "34",
+        "18",
+        "19"
+      ],
+      [
+        "30"
+      ],
+      [
+        "22"
+      ],
+      [
+        "23"
+      ],
+      [
+        "29"
+      ],
+      [
+        "24"
+      ],
+      [
+        "25"
+      ],
+      [
+        "27"
+      ]
+    ],
+    "comparison": {
+      "arms": {
+        "image_metric": {
+          "boundary_fits": 17,
+          "failures": 0,
+          "fraction": 0.012254901960784312,
+          "loss": 15.12932114116633,
+          "unmatched": 2.450653594771242
+        },
+        "source_metric": {
+          "boundary_fits": 17,
+          "failures": 0,
+          "fraction": 0.004901960784313725,
+          "loss": 13.497502583378658,
+          "unmatched": 2.2937908496732025
+        }
+      },
+      "gain": -0.12089781407392763,
+      "gates": {
+        "complete": true,
+        "fraction": true,
+        "majority": false,
+        "omission": false,
+        "reduction": false,
+        "unmatched": false
+      },
+      "omission_min": -1.9186274822684233,
+      "passed": false,
+      "wins": 5
+    },
+    "folds": [
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "1": [
+                {
+                  "anchor": "1.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.327934579379274,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "1.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.759529457007055,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 19.543732018193165,
+            "params": [
+              37.966491110736165,
+              1.8350328478873588,
+              0.21999999999999997,
+              -0.16974173473924034,
+              0.0,
+              0.0
+            ],
+            "unmatched": 3.0
+          },
+          "oval_shear": {
+            "attempts": {
+              "1": [
+                {
+                  "anchor": "1.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.243696084773013,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "1.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.401012128084265,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 19.32235410642864,
+            "params": [
+              34.26887935520492,
+              2.0586864715651423,
+              0.21999999999999997,
+              -0.21999999999236827,
+              -0.24999999999999997,
+              -0.0038689130335907962
+            ],
+            "unmatched": 3.0
+          },
+          "round_shear": {
+            "attempts": {
+              "1": [
+                {
+                  "anchor": "1.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.37000732193127,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "1.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.85456711030819,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 17.11228721611973,
+            "params": [
+              38.43276216083097,
+              1.7845940884633233,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.17901234180045336
+            ],
+            "unmatched": 2.0
+          }
+        },
+        "cap": 25.563196577567314,
+        "held": [
+          "1"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "2": [
+                {
+                  "anchor": "2.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.99096110936121,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "2.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.4618324563627,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "2.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.921610930769443,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 17.12480149883112,
+            "params": [
+              38.09635943773993,
+              1.8304795706145507,
+              0.21999999999999997,
+              -0.17522274293212842,
+              0.0,
+              0.0
+            ],
+            "unmatched": 4.0
+          },
+          "oval_shear": {
+            "attempts": {
+              "2": [
+                {
+                  "anchor": "2.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 6.1762198038447425,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "2.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 10.598758598502945,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "2.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 5.511001312747991,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 7.428659905031893,
+            "params": [
+              34.42652123857179,
+              2.050383725204377,
+              0.21999999999999997,
+              -0.21999999999960712,
+              -0.24999999999999997,
+              0.0003429490225163105
+            ],
+            "unmatched": 2.0
+          },
+          "round_shear": {
+            "attempts": {
+              "2": [
+                {
+                  "anchor": "2.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.023959379484367,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "2.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.46615172018655,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "2.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.01514694993562,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 18.501752683202177,
+            "params": [
+              38.33054771151735,
+              1.782861097889322,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.1842159660758033
+            ],
+            "unmatched": 3.3333333333333335
+          }
+        },
+        "cap": 25.70669533166219,
+        "held": [
+          "2"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "4": [
+                {
+                  "anchor": "4.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.74545320010833,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "4.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.45761947657347,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "4.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 21.964748311456372,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ],
+              "5": [
+                {
+                  "anchor": "5.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 21.59076368876133,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "5.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.316884847158303,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "5.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.094730275329084,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ],
+              "6": [
+                {
+                  "anchor": "6.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.118173833932087,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "6.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.66822724253806,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "6.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 10.606419003324213,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ],
+              "7": [
+                {
+                  "anchor": "7.5",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 8.38929268147185,
+                  "predictions": 4,
+                  "targets": 4,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "7.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.921066390927212,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "7.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.709326234510485,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "7.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 6.990066401351947,
+                  "predictions": 4,
+                  "targets": 4,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "7.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.65603720250604,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 16.613541102136814,
+            "params": [
+              39.832219486031825,
+              0.9031280325980385,
+              0.2199999999999748,
+              -0.1601760850806645,
+              0.0,
+              0.0
+            ],
+            "unmatched": 3.2
+          },
+          "oval_shear": {
+            "attempts": {
+              "4": [
+                {
+                  "anchor": "4.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.72425180201453,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "4.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.751010219423847,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "4.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 21.015345648865363,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ],
+              "5": [
+                {
+                  "anchor": "5.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.127615619796487,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "5.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.834646989727784,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "5.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.478111012531745,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ],
+              "6": [
+                {
+                  "anchor": "6.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.08786289777121,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "6.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.776399635891224,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "6.2",
+                  "failure": null,
+                  "fraction": 0.5,
+                  "hits": 1,
+                  "loss": 15.474989552938036,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 3
+                }
+              ],
+              "7": [
+                {
+                  "anchor": "7.5",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 6.735632175533617,
+                  "predictions": 4,
+                  "targets": 4,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "7.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.554668296511426,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "7.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.33593680574477,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "7.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 4.8500103836234345,
+                  "predictions": 4,
+                  "targets": 4,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "7.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 4.996254177506396,
+                  "predictions": 4,
+                  "targets": 4,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.041666666666666664,
+            "loss": 15.612811206859334,
+            "params": [
+              35.34342416395837,
+              0.9724579935634566,
+              0.21999999999265016,
+              -0.19804536636378947,
+              -0.2499999999077383,
+              0.02438993527151383
+            ],
+            "unmatched": 3.716666666666667
+          },
+          "round_shear": {
+            "attempts": {
+              "4": [
+                {
+                  "anchor": "4.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.932066694414736,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "4.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.51737583224918,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "4.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.100837656080596,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ],
+              "5": [
+                {
+                  "anchor": "5.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.88415223019035,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "5.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.27444544200285,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "5.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.67399489628023,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ],
+              "6": [
+                {
+                  "anchor": "6.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.645511877072625,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "6.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 13.138158022696846,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "6.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 12.291652131669835,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ],
+              "7": [
+                {
+                  "anchor": "7.5",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 10.18650398183796,
+                  "predictions": 4,
+                  "targets": 4,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "7.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.09576249929158,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "7.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.896728702244307,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "7.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.698190061976508,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "7.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.508953728745613,
+                  "predictions": 2,
+                  "targets": 4,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 18.25748984725957,
+            "params": [
+              40.19509464368747,
+              0.8128621595092709,
+              0.0,
+              0.0,
+              -0.2499999999999922,
+              0.1824166414644853
+            ],
+            "unmatched": 2.9333333333333336
+          }
+        },
+        "cap": 26.804937035795994,
+        "held": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "8": [
+                {
+                  "anchor": "8.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.294356239634855,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "8.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.791416467433265,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "8.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.750439615329642,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 16.94540410746592,
+            "params": [
+              38.16890926982303,
+              1.8293317227703891,
+              0.21999999999999997,
+              -0.17180544289714925,
+              0.0,
+              0.0
+            ],
+            "unmatched": 3.3333333333333335
+          },
+          "oval_shear": {
+            "attempts": {
+              "8": [
+                {
+                  "anchor": "8.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.58353082977392,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "8.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.468987544076295,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "8.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.009409203555741,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 15.687309192468653,
+            "params": [
+              34.43206918149602,
+              2.0542693912368186,
+              0.21999999999999997,
+              -0.21999999999998962,
+              -0.24999999999999997,
+              -0.004642860386525632
+            ],
+            "unmatched": 4.0
+          },
+          "round_shear": {
+            "attempts": {
+              "8": [
+                {
+                  "anchor": "8.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.17715301126705,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "8.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.913129890711428,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "8.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.84730896070285,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 18.979197287560442,
+            "params": [
+              38.82942931783084,
+              1.7719410814507048,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.18386542221945404
+            ],
+            "unmatched": 3.3333333333333335
+          }
+        },
+        "cap": 25.457325526225098,
+        "held": [
+          "8"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "9": [
+                {
+                  "anchor": "9.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.582732472657371,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "9.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.616109831863124,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "9.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.448297418153729,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 14.549046574224741,
+            "params": [
+              37.81921038093548,
+              1.8368332382817538,
+              0.21999999999999997,
+              -0.17646409612063338,
+              0.0,
+              0.0
+            ],
+            "unmatched": 4.0
+          },
+          "oval_shear": {
+            "attempts": {
+              "9": [
+                {
+                  "anchor": "9.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 13.454962876752447,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "9.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 3.325585195973435,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "9.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 2.169723877252242,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 6.316757316659374,
+            "params": [
+              34.28641410951952,
+              2.054434692834368,
+              0.21999999999999997,
+              -0.21999999998961214,
+              -0.24999999999999997,
+              -0.0002560119691582771
+            ],
+            "unmatched": 2.6666666666666665
+          },
+          "round_shear": {
+            "attempts": {
+              "9": [
+                {
+                  "anchor": "9.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.694945118759398,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "9.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.554777329854687,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "9.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.41559492183936,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 14.888439123484483,
+            "params": [
+              38.29986362926544,
+              1.7772668714901982,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.19373397070542134
+            ],
+            "unmatched": 4.0
+          }
+        },
+        "cap": 23.749687764959205,
+        "held": [
+          "9"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "10": [
+                {
+                  "anchor": "10.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 22.283582464783628,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "10.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.009247505358294,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "10.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.475138796149206,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 19.25598958876371,
+            "params": [
+              38.09706019839954,
+              1.831193738472712,
+              0.21999999999999997,
+              -0.16795013483502877,
+              0.0,
+              0.0
+            ],
+            "unmatched": 2.6666666666666665
+          },
+          "oval_shear": {
+            "attempts": {
+              "10": [
+                {
+                  "anchor": "10.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 13.981247924755253,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "10.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.038059654060296,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "10.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.880762913245249,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 14.3000234973536,
+            "params": [
+              34.1972380903282,
+              2.0587427519300667,
+              0.21999999999999997,
+              -0.2199999999999966,
+              -0.24999999999999997,
+              -0.002880209606447811
+            ],
+            "unmatched": 4.0
+          },
+          "round_shear": {
+            "attempts": {
+              "10": [
+                {
+                  "anchor": "10.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 22.321950433354658,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "10.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.30299273533984,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "10.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.518007813693192,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 21.047650327462563,
+            "params": [
+              38.78687941301675,
+              1.7776994497742578,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.17631815309187437
+            ],
+            "unmatched": 2.0
+          }
+        },
+        "cap": 25.70669533166219,
+        "held": [
+          "10"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "11": [
+                {
+                  "anchor": "11.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "11.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "11.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ],
+              "28": [
+                {
+                  "anchor": "28.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "28.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "28.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 23.12843200397306,
+            "params": [
+              36.83870015008479,
+              1.862098593882893,
+              0.21999999999999997,
+              -0.17057950007757286,
+              0.0,
+              0.0
+            ],
+            "unmatched": 0.0
+          },
+          "oval_shear": {
+            "attempts": {
+              "11": [
+                {
+                  "anchor": "11.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "11.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 12.292352007164737,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "11.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ],
+              "28": [
+                {
+                  "anchor": "28.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "28.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 12.16402882560445,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "28.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 19.495018141443573,
+            "params": [
+              33.66810207491081,
+              2.0659219932966932,
+              0.21999999999999997,
+              -0.21999999999882575,
+              -0.24999999999999997,
+              0.0026348866879040943
+            ],
+            "unmatched": 0.6666666666666666
+          },
+          "round_shear": {
+            "attempts": {
+              "11": [
+                {
+                  "anchor": "11.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "11.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "11.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ],
+              "28": [
+                {
+                  "anchor": "28.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "28.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "28.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 23.12843200397306,
+            "params": [
+              36.68123015524894,
+              1.825710767884834,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.18001515269697324
+            ],
+            "unmatched": 0.0
+          }
+        },
+        "cap": 23.12843200397306,
+        "held": [
+          "11",
+          "28"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "12": [
+                {
+                  "anchor": "12.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.874469498185974,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "12.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.76753056667596,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "12.1",
+                  "failure": null,
+                  "fraction": 0.5,
+                  "hits": 1,
+                  "loss": 15.42006095700786,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 3
+                }
+              ],
+              "13": [
+                {
+                  "anchor": "13.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 12.457567319925198,
+                  "predictions": 4,
+                  "targets": 3,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "13.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.848429683781863,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "13.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.357930084259966,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "13.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.646424354771916,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.08333333333333333,
+            "loss": 18.174137433987333,
+            "params": [
+              39.06061447182865,
+              1.986261984199766,
+              0.21999999999999997,
+              -0.1507931952302059,
+              0.0,
+              0.0
+            ],
+            "unmatched": 2.75
+          },
+          "oval_shear": {
+            "attempts": {
+              "12": [
+                {
+                  "anchor": "12.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.921520050463672,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "12.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.76753056667596,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "12.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.663581179226881,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ],
+              "13": [
+                {
+                  "anchor": "13.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 8.938984773567345,
+                  "predictions": 4,
+                  "targets": 3,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "13.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 9.802597299004058,
+                  "predictions": 4,
+                  "targets": 3,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "13.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.46845264889574,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "13.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.75190493510475,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 16.34568108979924,
+            "params": [
+              34.5325791204822,
+              2.1691267970442145,
+              0.21999999999999997,
+              -0.21603493579791497,
+              -0.24999999999999997,
+              -0.0024282941046944
+            ],
+            "unmatched": 3.166666666666667
+          },
+          "round_shear": {
+            "attempts": {
+              "12": [
+                {
+                  "anchor": "12.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.542749504263362,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "12.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.76753056667596,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "12.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.446639725531647,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ],
+              "13": [
+                {
+                  "anchor": "13.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.683062729406114,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "13.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.863721128794598,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "13.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.202231161269765,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "13.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.18940318674126,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 19.660122241854964,
+            "params": [
+              38.78656714043261,
+              2.483081463138959,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.1761930390266663
+            ],
+            "unmatched": 2.666666666666667
+          }
+        },
+        "cap": 25.76753056667596,
+        "held": [
+          "12",
+          "13"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "14": [
+                {
+                  "anchor": "14.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.5",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                }
+              ],
+              "15": [
+                {
+                  "anchor": "15.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.01609882511086,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "15.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.33736974035433,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                }
+              ],
+              "16": [
+                {
+                  "anchor": "16.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.184737148792518,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "16.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.87548336006345,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "16.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.101809766166994,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 20.06416990390444,
+            "params": [
+              37.88210358972135,
+              1.8359642144911004,
+              0.21999999999999997,
+              -0.1711212455872232,
+              0.0,
+              0.0
+            ],
+            "unmatched": 2.6666666666666665
+          },
+          "oval_shear": {
+            "attempts": {
+              "14": [
+                {
+                  "anchor": "14.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.5",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                }
+              ],
+              "15": [
+                {
+                  "anchor": "15.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.056859029687928,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "15.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.19753440390889,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                }
+              ],
+              "16": [
+                {
+                  "anchor": "16.2",
+                  "failure": null,
+                  "fraction": 0.5,
+                  "hits": 1,
+                  "loss": 12.498010529395405,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 3
+                },
+                {
+                  "anchor": "16.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 12.842953685422177,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "16.3",
+                  "failure": null,
+                  "fraction": 0.5,
+                  "hits": 1,
+                  "loss": 12.514732862885296,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 3
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.1111111111111111,
+            "loss": 17.958064804446366,
+            "params": [
+              34.09374849455664,
+              2.0612658543402187,
+              0.21999999999999997,
+              -0.2199999999998767,
+              -0.24999999999999997,
+              -0.003364263246165235
+            ],
+            "unmatched": 2.4444444444444446
+          },
+          "round_shear": {
+            "attempts": {
+              "14": [
+                {
+                  "anchor": "14.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.5",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "14.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.12843200397306,
+                  "predictions": 0,
+                  "targets": 4,
+                  "unmatched": 0
+                }
+              ],
+              "15": [
+                {
+                  "anchor": "15.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.899094290456507,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "15.1",
+                  "failure": null,
+                  "fraction": 1.0,
+                  "hits": 1,
+                  "loss": 17.586811033742844,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 3
+                }
+              ],
+              "16": [
+                {
+                  "anchor": "16.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.05240384752563,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "16.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.17824880900504,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "16.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.288000860166054,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.16666666666666666,
+            "loss": 19.125867501657215,
+            "params": [
+              38.754599591431,
+              1.7786900533032266,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.17600669722016132
+            ],
+            "unmatched": 2.5
+          }
+        },
+        "cap": 23.12843200397306,
+        "held": [
+          "14",
+          "15",
+          "16"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "18": [
+                {
+                  "anchor": "18.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 20.154037344816732,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "18.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 22.182113934081194,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                }
+              ],
+              "19": [
+                {
+                  "anchor": "19.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.563196577567314,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "19.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.68202603861318,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "19.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.563196577567314,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ],
+              "34": [
+                {
+                  "anchor": "34.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.187927342937257,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "34.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.542554618258801,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "34.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.339430304693355,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 20.820284264220458,
+            "params": [
+              37.548905117911445,
+              1.8438590182495425,
+              0.21999999999999997,
+              -0.17288999280728104,
+              0.0,
+              0.0
+            ],
+            "unmatched": 2.6666666666666665
+          },
+          "oval_shear": {
+            "attempts": {
+              "18": [
+                {
+                  "anchor": "18.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.46421232699079,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "18.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.747648803762942,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                }
+              ],
+              "19": [
+                {
+                  "anchor": "19.3",
+                  "failure": null,
+                  "fraction": 0.5,
+                  "hits": 1,
+                  "loss": 4.623585473421894,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 1
+                },
+                {
+                  "anchor": "19.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 5.832318679463512,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "19.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.563196577567314,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ],
+              "34": [
+                {
+                  "anchor": "34.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.774694175403138,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "34.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.792707236409402,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "34.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.18010706911657,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.05555555555555555,
+            "loss": 15.731600100834717,
+            "params": [
+              33.886045187840644,
+              2.0629153834393934,
+              0.21999999999999997,
+              -0.21999999999928382,
+              -0.24999999999999997,
+              0.0012593459453241322
+            ],
+            "unmatched": 3.0
+          },
+          "round_shear": {
+            "attempts": {
+              "18": [
+                {
+                  "anchor": "18.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 22.878423908714257,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "18.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.841955025799297,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                }
+              ],
+              "19": [
+                {
+                  "anchor": "19.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.563196577567314,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "19.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.563196577567314,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "19.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 25.563196577567314,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ],
+              "34": [
+                {
+                  "anchor": "34.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.230192566527577,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "34.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.93085971121051,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "34.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.436383859584705,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 22.929732696866115,
+            "params": [
+              37.952585837167334,
+              1.7953935252490179,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.1784733034741143
+            ],
+            "unmatched": 2.0000000000000004
+          }
+        },
+        "cap": 25.563196577567314,
+        "held": [
+          "34",
+          "18",
+          "19"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "30": [
+                {
+                  "anchor": "30.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 21.236181724843647,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "30.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 11.108471674044964,
+                  "predictions": 4,
+                  "targets": 3,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "30.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.63653078574963,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "30.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.605890830691823,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 17.396768753832514,
+            "params": [
+              37.848354859412105,
+              1.8957387072016834,
+              0.21999999999999997,
+              -0.17308038276754456,
+              0.0,
+              0.0
+            ],
+            "unmatched": 2.5
+          },
+          "oval_shear": {
+            "attempts": {
+              "30": [
+                {
+                  "anchor": "30.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 21.072669180602276,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "30.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 9.379129585911802,
+                  "predictions": 4,
+                  "targets": 3,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "30.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.50029001468997,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "30.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 9.388219473086647,
+                  "predictions": 4,
+                  "targets": 3,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 14.585077063572673,
+            "params": [
+              34.30310070475764,
+              2.2996891451065413,
+              0.21999999999999997,
+              -0.2199999999996377,
+              -0.2499999999999999,
+              -7.095825475563325e-06
+            ],
+            "unmatched": 3.0
+          },
+          "round_shear": {
+            "attempts": {
+              "30": [
+                {
+                  "anchor": "30.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 21.12205966766668,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "30.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.598098374209048,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "30.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.664199685100378,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "30.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.578109721729515,
+                  "predictions": 2,
+                  "targets": 3,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 19.240616862176406,
+            "params": [
+              38.16402916982081,
+              1.8026715009364263,
+              0.0,
+              0.0,
+              -0.24999999999669387,
+              0.18096233639015666
+            ],
+            "unmatched": 2.0
+          }
+        },
+        "cap": 25.850194085757064,
+        "held": [
+          "30"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "22": [
+                {
+                  "anchor": "22.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "22.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "22.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 16.621560731557537,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 21.373645420491982,
+            "params": [
+              37.6425070220664,
+              1.8415960949871908,
+              0.21999999999999997,
+              -0.17268897889703896,
+              0.0,
+              0.0
+            ],
+            "unmatched": 2.6666666666666665
+          },
+          "oval_shear": {
+            "attempts": {
+              "22": [
+                {
+                  "anchor": "22.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 5.28768882704981,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "22.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 5.715958376937368,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "22.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 4.193936464425936,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 5.065861222804371,
+            "params": [
+              34.38786155813051,
+              2.0603570377940237,
+              0.21999999999999997,
+              -0.21999999999999229,
+              -0.24999999999999997,
+              -0.010424752245981123
+            ],
+            "unmatched": 2.0
+          },
+          "round_shear": {
+            "attempts": {
+              "22": [
+                {
+                  "anchor": "22.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.170317806639137,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "22.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "22.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 20.556564445519182,
+            "params": [
+              38.0206526450722,
+              1.7914002906242645,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.18214255379074823
+            ],
+            "unmatched": 2.6666666666666665
+          }
+        },
+        "cap": 23.749687764959205,
+        "held": [
+          "22"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "23": [
+                {
+                  "anchor": "23.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "23.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "23.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 23.749687764959205,
+            "params": [
+              37.30765218355578,
+              1.8504092642531054,
+              0.21999999999999997,
+              -0.16841865948960627,
+              0.0,
+              0.0
+            ],
+            "unmatched": 0.0
+          },
+          "oval_shear": {
+            "attempts": {
+              "23": [
+                {
+                  "anchor": "23.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "23.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.012353251978057,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "23.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 20.83724292729882,
+            "params": [
+              33.89866751550576,
+              2.0659404999901767,
+              0.21999999999999997,
+              -0.21999999999437264,
+              -0.24999999999999997,
+              -0.004156604644357236
+            ],
+            "unmatched": 0.6666666666666666
+          },
+          "round_shear": {
+            "attempts": {
+              "23": [
+                {
+                  "anchor": "23.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "23.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "23.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 23.749687764959205,
+            "params": [
+              37.430285893597016,
+              1.809567922912055,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.1761596990425928
+            ],
+            "unmatched": 0.0
+          }
+        },
+        "cap": 23.749687764959205,
+        "held": [
+          "23"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "29": [
+                {
+                  "anchor": "29.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "29.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "29.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 23.749687764959205,
+            "params": [
+              37.327436052126224,
+              1.8502063065425205,
+              0.21999999999999997,
+              -0.166301558345556,
+              0.0,
+              0.0
+            ],
+            "unmatched": 0.0
+          },
+          "oval_shear": {
+            "attempts": {
+              "29": [
+                {
+                  "anchor": "29.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "29.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "29.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 23.749687764959205,
+            "params": [
+              33.85611858307366,
+              2.067456915478494,
+              0.21999999999999997,
+              -0.21999999999999537,
+              -0.24999999999999997,
+              -0.004959131333740073
+            ],
+            "unmatched": 0.0
+          },
+          "round_shear": {
+            "attempts": {
+              "29": [
+                {
+                  "anchor": "29.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "29.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                },
+                {
+                  "anchor": "29.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 23.749687764959205,
+                  "predictions": 0,
+                  "targets": 2,
+                  "unmatched": 0
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 23.749687764959205,
+            "params": [
+              37.56749859422825,
+              1.806587939078902,
+              0.0,
+              0.0,
+              -0.24999999999999575,
+              0.17571712084444427
+            ],
+            "unmatched": 0.0
+          }
+        },
+        "cap": 23.749687764959205,
+        "held": [
+          "29"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "24": [
+                {
+                  "anchor": "24.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.112286146250423,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "24.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 13.23351315393617,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "24.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.922367021370928,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 15.42272210718584,
+            "params": [
+              38.11687005858567,
+              1.8295331820731042,
+              0.21999999999999997,
+              -0.1693413071873998,
+              0.0,
+              0.0
+            ],
+            "unmatched": 2.6666666666666665
+          },
+          "oval_shear": {
+            "attempts": {
+              "24": [
+                {
+                  "anchor": "24.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.124513477738347,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "24.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.502794533566227,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "24.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.40511506931353,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 15.3441410268727,
+            "params": [
+              34.124113796485574,
+              2.0565777414545336,
+              0.21999999999999997,
+              -0.21999999999998462,
+              -0.24999999999999997,
+              0.0005363180435251568
+            ],
+            "unmatched": 3.3333333333333335
+          },
+          "round_shear": {
+            "attempts": {
+              "24": [
+                {
+                  "anchor": "24.3",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.27097158244863,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "24.4",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 13.273766260069607,
+                  "predictions": 2,
+                  "targets": 2,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "24.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 14.571676365764212,
+                  "predictions": 4,
+                  "targets": 2,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 15.372138069427484,
+            "params": [
+              38.569130249311435,
+              1.7805938978667828,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.17856333589092827
+            ],
+            "unmatched": 2.6666666666666665
+          }
+        },
+        "cap": 25.457325526225098,
+        "held": [
+          "24"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "25": [
+                {
+                  "anchor": "25.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 19.83919821980573,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "25.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.86231833924044,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 19.350758279523085,
+            "params": [
+              37.76704575094906,
+              1.8385284306934282,
+              0.21999999999999997,
+              -0.17311163802645643,
+              0.0,
+              0.0
+            ],
+            "unmatched": 4.0
+          },
+          "oval_shear": {
+            "attempts": {
+              "25": [
+                {
+                  "anchor": "25.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 12.959238938016155,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "25.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 12.493492049155522,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 12.726365493585838,
+            "params": [
+              34.20077717458892,
+              2.057873656946044,
+              0.21999999999999997,
+              -0.2199999999957443,
+              -0.24999999999999997,
+              -0.0022400559942667227
+            ],
+            "unmatched": 2.0
+          },
+          "round_shear": {
+            "attempts": {
+              "25": [
+                {
+                  "anchor": "25.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.74772136998031,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                },
+                {
+                  "anchor": "25.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 18.277924416555322,
+                  "predictions": 4,
+                  "targets": 1,
+                  "unmatched": 4
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 18.512822893267817,
+            "params": [
+              38.484002718668364,
+              1.7829546322968302,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.1788347517243567
+            ],
+            "unmatched": 4.0
+          }
+        },
+        "cap": 23.838413943275572,
+        "held": [
+          "25"
+        ]
+      },
+      {
+        "arms": {
+          "oval_only": {
+            "attempts": {
+              "27": [
+                {
+                  "anchor": "27.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.74859615656692,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "27.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.722808242050382,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 16.73570219930865,
+            "params": [
+              37.934835902165105,
+              1.8353673723137287,
+              0.21999999999999997,
+              -0.1699790203279864,
+              0.0,
+              0.0
+            ],
+            "unmatched": 2.0
+          },
+          "oval_shear": {
+            "attempts": {
+              "27": [
+                {
+                  "anchor": "27.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.66966656161085,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "27.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.713942517206334,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              2,
+              3,
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 16.691804539408594,
+            "params": [
+              34.236835221097394,
+              2.058395102799798,
+              0.21999999999999997,
+              -0.2199999999999973,
+              -0.24999999999999997,
+              -0.002925274045011702
+            ],
+            "unmatched": 2.0
+          },
+          "round_shear": {
+            "attempts": {
+              "27": [
+                {
+                  "anchor": "27.2",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 17.487060448360886,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                },
+                {
+                  "anchor": "27.1",
+                  "failure": null,
+                  "fraction": 0.0,
+                  "hits": 0,
+                  "loss": 15.644817230712455,
+                  "predictions": 2,
+                  "targets": 1,
+                  "unmatched": 2
+                }
+              ]
+            },
+            "bounds": [
+              4
+            ],
+            "failures": 0,
+            "fraction": 0.0,
+            "loss": 16.56593883953667,
+            "params": [
+              38.3918275398185,
+              1.7845694645228578,
+              0.0,
+              0.0,
+              -0.24999999999999997,
+              0.1795731715777106
+            ],
+            "unmatched": 2.0
+          }
+        },
+        "cap": 25.563196577567314,
+        "held": [
+          "27"
+        ]
+      }
+    ],
+    "ledger": {
+      "1": {
+        "attempted": [
+          "1.2",
+          "1.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "10": {
+        "attempted": [
+          "10.3",
+          "10.4",
+          "10.1",
+          "10.2"
+        ],
+        "reasons": [],
+        "rejected": [
+          "10.3"
+        ]
+      },
+      "11": {
+        "attempted": [
+          "11.3",
+          "11.2",
+          "11.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "12": {
+        "attempted": [
+          "12.2",
+          "12.3",
+          "12.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "13": {
+        "attempted": [
+          "13.4",
+          "13.3",
+          "13.2",
+          "13.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "14": {
+        "attempted": [
+          "14.2",
+          "14.5",
+          "14.3",
+          "14.1",
+          "14.4"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "15": {
+        "attempted": [
+          "15.3",
+          "15.2",
+          "15.1"
+        ],
+        "reasons": [],
+        "rejected": [
+          "15.3"
+        ]
+      },
+      "16": {
+        "attempted": [
+          "16.2",
+          "16.1",
+          "16.3"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "17": {
+        "attempted": [
+          "17.2"
+        ],
+        "reasons": [
+          "insufficient_views"
+        ],
+        "rejected": [
+          "17.2"
+        ]
+      },
+      "18": {
+        "attempted": [
+          "18.1",
+          "18.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "19": {
+        "attempted": [
+          "19.3",
+          "19.2",
+          "19.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "2": {
+        "attempted": [
+          "2.3",
+          "2.1",
+          "2.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "20": {
+        "attempted": [
+          "20.3"
+        ],
+        "reasons": [
+          "insufficient_views"
+        ],
+        "rejected": [
+          "20.3"
+        ]
+      },
+      "21": {
+        "attempted": [
+          "21.3",
+          "21.4",
+          "21.2",
+          "21.2"
+        ],
+        "reasons": [
+          "duplicate_tag"
+        ],
+        "rejected": [
+          "21.3",
+          "21.4",
+          "21.2",
+          "21.2"
+        ]
+      },
+      "22": {
+        "attempted": [
+          "22.3",
+          "22.1",
+          "22.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "23": {
+        "attempted": [
+          "23.3",
+          "23.2",
+          "23.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "24": {
+        "attempted": [
+          "24.1",
+          "24.3",
+          "24.4",
+          "24.2"
+        ],
+        "reasons": [],
+        "rejected": [
+          "24.1"
+        ]
+      },
+      "25": {
+        "attempted": [
+          "25.1",
+          "25.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "26": {
+        "attempted": [
+          "26.2"
+        ],
+        "reasons": [
+          "insufficient_views"
+        ],
+        "rejected": [
+          "26.2"
+        ]
+      },
+      "27": {
+        "attempted": [
+          "27.2",
+          "27.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "28": {
+        "attempted": [
+          "28.1",
+          "28.2",
+          "28.3"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "29": {
+        "attempted": [
+          "29.3",
+          "29.1",
+          "29.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "3": {
+        "attempted": [
+          "3.3",
+          "3.2",
+          "3.1"
+        ],
+        "reasons": [
+          "redshift_conflict"
+        ],
+        "rejected": [
+          "3.3",
+          "3.2",
+          "3.1"
+        ]
+      },
+      "30": {
+        "attempted": [
+          "30.2",
+          "30.3",
+          "30.4",
+          "30.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "34": {
+        "attempted": [
+          "34.1",
+          "34.2",
+          "34.3"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "35": {
+        "attempted": [
+          "35.2"
+        ],
+        "reasons": [
+          "insufficient_views"
+        ],
+        "rejected": [
+          "35.2"
+        ]
+      },
+      "37": {
+        "attempted": [
+          "37.2",
+          "37.1"
+        ],
+        "reasons": [
+          "insufficient_views"
+        ],
+        "rejected": [
+          "37.2",
+          "37.1"
+        ]
+      },
+      "4": {
+        "attempted": [
+          "4.1",
+          "4.3",
+          "4.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "5": {
+        "attempted": [
+          "5.2",
+          "5.3",
+          "5.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "6": {
+        "attempted": [
+          "6.3",
+          "6.1",
+          "6.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "7": {
+        "attempted": [
+          "7.5",
+          "7.4",
+          "7.3",
+          "7.1",
+          "7.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "8": {
+        "attempted": [
+          "8.3",
+          "8.2",
+          "8.1"
+        ],
+        "reasons": [],
+        "rejected": []
+      },
+      "9": {
+        "attempted": [
+          "9.3",
+          "9.1",
+          "9.2"
+        ],
+        "reasons": [],
+        "rejected": []
+      }
+    },
+    "summary": {
+      "arms": {
+        "oval_only": {
+          "boundary_fits": 17,
+          "failures": 0,
+          "fraction": 0.004901960784313725,
+          "loss": 19.058735928585953,
+          "unmatched": 2.4774509803921565
+        },
+        "oval_shear": {
+          "boundary_fits": 17,
+          "failures": 0,
+          "fraction": 0.012254901960784312,
+          "loss": 15.12932114116633,
+          "unmatched": 2.450653594771242
+        },
+        "round_shear": {
+          "boundary_fits": 17,
+          "failures": 0,
+          "fraction": 0.00980392156862745,
+          "loss": 19.49284868054625,
+          "unmatched": 2.2411764705882353
+        }
+      },
+      "gain": 0.22385273752905577,
+      "gates": {
+        "complete": true,
+        "fraction": true,
+        "majority": true,
+        "omission": true,
+        "reduction": true,
+        "unmatched": false
+      },
+      "omission_min": 3.668079059171493,
+      "passed": false,
+      "wins": 14
+    }
+  },
+  "schema": "lenser.results/v1"
+}
