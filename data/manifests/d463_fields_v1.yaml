@@ -1,0 +1,27 @@
+# Field designations and J2000 directions only. COS spectrograph program IDs
+# in this table are not imaging program IDs.
+fields_source: https://arxiv.org/pdf/2303.16933v2#page=4
+parent_source: https://arxiv.org/pdf/2409.15423v1#page=3
+parent_galaxies: 413
+published_fields: 16
+side_arcmin: 1
+max_shift_arcsec: 5
+# Round outwards for discovery. Veto calculations additionally use D-435's guard.
+cone_arcsec: 60
+fields:
+  - ["HE 0435-5304", "04:36:50.8", "-52:58:49"]
+  - ["HE 0153-4520", "01:55:13.2", "-45:06:12"]
+  - ["RXS J02282-4057", "02:28:15.2", "-40:57:16"]
+  - ["PKS 0405-12", "04:07:48.5", "-12:11:36"]
+  - ["HE 0238-1904", "02:40:32.6", "-18:51:51"]
+  - ["3C 57", "02:01:57.1", "-11:32:34"]
+  - ["PKS 0552-640", "05:52:24.6", "-64:02:11"]
+  - ["PB 6291", "01:10:16.3", "-02:18:51"]
+  - ["Q 0107-0235", "01:10:13.2", "-02:19:53"]
+  - ["HE 0439-5254", "04:40:11.9", "-52:48:18"]
+  - ["HE 1003+0149", "10:05:35.2", "+01:34:44"]
+  - ["TEX 0206-048", "02:09:30.8", "-04:38:27"]
+  - ["Q 1354+048", "13:57:26.2", "+04:35:41"]
+  - ["Q 1435-0134", "14:37:48.2", "-01:47:11"]
+  - ["PG 1522+101", "15:24:24.5", "+09:58:30"]
+  - ["PKS 0232-04", "02:35:07.2", "-04:02:05"]
