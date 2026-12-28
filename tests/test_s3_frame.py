@@ -68,3 +68,16 @@ def test_exclusions_and_shared_product():
         S.reason(dict(p,obs_release_date=c["released_before"]),"muse",c,set())
     assert S.reason(dict(observationID="j1234567q",productID="j1234567q-CALIBRATED"),
                     "hst",c,{"j1234567q"}) == "retired_id"
+
+
+def test_small_graph_certificate_exhaustive():
+    from itertools import product
+    from scripts.s3_frame_report import certificate, groups
+    for mask in range(1 << 9):
+        e = {i:[j for j in range(3) if mask & (1 << (3*i+j))] for i in range(3)}
+        e = {i:v for i,v in e.items() if v}
+        brute = max(len(set(p)-{None}) for p in product(*([None]+v for v in e.values())))
+        n,a,b = certificate(e)
+        saved = S.graph(e)
+        assert brute == n == a+b == saved["matching"]
+        assert groups(e) == saved["blocks"]
