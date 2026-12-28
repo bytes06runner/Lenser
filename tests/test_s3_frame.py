@@ -81,3 +81,16 @@ def test_small_graph_certificate_exhaustive():
         saved = S.graph(e)
         assert brute == n == a+b == saved["matching"]
         assert groups(e) == saved["blocks"]
+
+
+def test_lineage_bridges_and_namespace():
+    from scripts.s3_frame_links import tokens, sensitivity
+    edges = {"a":["7"],"b":["x"],"c":["y"],"d":["z"]}
+    rows = [dict(dp_id=m,obs_id=o) for m,o in zip(edges,["1","1, 2","2","7"])]
+    links = tokens(rows, edges)
+    assert sensitivity(edges, links) == dict(original=4, obs_ids=3, crossing=2,
+                                            touched=3, linked=2, multiple=1)
+    for bad in (rows[:-1], rows+[dict(dp_id="a",obs_id="3")],
+                [dict(dp_id="a",obs_id="1,")] + rows[1:]):
+        with pytest.raises(ValueError):
+            tokens(bad,edges)

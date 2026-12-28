@@ -14,7 +14,7 @@ LOCK = "516666be6625a3b39b979be0e4459b8f8e8754be"
 
 
 def locked():
-    for file in (S.CONFIG, Path(S.__file__), ROOT/"docs/research/P6_D464_plan.md"):
+    for file in (S.CONFIG, Path(S.__file__), Path(T.__file__), ROOT/"docs/research/P6_D464_plan.md"):
         expected = subprocess.check_output(["git", "show", LOCK+":"+str(file.relative_to(ROOT))], cwd=ROOT)
         if expected != file.read_bytes():
             raise ValueError("changed frame or selection")
