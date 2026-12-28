@@ -265,3 +265,17 @@ No independent component labels, rights for the underlying inspection
 history or eligible source lists have been verified. The
 [source review](research/P6_D459_source_check.md) links the comparison
 records. No catalogue, image, annotation, spectrum or model was acquired.
+
+### D-460 · Public MACS1206 positions
+
+Richard et al. (2021), [VizieR catalogue](https://doi.org/10.26093/cds/vizier.36460083),
+[paper](https://doi.org/10.1051/0004-6361/202039462), CDS VizieR via
+the Harvard mirror. [Input, URL and hashes](../data/manifests/d460_macs1206.json).
+Local scholarly use under the [VizieR terms linked in the response](https://cds.unistra.fr/vizier-org/licences_vizier.html).
+No redistribution of the catalogue or claimed rights to inspection
+annotations. The initial default-column query was insufficient. Analysis
+uses only the complete-column response. The European endpoints returned
+errors, and MAST images were unavailable. No pixels or masks used.
+The [source limitations](research/P6_D459_source_check.md) remain.
+Reserve this cluster and associated families from any later independent
+selection or evaluation. Trace any overlapping products before intake.

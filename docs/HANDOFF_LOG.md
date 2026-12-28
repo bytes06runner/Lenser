@@ -1654,3 +1654,13 @@ No new source assignment, model change or sealed access.
   Retention of pre-merge candidates and independent labels remains
   unverified. No new sources, training, geometry run, sealed access
   or outreach. No research job running. Keep AGENTS.md untracked.
+
+## 2026-12-28 16:02 IST | P6 Stage 3 | D-460 | 784f264
+
+- D-460 from 142fbb9. [Position test](generated/P6_counterimage.md) and
+  [checks](audits/P6_counterimage_review.md). Owner permits exploratory
+  public data use as supplied. No outreach. A more flexible potential
+  reduced set error but lost close matches and added unmatched images.
+  All models touched parameter limits. Separate from D-459, which stays
+  blocked. No holdout access, independent group credits or change to
+  the detector. Local table path in the review. Leave AGENTS.md alone.

@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-28 15:41 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 16:02 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-460 from 142fbb9. [Position test](generated/P6_counterimage.md) and
+  [checks](audits/P6_counterimage_review.md). Owner permits exploratory
+  public data use as supplied. No outreach. A more flexible potential
+  reduced set error but lost close matches and added unmatched images.
+  All models touched parameter limits. Separate from D-459, which stays
+  blocked. No holdout access, independent group credits or change to
+  the detector. Local table path in the review. Leave AGENTS.md alone.
+
+### Prior checkpoint
 - D-459 source follow-up from ac121b4. [Atlas check](research/P6_D459_source_check.md)
   and [review](audits/P6_D459_review.md#source-follow-up-from-ac121b4).
   BLOCKED. MUSE Lensing Clusters records decisions before consensus.
@@ -1190,22 +1199,11 @@ Updated: 2026-12-28 15:41 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Pause until an independent component record arrives for both fields or
-  a distinct release meets the same [D-455 requirements](research/P6_field_spectral_overlap.md#evidence-required-to-reopen).
-  The [atlas question](upstream/D459_atlas_request.md) is the most
-  specific lead. A public redshift catalogue or an unvalidated inspection
-  log alone cannot reopen intake. Retain the [original field request](upstream/D459_reference_request.md).
-  Both drafts are unsent. No automatic
-  outreach, further survey, size sweep or training. No retired-source tuning.
-- Only after positive evidence review and separate approvals, verify
-  rights, ancestry, full recovery attempts and signed error bounds,
-  group prior use and duplicates transitively, then lock allocation and
-  costs. Keep D-435, D-437, D-453 and D-458. First compare fitted and
-  supplied smooth rays, refitting the same source under each map on
-  identical hidden-strip tasks per [D-459](research/P6_D459_director.md). Do not switch tests.
-- If a new method is justified, require image-only predictions, controls,
-  signed transfer and localization before an independent development
-  search. Keep v3 sealed. No P7 promotion without review and approval.
+- Test the [D-461 objective](research/P6_counterimage_metric.md) on the locked blocks.
+- Keep [D-459](research/P6_D459_director.md) independent qualification
+  separate. No use of pilot groups as fresh sources or tuning on retired sources.
+- Require blind recovery with matched controls before any performance claim.
+  No external contacts, sealed access or phase change.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -1383,6 +1381,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_counterimage_report.py | diff -u docs/generated/P6_counterimage.md -
 .venv/bin/python scripts/s3_geometry_power.py | diff -u docs/generated/P6_D459_geometry.md -
 .venv/bin/python -m pytest -q tests/test_s3_geometry_power.py
 cat docs/research/P6_localization_pilot.md docs/audits/P6_localization_pilot_review.md

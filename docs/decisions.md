@@ -6294,3 +6294,15 @@ decisions needs independent validation. Keep intake closed. Preserve
 the geometry minimum, disjoint evaluation and sealed v3. No new
 experiment, model claim or authorization follows. The
 [question for the curator](upstream/D459_atlas_request.md) remains unsent.
+
+## D-460 · Predict companion positions from one anchor
+
+New owner instruction allows public measurements as supplied and rules
+out contact. Keep the independent tests intact. [Protocol](research/P6_counterimage.md)
+and [results](generated/P6_counterimage.md). The oval potential reduced
+the set penalty but lost close matches and predicted more unmatched
+images. Do not deploy. The [solver](../src/lenser/counterimage.py)
+enumerates stationary images for the [runner](../scripts/s3_counterimage.py).
+The [report](../scripts/s3_counterimage_report.py) checks fold summaries.
+[Audit](audits/P6_counterimage_review.md). Freeze the [next objective](research/P6_counterimage_metric.md)
+before testing. No independent samples or detector improvements claimed.

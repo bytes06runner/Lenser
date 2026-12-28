@@ -1855,3 +1855,13 @@ The [tests](../../tests/test_s3_geometry_power.py) check both sides
 of the cutoff and reverse the power calculation. These
 [planning numbers](../generated/P6_D459_geometry.md) say nothing about
 how often the detector actually succeeds.
+
+### D-460 · Finding the other views
+
+Gravity can show the same galaxy in several places. Give the model
+one image position and ask where the others appear. The solver traces
+the light backwards and then finds every path forward. The runner leaves
+out related systems together. The report charges for missing images,
+extra guesses and positional errors. The [oval lens](generated/P6_counterimage.md)
+made smaller mistakes on average but fewer close matches. These are
+catalogue positions. This exercise never asked where a small halo was.

@@ -56,3 +56,7 @@ against the [matched rivals](research/P6_D453_comparison.md).
 The [atlas check](research/P6_D459_source_check.md) found no verified
 independent group roster. Agreement on redshifts does not validate
 assignment of light to neighbouring galaxies. The claim remains blocked.
+
+[D-460](generated/P6_counterimage.md) is exploratory prediction on one
+cluster conditional on a known anchor. The screen failed. No claim of
+improved small-halo detection, independent recovery or external superiority.
