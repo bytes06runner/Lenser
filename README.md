@@ -364,6 +364,8 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [Comparison planning](docs/generated/P6_comparison_budget.md) accounts for uncertain alarm thresholds. [D-457](docs/research/P6_comparison_power.md) shows why the same false-alarm rate can hide a loss of correct locations. The [D-458 pilot design](docs/research/P6_localization_pilot.md) tests whether Lenser would still win with a stricter cutoff for itself and an easier one for each rival. Only the mathematics has been tested. No detector gain has been measured here.
 
+[D-459 review](docs/research/P6_D459_director.md) found examples of overlapping galaxies in both fields, but no independent check that reliably separates neighbouring galaxies from bright knots in a single galaxy across the required sample. Once suitable sources qualify, the next test will compare two ways of tracing light to predict the same hidden pixels. The [statistical check](docs/generated/P6_D459_geometry.md) keeps the existing requirements.
+
 <details><summary>Follow the experiments that led to the current question</summary>
 
 | Investigation | What it ruled out or revealed |

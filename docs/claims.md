@@ -42,3 +42,13 @@ Claims C001-C006 are prior-work claims from P1. Audit: `docs/audits/P1_audit.md`
 rows; C006's file-type scope and the D1-D3 test/key fixes were made after it, see D-018);
 focused re-check: `docs/audits/P1_recheck.md`. C007-C010 are P2 source facts, audited in `docs/audits/P2_audit.md` (re-check: `docs/audits/P2_recheck.md`); hypotheses H1-H5 in `docs/research/P2_findings.md` are deliberately *not* claims. C011-C014 were reproduced by the P3 audit (`docs/audits/P3_audit.md`); C012 is post hoc and C014 descriptive, and must be worded as such; the predictions in `docs/research/P3_predictions_before_P4.md` are not claims. C019-C029 come from P6 (`docs/audits/P6_audit.md`; D-155, D-156). C015-C018 come from P5 (`docs/audits/P5_audit.md`, decision D-115); C016 and C018 are post hoc and C017 descriptive. C001 must be re-checked (search re-run)
 before any submission; its wording in the paper must follow `docs/novelty_check.md`.
+
+## D-459 · Claim boundary
+
+**BLOCKED** for blind small-halo superiority. [Development counts](generated/P6_arc_scale.md#guarded)
+and the [geometry planning check](generated/P6_D459_geometry.md)
+cannot establish a gain on independent sources. The [review](audits/P6_D459_review.md)
+qualifies no new groups. No performance claim added or upgraded.
+A future claim requires independent identities and a locked comparison
+of detection with correct position at controlled smooth-image alarms
+against the [matched rivals](research/P6_D453_comparison.md).

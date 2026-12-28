@@ -1834,3 +1834,24 @@ A detector that never finds anything would also lose nothing. That is
 why the [proposed pilot](../research/P6_localization_pilot.md) compares
 actual correct hits. We have checked the arithmetic only. A future
 pilot needs fresh galaxies that will never enter the final evaluation.
+
+### D-459 · Is that a second galaxy or a bright patch?
+
+A light on a distant house could look like a second house. Counting
+every light separately would let the same house appear in practice
+and in the exam. A sharper picture helps, but we need examples with
+known answers, including neighbours that our catalogue missed.
+
+Once the galaxies qualify, hide part of each image. Predict the missing
+light using the estimated path of the rays, then repeat with the path
+known to the simulator. A consistent improvement would give us a reason
+to work on the lens map. A detector still has to find an unknown halo
+and keep quiet when there is none.
+
+The [calculator](../../scripts/s3_geometry_power.py) checks how often
+that improvement would have to happen for the experiment to have a
+good chance of passing. It counts wins over independent galaxies.
+The [tests](../../tests/test_s3_geometry_power.py) check both sides
+of the cutoff and reverse the power calculation. These
+[planning numbers](../generated/P6_D459_geometry.md) say nothing about
+how often the detector actually succeeds.

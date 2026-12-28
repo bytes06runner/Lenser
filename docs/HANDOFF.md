@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-28 12:00 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 14:45 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-459 complete from 4f0cc02. [Research Director’s Report](research/P6_D459_director.md),
+  [geometry calculation](generated/P6_D459_geometry.md) from b45a09c,
+  [review](audits/P6_D459_review.md) and [unsent request](upstream/D459_reference_request.md).
+  BLOCKED in P6 Stage 3. EGS and UDS studies illustrate confusion between
+  knots and neighbours. Neither establishes independent ownership and
+  position errors. BUFFALO has release terms but lacks the required
+  validation in the reviewed records. No groups admitted, detector
+  changes, threshold revisions, data acquisition, outreach, active
+  experiment or sealed access. Work in projects/Lenser. Leave AGENTS.md
+  untracked. This is an evidence stop.
+
+### Prior checkpoint
 - D-458 complete from 4846980. [Direct pilot design](research/P6_localization_pilot.md),
   [analytic implementation](../src/lenser/localization_pilot.py) and
   [independent review](audits/P6_localization_pilot_review.md). A paired
@@ -1170,16 +1182,16 @@ Updated: 2026-12-28 12:00 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Stop until a new independent component-recovery reference or a licensed
-  alternative with equivalent support appears. See the [D-455 requirements](research/P6_field_spectral_overlap.md#evidence-required-to-reopen)
-  and [D-456 review](research/P6_comparison_budget.md). Require both missed
-  companions and false splits on independent real light, beyond strict
-  repeats. No more hypothetical size sweeps or repeated instrument surveys.
-- Before any approved crosswalk check rights, ancestry, position errors,
-  prior use and risk. Before assignment, compare the cost of an additional
-  disjoint [pilot](research/P6_localization_pilot.md) with a single
-  evaluation. Preserve D-435, D-437, D-453, the [geometry-first plan](research/P6_D457_plan.md)
-  and owner approval gates. No tuning on retired scenes or v3.
+- Pause until an independent component record arrives for both fields or
+  a distinct release meets the same [D-455 requirements](research/P6_field_spectral_overlap.md#evidence-required-to-reopen).
+  See the [owner draft](upstream/D459_reference_request.md). No automatic
+  outreach, further survey, size sweep or training. No retired-source tuning.
+- Only after positive evidence review and separate approvals, verify
+  rights, ancestry, full recovery attempts and signed error bounds,
+  group prior use and duplicates transitively, then lock allocation and
+  costs. Keep D-435, D-437, D-453 and D-458. First compare fitted and
+  supplied smooth rays, refitting the same source under each map on
+  identical hidden-strip tasks per [D-459](research/P6_D459_director.md). Do not switch tests.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1204,6 +1216,11 @@ Updated: 2026-12-28 12:00 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-459 final verification at b45a09c plus the reviewed documentation.
+  The geometry table reproduced exactly. Focused tests including the
+  current supersampling cases passed. The opt-in network test was
+  disabled. See [independent review](audits/P6_D459_review.md) and
+  [claim boundary](claims.md#d-459--claim-boundary). No experiment was run.
 - See `docs/audits/P6_sensitivity_review.md`. The new samples are
   fresh for localization only. Earlier classifiers used this pool.
 - Independent review reproduced the paired scores and noise comparisons
@@ -1355,6 +1372,8 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_geometry_power.py | diff -u docs/generated/P6_D459_geometry.md -
+.venv/bin/python -m pytest -q tests/test_s3_geometry_power.py
 cat docs/research/P6_localization_pilot.md docs/audits/P6_localization_pilot_review.md
 .venv/bin/python -m pytest -q tests/test_localization_pilot.py
 cat docs/research/P6_comparison_power.md docs/audits/P6_comparison_power_review.md

@@ -6270,3 +6270,18 @@ and combined upper bounds can trade places. Preselect the procedure.
 Require a separate budget and disjoint groups before any pilot. Stop
 pending independent component and position evidence. No more assumed
 sample-size sweeps, detector changes or v3 access.
+
+## D-459 · Require independent galaxy identities before testing lens geometry
+
+[Director’s report](research/P6_D459_director.md) · [Review](audits/P6_D459_review.md).
+Stop at the [reference request](upstream/D459_reference_request.md).
+The reviewed examples cannot validate both missed companions and false
+splits. Separate the missing evidence from the residual errors on prior
+simulations. Preserve all results, the detector and sealed v3. The
+[calculator](../scripts/s3_geometry_power.py) reads the pinned D-435
+design and inverts the group-win probability at the existing sample
+size. The exact alternative is illustrative only. The [claims register](claims.md)
+records the block. Preserve allocation, decision thresholds and phase.
+After qualification, compare the same hidden smooth light under both
+ray mappings. A failed coverage or precision check leaves the cause
+unresolved. No detector training follows from this review.

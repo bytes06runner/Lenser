@@ -243,3 +243,16 @@ additional data or measurements.
 
 The contrast matrices describe possible measurement designs.
 No galaxy measurements or external records were acquired.
+
+### D-459 · Documentary leads only
+
+[BUFFALO at MAST](https://archive.stsci.edu/hlsp/buffalo) lists
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for its Hubble
+release, [DOI](https://doi.org/10.17909/t9-w6tj-wp63). If approved,
+pin the exact products, credit the team and the Steinhardt and Pagul
+release papers as applicable, identify changes, retain licence and
+[MAST data attribution](https://archive.stsci.edu/publishing/data-attributions)
+and [mission acknowledgements](https://archive.stsci.edu/publishing/mission-acknowledgements).
+Check all dependencies separately. The [evidence review](research/P6_D459_director.md)
+also discusses EGS and UDS studies. No rights to reuse their underlying
+component annotations were established. No data acquired or admitted.

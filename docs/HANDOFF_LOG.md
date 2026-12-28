@@ -1624,3 +1624,24 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   a slope. No pilot data, estimates, model changes, acquisition or v3
   access. No new group qualified. No active research job. Keep AGENTS.md
   untracked and work in projects/Lenser.
+
+## 2026-12-28 12:23 IST | P6 Stage 3 | D-459 | b45a09c
+
+- D-459 complete from 4f0cc02. [Research Director’s Report](research/P6_D459_director.md),
+  [geometry calculation](generated/P6_D459_geometry.md) from b45a09c,
+  [review](audits/P6_D459_review.md) and [unsent request](upstream/D459_reference_request.md).
+  BLOCKED in P6 Stage 3. EGS and UDS studies illustrate confusion between
+  knots and neighbours. Neither establishes independent ownership and
+  position errors. BUFFALO has release terms but lacks the required
+  validation in the reviewed records. No groups admitted, detector
+  changes, threshold revisions, data acquisition, outreach, active
+  experiment or sealed access. Work in projects/Lenser. Leave AGENTS.md
+  untracked. This is an evidence stop.
+
+## 2026-12-28 14:45 IST | P6 Stage 3 | D-459 verification | b45a09c
+
+Completed the interrupted [audit](audits/P6_D459_review.md) and
+[claim boundary](claims.md#d-459--claim-boundary). No change to
+the earlier evidence stop. The next useful input is the licensed
+independent component record specified in the [unsent draft](upstream/D459_reference_request.md).
+No new source assignment, model change or sealed access.
