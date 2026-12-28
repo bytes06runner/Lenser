@@ -1,0 +1,9 @@
+{
+  "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2bA/646/A83/mc1206&-out.max=unlimited&-out.all",
+  "doi": "10.26093/cds/vizier.36460083",
+  "table": "J/A+A/646/A83/mc1206",
+  "expected_rows": 442,
+  "download_bytes": 370880,
+  "raw_sha256": "abaa5b65c01e56961880ce1cd560c599dd6f134258b9122fad329a8d1d44af38",
+  "table_sha256": "150929c716547e139acd0b9d916742f21d7b518361fe2c713efb8c9ba2165c0a"
+}

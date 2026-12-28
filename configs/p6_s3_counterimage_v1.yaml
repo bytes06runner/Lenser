@@ -1,0 +1,18 @@
+# D-460. Catalogue geometry only. Angles in arcsec except the published centre.
+seed: 20261228
+center_deg: [181.5506, -8.8009]
+lens_z: 0.440
+H0: 70
+Om0: 0.3
+confidence_min: 2
+max_group_dz_over_1pz: 0.01
+block_dz_over_1pz: 0.01
+arms: [round_shear, oval_shear, oval_only]
+# b and core in multiples of the median training image radius
+strength_range: [0.2, 5.0]
+core_range: [0.001, 0.5]
+shape_component_limit: 0.22
+shear_component_limit: 0.25
+max_nfev: 400
+min_relative_reduction: 0.10
+match_arcsec: 1.0
