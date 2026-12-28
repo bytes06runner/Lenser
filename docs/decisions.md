@@ -6205,3 +6205,15 @@ performance. No controlled external win has been established. Keep
 Stage 3 open, the D-451 stop in force and v3 sealed. A narrower paper
 requires explicit review. The next task is a documentation-only check
 of comparator feasibility and the evidence needed to resume.
+
+## D-453 · Require a matched blind location win
+
+[Comparison specification](research/P6_D453_comparison.md) and
+[review](audits/P6_D453_review.md). Stop before compute. The catalogue
+screen does not establish independent source groups. Preserve the
+D-435 design and D-451 calibration decision. Require a reviewed
+image-only Native comparison, retain nearest-location gains and
+test alarm plus location on all injections at a common smooth alarm
+budget. Keep the classifier and external spatial claims separate.
+Reopen intake only for new qualifying evidence. No detector change,
+threshold selection, v3 access or phase promotion.

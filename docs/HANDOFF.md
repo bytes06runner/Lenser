@@ -1,7 +1,17 @@
 # HANDOFF
-Updated: 2026-12-27 23:46 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 10:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-453 complete at parent e10ff6e. [Comparison and decision](research/P6_D453_comparison.md)
+  and [independent checks](audits/P6_D453_review.md). Keep the superior-model
+  objective. No matched performance gain established. Native on selected
+  disks used clean simulator pixels. An image-only version requires review.
+- Stop before compute. [Independent groups](generated/P6_field.md) remain
+  unqualified. No new data, selected sources, model changes, measurements,
+  research jobs, submissions or holdout access. Work in projects/Lenser.
+  Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-452 records review complete. [Evidence and unresolved work](research/P6_D452_scope.md)
   and [comparison and conference plan](research/P6_D453_plan.md).
   D-451 checkpoint 958b875. Owner prioritizes a defensible model gain.
@@ -1111,20 +1121,18 @@ Updated: 2026-12-27 23:46 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Start [D-453](research/P6_D453_plan.md) with a baseline feasibility
-  matrix and claim-specific pass criteria using public methods and
-  existing records. Keep classification and blind location tests separate.
-- If the independent-source gate remains closed, record a stop and
-  preserve the comparison specification. Do not repeat field screening,
-  tune on retired galaxies, download data, launch training or open v3.
-  Recheck deadlines and eligibility. No paper scope change without owner review.
+- Read [D-453](research/P6_D453_comparison.md) and its [review](audits/P6_D453_review.md).
+  Reopen intake only for new documented calibration and provenance
+  evidence. Otherwise stop. No repeated survey, downloads, retired-scene
+  selection, training or holdout access.
+- If that evidence arrives, audit rights, prior use, physical grouping
+  and the expanded precision and power requirements before allocating
+  anything. Preserve locked surplus and separate learning and calibration.
+  Only after approval and qualification, run the [geometry diagnostic](research/P6_field.md)
+  before changing the detector. Keep the classifier registration separate.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
-- For ResNet training, isolate schedule and duration in a matched
-  ablation with separate selection and evaluation subsets of the original
-  training folder. Never use the existing test folder for selection.
-  Estimate training cost from the committed histories before scheduling.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -1180,6 +1188,10 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_D453_comparison.md docs/audits/P6_D453_review.md
+cat docs/research/P6_field.md docs/research/P6_D437_plan.md docs/research/P6_field_outskirts.md
+.venv/bin/python scripts/make_readme.py --check
+# Historical commands below are for reference only. Do not rerun experiments.
 cat docs/research/P6_D453_plan.md docs/research/P6_D452_scope.md docs/research/P6_D435_plan.md
 cat docs/generated/P6_field.md docs/generated/P6_field_photometry.md
 .venv/bin/python scripts/make_readme.py --check

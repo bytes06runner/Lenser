@@ -1763,3 +1763,16 @@ now shows the strongest entry in the archived Model I transformer table
 as well as its filtered median. We compare the same Lenser run twice.
 Recognizing the kind of image and pointing to the right spot in it
 are different tests.
+
+### Why a good guess can still miss a halo
+
+Imagine asking someone to point to a tiny mark on a photo. If we
+only count the times they first said they saw a mark, we leave out
+every mark they missed. If we give them the clean photo, we also
+make the problem easier than it will be at the telescope.
+
+The [comparison rules](../research/P6_D453_comparison.md) count all
+the hidden marks and the false alarms on photos without a mark.
+Both methods have to use the same observations. We need galaxies
+that played no part in designing the search before we can tell
+whether a change really helps.

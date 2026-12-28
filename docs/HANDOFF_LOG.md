@@ -1559,3 +1559,14 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   closes the current imaging route. No new experiment, data retrieval,
   model changes, holdout access, submission or pending research job.
   Use projects/Lenser and leave AGENTS.md untracked.
+
+## 2026-12-28 10:36 IST | P6 Stage 3 | D-453 | e10ff6e
+
+- D-453 complete at parent e10ff6e. [Comparison and decision](research/P6_D453_comparison.md)
+  and [independent checks](audits/P6_D453_review.md). Keep the superior-model
+  objective. No matched performance gain established. Native on selected
+  disks used clean simulator pixels. An image-only version requires review.
+- Stop before compute. [Independent groups](generated/P6_field.md) remain
+  unqualified. No new data, selected sources, model changes, measurements,
+  research jobs, submissions or holdout access. Work in projects/Lenser.
+  Leave AGENTS.md untracked.

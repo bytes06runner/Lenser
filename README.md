@@ -360,7 +360,7 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-451](docs/research/P6_field_outskirts.md) checked wider images. A faint patch on the left and the same patch on the right can look identical in a radial brightness profile while pulling the centre in opposite directions. Neither field supplied a validated limit on that shift for individual neighbouring galaxies.
 
-**Current limit · [Phase 6 scope review](docs/research/P6_D452_scope.md).** The reliability study is audited. Small-halo localization remains unconfirmed. [Catalogue candidates](docs/generated/P6_field_photometry.md) still need independent verification. The [comparison plan](docs/research/P6_D453_plan.md) keeps the detector frozen until that requirement is met.
+**Current limit · [Phase 6 comparison review](docs/research/P6_D453_comparison.md).** The [reliability study](docs/research/P6_D452_scope.md) has been audited. We still need [independently verified galaxies](docs/generated/P6_field.md) to test whether Lenser finds more small haloes than competing methods at the same false-alarm rate. The detector remains frozen.
 
 <details><summary>Follow the experiments that led to the current question</summary>
 
