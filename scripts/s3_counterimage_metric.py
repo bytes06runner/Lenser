@@ -38,8 +38,9 @@ def main():
     before = T.code_fingerprint(ROOT)
     cfg, old = report.archive(*report.BASE)
     blob = T.TABLE.read_bytes()
-    if hashlib.sha256(blob).hexdigest() != cfg["local_sha256"]:
-        raise ValueError("different input file")
+    # A re-query changes the timestamp. parse() still requires identical table bytes.
+    rows = T.parse(blob, cfg["input"])
+    cfg["local_sha256"] = hashlib.sha256(blob).hexdigest()
     cfg.update(metric="joint_linearized_image_shift", plan461="955a61b",
                baseline=hashlib.sha256(T.OUT.read_bytes()).hexdigest())
     prov = T.collect(seed=cfg["seed"], config=cfg, entry_point=__file__,
@@ -47,7 +48,7 @@ def main():
                      repo_root=ROOT)
     if prov["git_dirty"]:
         raise ValueError("commit before fitting")
-    kept, ledger = T.roster(T.parse(blob, cfg["input"]), cfg)
+    kept, ledger = T.roster(rows, cfg)
     bins = T.blocks(kept, cfg)
     if bins != old["blocks"] or ledger != old["ledger"]:
         raise ValueError("changed partition")
