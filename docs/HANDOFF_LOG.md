@@ -1605,3 +1605,12 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
 - No groups qualified, detector unchanged, v3 sealed. No field scan,
   acquisition, training or submission. No active research job. Use
   projects/Lenser. Keep AGENTS.md untracked.
+
+## 2026-12-28 11:56 IST | P6 Stage 3 | D-457 | 7f31570
+
+- D-457 complete from a33b705. [Conditional power](research/P6_comparison_power.md),
+  [calculation](generated/P6_comparison_power.md), [review](audits/P6_comparison_power_review.md).
+  Generator 7f31570. Additional controls can help, but matching false
+  alarm rates alone cannot protect correct hits across cutoff gaps.
+  No actual slopes or gains measured. No training, downloads, group
+  selection or v3 access. Keep AGENTS.md untracked in projects/Lenser.

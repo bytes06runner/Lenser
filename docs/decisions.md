@@ -6250,3 +6250,13 @@ the joint error bound without consulting the roster. The strict maximum
 can miss genuine signals. Study [power sensitivity](research/P6_D457_plan.md)
 before any adoption. No new eligibility evidence, no revised allocation,
 no detector change or sealed access.
+
+## D-457 · Keep calibration sensitivity separate from alarm control
+
+The [power study](research/P6_comparison_power.md) compares extra controls
+with equal additions to evaluation under stated assumptions. The
+[illustration](generated/P6_comparison_power.md) does not validate those
+assumptions. Correct hits may change across a gap that smooth examples
+never occupy. [Review](audits/P6_comparison_power_review.md) accepts the
+algebra only. Investigate a direct fixed-bracket check without estimating
+an unsupported slope. Preserve all field, model and holdout stops.

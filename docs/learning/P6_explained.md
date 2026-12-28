@@ -1814,3 +1814,11 @@ each cutoff a range. To test a win, make the decision harder for Lenser
 and easier for its rival within those ranges. Count every injected halo,
 including misses. A smaller control sample can save effort but leave so
 much doubt about the cutoffs that the comparison cannot resolve a win.
+
+### What if more smooth examples still miss the problem?
+
+Imagine two cutoffs with no smooth images scoring between them. Moving
+the cutoff appears harmless on smooth images. But every real hit could
+score in that gap. Raising the cutoff would lose them all. The
+[calculation](../research/P6_comparison_power.md) shows exactly where
+we would need evidence about correct positions on injected images.
