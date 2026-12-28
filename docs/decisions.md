@@ -6335,3 +6335,20 @@ the detector. [Audit](audits/P6_D462_review.md).
 The reviewer identified a frame label error. The final replay uses
 ICRS and records Astropy. Keep both archives. The [current report](generated/P6_public_sample.md)
 checks agreement to angular roundoff and requires identical decisions.
+
+## D-463 · Stop the parent survey before image intake
+
+The [producer](../scripts/s3_muse_fields.py) checks directions and the
+prior-use ledger, verifies public Hubble footprint responses against
+separate counts, pairs products by exposure and joins fields sharing
+observation IDs. The [report](../scripts/s3_muse_fields_report.py)
+replays the [upper bounds](generated/P6_muse_fields.md) from committed
+metadata. Even the count before field exclusions fails the geometry
+minimum under intact discovery cubes. Unverified identities or permissions
+cannot raise it. No source admitted or detector tested.
+
+[Review](audits/P6_D463_review.md) identified stale-cache risk. The
+reader now verifies exact field and request binding as well as response
+length and checksum before reuse. The original snapshot remains intact.
+Only the [finite observing-block design](research/P6_D463.md#single-alternative-for-approval)
+is proposed for approval. No study or search authorized by this decision.

@@ -302,3 +302,27 @@ science arrays, object lists, spectra, masks, labels or models ingested.
 - Neither archive policy establishes rights over separately published
   researcher annotations or third-party products. No end-to-end
   rights clearance, physical identity adjudication or allocation.
+
+### D-463 · Public field and exposure metadata
+
+- [MUSEQuBES roster sources](../data/manifests/d463_fields_v1.yaml)
+  provide published pointing directions and a population count. Factual
+  metadata only. No release rights assumed for spectra, object lists,
+  annotations or source images.
+- Public HST ACS/WFC exposure metadata from the [CADC HST archive](https://www4.cadc.hia.nrc.gc.ca/en/hst/)
+  via [TAP](https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync).
+  This research used Canadian Astronomy Data Centre facilities operated by
+  the National Research Council of Canada with Canadian Space Agency support.
+  [Credits](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/hst/credits.html).
+  Public metadata access only. Raw responses remain local in
+  `data/raw/d463_tap/`. The [snapshot](../results/p6/s3_muse_fields_v1.json)
+  records the queries, retrieval times from local file timestamps,
+  payload sizes, hashes, normalized exposure and program IDs, and prior
+  metadata digests. [Size](generated/P6_muse_fields.md) counts retained
+  CSV payloads only, excluding probes, retries and transport overhead.
+- [MAST](https://stdatu.stsci.edu/publishing/data-use) and
+  [ESO](https://www.eso.org/cms/eso-data-access-policy.html) rules in
+  D-462 still apply to any future ingest. Verify each item, proprietary
+  status, required acknowledgement, derivative permissions and reference
+  labels separately. No permission to redistribute underlying products
+  is inferred. No science files acquired.

@@ -1889,3 +1889,20 @@ A second trap is tracing a galaxy's outline on a photograph and using
 that outline to extract its spectrum. If the outline joined two objects,
 the spectrum can inherit that mistake. The [review](../research/P6_D462.md)
 explains why a separate measurement needs its own way to find the objects.
+
+### D-463 · Why several galaxies can share a mistake
+
+Suppose one photograph has an error in the background level. Every
+galaxy measured from that photograph can inherit the error. More
+galaxies in the same picture can give useful detail, but the shared
+mistake can make the evidence look stronger than it is.
+
+The [field check](../generated/P6_muse_fields.md) groups measurements
+that share the observation used to find the galaxies. It also checks
+whether fields with different names used the same Hubble exposures.
+The [program](../../scripts/s3_muse_fields.py) checks the original sky
+direction and file contents so an old response cannot silently move to
+another field. The [report](../../scripts/s3_muse_fields_report.py)
+counts each linked set once when all its exposures are used. The sample
+falls short even if every permitted field supplies a suitable galaxy.
+The detector has yet to face this test.

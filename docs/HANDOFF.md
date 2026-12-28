@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-28 16:30 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 17:01 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-463 from `a50b297`. **BLOCKED.** [Field capacity](generated/P6_muse_fields.md),
+  [decision](research/P6_D463.md), [independent review](audits/P6_D463_review.md).
+  The parent survey cannot supply the independent groups needed for
+  geometry even under generous assumptions. Overlapping samples add
+  no credit. Physical identities and annotation rights remain unverified.
+  Producer `f510bc2`, archive `499a9b9`, report and cache fix `75a5c35`.
+  The reviewer repeated the displaced-pointing test after the fix.
+  Metadata only. No image intake, geometry, model change, GPU job,
+  outreach or holdout access. Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-462 review complete at generator `85b3bf3`. ICRS replay agrees
   with the initial numerical result. Use [v2](../results/p6/s3_public_sample_v2.json).
   Keep v1 as history. Before future geometry tests, require shared
@@ -1221,19 +1232,18 @@ Updated: 2026-12-28 16:30 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- STOP pending owner approval of the [single alternative](research/P6_D462.md#single-alternative-for-approval).
-  The wider MUSEQuBES parent needs a metadata-only capacity and
-  independent reference check. Do not pool its selected subset again.
-- Preserve [D-459](research/P6_D459_director.md). No ingest without
-  rights, independent identities, uncertainty and prior-use clearance.
-  Require separate approval, disjoint groups, registration, joint
-  coverage checks and compute gates before any geometry experiment.
-- A pass would permit designing a separate weak-signal test against
-  Native with matched controls under [D-453](research/P6_D453_comparison.md).
-  No threshold change, new catalogue fit, holdout access or outreach.
+- STOP. Do not resume this roster, reopen retired fields or pool related
+  publications. No detector result or change to the Phase 6 milestones.
+- Pending explicit approval only, consider the [single fixed-frame design](research/P6_D463.md#single-alternative-for-approval).
+  Freeze the public archive snapshot, exclusions and component validation
+  requirements before screening independent observing blocks. Stop on
+  insufficient evidence or capacity. No substitutions or extra searches.
+- Preserve [D-459](research/P6_D459_director.md) and [D-453](research/P6_D453_comparison.md).
+  Require separate rights, identity, ingest, registration and compute
+  clearance. No geometry test or detector training authorized by D-463.
 
 ## Open questions for Srijeet
-- Approve the public metadata feasibility check only? No new images or outreach.
+- Approve the fixed, one-pass Hubble–MUSE observing-block design for metadata review only?
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1408,6 +1418,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_muse_fields_report.py | diff -u docs/generated/P6_muse_fields.md -
 .venv/bin/python scripts/s3_public_sample_report.py | diff -u docs/generated/P6_public_sample.md -
 .venv/bin/python -m pytest -q tests/test_s3_public_sample.py tests/test_s3_geometry_power.py tests/test_s3_field.py
 .venv/bin/python scripts/s3_counterimage_metric_report.py | diff -u docs/generated/P6_counterimage_metric.md -

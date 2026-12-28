@@ -70,3 +70,9 @@ localization. No promotion to the paper.
 [shortfall](generated/P6_public_sample.md) concerns a published subset
 across filters. It cannot establish archive-wide scarcity, a duplicate
 galaxy, a localization rate or any model gain. No new paper claim.
+
+[D-463](generated/P6_muse_fields.md) · [Audit](audits/P6_D463_review.md)
+PASS for the conditional field capacity bound. The parent survey cannot
+fill the geometry design under intact discovery cubes. Actual eligible
+host count and independent component rights remain UNCLEAR. No halo
+performance measurement, archive-wide limit or new paper claim.

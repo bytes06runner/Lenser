@@ -1691,3 +1691,15 @@ No new source assignment, model change or sealed access.
   with the initial numerical result. Use [v2](../results/p6/s3_public_sample_v2.json).
   Keep v1 as history. Before future geometry tests, require shared
   coverage across mappings on the same draws. The approval stop stands.
+
+## 2026-12-28 17:01 IST | P6 Stage 3 | D-463 | 75a5c35
+
+- D-463 from `a50b297`. **BLOCKED.** [Field capacity](generated/P6_muse_fields.md),
+  [decision](research/P6_D463.md), [independent review](audits/P6_D463_review.md).
+  The parent survey cannot supply the independent groups needed for
+  geometry even under generous assumptions. Overlapping samples add
+  no credit. Physical identities and annotation rights remain unverified.
+  Producer `f510bc2`, archive `499a9b9`, report and cache fix `75a5c35`.
+  The reviewer repeated the displaced-pointing test after the fix.
+  Metadata only. No image intake, geometry, model change, GPU job,
+  outreach or holdout access. Leave AGENTS.md untracked.
