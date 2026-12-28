@@ -1,0 +1,124 @@
+magnus:
+  html_sha256: 392eeb750d739f953fe385f4b38dd2ae821e3b653ef6ba1adb43255a577f3566
+  cubes:
+    ADP.2017-03-28T12:46:01.331: A1063
+    ADP.2019-01-02T09:51:36.335: A1835
+    ADP.2017-03-24T12:14:09.100: A2744
+    ADP.2019-10-18T09:34:16.487: A2895
+    ADP.2017-06-06T13:13:38.674: A370
+    ADP.2017-03-24T12:23:57.159: BULLET
+    ADP.2022-08-31T14:19:53.687: CLJ1449
+    ADP.2017-03-24T15:17:56.787: COSMOSGR28
+    ADP.2018-04-13T08:06:56.375: COSMOSGR32
+    ADP.2019-01-02T10:06:51.914: COSMOSGR32
+    ADP.2019-10-07T09:42:38.927: COSMOSGR35
+    ADP.2017-03-24T15:17:56.840: COSMOSGR83
+    ADP.2019-09-02T08:03:16.118: COSMOSGR84
+    ADP.2019-10-07T09:42:38.907: COSMOSGR87
+    ADP.2019-10-07T09:42:38.959: COSMOSGR172
+    ADP.2017-03-24T13:24:09.645: HE0238
+    ADP.2017-03-24T13:59:14.977: HUDF
+    ADP.2017-03-24T13:59:14.871: HUDF
+    ADP.2019-11-20T14:57:13.894: HUDF
+    ADP.2017-03-28T12:26:19.431: LAB1
+    ADP.2019-11-25T09:40:00.922: MACS0257
+    ADP.2019-10-09T11:36:01.797: MACS0416
+    ADP.2017-03-24T16:19:17.624: MACS0416
+    ADP.2019-01-02T09:02:39.474: MACS0940
+    ADP.2017-03-24T16:26:09.634: MACS1149
+    ADP.2017-06-19T11:32:26.411: MACS1206
+    ADP.2017-03-27T15:26:07.717: MACS2129
+    ADP.2020-03-30T10:35:44.574: MACS2214
+    ADP.2017-06-07T07:24:11.988: MS0451
+    ADP.2018-12-20T09:53:26.537: NGC1052
+    ADP.2019-01-02T09:51:36.307: RXJ1347
+    ADP.2017-12-14T12:30:03.217: RXJ2129
+    ADP.2021-04-29T08:02:29.347: RXS0437
+    ADP.2019-08-30T07:41:35.874: SDSSJ1029
+    ADP.2019-11-25T09:40:00.887: SMACS2131
+  acs_f814w:
+    A1063:
+    - '14037'
+    A1835:
+    - '11591'
+    A2744:
+    - '13495'
+    A370:
+    - '14038'
+    BULLET:
+    - '11591'
+    COSMOSGR28:
+    - '9822'
+    COSMOSGR32:
+    - '9822'
+    COSMOSGR35:
+    - '9822'
+    COSMOSGR83:
+    - '9822'
+    COSMOSGR84:
+    - '9822'
+    COSMOSGR87:
+    - '12328'
+    COSMOSGR172:
+    - '9822'
+    HE0238:
+    - '14660'
+    HUDF:
+    - '11563'
+    MACS0257:
+    - '12166'
+    MACS0416:
+    - '13496'
+    MACS0940:
+    - '15696'
+    MACS1206:
+    - '12069'
+    MACS2129:
+    - '9722'
+    MACS2214:
+    - '9722'
+    MS0451:
+    - '11591'
+    NGC1052:
+    - '15851'
+    RXJ1347:
+    - '10492'
+    RXS0437:
+    - '16670'
+    SDSSJ1029:
+    - '12195'
+    SMACS2131:
+    - '12166'
+publication: https://arxiv.org/html/2510.23863v1
+# Bounded leads from programme lists in the linked papers and release notes.
+# A programme match over-includes exposures. It never asserts a host match.
+programmes:
+  Swift-BAT:
+    source: https://arxiv.org/pdf/2107.04213#page=3
+    instrument: hst
+    proposals: ['15444']
+  GOALS:
+    source: https://arxiv.org/pdf/1303.3977#page=4
+    instrument: hst
+    proposals: ['10592']
+  MUSE-ALMA Haloes:
+    source: https://arxiv.org/pdf/2211.16517#page=7
+    instrument: muse
+    proposals: ['096.A-0303', '0100.A-0753', '0101.A-0660', '0102.A-0370', '298.A-0517']
+  PHANGS nebulae:
+    source: https://www.eso.org/rm/api/v1/public/releaseDescriptions/235#page=1
+    instrument: muse
+    proposals: ['1100.B-0651', '094.C-0623', '095.C-0473', '098.C-0484',
+                '094.B-0321', '099.B-0242', '0100.B-0116', '098.B-0551', '097.B-0640']
+  Cluster atlas:
+    source: https://arxiv.org/html/2009.09784#S2.T2
+    instrument: muse
+    proposals: ['094.A-0115', '094.A-0525', '095.A-0181', '095.A-0525',
+                '096.A-0105', '096.A-0496', '096.A-0710', '097.A-0269',
+                '097.A-0909', '098.A-0502', '099.A-0292', '0100.A-0249',
+                '0100.A-0763', '0101.A-0506', '0102.A-0135', '0103.A-0157',
+                '0104.A-0489', '60.A-9100']
+  MUSE-Wide:
+    source: https://arxiv.org/html/1811.06549
+    instrument: muse
+    proposals: ['094.A-0205', '095.A-0240', '096.A-0090', '097.A-0160', '098.A-0017']
