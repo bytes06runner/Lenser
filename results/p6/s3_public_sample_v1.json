@@ -1,0 +1,69 @@
+{
+  "provenance": {
+    "config": {
+      "design_pin": "51da31b4cb23216d34f37b8618c68cb65eba2edd",
+      "design_sha256": "e4886113f81bbe1f8317233388948c302afbba9bbd39e96478ffc9f09fc05a00",
+      "literature": {
+        "example_target": {
+          "dec_dms": "+01:34:45.61",
+          "name": "SDSS-J100535.24+013445.7",
+          "program": "https://www.stsci.edu/hst/phase2-public/14269.pro",
+          "program_sha256": "f864f06d56246f20092d94e3703160aafd142475cd8822477699225270af015a",
+          "ra_hms": "10:05:35.2468",
+          "table": "https://arxiv.org/pdf/2602.17593v2#page=20",
+          "target": "J1005+0134"
+        },
+        "parallel": {
+          "display": "https://archive.stsci.edu/prepds/frontier/macs0717_display.html",
+          "field": "MACS J0717.5+3745 parallel",
+          "glass_products": "https://archive.stsci.edu/prepds/glass/data_products_acs.html",
+          "glass_study": "https://arxiv.org/abs/1906.00008",
+          "image": "hlsp_frontier_hst_acs-30mas_macs0717-hffpar_f814w_v1.0-epoch2",
+          "lens_environment": "https://arxiv.org/abs/1605.06567",
+          "photometry": "https://arxiv.org/abs/1706.03790"
+        },
+        "sample": {
+          "by_survey": {
+            "COS-Halos": 22,
+            "MUSEQuBES": 91
+          },
+          "galaxies_seen_twice": 5,
+          "galaxy_quasar_pairs": 118,
+          "section": "2.2, final imaging sample, all filters",
+          "source": "https://arxiv.org/pdf/2602.17593v2#page=5"
+        }
+      },
+      "literature_sha256": "7c2e77ad55b1e26a192f7e15d0f943e1f6db5a143a35cb54050fb698432993c1"
+    },
+    "config_sha256": "dc33f28294a6e20d25c33e8003179bafc873275ec459bbba6ead36dc748f7803",
+    "created_utc": "2026-12-28T10:54:59+00:00",
+    "dataset_version": "documentation/7c2e77ad55b1e26a192f7e15d0f943e1f6db5a143a35cb54050fb698432993c1",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_public_sample.py",
+      "sha256": "64de533c6f92f2d70a8ef525dbf88c54e86e40fd546aea51d38f26691322e518",
+      "tracked": true
+    },
+    "git_commit": "132f56a92ec31bdc47d338b0edc0b5fb0acbc2a2",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 20261227
+  },
+  "results": {
+    "ceiling": 113,
+    "geometry": 185,
+    "minimum_gap": 72,
+    "separation_deg": 1.422394570294276,
+    "target_inside_veto": true,
+    "veto_deg": 3
+  },
+  "schema": "lenser.results/v1"
+}
