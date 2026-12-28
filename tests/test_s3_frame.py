@@ -49,3 +49,22 @@ def test_projected_polygon_intersection():
         S.polygon("POINT J2000 100 20", 1)
     pole = p("0 89.9 90 89.9 180 89.9 270 89.9")
     assert S.intersect({"h":pole},{"m":pole},1.e-8)[0] == {"m":["h"]}
+
+
+def test_exclusions_and_shared_product():
+    pytest.importorskip("shapely",minversion="2.1")
+    c = S.yaml.safe_load(S.CONFIG.read_text())
+    masks = [("prior", S.cKDTree(S.xyz([[0,0]])), .001)]
+    p = dict(dp_id="m",s_pixel_scale="0.2",obs_release_date="2020-05-01T12:00:00Z",
+             t_exptime="1",s_region="POLYGON J2000 359.999 0 0.001 0 0 .001")
+    rows = [p,p,dict(p,dp_id="u",s_region="UNION J2000 (...)"),
+            dict(p,dp_id="s",s_pixel_scale="0.0253"),dict(p,dp_id="x",t_exptime="0")]
+    a,d = S.select(rows, "muse",c,masks,set())
+    assert not a and d["rejected"] == {"prior":1,"exact_duplicate":1,"unverified_sampling":1,
+                                        "exposure_time":1,"unsupported_polygon":1}
+    with pytest.raises(ValueError,match="conflicting"):
+        S.select([p,dict(p,t_exptime="2")],"muse",c,[],set())
+    with pytest.raises(ValueError,match="cutoff"):
+        S.reason(dict(p,obs_release_date=c["released_before"]),"muse",c,set())
+    assert S.reason(dict(observationID="j1234567q",productID="j1234567q-CALIBRATED"),
+                    "hst",c,{"j1234567q"}) == "retired_id"
