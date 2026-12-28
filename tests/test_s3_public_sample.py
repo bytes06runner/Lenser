@@ -31,3 +31,14 @@ def test_refuse_inconsistent_inputs(pairs, repeats):
     data["sample"].update(galaxy_quasar_pairs=pairs, galaxies_seen_twice=repeats)
     with pytest.raises(ValueError):
         p.check(data, cfg)
+
+
+def test_replay_keeps_decision_exact():
+    from scripts.s3_public_sample_report import check_replay
+    saved = p.check(*fixture())
+    computed = dict(saved, separation_deg=saved["separation_deg"] + 1e-14)
+    check_replay(saved, computed)
+    with pytest.raises(ValueError):
+        check_replay(saved, dict(computed, target_inside_veto=False))
+    with pytest.raises(ValueError):
+        check_replay(saved, dict(computed, separation_deg=math.nan))
