@@ -6228,3 +6228,14 @@ required deblended representatives outside that support. No threshold
 or identity follows from this count. Reopen only for independently
 validated error and correspondence evidence under D-453. Preserve the
 cohort rules, detector and sealed holdout.
+
+## D-455 · Separate evidence for distinct emitters from galaxy identity
+
+[Evidence and algebra](research/P6_field_spectral_overlap.md) and
+[independent review](audits/P6_field_spectral_overlap_review.md).
+Retain every admissible joint assignment of lines to components.
+A shared systemic shift must be excluded under all of them to challenge
+a common host. Missing counterparts or inconsistent measurements leave
+the case unresolved. Even a conditional exclusion cannot certify a
+catalogue partition. No transferable validation outside strict repeat
+support was established. Keep the intake stop, group rules and v3 seal.

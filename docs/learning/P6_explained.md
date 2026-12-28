@@ -1788,3 +1788,16 @@ We [counted how far the simpler cases could take us](../generated/P6_field_capac
 Even giving the repeat observations every possible advantage leaves
 some difficult cases without that check. We need an independent way
 to tell when the software split one object or merged several.
+
+### Can a spectrum tell us which galaxy is which?
+
+Think of hearing two voices through a wall. You might hear that they
+are different without knowing which window each speaker is behind.
+Light poses a similar problem. The gas in a single galaxy can also
+move at different speeds.
+
+Our [spectral check](../research/P6_field_spectral_overlap.md)
+asks whether a single galaxy could still explain the measurements.
+It keeps uncertain interpretations open. Even if we could rule out
+one galaxy, we would still need to connect each spectrum to the
+correct patch of light before counting separate galaxies.

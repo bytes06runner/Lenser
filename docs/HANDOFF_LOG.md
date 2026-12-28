@@ -1582,3 +1582,15 @@ Reviewed the [source response calculation](research/P6_D411_plan.md). No new run
   new survey data, model change, training, submission or v3 access.
   The comparison in D-453 remains untested. No active research jobs.
   Use projects/Lenser and leave AGENTS.md untracked.
+
+## 2026-12-28 11:12 IST | P6 Stage 3 | D-455 | 7492162
+
+- D-455 complete from 7492162. [Spectral evidence and exclusion test](research/P6_field_spectral_overlap.md),
+  [independent review](audits/P6_field_spectral_overlap_review.md) and
+  [exact interval calculation](../src/lenser/spectral_overlap.py).
+  Some studies resolve separate emitters. None reviewed establishes
+  ownership of the required optical patches beyond strict repeat support.
+- No group qualified. Algebraic fixtures only. No raw catalogues,
+  galaxy measurements, field screen, model run, detector change,
+  submission or v3 access. No active research job. Use projects/Lenser
+  and leave AGENTS.md untracked.

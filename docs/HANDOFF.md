@@ -1,7 +1,18 @@
 # HANDOFF
-Updated: 2026-12-28 10:58 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 11:12 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-455 complete from 7492162. [Spectral evidence and exclusion test](research/P6_field_spectral_overlap.md),
+  [independent review](audits/P6_field_spectral_overlap_review.md) and
+  [exact interval calculation](../src/lenser/spectral_overlap.py).
+  Some studies resolve separate emitters. None reviewed establishes
+  ownership of the required optical patches beyond strict repeat support.
+- No group qualified. Algebraic fixtures only. No raw catalogues,
+  galaxy measurements, field screen, model run, detector change,
+  submission or v3 access. No active research job. Use projects/Lenser
+  and leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-454 complete. [Targeted evidence review](research/P6_field_capacity.md),
   [minimum coverage needed](generated/P6_field_capacity.md) and
   [independent checks](audits/P6_field_capacity_review.md). Prior checkpoint
@@ -1132,16 +1143,16 @@ Updated: 2026-12-28 10:58 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Start with the [D-454 evidence checklist](research/P6_field_capacity.md#what-evidence-would-change-the-decision).
-  Stop unless new, documented independent calibration becomes available
-  for difficult pairs outside strict repeat support in both populations,
-  or a new licensed release supplies equivalent evidence. No repeat
-  footprint or instrument survey, downloads or retired-scene selection.
-- With new evidence only, review reference ancestry, blind component
-  recovery, transfer to real neighbours, simultaneous risks and usable
-  coverage. Reconcile prior use and the expanded [D-453 design](research/P6_D453_comparison.md)
-  before allocation. Preserve separate learning and calibration groups,
-  locked surplus and the [geometry-first test](research/P6_field.md).
+- Read the [D-455 evidence gate](research/P6_field_spectral_overlap.md#evidence-required-to-reopen).
+  Stop pending new independent component-recovery evidence, including
+  difficult cases outside strict repeats, or equivalent verified support
+  for a new licensed release. Do not rerun the instrument or field survey.
+- If new evidence arrives, check its provenance, trace ownership, missing
+  neighbours, differential Hubble errors, simultaneous risk and coverage
+  before requesting an approved crosswalk. Keep aliases together under
+  [D-437](research/P6_D437_plan.md). No assignments, downloads or training
+  from the algebra alone. Preserve [D-453](research/P6_D453_comparison.md)
+  and the conditional geometry diagnostic before changing the model.
 - If a new method is justified, require image-only predictions, controls,
   signed transfer and localization before an independent development
   search. Keep v3 sealed. No P7 promotion without review and approval.
@@ -1200,6 +1211,8 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the next build sheet first. Later commands are optional.
+cat docs/research/P6_field_spectral_overlap.md docs/audits/P6_field_spectral_overlap_review.md
+.venv/bin/python -m pytest -q tests/test_s3_field_spectral_overlap.py
 cat docs/research/P6_field_capacity.md docs/generated/P6_field_capacity.md docs/audits/P6_field_capacity_review.md
 .venv/bin/python scripts/s3_field_capacity_report.py | diff -u docs/generated/P6_field_capacity.md -
 .venv/bin/python -m pytest -q tests/test_s3_field_capacity.py
