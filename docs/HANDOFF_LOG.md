@@ -1716,3 +1716,16 @@ No new source assignment, model change or sealed access.
   linked block, this frame cannot fill geometry plus evaluation.
   No host selection, new science data, detector work, GPU, outreach or
   holdout access. Local payload replay matched. Leave AGENTS.md untracked.
+
+## 2026-12-29 00:12 IST | P6 Stage 3 | D-465 | b9f8a19
+
+- D-465 from `22284de`. **BLOCKED for geometry.** [Evidence and rights](research/P6_D465.md),
+  [distinct block reach](generated/P6_identity_reference.md) and
+  [independent audit](audits/P6_D465_review.md). The listed observation
+  keys fall short even under generous programme matching. Broader
+  releases do not establish independent component identity and F814W
+  light ownership. No groups admitted. Unmatched blocks remain unknown.
+  Producer `8a948aa`, archive `6f59cd8`, replay `6b9fd58`, guarded
+  publication extraction `b9f8a19`. No data intake beyond public
+  documentation, population selection, detector change, GPU, outreach
+  or holdout access. Leave AGENTS.md untracked.

@@ -86,3 +86,10 @@ design. No localization measurement, model gain or new paper claim.
 The [observation-ID check](generated/P6_frame_links.md) lowers the
 nominal block count. PASS for this post-screen audit only. The actual
 independent group count remains unknown.
+
+[D-465](generated/P6_identity_reference.md) · [Audit](audits/P6_D465_review.md).
+PASS for the distinct reach of the listed observation keys only.
+The number of independently eligible galaxies remains UNCLEAR.
+The reviewed releases establish no qualifying group. The other
+blocks have unknown reference support. No detector result or new
+paper claim.

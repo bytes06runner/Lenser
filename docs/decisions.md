@@ -6380,3 +6380,23 @@ checks that closure with a second algorithm. Use the smaller
 [observation-linked count](generated/P6_frame_links.md) when discussing
 feasibility. This sensitivity check adds no observations or hosts.
 The explicit lock check now covers the TAP reader as well.
+
+## D-465 · Stop before assigning galaxy identities
+
+The [extractor](../scripts/s3_identity_magnus.py) reads published
+observation keys. The [matcher](../scripts/s3_identity_reference.py)
+keeps the D-464 exposure graph intact and joins the original programmes
+by receipt. It separates direct MUSE product hits, same-field Hubble
+programme compatibility on those edges, and broader programme matches.
+The [offline report](../scripts/s3_identity_reference_report.py)
+checks the pinned archive and counts a connected block once across
+all leads. Local receipt replay matched. The stricter continuation
+check changed no extracted keys.
+
+[Decision](research/P6_D465.md) · [Reach](generated/P6_identity_reference.md) ·
+[Audit](audits/P6_D465_review.md). Even the inclusive union of the
+listed keys falls short. Broader releases lack the required independent
+recovery evidence. No host admitted. The unknown remainder is not a
+rejection count. Stop until the licensed blind reference described
+in the decision is available. Existing geometry and detector criteria
+stand. No holdout or outreach.

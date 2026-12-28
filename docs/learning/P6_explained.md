@@ -1935,3 +1935,19 @@ from the same telescope visit. The [follow-up](../generated/P6_frame_links.md)
 links those files by observation ID. This joins some areas we initially
 counted separately. We can check that arithmetic from the saved graph.
 We still need independent evidence about the actual galaxies.
+
+### D-465 · Why two people agreeing can still miss a galaxy
+
+Imagine giving two people the same list of bright patches and asking
+whether each patch is a separate galaxy. They can agree on every entry
+and both miss a faint neighbour that never made the list. If we give
+its light to the wrong galaxy, the detector may mistake that error
+for a halo.
+
+The [new check](../generated/P6_identity_reference.md) follows the
+published observation IDs back to our saved telescope visits. Several
+studies use the same observations, so each connected area counts once.
+The exact spectrum file and a compatible camera programme still cannot
+tell us which galaxy supplied the light. We need a separate reference
+that checked whole patches of sky, including missed and ambiguous
+objects. [Evidence and decision](../research/P6_D465.md).

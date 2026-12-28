@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-28 17:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 00:12 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-465 from `22284de`. **BLOCKED for geometry.** [Evidence and rights](research/P6_D465.md),
+  [distinct block reach](generated/P6_identity_reference.md) and
+  [independent audit](audits/P6_D465_review.md). The listed observation
+  keys fall short even under generous programme matching. Broader
+  releases do not establish independent component identity and F814W
+  light ownership. No groups admitted. Unmatched blocks remain unknown.
+  Producer `8a948aa`, archive `6f59cd8`, replay `6b9fd58`, guarded
+  publication extraction `b9f8a19`. No data intake beyond public
+  documentation, population selection, detector change, GPU, outreach
+  or holdout access. Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-464 from `72edb20`. **BLOCKED for geometry.** [Decision](research/P6_D464.md),
   [observation overlaps](generated/P6_frame.md), [observation ID check](generated/P6_frame_links.md),
   [independent audit](audits/P6_D464_review.md). `516666b` locks the frame.
@@ -1244,19 +1256,21 @@ Updated: 2026-12-28 17:28 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- STOP after D-464. The fixed metadata frame is closed. Do not retry
-  the archive search, drop bridges or add older samples to fill it.
+- STOP at D-465. Keep the v3 holdout sealed. No new archive search,
+  changes to exclusions, retired sources, training or geometry run.
 - Reopen only for a specific licensed, independently sampled component
-  reference linked to the frozen products, including attempted areas,
-  rejected cases, light assignments and disjoint validation blocks.
-  [Evidence requirements](research/P6_D464.md#stop-and-exact-missing-evidence).
-- Before any assignment, check lineage, aliases, rights, uncertainty,
-  training and disjoint evaluation resources under [D-459](research/P6_D459_director.md)
-  and [D-453](research/P6_D453_comparison.md). Separate approval needed for
-  ingest, registration and compute. Keep the v3 holdout sealed.
+  recovery record linked to the fixed graph. Require failed and empty
+  regions, real overlapping hosts, F814W light assignments, signed
+  errors and disjoint validation. [Missing evidence](research/P6_D465.md#the-single-item-needed-to-proceed).
+- If such a record exists, verify rights, dependencies, simultaneous
+  risk limits and independent group capacity before any source assignment.
+  Preserve [D-459](research/P6_D459_director.md), the separate evaluation
+  allocation and [D-453](research/P6_D453_comparison.md). Get separate
+  approval before image intake, registration or compute.
 
 ## Open questions for Srijeet
-- No further run pending. The missing item is a licensed component reference with independent validation linked to this frame.
+- No run pending. The blocker is the independent validation record.
+  Extra training time cannot establish which light belongs to each host.
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1275,6 +1289,11 @@ Updated: 2026-12-28 17:28 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-465 offline and metadata-cache replays matched. Independent
+  reviewers reproduced the component counts and both unions. The
+  publication extractor matched the saved HTML after a blank-row
+  safeguard. Focused tests passed with the network test disabled.
+  [Scope](audits/P6_D465_review.md). No galaxy qualification.
 - D-464 local byte replay matched. Reviewers checked the receipts,
   nominal geometry, matching and observation reuse. See [scope and
   limitations](audits/P6_D464_review.md). No galaxy validation.
@@ -1434,6 +1453,8 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_identity_reference_report.py | diff -u docs/generated/P6_identity_reference.md -
+.venv/bin/python -m pytest -q tests/test_s3_identity_reference.py
 .venv/bin/python scripts/s3_frame_report.py | diff -u docs/generated/P6_frame.md -
 .venv/bin/python scripts/s3_frame_links_report.py | diff -u docs/generated/P6_frame_links.md -
 PYTHONPATH="$PWD/logs/private/d464/deps:$PWD" .venv/bin/python -m pytest -q tests/test_s3_frame.py

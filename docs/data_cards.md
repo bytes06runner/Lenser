@@ -360,3 +360,27 @@ science arrays, object lists, spectra, masks, labels or models ingested.
 The [ID audit](../results/p6/s3_frame_links_v1.json) uses only ESO
 observation tokens attached to the existing graph. Same receipt and
 terms, no new transfer. No source positions or labels in the graph.
+
+## D-465 · Observation identifiers
+
+The [key inventory](../data/manifests/d465_references_v1.yaml) and
+[derived matches](../results/p6/s3_identity_reference_v1.json) reuse
+the D-464 CADC Hubble and ESO metadata under the credits and terms
+above. Only endpoints of the closed graph enter the derived proposal
+maps. No new archive data request, object list, image or spectrum.
+Programme IDs are factual links, with primary sources recorded per
+lead. The [source review](research/P6_D465.md) records their limits.
+
+- MAGNUS cube IDs, field designations and ACS programme keys come from
+  [Mozumdar et al., v1](https://arxiv.org/html/2510.23863v1#S2.T1).
+  The manifest records the HTML digest. [Crossref](https://api.crossref.org/works/10.3847/1538-4357/ae993a)
+  lists CC BY 4.0 for the [version of record](https://doi.org/10.3847/1538-4357/ae993a).
+  No assumption about identical preprint tables or rights to additional annotations.
+- [SKYSURF](https://archive.stsci.edu/hlsp/skysurf) identifies CC BY 4.0
+  for its high-level products. The [MUSE-Wide DR1 main table](https://musewide.aip.de/metadata/musewide_dr1/mw_44fields_main_table/)
+  is CC0. [PHANGS-MUSE](https://www.eso.org/qi/catalog/show/436) has
+  product-specific acknowledgement instructions under the ESO archive
+  terms. These were documentation checks only.
+- No rights inferred from a paper, public programme or image licence for
+  a separate record containing failed or rejected identifications. The
+  latter record would need its own provenance and reuse check.
