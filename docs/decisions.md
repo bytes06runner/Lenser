@@ -6318,3 +6318,16 @@ shows close matches recovered only partly while set error and extra
 predictions increased. The [locked screen](research/P6_counterimage_metric.md)
 failed. Stop fitting this catalogue. Keep the detector and D-459
 requirements unchanged. [Checks and replay](audits/P6_counterimage_metric_review.md).
+
+## D-462 · Stop before image intake
+
+[Review](research/P6_D462.md) and [calculation](generated/P6_public_sample.md).
+Count unique published hosts at most once regardless of the number
+of quasar sightlines. The [script](../scripts/s3_public_sample.py) checks
+the component totals against the paper and tests one documented direction
+against the existing sky veto. The [report](../scripts/s3_public_sample_report.py)
+recomputes these checks from pinned inputs. Neither extra observations
+nor a spectral extraction using the same image boundaries supplies
+independent identities. Intake blocked. The parent spectroscopic survey
+is an approval-dependent metadata lead only. No changes to D-459 or
+the detector. [Audit](audits/P6_D462_review.md).

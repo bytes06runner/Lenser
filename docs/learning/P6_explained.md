@@ -1877,3 +1877,15 @@ shows why we kept several checks. Some guesses landed closer, but the
 model also predicted more images without a catalogue match. We stopped
 there. Finding another image of a known galaxy is a different question
 from finding a faint disturbance caused by a small halo.
+
+### D-462 · Count the galaxies, then check how their light was assigned
+
+A galaxy can sit in front of several distant quasars. Counting every
+pair gives the same galaxy extra votes. The [sample check](../generated/P6_public_sample.md)
+counts it once and asks whether even the most generous total is large
+enough. The sky check examines one direction for possible prior use.
+
+A second trap is tracing a galaxy's outline on a photograph and using
+that outline to extract its spectrum. If the outline joined two objects,
+the spectrum can inherit that mistake. The [review](../research/P6_D462.md)
+explains why a separate measurement needs its own way to find the objects.

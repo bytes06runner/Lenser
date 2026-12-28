@@ -279,3 +279,26 @@ errors, and MAST images were unavailable. No pixels or masks used.
 The [source limitations](research/P6_D459_source_check.md) remain.
 Reserve this cluster and associated families from any later independent
 selection or evaluation. Trace any overlapping products before intake.
+
+### D-462 · Public documentation only
+
+[Manifest](../data/manifests/d462_literature_v1.yaml) · [Decision](research/P6_D462.md).
+Reviewed published aggregate facts and an STScI program target. No
+science arrays, object lists, spectra, masks, labels or models ingested.
+
+- [MAST terms](https://stdatu.stsci.edu/publishing/data-use) describe
+  CC0 for most mission data after exclusive access, with exceptions.
+  Preserve HST program and [mission attribution](https://archive.stsci.edu/publishing/data-attributions).
+  Community products can carry CC BY 4.0 with provider and archive
+  credit and terms passed on redistribution. The collection records for
+  [FRONTIER](https://doi.org/10.17909/t9kk5n) and [GLASS](https://doi.org/10.17909/t9kg60)
+  did not specify item-level rights in the DataCite rights lists checked.
+  Confirm the exact release and file terms before reuse. These Hubble
+  products differ from the later Webb program.
+- [ESO policy](https://www.eso.org/cms/eso-data-access-policy.html)
+  retains ESO copyright and gives CC BY 4.0 terms for archive data.
+  Check proprietary status, preserve headers and provenance, follow
+  program, request and DOI acknowledgement rules as applicable.
+- Neither archive policy establishes rights over separately published
+  researcher annotations or third-party products. No end-to-end
+  rights clearance, physical identity adjudication or allocation.

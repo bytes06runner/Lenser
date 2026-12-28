@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-28 16:06 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 16:27 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-462 from 03f4ee0. [Eligibility decision](research/P6_D462.md),
+  [capacity check](generated/P6_public_sample.md) and [audit](audits/P6_D462_review.md).
+  BLOCKED. The selected quasar sample cannot fill geometry. The Hubble
+  parallel field lacks independent component evidence. No qualified
+  groups added. No science data acquisition, geometry or detector run,
+  outreach, retired-scene reuse or sealed access. No pending GPU job.
+  Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-461 [comparison](generated/P6_counterimage_metric.md) and [replay](audits/P6_counterimage_metric_review.md).
   Both MACS1206 objectives tested. Close matches recovered partly
   relative to the oval fit but set error and unmatched counts rose.
@@ -1208,18 +1217,19 @@ Updated: 2026-12-28 16:06 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- For the next empirical step look for public, non-retired image data
-  with usable pixels, masks, PSF, noise weights and source identities
-  under the [source requirements](research/P6_D459_source_check.md).
-  Do not spend more runs tuning MACS1206 or counting repeat views.
-- Keep [D-459](research/P6_D459_director.md) blocked until independent
-  groups, disjoint allocation, registration and compute gates pass.
-  Compare fitted and supplied smooth rays on the same hidden pixels.
-- Only carry a qualifying correction to [blind comparison](research/P6_D453_comparison.md)
-  at controlled false alarms. No outreach or sealed access.
+- STOP pending owner approval of the [single alternative](research/P6_D462.md#single-alternative-for-approval).
+  The wider MUSEQuBES parent needs a metadata-only capacity and
+  independent reference check. Do not pool its selected subset again.
+- Preserve [D-459](research/P6_D459_director.md). No ingest without
+  rights, independent identities, uncertainty and prior-use clearance.
+  Require separate approval, disjoint groups, registration, joint
+  coverage checks and compute gates before any geometry experiment.
+- A pass would permit designing a separate weak-signal test against
+  Native with matched controls under [D-453](research/P6_D453_comparison.md).
+  No threshold change, new catalogue fit, holdout access or outreach.
 
 ## Open questions for Srijeet
-- None for development diagnostics.
+- Approve the public metadata feasibility check only? No new images or outreach.
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1394,6 +1404,8 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_public_sample_report.py | diff -u docs/generated/P6_public_sample.md -
+.venv/bin/python -m pytest -q tests/test_s3_public_sample.py tests/test_s3_geometry_power.py tests/test_s3_field.py
 .venv/bin/python scripts/s3_counterimage_metric_report.py | diff -u docs/generated/P6_counterimage_metric.md -
 .venv/bin/python scripts/s3_counterimage_report.py | diff -u docs/generated/P6_counterimage.md -
 .venv/bin/python scripts/s3_geometry_power.py | diff -u docs/generated/P6_D459_geometry.md -

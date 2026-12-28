@@ -65,3 +65,8 @@ improved small-halo detection, independent recovery or external superiority.
 on the same cluster. A higher close-match fraction than the previous
 oval fit does not establish better overall prediction or better halo
 localization. No promotion to the paper.
+
+[D-462](research/P6_D462.md) is an eligibility decision only. The
+[shortfall](generated/P6_public_sample.md) concerns a published subset
+across filters. It cannot establish archive-wide scarcity, a duplicate
+galaxy, a localization rate or any model gain. No new paper claim.

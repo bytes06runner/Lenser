@@ -1674,3 +1674,13 @@ No new source assignment, model change or sealed access.
   detector change. Public data as supplied for exploration only.
   No contact, sealed access, training or independent source credit.
   Preserve both archives. Leave AGENTS.md untouched.
+
+## 2026-12-28 16:27 IST | P6 Stage 3 | D-462 | 03f4ee0 base
+
+- D-462 from 03f4ee0. [Eligibility decision](research/P6_D462.md),
+  [capacity check](generated/P6_public_sample.md) and [audit](audits/P6_D462_review.md).
+  BLOCKED. The selected quasar sample cannot fill geometry. The Hubble
+  parallel field lacks independent component evidence. No qualified
+  groups added. No science data acquisition, geometry or detector run,
+  outreach, retired-scene reuse or sealed access. No pending GPU job.
+  Leave AGENTS.md untracked.
