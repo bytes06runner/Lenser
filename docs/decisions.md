@@ -6306,3 +6306,15 @@ enumerates stationary images for the [runner](../scripts/s3_counterimage.py).
 The [report](../scripts/s3_counterimage_report.py) checks fold summaries.
 [Audit](audits/P6_counterimage_review.md). Freeze the [next objective](research/P6_counterimage_metric.md)
 before testing. No independent samples or detector improvements claimed.
+
+## D-461 · Fit the shifts in observed positions jointly
+
+Keep the same lens family, controls and test positions. The [solver](../src/lenser/counterimage.py)
+estimates the smallest coordinated movements of the observed images
+that would send them to a common source under a local approximation.
+The [runner](../scripts/s3_counterimage_metric.py) pairs predictions
+against archived D-460 attempts. The [report](generated/P6_counterimage_metric.md)
+shows close matches recovered only partly while set error and extra
+predictions increased. The [locked screen](research/P6_counterimage_metric.md)
+failed. Stop fitting this catalogue. Keep the detector and D-459
+requirements unchanged. [Checks and replay](audits/P6_counterimage_metric_review.md).

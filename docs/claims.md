@@ -60,3 +60,8 @@ assignment of light to neighbouring galaxies. The claim remains blocked.
 [D-460](generated/P6_counterimage.md) is exploratory prediction on one
 cluster conditional on a known anchor. The screen failed. No claim of
 improved small-halo detection, independent recovery or external superiority.
+
+[D-461](generated/P6_counterimage_metric.md) failed the planned screen
+on the same cluster. A higher close-match fraction than the previous
+oval fit does not establish better overall prediction or better halo
+localization. No promotion to the paper.

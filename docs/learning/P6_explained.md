@@ -1865,3 +1865,15 @@ out related systems together. The report charges for missing images,
 extra guesses and positional errors. The [oval lens](generated/P6_counterimage.md)
 made smaller mistakes on average but fewer close matches. These are
 catalogue positions. This exercise never asked where a small halo was.
+
+### D-461 · Compare distances where the telescope sees them
+
+A lens can stretch a galaxy much more in one direction than another.
+A small error tracing the light back can mean a large error on the sky.
+The new fit asks how far all the images would need to move to agree
+about their origin. We still scored the actual positions predicted by
+the full lens equation. The [comparison](../generated/P6_counterimage_metric.md)
+shows why we kept several checks. Some guesses landed closer, but the
+model also predicted more images without a catalogue match. We stopped
+there. Finding another image of a known galaxy is a different question
+from finding a faint disturbance caused by a small halo.

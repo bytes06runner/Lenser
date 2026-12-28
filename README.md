@@ -366,6 +366,10 @@ Averaging [two simulated exposures](docs/generated/P6_arc_paired_regions.md) red
 
 [D-459 review](docs/research/P6_D459_director.md) found examples of overlapping galaxies in both fields, but no independent check that reliably separates neighbouring galaxies from bright knots in a single galaxy across the required sample. Once suitable sources qualify, the next test will compare two ways of tracing light to predict the same hidden pixels. The [statistical check](docs/generated/P6_D459_geometry.md) keeps the existing requirements.
 
+**Public cluster experiment.** Given one image of a galaxy, can a lens model predict where its other images appear? In [D-460](docs/generated/P6_counterimage.md), an oval lens reduced average error but lost close matches. [D-461](docs/generated/P6_counterimage_metric.md) recovered some matches at the cost of more error and more unmatched predictions. We stopped that experiment and kept the halo detector unchanged.
+
+![MACS1206 companion-image predictions. The round model had the most close matches and the original oval model had the lowest set error.](docs/generated/figures/P6_counterimage.png)
+
 <details><summary>Follow the experiments that led to the current question</summary>
 
 | Investigation | What it ruled out or revealed |

@@ -1664,3 +1664,13 @@ No new source assignment, model change or sealed access.
   All models touched parameter limits. Separate from D-459, which stays
   blocked. No holdout access, independent group credits or change to
   the detector. Local table path in the review. Leave AGENTS.md alone.
+
+## 2026-12-28 16:06 IST | P6 Stage 3 | D-461 | 41cbcc6
+
+- D-461 [comparison](generated/P6_counterimage_metric.md) and [replay](audits/P6_counterimage_metric_review.md).
+  Both MACS1206 objectives tested. Close matches recovered partly
+  relative to the oval fit but set error and unmatched counts rose.
+  STOP the position-only catalogue branch. No parameter sweep or
+  detector change. Public data as supplied for exploration only.
+  No contact, sealed access, training or independent source credit.
+  Preserve both archives. Leave AGENTS.md untouched.

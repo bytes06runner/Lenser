@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-28 16:02 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 16:06 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-461 [comparison](generated/P6_counterimage_metric.md) and [replay](audits/P6_counterimage_metric_review.md).
+  Both MACS1206 objectives tested. Close matches recovered partly
+  relative to the oval fit but set error and unmatched counts rose.
+  STOP the position-only catalogue branch. No parameter sweep or
+  detector change. Public data as supplied for exploration only.
+  No contact, sealed access, training or independent source credit.
+  Preserve both archives. Leave AGENTS.md untouched.
+
+### Prior checkpoint
 - D-460 from 142fbb9. [Position test](generated/P6_counterimage.md) and
   [checks](audits/P6_counterimage_review.md). Owner permits exploratory
   public data use as supplied. No outreach. A more flexible potential
@@ -1199,11 +1208,15 @@ Updated: 2026-12-28 16:02 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- Test the [D-461 objective](research/P6_counterimage_metric.md) on the locked blocks.
-- Keep [D-459](research/P6_D459_director.md) independent qualification
-  separate. No use of pilot groups as fresh sources or tuning on retired sources.
-- Require blind recovery with matched controls before any performance claim.
-  No external contacts, sealed access or phase change.
+- For the next empirical step look for public, non-retired image data
+  with usable pixels, masks, PSF, noise weights and source identities
+  under the [source requirements](research/P6_D459_source_check.md).
+  Do not spend more runs tuning MACS1206 or counting repeat views.
+- Keep [D-459](research/P6_D459_director.md) blocked until independent
+  groups, disjoint allocation, registration and compute gates pass.
+  Compare fitted and supplied smooth rays on the same hidden pixels.
+- Only carry a qualifying correction to [blind comparison](research/P6_D453_comparison.md)
+  at controlled false alarms. No outreach or sealed access.
 
 ## Open questions for Srijeet
 - None for development diagnostics.
@@ -1381,6 +1394,7 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_counterimage_metric_report.py | diff -u docs/generated/P6_counterimage_metric.md -
 .venv/bin/python scripts/s3_counterimage_report.py | diff -u docs/generated/P6_counterimage.md -
 .venv/bin/python scripts/s3_geometry_power.py | diff -u docs/generated/P6_D459_geometry.md -
 .venv/bin/python -m pytest -q tests/test_s3_geometry_power.py
