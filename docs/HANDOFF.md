@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-28 17:01 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-28 17:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-464 from `72edb20`. **BLOCKED for geometry.** [Decision](research/P6_D464.md),
+  [observation overlaps](generated/P6_frame.md), [observation ID check](generated/P6_frame_links.md),
+  [independent audit](audits/P6_D464_review.md). `516666b` locks the frame.
+  `d215180` holds the product graph. `2988357` holds the separate review
+  sensitivity. Shared MUSE observation IDs join some product blocks.
+  Use the smaller linked count. Nominal capacity leaves geometry open
+  but cannot establish qualified hosts. Even granting every intact
+  linked block, this frame cannot fill geometry plus evaluation.
+  No host selection, new science data, detector work, GPU, outreach or
+  holdout access. Local payload replay matched. Leave AGENTS.md untracked.
+
+### Prior checkpoint
 - D-463 from `a50b297`. **BLOCKED.** [Field capacity](generated/P6_muse_fields.md),
   [decision](research/P6_D463.md), [independent review](audits/P6_D463_review.md).
   The parent survey cannot supply the independent groups needed for
@@ -1232,18 +1244,19 @@ Updated: 2026-12-28 17:01 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- STOP. Do not resume this roster, reopen retired fields or pool related
-  publications. No detector result or change to the Phase 6 milestones.
-- Pending explicit approval only, consider the [single fixed-frame design](research/P6_D463.md#single-alternative-for-approval).
-  Freeze the public archive snapshot, exclusions and component validation
-  requirements before screening independent observing blocks. Stop on
-  insufficient evidence or capacity. No substitutions or extra searches.
-- Preserve [D-459](research/P6_D459_director.md) and [D-453](research/P6_D453_comparison.md).
-  Require separate rights, identity, ingest, registration and compute
-  clearance. No geometry test or detector training authorized by D-463.
+- STOP after D-464. The fixed metadata frame is closed. Do not retry
+  the archive search, drop bridges or add older samples to fill it.
+- Reopen only for a specific licensed, independently sampled component
+  reference linked to the frozen products, including attempted areas,
+  rejected cases, light assignments and disjoint validation blocks.
+  [Evidence requirements](research/P6_D464.md#stop-and-exact-missing-evidence).
+- Before any assignment, check lineage, aliases, rights, uncertainty,
+  training and disjoint evaluation resources under [D-459](research/P6_D459_director.md)
+  and [D-453](research/P6_D453_comparison.md). Separate approval needed for
+  ingest, registration and compute. Keep the v3 holdout sealed.
 
 ## Open questions for Srijeet
-- Approve the fixed, one-pass Hubble–MUSE observing-block design for metadata review only?
+- No further run pending. The missing item is a licensed component reference with independent validation linked to this frame.
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1262,6 +1275,9 @@ Updated: 2026-12-28 17:01 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-464 local byte replay matched. Reviewers checked the receipts,
+  nominal geometry, matching and observation reuse. See [scope and
+  limitations](audits/P6_D464_review.md). No galaxy validation.
 - D-459 final verification at b45a09c plus the reviewed documentation.
   The geometry table reproduced exactly. Focused tests including the
   current supersampling cases passed. The opt-in network test was
@@ -1418,6 +1434,9 @@ cat docs/research/P6_arc_fit_noise.md docs/audits/P6_arc_fit_noise_review.md
 cat docs/research/P6_D366_plan.md
 cat docs/research/P6_arc_response.md docs/audits/P6_arc_response_review.md
 export NUMBA_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/s3_frame_report.py | diff -u docs/generated/P6_frame.md -
+.venv/bin/python scripts/s3_frame_links_report.py | diff -u docs/generated/P6_frame_links.md -
+PYTHONPATH="$PWD/logs/private/d464/deps:$PWD" .venv/bin/python -m pytest -q tests/test_s3_frame.py
 .venv/bin/python scripts/s3_muse_fields_report.py | diff -u docs/generated/P6_muse_fields.md -
 .venv/bin/python scripts/s3_public_sample_report.py | diff -u docs/generated/P6_public_sample.md -
 .venv/bin/python -m pytest -q tests/test_s3_public_sample.py tests/test_s3_geometry_power.py tests/test_s3_field.py

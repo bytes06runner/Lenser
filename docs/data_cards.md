@@ -356,3 +356,7 @@ science arrays, object lists, spectra, masks, labels or models ingested.
   There is no additional licence claim over the tables. Rights for
   independently adjudicated components, including rejects, remain open.
   No image, spectrum or object catalogue was acquired.
+
+The [ID audit](../results/p6/s3_frame_links_v1.json) uses only ESO
+observation tokens attached to the existing graph. Same receipt and
+terms, no new transfer. No source positions or labels in the graph.

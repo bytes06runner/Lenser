@@ -82,3 +82,7 @@ The observation graph can support the geometry count on nominal
 coverage alone. A verified independent host count remains UNCLEAR.
 The intact graph cannot supply both fixed allocations under this
 design. No localization measurement, model gain or new paper claim.
+
+The [observation-ID check](generated/P6_frame_links.md) lowers the
+nominal block count. PASS for this post-screen audit only. The actual
+independent group count remains unknown.

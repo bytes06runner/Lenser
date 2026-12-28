@@ -1929,3 +1929,9 @@ might be neighbouring galaxies or parts of the same galaxy. A
 telescope footprint cannot decide which. Without an independent check,
 a reconstruction mistake could still look like the disturbance from
 a small dark matter halo.
+
+A reviewer spotted that the archive sometimes builds different files
+from the same telescope visit. The [follow-up](../generated/P6_frame_links.md)
+links those files by observation ID. This joins some areas we initially
+counted separately. We can check that arithmetic from the saved graph.
+We still need independent evidence about the actual galaxies.

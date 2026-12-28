@@ -1703,3 +1703,16 @@ No new source assignment, model change or sealed access.
   The reviewer repeated the displaced-pointing test after the fix.
   Metadata only. No image intake, geometry, model change, GPU job,
   outreach or holdout access. Leave AGENTS.md untracked.
+
+## 2026-12-28 17:28 IST | P6 Stage 3 | D-464 | 101125c
+
+- D-464 from `72edb20`. **BLOCKED for geometry.** [Decision](research/P6_D464.md),
+  [observation overlaps](generated/P6_frame.md), [observation ID check](generated/P6_frame_links.md),
+  [independent audit](audits/P6_D464_review.md). `516666b` locks the frame.
+  `d215180` holds the product graph. `2988357` holds the separate review
+  sensitivity. Shared MUSE observation IDs join some product blocks.
+  Use the smaller linked count. Nominal capacity leaves geometry open
+  but cannot establish qualified hosts. Even granting every intact
+  linked block, this frame cannot fill geometry plus evaluation.
+  No host selection, new science data, detector work, GPU, outreach or
+  holdout access. Local payload replay matched. Leave AGENTS.md untracked.

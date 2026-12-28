@@ -6372,3 +6372,11 @@ and annotation rights gate fails for the records reviewed. The intact
 frame also falls short of the combined study size. No population
 selection or detector run. Stop until a specific existing licensed
 validation record can be linked. No changes to thresholds or holdout.
+
+The reviewers found that distinct MUSE products reuse observation
+identifiers. The [link audit](../scripts/s3_frame_links.py) connects
+them within the saved graph. The [replay](../scripts/s3_frame_links_report.py)
+checks that closure with a second algorithm. Use the smaller
+[observation-linked count](generated/P6_frame_links.md) when discussing
+feasibility. This sensitivity check adds no observations or hosts.
+The explicit lock check now covers the TAP reader as well.
