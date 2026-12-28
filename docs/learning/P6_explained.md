@@ -1906,3 +1906,26 @@ another field. The [report](../../scripts/s3_muse_fields_report.py)
 counts each linked set once when all its exposures are used. The sample
 falls short even if every permitted field supplies a suitable galaxy.
 The detector has yet to face this test.
+
+### D-464 · How many separate observations can we use?
+
+Imagine laying two sets of transparent maps over the sky. One marks
+where Hubble took photographs. The other marks where MUSE measured
+spectra. The [reader](../../scripts/s3_frame_tap.py) checks each list
+against its archive. The [geometry code](../../scripts/s3_frame.py)
+lays both outlines on the same flat map near each observation. It
+draws a link when their interiors overlap.
+
+The [saved graph](../../scripts/s3_frame_archive.py) remembers these
+links. The [report](../generated/P6_frame.md) first asks how many
+pairs can be made without using a product twice. It checks this by
+finding a set of products that touches every link. Every separate
+pair has to use a different member of this set. Then it asks what
+happens if all linked observations must stay together. That leaves
+fewer separate opportunities.
+
+The key remaining question is about the light. Two bright patches
+might be neighbouring galaxies or parts of the same galaxy. A
+telescope footprint cannot decide which. Without an independent check,
+a reconstruction mistake could still look like the disturbance from
+a small dark matter halo.

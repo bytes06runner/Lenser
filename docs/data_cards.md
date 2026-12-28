@@ -326,3 +326,33 @@ science arrays, object lists, spectra, masks, labels or models ingested.
   status, required acknowledgement, derivative permissions and reference
   labels separately. No permission to redistribute underlying products
   is inferred. No science files acquired.
+
+### D-464 · Fixed observation inventory
+
+[Predicates](../configs/p6_s3_frame_v1.yaml) ·
+[Request receipts and matched product IDs](../results/p6/s3_frame_v1.json) ·
+[Payload and exclusions](generated/P6_frame.md)
+
+- HST ACS/WFC F814W calibrated exposure metadata via the
+  [CADC HST archive](https://www4.cadc.hia.nrc.gc.ca/en/hst/) and
+  [TAP](https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync).
+  This research used the Canadian Astronomy Data Centre operated by
+  the National Research Council of Canada with support from the
+  Canadian Space Agency. [Credits](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/hst/credits.html).
+  The [MAST use policy](https://archive.stsci.edu/publishing/data-use)
+  covers most released mission data under CC0, with exceptions and
+  acknowledgement requirements. Verify individual releases separately.
+- MUSE reduced product metadata from the [ESO Science Archive Facility](https://archive.eso.org/programmatic/),
+  table [ivoa.ObsCore](https://archive.eso.org/tap_obs/tables).
+  [ESO policy](https://www.eso.org/cms/eso-data-access-policy.html)
+  retains copyright and provides CC BY 4.0 terms. Preserve headers and
+  provenance and follow programme, archive request and DOI credit rules
+  for any future authorized use. Public metadata can precede data release.
+- The [Frontier Fields table](https://arxiv.org/pdf/1605.06567#page=7)
+  supplies exclusion directions only. Earlier inputs retain the D-463
+  credits. Raw public CSV files and receipts stay under
+  `data/raw/d464_frame/`. Only the derived nominal overlap graph,
+  screening counts, exact queries, receipt times and hashes are archived.
+  There is no additional licence claim over the tables. Rights for
+  independently adjudicated components, including rejects, remain open.
+  No image, spectrum or object catalogue was acquired.

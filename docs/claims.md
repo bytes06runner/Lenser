@@ -76,3 +76,9 @@ PASS for the conditional field capacity bound. The parent survey cannot
 fill the geometry design under intact discovery cubes. Actual eligible
 host count and independent component rights remain UNCLEAR. No halo
 performance measurement, archive-wide limit or new paper claim.
+
+[D-464](generated/P6_frame.md) · [Audit](audits/P6_D464_review.md).
+The observation graph can support the geometry count on nominal
+coverage alone. A verified independent host count remains UNCLEAR.
+The intact graph cannot supply both fixed allocations under this
+design. No localization measurement, model gain or new paper claim.

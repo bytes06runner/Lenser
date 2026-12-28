@@ -6352,3 +6352,23 @@ reader now verifies exact field and request binding as well as response
 length and checksum before reuse. The original snapshot remains intact.
 Only the [finite observing-block design](research/P6_D463.md#single-alternative-for-approval)
 is proposed for approval. No study or search authorized by this decision.
+
+## D-464 · Stop at the observing frame
+
+[Plan](research/P6_D464_plan.md) locked before counting. The
+[query reader](../scripts/s3_frame_tap.py) checks separate archive
+counts and binds cached files to exact requests and hashes.
+[Selection](../scripts/s3_frame.py) applies prior-use vetoes, projects
+sky polygons, and joins intersecting products. The [archive](../scripts/s3_frame_archive.py)
+retains the graph and metadata receipts. The [report](../scripts/s3_frame_report.py)
+checks the graph with a second traversal and certifies the matching
+using an equal vertex cover. The polygon library was isolated from the
+model environment.
+
+[Decision](research/P6_D464.md) · [Counts](generated/P6_frame.md) ·
+[Audit](audits/P6_D464_review.md). The geometry minimum is numerically
+possible in the nominal graph. The independent identity, validation
+and annotation rights gate fails for the records reviewed. The intact
+frame also falls short of the combined study size. No population
+selection or detector run. Stop until a specific existing licensed
+validation record can be linked. No changes to thresholds or holdout.
