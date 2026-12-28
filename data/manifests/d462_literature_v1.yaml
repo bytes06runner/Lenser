@@ -1,0 +1,26 @@
+# Public documentation only. No extracted images, galaxy rows or aliases.
+sample:
+  source: https://arxiv.org/pdf/2602.17593v2#page=5
+  section: "2.2, final imaging sample, all filters"
+  galaxy_quasar_pairs: 118
+  galaxies_seen_twice: 5
+  by_survey:
+    MUSEQuBES: 91
+    COS-Halos: 22
+example_target:
+  table: https://arxiv.org/pdf/2602.17593v2#page=20
+  name: SDSS-J100535.24+013445.7
+  program: https://www.stsci.edu/hst/phase2-public/14269.pro
+  program_sha256: f864f06d56246f20092d94e3703160aafd142475cd8822477699225270af015a
+  target: J1005+0134
+  # Fixed target, J2000. Neither footprint centre nor galaxy location.
+  ra_hms: "10:05:35.2468"
+  dec_dms: "+01:34:45.61"
+parallel:
+  field: MACS J0717.5+3745 parallel
+  image: hlsp_frontier_hst_acs-30mas_macs0717-hffpar_f814w_v1.0-epoch2
+  display: https://archive.stsci.edu/prepds/frontier/macs0717_display.html
+  glass_products: https://archive.stsci.edu/prepds/glass/data_products_acs.html
+  glass_study: https://arxiv.org/abs/1906.00008
+  lens_environment: https://arxiv.org/abs/1605.06567
+  photometry: https://arxiv.org/abs/1706.03790
