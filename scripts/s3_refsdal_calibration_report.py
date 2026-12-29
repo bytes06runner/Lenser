@@ -20,8 +20,19 @@ def verify_lineage(a, d):
         raw = w["trees"][k]["Raw2Raw"]["direct"]
         S.require(raw["FLEX_SLIT_VIS"] == [lamp], "unexpected flexure parent")
         S.require(raw["STD_FLUX_SLIT_NOD_VIS"] == w["response_raw"], "standard parents")
-    for h in a["masters"].values():
+    # Raw2Raw offers additional flat fields. Membership in that pool cannot
+    # establish which exact subset was recorded in the historical master.
+    _, pinned = R.verified(S.OUT, PIN)
+    recorded = pinned["inputs"]["masters"]
+    S.require(a["masters"].keys() == recorded.keys(), "master inventory")
+    for key, h in a["masters"].items():
         parents = h["parents"]
+        S.require(
+            parents == recorded[key]["parents"]
+            and sorted(parents) == h["raw"]
+            and len(parents) == h["combined"],
+            "changed historical parent list",
+        )
         flats = {k for k, cat in parents.items() if cat == "FLAT_SLIT_VIS"}
         S.require(
             bool(flats) == (h["PRO CATG"] == "ORDER_TAB_AFC_SLIT_VIS")

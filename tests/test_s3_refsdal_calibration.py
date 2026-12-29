@@ -150,3 +150,22 @@ def test_reader_checks_complete_ancestry_against_parent(records, case):
         d["common_lamp"] = max(d["lamps"])
     with pytest.raises(ValueError):
         R.verify_lineage(a, d)
+
+
+@pytest.mark.parametrize("substitute", [False, True])
+def test_flat_subset_must_be_exact_even_if_other_flats_are_in_the_pool(records, substitute):
+    from copy import deepcopy
+    from scripts import s3_refsdal_calibration_report as R
+
+    _, a, d = deepcopy(records)
+    _, w, m, _ = S.parent.verify()
+    order = next(h for h in a["masters"].values() if h["PRO CATG"] == "ORDER_TAB_AFC_SLIT_VIS")
+    pool = set(w["trees"][min(m["vis"])]["Raw2Raw"]["direct"]["FLAT_SLIT_VIS"])
+    replacement = min(pool - set(order["parents"]))
+    order["parents"].pop(min(pool & set(order["parents"])))
+    if substitute:
+        order["parents"][replacement] = "FLAT_SLIT_VIS"
+    order["raw"] = sorted(order["parents"])
+    order["combined"] = len(order["raw"])
+    with pytest.raises(ValueError, match="changed historical parent list"):
+        R.verify_lineage(a, d)
