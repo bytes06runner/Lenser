@@ -1,0 +1,3361 @@
+{
+  "provenance": {
+    "config": {
+      "cal": "https://archive.eso.org/calselector/v1/associations?dp_id=",
+      "field": "MACS1149",
+      "frame": "d21518066a66504030bfa961332b791d84dc8d8d",
+      "header": "https://archive.eso.org/hdr?DpId=",
+      "identity": "6f59cd8d6a94afd213c08e652d4aa9bf3df9d2f0",
+      "instrument": "XSHOOTER",
+      "links": "298835743f7274ea4b34cf1fb4dbedc71ddc6497",
+      "manifest_sha256": "01458cd4f8af223d2236706f24b61ffb2410a5f5e99379c47dbd9df7056a7a01",
+      "metadata_utc": "2026-12-29",
+      "ob_id": "1230949",
+      "ob_name": "Refsdal_S1S2_2",
+      "paper": "https://arxiv.org/pdf/1512.09093#page=3",
+      "published": {
+        "date_utc": "2015-06-15",
+        "dec_dms": "+22:23:44.65",
+        "n_nods": 4,
+        "nod_throw_arcsec": 7,
+        "pa_deg": 108.2,
+        "programme": "295.D-5014",
+        "ra_hms": "11:49:35.511",
+        "vis_width_arcsec": 1.2
+      },
+      "tap": "https://archive.eso.org/tap_obs/async",
+      "target": "SN REFSDAL",
+      "telescope": "ESO-VLT-U2"
+    },
+    "config_sha256": "77e4c5cf31bb5f96695fad696adf7f79d9e41482d639fb598f75b5527361fdff",
+    "created_utc": "2026-12-29T00:22:11+00:00",
+    "dataset_version": "ESO-XSHOOTER-OB2-metadata-2026-12-29",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_refsdal_ob2.py",
+      "sha256": "bf9dc2e846606b543d38095ee1f4518bcfbce05ad708be721a60e1571ff64e2d",
+      "tracked": true
+    },
+    "git_commit": "9f59596e397fe2374cf5a71be1eb64c67316404c",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "field": {
+      "block": "ADP.2016-06-14T14:10:28.148",
+      "muse_ids": [
+        "1207340",
+        "1207344",
+        "1207346",
+        "1207348",
+        "1207350",
+        "2732085",
+        "2761239",
+        "2761481",
+        "2761490",
+        "2761497"
+      ],
+      "same_ob_token": false,
+      "same_token_in_graph": false
+    },
+    "measurements": {
+      "acquisition": {
+        "XSHOO.2015-06-15T23:24:41.356": [
+          [
+            1.00938,
+            5.75005
+          ],
+          [
+            0.83278,
+            5.57345
+          ]
+        ],
+        "XSHOO.2015-06-15T23:25:10.476": [
+          [
+            1.23726,
+            -1.68071
+          ],
+          [
+            1.06066,
+            -1.85731
+          ]
+        ]
+      },
+      "adc_mode_swsim": [
+        [
+          "AUTO",
+          "T"
+        ]
+      ],
+      "between_afc": [
+        "XSHOO.2015-06-16T00:07:05.817",
+        "XSHOO.2015-06-16T00:07:06.599",
+        "XSHOO.2015-06-16T00:07:07.028",
+        "XSHOO.2015-06-16T00:07:34.370",
+        "XSHOO.2015-06-16T00:07:35.146",
+        "XSHOO.2015-06-16T00:07:35.590",
+        "XSHOO.2015-06-16T00:07:53.151",
+        "XSHOO.2015-06-16T00:07:54.199",
+        "XSHOO.2015-06-16T00:07:54.371",
+        "XSHOO.2015-06-16T00:08:22.854",
+        "XSHOO.2015-06-16T00:08:24.074",
+        "XSHOO.2015-06-16T00:08:24.134"
+      ],
+      "linked_between": [],
+      "overlap_arcsec": 3.900747,
+      "pairs": [
+        [
+          "XSHOO.2015-06-15T23:25:47.438",
+          "XSHOO.2015-06-15T23:46:20.447"
+        ],
+        [
+          "XSHOO.2015-06-16T00:09:11.819",
+          "XSHOO.2015-06-16T00:29:46.378"
+        ]
+      ],
+      "relative_residual_arcsec": {
+        "XSHOO.2015-06-15T23:25:47.438": 0.01017,
+        "XSHOO.2015-06-15T23:46:20.447": 0.02482,
+        "XSHOO.2015-06-16T00:09:11.819": 0.01663,
+        "XSHOO.2015-06-16T00:29:46.378": 0.00764
+      },
+      "seconds": {
+        "NIR": 4800.0,
+        "UVB": 4736.0,
+        "VIS": 4340.0
+      },
+      "shared": {
+        "Raw2Master": [
+          "M.XSHOOTER.2015-06-16T09:58:25.043",
+          "M.XSHOOTER.2015-06-16T10:24:13.670",
+          "M.XSHOOTER.2015-06-17T11:31:28.123",
+          "M.XSHOOTER.2015-06-17T11:35:59.233",
+          "M.XSHOOTER.2015-06-17T11:39:36.833",
+          "M.XSHOOTER.2015-06-17T11:42:24.470",
+          "M.XSHOOTER.2015-06-17T11:43:18.233",
+          "M.XSHOOTER.2015-06-17T11:44:15.026",
+          "M.XSHOOTER.2015-06-17T11:49:36.416",
+          "M.XSHOOTER.2017-02-22T16:11:07.126",
+          "M.XSHOOTER.2019-04-04T09:50:43.630",
+          "M.XSHOOTER.2019-04-04T10:02:39.546",
+          "M.XSHOOTER.2019-04-04T10:19:47.773",
+          "XSHOO.2015-06-15T23:22:14.938",
+          "XSHOO.2015-06-15T23:22:31.410",
+          "XSHOO.2015-06-15T23:24:41.356",
+          "XSHOO.2015-06-15T23:25:10.476"
+        ],
+        "Raw2Raw": [
+          "M.XSHOOTER.2013-01-23T11:09:35.810",
+          "M.XSHOOTER.2019-04-04T09:01:34.256",
+          "M.XSHOOTER.2019-04-04T09:47:31.000",
+          "M.XSHOOTER.2019-04-04T09:48:58.006",
+          "M.XSHOOTER.2019-04-04T09:50:43.630",
+          "M.XSHOOTER.2019-04-04T10:02:33.076",
+          "M.XSHOOTER.2019-04-04T10:02:39.546",
+          "M.XSHOOTER.2019-04-04T10:19:47.773",
+          "M.XSHOOTER.2019-04-04T10:21:35.973",
+          "M.XSHOOTER.2020-03-30T16:04:46.920",
+          "M.XSHOOTER.2020-03-30T16:05:07.816",
+          "XSHOO.2015-06-15T11:22:55.206",
+          "XSHOO.2015-06-15T11:24:13.173",
+          "XSHOO.2015-06-15T11:25:02.178",
+          "XSHOO.2015-06-15T11:25:50.922",
+          "XSHOO.2015-06-15T11:26:33.166",
+          "XSHOO.2015-06-15T16:27:26.571",
+          "XSHOO.2015-06-15T16:28:01.153",
+          "XSHOO.2015-06-15T16:28:35.837",
+          "XSHOO.2015-06-15T16:29:10.180",
+          "XSHOO.2015-06-15T16:29:42.812",
+          "XSHOO.2015-06-15T17:38:14.499",
+          "XSHOO.2015-06-15T17:45:51.430",
+          "XSHOO.2015-06-15T17:48:29.644",
+          "XSHOO.2015-06-15T23:21:45.575",
+          "XSHOO.2015-06-15T23:22:14.938",
+          "XSHOO.2015-06-15T23:22:31.410",
+          "XSHOO.2015-06-15T23:24:41.356",
+          "XSHOO.2015-06-15T23:25:10.476",
+          "XSHOO.2015-06-16T04:43:44.123",
+          "XSHOO.2015-06-16T04:46:46.481",
+          "XSHOO.2015-06-16T04:51:08.643",
+          "XSHOO.2015-06-16T05:15:51.015",
+          "XSHOO.2015-06-16T05:18:41.009",
+          "XSHOO.2015-06-16T05:21:31.005",
+          "XSHOO.2015-06-16T05:24:21.370",
+          "XSHOO.2015-06-16T05:27:11.065",
+          "XSHOO.2015-06-16T05:29:25.447",
+          "XSHOO.2015-06-16T05:30:59.436",
+          "XSHOO.2015-06-16T05:32:30.443",
+          "XSHOO.2015-06-16T05:34:02.262",
+          "XSHOO.2015-06-16T05:35:37.550",
+          "XSHOO.2015-06-16T05:41:36.122",
+          "XSHOO.2015-06-16T05:42:51.519",
+          "XSHOO.2015-06-16T05:43:42.514",
+          "XSHOO.2015-06-16T05:44:33.518",
+          "XSHOO.2015-06-16T05:45:17.412",
+          "XSHOO.2015-06-16T05:46:01.586",
+          "XSHOO.2015-06-16T05:46:33.568",
+          "XSHOO.2015-06-16T05:47:06.591",
+          "XSHOO.2015-06-16T05:47:40.505",
+          "XSHOO.2015-06-16T05:48:10.497",
+          "XSHOO.2015-06-16T11:33:03.403",
+          "XSHOO.2015-06-16T11:33:37.497",
+          "XSHOO.2015-06-16T11:34:11.509",
+          "XSHOO.2015-06-16T11:34:46.033",
+          "XSHOO.2015-06-16T11:35:20.516",
+          "XSHOO.2015-06-16T11:36:00.139",
+          "XSHOO.2015-06-16T11:37:00.214",
+          "XSHOO.2015-06-16T11:37:56.059",
+          "XSHOO.2015-06-16T11:38:54.515",
+          "XSHOO.2015-06-16T11:39:53.430",
+          "XSHOO.2015-06-16T12:24:02.856",
+          "XSHOO.2015-06-16T12:25:40.224",
+          "XSHOO.2015-06-16T12:27:20.463",
+          "XSHOO.2015-06-16T12:29:00.473",
+          "XSHOO.2015-06-16T12:30:40.471",
+          "XSHOO.2015-06-16T14:48:33.177",
+          "XSHOO.2015-06-16T14:52:57.870",
+          "XSHOO.2015-06-16T15:00:32.221",
+          "XSHOO.2015-06-16T15:03:11.195"
+        ]
+      },
+      "vis": {
+        "XSHOO.2015-06-15T23:25:47.438": [
+          5.1227,
+          -2.04009
+        ],
+        "XSHOO.2015-06-15T23:46:20.447": [
+          -1.98052,
+          -2.05418
+        ],
+        "XSHOO.2015-06-16T00:09:11.819": [
+          5.02609,
+          -2.04622
+        ],
+        "XSHOO.2015-06-16T00:29:46.378": [
+          -1.72862,
+          -2.02332
+        ]
+      }
+    },
+    "metadata": {
+      "frames": {
+        "XSHOO.2015-06-15T23:21:44.355": {
+          "date_obs": "2015-06-15T23:21:44.355",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:21:44.357Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:21:45.167": {
+          "date_obs": "2015-06-15T23:21:45.1671",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:21:45.167Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:21:45.575": {
+          "date_obs": "2015-06-15T23:21:45.575",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:21:45.577Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:22:13.718": {
+          "date_obs": "2015-06-15T23:22:13.718",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:22:13.717Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:22:14.938": {
+          "date_obs": "2015-06-15T23:22:14.938",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:22:14.937Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:22:15.102": {
+          "date_obs": "2015-06-15T23:22:15.1018",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:22:15.100Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:22:30.190": {
+          "date_obs": "2015-06-15T23:22:30.189",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:22:30.190Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:22:31.410": {
+          "date_obs": "2015-06-15T23:22:31.410",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:22:31.410Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:22:31.488": {
+          "date_obs": "2015-06-15T23:22:31.4888",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-15T23:22:31.487Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-15T23:24:41.356": {
+          "date_obs": "2015-06-15T23:24:41.356",
+          "dec_pnt": "22.3942",
+          "dp_cat": "ACQUISITION",
+          "dp_tech": "IMAGE",
+          "dp_type": "OBJECT",
+          "exposure": "5.0",
+          "filter_path": "z_prime",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "CD1_1": "-0.000046601",
+            "CD1_2": "0.000015322",
+            "CD2_1": "0.000015322",
+            "CD2_2": "0.000046601",
+            "CRPIX1": "258.100000",
+            "CRPIX2": "292.300000",
+            "CRVAL1": "177.397824",
+            "CRVAL2": "22.394201",
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "DEC": "22.39420",
+            "EXPTIME": "5.000",
+            "INS FILT1 NAME": "z_prime",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.397824",
+            "SEQ AG XCEN": "259.678556",
+            "SEQ AG YCEN": "290.283348",
+            "SEQ ARM": "AGC",
+            "TPL EXPNO": "10",
+            "TPL ID": "XSHOOTER_slt_acq",
+            "TPL START": "2015-06-15T23:18:57"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.397824",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "10",
+          "tpl_id": "XSHOOTER_slt_acq",
+          "tpl_nexp": "10",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:25:10.476": {
+          "date_obs": "2015-06-15T23:25:10.476",
+          "dec_pnt": "22.39614",
+          "dp_cat": "ACQUISITION",
+          "dp_tech": "IMAGE",
+          "dp_type": "OBJECT",
+          "exposure": "5.0",
+          "filter_path": "z_prime",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "CD1_1": "-0.000046601",
+            "CD1_2": "0.000015322",
+            "CD2_1": "0.000015322",
+            "CD2_2": "0.000046601",
+            "CRPIX1": "258.100000",
+            "CRPIX2": "292.300000",
+            "CRVAL1": "177.398587",
+            "CRVAL2": "22.396142",
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "DEC": "22.39614",
+            "EXPTIME": "5.000",
+            "INS FILT1 NAME": "z_prime",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.398587",
+            "SEQ AG XCEN": "259.691088",
+            "SEQ AG YCEN": "290.280600",
+            "SEQ ARM": "AGC",
+            "TPL EXPNO": "11",
+            "TPL ID": "XSHOOTER_slt_acq",
+            "TPL START": "2015-06-15T23:18:57"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.398587",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "11",
+          "tpl_id": "XSHOOTER_slt_acq",
+          "tpl_nexp": "11",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:25:42.277": {
+          "date_obs": "2015-06-15T23:25:42.276",
+          "dec_pnt": "22.39583",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1184.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39583",
+            "EXPTIME": "1184.0000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.399616",
+            "SEQ ARM": "UVB",
+            "SEQ CUMOFF DEC": "-1.126153",
+            "SEQ CUMOFF RA": "3.425219",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "3.605599",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "164.832",
+            "TEL PARANG START": "170.956",
+            "TPL EXPNO": "1",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-15T23:25:18"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.399616",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "1",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:25:47.438": {
+          "date_obs": "2015-06-15T23:25:47.437",
+          "dec_pnt": "22.39583",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1085.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39583",
+            "EXPTIME": "1085.0000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.399616",
+            "SEQ ARM": "VIS",
+            "SEQ CUMOFF DEC": "-1.126153",
+            "SEQ CUMOFF RA": "3.425219",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "3.605599",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "165.233",
+            "TEL PARANG START": "170.926",
+            "TPL EXPNO": "2",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-15T23:25:18"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.399616",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "2",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:25:50.661": {
+          "date_obs": "2015-06-15T23:25:50.6615",
+          "dec_pnt": "22.39583",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1200.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39583",
+            "EXPTIME": "1200.0000000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.399616",
+            "SEQ ARM": "NIR",
+            "SEQ CUMOFF DEC": "-1.126153",
+            "SEQ CUMOFF RA": "3.425219",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "3.605599",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "164.871",
+            "TEL PARANG START": "170.895",
+            "TPL EXPNO": "3",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-15T23:25:18"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.399616",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "3",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:46:15.236": {
+          "date_obs": "2015-06-15T23:46:15.236",
+          "dec_pnt": "22.39645",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1184.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39645",
+            "EXPTIME": "1184.0000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.397590",
+            "SEQ ARM": "UVB",
+            "SEQ CUMOFF DEC": "1.091189",
+            "SEQ CUMOFF RA": "-3.318874",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "-3.493654",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "158.958",
+            "TEL PARANG START": "164.791",
+            "TPL EXPNO": "4",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-15T23:25:18"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.39759",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "4",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:46:20.447": {
+          "date_obs": "2015-06-15T23:46:20.446",
+          "dec_pnt": "22.39645",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1085.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39645",
+            "EXPTIME": "1085.0000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.397590",
+            "SEQ ARM": "VIS",
+            "SEQ CUMOFF DEC": "1.091189",
+            "SEQ CUMOFF RA": "-3.318874",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "-3.493654",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "159.346",
+            "TEL PARANG START": "164.771",
+            "TPL EXPNO": "5",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-15T23:25:18"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.39759",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "5",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:46:23.903": {
+          "date_obs": "2015-06-15T23:46:23.9028",
+          "dec_pnt": "22.39645",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1200.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39645",
+            "EXPTIME": "1200.0000000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.397590",
+            "SEQ ARM": "NIR",
+            "SEQ CUMOFF DEC": "1.091189",
+            "SEQ CUMOFF RA": "-3.318874",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "-3.493654",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "159.004",
+            "TEL PARANG START": "164.742",
+            "TPL EXPNO": "6",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-15T23:25:18"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.39759",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "6",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-16T00:07:05.817": {
+          "date_obs": "2015-06-16T00:07:05.817",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:05.817Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:07:06.599": {
+          "date_obs": "2015-06-16T00:07:06.5988",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:06.600Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:07:07.028": {
+          "date_obs": "2015-06-16T00:07:07.027",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:07.273Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:07:34.370": {
+          "date_obs": "2015-06-16T00:07:34.369",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:34.370Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:07:35.146": {
+          "date_obs": "2015-06-16T00:07:35.1455",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:35.147Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:07:35.590": {
+          "date_obs": "2015-06-16T00:07:35.589",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:35.590Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:07:53.151": {
+          "date_obs": "2015-06-16T00:07:53.151",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:53.150Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:07:54.199": {
+          "date_obs": "2015-06-16T00:07:54.1993",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:54.200Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:07:54.371": {
+          "date_obs": "2015-06-16T00:07:54.371",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:07:54.370Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:08:22.854": {
+          "date_obs": "2015-06-16T00:08:22.854",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:08:22.853Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:08:24.074": {
+          "date_obs": "2015-06-16T00:08:24.074",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:08:24.740Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:08:24.134": {
+          "date_obs": "2015-06-16T00:08:24.1348",
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "release_date": "2015-06-16T00:08:24.133Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2"
+        },
+        "XSHOO.2015-06-16T00:09:06.678": {
+          "date_obs": "2015-06-16T00:09:06.677",
+          "dec_pnt": "22.39584",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1184.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39584",
+            "EXPTIME": "1184.0000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.399589",
+            "SEQ ARM": "UVB",
+            "SEQ CUMOFF DEC": "-1.096621",
+            "SEQ CUMOFF RA": "3.335395",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "3.511045",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "152.864",
+            "TEL PARANG START": "158.288",
+            "TPL EXPNO": "1",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-16T00:08:37"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.399589",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "1",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:09:11.819": {
+          "date_obs": "2015-06-16T00:09:11.818",
+          "dec_pnt": "22.39584",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1085.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39584",
+            "EXPTIME": "1085.0000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.399589",
+            "SEQ ARM": "VIS",
+            "SEQ CUMOFF DEC": "-1.096621",
+            "SEQ CUMOFF RA": "3.335395",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "3.511045",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "153.223",
+            "TEL PARANG START": "158.270",
+            "TPL EXPNO": "2",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-16T00:08:37"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.399589",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "2",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:09:14.960": {
+          "date_obs": "2015-06-16T00:09:14.9599",
+          "dec_pnt": "22.39584",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1200.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39584",
+            "EXPTIME": "1200.0000000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.399589",
+            "SEQ ARM": "NIR",
+            "SEQ CUMOFF DEC": "-1.096621",
+            "SEQ CUMOFF RA": "3.335395",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "3.511045",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "152.907",
+            "TEL PARANG START": "158.242",
+            "TPL EXPNO": "3",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-16T00:08:37"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.399589",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "3",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:29:41.218": {
+          "date_obs": "2015-06-16T00:29:41.217",
+          "dec_pnt": "22.39642",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1184.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39642",
+            "EXPTIME": "1184.0000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.397659",
+            "SEQ ARM": "UVB",
+            "SEQ CUMOFF DEC": "1.015646",
+            "SEQ CUMOFF RA": "-3.089110",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "-3.251790",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "147.814",
+            "TEL PARANG START": "152.829",
+            "TPL EXPNO": "4",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-16T00:08:37"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.397659",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "4",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:29:46.378": {
+          "date_obs": "2015-06-16T00:29:46.378",
+          "dec_pnt": "22.39642",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1085.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39642",
+            "EXPTIME": "1085.0000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.397659",
+            "SEQ ARM": "VIS",
+            "SEQ CUMOFF DEC": "1.015646",
+            "SEQ CUMOFF RA": "-3.089110",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "-3.251790",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "148.144",
+            "TEL PARANG START": "152.812",
+            "TPL EXPNO": "5",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-16T00:08:37"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.397659",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "5",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:29:49.531": {
+          "date_obs": "2015-06-16T00:29:49.5302",
+          "dec_pnt": "22.39642",
+          "dp_cat": "SCIENCE",
+          "dp_tech": "ECHELLE,SLIT,NODDING",
+          "dp_type": "OBJECT",
+          "exposure": "1200.0",
+          "filter_path": "",
+          "header": {
+            "ADA POSANG": "-108.20000",
+            "DEC": "22.39642",
+            "EXPTIME": "1200.0000000",
+            "INS ADC1 MODE": "AUTO",
+            "INS ADC1 SWSIM": "T",
+            "INS ADC2 MODE": "AUTO",
+            "INS ADC2 SWSIM": "T",
+            "INS ADC3 MODE": "AUTO",
+            "INS ADC3 SWSIM": "T",
+            "INS ADC4 MODE": "AUTO",
+            "INS ADC4 SWSIM": "T",
+            "INS OPTI4 NAME": "1.2x11",
+            "OBS ID": "1230949",
+            "OBS PROG ID": "295.D-5014(A)",
+            "OBS START": "2015-06-15T23:18:57",
+            "RA": "177.397659",
+            "SEQ ARM": "NIR",
+            "SEQ CUMOFF DEC": "1.015646",
+            "SEQ CUMOFF RA": "-3.089110",
+            "SEQ CUMOFF X": "0.000000",
+            "SEQ CUMOFF Y": "-3.251790",
+            "SEQ JITTER WIDTH": "0.500000",
+            "SEQ NOD THROW": "7.000000",
+            "TEL PARANG END": "147.853",
+            "TEL PARANG START": "152.786",
+            "TPL EXPNO": "6",
+            "TPL ID": "XSHOOTER_slt_obs_AutoNodOnSlit",
+            "TPL START": "2015-06-16T00:08:37"
+          },
+          "instrument": "XSHOOTER",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "prog_id": "295.D-5014(A)",
+          "ra_pnt": "177.397659",
+          "release_date": "2016-06-16T07:25:47.903Z",
+          "target": "SN REFSDAL",
+          "telescope": "ESO-VLT-U2",
+          "tpl_expno": "6",
+          "tpl_id": "XSHOOTER_slt_obs_AutoNodOnSlit",
+          "tpl_nexp": "6",
+          "tpl_start": "2015-06-16T00:08:37"
+        }
+      },
+      "located": [
+        "XSHOO.2015-06-15T23:21:44.355",
+        "XSHOO.2015-06-15T23:21:45.167",
+        "XSHOO.2015-06-15T23:21:45.575",
+        "XSHOO.2015-06-15T23:22:13.718",
+        "XSHOO.2015-06-15T23:22:14.938",
+        "XSHOO.2015-06-15T23:22:15.102",
+        "XSHOO.2015-06-15T23:22:30.190",
+        "XSHOO.2015-06-15T23:22:31.410",
+        "XSHOO.2015-06-15T23:22:31.488",
+        "XSHOO.2015-06-15T23:24:41.356",
+        "XSHOO.2015-06-15T23:25:10.476",
+        "XSHOO.2015-06-15T23:25:42.277",
+        "XSHOO.2015-06-15T23:25:47.438",
+        "XSHOO.2015-06-15T23:25:50.661",
+        "XSHOO.2015-06-15T23:46:15.236",
+        "XSHOO.2015-06-15T23:46:20.447",
+        "XSHOO.2015-06-15T23:46:23.903",
+        "XSHOO.2015-06-16T00:07:05.817",
+        "XSHOO.2015-06-16T00:07:06.599",
+        "XSHOO.2015-06-16T00:07:07.028",
+        "XSHOO.2015-06-16T00:07:34.370",
+        "XSHOO.2015-06-16T00:07:35.146",
+        "XSHOO.2015-06-16T00:07:35.590",
+        "XSHOO.2015-06-16T00:07:53.151",
+        "XSHOO.2015-06-16T00:07:54.199",
+        "XSHOO.2015-06-16T00:07:54.371",
+        "XSHOO.2015-06-16T00:08:22.854",
+        "XSHOO.2015-06-16T00:08:24.074",
+        "XSHOO.2015-06-16T00:08:24.134",
+        "XSHOO.2015-06-16T00:09:06.678",
+        "XSHOO.2015-06-16T00:09:11.819",
+        "XSHOO.2015-06-16T00:09:14.960",
+        "XSHOO.2015-06-16T00:29:41.218",
+        "XSHOO.2015-06-16T00:29:46.378",
+        "XSHOO.2015-06-16T00:29:49.531"
+      ],
+      "master": {
+        "INS OPTI4 NAME": "5.0x11",
+        "OBS ID": "200213847",
+        "OBS TARG NAME": "EG274 V11.03",
+        "PRO CATG": "RESPONSE_MERGE1D_SLIT_VIS",
+        "SEQ ARM": "VIS"
+      },
+      "night": [
+        {
+          "dp_cat": "ACQUISITION",
+          "dp_type": "OBJECT",
+          "nrows": "2",
+          "ob_id": "1230949"
+        },
+        {
+          "dp_cat": "CALIB",
+          "dp_type": "LAMP,AFC",
+          "nrows": "21",
+          "ob_id": "1230949"
+        },
+        {
+          "dp_cat": "SCIENCE",
+          "dp_type": "OBJECT",
+          "nrows": "12",
+          "ob_id": "1230949"
+        }
+      ],
+      "receipts": {
+        "Raw2Master_XSHOO.2015-06-15T23:25:47.438": {
+          "bytes": 5820,
+          "request": "https://archive.eso.org/calselector/v1/associations?dp_id=XSHOO.2015-06-15T23:25:47.438&mode=Raw2Master",
+          "sha256": "394c091cc7b4001d1654870dc1ae24ed9581b1d1882291a61222d6132102033b"
+        },
+        "Raw2Master_XSHOO.2015-06-15T23:46:20.447": {
+          "bytes": 5820,
+          "request": "https://archive.eso.org/calselector/v1/associations?dp_id=XSHOO.2015-06-15T23:46:20.447&mode=Raw2Master",
+          "sha256": "394c091cc7b4001d1654870dc1ae24ed9581b1d1882291a61222d6132102033b"
+        },
+        "Raw2Master_XSHOO.2015-06-16T00:09:11.819": {
+          "bytes": 5820,
+          "request": "https://archive.eso.org/calselector/v1/associations?dp_id=XSHOO.2015-06-16T00:09:11.819&mode=Raw2Master",
+          "sha256": "0dada65cc12162a40afdc04c51e32121a2501b8ec93fd7ad0bf10b89bcf0c2bf"
+        },
+        "Raw2Master_XSHOO.2015-06-16T00:29:46.378": {
+          "bytes": 5820,
+          "request": "https://archive.eso.org/calselector/v1/associations?dp_id=XSHOO.2015-06-16T00:29:46.378&mode=Raw2Master",
+          "sha256": "0dada65cc12162a40afdc04c51e32121a2501b8ec93fd7ad0bf10b89bcf0c2bf"
+        },
+        "Raw2Raw_XSHOO.2015-06-15T23:25:47.438": {
+          "bytes": 188374,
+          "request": "https://archive.eso.org/calselector/v1/associations?dp_id=XSHOO.2015-06-15T23:25:47.438&mode=Raw2Raw",
+          "sha256": "e7d3620af0937e5caaeaac73a556b569af544cb104fd3f515682ef2adbe8f772"
+        },
+        "Raw2Raw_XSHOO.2015-06-15T23:46:20.447": {
+          "bytes": 188374,
+          "request": "https://archive.eso.org/calselector/v1/associations?dp_id=XSHOO.2015-06-15T23:46:20.447&mode=Raw2Raw",
+          "sha256": "4b071736ee80b2f746095265cd0c60d61d3b8f92dfc6065cb3f1e18a73171856"
+        },
+        "Raw2Raw_XSHOO.2015-06-16T00:09:11.819": {
+          "bytes": 188374,
+          "request": "https://archive.eso.org/calselector/v1/associations?dp_id=XSHOO.2015-06-16T00:09:11.819&mode=Raw2Raw",
+          "sha256": "c57e4f900a5f694ce637b3dbcacef18444670c2a9bbbaa4534f77e63151ba1ab"
+        },
+        "Raw2Raw_XSHOO.2015-06-16T00:29:46.378": {
+          "bytes": 188374,
+          "request": "https://archive.eso.org/calselector/v1/associations?dp_id=XSHOO.2015-06-16T00:29:46.378&mode=Raw2Raw",
+          "sha256": "c57e4f900a5f694ce637b3dbcacef18444670c2a9bbbaa4534f77e63151ba1ab"
+        },
+        "hdr_M.XSHOOTER.2017-02-22T16:11:07.126": {
+          "bytes": 40809,
+          "request": "https://archive.eso.org/hdr?DpId=M.XSHOOTER.2017-02-22T16:11:07.126",
+          "sha256": "5c085bb2cabb3c04059984d286e25ed2d1539abce306098c1805ccbbb93edaf5"
+        },
+        "hdr_XSHOO.2015-06-15T23:24:41.356": {
+          "bytes": 27730,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:24:41.356",
+          "sha256": "2259a151d7867214aa67ea761bf8d502e1d2aa639a1c41403fb3db6510c9a9e4"
+        },
+        "hdr_XSHOO.2015-06-15T23:25:10.476": {
+          "bytes": 27730,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:25:10.476",
+          "sha256": "39f14478cd79913c427557247a3f57cac8aa0f16b56767476a707f033bdff620"
+        },
+        "hdr_XSHOO.2015-06-15T23:25:42.277": {
+          "bytes": 30072,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:25:42.277",
+          "sha256": "cced2ba60063ad52c09c83392c2d34a3185cfb781470faed452ad005628565c5"
+        },
+        "hdr_XSHOO.2015-06-15T23:25:47.438": {
+          "bytes": 29987,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:25:47.438",
+          "sha256": "40e223ede4d45614b6cb739e339e855883132cfc3db47e16d85bb10254d5705a"
+        },
+        "hdr_XSHOO.2015-06-15T23:25:50.661": {
+          "bytes": 37243,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:25:50.661",
+          "sha256": "36b3257df8004cdc0abab344840067be2107b5be1e2fc6e9afca5cb8ce6bb759"
+        },
+        "hdr_XSHOO.2015-06-15T23:46:15.236": {
+          "bytes": 30076,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:46:15.236",
+          "sha256": "e6bf3f338f719fcc6c32b426265a02812c0fee94f33a67688f185e1479940621"
+        },
+        "hdr_XSHOO.2015-06-15T23:46:20.447": {
+          "bytes": 29991,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:46:20.447",
+          "sha256": "d65362ae84673680519e879a7b3b05a9d0e6eaa78e3cd2b4bddb27b232efd669"
+        },
+        "hdr_XSHOO.2015-06-15T23:46:23.903": {
+          "bytes": 37246,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:46:23.903",
+          "sha256": "fb980604b0a849308e7b35e5d2435e0f7e68ca7b741f90a155247efcdf7e7083"
+        },
+        "hdr_XSHOO.2015-06-16T00:09:06.678": {
+          "bytes": 30074,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:09:06.678",
+          "sha256": "47fbc99fa0a9365e9a275f2748a139249fb33a34cacf07cad0384d312188e93c"
+        },
+        "hdr_XSHOO.2015-06-16T00:09:11.819": {
+          "bytes": 29989,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:09:11.819",
+          "sha256": "f44659afe2625b59322b889047816dbd4357b517fee80debdfd12b1d92ebac9b"
+        },
+        "hdr_XSHOO.2015-06-16T00:09:14.960": {
+          "bytes": 37245,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:09:14.960",
+          "sha256": "cdc49cd1426d5a912538f14d22b0723f4869d4944cc06a436a2ca263e6343d5e"
+        },
+        "hdr_XSHOO.2015-06-16T00:29:41.218": {
+          "bytes": 30076,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:29:41.218",
+          "sha256": "a823eeff00ad24e6e180a7c00e7bd9e96a607d223c43f239a754fbf4ce5a5a28"
+        },
+        "hdr_XSHOO.2015-06-16T00:29:46.378": {
+          "bytes": 29991,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:29:46.378",
+          "sha256": "f8d5b8a9c7ec5ca0aa26282d45788f5b4a49a3c89e0703e86bc3412f1e43e07e"
+        },
+        "hdr_XSHOO.2015-06-16T00:29:49.531": {
+          "bytes": 37246,
+          "request": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:29:49.531",
+          "sha256": "90e058cb7a0c0056ecf2ae4c92ca2d12e326c1ca9ba6e828412cfb2121fb1b98"
+        },
+        "locator.csv": {
+          "bytes": 7366,
+          "received_utc": "2026-12-29T00:14:38.401228+00:00",
+          "request": {
+            "endpoint": "https://archive.eso.org/tap_obs/async",
+            "params": {
+              "FORMAT": "csv",
+              "LANG": "ADQL",
+              "MAXREC": 2000,
+              "QUERY": "SELECT dp_id,date_obs,instrument,prog_id,ob_id,ob_name,target,dp_cat,dp_type,dp_tech FROM dbo.raw WHERE date_obs >= '2015-06-14T00:00:00' AND date_obs < '2015-06-17T00:00:00' AND ra BETWEEN 177.35 AND 177.45 AND dec BETWEEN 22.35 AND 22.45 ORDER BY date_obs",
+              "REQUEST": "doQuery"
+            }
+          },
+          "sha256": "92aa6b20883a201a4dd1c546b1a1352caee578f7238e191e5c21b6b7eb77d89c"
+        },
+        "nightcheck.csv": {
+          "bytes": 110,
+          "received_utc": "2026-12-29T00:16:54.403595+00:00",
+          "request": {
+            "endpoint": "https://archive.eso.org/tap_obs/async",
+            "params": {
+              "FORMAT": "csv",
+              "LANG": "ADQL",
+              "MAXREC": 2000,
+              "QUERY": "SELECT ob_id,dp_cat,dp_type,COUNT(*) AS nrows FROM dbo.raw WHERE prog_id='295.D-5014(A)' AND mjd_obs BETWEEN 57188.5 AND 57189.5 GROUP BY ob_id,dp_cat,dp_type ORDER BY ob_id,dp_cat,dp_type",
+              "REQUEST": "doQuery"
+            }
+          },
+          "sha256": "32a5ec01e6b708a341238369c9ae9fec09b5253abfd6d13e32ccbd7732b48083"
+        },
+        "ob2.csv": {
+          "bytes": 12209,
+          "received_utc": "2026-12-29T00:14:54.357109+00:00",
+          "request": {
+            "endpoint": "https://archive.eso.org/tap_obs/async",
+            "params": {
+              "FORMAT": "csv",
+              "LANG": "ADQL",
+              "MAXREC": 2000,
+              "QUERY": "SELECT dp_id,date_obs,mjd_obs,instrument,telescope,prog_id,ob_id,ob_name,target,dp_cat,dp_type,dp_tech,ins_mode,filter_path,slit_path,exposure,tpl_id,tpl_expno,tpl_nexp,tpl_start,ra,dec,ra_pnt,dec_pnt,release_date,origfile,det_chip1id,det_dit,det_ndit FROM dbo.raw WHERE ob_id=1230949 ORDER BY date_obs",
+              "REQUEST": "doQuery"
+            }
+          },
+          "sha256": "36309446265a98323879123380b3b09b410c25522ff2e5eb552e22996566667e"
+        },
+        "stdnight.csv": {
+          "bytes": 19930,
+          "received_utc": "2026-12-29T00:15:12.907225+00:00",
+          "request": {
+            "endpoint": "https://archive.eso.org/tap_obs/async",
+            "params": {
+              "FORMAT": "csv",
+              "LANG": "ADQL",
+              "MAXREC": 2000,
+              "QUERY": "SELECT dp_id,date_obs,mjd_obs,instrument,telescope,prog_id,ob_id,ob_name,target,dp_cat,dp_type,dp_tech,ins_mode,filter_path,slit_path,exposure,tpl_id,tpl_expno,tpl_nexp,tpl_start,ra,dec,ra_pnt,dec_pnt,release_date,origfile,det_chip1id,det_dit,det_ndit FROM dbo.raw WHERE instrument='XSHOOTER' AND mjd_obs BETWEEN 57188.40 AND 57189.60 AND (dp_type LIKE '%STD%' OR dp_type LIKE '%FLUX%') ORDER BY date_obs",
+              "REQUEST": "doQuery"
+            }
+          },
+          "sha256": "53af1308e8a066d8d902236ec7f63fb1ab652ca6a7e0fd94251196956c2dc825"
+        }
+      },
+      "response": "M.XSHOOTER.2017-02-22T16:11:07.126",
+      "response_raw": [
+        "XSHOO.2015-06-16T04:46:46.481",
+        "XSHOO.2015-06-16T04:51:08.643"
+      ],
+      "standard": {
+        "XSHOO.2015-06-16T04:46:46.481": {
+          "date_obs": "2015-06-16T04:46:46.480",
+          "dp_cat": "CALIB",
+          "dp_type": "STD,FLUX",
+          "ob_id": "200213847",
+          "origfile": "XSHOOTER_SLT_OBJ_VIS_167_0005.fits",
+          "release_date": "2015-06-16T04:46:46.480Z",
+          "target": "EG274 V11.03"
+        },
+        "XSHOO.2015-06-16T04:51:08.643": {
+          "date_obs": "2015-06-16T04:51:08.642",
+          "dp_cat": "CALIB",
+          "dp_type": "STD,FLUX",
+          "ob_id": "200213847",
+          "origfile": "XSHOOTER_SLT_OBJ_VIS_167_0006.fits",
+          "release_date": "2015-06-16T04:51:08.643Z",
+          "target": "EG274 V11.03"
+        }
+      },
+      "trees": {
+        "XSHOO.2015-06-15T23:25:47.438": {
+          "Raw2Master": {
+            "dependencies": [
+              "M.XSHOOTER.2015-06-16T09:58:25.043",
+              "M.XSHOOTER.2015-06-16T10:24:13.670",
+              "M.XSHOOTER.2015-06-17T11:31:28.123",
+              "M.XSHOOTER.2015-06-17T11:35:59.233",
+              "M.XSHOOTER.2015-06-17T11:39:36.833",
+              "M.XSHOOTER.2015-06-17T11:42:24.470",
+              "M.XSHOOTER.2015-06-17T11:43:18.233",
+              "M.XSHOOTER.2015-06-17T11:44:15.026",
+              "M.XSHOOTER.2015-06-17T11:49:36.416",
+              "M.XSHOOTER.2017-02-22T16:11:07.126",
+              "M.XSHOOTER.2019-04-04T09:50:43.630",
+              "M.XSHOOTER.2019-04-04T10:02:39.546",
+              "M.XSHOOTER.2019-04-04T10:19:47.773",
+              "XSHOO.2015-06-15T23:22:14.938",
+              "XSHOO.2015-06-15T23:22:31.410",
+              "XSHOO.2015-06-15T23:24:41.356",
+              "XSHOO.2015-06-15T23:25:10.476"
+            ],
+            "direct": {
+              "ACQ_IMAGE": [
+                "XSHOO.2015-06-15T23:24:41.356",
+                "XSHOO.2015-06-15T23:25:10.476"
+              ],
+              "AFC_ATT_VIS": [
+                "XSHOO.2015-06-15T23:22:14.938",
+                "XSHOO.2015-06-15T23:22:31.410"
+              ],
+              "ATMOS_EXT_VIS": [
+                "M.XSHOOTER.2019-04-04T09:50:43.630"
+              ],
+              "BP_MAP_RP_VIS": [
+                "M.XSHOOTER.2019-04-04T10:02:39.546"
+              ],
+              "DISP_TAB_AFC_VIS": [
+                "M.XSHOOTER.2015-06-17T11:31:28.123"
+              ],
+              "DISP_TAB_VIS": [
+                "M.XSHOOTER.2015-06-16T09:58:25.043"
+              ],
+              "MASTER_BIAS_VIS": [
+                "M.XSHOOTER.2015-06-17T11:35:59.233"
+              ],
+              "MASTER_FLAT_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:39:36.833"
+              ],
+              "ORDER_TAB_AFC_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:42:24.470"
+              ],
+              "ORDER_TAB_EDGES_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:43:18.233"
+              ],
+              "RESPONSE_MERGE1D_SLIT_VIS": [
+                "M.XSHOOTER.2017-02-22T16:11:07.126"
+              ],
+              "SHIFT_TAB_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:44:15.026"
+              ],
+              "SPECTRAL_FORMAT_TAB_VIS": [
+                "M.XSHOOTER.2019-04-04T10:19:47.773"
+              ],
+              "XSH_MOD_CFG_OPT_2D_VIS": [
+                "M.XSHOOTER.2015-06-16T10:24:13.670"
+              ],
+              "XSH_MOD_CFG_OPT_AFC_VIS": [
+                "M.XSHOOTER.2015-06-17T11:49:36.416"
+              ]
+            },
+            "flags": [
+              [
+                "ACQ_IMAGE",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "AFC_ATT_VIS",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "ATMOS_EXT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "BP_MAP_RP_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "DISP_TAB_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "DISP_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "MASTER_BIAS_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "MASTER_FLAT_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDER_TAB_AFC_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDER_TAB_EDGES_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "SCI_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                ""
+              ],
+              [
+                "SHIFT_TAB_SLIT_VIS",
+                "auxiliary",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "SPECTRAL_FORMAT_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "XSH_MOD_CFG_OPT_2D_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "XSH_MOD_CFG_OPT_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ]
+            ],
+            "main": [
+              "XSHOO.2015-06-15T23:25:47.438",
+              "XSHOO.2015-06-15T23:46:20.447"
+            ],
+            "messages": []
+          },
+          "Raw2Raw": {
+            "dependencies": [
+              "M.XSHOOTER.2013-01-23T11:09:35.810",
+              "M.XSHOOTER.2019-04-04T09:01:34.256",
+              "M.XSHOOTER.2019-04-04T09:47:31.000",
+              "M.XSHOOTER.2019-04-04T09:48:58.006",
+              "M.XSHOOTER.2019-04-04T09:50:43.630",
+              "M.XSHOOTER.2019-04-04T10:02:33.076",
+              "M.XSHOOTER.2019-04-04T10:02:39.546",
+              "M.XSHOOTER.2019-04-04T10:19:47.773",
+              "M.XSHOOTER.2019-04-04T10:21:35.973",
+              "M.XSHOOTER.2020-03-30T16:04:46.920",
+              "M.XSHOOTER.2020-03-30T16:05:07.816",
+              "XSHOO.2015-06-15T11:22:55.206",
+              "XSHOO.2015-06-15T11:24:13.173",
+              "XSHOO.2015-06-15T11:25:02.178",
+              "XSHOO.2015-06-15T11:25:50.922",
+              "XSHOO.2015-06-15T11:26:33.166",
+              "XSHOO.2015-06-15T16:27:26.571",
+              "XSHOO.2015-06-15T16:28:01.153",
+              "XSHOO.2015-06-15T16:28:35.837",
+              "XSHOO.2015-06-15T16:29:10.180",
+              "XSHOO.2015-06-15T16:29:42.812",
+              "XSHOO.2015-06-15T17:38:14.499",
+              "XSHOO.2015-06-15T17:45:51.430",
+              "XSHOO.2015-06-15T17:48:29.644",
+              "XSHOO.2015-06-15T23:21:45.575",
+              "XSHOO.2015-06-15T23:22:14.938",
+              "XSHOO.2015-06-15T23:22:31.410",
+              "XSHOO.2015-06-15T23:24:41.356",
+              "XSHOO.2015-06-15T23:25:10.476",
+              "XSHOO.2015-06-16T04:43:44.123",
+              "XSHOO.2015-06-16T04:46:46.481",
+              "XSHOO.2015-06-16T04:51:08.643",
+              "XSHOO.2015-06-16T05:15:51.015",
+              "XSHOO.2015-06-16T05:18:41.009",
+              "XSHOO.2015-06-16T05:21:31.005",
+              "XSHOO.2015-06-16T05:24:21.370",
+              "XSHOO.2015-06-16T05:27:11.065",
+              "XSHOO.2015-06-16T05:29:25.447",
+              "XSHOO.2015-06-16T05:30:59.436",
+              "XSHOO.2015-06-16T05:32:30.443",
+              "XSHOO.2015-06-16T05:34:02.262",
+              "XSHOO.2015-06-16T05:35:37.550",
+              "XSHOO.2015-06-16T05:41:36.122",
+              "XSHOO.2015-06-16T05:42:51.519",
+              "XSHOO.2015-06-16T05:43:42.514",
+              "XSHOO.2015-06-16T05:44:33.518",
+              "XSHOO.2015-06-16T05:45:17.412",
+              "XSHOO.2015-06-16T05:46:01.586",
+              "XSHOO.2015-06-16T05:46:33.568",
+              "XSHOO.2015-06-16T05:47:06.591",
+              "XSHOO.2015-06-16T05:47:40.505",
+              "XSHOO.2015-06-16T05:48:10.497",
+              "XSHOO.2015-06-16T11:33:03.403",
+              "XSHOO.2015-06-16T11:33:37.497",
+              "XSHOO.2015-06-16T11:34:11.509",
+              "XSHOO.2015-06-16T11:34:46.033",
+              "XSHOO.2015-06-16T11:35:20.516",
+              "XSHOO.2015-06-16T11:36:00.139",
+              "XSHOO.2015-06-16T11:37:00.214",
+              "XSHOO.2015-06-16T11:37:56.059",
+              "XSHOO.2015-06-16T11:38:54.515",
+              "XSHOO.2015-06-16T11:39:53.430",
+              "XSHOO.2015-06-16T12:24:02.856",
+              "XSHOO.2015-06-16T12:25:40.224",
+              "XSHOO.2015-06-16T12:27:20.463",
+              "XSHOO.2015-06-16T12:29:00.473",
+              "XSHOO.2015-06-16T12:30:40.471",
+              "XSHOO.2015-06-16T14:48:33.177",
+              "XSHOO.2015-06-16T14:52:57.870",
+              "XSHOO.2015-06-16T15:00:32.221",
+              "XSHOO.2015-06-16T15:03:11.195"
+            ],
+            "direct": {
+              "ACQ_IMAGE": [
+                "XSHOO.2015-06-15T23:24:41.356",
+                "XSHOO.2015-06-15T23:25:10.476"
+              ],
+              "AFC_ATT_VIS": [
+                "XSHOO.2015-06-15T23:22:14.938",
+                "XSHOO.2015-06-15T23:22:31.410"
+              ],
+              "ARC_SLIT_VIS": [
+                "XSHOO.2015-06-16T14:48:33.177"
+              ],
+              "ATMOS_EXT_VIS": [
+                "M.XSHOOTER.2019-04-04T09:50:43.630"
+              ],
+              "BIAS_VIS": [
+                "XSHOO.2015-06-16T05:29:25.447",
+                "XSHOO.2015-06-16T05:30:59.436",
+                "XSHOO.2015-06-16T05:32:30.443",
+                "XSHOO.2015-06-16T05:34:02.262",
+                "XSHOO.2015-06-16T05:35:37.550"
+              ],
+              "BP_MAP_RP_VIS": [
+                "M.XSHOOTER.2019-04-04T10:02:39.546"
+              ],
+              "FLAT_SLIT_VIS": [
+                "XSHOO.2015-06-15T16:28:01.153",
+                "XSHOO.2015-06-15T16:28:35.837",
+                "XSHOO.2015-06-15T16:29:10.180",
+                "XSHOO.2015-06-15T16:29:42.812",
+                "XSHOO.2015-06-16T11:36:00.139",
+                "XSHOO.2015-06-16T11:37:00.214",
+                "XSHOO.2015-06-16T11:37:56.059",
+                "XSHOO.2015-06-16T11:38:54.515",
+                "XSHOO.2015-06-16T11:39:53.430"
+              ],
+              "FLEX_SLIT_VIS": [
+                "XSHOO.2015-06-15T23:21:45.575"
+              ],
+              "SPECTRAL_FORMAT_TAB_VIS": [
+                "M.XSHOOTER.2019-04-04T10:19:47.773"
+              ],
+              "STD_FLUX_SLIT_NOD_VIS": [
+                "XSHOO.2015-06-16T04:46:46.481",
+                "XSHOO.2015-06-16T04:51:08.643"
+              ],
+              "WAVE_VIS": [
+                "XSHOO.2015-06-15T17:48:29.644"
+              ]
+            },
+            "flags": [
+              [
+                "ACQ_IMAGE",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "AFC_ATT_VIS",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_INTMON_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ATMOS_EXT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "BIAS_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "BP_MAP_RP_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "FLAT_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "FLEX_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "FLUX_STD_CATALOG_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "FMTCHK_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDERDEF_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "RESP_FIT_POINTS_CAT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "SCI_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                ""
+              ],
+              [
+                "SPECTRAL_FORMAT_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "STD_FLUX_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "TELL_MOD_CAT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "WAVE_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "XSH_MOD_CFG_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ]
+            ],
+            "main": [
+              "XSHOO.2015-06-15T23:25:47.438",
+              "XSHOO.2015-06-15T23:46:20.447"
+            ],
+            "messages": []
+          }
+        },
+        "XSHOO.2015-06-15T23:46:20.447": {
+          "Raw2Master": {
+            "dependencies": [
+              "M.XSHOOTER.2015-06-16T09:58:25.043",
+              "M.XSHOOTER.2015-06-16T10:24:13.670",
+              "M.XSHOOTER.2015-06-17T11:31:28.123",
+              "M.XSHOOTER.2015-06-17T11:35:59.233",
+              "M.XSHOOTER.2015-06-17T11:39:36.833",
+              "M.XSHOOTER.2015-06-17T11:42:24.470",
+              "M.XSHOOTER.2015-06-17T11:43:18.233",
+              "M.XSHOOTER.2015-06-17T11:44:15.026",
+              "M.XSHOOTER.2015-06-17T11:49:36.416",
+              "M.XSHOOTER.2017-02-22T16:11:07.126",
+              "M.XSHOOTER.2019-04-04T09:50:43.630",
+              "M.XSHOOTER.2019-04-04T10:02:39.546",
+              "M.XSHOOTER.2019-04-04T10:19:47.773",
+              "XSHOO.2015-06-15T23:22:14.938",
+              "XSHOO.2015-06-15T23:22:31.410",
+              "XSHOO.2015-06-15T23:24:41.356",
+              "XSHOO.2015-06-15T23:25:10.476"
+            ],
+            "direct": {
+              "ACQ_IMAGE": [
+                "XSHOO.2015-06-15T23:24:41.356",
+                "XSHOO.2015-06-15T23:25:10.476"
+              ],
+              "AFC_ATT_VIS": [
+                "XSHOO.2015-06-15T23:22:14.938",
+                "XSHOO.2015-06-15T23:22:31.410"
+              ],
+              "ATMOS_EXT_VIS": [
+                "M.XSHOOTER.2019-04-04T09:50:43.630"
+              ],
+              "BP_MAP_RP_VIS": [
+                "M.XSHOOTER.2019-04-04T10:02:39.546"
+              ],
+              "DISP_TAB_AFC_VIS": [
+                "M.XSHOOTER.2015-06-17T11:31:28.123"
+              ],
+              "DISP_TAB_VIS": [
+                "M.XSHOOTER.2015-06-16T09:58:25.043"
+              ],
+              "MASTER_BIAS_VIS": [
+                "M.XSHOOTER.2015-06-17T11:35:59.233"
+              ],
+              "MASTER_FLAT_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:39:36.833"
+              ],
+              "ORDER_TAB_AFC_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:42:24.470"
+              ],
+              "ORDER_TAB_EDGES_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:43:18.233"
+              ],
+              "RESPONSE_MERGE1D_SLIT_VIS": [
+                "M.XSHOOTER.2017-02-22T16:11:07.126"
+              ],
+              "SHIFT_TAB_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:44:15.026"
+              ],
+              "SPECTRAL_FORMAT_TAB_VIS": [
+                "M.XSHOOTER.2019-04-04T10:19:47.773"
+              ],
+              "XSH_MOD_CFG_OPT_2D_VIS": [
+                "M.XSHOOTER.2015-06-16T10:24:13.670"
+              ],
+              "XSH_MOD_CFG_OPT_AFC_VIS": [
+                "M.XSHOOTER.2015-06-17T11:49:36.416"
+              ]
+            },
+            "flags": [
+              [
+                "ACQ_IMAGE",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "AFC_ATT_VIS",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "ATMOS_EXT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "BP_MAP_RP_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "DISP_TAB_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "DISP_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "MASTER_BIAS_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "MASTER_FLAT_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDER_TAB_AFC_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDER_TAB_EDGES_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "SCI_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                ""
+              ],
+              [
+                "SHIFT_TAB_SLIT_VIS",
+                "auxiliary",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "SPECTRAL_FORMAT_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "XSH_MOD_CFG_OPT_2D_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "XSH_MOD_CFG_OPT_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ]
+            ],
+            "main": [
+              "XSHOO.2015-06-15T23:25:47.438",
+              "XSHOO.2015-06-15T23:46:20.447"
+            ],
+            "messages": []
+          },
+          "Raw2Raw": {
+            "dependencies": [
+              "M.XSHOOTER.2013-01-23T11:09:35.810",
+              "M.XSHOOTER.2019-04-04T09:01:34.256",
+              "M.XSHOOTER.2019-04-04T09:47:31.000",
+              "M.XSHOOTER.2019-04-04T09:48:58.006",
+              "M.XSHOOTER.2019-04-04T09:50:43.630",
+              "M.XSHOOTER.2019-04-04T10:02:33.076",
+              "M.XSHOOTER.2019-04-04T10:02:39.546",
+              "M.XSHOOTER.2019-04-04T10:19:47.773",
+              "M.XSHOOTER.2019-04-04T10:21:35.973",
+              "M.XSHOOTER.2020-03-30T16:04:46.920",
+              "M.XSHOOTER.2020-03-30T16:05:07.816",
+              "XSHOO.2015-06-15T11:22:55.206",
+              "XSHOO.2015-06-15T11:24:13.173",
+              "XSHOO.2015-06-15T11:25:02.178",
+              "XSHOO.2015-06-15T11:25:50.922",
+              "XSHOO.2015-06-15T11:26:33.166",
+              "XSHOO.2015-06-15T16:27:26.571",
+              "XSHOO.2015-06-15T16:28:01.153",
+              "XSHOO.2015-06-15T16:28:35.837",
+              "XSHOO.2015-06-15T16:29:10.180",
+              "XSHOO.2015-06-15T16:29:42.812",
+              "XSHOO.2015-06-15T17:38:14.499",
+              "XSHOO.2015-06-15T17:45:51.430",
+              "XSHOO.2015-06-15T17:48:29.644",
+              "XSHOO.2015-06-15T23:21:45.575",
+              "XSHOO.2015-06-15T23:22:14.938",
+              "XSHOO.2015-06-15T23:22:31.410",
+              "XSHOO.2015-06-15T23:24:41.356",
+              "XSHOO.2015-06-15T23:25:10.476",
+              "XSHOO.2015-06-16T04:43:44.123",
+              "XSHOO.2015-06-16T04:46:46.481",
+              "XSHOO.2015-06-16T04:51:08.643",
+              "XSHOO.2015-06-16T05:15:51.015",
+              "XSHOO.2015-06-16T05:18:41.009",
+              "XSHOO.2015-06-16T05:21:31.005",
+              "XSHOO.2015-06-16T05:24:21.370",
+              "XSHOO.2015-06-16T05:27:11.065",
+              "XSHOO.2015-06-16T05:29:25.447",
+              "XSHOO.2015-06-16T05:30:59.436",
+              "XSHOO.2015-06-16T05:32:30.443",
+              "XSHOO.2015-06-16T05:34:02.262",
+              "XSHOO.2015-06-16T05:35:37.550",
+              "XSHOO.2015-06-16T05:41:36.122",
+              "XSHOO.2015-06-16T05:42:51.519",
+              "XSHOO.2015-06-16T05:43:42.514",
+              "XSHOO.2015-06-16T05:44:33.518",
+              "XSHOO.2015-06-16T05:45:17.412",
+              "XSHOO.2015-06-16T05:46:01.586",
+              "XSHOO.2015-06-16T05:46:33.568",
+              "XSHOO.2015-06-16T05:47:06.591",
+              "XSHOO.2015-06-16T05:47:40.505",
+              "XSHOO.2015-06-16T05:48:10.497",
+              "XSHOO.2015-06-16T11:33:03.403",
+              "XSHOO.2015-06-16T11:33:37.497",
+              "XSHOO.2015-06-16T11:34:11.509",
+              "XSHOO.2015-06-16T11:34:46.033",
+              "XSHOO.2015-06-16T11:35:20.516",
+              "XSHOO.2015-06-16T11:36:00.139",
+              "XSHOO.2015-06-16T11:37:00.214",
+              "XSHOO.2015-06-16T11:37:56.059",
+              "XSHOO.2015-06-16T11:38:54.515",
+              "XSHOO.2015-06-16T11:39:53.430",
+              "XSHOO.2015-06-16T12:24:02.856",
+              "XSHOO.2015-06-16T12:25:40.224",
+              "XSHOO.2015-06-16T12:27:20.463",
+              "XSHOO.2015-06-16T12:29:00.473",
+              "XSHOO.2015-06-16T12:30:40.471",
+              "XSHOO.2015-06-16T14:48:33.177",
+              "XSHOO.2015-06-16T14:52:57.870",
+              "XSHOO.2015-06-16T15:00:32.221",
+              "XSHOO.2015-06-16T15:03:11.195"
+            ],
+            "direct": {
+              "ACQ_IMAGE": [
+                "XSHOO.2015-06-15T23:24:41.356",
+                "XSHOO.2015-06-15T23:25:10.476"
+              ],
+              "AFC_ATT_VIS": [
+                "XSHOO.2015-06-15T23:22:14.938",
+                "XSHOO.2015-06-15T23:22:31.410"
+              ],
+              "ARC_SLIT_VIS": [
+                "XSHOO.2015-06-16T14:48:33.177"
+              ],
+              "ATMOS_EXT_VIS": [
+                "M.XSHOOTER.2019-04-04T09:50:43.630"
+              ],
+              "BIAS_VIS": [
+                "XSHOO.2015-06-16T05:29:25.447",
+                "XSHOO.2015-06-16T05:30:59.436",
+                "XSHOO.2015-06-16T05:32:30.443",
+                "XSHOO.2015-06-16T05:34:02.262",
+                "XSHOO.2015-06-16T05:35:37.550"
+              ],
+              "BP_MAP_RP_VIS": [
+                "M.XSHOOTER.2019-04-04T10:02:39.546"
+              ],
+              "FLAT_SLIT_VIS": [
+                "XSHOO.2015-06-15T16:28:01.153",
+                "XSHOO.2015-06-15T16:28:35.837",
+                "XSHOO.2015-06-15T16:29:10.180",
+                "XSHOO.2015-06-15T16:29:42.812",
+                "XSHOO.2015-06-16T11:36:00.139",
+                "XSHOO.2015-06-16T11:37:00.214",
+                "XSHOO.2015-06-16T11:37:56.059",
+                "XSHOO.2015-06-16T11:38:54.515",
+                "XSHOO.2015-06-16T11:39:53.430"
+              ],
+              "FLEX_SLIT_VIS": [
+                "XSHOO.2015-06-15T23:21:45.575"
+              ],
+              "SPECTRAL_FORMAT_TAB_VIS": [
+                "M.XSHOOTER.2019-04-04T10:19:47.773"
+              ],
+              "STD_FLUX_SLIT_NOD_VIS": [
+                "XSHOO.2015-06-16T04:46:46.481",
+                "XSHOO.2015-06-16T04:51:08.643"
+              ],
+              "WAVE_VIS": [
+                "XSHOO.2015-06-15T17:48:29.644"
+              ]
+            },
+            "flags": [
+              [
+                "ACQ_IMAGE",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "AFC_ATT_VIS",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_INTMON_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ATMOS_EXT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "BIAS_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "BP_MAP_RP_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "FLAT_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "FLEX_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "FLUX_STD_CATALOG_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "FMTCHK_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDERDEF_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "RESP_FIT_POINTS_CAT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "SCI_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                ""
+              ],
+              [
+                "SPECTRAL_FORMAT_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "STD_FLUX_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "TELL_MOD_CAT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "WAVE_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "XSH_MOD_CFG_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ]
+            ],
+            "main": [
+              "XSHOO.2015-06-15T23:25:47.438",
+              "XSHOO.2015-06-15T23:46:20.447"
+            ],
+            "messages": []
+          }
+        },
+        "XSHOO.2015-06-16T00:09:11.819": {
+          "Raw2Master": {
+            "dependencies": [
+              "M.XSHOOTER.2015-06-16T09:58:25.043",
+              "M.XSHOOTER.2015-06-16T10:24:13.670",
+              "M.XSHOOTER.2015-06-17T11:31:28.123",
+              "M.XSHOOTER.2015-06-17T11:35:59.233",
+              "M.XSHOOTER.2015-06-17T11:39:36.833",
+              "M.XSHOOTER.2015-06-17T11:42:24.470",
+              "M.XSHOOTER.2015-06-17T11:43:18.233",
+              "M.XSHOOTER.2015-06-17T11:44:15.026",
+              "M.XSHOOTER.2015-06-17T11:49:36.416",
+              "M.XSHOOTER.2017-02-22T16:11:07.126",
+              "M.XSHOOTER.2019-04-04T09:50:43.630",
+              "M.XSHOOTER.2019-04-04T10:02:39.546",
+              "M.XSHOOTER.2019-04-04T10:19:47.773",
+              "XSHOO.2015-06-15T23:22:14.938",
+              "XSHOO.2015-06-15T23:22:31.410",
+              "XSHOO.2015-06-15T23:24:41.356",
+              "XSHOO.2015-06-15T23:25:10.476"
+            ],
+            "direct": {
+              "ACQ_IMAGE": [
+                "XSHOO.2015-06-15T23:24:41.356",
+                "XSHOO.2015-06-15T23:25:10.476"
+              ],
+              "AFC_ATT_VIS": [
+                "XSHOO.2015-06-15T23:22:14.938",
+                "XSHOO.2015-06-15T23:22:31.410"
+              ],
+              "ATMOS_EXT_VIS": [
+                "M.XSHOOTER.2019-04-04T09:50:43.630"
+              ],
+              "BP_MAP_RP_VIS": [
+                "M.XSHOOTER.2019-04-04T10:02:39.546"
+              ],
+              "DISP_TAB_AFC_VIS": [
+                "M.XSHOOTER.2015-06-17T11:31:28.123"
+              ],
+              "DISP_TAB_VIS": [
+                "M.XSHOOTER.2015-06-16T09:58:25.043"
+              ],
+              "MASTER_BIAS_VIS": [
+                "M.XSHOOTER.2015-06-17T11:35:59.233"
+              ],
+              "MASTER_FLAT_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:39:36.833"
+              ],
+              "ORDER_TAB_AFC_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:42:24.470"
+              ],
+              "ORDER_TAB_EDGES_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:43:18.233"
+              ],
+              "RESPONSE_MERGE1D_SLIT_VIS": [
+                "M.XSHOOTER.2017-02-22T16:11:07.126"
+              ],
+              "SHIFT_TAB_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:44:15.026"
+              ],
+              "SPECTRAL_FORMAT_TAB_VIS": [
+                "M.XSHOOTER.2019-04-04T10:19:47.773"
+              ],
+              "XSH_MOD_CFG_OPT_2D_VIS": [
+                "M.XSHOOTER.2015-06-16T10:24:13.670"
+              ],
+              "XSH_MOD_CFG_OPT_AFC_VIS": [
+                "M.XSHOOTER.2015-06-17T11:49:36.416"
+              ]
+            },
+            "flags": [
+              [
+                "ACQ_IMAGE",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "AFC_ATT_VIS",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "ATMOS_EXT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "BP_MAP_RP_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "DISP_TAB_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "DISP_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "MASTER_BIAS_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "MASTER_FLAT_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDER_TAB_AFC_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDER_TAB_EDGES_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "SCI_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                ""
+              ],
+              [
+                "SHIFT_TAB_SLIT_VIS",
+                "auxiliary",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "SPECTRAL_FORMAT_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "XSH_MOD_CFG_OPT_2D_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "XSH_MOD_CFG_OPT_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ]
+            ],
+            "main": [
+              "XSHOO.2015-06-16T00:09:11.819",
+              "XSHOO.2015-06-16T00:29:46.378"
+            ],
+            "messages": []
+          },
+          "Raw2Raw": {
+            "dependencies": [
+              "M.XSHOOTER.2013-01-23T11:09:35.810",
+              "M.XSHOOTER.2019-04-04T09:01:34.256",
+              "M.XSHOOTER.2019-04-04T09:47:31.000",
+              "M.XSHOOTER.2019-04-04T09:48:58.006",
+              "M.XSHOOTER.2019-04-04T09:50:43.630",
+              "M.XSHOOTER.2019-04-04T10:02:33.076",
+              "M.XSHOOTER.2019-04-04T10:02:39.546",
+              "M.XSHOOTER.2019-04-04T10:19:47.773",
+              "M.XSHOOTER.2019-04-04T10:21:35.973",
+              "M.XSHOOTER.2020-03-30T16:04:46.920",
+              "M.XSHOOTER.2020-03-30T16:05:07.816",
+              "XSHOO.2015-06-15T11:22:55.206",
+              "XSHOO.2015-06-15T11:24:13.173",
+              "XSHOO.2015-06-15T11:25:02.178",
+              "XSHOO.2015-06-15T11:25:50.922",
+              "XSHOO.2015-06-15T11:26:33.166",
+              "XSHOO.2015-06-15T16:27:26.571",
+              "XSHOO.2015-06-15T16:28:01.153",
+              "XSHOO.2015-06-15T16:28:35.837",
+              "XSHOO.2015-06-15T16:29:10.180",
+              "XSHOO.2015-06-15T16:29:42.812",
+              "XSHOO.2015-06-15T17:38:14.499",
+              "XSHOO.2015-06-15T17:45:51.430",
+              "XSHOO.2015-06-15T17:48:29.644",
+              "XSHOO.2015-06-15T23:21:45.575",
+              "XSHOO.2015-06-15T23:22:14.938",
+              "XSHOO.2015-06-15T23:22:31.410",
+              "XSHOO.2015-06-15T23:24:41.356",
+              "XSHOO.2015-06-15T23:25:10.476",
+              "XSHOO.2015-06-16T04:43:44.123",
+              "XSHOO.2015-06-16T04:46:46.481",
+              "XSHOO.2015-06-16T04:51:08.643",
+              "XSHOO.2015-06-16T05:15:51.015",
+              "XSHOO.2015-06-16T05:18:41.009",
+              "XSHOO.2015-06-16T05:21:31.005",
+              "XSHOO.2015-06-16T05:24:21.370",
+              "XSHOO.2015-06-16T05:27:11.065",
+              "XSHOO.2015-06-16T05:29:25.447",
+              "XSHOO.2015-06-16T05:30:59.436",
+              "XSHOO.2015-06-16T05:32:30.443",
+              "XSHOO.2015-06-16T05:34:02.262",
+              "XSHOO.2015-06-16T05:35:37.550",
+              "XSHOO.2015-06-16T05:41:36.122",
+              "XSHOO.2015-06-16T05:42:51.519",
+              "XSHOO.2015-06-16T05:43:42.514",
+              "XSHOO.2015-06-16T05:44:33.518",
+              "XSHOO.2015-06-16T05:45:17.412",
+              "XSHOO.2015-06-16T05:46:01.586",
+              "XSHOO.2015-06-16T05:46:33.568",
+              "XSHOO.2015-06-16T05:47:06.591",
+              "XSHOO.2015-06-16T05:47:40.505",
+              "XSHOO.2015-06-16T05:48:10.497",
+              "XSHOO.2015-06-16T11:33:03.403",
+              "XSHOO.2015-06-16T11:33:37.497",
+              "XSHOO.2015-06-16T11:34:11.509",
+              "XSHOO.2015-06-16T11:34:46.033",
+              "XSHOO.2015-06-16T11:35:20.516",
+              "XSHOO.2015-06-16T11:36:00.139",
+              "XSHOO.2015-06-16T11:37:00.214",
+              "XSHOO.2015-06-16T11:37:56.059",
+              "XSHOO.2015-06-16T11:38:54.515",
+              "XSHOO.2015-06-16T11:39:53.430",
+              "XSHOO.2015-06-16T12:24:02.856",
+              "XSHOO.2015-06-16T12:25:40.224",
+              "XSHOO.2015-06-16T12:27:20.463",
+              "XSHOO.2015-06-16T12:29:00.473",
+              "XSHOO.2015-06-16T12:30:40.471",
+              "XSHOO.2015-06-16T14:48:33.177",
+              "XSHOO.2015-06-16T14:52:57.870",
+              "XSHOO.2015-06-16T15:00:32.221",
+              "XSHOO.2015-06-16T15:03:11.195"
+            ],
+            "direct": {
+              "ACQ_IMAGE": [
+                "XSHOO.2015-06-15T23:24:41.356",
+                "XSHOO.2015-06-15T23:25:10.476"
+              ],
+              "AFC_ATT_VIS": [
+                "XSHOO.2015-06-15T23:22:14.938",
+                "XSHOO.2015-06-15T23:22:31.410"
+              ],
+              "ARC_SLIT_VIS": [
+                "XSHOO.2015-06-16T14:48:33.177"
+              ],
+              "ATMOS_EXT_VIS": [
+                "M.XSHOOTER.2019-04-04T09:50:43.630"
+              ],
+              "BIAS_VIS": [
+                "XSHOO.2015-06-16T05:29:25.447",
+                "XSHOO.2015-06-16T05:30:59.436",
+                "XSHOO.2015-06-16T05:32:30.443",
+                "XSHOO.2015-06-16T05:34:02.262",
+                "XSHOO.2015-06-16T05:35:37.550"
+              ],
+              "BP_MAP_RP_VIS": [
+                "M.XSHOOTER.2019-04-04T10:02:39.546"
+              ],
+              "FLAT_SLIT_VIS": [
+                "XSHOO.2015-06-15T16:28:01.153",
+                "XSHOO.2015-06-15T16:28:35.837",
+                "XSHOO.2015-06-15T16:29:10.180",
+                "XSHOO.2015-06-15T16:29:42.812",
+                "XSHOO.2015-06-16T11:36:00.139",
+                "XSHOO.2015-06-16T11:37:00.214",
+                "XSHOO.2015-06-16T11:37:56.059",
+                "XSHOO.2015-06-16T11:38:54.515",
+                "XSHOO.2015-06-16T11:39:53.430"
+              ],
+              "FLEX_SLIT_VIS": [
+                "XSHOO.2015-06-15T23:21:45.575"
+              ],
+              "SPECTRAL_FORMAT_TAB_VIS": [
+                "M.XSHOOTER.2019-04-04T10:19:47.773"
+              ],
+              "STD_FLUX_SLIT_NOD_VIS": [
+                "XSHOO.2015-06-16T04:46:46.481",
+                "XSHOO.2015-06-16T04:51:08.643"
+              ],
+              "WAVE_VIS": [
+                "XSHOO.2015-06-15T17:48:29.644"
+              ]
+            },
+            "flags": [
+              [
+                "ACQ_IMAGE",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "AFC_ATT_VIS",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_INTMON_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ATMOS_EXT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "BIAS_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "BP_MAP_RP_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "FLAT_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "FLEX_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "FLUX_STD_CATALOG_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "FMTCHK_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDERDEF_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "RESP_FIT_POINTS_CAT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "SCI_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                ""
+              ],
+              [
+                "SPECTRAL_FORMAT_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "STD_FLUX_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "TELL_MOD_CAT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "WAVE_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "XSH_MOD_CFG_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ]
+            ],
+            "main": [
+              "XSHOO.2015-06-16T00:09:11.819",
+              "XSHOO.2015-06-16T00:29:46.378"
+            ],
+            "messages": []
+          }
+        },
+        "XSHOO.2015-06-16T00:29:46.378": {
+          "Raw2Master": {
+            "dependencies": [
+              "M.XSHOOTER.2015-06-16T09:58:25.043",
+              "M.XSHOOTER.2015-06-16T10:24:13.670",
+              "M.XSHOOTER.2015-06-17T11:31:28.123",
+              "M.XSHOOTER.2015-06-17T11:35:59.233",
+              "M.XSHOOTER.2015-06-17T11:39:36.833",
+              "M.XSHOOTER.2015-06-17T11:42:24.470",
+              "M.XSHOOTER.2015-06-17T11:43:18.233",
+              "M.XSHOOTER.2015-06-17T11:44:15.026",
+              "M.XSHOOTER.2015-06-17T11:49:36.416",
+              "M.XSHOOTER.2017-02-22T16:11:07.126",
+              "M.XSHOOTER.2019-04-04T09:50:43.630",
+              "M.XSHOOTER.2019-04-04T10:02:39.546",
+              "M.XSHOOTER.2019-04-04T10:19:47.773",
+              "XSHOO.2015-06-15T23:22:14.938",
+              "XSHOO.2015-06-15T23:22:31.410",
+              "XSHOO.2015-06-15T23:24:41.356",
+              "XSHOO.2015-06-15T23:25:10.476"
+            ],
+            "direct": {
+              "ACQ_IMAGE": [
+                "XSHOO.2015-06-15T23:24:41.356",
+                "XSHOO.2015-06-15T23:25:10.476"
+              ],
+              "AFC_ATT_VIS": [
+                "XSHOO.2015-06-15T23:22:14.938",
+                "XSHOO.2015-06-15T23:22:31.410"
+              ],
+              "ATMOS_EXT_VIS": [
+                "M.XSHOOTER.2019-04-04T09:50:43.630"
+              ],
+              "BP_MAP_RP_VIS": [
+                "M.XSHOOTER.2019-04-04T10:02:39.546"
+              ],
+              "DISP_TAB_AFC_VIS": [
+                "M.XSHOOTER.2015-06-17T11:31:28.123"
+              ],
+              "DISP_TAB_VIS": [
+                "M.XSHOOTER.2015-06-16T09:58:25.043"
+              ],
+              "MASTER_BIAS_VIS": [
+                "M.XSHOOTER.2015-06-17T11:35:59.233"
+              ],
+              "MASTER_FLAT_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:39:36.833"
+              ],
+              "ORDER_TAB_AFC_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:42:24.470"
+              ],
+              "ORDER_TAB_EDGES_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:43:18.233"
+              ],
+              "RESPONSE_MERGE1D_SLIT_VIS": [
+                "M.XSHOOTER.2017-02-22T16:11:07.126"
+              ],
+              "SHIFT_TAB_SLIT_VIS": [
+                "M.XSHOOTER.2015-06-17T11:44:15.026"
+              ],
+              "SPECTRAL_FORMAT_TAB_VIS": [
+                "M.XSHOOTER.2019-04-04T10:19:47.773"
+              ],
+              "XSH_MOD_CFG_OPT_2D_VIS": [
+                "M.XSHOOTER.2015-06-16T10:24:13.670"
+              ],
+              "XSH_MOD_CFG_OPT_AFC_VIS": [
+                "M.XSHOOTER.2015-06-17T11:49:36.416"
+              ]
+            },
+            "flags": [
+              [
+                "ACQ_IMAGE",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "AFC_ATT_VIS",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "ATMOS_EXT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "BP_MAP_RP_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "DISP_TAB_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "DISP_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "MASTER_BIAS_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "MASTER_FLAT_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDER_TAB_AFC_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDER_TAB_EDGES_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "SCI_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                ""
+              ],
+              [
+                "SHIFT_TAB_SLIT_VIS",
+                "auxiliary",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "SPECTRAL_FORMAT_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "XSH_MOD_CFG_OPT_2D_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "XSH_MOD_CFG_OPT_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ]
+            ],
+            "main": [
+              "XSHOO.2015-06-16T00:09:11.819",
+              "XSHOO.2015-06-16T00:29:46.378"
+            ],
+            "messages": []
+          },
+          "Raw2Raw": {
+            "dependencies": [
+              "M.XSHOOTER.2013-01-23T11:09:35.810",
+              "M.XSHOOTER.2019-04-04T09:01:34.256",
+              "M.XSHOOTER.2019-04-04T09:47:31.000",
+              "M.XSHOOTER.2019-04-04T09:48:58.006",
+              "M.XSHOOTER.2019-04-04T09:50:43.630",
+              "M.XSHOOTER.2019-04-04T10:02:33.076",
+              "M.XSHOOTER.2019-04-04T10:02:39.546",
+              "M.XSHOOTER.2019-04-04T10:19:47.773",
+              "M.XSHOOTER.2019-04-04T10:21:35.973",
+              "M.XSHOOTER.2020-03-30T16:04:46.920",
+              "M.XSHOOTER.2020-03-30T16:05:07.816",
+              "XSHOO.2015-06-15T11:22:55.206",
+              "XSHOO.2015-06-15T11:24:13.173",
+              "XSHOO.2015-06-15T11:25:02.178",
+              "XSHOO.2015-06-15T11:25:50.922",
+              "XSHOO.2015-06-15T11:26:33.166",
+              "XSHOO.2015-06-15T16:27:26.571",
+              "XSHOO.2015-06-15T16:28:01.153",
+              "XSHOO.2015-06-15T16:28:35.837",
+              "XSHOO.2015-06-15T16:29:10.180",
+              "XSHOO.2015-06-15T16:29:42.812",
+              "XSHOO.2015-06-15T17:38:14.499",
+              "XSHOO.2015-06-15T17:45:51.430",
+              "XSHOO.2015-06-15T17:48:29.644",
+              "XSHOO.2015-06-15T23:21:45.575",
+              "XSHOO.2015-06-15T23:22:14.938",
+              "XSHOO.2015-06-15T23:22:31.410",
+              "XSHOO.2015-06-15T23:24:41.356",
+              "XSHOO.2015-06-15T23:25:10.476",
+              "XSHOO.2015-06-16T04:43:44.123",
+              "XSHOO.2015-06-16T04:46:46.481",
+              "XSHOO.2015-06-16T04:51:08.643",
+              "XSHOO.2015-06-16T05:15:51.015",
+              "XSHOO.2015-06-16T05:18:41.009",
+              "XSHOO.2015-06-16T05:21:31.005",
+              "XSHOO.2015-06-16T05:24:21.370",
+              "XSHOO.2015-06-16T05:27:11.065",
+              "XSHOO.2015-06-16T05:29:25.447",
+              "XSHOO.2015-06-16T05:30:59.436",
+              "XSHOO.2015-06-16T05:32:30.443",
+              "XSHOO.2015-06-16T05:34:02.262",
+              "XSHOO.2015-06-16T05:35:37.550",
+              "XSHOO.2015-06-16T05:41:36.122",
+              "XSHOO.2015-06-16T05:42:51.519",
+              "XSHOO.2015-06-16T05:43:42.514",
+              "XSHOO.2015-06-16T05:44:33.518",
+              "XSHOO.2015-06-16T05:45:17.412",
+              "XSHOO.2015-06-16T05:46:01.586",
+              "XSHOO.2015-06-16T05:46:33.568",
+              "XSHOO.2015-06-16T05:47:06.591",
+              "XSHOO.2015-06-16T05:47:40.505",
+              "XSHOO.2015-06-16T05:48:10.497",
+              "XSHOO.2015-06-16T11:33:03.403",
+              "XSHOO.2015-06-16T11:33:37.497",
+              "XSHOO.2015-06-16T11:34:11.509",
+              "XSHOO.2015-06-16T11:34:46.033",
+              "XSHOO.2015-06-16T11:35:20.516",
+              "XSHOO.2015-06-16T11:36:00.139",
+              "XSHOO.2015-06-16T11:37:00.214",
+              "XSHOO.2015-06-16T11:37:56.059",
+              "XSHOO.2015-06-16T11:38:54.515",
+              "XSHOO.2015-06-16T11:39:53.430",
+              "XSHOO.2015-06-16T12:24:02.856",
+              "XSHOO.2015-06-16T12:25:40.224",
+              "XSHOO.2015-06-16T12:27:20.463",
+              "XSHOO.2015-06-16T12:29:00.473",
+              "XSHOO.2015-06-16T12:30:40.471",
+              "XSHOO.2015-06-16T14:48:33.177",
+              "XSHOO.2015-06-16T14:52:57.870",
+              "XSHOO.2015-06-16T15:00:32.221",
+              "XSHOO.2015-06-16T15:03:11.195"
+            ],
+            "direct": {
+              "ACQ_IMAGE": [
+                "XSHOO.2015-06-15T23:24:41.356",
+                "XSHOO.2015-06-15T23:25:10.476"
+              ],
+              "AFC_ATT_VIS": [
+                "XSHOO.2015-06-15T23:22:14.938",
+                "XSHOO.2015-06-15T23:22:31.410"
+              ],
+              "ARC_SLIT_VIS": [
+                "XSHOO.2015-06-16T14:48:33.177"
+              ],
+              "ATMOS_EXT_VIS": [
+                "M.XSHOOTER.2019-04-04T09:50:43.630"
+              ],
+              "BIAS_VIS": [
+                "XSHOO.2015-06-16T05:29:25.447",
+                "XSHOO.2015-06-16T05:30:59.436",
+                "XSHOO.2015-06-16T05:32:30.443",
+                "XSHOO.2015-06-16T05:34:02.262",
+                "XSHOO.2015-06-16T05:35:37.550"
+              ],
+              "BP_MAP_RP_VIS": [
+                "M.XSHOOTER.2019-04-04T10:02:39.546"
+              ],
+              "FLAT_SLIT_VIS": [
+                "XSHOO.2015-06-15T16:28:01.153",
+                "XSHOO.2015-06-15T16:28:35.837",
+                "XSHOO.2015-06-15T16:29:10.180",
+                "XSHOO.2015-06-15T16:29:42.812",
+                "XSHOO.2015-06-16T11:36:00.139",
+                "XSHOO.2015-06-16T11:37:00.214",
+                "XSHOO.2015-06-16T11:37:56.059",
+                "XSHOO.2015-06-16T11:38:54.515",
+                "XSHOO.2015-06-16T11:39:53.430"
+              ],
+              "FLEX_SLIT_VIS": [
+                "XSHOO.2015-06-15T23:21:45.575"
+              ],
+              "SPECTRAL_FORMAT_TAB_VIS": [
+                "M.XSHOOTER.2019-04-04T10:19:47.773"
+              ],
+              "STD_FLUX_SLIT_NOD_VIS": [
+                "XSHOO.2015-06-16T04:46:46.481",
+                "XSHOO.2015-06-16T04:51:08.643"
+              ],
+              "WAVE_VIS": [
+                "XSHOO.2015-06-15T17:48:29.644"
+              ]
+            },
+            "flags": [
+              [
+                "ACQ_IMAGE",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "AFC_ATT_VIS",
+                "auxiliary",
+                "true",
+                "false",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_AFC_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_INTMON_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_LINE_LIST_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "ARC_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ATMOS_EXT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "BIAS_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "BP_MAP_RP_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "FLAT_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "FLEX_SLIT_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "FLUX_STD_CATALOG_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "FMTCHK_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "ORDERDEF_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "RESP_FIT_POINTS_CAT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "SCI_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                ""
+              ],
+              [
+                "SPECTRAL_FORMAT_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "STD_FLUX_SLIT_NOD_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "TELL_MOD_CAT_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ],
+              [
+                "WAVE_VIS",
+                "main",
+                "true",
+                "true",
+                "calib_plan"
+              ],
+              [
+                "XSH_MOD_CFG_TAB_VIS",
+                "main",
+                "true",
+                "true",
+                "N/A"
+              ]
+            ],
+            "main": [
+              "XSHOO.2015-06-16T00:09:11.819",
+              "XSHOO.2015-06-16T00:29:46.378"
+            ],
+            "messages": []
+          }
+        }
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
