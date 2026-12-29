@@ -6548,3 +6548,13 @@ controls. The packer verifies permitted history, pins the old numerical
 kernels and projects only necessary blobs into an isolated repository.
 Verify the receipt against that projection before considering any further
 work. [Review](audits/P6_D471_fixture_review.md).
+
+### D-471 · Owner-directed Mac execution after queue cancellation
+
+Both private Kaggle submissions were cancelled in queue. Neither supplied
+a result. [Mac amendment](research/P6_D471_fixture.md#mac-execution-amendment-before-any-draw)
+registers an explicit local CPU launch under a separate tag. The launcher
+checks original input blobs before executing only the excluded check.
+A separate output directory prevents overwrite. Keep draw details private.
+No change to inference, tolerances or statistical gates. A local pass
+would leave CUDA, training and detector performance untested.

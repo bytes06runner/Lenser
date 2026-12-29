@@ -15,3 +15,13 @@ permission covers neither model fitting for learning nor a pilot score.
 The reviewers did not draw a scene, run a solver or inspect any holdout.
 The registration covers the [fixture policy](../../configs/p6_s3_d471_fixture_v1.yaml)
 and the unchanged [proposal](../../configs/p6_s3_d471_proposal_v1.yaml).
+
+## Mac preflight
+
+Independent reviewers rechecked the revised platform boundary. The first
+draft still required the Kaggle output folder. Corrected before freeze and
+tested with a temporary local directory and a pre-existing receipt.
+**GO for excluded Mac fixture only** after separate physics, provenance
+and ML review. An additional local check binds the private ledger to the
+receipt by digest, provenance, entry count and separation of fields.
+Public replay cannot verify bytes that are kept private.

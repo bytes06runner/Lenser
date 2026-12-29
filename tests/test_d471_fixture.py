@@ -89,3 +89,52 @@ def test_completion_flag_does_not_qualify():
     result.update(seconds=policy["runtime"]["compute_seconds"]+1)
     with pytest.raises(ValueError, match="duration"):
         assess({"results": result}, policy, spec)
+
+
+def test_only_device_changes_on_mac():
+    from scripts import s3_d471_mac as m
+    spec, policy = inputs()
+    a = yaml.safe_load((pack.ROOT/m.UPDATE).read_text())
+    amended = run.mac_policy(policy, a)
+    assert run.freeze(spec, policy) == run.freeze(spec, amended)
+    assert amended["tests"] == policy["tests"]
+    assert amended["runtime"]["device"] == "cpu" and policy["runtime"]["device"] == "cuda"
+    assert amended["runtime"]["pins"] == policy["runtime"]["pins"]
+    assert amended["runtime"]["compute_seconds"] == policy["runtime"]["compute_seconds"]
+    for k in ("device", "machine", "torch", "system", "registration", "devices"):
+        with pytest.raises(ValueError):
+            run.mac_policy(policy, a | {k: None})
+
+
+def test_mac_descriptors_stay_private():
+    private = dict(source={}, lens={}, injection={}, tnfw_arcsec={}, unlensed_electrons=1)
+    output = {"render": [private | {"checks": {"test": True}}]}
+    assert run.protect_descriptors(output) == [private]
+    assert output == {"render": [{"checks": {"test": True}}]}
+
+
+def test_mac_entry_uses_local_directory_before_drawing(tmp_path, monkeypatch):
+    from scripts import s3_d471_mac as m
+    monkeypatch.setenv("D471_EXECUTION", m.TAG)
+    monkeypatch.setenv("D471_OUT", str(tmp_path))
+    monkeypatch.setenv("D471_TORCH", "2.15.0")
+    monkeypatch.setenv("D471_MAIN", "a"*40)
+    monkeypatch.setenv("D471_SOURCE", "b"*40)
+    monkeypatch.setattr(run.provenance, "git_commit", lambda repo: "b"*40)
+    monkeypatch.setattr(run.provenance, "code_fingerprint", lambda repo: "c"*64)
+    monkeypatch.setattr(run.provenance, "collect", lambda **kw: {"git_dirty": True})
+    monkeypatch.setattr(run.sys, "argv", ["test"])
+    with pytest.raises(ValueError, match="unclean fixture source"):
+        run.main()
+    assert not list(tmp_path.iterdir())
+    (tmp_path / "receipt.json").touch()
+    with pytest.raises(ValueError, match="existing receipt"):
+        run.main()
+
+
+def test_mac_ledger_rejects_wrong_bytes(tmp_path):
+    from scripts.s3_d471_receipt import check_ledger
+    ledger = tmp_path / "private.json"
+    ledger.write_text("modified")
+    with pytest.raises(ValueError, match="ledger digest"):
+        check_ledger({"results": {"private_ledger_sha256": "0"*64}}, ledger)

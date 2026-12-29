@@ -19,6 +19,7 @@ from lenser import d471_guard, d471_render, hashing, provenance, results_io
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path("/kaggle/working/d471")
 SPEC = ROOT/"configs/p6_s3_d471_proposal_v1.yaml"
+MAC = ROOT/"configs/p6_s3_d471_mac_v1.yaml"
 POLICY = ROOT/"configs/p6_s3_d471_fixture_v1.yaml"
 
 
@@ -83,26 +84,49 @@ def verify_pair(row, keys, tests):
             and all(flag is True for flag in row["checks"].values()))
 
 
+def mac_policy(policy, update):
+    """Only permit the predeclared platform substitution. No automatic fallback."""
+    if (update["registration"] != "d471-fixture-mac-v1"
+            or (update["system"], update["machine"]) != ("Darwin", "arm64")
+            or (update["device"], update["devices"]) != ("cpu", 0)
+            or update["torch"] != "2.15.0"):
+        raise ValueError("unexpected Mac amendment")
+    runtime = policy["runtime"] | {k: update[k] for k in ("devices", "device", "torch")}
+    return policy | {"runtime": runtime, "execution_amendment": update}
+
+
 def execute(spec, policy, keys, result):
     import torch
     from lenser import d471_spatial
 
     split = policy["split"]
     runtime = policy["runtime"]
-    if (not torch.cuda.is_available() or torch.cuda.device_count() != runtime["devices"]
-            or not torch.__version__.startswith("2.") or d471_spatial.FIXTURE_SEED != split["network_check_seed"]):
+    mac = policy.get("execution_amendment")
+    if mac:
+        if (platform.system() != mac["system"] or platform.machine() != mac["machine"]
+                or torch.__version__ != mac["torch"] or result["allocated_cards"] != 0
+                or runtime["device"] != "cpu" or torch.cuda.is_available()):
+            raise RuntimeError("wrong Mac runtime")
+    elif not torch.cuda.is_available() or torch.cuda.device_count() != runtime["devices"]:
+        raise RuntimeError("missing GPU")
+    if not torch.__version__.startswith("2.") or d471_spatial.FIXTURE_SEED != split["network_check_seed"]:
         raise RuntimeError("wrong runtime or model fixture seed")
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     device = runtime["device"]
-    result["gpu"] = dict(name=torch.cuda.get_device_name(0), cuda=torch.version.cuda,
-                         cudnn=torch.backends.cudnn.version())
+    if mac:
+        result["processor"] = dict(system=platform.system(), machine=platform.machine(),
+                                   threads=torch.get_num_threads(), interop=torch.get_num_interop_threads())
+    else:
+        result["gpu"] = dict(name=torch.cuda.get_device_name(0), cuda=torch.version.cuda,
+                             cudnn=torch.backends.cudnn.version())
     start = time.monotonic()
     result["stage"] = "spatial"
     algebra = d471_spatial.check_spatial(spec, d471_guard.grid(spec), device)
-    torch.cuda.synchronize()
+    if not mac:
+        torch.cuda.synchronize()
     result.update(spatial=algebra, spatial_seconds=time.monotonic()-start,
-                  peak_cuda_bytes=torch.cuda.max_memory_allocated())
+                  peak_cuda_bytes=0 if mac else torch.cuda.max_memory_allocated())
     if not algebra["passed"]:
         result["violations"].append("spatial")
         return
@@ -154,15 +178,29 @@ def execute(spec, policy, keys, result):
     result["stage"] = "complete"
 
 
+def protect_descriptors(result):
+    """Keep actual draw settings local. Publish only parity evidence and fingerprints."""
+    private = []
+    for r in result["render"]:
+        private.append({k: r.pop(k) for k in ("source", "lens", "injection", "tnfw_arcsec",
+                                              "unlensed_electrons")})
+    return private
+
+
 def main():
     t0 = time.monotonic()
     spec, policy = yaml.safe_load(SPEC.read_text()), yaml.safe_load(POLICY.read_text())
+    mac = os.environ.get("D471_EXECUTION") == "d471-fixture-mac-v1"
+    if mac != MAC.exists():
+        raise ValueError("execution scope mismatch")
+    if mac:
+        policy = mac_policy(policy, yaml.safe_load(MAC.read_text()))
     keys = freeze(spec, policy)
     runtime = policy["runtime"]
     reg, source = os.environ["D471_MAIN"], os.environ["D471_SOURCE"]
-    path = OUT/"receipt.json"
+    path = (Path(os.environ["D471_OUT"]) if mac else OUT)/"receipt.json"
     if (not re.fullmatch("[a-f0-9]{40}", reg) or source != provenance.git_commit(ROOT)
-            or path.exists() or not OUT.is_dir() or len(sys.argv) != 1):
+            or path.exists() or not path.parent.is_dir() or len(sys.argv) != 1):
         raise ValueError("unexpected entry, environment or existing receipt")
     packages = tuple(runtime["pins"])+("torch", "llvmlite", "threadpoolctl", "pyerfa", "astropy-iers-data")
     cfg = dict(proposal=spec, policy=policy, registration_commit=reg,
@@ -192,7 +230,7 @@ def main():
     finally:
         signal.alarm(0)
     result.update(seconds=time.monotonic()-t0, cpu_seconds=time.process_time(),
-                  max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+                  max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 if mac else 1))
     if result["seconds"] > runtime["compute_seconds"]:
         result["violations"].append("compute limit")
     if cfg["source_fingerprint"] != provenance.code_fingerprint(ROOT) or provenance.git_is_dirty(ROOT):
@@ -200,6 +238,13 @@ def main():
     result["passed"] = result["stage"] == "complete" and not result["violations"]
     if path.exists():
         raise FileExistsError(path)
+    if mac:
+        private = path.with_name("draws-private.json")
+        if private.exists():
+            raise FileExistsError(private)
+        results_io.write_results(private, results={"descriptors": protect_descriptors(result)},
+                                 provenance=stamp)
+        result["private_ledger_sha256"] = hashing.file_sha256(private)
     results_io.write_results(path, results=result, provenance=stamp)
     print("Fixture decision", result["passed"], "stage", result["stage"], flush=True)
 

@@ -2056,3 +2056,8 @@ The [spatial checks](../research/P6_D471_fixture.md) use a practice map.
 They ask whether the penalty points at the intended false peak and whether
 switching the companion changes the learning signal. No weights are
 updated. Only a separate blind test could show that this helps find a halo.
+
+The Mac can do the reference arithmetic on its processor. It checks the
+same simulated light and the same scoring rules. A successful Mac check
+would still leave the speed and numerical behaviour of a GPU untested.
+The receipt records which machine did the work.

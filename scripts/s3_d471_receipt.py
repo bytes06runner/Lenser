@@ -28,10 +28,15 @@ def assess(doc, policy, spec):
     require(0 < result["seconds"] <= runtime["compute_seconds"], "run duration")
     require(0 <= result["setup_seconds"] <= runtime["launch_timeout_seconds"]-result["seconds"],
             "launch duration")
-    require(result["allocated_cards"] in (1, 2) and result["gpu"]["cuda"], "accelerator")
     a = result["spatial"]
-    require(a["device"] == "cuda" and a["fixture_seed"] == policy["split"]["network_check_seed"]
-            and result["peak_cuda_bytes"] > 0, "GPU fixture")
+    require(a["fixture_seed"] == policy["split"]["network_check_seed"], "network seed")
+    if "execution_amendment" in policy:
+        require(result["allocated_cards"] == result["peak_cuda_bytes"] == 0 and "gpu" not in result
+                and result["processor"] == dict(system="Darwin", machine="arm64", threads=1, interop=1)
+                and a["device"] == runtime["device"] == "cpu", "Mac fixture")
+    else:
+        require(result["allocated_cards"] in (1, 2) and result["gpu"]["cuda"]
+                and a["device"] == "cuda" and result["peak_cuda_bytes"] > 0, "GPU fixture")
     required = {"paired_loss_fp64", "swapped_loss_fp64", "paired_gradient_fp64",
                 "swapped_gradient_fp64", "distinct_gradients", "outside_masks", "nearest_tie",
                 "fine_grid", "coverage_bound", "angular_wrap", "pixel_disks", "disk_cpu_fp64",
@@ -65,11 +70,26 @@ def assess(doc, policy, spec):
             "fixture veto")
 
 
-def validate(path):
-    ref = P.git("rev-parse", "--verify", f"refs/tags/{P.TAG}^{{commit}}").decode().strip()
+def check_ledger(doc, private):
+    """Local-only cross-check. Archived public replay needs no draw descriptors."""
+    from lenser.hashing import file_sha256
+    require(doc["results"]["private_ledger_sha256"] == file_sha256(private), "ledger digest")
+    ledger = read_results(private)
+    require(ledger["provenance"] == doc["provenance"], "ledger provenance")
+    rows = doc["results"]["render"]
+    entries = ledger["results"]["descriptors"]
+    fields = {"source", "lens", "injection", "tnfw_arcsec", "unlensed_electrons"}
+    require(len(entries) == len(rows) and all(set(e) == fields for e in entries)
+            and all(fields.isdisjoint(r) for r in rows), "ledger separation")
+
+
+def validate(path, *, mac=False):
+    from scripts import s3_d471_mac as M
+    tag = M.TAG if mac else P.TAG
+    ref = P.git("rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}").decode().strip()
     P.verify(ref)
     spec = yaml.safe_load(P.get(ref, P.SPEC))
-    policy = yaml.safe_load(P.get(ref, P.POLICY))
+    policy = M.settings(ref) if mac else yaml.safe_load(P.get(ref, P.POLICY))
     F.freeze(spec, policy)
     doc = read_results(path)
     p, result = doc["provenance"], doc["results"]
@@ -78,7 +98,7 @@ def validate(path):
             and c["registration_commit"] == ref and c["proposal"] == spec and c["policy"] == policy
             and p["config_sha256"] == provenance.config_sha256(c), "provenance")
     with TemporaryDirectory() as tmp:
-        commit, _ = P.project(ref, Path(tmp))
+        commit, _ = P.project(ref, Path(tmp), extra=(M.UPDATE,) if mac else ())
         repo = Path(tmp)/"project"
         require(commit == p["git_commit"] and c["source_fingerprint"] == provenance.code_fingerprint(repo)
                 and p["entry_point"] == provenance.entry_point_info(repo/"scripts/s3_d471_fixture.py", repo),
@@ -86,6 +106,11 @@ def validate(path):
     require(all(p["packages"][k] == v for k, v in policy["runtime"]["pins"].items())
             and c["torch_build"] == p["packages"]["torch"] and p["python_version"].startswith("3.13."),
             "runtime pins")
+    if mac:
+        require(c["torch_build"] == policy["runtime"]["torch"], "Mac Torch build")
+        F.unique([result["private_ledger_sha256"]])
+        if path.resolve().parent == M.DEST.resolve():
+            check_ledger(doc, M.DEST/"draws-private.json")
     ids = [v for r in result["render"] for v in F.identities(r)]
     lineage = L.audit(ids)
     require(all(lineage[k] == v for k, v in policy["lineage"].items()), "lineage")
@@ -107,8 +132,12 @@ def report(doc, lineage):
              f"Guarded pass records {len(r['guard'])}. No accuracy measurement.", ""]
     if "spatial" in r:
         a = r["spatial"]
+        if "processor" in r:
+            device = f"Mac {r['processor']['machine']} CPU. CUDA untested."
+        else:
+            device = f"Device {r['gpu']['name']}. Peak CUDA allocation {r['peak_cuda_bytes']} bytes."
         lines.append(f"Spatial controls passed {sum(a['checks'].values())} of {len(a['checks'])}. "
-                     f"Device {r['gpu']['name']}. Peak CUDA allocation {r['peak_cuda_bytes']} bytes.")
+                     + device)
     if r["render"]:
         lines += ["", "Relative errors against finer sampling and independent bending.",
                   "", "| Block | Smooth | Injected | Paired change | Max bending error | Pass |",
@@ -126,7 +155,8 @@ def report(doc, lineage):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", type=Path)
+    parser.add_argument("--mac", action="store_true")
     args = parser.parse_args()
-    doc, policy, spec, lineage = validate(args.path)
+    doc, policy, spec, lineage = validate(args.path, mac=args.mac)
     print(report(doc, lineage))
     assess(doc, policy, spec)

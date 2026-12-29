@@ -48,17 +48,18 @@ def metadata(raw):
     return m
 
 
-def project(ref, tmp):
+def project(ref, tmp, *, extra=()):
     """Rebuild an isolated Git root from exact source blobs, without any parent data."""
     repo = tmp / "project"
     repo.mkdir()
     git("init", "-q", "-b", "fixture", repo=repo)
-    for path in FILES:
+    files = FILES + extra
+    for path in files:
         p = repo/path
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(get(ref, path))
         p.chmod(0o644)
-    git("-c", "core.autocrlf=false", "add", "-f", "--", *FILES, repo=repo)
+    git("-c", "core.autocrlf=false", "add", "-f", "--", *files, repo=repo)
     tree = git("write-tree", repo=repo).decode().strip()
     # Use the registration's author and timestamp, no local hooks or arbitrary clock.
     name, email, seconds = git("show", "-s", "--format=%an%n%ae%n%ct", ref).decode().splitlines()
@@ -69,7 +70,7 @@ def project(ref, tmp):
     source = git("commit-tree", tree, "-m", f"D-471 fixture projection of {ref}",
                  repo=repo, env=env).decode().strip()
     git("update-ref", "refs/heads/fixture", source, repo=repo)
-    if paths_at(ref) != {f: sha256(git("show", f"HEAD:{f}", repo=repo)).hexdigest() for f in FILES}:
+    if any(get(ref, f) != git("show", f"HEAD:{f}", repo=repo) for f in files):
         raise ValueError("projection changed a blob")
     bundle = tmp/"source.bundle"
     git("bundle", "create", str(bundle), "refs/heads/fixture", repo=repo)

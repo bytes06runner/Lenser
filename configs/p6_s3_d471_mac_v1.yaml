@@ -1,0 +1,8 @@
+registration: d471-fixture-mac-v1
+parent: 394adc8d82bdf92726b2210c5c19b3e920831d54
+original: 0f6448e30f98056fe9261e0e42783928884117f0
+system: Darwin
+machine: arm64
+device: cpu
+devices: 0
+torch: '2.15.0'

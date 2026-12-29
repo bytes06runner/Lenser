@@ -106,3 +106,37 @@ revision in a fresh output directory. Building does not submit a job.
 .venv/bin/python -m pytest -q tests/test_d471*.py tests/test_s3_d471*.py
 .venv/bin/python scripts/s3_d471_package.py logs/private/d471-new-package
 ```
+
+## Mac execution amendment, before any draw
+
+The owner requested a queue restart and then local execution if still
+queued. Kaggle acknowledged cancellation of both queued versions. The
+retrieved source and metadata matched each other. No run or scientific
+output was observed. Keep the original tag. The new prospective tag
+`d471-fixture-mac-v1` authorizes one excluded Mac check. There is no
+automatic fallback. The same images may not be regenerated for CUDA.
+
+[Amendment](../../configs/p6_s3_d471_mac_v1.yaml) ·
+[Mac launcher](../../scripts/s3_d471_mac.py). Require the pushed clean
+revision, the same policy and proposal, same registry, old solver,
+renderer and spatial code, and an unchanged stream inventory. Only the
+platform, launcher, provenance and output handling change. Use a private
+isolated Python environment with the inherited pins and the Mac PyTorch
+build. Run on one CPU thread with double precision available for the
+algebra. Apple GPU and CUDA execution remain untested. No change to
+sampling, optical tolerances, parity requirements or the original
+elapsed-time limit. The owner's explicit local request applies only to
+this check. Use scoped sleep prevention during execution.
+
+The local launcher projects the committed allowlist plus the amendment
+into a new temporary repository. The untracked local receipt directory
+is created exclusively. Store the draw descriptors separately and keep
+them private. Publish only the engineering receipt with its provenance,
+stream and content hashes and the hash of the local ledger. Separate
+hardware metadata and memory units for Darwin. Do not repeat a draw
+or use the fixtures to estimate accuracy.
+
+For audit after execution, use the Mac receipt reader with `--mac`.
+It rechecks both frozen revisions. The older GPU receipt path has no
+authority over this decision. The full training and observational
+requirements remain unchanged.
