@@ -1,0 +1,495 @@
+{
+  "provenance": {
+    "config": {
+      "dtype": "float64",
+      "log_sha256": "b2ab178c4c1a7e34e6969d25b779b59d8ce6ecaebaa80912b573bb9317344c57",
+      "receipt_sha256": "2b087a4924a5594479f4ea2d2b3582157f3e6c938d2a65402e90141dbb41e664",
+      "scope": "post-run engineering control, no sampling"
+    },
+    "config_sha256": "127a82bfcba37f3d45533311a50acbdfa1d921e4eaea34ddf529ec706245a1d1",
+    "created_utc": "2026-12-29T17:36:05+00:00",
+    "dataset_version": "D471 Mac warning control v1",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d471_mac_audit.py",
+      "sha256": "2cfb1df774aab0f29bc7bc25e6e3542fe72a5c86693c61864e03efc43be92c88",
+      "tracked": true
+    },
+    "git_commit": "3d9f5b3f1a4e3eb01633a0217587f3fac48c4889",
+    "git_dirty": false,
+    "packages": {
+      "numpy": "2.1.3"
+    },
+    "python_version": "3.13.15",
+    "seed": 20261229471
+  },
+  "results": {
+    "blas": "accelerate",
+    "controls": [
+      {
+        "exact": true,
+        "shape": [
+          12544,
+          5
+        ],
+        "warnings": [
+          "divide by zero encountered in matmul",
+          "overflow encountered in matmul",
+          "underflow encountered in matmul",
+          "invalid value encountered in matmul"
+        ]
+      },
+      {
+        "exact": true,
+        "shape": [
+          12544,
+          11
+        ],
+        "warnings": [
+          "divide by zero encountered in matmul",
+          "overflow encountered in matmul",
+          "underflow encountered in matmul",
+          "invalid value encountered in matmul"
+        ]
+      }
+    ],
+    "records": [
+      [
+        "inference_gate.py:48",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "inference_gate.py:48",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "inference_gate.py:48",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "inference_gate.py:49",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "inference_gate.py:49",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "inference_gate.py:49",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "joint_light.py:32",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "joint_light.py:32",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "joint_light.py:32",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:19",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:19",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:19",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:20",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:20",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:20",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:24",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:24",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "halo_scan.py:24",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:93",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:93",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:93",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:94",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:94",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:94",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:106",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:106",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:106",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:109",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:109",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:109",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:110",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:110",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:110",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:111",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:111",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:111",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:93",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:93",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:93",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:94",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:94",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "positive_refit.py:94",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:29",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:29",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:29",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:30",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:30",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:30",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:32",
+        "divide by zero encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:32",
+        "overflow encountered in matmul",
+        10
+      ],
+      [
+        "arc_null.py:32",
+        "invalid value encountered in matmul",
+        10
+      ],
+      [
+        "inference_gate.py:48",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "inference_gate.py:48",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "inference_gate.py:48",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "inference_gate.py:49",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "inference_gate.py:49",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "inference_gate.py:49",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "joint_light.py:32",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "joint_light.py:32",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "joint_light.py:32",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:19",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:19",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:19",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:20",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:20",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:20",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:24",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:24",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "halo_scan.py:24",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:93",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:93",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:93",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:94",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:94",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:94",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:106",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:106",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:106",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:109",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:109",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:109",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:110",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:110",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:110",
+        "invalid value encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:111",
+        "divide by zero encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:111",
+        "overflow encountered in matmul",
+        11
+      ],
+      [
+        "positive_refit.py:111",
+        "invalid value encountered in matmul",
+        11
+      ]
+    ]
+  },
+  "schema": "lenser.results/v1"
+}
