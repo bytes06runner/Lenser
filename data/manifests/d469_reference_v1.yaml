@@ -1,0 +1,9 @@
+parent: dc284bab93899e95d3a26e8868d70e85c8959524
+release: gaiadr3.gaia_source
+epoch_tcb_jyear: 2016.0
+solution_types: [31, 95]
+centre: last_acquisition_crval_numeric_degrees
+radius_deg: 0.04
+padding_arcsec: 10
+fit_stars: 3
+check_stars: 3
