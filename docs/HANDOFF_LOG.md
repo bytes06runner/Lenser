@@ -1854,3 +1854,14 @@ No new source assignment, model change or sealed access.
 - No device launch, training, scientific draw or holdout access. Leave
   the old jobs and fixtures closed. Review a separate guard for every
   attempted fit and raw derivatives before any further computation.
+
+## 2026-12-30 00:25 IST | P6 Stage 3 | D-471 fixed safety pass | 6692240
+
+- From `30a90cf`, registered `d471-numerical-safety-v1` at `1d484cb`
+  and archived only the fresh fixed controls at `6692240`.
+  [Evidence](generated/P6_D471_safety.md) · [Independent review](audits/P6_D471_safety_review.md).
+  Rejected all invalid attempts as specified. Valid parity held.
+  Preserved the frozen path, prior failure and recurring matrix warnings.
+- No training, deployment, scientific draws, holdout access or measured
+  model gain. All panels closed. Wait for owner approval of the
+  [separate readiness check](research/P6_D471_screen_request.md).

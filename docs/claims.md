@@ -150,3 +150,11 @@ PASS for bounded fixed arithmetic. FAIL for propagation of detector
 fit exhaustion and rejection of nonfinite raw gradients. Historical
 fit integrity remains UNCLEAR. Device parity and blind localization
 remain UNTESTED. No scientific or paper performance claim.
+
+[D-471 numerical safety guard](generated/P6_D471_safety.md) ·
+[Independent checks](audits/P6_D471_safety_review.md). PASS for
+rejection and exact valid-result preservation on the named fixed
+controls only. Earlier unguarded failure evidence stands. Historical
+warning cause and historical fit reliability remain UNCLEAR. Device
+parity, training cost, localization gains and observational performance
+remain UNTESTED. No paper performance claim.

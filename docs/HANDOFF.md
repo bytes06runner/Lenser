@@ -1,7 +1,20 @@
 # HANDOFF
-Updated: 2026-12-29 23:52 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-30 00:25 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-471 **PASS for fixed numerical safety controls. Await approval.**
+  [Method](research/P6_D471_safety.md) · [Generated results](generated/P6_D471_safety.md) ·
+  [Independent audit](audits/P6_D471_safety_review.md) · [Proposed next step](research/P6_D471_screen_request.md).
+  Starting checkpoint `30a90cf`, tag `d471-numerical-safety-v1` at
+  `1d484cb`, result-only archive `6692240`. No change to the frozen
+  detector, selection rule, thresholds, budgets, seeds or earlier results.
+- The separate guard rejected every deliberate fault before operators
+  and preserved valid control answers. Matrix warnings persist and their
+  cause remains open. No deployment, GPU job, science draw, model training
+  or measured improvement in halo localization. The control batch is
+  closed. Use report mode only. V3 stays sealed.
+
+### Earlier failure of the unguarded path
 - D-471 **BLOCKED at the numerical prerequisite.** [Method](research/P6_D471_numerics.md) ·
   [Full control table](generated/P6_D471_numerics.md) · [Review](audits/P6_D471_numerics_review.md).
   Parent `9a8004a`, registration `d471-fixed-algebra-v1` at `8bf774f`,
@@ -1358,25 +1371,20 @@ Updated: 2026-12-29 23:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3 paused by the mandatory stop. No D-471 computation pending.
+- P6 Stage 3. Waiting for approval. No job or experiment pending.
 
 ## Next 3 steps
-1. Only after review of the stop, propose a separate, fail-closed
-   validation layer around the pinned calculations. Preserve the
-   detector itself. Reject every failed attempt on both planes, including
-   discarded attempts. Check raw gradients before clipping and all
-   materialized intermediates before scoring. Register a new fixed
-   control only after review. Require valid controls unchanged and all
-   invalid cases rejected before operator construction. Do not repeat
-   the archived panel or use any galaxy images for this check.
-2. Only after an independently verified pass, separately register
-   private Kaggle CPU/GPU parity and actual training-path throughput
-   checks. Observe the owner's five-minute queue ceiling. Confirm
-   [original limits](research/P6_D471.md#L391-L399), licences,
-   disjoint lineage, no leakage and independent sign-off before
-   scientific draws. The [one-shot comparison](research/P6_D471.md#approval-and-sequence)
-   stays locked. Preserve every decision arm, seed, baseline, alarm cap,
-   localization tolerance and uncertainty rule.
+1. Present the [readiness check and bounded screen](research/P6_D471_screen_request.md).
+   Stop here for the owner. Never repeat the closed fixtures, arithmetic
+   panel or fixed safety batch. Never resubmit the cancelled jobs.
+2. If the owner approves readiness work, register a new private fixed-input
+   device parity and actual training-path timing check before execution.
+   Enforce the five-minute queue ceiling and [original total budget](research/P6_D471.md#L391-L399).
+   Account for new guard overhead. No science samples in readiness work.
+   Require rights, lineage, disjointness, leakage, cost and independent
+   sign-off and separate approval before any full [one-shot experiment](research/P6_D471.md#one-shot-decision).
+   Keep every arm, the sole candidate, all original operating rules and
+   the mandatory stop on any failed control.
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1386,9 +1394,8 @@ Updated: 2026-12-29 23:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- Conditional training authorization does not apply after a failed
-  prerequisite. Stop for review of the narrowly scoped guard above.
-  No device work, training, threshold change or phase advancement.
+- Approve the separately registered readiness check only? Full training,
+  screening and real-image work remain outside that request.
 
 ## Kaggle jobs
 - Both versions of [the private D-471 fixture](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-fixture-v1)
@@ -1410,6 +1417,10 @@ Updated: 2026-12-29 23:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent arithmetic, implementation, test and scientific reviews
+  agree on the numerical safety pass for fixed inputs. Read-only report
+  reproduction matched the new and original evidence. Verify GitHub
+  tests against the current main commit. No CUDA or trained-model result.
 - Independent reviewers agreed on fixed arithmetic, rejection failures,
   clean provenance and the required stop. The generated numerical report
   reproduces from the saved record. No CUDA or throughput measurement.
@@ -1488,6 +1499,11 @@ Updated: 2026-12-29 23:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# Read-only report generation. Never use --record again.
+git rev-parse d471-numerical-safety-v1
+cat docs/research/P6_D471_safety.md docs/audits/P6_D471_safety_review.md
+cat docs/research/P6_D471_screen_request.md
+.venv/bin/python scripts/s3_d471_safety.py | diff -u docs/generated/P6_D471_safety.md -
 # Read the closed numerical prerequisite. The default command is report only.
 git rev-parse d471-fixed-algebra-v1
 cat docs/research/P6_D471_numerics.md docs/audits/P6_D471_numerics_review.md

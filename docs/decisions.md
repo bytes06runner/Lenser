@@ -6601,3 +6601,14 @@ before projection and each visible intermediate before consumption.
 Require exact valid-path agreement and correct rejection at the injected
 fault. Keep the original negative evidence. Stop before further work
 even on a pass and present the bounded comparison for approval.
+
+### D-471 · Numerical safety check passes for proposal only
+
+[Registered evidence](generated/P6_D471_safety.md) and
+[review](audits/P6_D471_safety_review.md) verified rejection before
+operator construction and exact parity on the declared valid inputs.
+Preserve the old failure evidence and the matrix warning inventory.
+The guard adds checks around the frozen detector. Its scientific
+performance and cost on unseen images remain unmeasured. Submit the
+[bounded synthetic comparison](research/P6_D471_screen_request.md)
+for owner review. No device launch, scientific draw or training.

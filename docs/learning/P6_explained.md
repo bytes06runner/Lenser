@@ -2097,3 +2097,10 @@ and checked calculations the same inputs. It compares their settings,
 steps, outputs and tied winners. We deliberately feed in bad values
 to see exactly where the guard stops. These checks cannot say whether
 the detector can find a smaller halo.
+
+The [new controls](../generated/P6_D471_safety.md) stopped the bad
+attempts and kept the valid answers. We now know when these particular
+calculations should be rejected. To find out whether the model can
+locate a smaller halo more often, we still need the [blind comparison](../research/P6_D471_screen_request.md).
+It counts every injected halo and checks false alarms on galaxies
+without one. Those results would apply to the tested simulations.
