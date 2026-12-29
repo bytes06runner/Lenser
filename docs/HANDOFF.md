@@ -1,12 +1,14 @@
 # HANDOFF
-Updated: 2026-12-29 19:26 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 19:51 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - D-471 excluded fixture approved, implemented and registered before
   submission. Immutable tag `d471-fixture-v1` at
   `0f6448e`. [Fixture contract](research/P6_D471_fixture.md) ·
-  [Audit](audits/P6_D471_fixture_review.md). Private Kaggle v1 was
-  submitted once. Await its receipt. **Do not submit again.**
+  [Audit](audits/P6_D471_fixture_review.md). The owner requested a queue
+  restart. Kaggle acknowledged cancellation of v1 while queued before
+  execution. The only live submission is v2 with the identical payload.
+  Wait for v2. **Do not submit again.**
   No training, validation, calibration, screen draws, observational
   inputs or v3 access. Keep AGENTS.md untracked.
 
@@ -1361,7 +1363,7 @@ Updated: 2026-12-29 19:26 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - The fixture was approved separately. No full training permission.
 
 ## Kaggle jobs
-- [D-471 private fixture v1](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-fixture-v1).
+- [D-471 private fixture, version 2](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-fixture-v1).
   Local package record in `logs/private/d471run/pack.json`. CPU and
   CUDA limits in [policy](../configs/p6_s3_d471_fixture_v1.yaml).
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1467,7 +1469,7 @@ git log -6 --oneline
 # Read the recorded decision before considering any new work. Never resubmit.
 git rev-parse d471-fixture-v1
 cat docs/research/P6_D471_fixture.md docs/audits/P6_D471_fixture_review.md
-uvx --with six kaggle kernels status srijeetbanerjee/lenser-d471-fixture-v1
+uvx --with six kaggle kernels status srijeetbanerjee/lenser-d471-fixture-v1/2
 # Earlier design
 cat docs/research/P6_D471.md docs/audits/P6_D471_review.md
 .venv/bin/python scripts/s3_d471_design.py | diff -u docs/generated/P6_D471_design.md -

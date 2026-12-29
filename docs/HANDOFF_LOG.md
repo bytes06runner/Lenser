@@ -1823,3 +1823,11 @@ No new source assignment, model change or sealed access.
   Retrieved the private script and verified its bytes against the
   deployment. No attached data. Wait for receipt, do not resubmit.
   Keep the [stop rules](research/P6_D471_fixture.md) and v3 seal.
+
+## 2026-12-29 19:51 IST | P6 Stage 3 | D-471 queue restart | 95b0284
+
+- At owner request, stopped the queued submission. Both Kaggle Active
+  Events and the version-specific status confirmed cancellation before
+  replacement. No execution observed. Reused the same package for v2.
+  Both private code and metadata retrievals match byte for byte.
+  No scientific retry or draw replacement. Full training stays blocked.
