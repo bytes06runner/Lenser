@@ -6558,3 +6558,13 @@ checks original input blobs before executing only the excluded check.
 A separate output directory prevents overwrite. Keep draw details private.
 No change to inference, tolerances or statistical gates. A local pass
 would leave CUDA, training and detector performance untested.
+
+### D-471 · Accept local engineering parity only
+
+The independent readers agreed on [the engineering decision](audits/P6_D471_fixture_review.md#mac-receipt-review).
+Keep the post-run [arithmetic control](generated/P6_D471_mac_audit.md)
+separate from the predeclared check. It examines warning messages and
+latencies without drawing scenes, fitting models or changing thresholds.
+The receipt passed. Backend agreement and GPU costs remain open. Do
+not infer trained localization, authorize training or reopen a used
+fixture. Preserve the separate real-source and observational requirements.

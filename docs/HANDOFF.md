@@ -1,16 +1,18 @@
 # HANDOFF
-Updated: 2026-12-29 19:51 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 23:07 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
-- D-471 excluded fixture approved, implemented and registered before
-  submission. Immutable tag `d471-fixture-v1` at
-  `0f6448e`. [Fixture contract](research/P6_D471_fixture.md) ·
-  [Audit](audits/P6_D471_fixture_review.md). The owner requested a queue
-  restart. Kaggle acknowledged cancellation of v1 while queued before
-  execution. The only live submission is v2 with the identical payload.
-  Wait for v2. **Do not submit again.**
-  No training, validation, calibration, screen draws, observational
-  inputs or v3 access. Keep AGENTS.md untracked.
+- D-471 **GO for Mac engineering parity only. STOP before full training.**
+  [Receipt](generated/P6_D471_fixture.md) · [Warnings and resource check](generated/P6_D471_mac_audit.md) ·
+  [Independent review](audits/P6_D471_fixture_review.md#mac-receipt-review).
+  Both queued jobs cancelled before execution. Owner approved local
+  execution. Registered `d471-fixture-mac-v1` at `1521704`, projected
+  `f766e0c`, archived in `9821885`. Follow-up arithmetic control
+  `3d9f5b3` and evidence `ec1ed4c`. The gated Mac check finished.
+  **Never rerun the fixtures or resubmit either job.**
+- No learned weights, calibration, screening, new real sources,
+  performance measurement or contact. V3 remains sealed. Keep
+  AGENTS.md untracked. Refsdal closed and Coma deferred.
 
 ### Earlier proposal
 - D-471 proposal at `70b9c4e`. **GO for design review. BLOCKED for
@@ -1347,10 +1349,17 @@ Updated: 2026-12-29 19:51 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-1. Check the existing private job and verify the immutable receipt
-   against the tag. No second attempt after a draw. Save any failure.
-2. Full training stays blocked. Only a pass allows separate licence,
-   leakage and conservative resource review and a request for approval.
+1. Do not revisit the used images. Before relying on the Mac solver,
+   require an independent numerical check on fixed algebra inputs with
+   explicit intermediate finiteness checks. The Mac warnings also arose
+   with exact answers on simple products. That does not clear every
+   optimizer calculation. No CUDA or Apple GPU check was performed.
+2. Prepare the [one-shot comparison](research/P6_D471.md#approval-and-sequence)
+   for separate approval only after independent licence and leakage
+   review, device checks and a conservative training, storage and replay
+   budget. Obtain permission before any new compute experiment. Do not
+   use CPU parity to estimate training speed. Preserve the declared
+   controls, alarm limit, uncertainty, localization and signal gates.
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1360,12 +1369,13 @@ Updated: 2026-12-29 19:51 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- The fixture was approved separately. No full training permission.
+- Full training requires separate owner approval after readiness review.
+  No permission to launch, change the protocol or advance the phase.
 
 ## Kaggle jobs
-- [D-471 private fixture, version 2](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-fixture-v1).
-  Local package record in `logs/private/d471run/pack.json`. CPU and
-  CUDA limits in [policy](../configs/p6_s3_d471_fixture_v1.yaml).
+- Both versions of [the private D-471 fixture](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-fixture-v1)
+  cancelled in queue. Nothing pending. Mac check complete. Keep local
+  descriptors, the original run log and package under `logs/private/d471run/`.
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
   in results/p6/s3_arc_dual_v1.json, cache in data/cache/s3_runs_20261219/dual-v1.
 - `lenser-p6-s3-arc-probe` v1 completed at `d244b92`. All checkpoints matched.
@@ -1382,21 +1392,12 @@ Updated: 2026-12-29 19:51 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
-- D-471 excluded fixture registration passed independent static review,
-  local unit checks, the clean suite and both registration CI runs
-  ([main](https://github.com/bytes06runner/Lenser/actions/runs/52533416787),
-  [tag](https://github.com/bytes06runner/Lenser/actions/runs/52533417160)).
-  The remote private script matched the submitted bytes, with GPU
-  enabled and no attached data or models. The reviewed deployment
-  is the isolated projection `fff919d`. Kaggle completion alone grants
-  no pass. Check the signed-off policy and replay evidence.
-- D-471 design reviewed independently for optics and mass conventions,
-  statistical bounds, loss identification and provenance. A separate
-  reader rechecked the baseline guards. Focused local tests and exact
-  table replay passed. The isolated starting checkout and its GitHub
-  checks passed. Check final CI by commit. No empirical parity test,
-  generator, ancestry clearance or independent-source admission.
-  [Scope and commands](audits/P6_D471_review.md).
+- D-471 optical checks, stream audit, algebra and reversed-order
+  agreement independently checked from the saved evidence. The local
+  receipt check also verified the private descriptor ledger. The
+  [audit](audits/P6_D471_fixture_review.md) records the remaining
+  limits. Local clean suite passed at the Mac registration. Check
+  remote CI by hash. The design counts remain prospective.
 - D-470 portability follow-up after the [Linux failure](https://github.com/bytes06runner/Lenser/actions/runs/52478511999).
   The reader checks adjacent floating-point values only for recomputed
   sines. The archive hash, other fields and generated report stay exact.
@@ -1466,10 +1467,12 @@ Updated: 2026-12-29 19:51 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Read the recorded decision before considering any new work. Never resubmit.
-git rev-parse d471-fixture-v1
+# Read-only D-471 audit. No sampling, launch or model training.
+git rev-parse d471-fixture-v1 d471-fixture-mac-v1
 cat docs/research/P6_D471_fixture.md docs/audits/P6_D471_fixture_review.md
-uvx --with six kaggle kernels status srijeetbanerjee/lenser-d471-fixture-v1/2
+.venv/bin/python scripts/s3_d471_receipt.py --mac results/p6/s3_d471_mac_fixture_v1.json | diff -u docs/generated/P6_D471_fixture.md -
+.venv/bin/python scripts/s3_d471_mac_audit.py | diff -u docs/generated/P6_D471_mac_audit.md -
+.venv/bin/python -m pytest -q tests/test_d471*.py
 # Earlier design
 cat docs/research/P6_D471.md docs/audits/P6_D471_review.md
 .venv/bin/python scripts/s3_d471_design.py | diff -u docs/generated/P6_D471_design.md -

@@ -135,3 +135,11 @@ and the distinction between training-time coordinate transfer and an
 inference-time companion. Performance, adapter parity, signal retention
 and observational applicability remain UNTESTED. No improvement,
 external ranking, new independent galaxy or paper claim.
+
+[D-471 Mac fixture](generated/P6_D471_fixture.md) · [Independent review](audits/P6_D471_fixture_review.md#mac-receipt-review) ·
+[Arithmetic control](generated/P6_D471_mac_audit.md). PASS for the
+registered Mac engineering checks on excluded synthetic fixtures. UNCLEAR
+for all intermediate arithmetic. CUDA parity, learned localization,
+false alarms, weak-signal preservation in trained models, external
+superiority and observational recovery remain UNTESTED. No real groups
+credited. No paper performance claim.

@@ -1831,3 +1831,15 @@ No new source assignment, model change or sealed access.
   replacement. No execution observed. Reused the same package for v2.
   Both private code and metadata retrievals match byte for byte.
   No scientific retry or draw replacement. Full training stays blocked.
+
+## 2026-12-29 23:07 IST | P6 Stage 3 | D-471 Mac fixture complete | ec1ed4c
+
+- Both queued versions cancelled. Registered the owner-directed Mac
+  amendment at `1521704` before the sole execution. Engineering
+  receipt at `9821885`, arithmetic checks at `3d9f5b3` and `ec1ed4c`.
+- [Local parity passed](generated/P6_D471_fixture.md). Independent
+  checks agreed. [Warning caveat](audits/P6_D471_fixture_review.md#mac-receipt-review).
+  No detector improvement measured. No CUDA result. Do not repeat.
+- Preserve v3, prior results and the real-source gates. Stop before
+  training. Review independent arithmetic, leakage, rights and
+  projected resources before requesting approval.

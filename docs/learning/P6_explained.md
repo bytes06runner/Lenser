@@ -2061,3 +2061,9 @@ The Mac can do the reference arithmetic on its processor. It checks the
 same simulated light and the same scoring rules. A successful Mac check
 would still leave the speed and numerical behaviour of a GPU untested.
 The receipt records which machine did the work.
+
+The Mac repeated the same answers when the pictures came in reverse order.
+A warning also appeared on simple sums with known answers. Those sums
+were correct. The detector did much more complicated work, so checking
+a different numerical library still matters. The [warning audit](../generated/P6_D471_mac_audit.md)
+separates that question from whether the detector can find a hidden halo.
