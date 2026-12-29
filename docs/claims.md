@@ -143,3 +143,10 @@ for all intermediate arithmetic. CUDA parity, learned localization,
 false alarms, weak-signal preservation in trained models, external
 superiority and observational recovery remain UNTESTED. No real groups
 credited. No paper performance claim.
+
+[D-471 numerical prerequisite](generated/P6_D471_numerics.md) ·
+[Independent checks](audits/P6_D471_numerics_review.md).
+PASS for bounded fixed arithmetic. FAIL for propagation of detector
+fit exhaustion and rejection of nonfinite raw gradients. Historical
+fit integrity remains UNCLEAR. Device parity and blind localization
+remain UNTESTED. No scientific or paper performance claim.

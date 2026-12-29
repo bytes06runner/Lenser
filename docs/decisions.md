@@ -6578,3 +6578,15 @@ known statuses and explicit optimizer return faults. Require rejection
 of every failed attempt before scoring. Preserve the closed Mac checks
 and cancelled jobs. Stop on a failed control before any device job,
 training or scientific draw. No change to original choices or limits.
+
+### D-471 · Stop at the numerical prerequisite
+
+[Evidence](generated/P6_D471_numerics.md) ·
+[Independent audit](audits/P6_D471_numerics_review.md).
+The fixed products agreed with the scalar reference within the
+registered bounds. The caller accepted deliberately failed auxiliary
+fits and invalid gradients. The all-controls rule blocks device work,
+training and screening. Preserve the failure record and all earlier
+results. Any future guard needs a prospective review and must reject
+invalid raw gradients before clipping and account for every attempted
+fit. No change to the detector, scientific choices or real-source gates.

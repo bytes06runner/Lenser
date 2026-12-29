@@ -1843,3 +1843,14 @@ No new source assignment, model change or sealed access.
 - Preserve v3, prior results and the real-source gates. Stop before
   training. Review independent arithmetic, leakage, rights and
   projected resources before requesting approval.
+
+## 2026-12-29 23:52 IST | P6 Stage 3 | D-471 numerical prerequisite BLOCKED | a878c91
+
+- Registration `8bf774f` preceded [the fixed control record](generated/P6_D471_numerics.md).
+  Arithmetic passed. The frozen acceptance path admitted failed
+  detector fits and nonfinite raw gradients in deliberate controls.
+  [Independent review](audits/P6_D471_numerics_review.md) confirmed
+  the stop and the limits of historical inference.
+- No device launch, training, scientific draw or holdout access. Leave
+  the old jobs and fixtures closed. Review a separate guard for every
+  attempted fit and raw derivatives before any further computation.

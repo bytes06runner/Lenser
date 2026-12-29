@@ -2076,3 +2076,12 @@ or steps. We check the number and the solver's report separately. The
 recognizes success, stops on a failed attempt and rejects impossible
 numbers. A deliberate bad input tests the alarm. It tells us nothing
 about how often a fit failed on previous galaxies.
+
+### What slipped through the check?
+
+A helper fit could run out of steps without stopping the detector.
+Another problem appeared when we deliberately returned an impossible
+slope. Limiting a proposed step can make an infinite slope look like
+a finite step. We need to check the slope before applying that limit.
+The [controls](../generated/P6_D471_numerics.md) tested the alarm.
+They cannot tell us whether a previous galaxy fit had either problem.
