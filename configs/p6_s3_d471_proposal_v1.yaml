@@ -1,0 +1,88 @@
+# Design parameters only. No runner, roster, score or experiment authorization.
+status: PROPOSED_ONLY
+protocol: docs/research/P6_D471.md
+scope: synthetic_independent_draws_only
+input_data: []
+prior_access: forbidden
+real_groups_credited: 0
+holdout: sealed
+baseline:
+  commit: 58ca0b74697175cff9cfa9be11a67e76a2bf31fb
+  config_record: results/p6/s3_arc_scale_v1_01.json
+  config_record_sha256: c6c2b06a6ccff7d169243a30ab7ab878eb6d715656546080470a9086fdd2fca7
+  score: guarded
+  source_fit: {nodes: 89, spacing: 0.04, smooth_width: 0.08, initial_steps: 2400, refine_steps: 1200}
+  null_vector: initial
+  solver: {amplitude_bound: 15.0, components: 4, ftol: 0.0001, max_strength: 1.5, min_peak: 3.0,
+           position_bound: 3.5, scale_arcsec: 0.02, shortlist: 3, tol: 0.000005}
+  scan_extras: {knot_scales: [0.02, 0.05], peaks: 6}
+  banks: [both_fine, small_fine]
+  descriptive: [reference_coarse]
+  radii_arcsec: [0.7, 1.0, 1.3, 1.6]
+  angles: 20
+  subdivision: 2
+  parent_msun: 1000000000
+  mass_fraction: 0.5
+  concentration: 15
+  truncation_rs: 3
+  fit_sampling: 2
+  max_nfev: 140
+sources:
+  namespace: lenser/D471/procedural/v1
+  master: 20261229471
+  training_seed: 471291
+  order_seed: 471292
+  families: {learn: [radial, oval], calibration: [twist], screen: [twist], fixture: [check]}
+  fixture_groups: 8
+  training_blocks: 4096
+  training_sources_per_block: 2
+  other_sources_per_block: 1
+  fixture: {axis_ratio: 1, modulation: 0}
+  calibration_groups: 128
+  evaluation_groups: 640
+  source_ab: [19.5, 21.5]
+  source_offset_max_arcsec: 0.20
+  scale_arcsec: [0.085, 0.19]
+  axis_ratio: [0.5, 0.95]
+  modulation: [0.35, 0.75]
+physics:
+  flat_lcdm: {H0: 70, Om0: 0.3, Ob0: 0.05}
+  redshifts: [0.5, 1.0]
+  einstein_arcsec: [0.85, 1.35]
+  density_slope: [1.85, 2.15]
+  lens_axis_ratio: [0.68, 0.96]
+  shear_amplitude: [0, 0.07]
+  injection_radius_arcsec: [0.65, 1.55]
+  M200c_before_truncation_msun: 500000000
+  concentration: [10, 20]
+  truncation_rs: [2, 5]
+  observation: {pixels: 96, crop: 56, scale_arcsec: 0.08, fwhm_arcsec: 0.151, sampling: 4,
+                seconds: 5400, sky_mag_arcsec2: 22.3, zp: 25.96, read_e: 4}
+learning:
+  methods: [disk, rival, swapped, paired]
+  candidate: paired
+  channels: [16, 32, 64, 128]
+  epochs: 20
+  blocks_per_update: 8
+  lr: 0.0003
+  weight_decay: 0.0001
+  disk_radius_pixels: 2
+  margin: 1
+  coefficient: 0.25
+decision:
+  armwise_false_alarm_cap: '0.10'
+  tolerance_arcsec: 0.3
+  family_error: '0.05'
+  tail: '0.001'
+  min_observed_gain: '0.15'
+  absolute_recovery_floor: '0.20'
+  lift_probability_floor: '0.50'
+  max_lift_loss: '0.05'
+  max_failures: 0
+limits:
+  fixture_cpu_minutes: 15
+  kaggle_cpu_wall_hours_including_fixtures: 10
+  kaggle_single_gpu_hours: 5
+  disk_gb: 4
+  cpu_workers: 4
+  authorized: false

@@ -6506,3 +6506,27 @@ in exact replay. [Reader and independent arithmetic check](audits/P6_D470_review
 isolate the numerical tolerance to the nearest adjacent floating-point
 value of a recalculated sine. Keep all other comparisons and the
 archive hash exact. No changes to any observational acceptance criterion.
+
+## D-471 · Ask whether false peaks transfer from a matched training control
+
+Stay in P6 Stage 3. Preserve the D-470 stop, including the platform
+replay fix on main. No new calibration record reopened Refsdal. Defer
+Coma. Propose a synthetic development screen separate from every
+existing real-source and evaluation allocation.
+
+The [plan](research/P6_D471.md) addresses a repeated localization
+failure. In a training pair use the smooth image to name a competing
+location, then charge that location on the injected map. Exchange
+smooth controls between different sources with the same foreground
+to test whether matching matters. Keep one image at inference. Require
+matched angular recovery and nearest wins, smooth control, lift protection
+and no missing outputs against all designated controls. Stop on failure.
+
+[Parameters](../configs/p6_s3_d471_proposal_v1.yaml) are proposed choices.
+The [calculator](../scripts/s3_d471_design.py) sums exact binomial
+tails and counts planned fits. [Tests](../tests/test_s3_d471_design.py)
+cross-check ranks, angular coverage, budgets and execution refusal.
+[Separate ancestry check](../tests/test_s3_d471_ancestry.py) pins the
+historical solver metadata. [Independent review](audits/P6_D471_review.md).
+No empirical result or training approval. Ask first for the excluded
+fixture stage. Require separate authorization for a full screen.

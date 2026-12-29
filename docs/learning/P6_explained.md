@@ -2027,3 +2027,19 @@ cross the slit. It cannot tell us how much light went through. All the
 views could share the same placement error, which disappears when we
 subtract one position from another. We closed this route without
 changing the small-halo detector.
+
+### D-471 · What if a galaxy fools the detector in a predictable place?
+
+Imagine a practice picture with a bright arc. The detector points at a
+bend even when there is no small halo. Make a second version by adding
+a simulated halo somewhere else. During training we can teach it to
+prefer the added halo over that misleading bend. During the actual test
+it sees a single image. A control uses the bend from a different source
+behind the same lens. If that works just as well, matching the original
+galaxy has not earned its place.
+
+[Design](../research/P6_D471.md) · [Count checker](../../scripts/s3_d471_design.py).
+The checker counts how often a fixed error limit might be crossed by chance
+using binomial probabilities. It also accounts for asking several questions
+at once. It cannot say how often a detector will succeed. We still need
+approval, software checks and independent evidence from real images.

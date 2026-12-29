@@ -171,3 +171,14 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Light centroid** is the brightness-weighted average position over
   an assigned region. Its first moment sums each position times its
   assigned light. Divide that sum by the total light to get the centre.
+
+### D-471
+
+- **Smooth twin** — a simulated version of a lens without the injected
+  halo. It can supply a training label. The blind detector never sees
+  a companion image.
+- **Hard negative** — a misleading location that receives a high score.
+  The proposed training rule asks the correct site to beat it.
+- **Adverse threshold comparison** — give the candidate the stricter
+  alarm threshold and the rival the more permissive one. A win must
+  survive that disadvantage.

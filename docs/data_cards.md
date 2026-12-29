@@ -486,3 +486,23 @@ and the previously checked Kelly paper are cited in the [decision](research/P6_D
 The Coma programme and visit pages inform an unsent question only.
 No new science arrays, spectra, preview images, catalogue rows or
 annotations. No claim of rights to future imagery or derived labels.
+
+## D-471 · Read-only method inspection
+
+- [DeepLense adaptation subtree](https://github.com/ML4SCI/DeepLense/tree/e2eaf8d5cb2a9d690bfb8c1525ef0fa4e426b10b/Domain_Adaptation_for_DeepLense_Marcos_Tidball)
+  — MIT, Marcos Tidball (2021). ResNet, equivariant model and supervised loop.
+  No blanket right inferred for the repository, training images or weights.
+- [PyAutoLens study workspace](https://github.com/Jammy2211/autolens_subhalo/tree/6537736571db428e01a7b04a6dfe682e3886d628)
+  — MIT, James Nightingale (2022). Examined the detection and grid/refined
+  export scripts under `subhalo/paper`. No result databases or lens images.
+  Check submodules and dependencies separately.
+- [lenstronomy](https://pypi.org/project/lenstronomy/1.14.3/) — BSD-3-Clause,
+  lenstronomy developers. Installed package inspection of lens normalization,
+  TNFW, linear light fitting and HST-like parameters. Preserve notices on
+  redistribution. An instrument recipe supplies no observational validation.
+
+[Design](research/P6_D471.md) only. No upstream code copied into Lenser.
+No Tsang model licence, training release or pretrained weights assumed.
+The prospective model would be an independent implementation. Check
+licences again at the final revision before execution. No external
+source images, trained generators, Kaggle upload or acquired science data.

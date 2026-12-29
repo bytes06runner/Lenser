@@ -128,3 +128,10 @@ wavelength-dependent slit placement, signed residuals, their covariance
 and the specific image used for published seeing remain UNCLEAR.
 No evidence of telescope failure, validated light assignment, additional
 independent group or detector gain. No new paper claim.
+
+[D-471](research/P6_D471.md) · [Design arithmetic](generated/P6_D471_design.md) ·
+[Audit](audits/P6_D471_review.md). PASS for proposed decision counts
+and the distinction between training-time coordinate transfer and an
+inference-time companion. Performance, adapter parity, signal retention
+and observational applicability remain UNTESTED. No improvement,
+external ranking, new independent galaxy or paper claim.
