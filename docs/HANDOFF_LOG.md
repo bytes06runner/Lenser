@@ -1797,3 +1797,9 @@ No new source assignment, model change or sealed access.
   parent checks `c05a653`. Previous results preserved. No new source,
   detector change, score, science pixels, GPU, outreach or holdout access.
   Keep AGENTS.md untracked.
+
+## 2026-12-29 13:45 IST | P6 Stage 3 | D-470 replay | ab0c191
+
+- Fixed a platform-dependent comparison after the Linux replay failed
+  at `e74e53d`. The pinned metadata and report are unchanged. Both
+  local replays and focused tests passed. Refsdal remains closed.

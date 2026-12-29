@@ -75,3 +75,25 @@ repository hygiene, README generation, paper language and offline
 bibliography checks passed. No change to the bibliography, frozen
 weights, tags, training inputs or earlier results. The v3 holdout
 stayed sealed.
+
+## Portability follow-up
+
+[Linux CI on the original checkpoint](https://github.com/bytes06runner/Lenser/actions/runs/52478511999)
+failed the exact measurement replay during fixture setup. The same
+archive reproduced exactly on macOS. A separate high-precision series
+calculation isolated a rounding difference in the sine at the last nod
+endpoint. The failure log did not print the Linux operand. We tested
+this explanation by changing only the numerical comparison and adding
+regression tests.
+
+Reader `ab0c191` permits the immediately adjacent finite floating-point
+value for a recomputed sine only. It still requires the byte-pinned
+archive, exact angles, identical parent lists and exact other fields.
+Tests check both directions of rounding, reject larger differences,
+nonfinite values and changed angles, and recompute the projections
+from the same radian arguments using decimal arithmetic. The rendered
+table, provenance, scientific thresholds and branch decision are unchanged.
+
+A separate numerical reviewer independently confirmed the last endpoint
+rounding, unchanged displayed precision, rejection of truncated arrays
+and the exact archive pin.

@@ -1,5 +1,5 @@
 # HANDOFF
-Updated: 2026-12-29 13:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 13:45 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
 - D-470 from `837dfc6`. **Close Refsdal registration. BLOCKED for
@@ -10,7 +10,8 @@ Updated: 2026-12-29 13:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   bounds the slit on the sky at every nod and wavelength. Preserve
   the differing shift fields and the z′ versus published R discrepancy.
   Producer `4f149ef`, metadata `5beeea5`, reader `8edd6c2`, final
-  parent checks `c05a653`. Previous results preserved. No new source,
+  parent checks `c05a653` and portable reader `ab0c191`.
+  Previous results preserved. No new source,
   detector change, score, science pixels, GPU, outreach or holdout access.
   Keep AGENTS.md untracked.
 
@@ -1354,6 +1355,11 @@ Updated: 2026-12-29 13:36 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-470 portability follow-up after the [Linux failure](https://github.com/bytes06runner/Lenser/actions/runs/52478511999).
+  The reader checks adjacent floating-point values only for recomputed
+  sines. The archive hash, other fields and generated report stay exact.
+  Local regression and both replays passed. Check the latest CI for
+  the final remote result. No scientific gate changed.
 - D-470 independent checks passed for instrument interpretation,
   provenance and the uncertainty argument. Both replay modes matched
   D-468 through D-470. Full tests passed in an isolated checkout at

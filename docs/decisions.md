@@ -6500,3 +6500,9 @@ missing sky measurement. Keep both QC readings and the unresolved
 filter discrepancy. The [decision](research/P6_D470.md) closes this
 route before spectra. Leave the alternative imaging question unsent.
 No change to the admission criteria, holdout or detector.
+
+D-470 replay follow-up. The Linux check exposed a platform difference
+in exact replay. [Reader and independent arithmetic check](audits/P6_D470_review.md#portability-follow-up)
+isolate the numerical tolerance to the nearest adjacent floating-point
+value of a recalculated sine. Keep all other comparisons and the
+archive hash exact. No changes to any observational acceptance criterion.
