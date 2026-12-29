@@ -1,0 +1,2589 @@
+{
+  "provenance": {
+    "config": {
+      "ob_id": "1230949",
+      "parent": "dc284bab93899e95d3a26e8868d70e85c8959524",
+      "programme": "295.D-5014",
+      "registration": "f42b3e60fd0e0f07bad33b2e3b2bb279b2af4e06",
+      "scope": "OB2 VIS registration metadata"
+    },
+    "config_sha256": "d518d3c6b31a9aeae5dcefaea74d48140ef8d0a86d6461205e81b10a710552cb",
+    "created_utc": "2026-12-29T07:58:54+00:00",
+    "dataset_version": "ESO-XSHOOTER-VIS-2026-12-29",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_refsdal_calibration.py",
+      "sha256": "aeb893fec41d2470a04bf6b5bccb53b64b82135fa553e31596e15e7c94a63c70",
+      "tracked": true
+    },
+    "git_commit": "4f149ef9fbdc828f8809ac5be439d03300f488cb",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "inputs": {
+      "files": [
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.524",
+          "eso_category": "SCIENCE.SPECTRUM",
+          "extension": "FITS",
+          "product_id": "ADP.2017-05-11T13:10:47.524"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.525",
+          "eso_category": "ANCILLARY.2DSPECTRUM",
+          "extension": "FITS",
+          "product_id": "ADP.2017-05-11T13:10:47.524"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.526",
+          "eso_category": "ANCILLARY.README",
+          "extension": "TXT",
+          "product_id": "ADP.2017-05-11T13:10:47.524"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.527",
+          "eso_category": "ANCILLARY.PREVIEW",
+          "extension": "PNG",
+          "product_id": "ADP.2017-05-11T13:10:47.524"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.528",
+          "eso_category": "ANCILLARY.PREVIEW",
+          "extension": "PNG",
+          "product_id": "ADP.2017-05-11T13:10:47.524"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.529",
+          "eso_category": "SCIENCE.SPECTRUM",
+          "extension": "FITS",
+          "product_id": "ADP.2017-05-11T13:10:47.529"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.530",
+          "eso_category": "ANCILLARY.2DSPECTRUM",
+          "extension": "FITS",
+          "product_id": "ADP.2017-05-11T13:10:47.529"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.531",
+          "eso_category": "ANCILLARY.README",
+          "extension": "TXT",
+          "product_id": "ADP.2017-05-11T13:10:47.529"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.532",
+          "eso_category": "ANCILLARY.PREVIEW",
+          "extension": "PNG",
+          "product_id": "ADP.2017-05-11T13:10:47.529"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.533",
+          "eso_category": "ANCILLARY.PREVIEW",
+          "extension": "PNG",
+          "product_id": "ADP.2017-05-11T13:10:47.529"
+        }
+      ],
+      "filters": {
+        "XSHOO.2015-05-16T00:08:17.074": {
+          "dp_cat": "ACQUISITION",
+          "dp_id": "XSHOO.2015-05-16T00:08:17.074",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "PS3",
+          "ins_filt1_name": "r_prime",
+          "ins_opti2_name": "MIR",
+          "ob_id": "1227321",
+          "ob_name": "Refsdal_S1S2_1",
+          "ob_targ_name": "SN Refsdal",
+          "seq_arm": "AGC",
+          "tpl_start": "2015-05-16T00:02:30"
+        },
+        "XSHOO.2015-05-16T00:08:41.164": {
+          "dp_cat": "ACQUISITION",
+          "dp_id": "XSHOO.2015-05-16T00:08:41.164",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "PS3",
+          "ins_filt1_name": "r_prime",
+          "ins_opti2_name": "MIR",
+          "ob_id": "1227321",
+          "ob_name": "Refsdal_S1S2_1",
+          "ob_targ_name": "SN Refsdal",
+          "seq_arm": "AGC",
+          "tpl_start": "2015-05-16T00:02:30"
+        },
+        "XSHOO.2015-06-15T23:24:41.356": {
+          "dp_cat": "ACQUISITION",
+          "dp_id": "XSHOO.2015-06-15T23:24:41.356",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "PS12",
+          "ins_filt1_name": "z_prime",
+          "ins_opti2_name": "MIR",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "ob_targ_name": "SN Refsdal",
+          "seq_arm": "AGC",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:25:10.476": {
+          "dp_cat": "ACQUISITION",
+          "dp_id": "XSHOO.2015-06-15T23:25:10.476",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "PS12",
+          "ins_filt1_name": "z_prime",
+          "ins_opti2_name": "MIR",
+          "ob_id": "1230949",
+          "ob_name": "Refsdal_S1S2_2",
+          "ob_targ_name": "SN Refsdal",
+          "seq_arm": "AGC",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-16T23:29:03.276": {
+          "dp_cat": "ACQUISITION",
+          "dp_id": "XSHOO.2015-06-16T23:29:03.276",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "PS12",
+          "ins_filt1_name": "z_prime",
+          "ins_opti2_name": "MIR",
+          "ob_id": "1230952",
+          "ob_name": "Refsdal_S2S3",
+          "ob_targ_name": "SN Refsdal",
+          "seq_arm": "AGC",
+          "tpl_start": "2015-06-16T23:22:05"
+        },
+        "XSHOO.2015-06-16T23:29:54.606": {
+          "dp_cat": "ACQUISITION",
+          "dp_id": "XSHOO.2015-06-16T23:29:54.606",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "PS12",
+          "ins_filt1_name": "z_prime",
+          "ins_opti2_name": "MIR",
+          "ob_id": "1230952",
+          "ob_name": "Refsdal_S2S3",
+          "ob_targ_name": "SN Refsdal",
+          "seq_arm": "AGC",
+          "tpl_start": "2015-06-16T23:22:05"
+        }
+      },
+      "instrument": {
+        "XSHOO.2015-06-15T23:21:44.355": {
+          "dp_id": "XSHOO.2015-06-15T23:21:44.355",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "Pin_0.5",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:21:45.167": {
+          "dp_id": "XSHOO.2015-06-15T23:21:45.167",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "Pin_0.5",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:21:45.575": {
+          "dp_id": "XSHOO.2015-06-15T23:21:45.575",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "Pin_0.5",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:22:13.718": {
+          "dp_id": "XSHOO.2015-06-15T23:22:13.718",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:22:14.938": {
+          "dp_id": "XSHOO.2015-06-15T23:22:14.938",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:22:15.102": {
+          "dp_id": "XSHOO.2015-06-15T23:22:15.102",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:22:30.190": {
+          "dp_id": "XSHOO.2015-06-15T23:22:30.190",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:22:31.410": {
+          "dp_id": "XSHOO.2015-06-15T23:22:31.410",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:22:31.488": {
+          "dp_id": "XSHOO.2015-06-15T23:22:31.488",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:24:41.356": {
+          "dp_id": "XSHOO.2015-06-15T23:24:41.356",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "PS12",
+          "ins_filt1_name": "z_prime",
+          "ins_opti2_name": "MIR",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "AGC",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:25:10.476": {
+          "dp_id": "XSHOO.2015-06-15T23:25:10.476",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "PS12",
+          "ins_filt1_name": "z_prime",
+          "ins_opti2_name": "MIR",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "AGC",
+          "tpl_start": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:25:42.277": {
+          "dp_id": "XSHOO.2015-06-15T23:25:42.277",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:25:47.438": {
+          "dp_id": "XSHOO.2015-06-15T23:25:47.438",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:25:50.661": {
+          "dp_id": "XSHOO.2015-06-15T23:25:50.661",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:46:15.236": {
+          "dp_id": "XSHOO.2015-06-15T23:46:15.236",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:46:20.447": {
+          "dp_id": "XSHOO.2015-06-15T23:46:20.447",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:46:23.903": {
+          "dp_id": "XSHOO.2015-06-15T23:46:23.903",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-16T00:07:05.817": {
+          "dp_id": "XSHOO.2015-06-16T00:07:05.817",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "Pin_0.5",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:06.599": {
+          "dp_id": "XSHOO.2015-06-16T00:07:06.599",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "Pin_0.5",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:07.028": {
+          "dp_id": "XSHOO.2015-06-16T00:07:07.028",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "Pin_0.5",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:34.370": {
+          "dp_id": "XSHOO.2015-06-16T00:07:34.370",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:35.146": {
+          "dp_id": "XSHOO.2015-06-16T00:07:35.146",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:35.590": {
+          "dp_id": "XSHOO.2015-06-16T00:07:35.590",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:53.151": {
+          "dp_id": "XSHOO.2015-06-16T00:07:53.151",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:54.199": {
+          "dp_id": "XSHOO.2015-06-16T00:07:54.199",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:54.371": {
+          "dp_id": "XSHOO.2015-06-16T00:07:54.371",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:08:22.854": {
+          "dp_id": "XSHOO.2015-06-16T00:08:22.854",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:08:24.074": {
+          "dp_id": "XSHOO.2015-06-16T00:08:24.074",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:08:24.134": {
+          "dp_id": "XSHOO.2015-06-16T00:08:24.134",
+          "dp_type": "LAMP,AFC",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "PIN",
+          "ins_opti4_name": "5.0x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:09:06.678": {
+          "dp_id": "XSHOO.2015-06-16T00:09:06.678",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:09:11.819": {
+          "dp_id": "XSHOO.2015-06-16T00:09:11.819",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:09:14.960": {
+          "dp_id": "XSHOO.2015-06-16T00:09:14.960",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:29:41.218": {
+          "dp_id": "XSHOO.2015-06-16T00:29:41.218",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "UVB",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:29:46.378": {
+          "dp_id": "XSHOO.2015-06-16T00:29:46.378",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "VIS",
+          "tpl_start": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:29:49.531": {
+          "dp_id": "XSHOO.2015-06-16T00:29:49.531",
+          "dp_type": "OBJECT",
+          "ins_filt1_id": "",
+          "ins_filt1_name": "",
+          "ins_opti2_name": "SLOT",
+          "ins_opti4_name": "1.2x11",
+          "ob_id": "1230949",
+          "seq_arm": "NIR",
+          "tpl_start": "2015-06-16T00:08:37"
+        }
+      },
+      "logs": {
+        "XSHOO.2015-06-15T23:24:41.356": {
+          "filters": {
+            "XSHOO.2015-06-15T23:24:41.356": "z_prime",
+            "XSHOO.2015-06-15T23:25:10.476": "z_prime"
+          },
+          "ids": [
+            "XSHOO.2015-06-15T23:21:44.355",
+            "XSHOO.2015-06-15T23:21:45.167",
+            "XSHOO.2015-06-15T23:21:45.575",
+            "XSHOO.2015-06-15T23:22:13.718",
+            "XSHOO.2015-06-15T23:22:14.938",
+            "XSHOO.2015-06-15T23:22:15.102",
+            "XSHOO.2015-06-15T23:22:30.190",
+            "XSHOO.2015-06-15T23:22:31.410",
+            "XSHOO.2015-06-15T23:22:31.488",
+            "XSHOO.2015-06-15T23:24:41.356",
+            "XSHOO.2015-06-15T23:25:10.476",
+            "XSHOO.2015-06-15T23:25:42.277",
+            "XSHOO.2015-06-15T23:25:47.438",
+            "XSHOO.2015-06-15T23:25:50.661",
+            "XSHOO.2015-06-15T23:46:15.236",
+            "XSHOO.2015-06-15T23:46:20.447",
+            "XSHOO.2015-06-15T23:46:23.903",
+            "XSHOO.2015-06-16T00:07:05.817",
+            "XSHOO.2015-06-16T00:07:06.599",
+            "XSHOO.2015-06-16T00:07:07.028",
+            "XSHOO.2015-06-16T00:07:34.370",
+            "XSHOO.2015-06-16T00:07:35.146",
+            "XSHOO.2015-06-16T00:07:35.590",
+            "XSHOO.2015-06-16T00:07:53.151",
+            "XSHOO.2015-06-16T00:07:54.199",
+            "XSHOO.2015-06-16T00:07:54.371",
+            "XSHOO.2015-06-16T00:08:22.854",
+            "XSHOO.2015-06-16T00:08:24.074",
+            "XSHOO.2015-06-16T00:08:24.134",
+            "XSHOO.2015-06-16T00:09:06.678",
+            "XSHOO.2015-06-16T00:09:11.819",
+            "XSHOO.2015-06-16T00:09:14.960",
+            "XSHOO.2015-06-16T00:29:41.218",
+            "XSHOO.2015-06-16T00:29:46.378",
+            "XSHOO.2015-06-16T00:29:49.531"
+          ],
+          "no_telluric": true
+        },
+        "XSHOO.2015-06-15T23:25:10.476": {
+          "filters": {
+            "XSHOO.2015-06-15T23:24:41.356": "z_prime",
+            "XSHOO.2015-06-15T23:25:10.476": "z_prime"
+          },
+          "ids": [
+            "XSHOO.2015-06-15T23:21:44.355",
+            "XSHOO.2015-06-15T23:21:45.167",
+            "XSHOO.2015-06-15T23:21:45.575",
+            "XSHOO.2015-06-15T23:22:13.718",
+            "XSHOO.2015-06-15T23:22:14.938",
+            "XSHOO.2015-06-15T23:22:15.102",
+            "XSHOO.2015-06-15T23:22:30.190",
+            "XSHOO.2015-06-15T23:22:31.410",
+            "XSHOO.2015-06-15T23:22:31.488",
+            "XSHOO.2015-06-15T23:24:41.356",
+            "XSHOO.2015-06-15T23:25:10.476",
+            "XSHOO.2015-06-15T23:25:42.277",
+            "XSHOO.2015-06-15T23:25:47.438",
+            "XSHOO.2015-06-15T23:25:50.661",
+            "XSHOO.2015-06-15T23:46:15.236",
+            "XSHOO.2015-06-15T23:46:20.447",
+            "XSHOO.2015-06-15T23:46:23.903",
+            "XSHOO.2015-06-16T00:07:05.817",
+            "XSHOO.2015-06-16T00:07:06.599",
+            "XSHOO.2015-06-16T00:07:07.028",
+            "XSHOO.2015-06-16T00:07:34.370",
+            "XSHOO.2015-06-16T00:07:35.146",
+            "XSHOO.2015-06-16T00:07:35.590",
+            "XSHOO.2015-06-16T00:07:53.151",
+            "XSHOO.2015-06-16T00:07:54.199",
+            "XSHOO.2015-06-16T00:07:54.371",
+            "XSHOO.2015-06-16T00:08:22.854",
+            "XSHOO.2015-06-16T00:08:24.074",
+            "XSHOO.2015-06-16T00:08:24.134",
+            "XSHOO.2015-06-16T00:09:06.678",
+            "XSHOO.2015-06-16T00:09:11.819",
+            "XSHOO.2015-06-16T00:09:14.960",
+            "XSHOO.2015-06-16T00:29:41.218",
+            "XSHOO.2015-06-16T00:29:46.378",
+            "XSHOO.2015-06-16T00:29:49.531"
+          ],
+          "no_telluric": true
+        },
+        "XSHOO.2015-06-15T23:25:47.438": {
+          "filters": {
+            "XSHOO.2015-06-15T23:24:41.356": "z_prime",
+            "XSHOO.2015-06-15T23:25:10.476": "z_prime"
+          },
+          "ids": [
+            "XSHOO.2015-06-15T23:21:44.355",
+            "XSHOO.2015-06-15T23:21:45.167",
+            "XSHOO.2015-06-15T23:21:45.575",
+            "XSHOO.2015-06-15T23:22:13.718",
+            "XSHOO.2015-06-15T23:22:14.938",
+            "XSHOO.2015-06-15T23:22:15.102",
+            "XSHOO.2015-06-15T23:22:30.190",
+            "XSHOO.2015-06-15T23:22:31.410",
+            "XSHOO.2015-06-15T23:22:31.488",
+            "XSHOO.2015-06-15T23:24:41.356",
+            "XSHOO.2015-06-15T23:25:10.476",
+            "XSHOO.2015-06-15T23:25:42.277",
+            "XSHOO.2015-06-15T23:25:47.438",
+            "XSHOO.2015-06-15T23:25:50.661",
+            "XSHOO.2015-06-15T23:46:15.236",
+            "XSHOO.2015-06-15T23:46:20.447",
+            "XSHOO.2015-06-15T23:46:23.903",
+            "XSHOO.2015-06-16T00:07:05.817",
+            "XSHOO.2015-06-16T00:07:06.599",
+            "XSHOO.2015-06-16T00:07:07.028",
+            "XSHOO.2015-06-16T00:07:34.370",
+            "XSHOO.2015-06-16T00:07:35.146",
+            "XSHOO.2015-06-16T00:07:35.590",
+            "XSHOO.2015-06-16T00:07:53.151",
+            "XSHOO.2015-06-16T00:07:54.199",
+            "XSHOO.2015-06-16T00:07:54.371",
+            "XSHOO.2015-06-16T00:08:22.854",
+            "XSHOO.2015-06-16T00:08:24.074",
+            "XSHOO.2015-06-16T00:08:24.134",
+            "XSHOO.2015-06-16T00:09:06.678",
+            "XSHOO.2015-06-16T00:09:11.819",
+            "XSHOO.2015-06-16T00:09:14.960",
+            "XSHOO.2015-06-16T00:29:41.218",
+            "XSHOO.2015-06-16T00:29:46.378",
+            "XSHOO.2015-06-16T00:29:49.531"
+          ],
+          "no_telluric": true
+        },
+        "XSHOO.2015-06-15T23:46:20.447": {
+          "filters": {
+            "XSHOO.2015-06-15T23:24:41.356": "z_prime",
+            "XSHOO.2015-06-15T23:25:10.476": "z_prime"
+          },
+          "ids": [
+            "XSHOO.2015-06-15T23:21:44.355",
+            "XSHOO.2015-06-15T23:21:45.167",
+            "XSHOO.2015-06-15T23:21:45.575",
+            "XSHOO.2015-06-15T23:22:13.718",
+            "XSHOO.2015-06-15T23:22:14.938",
+            "XSHOO.2015-06-15T23:22:15.102",
+            "XSHOO.2015-06-15T23:22:30.190",
+            "XSHOO.2015-06-15T23:22:31.410",
+            "XSHOO.2015-06-15T23:22:31.488",
+            "XSHOO.2015-06-15T23:24:41.356",
+            "XSHOO.2015-06-15T23:25:10.476",
+            "XSHOO.2015-06-15T23:25:42.277",
+            "XSHOO.2015-06-15T23:25:47.438",
+            "XSHOO.2015-06-15T23:25:50.661",
+            "XSHOO.2015-06-15T23:46:15.236",
+            "XSHOO.2015-06-15T23:46:20.447",
+            "XSHOO.2015-06-15T23:46:23.903",
+            "XSHOO.2015-06-16T00:07:05.817",
+            "XSHOO.2015-06-16T00:07:06.599",
+            "XSHOO.2015-06-16T00:07:07.028",
+            "XSHOO.2015-06-16T00:07:34.370",
+            "XSHOO.2015-06-16T00:07:35.146",
+            "XSHOO.2015-06-16T00:07:35.590",
+            "XSHOO.2015-06-16T00:07:53.151",
+            "XSHOO.2015-06-16T00:07:54.199",
+            "XSHOO.2015-06-16T00:07:54.371",
+            "XSHOO.2015-06-16T00:08:22.854",
+            "XSHOO.2015-06-16T00:08:24.074",
+            "XSHOO.2015-06-16T00:08:24.134",
+            "XSHOO.2015-06-16T00:09:06.678",
+            "XSHOO.2015-06-16T00:09:11.819",
+            "XSHOO.2015-06-16T00:09:14.960",
+            "XSHOO.2015-06-16T00:29:41.218",
+            "XSHOO.2015-06-16T00:29:46.378",
+            "XSHOO.2015-06-16T00:29:49.531"
+          ],
+          "no_telluric": true
+        },
+        "XSHOO.2015-06-16T00:09:11.819": {
+          "filters": {
+            "XSHOO.2015-06-15T23:24:41.356": "z_prime",
+            "XSHOO.2015-06-15T23:25:10.476": "z_prime"
+          },
+          "ids": [
+            "XSHOO.2015-06-15T23:21:44.355",
+            "XSHOO.2015-06-15T23:21:45.167",
+            "XSHOO.2015-06-15T23:21:45.575",
+            "XSHOO.2015-06-15T23:22:13.718",
+            "XSHOO.2015-06-15T23:22:14.938",
+            "XSHOO.2015-06-15T23:22:15.102",
+            "XSHOO.2015-06-15T23:22:30.190",
+            "XSHOO.2015-06-15T23:22:31.410",
+            "XSHOO.2015-06-15T23:22:31.488",
+            "XSHOO.2015-06-15T23:24:41.356",
+            "XSHOO.2015-06-15T23:25:10.476",
+            "XSHOO.2015-06-15T23:25:42.277",
+            "XSHOO.2015-06-15T23:25:47.438",
+            "XSHOO.2015-06-15T23:25:50.661",
+            "XSHOO.2015-06-15T23:46:15.236",
+            "XSHOO.2015-06-15T23:46:20.447",
+            "XSHOO.2015-06-15T23:46:23.903",
+            "XSHOO.2015-06-16T00:07:05.817",
+            "XSHOO.2015-06-16T00:07:06.599",
+            "XSHOO.2015-06-16T00:07:07.028",
+            "XSHOO.2015-06-16T00:07:34.370",
+            "XSHOO.2015-06-16T00:07:35.146",
+            "XSHOO.2015-06-16T00:07:35.590",
+            "XSHOO.2015-06-16T00:07:53.151",
+            "XSHOO.2015-06-16T00:07:54.199",
+            "XSHOO.2015-06-16T00:07:54.371",
+            "XSHOO.2015-06-16T00:08:22.854",
+            "XSHOO.2015-06-16T00:08:24.074",
+            "XSHOO.2015-06-16T00:08:24.134",
+            "XSHOO.2015-06-16T00:09:06.678",
+            "XSHOO.2015-06-16T00:09:11.819",
+            "XSHOO.2015-06-16T00:09:14.960",
+            "XSHOO.2015-06-16T00:29:41.218",
+            "XSHOO.2015-06-16T00:29:46.378",
+            "XSHOO.2015-06-16T00:29:49.531"
+          ],
+          "no_telluric": true
+        },
+        "XSHOO.2015-06-16T00:29:46.378": {
+          "filters": {
+            "XSHOO.2015-06-15T23:24:41.356": "z_prime",
+            "XSHOO.2015-06-15T23:25:10.476": "z_prime"
+          },
+          "ids": [
+            "XSHOO.2015-06-15T23:21:44.355",
+            "XSHOO.2015-06-15T23:21:45.167",
+            "XSHOO.2015-06-15T23:21:45.575",
+            "XSHOO.2015-06-15T23:22:13.718",
+            "XSHOO.2015-06-15T23:22:14.938",
+            "XSHOO.2015-06-15T23:22:15.102",
+            "XSHOO.2015-06-15T23:22:30.190",
+            "XSHOO.2015-06-15T23:22:31.410",
+            "XSHOO.2015-06-15T23:22:31.488",
+            "XSHOO.2015-06-15T23:24:41.356",
+            "XSHOO.2015-06-15T23:25:10.476",
+            "XSHOO.2015-06-15T23:25:42.277",
+            "XSHOO.2015-06-15T23:25:47.438",
+            "XSHOO.2015-06-15T23:25:50.661",
+            "XSHOO.2015-06-15T23:46:15.236",
+            "XSHOO.2015-06-15T23:46:20.447",
+            "XSHOO.2015-06-15T23:46:23.903",
+            "XSHOO.2015-06-16T00:07:05.817",
+            "XSHOO.2015-06-16T00:07:06.599",
+            "XSHOO.2015-06-16T00:07:07.028",
+            "XSHOO.2015-06-16T00:07:34.370",
+            "XSHOO.2015-06-16T00:07:35.146",
+            "XSHOO.2015-06-16T00:07:35.590",
+            "XSHOO.2015-06-16T00:07:53.151",
+            "XSHOO.2015-06-16T00:07:54.199",
+            "XSHOO.2015-06-16T00:07:54.371",
+            "XSHOO.2015-06-16T00:08:22.854",
+            "XSHOO.2015-06-16T00:08:24.074",
+            "XSHOO.2015-06-16T00:08:24.134",
+            "XSHOO.2015-06-16T00:09:06.678",
+            "XSHOO.2015-06-16T00:09:11.819",
+            "XSHOO.2015-06-16T00:09:14.960",
+            "XSHOO.2015-06-16T00:29:41.218",
+            "XSHOO.2015-06-16T00:29:46.378",
+            "XSHOO.2015-06-16T00:29:49.531"
+          ],
+          "no_telluric": true
+        }
+      },
+      "masters": {
+        "M.XSHOOTER.2015-06-17T11:31:28.123": {
+          "DATAMD5": "7f7568d084e843d631b70d49d2fd1597",
+          "OBS ID": "1230949",
+          "ORIGFILE": "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+          "PRO CATG": "DISP_TAB_AFC_VIS",
+          "PRO REC1 ID": "xsh_flexcomp",
+          "PRO REC1 PIPE ID": "xshoo/2.5.4",
+          "SEQ ARM": "VIS",
+          "combined": 1,
+          "parents": {
+            "XSHOO.2015-06-15T23:21:45.575": "AFC_ATT_VIS"
+          },
+          "raw": [
+            "XSHOO.2015-06-15T23:21:45.575"
+          ]
+        },
+        "M.XSHOOTER.2015-06-17T11:42:24.470": {
+          "DATAMD5": "238f95f79d80142978fae885054080c0",
+          "OBS ID": "1230949",
+          "ORIGFILE": "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+          "PRO CATG": "ORDER_TAB_AFC_SLIT_VIS",
+          "PRO REC1 ID": "xsh_flexcomp",
+          "PRO REC1 PIPE ID": "xshoo/2.5.4",
+          "SEQ ARM": "VIS",
+          "combined": 5,
+          "parents": {
+            "XSHOO.2015-06-15T16:28:01.153": "FLAT_SLIT_VIS",
+            "XSHOO.2015-06-15T16:28:35.837": "FLAT_SLIT_VIS",
+            "XSHOO.2015-06-15T16:29:10.180": "FLAT_SLIT_VIS",
+            "XSHOO.2015-06-15T16:29:42.812": "FLAT_SLIT_VIS",
+            "XSHOO.2015-06-15T23:21:45.575": "AFC_ATT_VIS"
+          },
+          "raw": [
+            "XSHOO.2015-06-15T16:28:01.153",
+            "XSHOO.2015-06-15T16:28:35.837",
+            "XSHOO.2015-06-15T16:29:10.180",
+            "XSHOO.2015-06-15T16:29:42.812",
+            "XSHOO.2015-06-15T23:21:45.575"
+          ]
+        },
+        "M.XSHOOTER.2015-06-17T11:49:36.416": {
+          "DATAMD5": "5c263cd9b9a68e5f543ae81cadfe5592",
+          "OBS ID": "1230949",
+          "ORIGFILE": "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+          "PRO CATG": "XSH_MOD_CFG_OPT_AFC_VIS",
+          "PRO REC1 ID": "xsh_flexcomp",
+          "PRO REC1 PIPE ID": "xshoo/2.5.4",
+          "SEQ ARM": "VIS",
+          "combined": 1,
+          "parents": {
+            "XSHOO.2015-06-15T23:21:45.575": "AFC_ATT_VIS"
+          },
+          "pipefile": "r.XSHOO.2015-06-15T23:21:45.575_0000.fits",
+          "raw": [
+            "XSHOO.2015-06-15T23:21:45.575"
+          ],
+          "shift": [
+            "-0.246669828891754",
+            "0.463622897863388"
+          ]
+        }
+      },
+      "products": {
+        "ADP.2015-07-06T15:16:04.280": {
+          "DEC": "22.39583",
+          "OBS ID": "1230949",
+          "PRO CATG": "SCI_SLIT_FLUX_IDP_VIS",
+          "RA": "177.399616",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-15T23:25:18",
+          "provenance": [
+            "XSHOO.2015-06-15T23:25:47.438",
+            "XSHOO.2015-06-15T23:46:20.447"
+          ],
+          "recipes": {
+            "PRO REC1": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.5.4",
+              "raw": [
+                "XSHOO.2015-06-15T23:25:47.438",
+                "XSHOO.2015-06-15T23:46:20.447"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "MRESPONSE_MERGE1D_SLIT_VIS",
+                "XS_GRSF_130125A_VIS.fits",
+                null
+              ]
+            },
+            "PRO REC2": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.5.4",
+              "raw": [
+                "XSHOO.2015-06-15T23:25:47.438",
+                "XSHOO.2015-06-15T23:46:20.447"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "MRESPONSE_MERGE1D_SLIT_VIS",
+                "XS_GRSF_130125A_VIS.fits",
+                null
+              ]
+            }
+          }
+        },
+        "ADP.2015-07-06T15:16:04.320": {
+          "DEC": "22.39584",
+          "OBS ID": "1230949",
+          "PRO CATG": "SCI_SLIT_FLUX_IDP_VIS",
+          "RA": "177.399589",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-16T00:08:37",
+          "provenance": [
+            "XSHOO.2015-06-16T00:09:11.819",
+            "XSHOO.2015-06-16T00:29:46.378"
+          ],
+          "recipes": {
+            "PRO REC1": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.5.4",
+              "raw": [
+                "XSHOO.2015-06-16T00:09:11.819",
+                "XSHOO.2015-06-16T00:29:46.378"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "MRESPONSE_MERGE1D_SLIT_VIS",
+                "XS_GRSF_130125A_VIS.fits",
+                null
+              ]
+            },
+            "PRO REC2": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.5.4",
+              "raw": [
+                "XSHOO.2015-06-16T00:09:11.819",
+                "XSHOO.2015-06-16T00:29:46.378"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "MRESPONSE_MERGE1D_SLIT_VIS",
+                "XS_GRSF_130125A_VIS.fits",
+                null
+              ]
+            }
+          }
+        },
+        "ADP.2017-05-11T13:10:47.524": {
+          "DEC": "22.39583",
+          "OBS ID": "1230949",
+          "PRO CATG": "SCI_SLIT_FLUX_IDP_VIS",
+          "RA": "177.399616",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-15T23:25:18",
+          "provenance": [
+            "XSHOO.2015-06-15T23:25:47.438",
+            "XSHOO.2015-06-15T23:46:20.447"
+          ],
+          "recipes": {
+            "PRO REC1": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.7.0b",
+              "raw": [
+                "XSHOO.2015-06-15T23:25:47.438",
+                "XSHOO.2015-06-15T23:46:20.447"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "XS_PRMF_150615A_S5.0x11_1x1_VIS_Ct_NOD.fits",
+                "c601676fddd1b680a4a894fafda96829"
+              ]
+            },
+            "PRO REC2": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.7.0b",
+              "raw": [
+                "XSHOO.2015-06-15T23:25:47.438",
+                "XSHOO.2015-06-15T23:46:20.447"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "XS_PRMF_150615A_S5.0x11_1x1_VIS_Ct_NOD.fits",
+                "c601676fddd1b680a4a894fafda96829"
+              ]
+            }
+          }
+        },
+        "ADP.2017-05-11T13:10:47.525": {
+          "DEC": "22.39583",
+          "OBS ID": "1230949",
+          "PRO CATG": "SCI_SLIT_MERGE2D_VIS",
+          "RA": "177.399616",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-15T23:25:18",
+          "axes": [
+            "nm",
+            "arcsec"
+          ],
+          "recipes": {
+            "PRO REC1": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.7.0b",
+              "raw": [
+                "XSHOO.2015-06-15T23:25:47.438",
+                "XSHOO.2015-06-15T23:46:20.447"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "XS_PRMF_150615A_S5.0x11_1x1_VIS_Ct_NOD.fits",
+                "c601676fddd1b680a4a894fafda96829"
+              ]
+            }
+          }
+        },
+        "ADP.2017-05-11T13:10:47.529": {
+          "DEC": "22.39584",
+          "OBS ID": "1230949",
+          "PRO CATG": "SCI_SLIT_FLUX_IDP_VIS",
+          "RA": "177.399589",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-16T00:08:37",
+          "provenance": [
+            "XSHOO.2015-06-16T00:09:11.819",
+            "XSHOO.2015-06-16T00:29:46.378"
+          ],
+          "recipes": {
+            "PRO REC1": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.7.0b",
+              "raw": [
+                "XSHOO.2015-06-16T00:09:11.819",
+                "XSHOO.2015-06-16T00:29:46.378"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "XS_PRMF_150615A_S5.0x11_1x1_VIS_Ct_NOD.fits",
+                "c601676fddd1b680a4a894fafda96829"
+              ]
+            },
+            "PRO REC2": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.7.0b",
+              "raw": [
+                "XSHOO.2015-06-16T00:09:11.819",
+                "XSHOO.2015-06-16T00:29:46.378"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "XS_PRMF_150615A_S5.0x11_1x1_VIS_Ct_NOD.fits",
+                "c601676fddd1b680a4a894fafda96829"
+              ]
+            }
+          }
+        },
+        "ADP.2017-05-11T13:10:47.530": {
+          "DEC": "22.39584",
+          "OBS ID": "1230949",
+          "PRO CATG": "SCI_SLIT_MERGE2D_VIS",
+          "RA": "177.399589",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-16T00:08:37",
+          "axes": [
+            "nm",
+            "arcsec"
+          ],
+          "recipes": {
+            "PRO REC1": {
+              "masters": {
+                "DISP_TAB_AFC_VIS": [
+                  "XS_PDTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "7f7568d084e843d631b70d49d2fd1597"
+                ],
+                "ORDER_TAB_AFC_SLIT_VIS": [
+                  "XS_POTA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "238f95f79d80142978fae885054080c0"
+                ],
+                "XSH_MOD_CFG_OPT_AFC_VIS": [
+                  "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+                  "5c263cd9b9a68e5f543ae81cadfe5592"
+                ]
+              },
+              "parameters": {
+                "combinenod-method": "MEAN",
+                "combinenod-throwlist": "throwlist.asc",
+                "correct-sky-by-median": "true",
+                "cut-uvb-spectrum": "true",
+                "debug-level": "none",
+                "decode-bp": "2144337919",
+                "dummy-association-keys": "2",
+                "extract-method": "NOD",
+                "generate-SDP-format": "true",
+                "keep-temp": "no",
+                "khigh": "5",
+                "klow": "5",
+                "localize-chunk-nb": "10",
+                "localize-deg-lambda": "0",
+                "localize-kappa": "3",
+                "localize-method": "MANUAL",
+                "localize-niter": "3",
+                "localize-nod-throw": "0",
+                "localize-slit-hheight": "2",
+                "localize-slit-position": "0",
+                "localize-thresh": "0.1",
+                "localize-use-skymask": "false",
+                "max-slit": "5.7",
+                "min-slit": "-5.3",
+                "pre-overscan-corr": "1",
+                "rectify-bin-lambda": "0.02",
+                "rectify-bin-slit": "0.16",
+                "rectify-fast": "true",
+                "rectify-kernel": "tanh",
+                "rectify-radius": "2",
+                "removecrhsingle-flim": "2",
+                "removecrhsingle-niter": "4",
+                "removecrhsingle-sigmalim": "20",
+                "stack-method": "median",
+                "stdextract-interp-hsize": "30",
+                "time-stamp": "false"
+              },
+              "pipe": "xshoo/2.7.0b",
+              "raw": [
+                "XSHOO.2015-06-16T00:09:11.819",
+                "XSHOO.2015-06-16T00:29:46.378"
+              ],
+              "recipe": "xsh_scired_slit_nod",
+              "response": [
+                "RESPONSE_MERGE1D_SLIT_VIS",
+                "XS_PRMF_150615A_S5.0x11_1x1_VIS_Ct_NOD.fits",
+                "c601676fddd1b680a4a894fafda96829"
+              ]
+            }
+          }
+        }
+      },
+      "qc": {
+        "flexure": {
+          "rows": [
+            {
+              "abs_rot_angle": "-129.437675",
+              "arcfile": "XSHOO.2015-06-15T23:21:45.575.fits",
+              "arm": "VIS",
+              "cdbfile": "XS_PMCA_150615B_Pin05_1x1_VIS_Ct.fits",
+              "civil_date": "20150615",
+              "declination": "22.39377",
+              "flex_corr_x2": "-1.108",
+              "flex_corr_y2": "0.19",
+              "mjd_obs": "57188.973444",
+              "mode": "model",
+              "pipe_vers": "None",
+              "pipefile": "r.XSHOO.2015-06-15T23:21:45.575_0000.fits",
+              "pos_angle": "-108.2",
+              "process_scheme": "None",
+              "right_ascension": "177.397208",
+              "shift_x": "0.402573",
+              "shift_y": "-20.484892",
+              "slit": "Pin_0.5",
+              "tpl_start": "2015-06-15T23:18:57"
+            }
+          ],
+          "scanned": 29
+        },
+        "mf": {
+          "rows": [],
+          "scanned": 0
+        },
+        "public": {
+          "rows": [
+            {
+              "arcfile": "XSHOO.2015-06-15T23:25:47.438.fits",
+              "cdbfile": "None",
+              "civil_date": "20150615",
+              "datancom": "2",
+              "file_list": "link",
+              "ins_arm": "VIS",
+              "mjd_obs": "57188.9762435",
+              "nod_throw": "None",
+              "ob_id": "1230949",
+              "pipe_id": "xshoo/2.5.4",
+              "pipefile": "r.XSHOO.2015-06-15T23:25:47.438_tpl_0000.fits",
+              "proc_scheme": "XSHOOT_R",
+              "slit": "1.2x11",
+              "tpl_complete": "0"
+            },
+            {
+              "arcfile": "XSHOO.2015-06-15T23:25:47.438.fits",
+              "cdbfile": "None",
+              "civil_date": "20150615",
+              "datancom": "2",
+              "file_list": "link",
+              "ins_arm": "VIS",
+              "mjd_obs": "57188.9762435",
+              "nod_throw": "7.0",
+              "ob_id": "1230949",
+              "pipe_id": "xshoo/2.7.0b",
+              "pipefile": "r.XSHOO.2015-06-15T23:25:47.438_tpl_0000.fits",
+              "proc_scheme": "XSHOOT_R2",
+              "slit": "1.2x11",
+              "tpl_complete": "0"
+            },
+            {
+              "arcfile": "XSHOO.2015-06-16T00:09:11.819.fits",
+              "cdbfile": "None",
+              "civil_date": "20150615",
+              "datancom": "2",
+              "file_list": "link",
+              "ins_arm": "VIS",
+              "mjd_obs": "57189.0063868",
+              "nod_throw": "None",
+              "ob_id": "1230949",
+              "pipe_id": "xshoo/2.5.4",
+              "pipefile": "r.XSHOO.2015-06-16T00:09:11.819_tpl_0000.fits",
+              "proc_scheme": "XSHOOT_R",
+              "slit": "1.2x11",
+              "tpl_complete": "0"
+            },
+            {
+              "arcfile": "XSHOO.2015-06-16T00:09:11.819.fits",
+              "cdbfile": "None",
+              "civil_date": "20150615",
+              "datancom": "2",
+              "file_list": "link",
+              "ins_arm": "VIS",
+              "mjd_obs": "57189.0063868",
+              "nod_throw": "7.0",
+              "ob_id": "1230949",
+              "pipe_id": "xshoo/2.7.0b",
+              "pipefile": "r.XSHOO.2015-06-16T00:09:11.819_tpl_0000.fits",
+              "proc_scheme": "XSHOOT_R2",
+              "slit": "1.2x11",
+              "tpl_complete": "0"
+            }
+          ],
+          "scanned": 41
+        },
+        "sci": {
+          "rows": [],
+          "scanned": 0
+        }
+      },
+      "raw": {
+        "XSHOO.2015-05-16T00:08:17.074": {
+          "DPR TYPE": "OBJECT",
+          "INS FILT1 ID": "PS3",
+          "INS FILT1 NAME": "r_prime",
+          "INS FILT1 NO": "3",
+          "OBS ID": "1227321",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "AGC",
+          "TPL START": "2015-05-16T00:02:30"
+        },
+        "XSHOO.2015-05-16T00:08:41.164": {
+          "DPR TYPE": "OBJECT",
+          "INS FILT1 ID": "PS3",
+          "INS FILT1 NAME": "r_prime",
+          "INS FILT1 NO": "3",
+          "OBS ID": "1227321",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "AGC",
+          "TPL START": "2015-05-16T00:02:30"
+        },
+        "XSHOO.2015-06-15T23:21:45.575": {
+          "ADA GUID STATUS": "OFF",
+          "DPR TYPE": "LAMP,AFC",
+          "INS OPTI2 NAME": "SLOT",
+          "INS OPTI4 NAME": "Pin_0.5",
+          "INS TILT2 AFCX": "-1.1080",
+          "INS TILT2 AFCY": "0.1900",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:22:14.938": {
+          "ADA GUID STATUS": "OFF",
+          "DPR TYPE": "LAMP,AFC",
+          "INS OPTI2 NAME": "PIN",
+          "INS OPTI4 NAME": "5.0x11",
+          "INS TILT2 AFCX": "-1.1080",
+          "INS TILT2 AFCY": "0.1900",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:22:31.410": {
+          "ADA GUID STATUS": "OFF",
+          "DPR TYPE": "LAMP,AFC",
+          "INS OPTI2 NAME": "PIN",
+          "INS OPTI4 NAME": "5.0x11",
+          "INS TILT2 AFCX": "-1.2380",
+          "INS TILT2 AFCY": "0.1480",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:24:41.356": {
+          "DPR TYPE": "OBJECT",
+          "INS FILT1 ID": "PS12",
+          "INS FILT1 NAME": "z_prime",
+          "INS FILT1 NO": "12",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "AGC",
+          "TPL START": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:25:10.476": {
+          "DPR TYPE": "OBJECT",
+          "INS FILT1 ID": "PS12",
+          "INS FILT1 NAME": "z_prime",
+          "INS FILT1 NO": "12",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "AGC",
+          "TPL START": "2015-06-15T23:18:57"
+        },
+        "XSHOO.2015-06-15T23:25:47.438": {
+          "ADA GUID DEC": "22.49641",
+          "ADA GUID RA": "177.368317",
+          "ADA GUID STATUS": "ON",
+          "DPR TYPE": "OBJECT",
+          "INS TILT2 AFCX": "-1.2420",
+          "INS TILT2 AFCY": "0.1480",
+          "INS TILT2 MODE": "AUTO",
+          "INS TILT2 REFRACXEND": "-1.7380",
+          "INS TILT2 REFRACXST": "-1.7440",
+          "INS TILT2 REFRACYEND": "1.6540",
+          "INS TILT2 REFRACYST": "1.6250",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TEL AIRM END": "1.504",
+          "TEL AIRM START": "1.478",
+          "TEL TRAK STATUS": "NORMAL",
+          "TPL START": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-15T23:46:20.447": {
+          "ADA GUID DEC": "22.49641",
+          "ADA GUID RA": "177.368317",
+          "ADA GUID STATUS": "ON",
+          "DPR TYPE": "OBJECT",
+          "INS TILT2 AFCX": "-1.2420",
+          "INS TILT2 AFCY": "0.1480",
+          "INS TILT2 MODE": "AUTO",
+          "INS TILT2 REFRACXEND": "-1.7330",
+          "INS TILT2 REFRACXST": "-1.7440",
+          "INS TILT2 REFRACYEND": "1.6860",
+          "INS TILT2 REFRACYST": "1.6250",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TEL AIRM END": "1.548",
+          "TEL AIRM START": "1.506",
+          "TEL TRAK STATUS": "NORMAL",
+          "TPL START": "2015-06-15T23:25:18"
+        },
+        "XSHOO.2015-06-16T00:07:07.028": {
+          "ADA GUID STATUS": "ON",
+          "DPR TYPE": "LAMP,AFC",
+          "INS OPTI2 NAME": "SLOT",
+          "INS OPTI4 NAME": "Pin_0.5",
+          "INS TILT2 AFCX": "-1.2420",
+          "INS TILT2 AFCY": "0.1480",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:35.590": {
+          "ADA GUID STATUS": "ON",
+          "DPR TYPE": "LAMP,AFC",
+          "INS OPTI2 NAME": "PIN",
+          "INS OPTI4 NAME": "5.0x11",
+          "INS TILT2 AFCX": "-1.2420",
+          "INS TILT2 AFCY": "0.1480",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:07:54.371": {
+          "ADA GUID STATUS": "ON",
+          "DPR TYPE": "LAMP,AFC",
+          "INS OPTI2 NAME": "PIN",
+          "INS OPTI4 NAME": "5.0x11",
+          "INS TILT2 AFCX": "-1.1970",
+          "INS TILT2 AFCY": "0.1750",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:08:24.074": {
+          "ADA GUID STATUS": "ON",
+          "DPR TYPE": "LAMP,AFC",
+          "INS OPTI2 NAME": "PIN",
+          "INS OPTI4 NAME": "5.0x11",
+          "INS TILT2 AFCX": "-1.1880",
+          "INS TILT2 AFCY": "0.1700",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TPL START": "2015-06-16T00:06:45"
+        },
+        "XSHOO.2015-06-16T00:09:11.819": {
+          "ADA GUID DEC": "22.49641",
+          "ADA GUID RA": "177.368317",
+          "ADA GUID STATUS": "ON",
+          "DPR TYPE": "OBJECT",
+          "INS TILT2 AFCX": "-1.1840",
+          "INS TILT2 AFCY": "0.1750",
+          "INS TILT2 MODE": "AUTO",
+          "INS TILT2 REFRACXEND": "-1.7280",
+          "INS TILT2 REFRACXST": "-1.7320",
+          "INS TILT2 REFRACYEND": "1.7270",
+          "INS TILT2 REFRACYST": "1.6930",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TEL AIRM END": "1.620",
+          "TEL AIRM START": "1.559",
+          "TEL TRAK STATUS": "NORMAL",
+          "TPL START": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T00:29:46.378": {
+          "ADA GUID DEC": "22.49641",
+          "ADA GUID RA": "177.368317",
+          "ADA GUID STATUS": "ON",
+          "DPR TYPE": "OBJECT",
+          "INS TILT2 AFCX": "-1.1840",
+          "INS TILT2 AFCY": "0.1750",
+          "INS TILT2 MODE": "AUTO",
+          "INS TILT2 REFRACXEND": "-1.7260",
+          "INS TILT2 REFRACXST": "-1.7320",
+          "INS TILT2 REFRACYEND": "1.7600",
+          "INS TILT2 REFRACYST": "1.6930",
+          "OBS ID": "1230949",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "VIS",
+          "TEL AIRM END": "1.710",
+          "TEL AIRM START": "1.626",
+          "TEL TRAK STATUS": "NORMAL",
+          "TPL START": "2015-06-16T00:08:37"
+        },
+        "XSHOO.2015-06-16T23:29:03.276": {
+          "DPR TYPE": "OBJECT",
+          "INS FILT1 ID": "PS12",
+          "INS FILT1 NAME": "z_prime",
+          "INS FILT1 NO": "12",
+          "OBS ID": "1230952",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "AGC",
+          "TPL START": "2015-06-16T23:22:05"
+        },
+        "XSHOO.2015-06-16T23:29:54.606": {
+          "DPR TYPE": "OBJECT",
+          "INS FILT1 ID": "PS12",
+          "INS FILT1 NAME": "z_prime",
+          "INS FILT1 NO": "12",
+          "OBS ID": "1230952",
+          "OBS PROG ID": "295.D-5014(A)",
+          "SEQ ARM": "AGC",
+          "TPL START": "2015-06-16T23:22:05"
+        }
+      },
+      "receipts": {
+        "attached.csv": {
+          "request": {
+            "endpoint": "https://archive.eso.org/tap_obs/async",
+            "params": {
+              "FORMAT": "csv",
+              "LANG": "ADQL",
+              "MAXREC": 500,
+              "QUERY": "SELECT product_id,archive_id,eso_category,extension FROM phase3v2.product_files WHERE product_id IN ('ADP.2015-07-06T15:16:04.153','ADP.2015-07-06T15:16:04.220','ADP.2015-07-06T15:16:04.280','ADP.2015-07-06T15:16:04.320','ADP.2015-07-06T15:16:04.327','ADP.2015-07-06T15:16:04.360','ADP.2017-05-11T13:10:47.507','ADP.2017-05-11T13:10:47.515','ADP.2017-05-11T13:10:47.524','ADP.2017-05-11T13:10:47.529','ADP.2017-05-11T13:10:47.538','ADP.2017-05-11T13:10:47.542') ORDER BY product_id,archive_id",
+              "REQUEST": "doQuery"
+            }
+          },
+          "sha256": "58c83e2c67901c55cff4ec0beb36f40ebf3838857dfd0ac07bc1b6ae02549248",
+          "utc": "2026-12-29T07:45:29.032273+00:00"
+        },
+        "drift.pdf": {
+          "bytes": 1484239,
+          "final": "https://www.eso.org/sci/facilities/paranal/instruments/xshooter/doc/XS_wlc_shift_150615.pdf",
+          "sha256": "7099b159acfca1e077edf5897b53e0bdd285d513d07699d64bcc20bf1be2ebbc",
+          "url": "https://www.eso.org/sci/facilities/paranal/instruments/xshooter/doc/XS_wlc_shift_150615.pdf",
+          "utc": "2026-12-29T07:42:12.397131+00:00"
+        },
+        "filters.csv": {
+          "request": {
+            "endpoint": "https://archive.eso.org/tap_obs/async",
+            "params": {
+              "FORMAT": "csv",
+              "LANG": "ADQL",
+              "MAXREC": 500,
+              "QUERY": "SELECT dp_id,ob_id,ob_name,ob_targ_name,seq_arm,dp_cat,dp_type,ins_filt1_id,ins_filt1_name,ins_opti2_name,tpl_start FROM ist.xshooter WHERE prog_id='295.D-5014(A)' AND seq_arm='AGC' ORDER BY dp_id",
+              "REQUEST": "doQuery"
+            }
+          },
+          "sha256": "318d936f4451267324e67eee3fe110eaf0c20a6b63c0064b21a0f95ee9d3cebe",
+          "utc": "2026-12-29T07:46:05.634335+00:00"
+        },
+        "flexrecipe.html": {
+          "bytes": 13252,
+          "final": "https://www.eso.org/observing/dfo/quality/XSHOOTER/pipeline/xsh_flexcomp.html",
+          "sha256": "959f2b33003429f4406bfc787e8486ff28e5313af45eba2ca26a4cc650d0cd87",
+          "url": "https://www.eso.org/observing/dfo/quality/XSHOOTER/pipeline/xsh_flexcomp.html",
+          "utc": "2026-12-29T07:47:15.240326+00:00"
+        },
+        "flexure.html": {
+          "bytes": 15138,
+          "final": "https://www.eso.org/observing/dfo/quality/XSHOOTER/qc/flexure_qc1.html",
+          "sha256": "d6b4b95c54c38ea41fc528c81bd83e582a729d90aef8240e85a89dff5f1cf954",
+          "url": "https://www.eso.org/observing/dfo/quality/XSHOOTER/qc/flexure_qc1.html",
+          "utc": "2026-12-29T07:43:08.709167+00:00"
+        },
+        "flexure.reply": {
+          "bytes": 11601,
+          "params": {
+            "action": "qc1_browse_get",
+            "field_abs_rot_angle": "abs_rot_angle",
+            "field_arcfile": "arcfile",
+            "field_arm": "arm",
+            "field_cdbfile": "cdbfile",
+            "field_civil_date": "civil_date",
+            "field_declination": "declination",
+            "field_flex_corr_x2": "flex_corr_x2",
+            "field_flex_corr_y2": "flex_corr_y2",
+            "field_mjd_obs": "mjd_obs",
+            "field_mode": "mode",
+            "field_pipe_vers": "pipe_vers",
+            "field_pipefile": "pipefile",
+            "field_pos_angle": "pos_angle",
+            "field_process_scheme": "process_scheme",
+            "field_right_ascension": "right_ascension",
+            "field_shift_x": "shift_x",
+            "field_shift_y": "shift_y",
+            "field_slit": "slit",
+            "field_tpl_start": "tpl_start",
+            "filter_arm": "VIS",
+            "from": "2015-06-15",
+            "output": "ascii",
+            "table": "xshooter_flexure",
+            "to": "2015-06-16"
+          },
+          "sha256": "a57bc00d1d270997260cea05650d4537eef5636006e72ff9d3a509a5dcd7fb27",
+          "url": "https://archive.eso.org/qc1/qc1_cgi",
+          "utc": "2026-12-29T07:43:55.259358+00:00"
+        },
+        "hdr_ADP.2015-07-06T15:16:04.280": {
+          "bytes": 57598,
+          "final": "https://archive.eso.org/hdr?DpId=ADP.2015-07-06T15:16:04.280",
+          "sha256": "546e4678f4d0b46a256b9f8ba1b68387594d2335ecea86a8452c1afec80a560c",
+          "url": "https://archive.eso.org/hdr?DpId=ADP.2015-07-06T15:16:04.280",
+          "utc": "2026-12-29T07:45:44.120193+00:00"
+        },
+        "hdr_ADP.2015-07-06T15:16:04.320": {
+          "bytes": 57588,
+          "final": "https://archive.eso.org/hdr?DpId=ADP.2015-07-06T15:16:04.320",
+          "sha256": "39839ad0cfea622c0b22585d594c24f84bc98d2e67445c82f0a7f5af1a22e4fa",
+          "url": "https://archive.eso.org/hdr?DpId=ADP.2015-07-06T15:16:04.320",
+          "utc": "2026-12-29T07:45:45.460230+00:00"
+        },
+        "hdr_ADP.2017-05-11T13:10:47.524": {
+          "bytes": 58003,
+          "final": "https://archive.eso.org/hdr?DpId=ADP.2017-05-11T13:10:47.524",
+          "sha256": "583cf4712dd6fb5c7004d290d743d5a0148e08130c1c8209931cba037341af25",
+          "url": "https://archive.eso.org/hdr?DpId=ADP.2017-05-11T13:10:47.524",
+          "utc": "2026-12-29T07:45:46.917600+00:00"
+        },
+        "hdr_ADP.2017-05-11T13:10:47.525": {
+          "bytes": 45977,
+          "final": "https://archive.eso.org/hdr?DpId=ADP.2017-05-11T13:10:47.525",
+          "sha256": "c5c1249ec45e1c7eaa809697c6ba6fa7b2738fe76673644dedcf238784dd1b23",
+          "url": "https://archive.eso.org/hdr?DpId=ADP.2017-05-11T13:10:47.525",
+          "utc": "2026-12-29T07:45:48.268689+00:00"
+        },
+        "hdr_ADP.2017-05-11T13:10:47.529": {
+          "bytes": 57992,
+          "final": "https://archive.eso.org/hdr?DpId=ADP.2017-05-11T13:10:47.529",
+          "sha256": "6cdeaef17221cf12c58c794065bfb7135c64b45366b5428e1f0c96aee6db62f9",
+          "url": "https://archive.eso.org/hdr?DpId=ADP.2017-05-11T13:10:47.529",
+          "utc": "2026-12-29T07:45:49.696075+00:00"
+        },
+        "hdr_ADP.2017-05-11T13:10:47.530": {
+          "bytes": 45964,
+          "final": "https://archive.eso.org/hdr?DpId=ADP.2017-05-11T13:10:47.530",
+          "sha256": "a3dd0cde6be7ecfc2f8b6b702ce169b397451c45feedda8799e7159dc2a08b8e",
+          "url": "https://archive.eso.org/hdr?DpId=ADP.2017-05-11T13:10:47.530",
+          "utc": "2026-12-29T07:45:51.038196+00:00"
+        },
+        "hdr_M.XSHOOTER.2015-06-17T11:31:28.123": {
+          "bytes": 38951,
+          "final": "https://archive.eso.org/hdr?DpId=M.XSHOOTER.2015-06-17T11:31:28.123",
+          "sha256": "9fad0f0761afebbe523369af59b26ff0dcd11e8349d48e5004348191a1c2dc96",
+          "url": "https://archive.eso.org/hdr?DpId=M.XSHOOTER.2015-06-17T11:31:28.123",
+          "utc": "2026-12-29T07:46:27.799335+00:00"
+        },
+        "hdr_M.XSHOOTER.2015-06-17T11:42:24.470": {
+          "bytes": 41576,
+          "final": "https://archive.eso.org/hdr?DpId=M.XSHOOTER.2015-06-17T11:42:24.470",
+          "sha256": "ff29e6eb277f0b993dc9b471df264b63036082b4d32d5a32d9ee37b90d8839a7",
+          "url": "https://archive.eso.org/hdr?DpId=M.XSHOOTER.2015-06-17T11:42:24.470",
+          "utc": "2026-12-29T07:46:29.236045+00:00"
+        },
+        "hdr_M.XSHOOTER.2015-06-17T11:49:36.416": {
+          "bytes": 36616,
+          "final": "https://archive.eso.org/hdr?DpId=M.XSHOOTER.2015-06-17T11:49:36.416",
+          "sha256": "01403a11a91b326d4d48208a4a8b71348847e0d9aea9b0709752c9078c483e24",
+          "url": "https://archive.eso.org/hdr?DpId=M.XSHOOTER.2015-06-17T11:49:36.416",
+          "utc": "2026-12-29T07:46:30.499021+00:00"
+        },
+        "hdr_XSHOO.2015-05-16T00:08:17.074": {
+          "bytes": 27729,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-05-16T00:08:17.074",
+          "sha256": "efaeaeeac22b428838e23f73f42f4797fc353594e5cb370f37e05186363acbf4",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-05-16T00:08:17.074",
+          "utc": "2026-12-29T07:46:31.807995+00:00"
+        },
+        "hdr_XSHOO.2015-05-16T00:08:41.164": {
+          "bytes": 27729,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-05-16T00:08:41.164",
+          "sha256": "bdfa0b2d08fa491d4d5da8a3b95bb59bbbe5a93e8227c5a701165b910141d10c",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-05-16T00:08:41.164",
+          "utc": "2026-12-29T07:46:33.344135+00:00"
+        },
+        "hdr_XSHOO.2015-06-15T23:21:45.575": {
+          "bytes": 29309,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:21:45.575",
+          "sha256": "1c4076147108fb86d7a18b2feacad8024b5739ce46b147d9da416c8203c92d97",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:21:45.575",
+          "utc": "2026-12-29T07:42:39.764098+00:00"
+        },
+        "hdr_XSHOO.2015-06-15T23:22:14.938": {
+          "bytes": 29304,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:22:14.938",
+          "sha256": "e84b2ae44b408207f8b340e8c5c68ee047a53f2c6424a0af5c096c18caf1370d",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:22:14.938",
+          "utc": "2026-12-29T07:42:40.927306+00:00"
+        },
+        "hdr_XSHOO.2015-06-15T23:22:31.410": {
+          "bytes": 29304,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:22:31.410",
+          "sha256": "40f2161e8dfac3335f9c54d3f1de1638c89359b3435b0bd0d41301b1f3105322",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-15T23:22:31.410",
+          "utc": "2026-12-29T07:42:42.157252+00:00"
+        },
+        "hdr_XSHOO.2015-06-16T00:07:07.028": {
+          "bytes": 29462,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:07:07.028",
+          "sha256": "2684ab749ce7ede62e2ab6c23f5414007c8e908157885d37e6d8447a113a60b9",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:07:07.028",
+          "utc": "2026-12-29T07:42:43.369123+00:00"
+        },
+        "hdr_XSHOO.2015-06-16T00:07:35.590": {
+          "bytes": 29457,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:07:35.590",
+          "sha256": "6463ae56036303b941978105c7714741c32c1415972d4fae45a9e15d314a742d",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:07:35.590",
+          "utc": "2026-12-29T07:42:44.594993+00:00"
+        },
+        "hdr_XSHOO.2015-06-16T00:07:54.371": {
+          "bytes": 29457,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:07:54.371",
+          "sha256": "602a0e676b4f93396c5e24ce33d4936d2d3aebfc3ffe3d5b2fd6ba24f3d29b96",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:07:54.371",
+          "utc": "2026-12-29T07:42:45.760710+00:00"
+        },
+        "hdr_XSHOO.2015-06-16T00:08:24.074": {
+          "bytes": 29459,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:08:24.074",
+          "sha256": "83a332cb365612a01d5fadeb3abdb1f687c19ea237bf83b3d98c4c99b6e9fb8e",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T00:08:24.074",
+          "utc": "2026-12-29T07:42:46.946334+00:00"
+        },
+        "hdr_XSHOO.2015-06-16T23:29:03.276": {
+          "bytes": 27723,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T23:29:03.276",
+          "sha256": "ed3cae9b7ed497869a0af842c341bfff22be5e0500b2038dab9d144b7ba70821",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T23:29:03.276",
+          "utc": "2026-12-29T07:46:34.696572+00:00"
+        },
+        "hdr_XSHOO.2015-06-16T23:29:54.606": {
+          "bytes": 27723,
+          "final": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T23:29:54.606",
+          "sha256": "5499daf446b7633a992b2caf47cf1daa851280906ec1d6ec64b07bd664a2d69b",
+          "url": "https://archive.eso.org/hdr?DpId=XSHOO.2015-06-16T23:29:54.606",
+          "utc": "2026-12-29T07:46:35.963939+00:00"
+        },
+        "instrument.csv": {
+          "request": {
+            "endpoint": "https://archive.eso.org/tap_obs/async",
+            "params": {
+              "FORMAT": "csv",
+              "LANG": "ADQL",
+              "MAXREC": 500,
+              "QUERY": "SELECT dp_id,ob_id,seq_arm,dp_type,ins_filt1_id,ins_filt1_name,ins_opti2_name,ins_opti4_name,tpl_start FROM ist.xshooter WHERE ob_id=1230949 ORDER BY dp_id",
+              "REQUEST": "doQuery"
+            }
+          },
+          "sha256": "103133dd6386d52fe8610e614c3623441f53c3193d6e053c424f3bb962328f56",
+          "utc": "2026-12-29T07:44:51.078427+00:00"
+        },
+        "kelly.pdf": {
+          "bytes": 3183671,
+          "final": "https://arxiv.org/pdf/1512.09093",
+          "sha256": "785c6972e13d13462a6ad83ae17ee7403dab3ba742fab2a58e3c3a39e3b8f053",
+          "url": "https://arxiv.org/pdf/1512.09093",
+          "utc": "2026-12-29T07:42:16.916579+00:00"
+        },
+        "mf.reply": {
+          "bytes": 42,
+          "params": {
+            "action": "qc1_browse_get",
+            "field_ADC_failure": "ADC_failure",
+            "field_ADC_x0": "ADC_x0",
+            "field_ADC_y0": "ADC_y0",
+            "field_ADC_y1": "ADC_y1",
+            "field_ADC_y2": "ADC_y2",
+            "field_arcfile": "arcfile",
+            "field_arm": "arm",
+            "field_cdbfile": "cdbfile",
+            "field_civil_date": "civil_date",
+            "field_datancom": "datancom",
+            "field_mjd_obs": "mjd_obs",
+            "field_mode": "mode",
+            "field_pipe_vers": "pipe_vers",
+            "field_pipefile": "pipefile",
+            "field_process_scheme": "process_scheme",
+            "field_slit": "slit",
+            "field_tpl_start": "tpl_start",
+            "filter_arm": "VIS",
+            "from": "2015-06-15",
+            "output": "ascii",
+            "table": "xshooter_sci_mf",
+            "to": "2015-06-16"
+          },
+          "sha256": "73917848d88033dfc9e93244ed8aa20e9ab36c7f14a1caf1cf3522e43f8e728f",
+          "url": "https://archive.eso.org/qc1/qc1_cgi",
+          "utc": "2026-12-29T07:43:58.498073+00:00"
+        },
+        "p95.pdf": {
+          "bytes": 10610878,
+          "final": "https://www.eso.org/sci/facilities/paranal/instruments/xshooter/doc/VLT-MAN-ESO-14650-4942_P95.pdf",
+          "sha256": "b28d051580f07cc6b4e097f8c46c0e15e18f459818069e7dfc6d6b2804169de2",
+          "url": "https://www.eso.org/sci/facilities/paranal/instruments/xshooter/doc/VLT-MAN-ESO-14650-4942_P95.pdf",
+          "utc": "2026-12-29T07:42:08.334325+00:00"
+        },
+        "prov.csv": {
+          "request": {
+            "endpoint": "https://archive.eso.org/tap_obs/async",
+            "params": {
+              "FORMAT": "csv",
+              "LANG": "ADQL",
+              "MAXREC": 500,
+              "QUERY": "SELECT p.source_file,f.archive_id,f.category FROM phase3v2.provenance AS p JOIN phase3v2.files AS f ON p.product_file=f.file_id WHERE p.source_file IN ('XSHOO.2015-06-15T23:21:44.355','XSHOO.2015-06-15T23:21:45.167','XSHOO.2015-06-15T23:21:45.575','XSHOO.2015-06-15T23:22:13.718','XSHOO.2015-06-15T23:22:14.938','XSHOO.2015-06-15T23:22:15.102','XSHOO.2015-06-15T23:22:30.190','XSHOO.2015-06-15T23:22:31.410','XSHOO.2015-06-15T23:22:31.488','XSHOO.2015-06-15T23:24:41.356','XSHOO.2015-06-15T23:25:10.476','XSHOO.2015-06-15T23:25:42.277','XSHOO.2015-06-15T23:25:47.438','XSHOO.2015-06-15T23:25:50.661','XSHOO.2015-06-15T23:46:15.236','XSHOO.2015-06-15T23:46:20.447','XSHOO.2015-06-15T23:46:23.903','XSHOO.2015-06-16T00:07:05.817','XSHOO.2015-06-16T00:07:06.599','XSHOO.2015-06-16T00:07:07.028','XSHOO.2015-06-16T00:07:34.370','XSHOO.2015-06-16T00:07:35.146','XSHOO.2015-06-16T00:07:35.590','XSHOO.2015-06-16T00:07:53.151','XSHOO.2015-06-16T00:07:54.199','XSHOO.2015-06-16T00:07:54.371','XSHOO.2015-06-16T00:08:22.854','XSHOO.2015-06-16T00:08:24.074','XSHOO.2015-06-16T00:08:24.134','XSHOO.2015-06-16T00:09:06.678','XSHOO.2015-06-16T00:09:11.819','XSHOO.2015-06-16T00:09:14.960','XSHOO.2015-06-16T00:29:41.218','XSHOO.2015-06-16T00:29:46.378','XSHOO.2015-06-16T00:29:49.531') ORDER BY source_file,archive_id",
+              "REQUEST": "doQuery"
+            }
+          },
+          "sha256": "9f883bc7b162beebbe63c58678b90f7b5b6e02ed761c129dabaf2a1485d3db0b",
+          "utc": "2026-12-29T07:45:24.311564+00:00"
+        },
+        "public.reply": {
+          "bytes": 15238,
+          "params": {
+            "action": "qc1_browse_get",
+            "field_arcfile": "arcfile",
+            "field_cdbfile": "cdbfile",
+            "field_civil_date": "civil_date",
+            "field_datancom": "datancom",
+            "field_file_list": "file_list",
+            "field_ins_arm": "ins_arm",
+            "field_mjd_obs": "mjd_obs",
+            "field_nod_throw": "nod_throw",
+            "field_ob_id": "ob_id",
+            "field_pipe_id": "pipe_id",
+            "field_pipefile": "pipefile",
+            "field_proc_scheme": "proc_scheme",
+            "field_slit": "slit",
+            "field_tpl_complete": "tpl_complete",
+            "filter_ins_arm": "VIS",
+            "from": "2015-06-15",
+            "output": "ascii",
+            "table": "xshooter_science_public",
+            "to": "2015-06-16"
+          },
+          "sha256": "0813386271244af2c74228bd55e5c62de7cbdb4cd07c3576288120a89fb1574f",
+          "url": "https://archive.eso.org/qc1/qc1_cgi",
+          "utc": "2026-12-29T07:43:57.500851+00:00"
+        },
+        "release.pdf": {
+          "bytes": 7501772,
+          "final": "https://www.eso.org/rm/api/v1/public/releaseDescriptions/70",
+          "sha256": "45d3038ad601d695df6cb84805895ee2f8b8be2c34bd3d7783493349c4cbcf47",
+          "url": "https://www.eso.org/rm/api/v1/public/releaseDescriptions/70",
+          "utc": "2026-12-29T07:48:43.403773+00:00"
+        },
+        "sci.reply": {
+          "bytes": 42,
+          "params": {
+            "action": "qc1_browse_get",
+            "field_ADC_failure": "ADC_failure",
+            "field_ADC_x0": "ADC_x0",
+            "field_ADC_y0": "ADC_y0",
+            "field_ADC_y1": "ADC_y1",
+            "field_ADC_y2": "ADC_y2",
+            "field_arcfile": "arcfile",
+            "field_arm": "arm",
+            "field_cdbfile": "cdbfile",
+            "field_civil_date": "civil_date",
+            "field_datancom": "datancom",
+            "field_mjd_obs": "mjd_obs",
+            "field_mode": "mode",
+            "field_pipe_vers": "pipe_vers",
+            "field_pipefile": "pipefile",
+            "field_process_scheme": "process_scheme",
+            "field_slit": "slit",
+            "field_tpl_start": "tpl_start",
+            "filter_arm": "VIS",
+            "from": "2015-06-15",
+            "output": "ascii",
+            "table": "xshooter_sci_slit",
+            "to": "2015-06-16"
+          },
+          "sha256": "73917848d88033dfc9e93244ed8aa20e9ab36c7f14a1caf1cf3522e43f8e728f",
+          "url": "https://archive.eso.org/qc1/qc1_cgi",
+          "utc": "2026-12-29T07:43:56.262774+00:00"
+        },
+        "text_ADP.2017-05-11T13:10:47.526": {
+          "bytes": 446,
+          "sha256": "481074041ba23fcc8b23aec288fd3177ac4621bce54806fb7d81affff2dd47f4",
+          "url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-05-11T13:10:47.526",
+          "utc": "2026-12-29T07:48:12.640059+00:00"
+        },
+        "text_ADP.2017-05-11T13:10:47.531": {
+          "bytes": 446,
+          "sha256": "481074041ba23fcc8b23aec288fd3177ac4621bce54806fb7d81affff2dd47f4",
+          "url": "https://dataportal.eso.org/dataPortal/file/ADP.2017-05-11T13:10:47.531",
+          "utc": "2026-12-29T07:48:13.458344+00:00"
+        },
+        "text_XSHOO.2015-06-15T23:24:41.356.NL": {
+          "bytes": 7751,
+          "sha256": "1893b713de2d981c8f1b4d3ad29f6071d615d2e203bdc1100b608400eba72e25",
+          "url": "https://dataportal.eso.org/dataPortal/file/XSHOO.2015-06-15T23:24:41.356.NL",
+          "utc": "2026-12-29T07:48:14.412090+00:00"
+        },
+        "text_XSHOO.2015-06-15T23:25:10.476.NL": {
+          "bytes": 7751,
+          "sha256": "1893b713de2d981c8f1b4d3ad29f6071d615d2e203bdc1100b608400eba72e25",
+          "url": "https://dataportal.eso.org/dataPortal/file/XSHOO.2015-06-15T23:25:10.476.NL",
+          "utc": "2026-12-29T07:48:15.384462+00:00"
+        },
+        "text_XSHOO.2015-06-15T23:25:47.438.NL": {
+          "bytes": 7751,
+          "sha256": "1893b713de2d981c8f1b4d3ad29f6071d615d2e203bdc1100b608400eba72e25",
+          "url": "https://dataportal.eso.org/dataPortal/file/XSHOO.2015-06-15T23:25:47.438.NL",
+          "utc": "2026-12-29T07:48:16.298297+00:00"
+        },
+        "text_XSHOO.2015-06-15T23:46:20.447.NL": {
+          "bytes": 7751,
+          "sha256": "1893b713de2d981c8f1b4d3ad29f6071d615d2e203bdc1100b608400eba72e25",
+          "url": "https://dataportal.eso.org/dataPortal/file/XSHOO.2015-06-15T23:46:20.447.NL",
+          "utc": "2026-12-29T07:48:17.233386+00:00"
+        },
+        "text_XSHOO.2015-06-16T00:09:11.819.NL": {
+          "bytes": 7751,
+          "sha256": "1893b713de2d981c8f1b4d3ad29f6071d615d2e203bdc1100b608400eba72e25",
+          "url": "https://dataportal.eso.org/dataPortal/file/XSHOO.2015-06-16T00:09:11.819.NL",
+          "utc": "2026-12-29T07:48:18.198133+00:00"
+        },
+        "text_XSHOO.2015-06-16T00:29:46.378.NL": {
+          "bytes": 7751,
+          "sha256": "1893b713de2d981c8f1b4d3ad29f6071d615d2e203bdc1100b608400eba72e25",
+          "url": "https://dataportal.eso.org/dataPortal/file/XSHOO.2015-06-16T00:29:46.378.NL",
+          "utc": "2026-12-29T07:48:19.113345+00:00"
+        }
+      },
+      "relations": [
+        {
+          "archive_id": "ADP.2015-07-06T15:16:04.280",
+          "category": "SCIENCE.SPECTRUM",
+          "source_file": "XSHOO.2015-06-15T23:25:47.438"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.524",
+          "category": "SCIENCE.SPECTRUM",
+          "source_file": "XSHOO.2015-06-15T23:25:47.438"
+        },
+        {
+          "archive_id": "ADP.2015-07-06T15:16:04.280",
+          "category": "SCIENCE.SPECTRUM",
+          "source_file": "XSHOO.2015-06-15T23:46:20.447"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.524",
+          "category": "SCIENCE.SPECTRUM",
+          "source_file": "XSHOO.2015-06-15T23:46:20.447"
+        },
+        {
+          "archive_id": "ADP.2015-07-06T15:16:04.320",
+          "category": "SCIENCE.SPECTRUM",
+          "source_file": "XSHOO.2015-06-16T00:09:11.819"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.529",
+          "category": "SCIENCE.SPECTRUM",
+          "source_file": "XSHOO.2015-06-16T00:09:11.819"
+        },
+        {
+          "archive_id": "ADP.2015-07-06T15:16:04.320",
+          "category": "SCIENCE.SPECTRUM",
+          "source_file": "XSHOO.2015-06-16T00:29:46.378"
+        },
+        {
+          "archive_id": "ADP.2017-05-11T13:10:47.529",
+          "category": "SCIENCE.SPECTRUM",
+          "source_file": "XSHOO.2015-06-16T00:29:46.378"
+        }
+      ],
+      "response": {
+        "M.XSHOOTER.2017-02-22T16:11:07.126": {
+          "DATAMD5": "c601676fddd1b680a4a894fafda96829",
+          "OBS ID": "200213847",
+          "ORIGFILE": "XS_PRMF_150615A_S5.0x11_1x1_VIS_Ct_NOD.fits",
+          "PRO CATG": "RESPONSE_MERGE1D_SLIT_VIS",
+          "PRO REC1 ID": "xsh_respon_slit_nod",
+          "PRO REC1 PIPE ID": "xshoo/2.8.5",
+          "SEQ ARM": "VIS",
+          "combined": 2,
+          "parents": {
+            "XSHOO.2015-06-16T04:46:46.481": "OBJECT_SLIT_NOD_VIS",
+            "XSHOO.2015-06-16T04:51:08.643": "OBJECT_SLIT_NOD_VIS"
+          },
+          "raw": [
+            "XSHOO.2015-06-16T04:46:46.481",
+            "XSHOO.2015-06-16T04:51:08.643"
+          ],
+          "target": "EG274 V11.03"
+        }
+      },
+      "summaries": {
+        "ADP.2017-05-11T13:10:47.526": {
+          "grade": "A",
+          "no_telluric": true
+        },
+        "ADP.2017-05-11T13:10:47.531": {
+          "grade": "A",
+          "no_telluric": true
+        }
+      },
+      "tap_csv": {
+        "attached": "product_id,archive_id,eso_category,extension\nADP.2017-05-11T13:10:47.507,ADP.2017-05-11T13:10:47.507,SCIENCE.SPECTRUM,FITS\nADP.2017-05-11T13:10:47.507,ADP.2017-05-11T13:10:47.508,ANCILLARY.2DSPECTRUM,FITS\nADP.2017-05-11T13:10:47.507,ADP.2017-05-11T13:10:47.509,ANCILLARY.README,TXT\nADP.2017-05-11T13:10:47.507,ADP.2017-05-11T13:10:47.510,ANCILLARY.PREVIEW,PNG\nADP.2017-05-11T13:10:47.515,ADP.2017-05-11T13:10:47.515,SCIENCE.SPECTRUM,FITS\nADP.2017-05-11T13:10:47.515,ADP.2017-05-11T13:10:47.516,ANCILLARY.2DSPECTRUM,FITS\nADP.2017-05-11T13:10:47.515,ADP.2017-05-11T13:10:47.517,ANCILLARY.README,TXT\nADP.2017-05-11T13:10:47.515,ADP.2017-05-11T13:10:47.518,ANCILLARY.PREVIEW,PNG\nADP.2017-05-11T13:10:47.524,ADP.2017-05-11T13:10:47.524,SCIENCE.SPECTRUM,FITS\nADP.2017-05-11T13:10:47.524,ADP.2017-05-11T13:10:47.525,ANCILLARY.2DSPECTRUM,FITS\nADP.2017-05-11T13:10:47.524,ADP.2017-05-11T13:10:47.526,ANCILLARY.README,TXT\nADP.2017-05-11T13:10:47.524,ADP.2017-05-11T13:10:47.527,ANCILLARY.PREVIEW,PNG\nADP.2017-05-11T13:10:47.524,ADP.2017-05-11T13:10:47.528,ANCILLARY.PREVIEW,PNG\nADP.2017-05-11T13:10:47.529,ADP.2017-05-11T13:10:47.529,SCIENCE.SPECTRUM,FITS\nADP.2017-05-11T13:10:47.529,ADP.2017-05-11T13:10:47.530,ANCILLARY.2DSPECTRUM,FITS\nADP.2017-05-11T13:10:47.529,ADP.2017-05-11T13:10:47.531,ANCILLARY.README,TXT\nADP.2017-05-11T13:10:47.529,ADP.2017-05-11T13:10:47.532,ANCILLARY.PREVIEW,PNG\nADP.2017-05-11T13:10:47.529,ADP.2017-05-11T13:10:47.533,ANCILLARY.PREVIEW,PNG\nADP.2017-05-11T13:10:47.538,ADP.2017-05-11T13:10:47.538,SCIENCE.SPECTRUM,FITS\nADP.2017-05-11T13:10:47.538,ADP.2017-05-11T13:10:47.539,ANCILLARY.2DSPECTRUM,FITS\nADP.2017-05-11T13:10:47.538,ADP.2017-05-11T13:10:47.540,ANCILLARY.README,TXT\nADP.2017-05-11T13:10:47.538,ADP.2017-05-11T13:10:47.541,ANCILLARY.PREVIEW,PNG\nADP.2017-05-11T13:10:47.542,ADP.2017-05-11T13:10:47.542,SCIENCE.SPECTRUM,FITS\nADP.2017-05-11T13:10:47.542,ADP.2017-05-11T13:10:47.543,ANCILLARY.2DSPECTRUM,FITS\nADP.2017-05-11T13:10:47.542,ADP.2017-05-11T13:10:47.544,ANCILLARY.README,TXT\nADP.2017-05-11T13:10:47.542,ADP.2017-05-11T13:10:47.545,ANCILLARY.PREVIEW,PNG\n",
+        "filters": "dp_id,ob_id,ob_name,ob_targ_name,seq_arm,dp_cat,dp_type,ins_filt1_id,ins_filt1_name,ins_opti2_name,tpl_start\nXSHOO.2015-05-16T00:08:17.074,1227321,Refsdal_S1S2_1,SN Refsdal,AGC,ACQUISITION,OBJECT,PS3,r_prime,MIR,2015-05-16T00:02:30\nXSHOO.2015-05-16T00:08:41.164,1227321,Refsdal_S1S2_1,SN Refsdal,AGC,ACQUISITION,OBJECT,PS3,r_prime,MIR,2015-05-16T00:02:30\nXSHOO.2015-06-15T23:24:41.356,1230949,Refsdal_S1S2_2,SN Refsdal,AGC,ACQUISITION,OBJECT,PS12,z_prime,MIR,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:25:10.476,1230949,Refsdal_S1S2_2,SN Refsdal,AGC,ACQUISITION,OBJECT,PS12,z_prime,MIR,2015-06-15T23:18:57\nXSHOO.2015-06-16T23:29:03.276,1230952,Refsdal_S2S3,SN Refsdal,AGC,ACQUISITION,OBJECT,PS12,z_prime,MIR,2015-06-16T23:22:05\nXSHOO.2015-06-16T23:29:54.606,1230952,Refsdal_S2S3,SN Refsdal,AGC,ACQUISITION,OBJECT,PS12,z_prime,MIR,2015-06-16T23:22:05\n",
+        "instrument": "dp_id,ob_id,seq_arm,dp_type,ins_filt1_id,ins_filt1_name,ins_opti2_name,ins_opti4_name,tpl_start\nXSHOO.2015-06-15T23:21:44.355,1230949,UVB,\"LAMP,AFC\",,,SLOT,Pin_0.5,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:21:45.167,1230949,NIR,\"LAMP,AFC\",,,SLOT,Pin_0.5,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:21:45.575,1230949,VIS,\"LAMP,AFC\",,,SLOT,Pin_0.5,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:22:13.718,1230949,UVB,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:22:14.938,1230949,VIS,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:22:15.102,1230949,NIR,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:22:30.190,1230949,UVB,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:22:31.410,1230949,VIS,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:22:31.488,1230949,NIR,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:24:41.356,1230949,AGC,OBJECT,PS12,z_prime,MIR,5.0x11,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:25:10.476,1230949,AGC,OBJECT,PS12,z_prime,MIR,5.0x11,2015-06-15T23:18:57\nXSHOO.2015-06-15T23:25:42.277,1230949,UVB,OBJECT,,,SLOT,1.2x11,2015-06-15T23:25:18\nXSHOO.2015-06-15T23:25:47.438,1230949,VIS,OBJECT,,,SLOT,1.2x11,2015-06-15T23:25:18\nXSHOO.2015-06-15T23:25:50.661,1230949,NIR,OBJECT,,,SLOT,1.2x11,2015-06-15T23:25:18\nXSHOO.2015-06-15T23:46:15.236,1230949,UVB,OBJECT,,,SLOT,1.2x11,2015-06-15T23:25:18\nXSHOO.2015-06-15T23:46:20.447,1230949,VIS,OBJECT,,,SLOT,1.2x11,2015-06-15T23:25:18\nXSHOO.2015-06-15T23:46:23.903,1230949,NIR,OBJECT,,,SLOT,1.2x11,2015-06-15T23:25:18\nXSHOO.2015-06-16T00:07:05.817,1230949,UVB,\"LAMP,AFC\",,,SLOT,Pin_0.5,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:07:06.599,1230949,NIR,\"LAMP,AFC\",,,SLOT,Pin_0.5,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:07:07.028,1230949,VIS,\"LAMP,AFC\",,,SLOT,Pin_0.5,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:07:34.370,1230949,UVB,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:07:35.146,1230949,NIR,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:07:35.590,1230949,VIS,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:07:53.151,1230949,UVB,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:07:54.199,1230949,NIR,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:07:54.371,1230949,VIS,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:08:22.854,1230949,UVB,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:08:24.074,1230949,VIS,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:08:24.134,1230949,NIR,\"LAMP,AFC\",,,PIN,5.0x11,2015-06-16T00:06:45\nXSHOO.2015-06-16T00:09:06.678,1230949,UVB,OBJECT,,,SLOT,1.2x11,2015-06-16T00:08:37\nXSHOO.2015-06-16T00:09:11.819,1230949,VIS,OBJECT,,,SLOT,1.2x11,2015-06-16T00:08:37\nXSHOO.2015-06-16T00:09:14.960,1230949,NIR,OBJECT,,,SLOT,1.2x11,2015-06-16T00:08:37\nXSHOO.2015-06-16T00:29:41.218,1230949,UVB,OBJECT,,,SLOT,1.2x11,2015-06-16T00:08:37\nXSHOO.2015-06-16T00:29:46.378,1230949,VIS,OBJECT,,,SLOT,1.2x11,2015-06-16T00:08:37\nXSHOO.2015-06-16T00:29:49.531,1230949,NIR,OBJECT,,,SLOT,1.2x11,2015-06-16T00:08:37\n",
+        "prov": "source_file,archive_id,category\nXSHOO.2015-06-15T23:25:42.277,ADP.2015-07-06T15:16:04.153,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:25:42.277,ADP.2017-05-11T13:10:47.507,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:25:47.438,ADP.2015-07-06T15:16:04.280,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:25:47.438,ADP.2017-05-11T13:10:47.524,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:25:50.661,ADP.2015-07-06T15:16:04.327,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:25:50.661,ADP.2017-05-11T13:10:47.542,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:46:15.236,ADP.2015-07-06T15:16:04.153,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:46:15.236,ADP.2017-05-11T13:10:47.507,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:46:20.447,ADP.2015-07-06T15:16:04.280,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:46:20.447,ADP.2017-05-11T13:10:47.524,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:46:23.903,ADP.2015-07-06T15:16:04.327,SCIENCE.SPECTRUM\nXSHOO.2015-06-15T23:46:23.903,ADP.2017-05-11T13:10:47.542,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:09:06.678,ADP.2015-07-06T15:16:04.220,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:09:06.678,ADP.2017-05-11T13:10:47.538,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:09:11.819,ADP.2015-07-06T15:16:04.320,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:09:11.819,ADP.2017-05-11T13:10:47.529,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:09:14.960,ADP.2015-07-06T15:16:04.360,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:09:14.960,ADP.2017-05-11T13:10:47.515,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:29:41.218,ADP.2015-07-06T15:16:04.220,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:29:41.218,ADP.2017-05-11T13:10:47.538,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:29:46.378,ADP.2015-07-06T15:16:04.320,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:29:46.378,ADP.2017-05-11T13:10:47.529,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:29:49.531,ADP.2015-07-06T15:16:04.360,SCIENCE.SPECTRUM\nXSHOO.2015-06-16T00:29:49.531,ADP.2017-05-11T13:10:47.515,SCIENCE.SPECTRUM\n"
+      }
+    },
+    "measurements": {
+      "common_lamp": "XSHOO.2015-06-15T23:21:45.575",
+      "lamps": [
+        "XSHOO.2015-06-15T23:21:45.575",
+        "XSHOO.2015-06-15T23:22:14.938",
+        "XSHOO.2015-06-15T23:22:31.410",
+        "XSHOO.2015-06-16T00:07:07.028",
+        "XSHOO.2015-06-16T00:07:35.590",
+        "XSHOO.2015-06-16T00:07:54.371",
+        "XSHOO.2015-06-16T00:08:24.074"
+      ],
+      "nods": {
+        "XSHOO.2015-06-15T23:25:47.438": {
+          "adc": [
+            [
+              "AUTO",
+              "T"
+            ],
+            [
+              "AUTO",
+              "T"
+            ]
+          ],
+          "cross": [
+            0.8888252697209682,
+            0.8389841183877389
+          ],
+          "pa_deg": 108.2,
+          "q_deg": [
+            170.926,
+            165.233
+          ]
+        },
+        "XSHOO.2015-06-15T23:46:20.447": {
+          "adc": [
+            [
+              "AUTO",
+              "T"
+            ],
+            [
+              "AUTO",
+              "T"
+            ]
+          ],
+          "cross": [
+            0.83456913299817,
+            0.7787470587106972
+          ],
+          "pa_deg": 108.2,
+          "q_deg": [
+            164.771,
+            159.346
+          ]
+        },
+        "XSHOO.2015-06-16T00:09:11.819": {
+          "adc": [
+            [
+              "AUTO",
+              "T"
+            ],
+            [
+              "AUTO",
+              "T"
+            ]
+          ],
+          "cross": [
+            0.7668291844276098,
+            0.7073905750607894
+          ],
+          "pa_deg": 108.2,
+          "q_deg": [
+            158.27,
+            153.223
+          ]
+        },
+        "XSHOO.2015-06-16T00:29:46.378": {
+          "adc": [
+            [
+              "AUTO",
+              "T"
+            ],
+            [
+              "AUTO",
+              "T"
+            ]
+          ],
+          "cross": [
+            0.7023021639804827,
+            0.642038582910677
+          ],
+          "pa_deg": 108.2,
+          "q_deg": [
+            152.812,
+            148.144
+          ]
+        }
+      },
+      "products": {
+        "ADP.2015-07-06T15:16:04.280": {
+          "first": "XSHOO.2015-06-15T23:25:47.438",
+          "parent": "ADP.2015-07-06T15:16:04.280",
+          "pipeline": "xshoo/2.5.4"
+        },
+        "ADP.2015-07-06T15:16:04.320": {
+          "first": "XSHOO.2015-06-16T00:09:11.819",
+          "parent": "ADP.2015-07-06T15:16:04.320",
+          "pipeline": "xshoo/2.5.4"
+        },
+        "ADP.2017-05-11T13:10:47.524": {
+          "first": "XSHOO.2015-06-15T23:25:47.438",
+          "parent": "ADP.2017-05-11T13:10:47.524",
+          "pipeline": "xshoo/2.7.0b"
+        },
+        "ADP.2017-05-11T13:10:47.525": {
+          "first": "XSHOO.2015-06-15T23:25:47.438",
+          "parent": "ADP.2017-05-11T13:10:47.524",
+          "pipeline": "xshoo/2.7.0b"
+        },
+        "ADP.2017-05-11T13:10:47.529": {
+          "first": "XSHOO.2015-06-16T00:09:11.819",
+          "parent": "ADP.2017-05-11T13:10:47.529",
+          "pipeline": "xshoo/2.7.0b"
+        },
+        "ADP.2017-05-11T13:10:47.530": {
+          "first": "XSHOO.2015-06-16T00:09:11.819",
+          "parent": "ADP.2017-05-11T13:10:47.529",
+          "pipeline": "xshoo/2.7.0b"
+        }
+      },
+      "programme": "295.D-5014(A)",
+      "shift_equal": false,
+      "unique_logs": 1,
+      "used_lamps": [
+        "XSHOO.2015-06-15T23:21:45.575"
+      ],
+      "voltage_equal": true
+    }
+  },
+  "schema": "lenser.results/v1"
+}
