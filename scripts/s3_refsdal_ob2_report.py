@@ -33,7 +33,7 @@ def report(cache=False):
     print("[Decision](../research/P6_D468.md) · [Review](../audits/P6_D468_review.md) · "
           "[Archived projection and receipts](../../results/p6/s3_refsdal_ob2_v1.json) · "
           "[Field](P6_refsdal_ancestry.md)\n")
-    print(f"ESO {c['telescope']} / {c['instrument']} · programme `{f[first]['prog_id']}` · "
+    print(f"{c['telescope']} / {c['instrument']} · programme `{f[first]['prog_id']}` · "
           f"OB `{c['ob_id']}` · `{c['ob_name']}` · start {h['OBS START']} UTC. "
           f"The programme-night tally and OB lookup agree on {len(f)} unique records. "
           f"The release fields predate {c['metadata_utc']} UTC. "
@@ -82,6 +82,9 @@ def report(cache=False):
           + ", ".join("/".join(x) for x in m["adc_mode_swsim"]) + ". "
           "None of these offsets measures delivered throughput or a missed target.\n")
     print("## Shared visible-arm calibration ancestry\n")
+    print("Acquisition and attached flexure IDs in the first Raw2Master reply — "
+          + ", ".join(w["trees"][first]["Raw2Master"]["direct"]["ACQ_IMAGE"]
+                      + w["trees"][first]["Raw2Master"]["direct"]["AFC_ATT_VIS"]) + ".\n")
     print(f"All {sum(len(z) for z in w['trees'].values())} CalSelector replies agree on "
           "the requested science pair within each template. Main branches are marked "
           "complete and certified. Auxiliary statuses are retained separately.\n")
@@ -89,7 +92,7 @@ def report(cache=False):
         a = w["trees"][first][mode]
         counts = {len(row[mode]["dependencies"]) for row in w["trees"].values()}
         print(f"- {mode} — {len(m['shared'][mode])} shared non-science IDs across pairs. "
-              "Distinct totals per reply — " + ", ".join(map(str, sorted(counts))) + ". "
+              "Non-science IDs per reply — " + ", ".join(map(str, sorted(counts))) + ". "
               "Uncertified auxiliary categories in the first reply — "
               + ", ".join(sorted({k for k, t, _, cert, _ in a["flags"]
                                   if t == "auxiliary" and cert == "false"})) + ".")
@@ -100,7 +103,8 @@ def report(cache=False):
           f"standard {master['OBS TARG NAME']} · OB `{master['OBS ID']}`. "
           "Raw parents confirmed by the response header and standard table — "
           + ", ".join(w["response_raw"]) + ".")
-    print(f"\nRetain field block `{field['block']}`. Exact X-shooter OB token among "
+    print("\nNo dated historical reduction receipt is inferred from these associations.\n")
+    print(f"Retain field block `{field['block']}`. Exact X-shooter OB token among "
           f"field MUSE observation IDs — {field['same_ob_token']}. Anywhere in the "
           f"frozen MUSE links — {field['same_token_in_graph']}. "
           "Different identifiers cannot certify independent errors or create new hosts. "
