@@ -1,7 +1,23 @@
 # HANDOFF
-Updated: 2026-12-29 13:45 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 18:42 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-471 proposal at `70b9c4e`. **GO for design review. BLOCKED for
+  execution.** [Protocol](research/P6_D471.md) · [Proposed counts](generated/P6_D471_design.md) ·
+  [Review](audits/P6_D471_review.md). Continued from `e74e53d` through
+  the D-470 portability fix and verified main `5a2cd38`. Refsdal remains
+  closed unless genuinely independent, exposure-specific sky calibration
+  appears. Coma deferred. No data, GPU, model run, new performance
+  claim, external contact or holdout access. Keep AGENTS.md untracked.
+- Proposed training only. The smooth companion nominates a misleading
+  position to penalize on the injected map. Compare against switching
+  the companion to another source behind the same lens, direct rival
+  training, disk segmentation and unchanged Guarded banks. One anonymous
+  image at inference. Require uncertainty-adjusted recovery at a fixed
+  alarm cap, nearest wins and the signal checks against the required
+  controls. One synthetic screen only if separately authorized.
+
+### Prior checkpoint
 - D-470 from `837dfc6`. **Close Refsdal registration. BLOCKED for
   independent sky placement.** [Decision](research/P6_D470.md) ·
   [Exposure ledger](generated/P6_refsdal_calibration.md) ·
@@ -1320,23 +1336,28 @@ Updated: 2026-12-29 13:45 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- **STOP at D-470.** Refsdal registration is closed. No more
-  catalogue screens, fits, spectrum intake or speculative reports.
-  No weight updates or holdout evaluation. Keep v3 sealed.
-- The [single unsent question](research/P6_D470.md#one-different-route-for-review)
-  concerns a blinded, coarser-resolution separation check using
-  disjoint F814W exposures of COMA1-2. It has no approval for
-  execution. No independent validation pair has been established.
-- Preserve [real-pair requirements](research/P6_D466.md#evidence-required-before-reopening),
-  [source admission](research/P6_D465.md#the-single-item-needed-to-proceed),
-  [geometry](generated/P6_D459_geometry.md) and the
-  [blind comparison](research/P6_D453_comparison.md). A coarse
-  separation check cannot qualify galaxies or validate the detector.
+1. **STOP pending explicit approval.** The smallest request is
+   [implementation, registration and excluded fixtures only](research/P6_D471.md#approval-and-sequence).
+   No experiment runner or pre-registration tag yet. Reconcile prior
+   seeds and ancestry, licensed dependencies, isolated inputs and
+   deterministic components. Independent review before drawing.
+2. If authorized, verify the single-crop adapters, baseline parity,
+   transfer gradients, physics and optical convergence on the excluded
+   checks only. Report failures and projected costs. A pass allows
+   seeking separate approval for the full synthetic screen. Do not
+   reroll, tune, switch winners or infer performance from fixtures.
+3. Even a full synthetic pass contributes zero real groups. Preserve
+   [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
+   [D-459 geometry](research/P6_D459_director.md), and
+   [D-453](research/P6_D453_comparison.md). Require unseen rights-cleared
+   observations with controlled injections, then independent evidence
+   on real lenses where available. Separate DeepLense classification,
+   matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- No pending job. The imaging question is for review only.
-  Any external contact or new science pixel access requires separate
-  approval. No next experiment is assumed.
+- Approve only the fixture stage under the [resource caps](../configs/p6_s3_d471_proposal_v1.yaml)?
+  No implicit training, external data, outreach, tagging before approval
+  or phase transition. Stop on a failed check.
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1355,6 +1376,13 @@ Updated: 2026-12-29 13:45 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-471 design reviewed independently for optics and mass conventions,
+  statistical bounds, loss identification and provenance. A separate
+  reader rechecked the baseline guards. Focused local tests and exact
+  table replay passed. The isolated starting checkout and its GitHub
+  checks passed. Check final CI by commit. No empirical parity test,
+  generator, ancestry clearance or independent-source admission.
+  [Scope and commands](audits/P6_D471_review.md).
 - D-470 portability follow-up after the [Linux failure](https://github.com/bytes06runner/Lenser/actions/runs/52478511999).
   The reader checks adjacent floating-point values only for recomputed
   sines. The archive hash, other fields and generated report stay exact.
@@ -1424,6 +1452,10 @@ Updated: 2026-12-29 13:45 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# D-471 proposal only. Read the approval gate before any implementation.
+cat docs/research/P6_D471.md docs/audits/P6_D471_review.md
+.venv/bin/python scripts/s3_d471_design.py | diff -u docs/generated/P6_D471_design.md -
+.venv/bin/python -m pytest -q tests/test_s3_d471_design.py tests/test_s3_d471_ancestry.py
 # Read the stop decision first. Only offline metadata checks here.
 cat docs/research/P6_D470.md docs/generated/P6_refsdal_calibration.md docs/audits/P6_D470_review.md
 .venv/bin/python scripts/s3_refsdal_calibration_report.py | diff -u docs/generated/P6_refsdal_calibration.md -

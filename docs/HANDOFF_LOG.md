@@ -1803,3 +1803,13 @@ No new source assignment, model change or sealed access.
 - Fixed a platform-dependent comparison after the Linux replay failed
   at `e74e53d`. The pinned metadata and report are unchanged. Both
   local replays and focused tests passed. Refsdal remains closed.
+
+## 2026-12-29 18:42 IST | P6 Stage 3 | D-471 proposal | 70b9c4e
+
+- Reviewed D-470 through its portability follow-up, D-453, D-459 and
+  prior blind-search failures. Refsdal closed. Coma deferred.
+- [Design](research/P6_D471.md) and [independent review](audits/P6_D471_review.md).
+  Source-specific training rival versus a swap. Count calculations,
+  cited records and focused checks passed. No detector result.
+- Wait for implementation and fixture approval. Full screen needs its
+  own decision. No source credit, no new images or GPU and v3 sealed.
