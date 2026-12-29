@@ -68,3 +68,38 @@ def test_ancestors_are_not_direct_and_auxiliary_is_not_certified():
 def test_reject_wrong_or_unresolved_associations(xml, key, mode):
     with pytest.raises(ValueError):
         S.association(xml, key, mode)
+
+
+def archived_inputs():
+    doc = S.F.read_results(S.OUT)
+    return doc["provenance"]["config"], doc["results"]["metadata"], doc["results"]["measurements"]
+
+
+def test_archived_projection_replays_and_preserves_node_types():
+    cfg, w, expected = archived_inputs()
+    assert S.measure(cfg, w) == expected
+    for pair in expected["pairs"]:
+        for k in pair:
+            for mode in S.MODES:
+                assert set(w["trees"][k][mode]["main"]) == set(pair)
+                assert set(w["trees"][k][mode]["direct"]["ACQ_IMAGE"]) == set(expected["acquisition"])
+
+
+@pytest.mark.parametrize("change", ["drop", "cross", "position", "standard", "nod", "day"])
+def test_decisive_parent_or_geometry_mismatch_stops_replay(change):
+    cfg, w, m = archived_inputs()
+    key, other = (p[0] for p in m["pairs"])
+    if change == "drop":
+        del w["frames"][key]
+    if change == "cross":
+        w["trees"][key]["Raw2Raw"] = w["trees"][other]["Raw2Raw"]
+    if change == "position":
+        w["frames"][key]["ra_pnt"] = "0"
+    if change == "standard":
+        w["response_raw"].pop()
+    if change == "nod":
+        w["frames"][key]["header"]["SEQ CUMOFF Y"] = "0"
+    if change == "day":
+        w["frames"][other]["header"]["OBS START"] = w["frames"][other]["date_obs"]
+    with pytest.raises(ValueError):
+        S.measure(cfg, w)
