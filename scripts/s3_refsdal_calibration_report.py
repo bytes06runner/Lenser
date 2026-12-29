@@ -1,6 +1,8 @@
 """Offline D-470 metadata replay. The opinion on sky alignment lives in the research note."""
 
 import argparse
+from copy import deepcopy
+import math
 from pathlib import Path
 import sys
 
@@ -58,6 +60,20 @@ def verify_lineage(a, d):
     S.require(len(static) == 1, "inconsistent static response")
 
 
+def check_replay(actual, saved):
+    """Permit one adjacent float only for platform libm sine. The archive stays byte-pinned."""
+    other = deepcopy(actual)
+    for key, row in saved["nods"].items():
+        projected = other["nods"][key]["cross"]
+        for x, y in zip(projected, row["cross"], strict=True):
+            S.require(
+                math.isfinite(x) and math.isfinite(y) and (x == y or math.nextafter(x, y) == y),
+                f"projection replay mismatch for {key}",
+            )
+        other["nods"][key]["cross"] = row["cross"]
+    S.require(other == saved, "calibration replay mismatch")
+
+
 def verify(cache=False):
     c, r = R.verified(S.OUT, PIN)
     S.require(
@@ -68,7 +84,7 @@ def verify(cache=False):
     S.prior.verify()
     if cache:
         S.require(S.snapshot() == r["inputs"], "metadata cache mismatch")
-    S.require(S.measure(r["inputs"]) == r["measurements"], "calibration replay mismatch")
+    check_replay(S.measure(r["inputs"]), r["measurements"])
     verify_lineage(r["inputs"], r["measurements"])
     return c, r["inputs"], r["measurements"]
 

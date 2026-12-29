@@ -169,3 +169,44 @@ def test_flat_subset_must_be_exact_even_if_other_flats_are_in_the_pool(records, 
     order["combined"] = len(order["raw"])
     with pytest.raises(ValueError, match="changed historical parent list"):
         R.verify_lineage(a, d)
+
+
+def test_adjacent_float_only_for_recomputed_sine():
+    from copy import deepcopy
+    from scripts import s3_refsdal_calibration_report as R
+
+    saved = {"nods": {"x": {"cross": [0.75, -0.25], "pa_deg": 1.5}}, "filter": "z"}
+    actual = deepcopy(saved)
+    cross = actual["nods"]["x"]["cross"]
+    cross[0] = math.nextafter(cross[0], math.inf)
+    cross[1] = math.nextafter(cross[1], -math.inf)
+    R.check_replay(actual, saved)
+    assert actual != saved
+    bad = deepcopy(actual)
+    bad["nods"]["x"]["pa_deg"] = math.nextafter(1.5, 0)
+    with pytest.raises(ValueError, match="calibration replay"):
+        R.check_replay(bad, saved)
+    for value in (math.nextafter(cross[0], math.inf), math.nan, math.inf, -0.75):
+        cross[0] = value
+        with pytest.raises(ValueError, match="projection replay"):
+            R.check_replay(actual, saved)
+
+
+def test_archived_sine_independent_decimal_expansion(records):
+    # Verify both implementations against the same binary64 radian arguments.
+    from decimal import Decimal, localcontext
+
+    _, _, d = records
+    with localcontext() as ctx:
+        ctx.prec = 75
+        for r in d["nods"].values():
+            for q, old in zip(r["q_deg"], r["cross"], strict=True):
+                t = Decimal.from_float(math.radians(q - r["pa_deg"]))
+                assert abs(t) < 2
+                expanded = sum(
+                    (-1) ** j * t ** (2 * j + 1) / Decimal(math.factorial(2 * j + 1))
+                    for j in range(34)
+                )
+                expected = float(expanded)
+                for x in (old, S.projection(r["pa_deg"], q)):
+                    assert x == expected or math.nextafter(x, expected) == expected
