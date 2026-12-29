@@ -83,3 +83,42 @@ def test_different_query_and_wrong_denominator_rejected():
     item["spec"]["params"]["QUERY"] += " "
     with pytest.raises(ValueError, match="unexpected Gaia request"):
         S.catalogue(data, c, h)
+
+
+def test_mirror_disagreement_survives_valid_receipt():
+    from scripts import s3_refsdal_registration_report as R
+    c, r = R.R.verified(S.OUT, R.PIN)
+    data = r["inputs"]
+    heads, _ = S.headers()
+    row = data["tables"]["gavo_stars"]
+    lines = row["csv"].splitlines(keepends=True)
+    fields = lines[1].split(",")
+    fields[1] = str(float(fields[1])+.001)
+    lines[1] = ",".join(fields)
+    row["csv"] = "".join(lines)
+    row["sha256"] = S.sha256(row["csv"].encode("ascii")).hexdigest()
+    with pytest.raises(ValueError, match="mirrored field"):
+        S.catalogue(data, c, heads[max(heads)])
+
+
+def test_rotated_tan_against_independent_wcs():
+    from astropy.wcs import WCS
+    from scripts import s3_refsdal_registration_report as R
+    c, record = R.R.verified(S.OUT, R.PIN)
+    heads, _ = S.headers()
+    rows = S.catalogue(record["inputs"], c, heads[max(heads)])
+    for key, h in heads.items():
+        wcs = WCS(naxis=2)
+        wcs.wcs.ctype = [h["CTYPE"+i] for i in "12"]
+        wcs.wcs.crpix = [float(h["CRPIX"+i]) for i in "12"]
+        wcs.wcs.crval = [float(h["CRVAL"+i]) for i in "12"]
+        wcs.wcs.cd = [[float(h[f"CD{i}_{j}"]) for j in "12"] for i in "12"]
+        for i, r in rows.items():
+            if r["astrometric_params_solved"] != "3":
+                continue
+            # Position-only entries stay at catalogue epoch in the descriptive map.
+            pos = S.SkyCoord(float(r["ra"]), float(r["dec"]), unit="deg").transform_to(S.FK5())
+            xy = wcs.all_world2pix([[pos.ra.deg, pos.dec.deg]], 1)[0]
+            archived = record["measurements"]["pixels"][key][str(i)]
+            assert not archived[0]
+            np.testing.assert_allclose(xy, archived[1:3], atol=.0001, rtol=0)
