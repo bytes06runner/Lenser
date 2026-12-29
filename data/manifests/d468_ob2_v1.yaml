@@ -1,0 +1,23 @@
+# Identification keys from Kelly et al., Table 2 and section 2.5.
+paper: https://arxiv.org/pdf/1512.09093#page=3
+published:
+  programme: 295.D-5014
+  date_utc: '2015-06-15'
+  ra_hms: '11:49:35.511'
+  dec_dms: '+22:23:44.65'
+  pa_deg: 108.2
+  nod_throw_arcsec: 7
+  vis_width_arcsec: 1.2
+  n_nods: 4
+# Numeric OB and name resolved in the bounded locator query, not from the paper.
+instrument: XSHOOTER
+telescope: ESO-VLT-U2
+ob_name: Refsdal_S1S2_2
+ob_id: '1230949'
+target: SN REFSDAL
+field: MACS1149
+metadata_utc: '2026-12-29'
+tap: https://archive.eso.org/tap_obs/async
+header: https://archive.eso.org/hdr?DpId=
+cal: https://archive.eso.org/calselector/v1/associations?dp_id=
+# No file endpoints. Only VIS is used for aperture and association checks.
