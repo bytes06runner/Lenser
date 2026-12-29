@@ -2067,3 +2067,12 @@ A warning also appeared on simple sums with known answers. Those sums
 were correct. The detector did much more complicated work, so checking
 a different numerical library still matters. The [warning audit](../generated/P6_D471_mac_audit.md)
 separates that question from whether the detector can find a hidden halo.
+
+### Why check the fit status separately?
+
+A calculation can return a number after the solver has run out of time
+or steps. We check the number and the solver's report separately. The
+[fixed controls](../research/P6_D471_numerics.md) ask whether the code
+recognizes success, stops on a failed attempt and rejects impossible
+numbers. A deliberate bad input tests the alarm. It tells us nothing
+about how often a fit failed on previous galaxies.

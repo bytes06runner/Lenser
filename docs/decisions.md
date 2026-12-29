@@ -6568,3 +6568,13 @@ latencies without drawing scenes, fitting models or changing thresholds.
 The receipt passed. Backend agreement and GPU costs remain open. Do
 not infer trained localization, authorize training or reopen a used
 fixture. Preserve the separate real-source and observational requirements.
+
+### D-471 · Register fixed numerical prerequisite
+
+The owner authorized a staged check subject to all scientific gates.
+[Protocol](research/P6_D471_numerics.md). Compare each warning site
+with scalar arithmetic. Test the real fit acceptance predicate using
+known statuses and explicit optimizer return faults. Require rejection
+of every failed attempt before scoring. Preserve the closed Mac checks
+and cancelled jobs. Stop on a failed control before any device job,
+training or scientific draw. No change to original choices or limits.

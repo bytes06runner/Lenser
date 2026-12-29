@@ -1,0 +1,17 @@
+registration: d471-fixed-algebra-v1
+parent: 9a8004aa7a8a3d5d37655c3872d80548036554dc
+scope: deterministic_algebra_and_failure_propagation_only
+platform_tag: d471-fixture-mac-v1
+original_tag: d471-fixture-v1
+backend: accelerate
+max_seconds: 285
+workers: 1
+no_scene_draws: true
+training_allowed: false
+reference: python_scalar_products_math_fsum
+exact: signed_integer_and_dyadic_projections
+roundoff: gamma_2n_plus_2_times_sum_abs_products
+ranks: zero_through_maximum_jacobian_width
+status_policy: reject_every_failed_attempt_including_detector_and_rejected_candidates
+nonfinite_policy: reject_nan_or_either_infinity
+decision: all_controls_required
