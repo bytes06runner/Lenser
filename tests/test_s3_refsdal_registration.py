@@ -122,3 +122,14 @@ def test_rotated_tan_against_independent_wcs():
             archived = record["measurements"]["pixels"][key][str(i)]
             assert not archived[0]
             np.testing.assert_allclose(xy, archived[1:3], atol=.0001, rtol=0)
+
+
+def test_commanded_reference_is_a_proximity_check_in_sky_units():
+    from scripts import s3_refsdal_registration_report as R
+    h = {"TEL TARG ALPHA": "080000.000", "TEL TARG DELTA": "-300000.000",
+         "CRVAL1": 120., "CRVAL2": -30., "CRPIX1": 5, "CRPIX2": 9,
+         "CTYPE1": "RA---TAN", "CTYPE2": "DEC--TAN",
+         "CD1_1": -1/3600, "CD1_2": 0, "CD2_1": 0, "CD2_2": 1/3600}
+    points = {"near": [True, 6, 9, 2], "far": [True, 3, 9, 3]}
+    d, key = R.target_distance(h, points, ["far", "near"])
+    assert key == "near" and d == pytest.approx(1.)

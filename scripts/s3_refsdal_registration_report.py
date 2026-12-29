@@ -90,7 +90,7 @@ def report(cache=False):
         h = {**heads[k], **inputs["extra"][k]}
         d, star = target_distance(h, m["pixels"][k], ids)
         print(f"\nAdditional dependence check. At the initial midpoint the nearest common motion "
-              f"candidate to the commanded TEL TARG coordinate is `{star}` at {d:.3f}″ "
+              f"candidate to the commanded TEL TARG coordinate is `{star}` at approximately {d:.2f}″ "
               f"nominal separation. Excluding it would leave {len(ids)-1}. "
               "Proximity cannot establish identity. The primary count retains it.")
 
