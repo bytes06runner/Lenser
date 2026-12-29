@@ -1813,3 +1813,13 @@ No new source assignment, model change or sealed access.
   cited records and focused checks passed. No detector result.
 - Wait for implementation and fixture approval. Full screen needs its
   own decision. No source credit, no new images or GPU and v3 sealed.
+
+## 2026-12-29 19:26 IST | P6 Stage 3 | D-471 fixture registration | 0f6448e
+
+- GPU permission for excluded fixtures only. Registered and pushed
+  `d471-fixture-v1` before submission. All static reviewers cleared
+  the corrected implementation. Clean suite and registration CI passed.
+- Existing job `srijeetbanerjee/lenser-d471-fixture-v1` v1 queued.
+  Retrieved the private script and verified its bytes against the
+  deployment. No attached data. Wait for receipt, do not resubmit.
+  Keep the [stop rules](research/P6_D471_fixture.md) and v3 seal.

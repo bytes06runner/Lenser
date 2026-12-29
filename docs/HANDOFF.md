@@ -1,7 +1,16 @@
 # HANDOFF
-Updated: 2026-12-29 18:42 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 19:26 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-471 excluded fixture approved, implemented and registered before
+  submission. Immutable tag `d471-fixture-v1` at
+  `0f6448e`. [Fixture contract](research/P6_D471_fixture.md) ·
+  [Audit](audits/P6_D471_fixture_review.md). Private Kaggle v1 was
+  submitted once. Await its receipt. **Do not submit again.**
+  No training, validation, calibration, screen draws, observational
+  inputs or v3 access. Keep AGENTS.md untracked.
+
+### Earlier proposal
 - D-471 proposal at `70b9c4e`. **GO for design review. BLOCKED for
   execution.** [Protocol](research/P6_D471.md) · [Proposed counts](generated/P6_D471_design.md) ·
   [Review](audits/P6_D471_review.md). Continued from `e74e53d` through
@@ -1336,16 +1345,10 @@ Updated: 2026-12-29 18:42 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-1. **STOP pending explicit approval.** The smallest request is
-   [implementation, registration and excluded fixtures only](research/P6_D471.md#approval-and-sequence).
-   No experiment runner or pre-registration tag yet. Reconcile prior
-   seeds and ancestry, licensed dependencies, isolated inputs and
-   deterministic components. Independent review before drawing.
-2. If authorized, verify the single-crop adapters, baseline parity,
-   transfer gradients, physics and optical convergence on the excluded
-   checks only. Report failures and projected costs. A pass allows
-   seeking separate approval for the full synthetic screen. Do not
-   reroll, tune, switch winners or infer performance from fixtures.
+1. Check the existing private job and verify the immutable receipt
+   against the tag. No second attempt after a draw. Save any failure.
+2. Full training stays blocked. Only a pass allows separate licence,
+   leakage and conservative resource review and a request for approval.
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1355,11 +1358,12 @@ Updated: 2026-12-29 18:42 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- Approve only the fixture stage under the [resource caps](../configs/p6_s3_d471_proposal_v1.yaml)?
-  No implicit training, external data, outreach, tagging before approval
-  or phase transition. Stop on a failed check.
+- The fixture was approved separately. No full training permission.
 
 ## Kaggle jobs
+- [D-471 private fixture v1](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-fixture-v1).
+  Local package record in `logs/private/d471run/pack.json`. CPU and
+  CUDA limits in [policy](../configs/p6_s3_d471_fixture_v1.yaml).
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
   in results/p6/s3_arc_dual_v1.json, cache in data/cache/s3_runs_20261219/dual-v1.
 - `lenser-p6-s3-arc-probe` v1 completed at `d244b92`. All checkpoints matched.
@@ -1376,6 +1380,14 @@ Updated: 2026-12-29 18:42 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-471 excluded fixture registration passed independent static review,
+  local unit checks, the clean suite and both registration CI runs
+  ([main](https://github.com/bytes06runner/Lenser/actions/runs/52533416787),
+  [tag](https://github.com/bytes06runner/Lenser/actions/runs/52533417160)).
+  The remote private script matched the submitted bytes, with GPU
+  enabled and no attached data or models. The reviewed deployment
+  is the isolated projection `fff919d`. Kaggle completion alone grants
+  no pass. Check the signed-off policy and replay evidence.
 - D-471 design reviewed independently for optics and mass conventions,
   statistical bounds, loss identification and provenance. A separate
   reader rechecked the baseline guards. Focused local tests and exact
@@ -1452,7 +1464,11 @@ Updated: 2026-12-29 18:42 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# D-471 proposal only. Read the approval gate before any implementation.
+# Read the recorded decision before considering any new work. Never resubmit.
+git rev-parse d471-fixture-v1
+cat docs/research/P6_D471_fixture.md docs/audits/P6_D471_fixture_review.md
+uvx --with six kaggle kernels status srijeetbanerjee/lenser-d471-fixture-v1
+# Earlier design
 cat docs/research/P6_D471.md docs/audits/P6_D471_review.md
 .venv/bin/python scripts/s3_d471_design.py | diff -u docs/generated/P6_D471_design.md -
 .venv/bin/python -m pytest -q tests/test_s3_d471_design.py tests/test_s3_d471_ancestry.py
