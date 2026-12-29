@@ -1997,3 +1997,17 @@ them can erase a common glow, and a bright star viewed through a wider
 opening cannot tell us how much galaxy light fell outside ours. We
 would need independent stars to check the position before measuring
 that light. [The decision](../research/P6_D468.md) keeps the test closed.
+
+### D-469 · Checking the telescope against stars
+
+Imagine placing a transparent map on a photo. If all the landmarks
+are on your right, a slight bend in the map on the left might go
+unnoticed. We wanted stars around the slit to line up the map, then
+different stars around it to check the result.
+
+The [calculation](../../scripts/s3_refsdal_registration.py) used a
+catalogue and the camera records to predict where the stars would fall.
+The [table](../generated/P6_refsdal_registration.md) shows the problem.
+Every shared star with measured motion lands on the same side. We
+stopped before opening the photos. That leaves the telescope's actual
+alignment unknown. It also leaves our small-halo score unchanged.

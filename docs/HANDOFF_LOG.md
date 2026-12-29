@@ -1768,3 +1768,18 @@ No new source assignment, model change or sealed access.
   inferred. Producer `9f59596`, result `dc284ba`, reader `8f29290`.
   Metadata only. No pixels, GPU, outreach or holdout access. Leave
   AGENTS.md untracked.
+
+## 2026-12-29 12:58 IST | P6 Stage 3 | D-469 | 7b57b1b
+
+- D-469 from `0a339d3`. **PASS for the calculation. BLOCKED
+  for actual slit alignment.** [Decision](research/P6_D469.md) ·
+  [Counts and offsets](generated/P6_refsdal_registration.md) ·
+  [Review](audits/P6_D469_review.md). The shared candidates with measured
+  motion all fall on the same side of the nominal slit centre. Padding
+  does not supply independent groups around it. No shift-only substitute.
+  The exposure filter history, slit transfer and extended-light tolerance
+  are unresolved. No new source, detector change or score.
+  Protocol `41d46d1`, producer `9380839`, archive `f42b3e6`, reader
+  `fcff370`, added tests `3015717`, final reader `7b57b1b`. Used header metadata
+  and public Gaia rows. No pixels, spectra, GPU, outreach or holdout
+  access. Keep AGENTS.md untracked.

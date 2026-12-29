@@ -440,3 +440,29 @@ FITS files, external catalogue rows or annotations acquired. ESO release
 dates and general rights leave actual retrieval untested. Verify any
 third-party templates, star references, Hubble material and independent
 reviewer records, including rejected cases, under their own terms.
+
+## D-469 · Gaia reference geometry
+
+**ESA/Gaia/DPAC.** This analysis uses European Space Agency
+[Gaia](https://www.cosmos.esa.int/gaia) mission data processed by the
+[Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium).
+National institutions fund DPAC, especially participants in the Gaia
+Multilateral Agreement. [ESA terms and credit](https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/)
+permit free use with credit. Preserve the prescribed acknowledgement
+and cite [mission](https://arxiv.org/abs/1609.04153),
+[release](https://arxiv.org/abs/2208.00211) and
+[astrometry](https://arxiv.org/abs/2012.03380) in any publication.
+No ESA endorsement implied.
+
+[Archived subset](../results/p6/s3_refsdal_registration_v1.json) includes
+the bounded ESA Gaia DR3 cone and count and the same selection from
+[GAVO's DR3 mirror](https://dc.g-vo.org/browse/gaia/q3). Same astrometry,
+no independent replication by the mirror. The archive preserves request
+parameters, receipt times, CSV bytes as ASCII strings and hashes.
+[Footprint and payload size](generated/P6_refsdal_registration.md).
+Only positions, source keys, solution flags, epoch, motions and parallax
+were used. No training labels or new galaxy samples. The
+[D-468 ESO records](#d-468--eso-refsdal-observing-metadata) supply the
+acquisition header cards under the same credit and reuse conditions.
+No pixel files or spectra retrieved. No new redistribution permission
+is inferred for any other dataset.

@@ -113,3 +113,10 @@ calibration links. Independent registration, continuum recovery and
 extended-source slit losses remain UNCLEAR. A displacement between
 nominal coordinates does not establish a pointing failure. No new
 foreground fraction, admitted source, geometry or blind detector result.
+
+[D-469](research/P6_D469.md) · [Projection](generated/P6_refsdal_registration.md) ·
+[Review](audits/P6_D469_review.md). PASS for failure of the specified
+disjoint reference geometry under the nominal and padded screens.
+Actual slit placement, foreground share and component positions remain
+UNCLEAR. No inference of mispointing or impossibility for all instruments.
+No added evaluation group, detector improvement or paper claim.

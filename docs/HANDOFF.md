@@ -1,7 +1,21 @@
 # HANDOFF
-Updated: 2026-12-29 05:56 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 12:58 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-469 from `0a339d3`. **PASS for the calculation. BLOCKED
+  for actual slit alignment.** [Decision](research/P6_D469.md) ·
+  [Counts and offsets](generated/P6_refsdal_registration.md) ·
+  [Review](audits/P6_D469_review.md). The shared candidates with measured
+  motion all fall on the same side of the nominal slit centre. Padding
+  does not supply independent groups around it. No shift-only substitute.
+  The exposure filter history, slit transfer and extended-light tolerance
+  are unresolved. No new source, detector change or score.
+  Protocol `41d46d1`, producer `9380839`, archive `f42b3e6`, reader
+  `fcff370`, added tests `3015717`, final reader `7b57b1b`. Used header metadata
+  and public Gaia rows. No pixels, spectra, GPU, outreach or holdout
+  access. Keep AGENTS.md untracked.
+
+### Prior checkpoint
 - D-468 from `4c12641`. **PASS for the OB2 metadata inventory. BLOCKED
   for independent photometry and geometry.** [Evidence and decision](research/P6_D468.md) ·
   [Computed inventory](generated/P6_refsdal_ob2.md) · [Review](audits/P6_D468_review.md).
@@ -1292,24 +1306,23 @@ Updated: 2026-12-29 05:56 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- STOP at D-468. The metadata-only approval is complete. No pixels,
-  new reference catalogue, contact, search or training authorized.
-  Keep v3 sealed. [Smallest next decision](research/P6_D468.md#smallest-next-decision).
-- Only with separate approval, check the acquisition filter history,
-  independent stellar references, epoch propagation and slit calibration.
-  Before acquisition images, freeze the error budget and held-back
-  star test. No science spectra. Stop if absolute registration has no
-  independent check.
-- Even after registration, require separate sky and extended-source
-  throughput evidence before [D-467 photometry](research/P6_D467.md).
-  Retire the [whole block](research/P6_D466.md#evidence-required-before-reopening).
-  Keep the [D-465 rule](research/P6_D465.md#the-single-item-needed-to-proceed),
+- STOP at D-469. The approved registration test failed the reference
+  check before image access. Do not download pixels, reuse the candidate
+  stars for a weaker fit, search more catalogues or start training.
+  [Decision for D-470](research/P6_D469.md#decision-for-d-470).
+- Reopen only for a concrete independent calibration of the actual slit
+  at each nod with signed uncertainties, shared covariance, resolved
+  filter history and a justified extended-light tolerance. A different
+  design needs approval. Keep v3 sealed.
+- A passing registration would still require [sky and spatial evidence](research/P6_D467.md)
+  and [real-pair validation](research/P6_D466.md#evidence-required-before-reopening).
+  Preserve the [D-465 rule](research/P6_D465.md#the-single-item-needed-to-proceed),
   [D-459 geometry gate](generated/P6_D459_geometry.md) and disjoint
   [D-453 comparison](research/P6_D453_comparison.md). No detector change.
 
 ## Open questions for Srijeet
-- The pending decision is whether to authorize a bounded acquisition
-  registration test. No data request, outreach or job is pending.
+- No pending image request or job. The missing item is independent
+  calibration evidence. The current approval cannot supply it.
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1328,6 +1341,9 @@ Updated: 2026-12-29 05:56 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-469 independent geometry and provenance checks reproduced the
+  failure. Both reader modes matched. Focused tests passed with the
+  network test disabled. [Audit and commands](audits/P6_D469_review.md).
 - D-468 focused tests passed with the network test disabled. Independent
   reviewers reproduced the pointing and calibration results. Both local
   replays matched. [Audit and commands](audits/P6_D468_review.md).
@@ -1385,6 +1401,10 @@ cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
 # Read the latest decision first. Only offline metadata checks here.
+cat docs/research/P6_D469.md docs/generated/P6_refsdal_registration.md docs/audits/P6_D469_review.md
+.venv/bin/python scripts/s3_refsdal_registration_report.py | diff -u docs/generated/P6_refsdal_registration.md -
+.venv/bin/python -m pytest -q tests/test_s3_refsdal_registration.py
+# Parent acquisition records
 cat docs/research/P6_D468.md docs/generated/P6_refsdal_ob2.md docs/audits/P6_D468_review.md
 .venv/bin/python scripts/s3_refsdal_ob2_report.py | diff -u docs/generated/P6_refsdal_ob2.md -
 .venv/bin/python -m pytest -q tests/test_s3_refsdal_ob2.py

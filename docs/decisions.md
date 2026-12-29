@@ -6460,3 +6460,23 @@ a direct foreground assignment. The simulated correction flags qualify
 the automatic atmospheric setting. Relative motion is consistent while
 absolute registration remains unresolved. No new data request, pixels,
 training or holdout access. Further work requires separate approval.
+
+## D-469 · Stop before fitting the Refsdal acquisition
+
+The owner approved the acquisition and reference-star test.
+[Protocol](research/P6_D469_protocol.md) fixed the geometry before the
+catalogue query. The [producer](../scripts/s3_refsdal_registration.py)
+checks separate counts and a mirror of the same release,
+propagates the Gaia entries, projects each rectangular field and tests
+for disjoint surrounding stars. The [reader](../scripts/s3_refsdal_registration_report.py)
+verifies the pinned archive and derives slit-relative coordinates and
+a supplementary acquisition-reference proximity check.
+[Tests](../tests/test_s3_refsdal_registration.py) include altered inputs,
+motion conventions, independent WCS projection and enclosure.
+
+The [results](generated/P6_refsdal_registration.md) fail even optimistic
+coverage. The same side of the detector supplies every common motion
+candidate. We rejected a weaker translation-only substitute. The
+[decision](research/P6_D469.md) keeps image access, spectral inference,
+source admission and detector development stopped on this route.
+No new threshold, holdout access or external contact.
