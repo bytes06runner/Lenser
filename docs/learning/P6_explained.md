@@ -2043,3 +2043,16 @@ The checker counts how often a fixed error limit might be crossed by chance
 using binomial probabilities. It also accounts for asking several questions
 at once. It cannot say how often a detector will succeed. We still need
 approval, software checks and independent evidence from real images.
+
+### What the D-471 fixture can tell us
+
+Imagine two pictures drawn with the same pencil, one with a tiny extra
+bend. If the pencil is too blunt, both drawings may look accurate while
+the bend itself comes out wrong. We draw more finely and check the bend
+separately. We also give the old detector each picture alone and check
+its answer after reversing the order.
+
+The [spatial checks](../research/P6_D471_fixture.md) use a practice map.
+They ask whether the penalty points at the intended false peak and whether
+switching the companion changes the learning signal. No weights are
+updated. Only a separate blind test could show that this helps find a halo.

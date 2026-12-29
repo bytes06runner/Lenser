@@ -119,3 +119,5 @@ entries:
   - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_C1_resample_euclid, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
   - {base_seed: 20261301, split_id: 4, dataset: p6_ladder_v2_C2_euclid_contrast, split: test, role: test, pairs_with: p6_ladder_v2_R0/test}
   - {base_seed: 20261301, split_id: 6, dataset: p6_ladder_v2_timing, split: design, role: sanity}
+  # D-471 KDF uses "fixture", not a P2 integer stream. Reserve its root as sanity only.
+  - {base_seed: 20261229471, split_id: 0, dataset: d471_procedural_v1, split: fixture, role: sanity}

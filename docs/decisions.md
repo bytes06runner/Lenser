@@ -6530,3 +6530,21 @@ cross-check ranks, angular coverage, budgets and execution refusal.
 historical solver metadata. [Independent review](audits/P6_D471_review.md).
 No empirical result or training approval. Ask first for the excluded
 fixture stage. Require separate authorization for a full screen.
+
+### D-471 · Approve the excluded engineering check only
+
+The owner authorized implementation, registration and a private GPU
+check. [Fixture contract](research/P6_D471_fixture.md) supersedes the
+proposal's CPU-only provision for this check. Keep the original duration
+and scientific gates. No training approval. A negative or partial receipt
+ends the check. A successful host exit only means a receipt may be available.
+
+The renderer checks an independent mass integral and compares both the
+images and their small difference with finer sampling. The historical
+detector takes detached single crops. The second pass rebuilds the grid,
+fields and decisions in reverse crop order. The spatial loss checks use
+hand-set logits and derivatives to distinguish matched from switched
+controls. The packer verifies permitted history, pins the old numerical
+kernels and projects only necessary blobs into an isolated repository.
+Verify the receipt against that projection before considering any further
+work. [Review](audits/P6_D471_fixture_review.md).

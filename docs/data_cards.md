@@ -506,3 +506,14 @@ No Tsang model licence, training release or pretrained weights assumed.
 The prospective model would be an independent implementation. Check
 licences again at the final revision before execution. No external
 source images, trained generators, Kaggle upload or acquired science data.
+
+### D-471 · Private fixture inputs
+
+Only Lenser procedural draws and hand-built algebra checks. No observed
+galaxies, bank images, catalogues, external models or copied training
+examples. The projected code retains the repository licence. The renderer
+uses the lenstronomy release above. NumPy, SciPy, scikit-learn and PyTorch
+use BSD-style licences, Astropy and Numba use BSD licences and PyYAML
+uses MIT. These are installed dependencies. Their distributions and CUDA
+libraries are excluded from the projection. Keep their original notices.
+The [scope](research/P6_D471_fixture.md) grants no real-source credit.
