@@ -417,3 +417,26 @@ ESO science, acquisition and calibration products and any ancillary
 templates for release status, acknowledgement requirements and rights
 to process, reproduce and share derivatives, including failed attempts.
 The same checks apply to any proposed independent comparison.
+
+## D-468 · ESO Refsdal observing metadata
+
+Based on observations collected at the European Southern Observatory
+under ESO programme 295.D-5014(A), with associated calibration programme
+60.A-9022(C). Source © ESO, [Science Archive Facility](https://archive.eso.org/),
+[Data Access Policy](https://archive.eso.org/cms/eso-data-access-policy.html),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The changes
+here select metadata fields, group links, transform coordinates and
+summarize measurement limits. No endorsement implied. No raw or processed
+science file is redistributed. Preserve original file headers and ESO
+credits in any future authorized distribution. Apply applicable programme,
+request and product acknowledgement rules before publication.
+
+The [manifest](../data/manifests/d468_ob2_v1.yaml) and [archive](../results/p6/s3_refsdal_ob2_v1.json)
+identify the observation, TAP queries, HTML header requests, CalSelector
+association requests and response hashes. The [inventory](generated/P6_refsdal_ob2.md)
+counts only the responses used for the analysis. [Audit](audits/P6_D468_review.md)
+describes discovery and exclusions. No images, preview files, spectra,
+FITS files, external catalogue rows or annotations acquired. ESO release
+dates and general rights leave actual retrieval untested. Verify any
+third-party templates, star references, Hubble material and independent
+reviewer records, including rejected cases, under their own terms.

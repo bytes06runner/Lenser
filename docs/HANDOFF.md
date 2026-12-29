@@ -1,7 +1,19 @@
 # HANDOFF
-Updated: 2026-12-29 01:02 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 05:56 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-468 from `4c12641`. **PASS for the OB2 metadata inventory. BLOCKED
+  for independent photometry and geometry.** [Evidence and decision](research/P6_D468.md) ·
+  [Computed inventory](generated/P6_refsdal_ob2.md) · [Review](audits/P6_D468_review.md).
+  The VIS pairs share acquisition and flux calibration. The nominal slit
+  positions disagree with the paper coordinate across the slit. The
+  linked acquisition filters differ from the paper description. No
+  independent sky or extended-light throughput bound. No missed target
+  inferred. Producer `9f59596`, result `dc284ba`, reader `8f29290`.
+  Metadata only. No pixels, GPU, outreach or holdout access. Leave
+  AGENTS.md untracked.
+
+### Prior checkpoint
 - D-467 from `5fbdbf5`. **BLOCKED for foreground measurement and geometry.**
   [Spectral evidence and test](research/P6_D467.md) ·
   [Independent review](audits/P6_D467_review.md).
@@ -1280,23 +1292,24 @@ Updated: 2026-12-29 01:02 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- STOP at D-467. Only with explicit owner approval, check metadata
-  for [X-shooter OB2](research/P6_D467.md#one-proposed-test-subject-to-approval).
-  Require original on and offset exposures, independent acquisition
-  astrometry, sky and calibration support, lineage and rights. No
-  contact, generic search, data request or pixel access now.
-- If that gate passes, register the bounded spectral test, controls
-  and uncertainty limits before separate pixel approval. An aperture
-  constraint alone cannot qualify a map. Preserve the [D-466 spatial
-  checks and block retirement](research/P6_D466.md#evidence-required-before-reopening).
-- Keep the [D-465 reopening rule](research/P6_D465.md#the-single-item-needed-to-proceed),
+- STOP at D-468. The metadata-only approval is complete. No pixels,
+  new reference catalogue, contact, search or training authorized.
+  Keep v3 sealed. [Smallest next decision](research/P6_D468.md#smallest-next-decision).
+- Only with separate approval, check the acquisition filter history,
+  independent stellar references, epoch propagation and slit calibration.
+  Before acquisition images, freeze the error budget and held-back
+  star test. No science spectra. Stop if absolute registration has no
+  independent check.
+- Even after registration, require separate sky and extended-source
+  throughput evidence before [D-467 photometry](research/P6_D467.md).
+  Retire the [whole block](research/P6_D466.md#evidence-required-before-reopening).
+  Keep the [D-465 rule](research/P6_D465.md#the-single-item-needed-to-proceed),
   [D-459 geometry gate](generated/P6_D459_geometry.md) and disjoint
-  [D-453 comparison](research/P6_D453_comparison.md). No pilot source
-  may enter those samples. No detector changes. Keep v3 sealed.
+  [D-453 comparison](research/P6_D453_comparison.md). No detector change.
 
 ## Open questions for Srijeet
-- The only pending owner decision is whether to authorize a metadata-only
-  check of the OB2 inputs. No pending run or outreach.
+- The pending decision is whether to authorize a bounded acquisition
+  registration test. No data request, outreach or job is pending.
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1315,6 +1328,9 @@ Updated: 2026-12-29 01:02 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-468 focused tests passed with the network test disabled. Independent
+  reviewers reproduced the pointing and calibration results. Both local
+  replays matched. [Audit and commands](audits/P6_D468_review.md).
 - D-467 focused tests and pinned report replays passed. Independent
   reviewers checked the literature and conditional mathematics. All
   kept execution blocked. [Scope](audits/P6_D467_review.md).
@@ -1368,7 +1384,11 @@ Updated: 2026-12-29 01:02 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Start here. The evidence gate is closed. Older commands below are historical.
+# Read the latest decision first. Only offline metadata checks here.
+cat docs/research/P6_D468.md docs/generated/P6_refsdal_ob2.md docs/audits/P6_D468_review.md
+.venv/bin/python scripts/s3_refsdal_ob2_report.py | diff -u docs/generated/P6_refsdal_ob2.md -
+.venv/bin/python -m pytest -q tests/test_s3_refsdal_ob2.py
+# Historical context follows. The evidence gate is closed.
 cat docs/research/P6_D467.md docs/audits/P6_D467_review.md docs/research/P6_D466.md
 .venv/bin/python -m pytest -q tests/test_foreground_share.py tests/test_s3_refsdal_ancestry.py
 # Older development checks follow. Do not run this whole block.

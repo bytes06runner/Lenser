@@ -105,3 +105,11 @@ PASS for a published foreground trace and the conditional aperture
 calculation. The foreground share of the ACS image and the host
 centre remain UNCLEAR. No independent component map, eligible group,
 detector improvement or new paper claim.
+
+[D-468](research/P6_D468.md) · [Inventory](generated/P6_refsdal_ob2.md) ·
+[Audit](audits/P6_D468_review.md). PASS for identification of the
+pre-subtraction OB2 exposures, relative motion and the current visible-arm
+calibration links. Independent registration, continuum recovery and
+extended-source slit losses remain UNCLEAR. A displacement between
+nominal coordinates does not establish a pointing failure. No new
+foreground fraction, admitted source, geometry or blind detector result.

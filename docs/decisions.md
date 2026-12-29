@@ -6441,3 +6441,22 @@ mixture raises an error. The tests use algebraic examples only.
 BLOCKED for measurement and geometry. Even an exact aperture sum can
 hide a shift of the host centre. Keep the original block intact, the
 detector frozen and the holdout sealed. No acquisition or outreach.
+
+## D-468 · Retain the OB2 raw pairs and stop at absolute registration
+
+[Evidence](research/P6_D468.md) · [Inventory](generated/P6_refsdal_ob2.md) ·
+[Independent review](audits/P6_D468_review.md)
+
+The metadata reader joins the science templates across UTC midnight.
+It checks the night tally, traces each visible-arm calibration tree to
+the same flux standard, and compares the nominal slit coordinates with
+the paper. The report recomputes from the saved fields, checks the
+frozen observation block and optionally verifies the local metadata.
+A different OB key cannot make this a new galaxy.
+
+Both nods targeted the object. Shared response calibration, uncertain sky
+and a difference between acquisition header filters and the paper prevent
+a direct foreground assignment. The simulated correction flags qualify
+the automatic atmospheric setting. Relative motion is consistent while
+absolute registration remains unresolved. No new data request, pixels,
+training or holdout access. Further work requires separate approval.

@@ -1755,3 +1755,16 @@ No new source assignment, model change or sealed access.
   independent contrast and colour intervals. No Refsdal fraction,
   position, new group or detector improvement measured. No acquisition,
   outreach, training, GPU or holdout access. Leave AGENTS.md untracked.
+
+## 2026-12-29 05:56 IST | P6 Stage 3 | D-468 | 8f29290
+
+- D-468 from `4c12641`. **PASS for the OB2 metadata inventory. BLOCKED
+  for independent photometry and geometry.** [Evidence and decision](research/P6_D468.md) ·
+  [Computed inventory](generated/P6_refsdal_ob2.md) · [Review](audits/P6_D468_review.md).
+  The VIS pairs share acquisition and flux calibration. The nominal slit
+  positions disagree with the paper coordinate across the slit. The
+  linked acquisition filters differ from the paper description. No
+  independent sky or extended-light throughput bound. No missed target
+  inferred. Producer `9f59596`, result `dc284ba`, reader `8f29290`.
+  Metadata only. No pixels, GPU, outreach or holdout access. Leave
+  AGENTS.md untracked.

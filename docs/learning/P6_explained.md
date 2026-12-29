@@ -1982,3 +1982,18 @@ amount for the strip, we can assign too much light on the left and too
 little on the right. That can move the apparent centre. [D-467](../research/P6_D467.md)
 explains why seeing the foreground in the published spectrum helps
 choose a test but leaves the small-halo search unchanged.
+
+### D-468 · Knowing how far a telescope moved
+
+Imagine sliding a narrow window over a picture. The ruler tells us how
+far we moved the window. If we placed it wrong at the start, every move
+can agree with the ruler while the view stays shifted.
+
+[The measurement script](../../scripts/s3_refsdal_ob2.py) reads the
+telescope records and checks the moves. The [report](../generated/P6_refsdal_ob2.md)
+compares them with the starting position and checks which calibration
+files the exposures share. Both views were aimed at the galaxy. Subtracting
+them can erase a common glow, and a bright star viewed through a wider
+opening cannot tell us how much galaxy light fell outside ours. We
+would need independent stars to check the position before measuring
+that light. [The decision](../research/P6_D468.md) keeps the test closed.
