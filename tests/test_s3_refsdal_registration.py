@@ -53,3 +53,33 @@ def test_no_enclosure_in_second_view():
     frames = {k: {str(i): (True, i, i*i, 1) for i in range(6)} for k in "AB"}
     result = S.geometry(frames, dict(A=[1, 2], B=[-1, -1]), 0)
     assert result["shift_count_only"] and result["enclosing_triples"] == 0
+
+
+def test_frozen_screen_and_single_input_tamper():
+    from scripts import s3_refsdal_registration_report as R
+    c, data, m = R.verify()
+    assert m["screens"][-1]["partition"] is None
+    # The common motion candidates cannot enclose the slit in either image.
+    heads, _ = S.headers()
+    for key, positions in m["pixels"].items():
+        assert all(positions[i][1] > float(heads[key]["SEQ AG XCEN"])
+                   for i in m["screens"][-1]["common_motion"])
+    data["tables"]["async9_stars"]["csv"] += "\n"
+    with pytest.raises(ValueError, match="receipt"):
+        S.catalogue(data, c, heads[max(heads)])
+
+
+def test_different_query_and_wrong_denominator_rejected():
+    from scripts import s3_refsdal_registration_report as R
+    c, r = R.R.verified(S.OUT, R.PIN)
+    data = r["inputs"]
+    heads, _ = S.headers()
+    h = heads[max(heads)]
+    item = data["tables"]["gavo_count"]
+    item["csv"] = "nrows\r\n0\r\n"
+    item["sha256"] = S.sha256(item["csv"].encode("ascii")).hexdigest()
+    with pytest.raises(ValueError, match="reconcile"):
+        S.catalogue(data, c, h)
+    item["spec"]["params"]["QUERY"] += " "
+    with pytest.raises(ValueError, match="unexpected Gaia request"):
+        S.catalogue(data, c, h)
