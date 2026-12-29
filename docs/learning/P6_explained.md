@@ -2085,3 +2085,15 @@ slope. Limiting a proposed step can make an infinite slope look like
 a finite step. We need to check the slope before applying that limit.
 The [controls](../generated/P6_D471_numerics.md) tested the alarm.
 They cannot tell us whether a previous galaxy fit had either problem.
+
+### How can we add a safety check without changing the answer?
+
+The [guard](../src/lenser/d471_safety.py) watches a private copy of
+the calculation. It returns each valid number unchanged. Each time
+the solver tries to fit a patch of light, the guard records how that
+attempt ended. Even a discarded patch must have a valid fit. The
+[comparison](../src/lenser/d471_safety_controls.py) gives the original
+and checked calculations the same inputs. It compares their settings,
+steps, outputs and tied winners. We deliberately feed in bad values
+to see exactly where the guard stops. These checks cannot say whether
+the detector can find a smaller halo.

@@ -6590,3 +6590,14 @@ training and screening. Preserve the failure record and all earlier
 results. Any future guard needs a prospective review and must reject
 invalid raw gradients before clipping and account for every attempted
 fit. No change to the detector, scientific choices or real-source gates.
+
+### D-471 · Register separate optimizer safety controls
+
+After the owner reviewed the numerical stop, authorize only the
+[prospective safety check](research/P6_D471_safety.md). Keep the
+frozen detector unchanged. Check every optimizer attempt before reuse,
+including discarded candidates on both planes. Inspect raw derivatives
+before projection and each visible intermediate before consumption.
+Require exact valid-path agreement and correct rejection at the injected
+fault. Keep the original negative evidence. Stop before further work
+even on a pass and present the bounded comparison for approval.

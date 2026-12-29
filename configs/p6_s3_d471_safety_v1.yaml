@@ -1,0 +1,30 @@
+registration: d471-numerical-safety-v1
+parent: 30a90cf3231d5d4c5d8cbd5db60c3bf113b847a7
+previous: 8bf774fbe28bcb097c7a058f3bfc10079b418364
+scope: fixed_algebra_and_optimizer_controls_only
+closed_controls: read_archived_failure_names_only
+science_inputs: forbidden
+training: forbidden
+backend: accelerate
+workers: 1
+max_seconds: 285
+valid:
+  empty: [0, null]
+  immediate_discard: [3, 1]
+  retained_then_discard: [4, 3]
+  all_attempted: [4, null]
+  worse_discard: [3, 2, true]
+historical_controls: [detector_first_limit, detector_last_limit, jac_nan, jac_posinf, jac_neginf]
+negative_count: 199
+roster:
+  stages: [rigid, flexible, slope, source_first, source_last, detector_first, detector_last, initial, continued]
+  all: [limit, false_success, wrong_status, infeasible, callback]
+  trf: [x, fun, jac, grad, cost, optimality]
+  bounded: [x, fun, jac, fixed]
+  nonfinite: [nan, neginf, posinf]
+  additional: [source_last_truncated, detector_last_truncated, initial_nonzero, continued_nonzero]
+parity: exact_values_status_digests_maps_and_all_leaders
+faults: each_call_including_retained_and_equal_cost_discard_on_both_planes
+veto: any_missing_control_or_failure_or_unexpected_warning
+warning_policy: retain_matmul_runtime_warnings_and_check_materialized_values
+next: proposal_only
