@@ -1,0 +1,5551 @@
+{
+  "provenance": {
+    "config": {
+      "archived_messages": {
+        "divide by zero encountered in matmul": 29,
+        "invalid value encountered in matmul": 29,
+        "overflow encountered in matmul": 29
+      },
+      "baseline": {
+        "baseline": {
+          "angles": 20,
+          "banks": [
+            "both_fine",
+            "small_fine"
+          ],
+          "commit": "58ca0b74697175cff9cfa9be11a67e76a2bf31fb",
+          "concentration": 15,
+          "config_record": "results/p6/s3_arc_scale_v1_01.json",
+          "config_record_sha256": "c6c2b06a6ccff7d169243a30ab7ab878eb6d715656546080470a9086fdd2fca7",
+          "descriptive": [
+            "reference_coarse"
+          ],
+          "fit_sampling": 2,
+          "mass_fraction": 0.5,
+          "max_nfev": 140,
+          "null_vector": "initial",
+          "parent_msun": 1000000000,
+          "radii_arcsec": [
+            0.7,
+            1.0,
+            1.3,
+            1.6
+          ],
+          "scan_extras": {
+            "knot_scales": [
+              0.02,
+              0.05
+            ],
+            "peaks": 6
+          },
+          "score": "guarded",
+          "solver": {
+            "amplitude_bound": 15.0,
+            "components": 4,
+            "ftol": 0.0001,
+            "max_strength": 1.5,
+            "min_peak": 3.0,
+            "position_bound": 3.5,
+            "scale_arcsec": 0.02,
+            "shortlist": 3,
+            "tol": 5e-06
+          },
+          "source_fit": {
+            "initial_steps": 2400,
+            "nodes": 89,
+            "refine_steps": 1200,
+            "smooth_width": 0.08,
+            "spacing": 0.04
+          },
+          "subdivision": 2,
+          "truncation_rs": 3
+        },
+        "decision": {
+          "absolute_recovery_floor": "0.20",
+          "armwise_false_alarm_cap": "0.10",
+          "family_error": "0.05",
+          "lift_probability_floor": "0.50",
+          "max_failures": 0,
+          "max_lift_loss": "0.05",
+          "min_observed_gain": "0.15",
+          "tail": "0.001",
+          "tolerance_arcsec": 0.3
+        },
+        "holdout": "sealed",
+        "input_data": [],
+        "learning": {
+          "blocks_per_update": 8,
+          "candidate": "paired",
+          "channels": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "coefficient": 0.25,
+          "disk_radius_pixels": 2,
+          "epochs": 20,
+          "lr": 0.0003,
+          "margin": 1,
+          "methods": [
+            "disk",
+            "rival",
+            "swapped",
+            "paired"
+          ],
+          "weight_decay": 0.0001
+        },
+        "limits": {
+          "authorized": false,
+          "cpu_workers": 4,
+          "disk_gb": 4,
+          "fixture_cpu_minutes": 15,
+          "kaggle_cpu_wall_hours_including_fixtures": 10,
+          "kaggle_single_gpu_hours": 5
+        },
+        "physics": {
+          "M200c_before_truncation_msun": 500000000,
+          "concentration": [
+            10,
+            20
+          ],
+          "density_slope": [
+            1.85,
+            2.15
+          ],
+          "einstein_arcsec": [
+            0.85,
+            1.35
+          ],
+          "flat_lcdm": {
+            "H0": 70,
+            "Ob0": 0.05,
+            "Om0": 0.3
+          },
+          "injection_radius_arcsec": [
+            0.65,
+            1.55
+          ],
+          "lens_axis_ratio": [
+            0.68,
+            0.96
+          ],
+          "observation": {
+            "crop": 56,
+            "fwhm_arcsec": 0.151,
+            "pixels": 96,
+            "read_e": 4,
+            "sampling": 4,
+            "scale_arcsec": 0.08,
+            "seconds": 5400,
+            "sky_mag_arcsec2": 22.3,
+            "zp": 25.96
+          },
+          "redshifts": [
+            0.5,
+            1.0
+          ],
+          "shear_amplitude": [
+            0,
+            0.07
+          ],
+          "truncation_rs": [
+            2,
+            5
+          ]
+        },
+        "prior_access": "forbidden",
+        "protocol": "docs/research/P6_D471.md",
+        "real_groups_credited": 0,
+        "scope": "synthetic_independent_draws_only",
+        "sources": {
+          "axis_ratio": [
+            0.5,
+            0.95
+          ],
+          "calibration_groups": 128,
+          "evaluation_groups": 640,
+          "families": {
+            "calibration": [
+              "twist"
+            ],
+            "fixture": [
+              "check"
+            ],
+            "learn": [
+              "radial",
+              "oval"
+            ],
+            "screen": [
+              "twist"
+            ]
+          },
+          "fixture": {
+            "axis_ratio": 1,
+            "modulation": 0
+          },
+          "fixture_groups": 8,
+          "master": 20261229471,
+          "modulation": [
+            0.35,
+            0.75
+          ],
+          "namespace": "lenser/D471/procedural/v1",
+          "order_seed": 471292,
+          "other_sources_per_block": 1,
+          "scale_arcsec": [
+            0.085,
+            0.19
+          ],
+          "source_ab": [
+            19.5,
+            21.5
+          ],
+          "source_offset_max_arcsec": 0.2,
+          "training_blocks": 4096,
+          "training_seed": 471291,
+          "training_sources_per_block": 2
+        },
+        "status": "PROPOSED_ONLY"
+      },
+      "expressions": {
+        "arc_null.py:29": "bias = (prior@params)@coef",
+        "arc_null.py:30": "center = r@q",
+        "arc_null.py:32": "robust = np.maximum(1.,r*r)@(q*q)",
+        "halo_scan.py:19": "signal = templates - q@(q.T@templates)",
+        "halo_scan.py:20": "r = residual - q@(q.T@residual)",
+        "halo_scan.py:24": "return (r@signal)/norms",
+        "inference_gate.py:48": "u = self.x - dx @ params[4:]",
+        "inference_gate.py:49": "v = self.y - dy @ params[4:]",
+        "joint_light.py:32": "return (f.x-f.dx@p[4:15]-f.x*change, f.y-f.dy@p[4:15]-f.y*change, scale)",
+        "positive_refit.py:106": "lens = gx@self.dx+gy@self.dy",
+        "positive_refit.py:109": "slope = -x[2]*(radial@log)",
+        "positive_refit.py:110": "amplitude = gx@field[0]+gy@field[1]",
+        "positive_refit.py:111": "return .5*(residual@residual)+penalty, np.r_[lens, slope, amplitude, g]",
+        "positive_refit.py:93": "u = self.f.x*(1.-change)-self.dx@x[:11]-x[12]*field[0]",
+        "positive_refit.py:94": "v = self.f.y*(1.-change)-self.dy@x[:11]-x[12]*field[1]"
+      },
+      "inputs": {
+        "LICENSE": "84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439",
+        "configs/p6_s3_d471_fixture_v1.yaml": "d2ceede9d6c9823c25f5a37e6657a056c6f46f046217474032ca06d9d927b264",
+        "configs/p6_s3_d471_mac_v1.yaml": "d3e2939d74e374b4423490bbd0b57a9c98f6ff3b12d73c22c496345f02816d87",
+        "configs/p6_s3_d471_proposal_v1.yaml": "c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8",
+        "results/p6/s3_d471_mac_arithmetic_v1.json": "2cb808912092657a16ad3e4780be36d1adf7bd183e01641291f7be22ab04bc92",
+        "scripts/s3_d471_fixture.py": "28b647d0f15230d12e5936f0760917f3854db4113eea132421f9385d7b09fa6c",
+        "src/lenser/__init__.py": "697091a2efec43589843788d5655ba56b82f11f22b2165a1e2257a1d4d35e5eb",
+        "src/lenser/arc_null.py": "598cdbb743bde7355f911630650c61b2c506af130739b4f11e15d30c877ce997",
+        "src/lenser/arc_prediction.py": "35b021a1d5ed759d533184d8ba6167d207ce0d0d722a7fc70dfe57e293fe70df",
+        "src/lenser/arc_scale.py": "1ff2b963afe4acb7b24c9c9ff93cd674396fa96a65b03768cc4d359f2a30fe2a",
+        "src/lenser/d471_guard.py": "41fc4735177ea311977e6231d42047d225a3bc6710c2a2901b58e0c4584d3530",
+        "src/lenser/d471_render.py": "8ffe7c25429f0c62e06831e5de8a59358542cdc8860c214a128efb0da4a01963",
+        "src/lenser/d471_spatial.py": "6def95e49f4096b999d6cefdb0ed615b171a07ad66dd98166e87216972f1648c",
+        "src/lenser/halo_scan.py": "690428f89d719a7b88564a65a4c8c15a178ae2749198f20db0d19b0ea7d657d2",
+        "src/lenser/hashing.py": "cad6cfd33b1540224861d6374919ac0ea414c6d326b779fbcad055e6d27beec1",
+        "src/lenser/inference_gate.py": "a4bdf9f4c04f5e4d01d76e47fe1fc20f76ace9af6d47fff98ed13afea89dead3",
+        "src/lenser/joint_light.py": "0699a3372b8e0769be62c4a6f855540769821e84871466e63f81a707bb5c9627",
+        "src/lenser/local_sensitivity.py": "d27ea2e4ecac596372e633d08af8017cd6a64021388ea71d5eaae810703686e3",
+        "src/lenser/positive_refit.py": "56074ac346a31effa936ce1feda95e30801fea3cbc971a15b5b88a305509390d",
+        "src/lenser/provenance.py": "7c1c1f9d9211ddee895c6f30b981b81b539023e6b604ee2b0ce14e87694de0e0",
+        "src/lenser/refinement.py": "680cdea7638273ac45e8befaf30255f698ecd3a2499d81d1ebd9784410f250e8",
+        "src/lenser/results_io.py": "a5379816cd56f596135f38802955be7cf5d2f987549f807ac120fca79287719f",
+        "src/lenser/source_grid.py": "3388db73b25886a495ccab168087a2c752d4be52dd1eb37be8e8274fc7cad8bb"
+      },
+      "plan": {
+        "backend": "accelerate",
+        "decision": "all_controls_required",
+        "exact": "signed_integer_and_dyadic_projections",
+        "max_seconds": 285,
+        "no_scene_draws": true,
+        "nonfinite_policy": "reject_nan_or_either_infinity",
+        "original_tag": "d471-fixture-v1",
+        "parent": "9a8004aa7a8a3d5d37655c3872d80548036554dc",
+        "platform_tag": "d471-fixture-mac-v1",
+        "ranks": "zero_through_maximum_jacobian_width",
+        "reference": "python_scalar_products_math_fsum",
+        "registration": "d471-fixed-algebra-v1",
+        "roundoff": "gamma_2n_plus_2_times_sum_abs_products",
+        "scope": "deterministic_algebra_and_failure_propagation_only",
+        "status_policy": "reject_every_failed_attempt_including_detector_and_rejected_candidates",
+        "training_allowed": false,
+        "workers": 1
+      },
+      "tests": {
+        "deflection_radii_rs": [
+          0.1,
+          1,
+          10
+        ],
+        "relative_change": 0.1,
+        "relative_clean": 0.01,
+        "relative_deflection": 0.0001,
+        "replay_atol": 1e-08,
+        "replay_rtol": 1e-06,
+        "violations_allowed": 0
+      }
+    },
+    "config_sha256": "a8343e7bfbcca93eeb1681112626995954ad22cf2fefbc719c2a6821a04fba16",
+    "created_utc": "2026-12-29T18:19:40+00:00",
+    "dataset_version": "D471 fixed arithmetic controls v1",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d471_numerics.py",
+      "sha256": "0cf975c336defc82cd91f6cafe99ae662dbdc36a76d55a84020ce168241fd94e",
+      "tracked": true
+    },
+    "git_commit": "8bf774fbe28bcb097c7a058f3bfc10079b418364",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.3",
+      "coverage": "7.13.4",
+      "lenstronomy": "1.14.3",
+      "numba": "0.68.1",
+      "numpy": "2.1.3",
+      "pyyaml": "6.0.3",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.3"
+    },
+    "python_version": "3.13.15",
+    "seed": 20261229471
+  },
+  "results": {
+    "algebra": {
+      "leaders_equal": true,
+      "max_rank": 28,
+      "max_score_error": 1.6930901125533637e-15,
+      "products": [
+        {
+          "entries": 12544,
+          "exact": false,
+          "left": [
+            12544,
+            7
+          ],
+          "max_abs": 5.684341886080802e-14,
+          "right": [
+            7
+          ],
+          "site": "inference_gate.py:48",
+          "strides": [
+            [
+              8,
+              200704
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 12544,
+          "exact": false,
+          "left": [
+            12544,
+            11
+          ],
+          "max_abs": 2.2737367544323206e-13,
+          "right": [
+            11
+          ],
+          "site": "inference_gate.py:48",
+          "strides": [
+            [
+              8,
+              200704
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 12544,
+          "exact": false,
+          "left": [
+            12544,
+            11
+          ],
+          "max_abs": 2.2737367544323206e-13,
+          "right": [
+            11
+          ],
+          "site": "joint_light.py:32",
+          "strides": [
+            [
+              8,
+              200704
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 12544,
+          "exact": false,
+          "left": [
+            12544,
+            11
+          ],
+          "max_abs": 1.1368683772161603e-13,
+          "right": [
+            11
+          ],
+          "site": "positive_refit.py:93",
+          "strides": [
+            [
+              88,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 11,
+          "exact": false,
+          "left": [
+            12544
+          ],
+          "max_abs": 1.862645149230957e-09,
+          "right": [
+            12544,
+            11
+          ],
+          "site": "positive_refit.py:106",
+          "strides": [
+            [
+              8
+            ],
+            [
+              88,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1,
+          "exact": true,
+          "left": [
+            12544
+          ],
+          "max_abs": 0.0,
+          "right": [
+            12544
+          ],
+          "site": "positive_refit.py:110",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1,
+          "exact": false,
+          "left": [
+            12544
+          ],
+          "max_abs": 1.862645149230957e-09,
+          "right": [
+            12544
+          ],
+          "site": "positive_refit.py:110",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 12544,
+          "exact": false,
+          "left": [
+            12544,
+            7
+          ],
+          "max_abs": 1.1368683772161603e-13,
+          "right": [
+            7
+          ],
+          "site": "inference_gate.py:49",
+          "strides": [
+            [
+              8,
+              200704
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 12544,
+          "exact": false,
+          "left": [
+            12544,
+            11
+          ],
+          "max_abs": 2.2737367544323206e-13,
+          "right": [
+            11
+          ],
+          "site": "inference_gate.py:49",
+          "strides": [
+            [
+              8,
+              200704
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 12544,
+          "exact": false,
+          "left": [
+            12544,
+            11
+          ],
+          "max_abs": 2.2737367544323206e-13,
+          "right": [
+            11
+          ],
+          "site": "joint_light.py:32",
+          "strides": [
+            [
+              8,
+              200704
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 12544,
+          "exact": false,
+          "left": [
+            12544,
+            11
+          ],
+          "max_abs": 9.094947017729282e-13,
+          "right": [
+            11
+          ],
+          "site": "positive_refit.py:94",
+          "strides": [
+            [
+              88,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 11,
+          "exact": false,
+          "left": [
+            12544
+          ],
+          "max_abs": 2.9802322387695312e-08,
+          "right": [
+            12544,
+            11
+          ],
+          "site": "positive_refit.py:106",
+          "strides": [
+            [
+              8
+            ],
+            [
+              88,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1,
+          "exact": true,
+          "left": [
+            12544
+          ],
+          "max_abs": 0.0,
+          "right": [
+            12544
+          ],
+          "site": "positive_refit.py:110",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1,
+          "exact": false,
+          "left": [
+            12544
+          ],
+          "max_abs": 1.862645149230957e-09,
+          "right": [
+            12544
+          ],
+          "site": "positive_refit.py:110",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1,
+          "exact": false,
+          "left": [
+            12544
+          ],
+          "max_abs": 0.0,
+          "right": [
+            12544
+          ],
+          "site": "positive_refit.py:109",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "positive_refit.py:111",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 0,
+          "exact": true,
+          "left": [
+            0,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            0
+          ],
+          "max_abs": 0.0,
+          "right": [
+            0,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 0,
+          "exact": true,
+          "left": [
+            0,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            0
+          ],
+          "max_abs": 0.0,
+          "right": [
+            0
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              0
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            1,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            1
+          ],
+          "max_abs": 0.0,
+          "right": [
+            1,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 1,
+          "exact": true,
+          "left": [
+            1,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            1
+          ],
+          "max_abs": 0.0,
+          "right": [
+            1
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 160,
+          "exact": true,
+          "left": [
+            2,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            2
+          ],
+          "max_abs": 0.0,
+          "right": [
+            2,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 2,
+          "exact": true,
+          "left": [
+            2,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            2
+          ],
+          "max_abs": 0.0,
+          "right": [
+            2
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 240,
+          "exact": true,
+          "left": [
+            3,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            3
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3,
+          "exact": true,
+          "left": [
+            3,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            3
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 320,
+          "exact": true,
+          "left": [
+            4,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            4
+          ],
+          "max_abs": 0.0,
+          "right": [
+            4,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 4,
+          "exact": true,
+          "left": [
+            4,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            4
+          ],
+          "max_abs": 0.0,
+          "right": [
+            4
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 400,
+          "exact": true,
+          "left": [
+            5,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            5
+          ],
+          "max_abs": 0.0,
+          "right": [
+            5,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 5,
+          "exact": true,
+          "left": [
+            5,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            5
+          ],
+          "max_abs": 0.0,
+          "right": [
+            5
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 480,
+          "exact": true,
+          "left": [
+            6,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            6
+          ],
+          "max_abs": 0.0,
+          "right": [
+            6,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 6,
+          "exact": true,
+          "left": [
+            6,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            6
+          ],
+          "max_abs": 0.0,
+          "right": [
+            6
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 560,
+          "exact": true,
+          "left": [
+            7,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            7
+          ],
+          "max_abs": 0.0,
+          "right": [
+            7,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 7,
+          "exact": true,
+          "left": [
+            7,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {}
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            7
+          ],
+          "max_abs": 0.0,
+          "right": [
+            7
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 640,
+          "exact": true,
+          "left": [
+            8,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            8
+          ],
+          "max_abs": 0.0,
+          "right": [
+            8,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 8,
+          "exact": true,
+          "left": [
+            8,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            8
+          ],
+          "max_abs": 0.0,
+          "right": [
+            8
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 720,
+          "exact": true,
+          "left": [
+            9,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            9
+          ],
+          "max_abs": 0.0,
+          "right": [
+            9,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 9,
+          "exact": true,
+          "left": [
+            9,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            9
+          ],
+          "max_abs": 0.0,
+          "right": [
+            9
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 800,
+          "exact": true,
+          "left": [
+            10,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            10
+          ],
+          "max_abs": 0.0,
+          "right": [
+            10,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 10,
+          "exact": true,
+          "left": [
+            10,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            10
+          ],
+          "max_abs": 0.0,
+          "right": [
+            10
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 880,
+          "exact": true,
+          "left": [
+            11,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            11
+          ],
+          "max_abs": 0.0,
+          "right": [
+            11,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 11,
+          "exact": true,
+          "left": [
+            11,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            11
+          ],
+          "max_abs": 0.0,
+          "right": [
+            11
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 960,
+          "exact": true,
+          "left": [
+            12,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            12
+          ],
+          "max_abs": 0.0,
+          "right": [
+            12,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 12,
+          "exact": true,
+          "left": [
+            12,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            12
+          ],
+          "max_abs": 0.0,
+          "right": [
+            12
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1040,
+          "exact": true,
+          "left": [
+            13,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            13
+          ],
+          "max_abs": 0.0,
+          "right": [
+            13,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 13,
+          "exact": true,
+          "left": [
+            13,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            13
+          ],
+          "max_abs": 0.0,
+          "right": [
+            13
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1120,
+          "exact": true,
+          "left": [
+            14,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            14
+          ],
+          "max_abs": 0.0,
+          "right": [
+            14,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 14,
+          "exact": true,
+          "left": [
+            14,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            14
+          ],
+          "max_abs": 0.0,
+          "right": [
+            14
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1200,
+          "exact": true,
+          "left": [
+            15,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            15
+          ],
+          "max_abs": 0.0,
+          "right": [
+            15,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 15,
+          "exact": true,
+          "left": [
+            15,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            15
+          ],
+          "max_abs": 0.0,
+          "right": [
+            15
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1280,
+          "exact": true,
+          "left": [
+            16,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            16
+          ],
+          "max_abs": 0.0,
+          "right": [
+            16,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 16,
+          "exact": true,
+          "left": [
+            16,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            16
+          ],
+          "max_abs": 0.0,
+          "right": [
+            16
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1360,
+          "exact": true,
+          "left": [
+            17,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            17
+          ],
+          "max_abs": 0.0,
+          "right": [
+            17,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 17,
+          "exact": true,
+          "left": [
+            17,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            17
+          ],
+          "max_abs": 0.0,
+          "right": [
+            17
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1440,
+          "exact": true,
+          "left": [
+            18,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            18
+          ],
+          "max_abs": 0.0,
+          "right": [
+            18,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 18,
+          "exact": true,
+          "left": [
+            18,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            18
+          ],
+          "max_abs": 0.0,
+          "right": [
+            18
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1520,
+          "exact": true,
+          "left": [
+            19,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            19
+          ],
+          "max_abs": 0.0,
+          "right": [
+            19,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 19,
+          "exact": true,
+          "left": [
+            19,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            19
+          ],
+          "max_abs": 0.0,
+          "right": [
+            19
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1600,
+          "exact": true,
+          "left": [
+            20,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            20
+          ],
+          "max_abs": 0.0,
+          "right": [
+            20,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 20,
+          "exact": true,
+          "left": [
+            20,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            20
+          ],
+          "max_abs": 0.0,
+          "right": [
+            20
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1680,
+          "exact": true,
+          "left": [
+            21,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            21
+          ],
+          "max_abs": 0.0,
+          "right": [
+            21,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 21,
+          "exact": true,
+          "left": [
+            21,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            21
+          ],
+          "max_abs": 0.0,
+          "right": [
+            21
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1760,
+          "exact": true,
+          "left": [
+            22,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            22
+          ],
+          "max_abs": 0.0,
+          "right": [
+            22,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 22,
+          "exact": true,
+          "left": [
+            22,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            22
+          ],
+          "max_abs": 0.0,
+          "right": [
+            22
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1840,
+          "exact": true,
+          "left": [
+            23,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            23
+          ],
+          "max_abs": 0.0,
+          "right": [
+            23,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 23,
+          "exact": true,
+          "left": [
+            23,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            23
+          ],
+          "max_abs": 0.0,
+          "right": [
+            23
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 1920,
+          "exact": true,
+          "left": [
+            24,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            24
+          ],
+          "max_abs": 0.0,
+          "right": [
+            24,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 24,
+          "exact": true,
+          "left": [
+            24,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            24
+          ],
+          "max_abs": 0.0,
+          "right": [
+            24
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 2000,
+          "exact": true,
+          "left": [
+            25,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            25
+          ],
+          "max_abs": 0.0,
+          "right": [
+            25,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 25,
+          "exact": true,
+          "left": [
+            25,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            25
+          ],
+          "max_abs": 0.0,
+          "right": [
+            25
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 2080,
+          "exact": true,
+          "left": [
+            26,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            26
+          ],
+          "max_abs": 0.0,
+          "right": [
+            26,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 26,
+          "exact": true,
+          "left": [
+            26,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            26
+          ],
+          "max_abs": 0.0,
+          "right": [
+            26
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 2160,
+          "exact": true,
+          "left": [
+            27,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            27
+          ],
+          "max_abs": 0.0,
+          "right": [
+            27,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 27,
+          "exact": true,
+          "left": [
+            27,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            27
+          ],
+          "max_abs": 0.0,
+          "right": [
+            27
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 2240,
+          "exact": true,
+          "left": [
+            28,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 250880,
+          "exact": true,
+          "left": [
+            3136,
+            28
+          ],
+          "max_abs": 0.0,
+          "right": [
+            28,
+            80
+          ],
+          "site": "halo_scan.py:19",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 28,
+          "exact": true,
+          "left": [
+            28,
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              25088,
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 3136,
+          "exact": true,
+          "left": [
+            3136,
+            28
+          ],
+          "max_abs": 0.0,
+          "right": [
+            28
+          ],
+          "site": "halo_scan.py:20",
+          "strides": [
+            [
+              8,
+              25088
+            ],
+            [
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": true,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "halo_scan.py:24",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            7933
+          ],
+          "max_abs": 7.450580596923828e-09,
+          "right": [
+            7933,
+            80
+          ],
+          "site": "arc_null.py:29",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8,
+              63464
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 4.656612873077393e-10,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:30",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0003662109375,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:32",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            7933
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "right": [
+            7933,
+            80
+          ],
+          "site": "arc_null.py:29",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8,
+              63464
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 2.0372681319713593e-10,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:30",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.0003662109375,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:32",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            7933
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "right": [
+            7933,
+            80
+          ],
+          "site": "arc_null.py:29",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8,
+              63464
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 5.384208634495735e-10,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:30",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.000244140625,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:32",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            7933
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "right": [
+            7933,
+            80
+          ],
+          "site": "arc_null.py:29",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8,
+              63464
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 6.111804395914078e-10,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:30",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.000244140625,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:32",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            7933
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "right": [
+            7933,
+            80
+          ],
+          "site": "arc_null.py:29",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8,
+              63464
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 1.2223608791828156e-09,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:30",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.00018310546875,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:32",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            7933
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "right": [
+            7933,
+            80
+          ],
+          "site": "arc_null.py:29",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8,
+              63464
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 2.3283064365386963e-10,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:30",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.000244140625,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:32",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            7933
+          ],
+          "max_abs": 3.725290298461914e-09,
+          "right": [
+            7933,
+            80
+          ],
+          "site": "arc_null.py:29",
+          "strides": [
+            [
+              8
+            ],
+            [
+              8,
+              63464
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 4.147295840084553e-10,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:30",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        },
+        {
+          "entries": 80,
+          "exact": false,
+          "left": [
+            3136
+          ],
+          "max_abs": 0.00030517578125,
+          "right": [
+            3136,
+            80
+          ],
+          "site": "arc_null.py:32",
+          "strides": [
+            [
+              8
+            ],
+            [
+              640,
+              8
+            ]
+          ],
+          "warnings": {
+            "divide by zero encountered in matmul": 1,
+            "invalid value encountered in matmul": 1,
+            "overflow encountered in matmul": 1,
+            "underflow encountered in matmul": 1
+          }
+        }
+      ],
+      "sites": [
+        "arc_null.py:29",
+        "arc_null.py:30",
+        "arc_null.py:32",
+        "halo_scan.py:19",
+        "halo_scan.py:20",
+        "halo_scan.py:24",
+        "inference_gate.py:48",
+        "inference_gate.py:49",
+        "joint_light.py:32",
+        "positive_refit.py:106",
+        "positive_refit.py:109",
+        "positive_refit.py:110",
+        "positive_refit.py:111",
+        "positive_refit.py:93",
+        "positive_refit.py:94"
+      ]
+    },
+    "backend": "accelerate",
+    "fit": {
+      "entered": {
+        "continued_limit": false,
+        "detector_first_limit": true,
+        "detector_last_limit": true,
+        "flexible_limit": false,
+        "initial_limit": false,
+        "nonzero_null": false,
+        "rigid_limit": false,
+        "slope_limit": false,
+        "source_first_limit": false,
+        "source_last_limit": false,
+        "valid": true,
+        "valid_no_components": true
+      },
+      "failures": [
+        "detector_first_limit",
+        "detector_last_limit",
+        "jac_nan",
+        "jac_posinf",
+        "jac_neginf"
+      ],
+      "injected": {
+        "fun_nan": {
+          "entered": false,
+          "projected_finite": null
+        },
+        "fun_neginf": {
+          "entered": false,
+          "projected_finite": null
+        },
+        "fun_posinf": {
+          "entered": false,
+          "projected_finite": null
+        },
+        "jac_nan": {
+          "entered": true,
+          "projected_finite": false
+        },
+        "jac_neginf": {
+          "entered": true,
+          "projected_finite": true
+        },
+        "jac_posinf": {
+          "entered": true,
+          "projected_finite": true
+        },
+        "x_nan": {
+          "entered": false,
+          "projected_finite": null
+        },
+        "x_neginf": {
+          "entered": false,
+          "projected_finite": null
+        },
+        "x_posinf": {
+          "entered": false,
+          "projected_finite": null
+        }
+      },
+      "lbfgsb": [
+        0,
+        1
+      ],
+      "passed": false,
+      "trf": [
+        1,
+        0
+      ]
+    },
+    "passed": false,
+    "seconds": 7.1742055419999815,
+    "system": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "schema": "lenser.results/v1"
+}
