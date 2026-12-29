@@ -466,3 +466,23 @@ were used. No training labels or new galaxy samples. The
 acquisition header cards under the same credit and reuse conditions.
 No pixel files or spectra retrieved. No new redistribution permission
 is inferred for any other dataset.
+
+## D-470 · Refsdal calibration and archive lineage
+
+Based on observations collected at the European Southern Observatory
+under programme 295.D-5014(A) and associated calibration programme
+60.A-9022(C). Source © ESO, [Science Archive Facility](https://archive.eso.org/),
+[access policy](https://archive.eso.org/cms/eso-data-access-policy.html),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve the
+[earlier credit and limits](#d-468--eso-refsdal-observing-metadata).
+Changes include selection of public metadata, joins by exposure,
+projection of angles and summaries of QC fields. No endorsement implied.
+
+The [archive](../results/p6/s3_refsdal_calibration_v1.json) contains
+instrument and product table answers, selected primary header cards,
+QC fields, facts from text attachments and night logs, request records
+and checksums. Headers shared with D-468 use its receipts. Documentation
+and the previously checked Kelly paper are cited in the [decision](research/P6_D470.md).
+The Coma programme and visit pages inform an unsent question only.
+No new science arrays, spectra, preview images, catalogue rows or
+annotations. No claim of rights to future imagery or derived labels.

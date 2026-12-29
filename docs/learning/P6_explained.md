@@ -2011,3 +2011,19 @@ The [table](../generated/P6_refsdal_registration.md) shows the problem.
 Every shared star with measured motion lands on the same side. We
 stopped before opening the photos. That leaves the telescope's actual
 alignment unknown. It also leaves our small-halo score unchanged.
+
+### D-470 · Why an internal lamp cannot locate a galaxy
+
+Imagine looking through a narrow opening while someone moves a picture
+behind it. Checking that the opening is straight tells you very little
+about which part of the picture you can see. Inside the telescope, a
+lamp helps measure how the instrument flexes. It never sees the galaxy.
+
+The [calculation](../../scripts/s3_refsdal_calibration.py) follows the
+lamp and science records separately. The [reader](../../scripts/s3_refsdal_calibration_report.py)
+checks which files the reductions used. In the [table](../generated/P6_refsdal_calibration.md),
+the signed projection tells us which way a shift toward the zenith would
+cross the slit. It cannot tell us how much light went through. All the
+views could share the same placement error, which disappears when we
+subtract one position from another. We closed this route without
+changing the small-halo detector.

@@ -120,3 +120,11 @@ disjoint reference geometry under the nominal and padded screens.
 Actual slit placement, foreground share and component positions remain
 UNCLEAR. No inference of mispointing or impossibility for all instruments.
 No added evaluation group, detector improvement or paper claim.
+
+[D-470](research/P6_D470.md) · [Calibration trace](generated/P6_refsdal_calibration.md) ·
+[Review](audits/P6_D470_review.md). PASS for the shared internal
+calibration ancestry in the reviewed public reductions. Actual
+wavelength-dependent slit placement, signed residuals, their covariance
+and the specific image used for published seeing remain UNCLEAR.
+No evidence of telescope failure, validated light assignment, additional
+independent group or detector gain. No new paper claim.

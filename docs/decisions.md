@@ -6480,3 +6480,23 @@ candidate. We rejected a weaker translation-only substitute. The
 [decision](research/P6_D469.md) keeps image access, spectral inference,
 source admission and detector development stopped on this route.
 No new threshold, holdout access or external contact.
+
+## D-470 · Close Refsdal registration at the missing sky reference
+
+The [producer](../scripts/s3_refsdal_calibration.py) joins instrument,
+night-log, recipe and quality-control records to the D-468 exposures.
+The [reader](../scripts/s3_refsdal_calibration_report.py) checks the
+pinned records and exact calibration parents, then reports the
+acquisition history, nod geometry and unresolved shift fields.
+[Tests](../tests/test_s3_refsdal_calibration.py) include altered
+calibration lists, incomplete programme queries and independent
+projection arithmetic. The [audit](audits/P6_D470_review.md) records
+the validation fixes.
+
+An internal lamp can measure motion within the instrument. It cannot
+observe a common sky offset shared by the science pairs. Neither the
+recorded steering changes nor a separate flux standard supply the
+missing sky measurement. Keep both QC readings and the unresolved
+filter discrepancy. The [decision](research/P6_D470.md) closes this
+route before spectra. Leave the alternative imaging question unsent.
+No change to the admission criteria, holdout or detector.

@@ -1783,3 +1783,17 @@ No new source assignment, model change or sealed access.
   `fcff370`, added tests `3015717`, final reader `7b57b1b`. Used header metadata
   and public Gaia rows. No pixels, spectra, GPU, outreach or holdout
   access. Keep AGENTS.md untracked.
+
+## 2026-12-29 13:36 IST | P6 Stage 3 | D-470 | c05a653
+
+- D-470 from `837dfc6`. **Close Refsdal registration. BLOCKED for
+  independent sky placement.** [Decision](research/P6_D470.md) ·
+  [Exposure ledger](generated/P6_refsdal_calibration.md) ·
+  [Review](audits/P6_D470_review.md). The science pairs share internal
+  flexure masters. Mirror settings change, but no independent record
+  bounds the slit on the sky at every nod and wavelength. Preserve
+  the differing shift fields and the z′ versus published R discrepancy.
+  Producer `4f149ef`, metadata `5beeea5`, reader `8edd6c2`, final
+  parent checks `c05a653`. Previous results preserved. No new source,
+  detector change, score, science pixels, GPU, outreach or holdout access.
+  Keep AGENTS.md untracked.

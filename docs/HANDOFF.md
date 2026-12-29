@@ -1,7 +1,20 @@
 # HANDOFF
-Updated: 2026-12-29 12:58 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-29 13:36 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-470 from `837dfc6`. **Close Refsdal registration. BLOCKED for
+  independent sky placement.** [Decision](research/P6_D470.md) ·
+  [Exposure ledger](generated/P6_refsdal_calibration.md) ·
+  [Review](audits/P6_D470_review.md). The science pairs share internal
+  flexure masters. Mirror settings change, but no independent record
+  bounds the slit on the sky at every nod and wavelength. Preserve
+  the differing shift fields and the z′ versus published R discrepancy.
+  Producer `4f149ef`, metadata `5beeea5`, reader `8edd6c2`, final
+  parent checks `c05a653`. Previous results preserved. No new source,
+  detector change, score, science pixels, GPU, outreach or holdout access.
+  Keep AGENTS.md untracked.
+
+### Prior checkpoint
 - D-469 from `0a339d3`. **PASS for the calculation. BLOCKED
   for actual slit alignment.** [Decision](research/P6_D469.md) ·
   [Counts and offsets](generated/P6_refsdal_registration.md) ·
@@ -1306,23 +1319,23 @@ Updated: 2026-12-29 12:58 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 - Stage 3 development. No pending Kaggle job from this comparison. Keep v3 sealed.
 
 ## Next 3 steps
-- STOP at D-469. The approved registration test failed the reference
-  check before image access. Do not download pixels, reuse the candidate
-  stars for a weaker fit, search more catalogues or start training.
-  [Decision for D-470](research/P6_D469.md#decision-for-d-470).
-- Reopen only for a concrete independent calibration of the actual slit
-  at each nod with signed uncertainties, shared covariance, resolved
-  filter history and a justified extended-light tolerance. A different
-  design needs approval. Keep v3 sealed.
-- A passing registration would still require [sky and spatial evidence](research/P6_D467.md)
-  and [real-pair validation](research/P6_D466.md#evidence-required-before-reopening).
-  Preserve the [D-465 rule](research/P6_D465.md#the-single-item-needed-to-proceed),
-  [D-459 geometry gate](generated/P6_D459_geometry.md) and disjoint
-  [D-453 comparison](research/P6_D453_comparison.md). No detector change.
+- **STOP at D-470.** Refsdal registration is closed. No more
+  catalogue screens, fits, spectrum intake or speculative reports.
+  No weight updates or holdout evaluation. Keep v3 sealed.
+- The [single unsent question](research/P6_D470.md#one-different-route-for-review)
+  concerns a blinded, coarser-resolution separation check using
+  disjoint F814W exposures of COMA1-2. It has no approval for
+  execution. No independent validation pair has been established.
+- Preserve [real-pair requirements](research/P6_D466.md#evidence-required-before-reopening),
+  [source admission](research/P6_D465.md#the-single-item-needed-to-proceed),
+  [geometry](generated/P6_D459_geometry.md) and the
+  [blind comparison](research/P6_D453_comparison.md). A coarse
+  separation check cannot qualify galaxies or validate the detector.
 
 ## Open questions for Srijeet
-- No pending image request or job. The missing item is independent
-  calibration evidence. The current approval cannot supply it.
+- No pending job. The imaging question is for review only.
+  Any external contact or new science pixel access requires separate
+  approval. No next experiment is assumed.
 
 ## Kaggle jobs
 - `lenser-p6-s3-arc-dual` v1 complete on CPU at `bde1368`. Archive
@@ -1341,6 +1354,11 @@ Updated: 2026-12-29 12:58 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-470 independent checks passed for instrument interpretation,
+  provenance and the uncertainty argument. Both replay modes matched
+  D-468 through D-470. Full tests passed in an isolated checkout at
+  `8edd6c2`. Focused tests including the extra lineage checks passed
+  at `c05a653`. [Review and commands](audits/P6_D470_review.md).
 - D-469 independent geometry and provenance checks reproduced the
   failure. Both reader modes matched. Focused tests passed with the
   network test disabled. [Audit and commands](audits/P6_D469_review.md).
@@ -1400,7 +1418,11 @@ Updated: 2026-12-29 12:58 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Read the latest decision first. Only offline metadata checks here.
+# Read the stop decision first. Only offline metadata checks here.
+cat docs/research/P6_D470.md docs/generated/P6_refsdal_calibration.md docs/audits/P6_D470_review.md
+.venv/bin/python scripts/s3_refsdal_calibration_report.py | diff -u docs/generated/P6_refsdal_calibration.md -
+.venv/bin/python -m pytest -q tests/test_s3_refsdal_calibration.py
+# Parent reference star screen
 cat docs/research/P6_D469.md docs/generated/P6_refsdal_registration.md docs/audits/P6_D469_review.md
 .venv/bin/python scripts/s3_refsdal_registration_report.py | diff -u docs/generated/P6_refsdal_registration.md -
 .venv/bin/python -m pytest -q tests/test_s3_refsdal_registration.py
