@@ -1,0 +1,29 @@
+# Prospective arithmetic design only. No launcher or execution authorization.
+status: PROPOSAL_ONLY
+authorized: false
+parent: bd9fb7c64f08bbcf4cb5d5cf3cb847b1b596ec3c
+protocol: docs/research/P6_D471_primitive_plan.md
+registration: d471-primitive-plan-v1
+inherit: configs/p6_s3_d471_backward_v1.yaml
+target: decoder_2_2
+calls: {cpu: 1, cuda: 1}
+operation: aten.convolution_backward.default
+mask: [true, true, true]
+dtype: float32
+layout: contiguous_nchw
+kernel: 3
+stride: 1
+padding: 1
+dilation: 1
+groups: 1
+fresh_namespace: lenser/d471/primitive/plan/v1
+patterns:
+  X: {maximum_integer: 2, exponent: -4}
+  W: {maximum_integer: 1023, exponent: -13}
+  G: {maximum_integer: 63, exponent: -18}
+primary: exact_cuda_dX
+compare_signed_zero_as_equal: true
+science: false
+holdout: sealed
+submissions_if_approved: 1
+retries: 0

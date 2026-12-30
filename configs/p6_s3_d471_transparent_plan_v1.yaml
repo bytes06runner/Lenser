@@ -1,0 +1,18 @@
+# Separate design and cost arithmetic only. No alternative arm or backend rescue.
+status: DESIGN_ONLY
+authorized: false
+parent: bd9fb7c64f08bbcf4cb5d5cf3cb847b1b596ec3c
+protocol: docs/research/P6_D471_transparent_plan.md
+registration: d471-transparent-plan-v1
+science: false
+holdout: sealed
+inherit: configs/p6_s3_d471_proposal_v1.yaml
+learned_convolutions: fixed_order_binary32_separate_product_sum
+backend_scope: matched_cpu_cuda
+single_backend_eligible_for_original_gate: false
+auxiliary_trajectories: [paired, swapped]
+extra_reverse_passes_each: 2
+resource_planning:
+  # Reserved from available device-hours before estimating a step ceiling.
+  non_training_t4_hours: 1
+  non_guarded_cpu_wall_hours: 2
