@@ -2119,3 +2119,13 @@ we check more than the answer. Both machines picked the same places
 and agreed on the score. When they calculated how to change the model,
 some changes differed too much. The check stopped there. We have no
 evidence yet about better halo recovery.
+
+### D-471 · Which calculation diverged?
+
+A weight can receive many tiny corrections that add up to almost zero.
+Computers may add them in different orders. A small change can also
+switch which pixel wins, so we need to check those choices too. The
+[backward diagnostic](../research/P6_D471_backward.md) feeds each
+operation the same numbers, then adds the contributions independently
+at higher precision. We also check how much the model would change.
+All inputs are fixed patterns and every change is discarded.

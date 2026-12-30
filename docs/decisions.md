@@ -6632,3 +6632,13 @@ update. End readiness here. Preserve the losses, nominations and
 gradient comparison including all failing rows. A separate approved
 backward-path diagnostic would be needed to assign a cause. Do not
 reinterpret cold timings as sustained throughput or release training.
+
+### D-471 · Register a bounded backward diagnostic
+
+From `78b01a1`, the owner authorized a separate [fixed-algebra diagnosis](research/P6_D471_backward.md).
+Keep earlier failure evidence and all thresholds. Run the short local
+integrity check first. Require its full receipt and independent review
+before the sole permitted GPU probe. Measure the real gradient path
+and cut operations apart with common operands. Compare against explicit
+double precision, release no weights and stop on ambiguous evidence.
+Measured means trace collected. No readiness attempt or science approval.
