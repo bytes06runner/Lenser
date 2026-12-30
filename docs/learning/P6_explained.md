@@ -2170,3 +2170,14 @@ throughout training. A slow result could rule out this schedule. A fast
 one would still leave most of the work to measure. Even with identical
 gradients, some changes to weights missed the reference. We still need
 to check the entire model before testing it on simulated halos.
+
+### Timing one repeated calculation
+
+Each filter weight collects products from the same image positions
+in a fixed order. Grouping nearby numbers first can change a rounded
+sum. The [dW test](../research/P6_D471_dw.md) checks the order with
+small examples where the difference is visible. It checks the full
+shape against sums we can compute exactly with integers. Only then
+can we time the calculation. If this part would use the entire training
+allowance at that speed, the proposed schedule is too risky. A shorter
+time leaves the cost of all other operations open.

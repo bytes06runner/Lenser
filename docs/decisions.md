@@ -6688,3 +6688,14 @@ come from archived common-gradient comparisons. The cost examples
 are conditional. Only the proposed isolated filter-gradient cost test
 is up for owner review. No alternative code, timing, readiness or
 science is approved.
+
+### D-471 · Freeze one isolated dW cost screen
+
+Owner approved the [bounded proposal](research/P6_D471_capture.md#one-feasibility-test-for-owner-approval-only).
+Use `d471-dw-cost-v1` for this [protocol](research/P6_D471_dw.md)
+and [review](audits/P6_D471_dw_review.md). The [fixed recipe](../src/lenser/d471_dw.py)
+commits to bytes before execution. Separate arithmetic and indexing
+checks guard the cost measurement. The private packer projects only
+the reviewed calculation. A single-use supervisor alerts the operator
+for cancellation. The comparison uses the joint ledger's unrounded
+limit. No readiness, historical replay or training permission.

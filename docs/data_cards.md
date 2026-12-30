@@ -533,3 +533,18 @@ llvmlite BSD-2-Clause and Apache-2.0 with LLVM exception, PyXDG LGPLv2,
 packaging Apache-2.0 or BSD-2-Clause, and threadpoolctl, pyerfa,
 astropy-iers-data and joblib BSD-style terms. No software redistribution
 or rights inference for future galaxy work.
+
+### D-471 · Isolated transparent filter derivative
+
+The [dW protocol](research/P6_D471_dw.md) uses original project code
+and deterministic artificial operands only. No data or model imports.
+Keep the repository licence in the private code projection. NumPy,
+PyYAML and installed Torch retain the terms described above. Private
+Kaggle setup uses the image's system compiler and the hash-locked
+[NVRTC](https://pypi.org/project/nvidia-cuda-nvrtc/13.0.88/) and
+[nvdisasm](https://pypi.org/project/nvidia-cuda-nvdisasm/13.2.51/)
+wheels under NVIDIA's [toolkit terms](https://docs.nvidia.com/cuda/archive/13.0.2/eula/index.html)
+and [utility terms](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html).
+Use only on NVIDIA hardware. Inspect only the project's own standalone
+device code. No redistribution of tools, installed libraries or private
+service logs. Keep full listings private.
