@@ -173,3 +173,10 @@ cross-device update tolerance. FAIL for native gradient and update
 parity and for complete coverage by the conditional direct-sum model.
 Cause UNCLEAR. The earlier readiness failure remains in force. No
 detector performance, real-data or comparison claim.
+
+[D-471 archived derivative comparison](generated/P6_D471_execution.md)
+· [Independent review](audits/P6_D471_execution_review.md). PASS for
+the row-level separation and conditional index exclusions under the
+specified reference assumptions. Historical engine identity, internal
+arithmetic and attributable cause remain UNCLEAR. Original readiness
+FAIL. Proposed tests remain UNEXECUTED. No gain in detection measured.

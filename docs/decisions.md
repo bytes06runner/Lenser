@@ -6655,3 +6655,20 @@ is unestablished. The verifier checks the saved signatures of the sums,
 the step formula, deployment and resource account. Preserve the failed
 gate, close this diagnostic and make no detector or tolerance change.
 Do not schedule another readiness run or any scientific work.
+
+### D-471 · Separate execution evidence from arithmetic hypotheses
+
+Base `bd9fb7c`, [read-only analysis](research/P6_D471_execution.md)
+and [review](audits/P6_D471_execution_review.md). Reader `16e8e85`
+joins each derivative to its actual receiving edge and bounds the
+conditional residual from the saved local reference. The flags for
+ordinary parity and conditional error occur in different rows. The
+archive cannot identify the executed plans or the flagged coordinates.
+No historical result is reclassified.
+
+Register [one prospective exact primitive](research/P6_D471_primitive_plan.md)
+as `d471-primitive-plan-v1` and the separate [transparent arithmetic
+design](research/P6_D471_transparent_plan.md) as `d471-transparent-plan-v1`.
+Both records freeze designs only. No launch permission. Require owner
+approval and demonstrated instrumentability before any submission.
+Stop if that evidence is unavailable. No readiness or training release.

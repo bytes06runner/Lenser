@@ -2141,3 +2141,17 @@ Some other differences are larger than our calculation allows for
 ordinary direct sums. We cannot see exactly how the GPU grouped those
 operations. That leaves the cause open. We stopped without changing
 the detector or testing it on galaxies.
+
+### D-471 · Why the saved positions matter
+
+Imagine checking a bill for the largest error in money and the largest
+error as a share of a small purchase. They can point to different items.
+The saved report kept a location for one check and only a count and
+peak size for the other. The [new reading](../generated/P6_D471_execution.md)
+rules out many displayed locations for the second check.
+
+The [proposal](../research/P6_D471_primitive_plan.md) uses numbers small
+enough to add exactly in any order. A different answer would tell us
+that ordinary rearrangement alone cannot explain that calculation.
+We would also need a record of exactly which GPU operation ran.
+The test has not run. How often the model finds a halo is still open.
