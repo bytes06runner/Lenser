@@ -1887,3 +1887,14 @@ No new source assignment, model change or sealed access.
   attribution remains unresolved. The original readiness failure stands.
 - No new readiness run, scientific data, detector change, training or v3
   access. No pending job. Preserve the full charges and frozen gates.
+
+## 2026-12-30 20:47 IST | P6 Stage 3 | D-471 execution evidence | 78e6f99
+
+- From `bd9fb7c`, read-only arithmetic `16e8e85`, reviewed evidence
+  `78e6f99`. [Evidence](generated/P6_D471_execution.md) · [Independent
+  review](audits/P6_D471_execution_review.md). No executed-plan metadata
+  or true excess locations recovered. No change to either closed verdict.
+- Registered one [conditional primitive proposal](research/P6_D471_primitive_plan.md)
+  and a [separate transparent design](research/P6_D471_transparent_plan.md).
+  Stop for approval. Live instrumentation and joint cost feasibility
+  remain unverified. No new compute reservation, training or v3 access.

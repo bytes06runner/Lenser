@@ -1,7 +1,22 @@
 # HANDOFF
-Updated: 2026-12-30 08:05 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-30 20:47 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-471 · One decisive test proposed. No execution.** From `bd9fb7c`,
+  [source trace](research/P6_D471_execution.md) · [generated comparisons
+  and joint budget](generated/P6_D471_execution.md) · [independent review](audits/P6_D471_execution_review.md).
+  Archive reader `16e8e85`, reviewed snapshot `78e6f99`. The design
+  tags `d471-primitive-plan-v1` and `d471-transparent-plan-v1` freeze
+  separate non-executable protocols in the same reviewed snapshot.
+- The saved backend selection cannot identify the executed backward
+  plans. Conditional CUDA excesses and ordinary parity failures occur
+  in different derivative rows. Even the displayed input-gradient peaks
+  for `decoder_2_2` are excluded as excess locations under the stated
+  FP64 assumptions. No identified historical algorithm or defect.
+  Closed readiness FAIL and attribution UNRESOLVED remain in force.
+  No new inputs, device use, budget charge or measured detector gain.
+
+### Prior checkpoint
 - **D-471 backward diagnostic · UNRESOLVED. Stop.** [Findings](research/P6_D471_backward.md)
   · [Signed measurements and budget](generated/P6_D471_backward.md)
   · [Independent review](audits/P6_D471_backward_review.md).
@@ -1400,21 +1415,24 @@ Updated: 2026-12-30 08:05 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3. No active experiment. Attribution unresolved. No science approval.
+- P6 Stage 3. Stopped awaiting owner review. No active job or new
+  experiment authorization. Neither design qualifies the model.
 
 ## Next 3 steps
-1. Stop at the [registered veto](research/P6_D471_backward.md#interpretation-fixed-before-measurement).
-   Use the read-only archive commands below. Never replay controls,
-   submit another probe, restart cancelled jobs or change thresholds.
-2. Reopen only with materially new evidence and owner approval.
-   Missing evidence includes the executed convolution algorithm and
-   operands at the excess coordinates, sufficient for a justified
-   numerical bound or a verified specific fault. No new readiness
-   check is justified now. Any future [screen](research/P6_D471_screen_request.md)
-   still requires readiness, protected-fit cost and sustained throughput,
-   the original budget, rights, lineage and leakage checks, independent
-   sign-off and explicit separate training authorization. The target
-   remains blind small-halo localization at the fixed false-alarm cap.
+1. Read the [exact primitive proposal](research/P6_D471_primitive_plan.md).
+   Stop without explicit new approval. Before any submission also require
+   independent evidence that the exact hosted build supports live
+   plan-to-buffer capture, permission and licensing, reviewed oracles
+   and byte commitments, and a separately frozen implementation.
+   A mock, heuristic list or profiler name cannot qualify. If unsupported,
+   do not submit. No diagnostic loops, closed inputs or readiness retry.
+2. The [transparent design](research/P6_D471_transparent_plan.md) is
+   paper-only with unresolved cost. A single backend cannot replace the
+   existing gate. Preserve all thresholds, the original joint ledger,
+   full guarded timing, rights, leakage checks, independent review and
+   separate owner approvals. A future [screen](research/P6_D471_screen_request.md)
+   still needs a valid numerical path and readiness. Keep the blind
+   localization target at the fixed alarm rate and positional tolerance.
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1424,10 +1442,12 @@ Updated: 2026-12-30 08:05 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- None pending. No diagnostic retry, full training, screening, science
-  draw, real-image intake or unsealing authorized.
+- Whether to approve the narrowly scoped primitive proposal subject
+  to its capture prerequisites. No execution, readiness, scientific
+  draw, model training, real-image or holdout approval is implied.
 
 ## Kaggle jobs
+- No submission for this analysis. Keep both prior batches closed.
 - [Private backward diagnostic](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-backward-v1/versions/1)
   COMPLETE at the service. Measurement collected, attribution unresolved.
   Full reservation charged in the [ledger](generated/P6_D471_backward.md#execution-and-reservations).
@@ -1457,6 +1477,9 @@ Updated: 2026-12-30 08:05 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent numerical, instrumentation and scientific reviews agreed
+  on design scope and the stop. The new receipt-only tests and report
+  comparison passed locally. Check CI for the current GitHub commit.
 - Independent numerical, operational and scientific reviews agreed on
   the diagnostic stop. Focused tests pass and both the new evidence
   report and the original readiness report reproduce from the archives.
@@ -1548,6 +1571,12 @@ Updated: 2026-12-30 08:05 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# Archived metadata and paper-only arithmetic. No generation or device execution.
+git rev-parse d471-primitive-plan-v1 d471-transparent-plan-v1
+cat docs/research/P6_D471_execution.md docs/audits/P6_D471_execution_review.md
+cat docs/research/P6_D471_primitive_plan.md docs/research/P6_D471_transparent_plan.md
+.venv/bin/python scripts/s3_d471_plan_evidence.py | diff -u docs/generated/P6_D471_execution.md -
+.venv/bin/python -m pytest -q tests/test_d471_plan_evidence.py
 # Closed diagnostic. Read saved evidence only. No archive mode or device launch.
 git rev-parse d471-backward-v1
 cat docs/research/P6_D471_backward.md docs/audits/P6_D471_backward_review.md
