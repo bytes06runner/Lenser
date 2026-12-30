@@ -1,4 +1,5 @@
 """Small independent checks only. Never invoke the device probe or any closed panel."""
+from base64 import b64decode
 from hashlib import sha256
 import json
 
@@ -37,7 +38,13 @@ def test_scope_and_lineage():
 
 def test_fixed_geometry_and_hashes():
     a = ready.inputs(SPEC)
-    sites = d471_guard.grid(SPEC)
+    # The deployment supplies exact bytes. Different libm implementations can
+    # round trigonometric functions differently when checking the grid locally.
+    encoded = (pack.ROOT/"tests/fixtures/d471_ready_sites.b64").read_text().strip()
+    sites = np.frombuffer(b64decode(encoded, validate=True), dtype="<f8").reshape(-1, 2)
+    native = d471_guard.grid(SPEC)
+    assert sites.shape == native.shape
+    np.testing.assert_allclose(sites, native, rtol=0, atol=2.e-15)
     checks = {k: sha256(x.tobytes()).hexdigest() for k, x in (a | {"grid": sites}).items()}
     args = ready.projection_inputs(SPEC)
     assert CFG["input_sha256"] == checks | {"projection": ready.projection_digest(args)}

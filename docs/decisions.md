@@ -6622,3 +6622,13 @@ internal execution limit. Verify the queue ceiling separately. Require
 agreement with independent derivatives, unchanged CPU/GPU tolerances
 and complete receipts. A scheduler success alone has no scientific
 meaning. Stop on a failed control and before any further experiment.
+
+### D-471 · Stop at the first hardware disagreement
+
+Registration `679cb14`, receipt verifier `46d200e`, archive `fb4d6d4`.
+[Evidence](generated/P6_D471_readiness.md) · [Independent audit](audits/P6_D471_readiness_review.md).
+The service completed the job and the numerical checks rejected its
+update. End readiness here. Preserve the losses, nominations and
+gradient comparison including all failing rows. A separate approved
+backward-path diagnostic would be needed to assign a cause. Do not
+reinterpret cold timings as sustained throughput or release training.

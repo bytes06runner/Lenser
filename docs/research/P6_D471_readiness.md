@@ -72,3 +72,13 @@ pass alone cannot bound total cost on previously unseen fits. Require
 a conservative all-in projection, rights, sample independence, lineage,
 leakage and independent sign-off plus separate owner approval before
 any scientific draw. Keep the existing real-observation gates.
+
+## Closed result
+
+**BLOCKED at the Paired update.** [Results](../generated/P6_D471_readiness.md) ·
+[Audit](../audits/P6_D471_readiness_review.md). Forward scores, loss
+and derivatives with respect to logits passed. Parameter gradients
+and the resulting update failed parity. The measurements do not
+isolate the responsible operation. The later methods, warm throughput
+and full protected fit remain unmeasured. Keep this version closed.
+No scientific gain or cost clearance follows.

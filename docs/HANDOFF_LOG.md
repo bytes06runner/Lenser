@@ -1865,3 +1865,14 @@ No new source assignment, model change or sealed access.
 - No training, deployment, scientific draws, holdout access or measured
   model gain. All panels closed. Wait for owner approval of the
   [separate readiness check](research/P6_D471_screen_request.md).
+
+## 2026-12-30 07:12 IST | P6 Stage 3 | D-471 hardware readiness blocked | fb4d6d4
+
+- From `4f68161`, registered `d471-readiness-v1` at `679cb14` and
+  verified the private Kaggle return with `46d200e`. [Evidence](generated/P6_D471_readiness.md)
+  · [Audit](audits/P6_D471_readiness_review.md). Queue and resource
+  limits held. The service completed, but Paired failed CPU/GPU update
+  parity despite agreement at the loss and logit derivative.
+- Closed without retry. No scientific sample, saved model, full fitting
+  cost, trained comparison or holdout access. Any new investigation
+  needs separate approval. Keep the original thresholds and budget.

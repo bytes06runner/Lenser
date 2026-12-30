@@ -1,7 +1,21 @@
 # HANDOFF
-Updated: 2026-12-30 00:25 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-30 07:12 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- D-471 **BLOCKED on CPU/GPU parity. Stop.** [Registration](research/P6_D471_readiness.md) ·
+  [Generated comparison](generated/P6_D471_readiness.md) · [Independent review](audits/P6_D471_readiness_review.md).
+  Base `4f68161`, tag `d471-readiness-v1` at `679cb14`, verifier
+  `46d200e`, archive `fb4d6d4`. Owner approved this readiness check
+  only. The single private job is complete. Do not submit again.
+- Paired stopped at the initial disposable update. The CPU and GPU
+  agreed on inputs, nominations, output scores and the derivative of
+  the loss with respect to those scores within the registered rules.
+  Parameter gradients, AdamW first moments, updates and resulting
+  weights failed. The exact cause is unknown. No later arm, full
+  protected fit, steady throughput estimate or science. No change in
+  measured halo recovery. Preserve the failed record and all prior gates.
+
+### Prior checkpoint
 - D-471 **PASS for fixed numerical safety controls. Await approval.**
   [Method](research/P6_D471_safety.md) · [Generated results](generated/P6_D471_safety.md) ·
   [Independent audit](audits/P6_D471_safety_review.md) · [Proposed next step](research/P6_D471_screen_request.md).
@@ -1371,20 +1385,20 @@ Updated: 2026-12-30 00:25 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3. Waiting for approval. No job or experiment pending.
+- P6 Stage 3. No active job. Readiness failed. No science authorization.
 
 ## Next 3 steps
-1. Present the [readiness check and bounded screen](research/P6_D471_screen_request.md).
-   Stop here for the owner. Never repeat the closed fixtures, arithmetic
-   panel or fixed safety batch. Never resubmit the cancelled jobs.
-2. If the owner approves readiness work, register a new private fixed-input
-   device parity and actual training-path timing check before execution.
-   Enforce the five-minute queue ceiling and [original total budget](research/P6_D471.md#L391-L399).
-   Account for new guard overhead. No science samples in readiness work.
-   Require rights, lineage, disjointness, leakage, cost and independent
-   sign-off and separate approval before any full [one-shot experiment](research/P6_D471.md#one-shot-decision).
-   Keep every arm, the sole candidate, all original operating rules and
-   the mandatory stop on any failed control.
+1. Review the [device evidence](generated/P6_D471_readiness.md) and
+   [audit](audits/P6_D471_readiness_review.md). Do not relaunch or
+   repeat any old control, Mac fixture, cancelled job or readiness batch.
+2. Only with new approval, register a bounded diagnostic on fresh
+   fixed algebra. Trace backward from a common output derivative and
+   compare layer activations, activation signs, pooling choices and
+   per-layer gradients against double precision to locate divergence.
+   Use the same tolerances. No training, alternate device or science
+   samples. Require a separate readiness decision, full cost including
+   protected fits, lineage, leakage and rights review plus independent
+   sign-off and separate approval before any [screen](research/P6_D471_screen_request.md).
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1394,10 +1408,15 @@ Updated: 2026-12-30 00:25 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- Approve the separately registered readiness check only? Full training,
-  screening and real-image work remain outside that request.
+- A new, fixed-input backward-path investigation would require approval.
+  No screen, full training, real-image work or unsealing authorized.
 
 ## Kaggle jobs
+- [Private readiness](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-readiness-v1/versions/1)
+  COMPLETE at the service, FAIL in both receipts. Account for the full
+  reservation in the [budget record](generated/P6_D471_readiness.md).
+  Keep `logs/private/d471ready/` local. Packed source, submitted and
+  returned metadata and raw outputs are there. No job pending.
 - Both versions of [the private D-471 fixture](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-fixture-v1)
   cancelled in queue. Nothing pending. Mac check complete. Keep local
   descriptors, the original run log and package under `logs/private/d471run/`.
@@ -1417,6 +1436,11 @@ Updated: 2026-12-30 00:25 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent checks agree on identity, rights, resource controls and
+  the parity stop. Focused tests and the read-only report comparison
+  pass locally. Registration CI exposed a platform-specific grid test.
+  Test the exact transported bytes and the original regeneration bound
+  separately. See the audit and check CI on the latest main commit.
 - Independent arithmetic, implementation, test and scientific reviews
   agree on the numerical safety pass for fixed inputs. Read-only report
   reproduction matched the new and original evidence. Verify GitHub
@@ -1499,6 +1523,11 @@ Updated: 2026-12-30 00:25 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# Read-only hardware evidence. No launch, archive, draw or fitting.
+git rev-parse d471-readiness-v1
+cat docs/research/P6_D471_readiness.md docs/audits/P6_D471_readiness_review.md
+.venv/bin/python scripts/s3_d471_ready_report.py | sed 's/[[:blank:]]*$//' | diff -u docs/generated/P6_D471_readiness.md -
+.venv/bin/python -m pytest -q tests/test_d471_ready_receipt.py
 # Read-only report generation. Never use --record again.
 git rev-parse d471-numerical-safety-v1
 cat docs/research/P6_D471_safety.md docs/audits/P6_D471_safety_review.md

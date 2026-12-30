@@ -158,3 +158,10 @@ controls only. Earlier unguarded failure evidence stands. Historical
 warning cause and historical fit reliability remain UNCLEAR. Device
 parity, training cost, localization gains and observational performance
 remain UNTESTED. No paper performance claim.
+
+[D-471 fixed-input readiness](generated/P6_D471_readiness.md) ·
+[Independent audit](audits/P6_D471_readiness_review.md). PASS for
+deployment identity, discrete choices and independent logit algebra on
+the measured update. FAIL for CPU/GPU parameter gradient and update
+parity. Full guarded cost and sustained throughput remain UNCLEAR.
+No trained model, blind localization gain or observational claim.

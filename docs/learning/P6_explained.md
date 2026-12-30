@@ -2113,3 +2113,9 @@ every weight. Calculate the expected penalty and its direction separately.
 A fast update is useful only when these checks agree. Throw away the
 updated weights. This exercise cannot tell us how often the detector
 will find a halo. [Protocol](../research/P6_D471_readiness.md)
+
+The [readiness result](../generated/P6_D471_readiness.md) shows why
+we check more than the answer. Both machines picked the same places
+and agreed on the score. When they calculated how to change the model,
+some changes differed too much. The check stopped there. We have no
+evidence yet about better halo recovery.
