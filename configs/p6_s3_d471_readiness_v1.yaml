@@ -1,0 +1,121 @@
+registration: d471-readiness-v1
+parent: 4f681611f19821db49c0f8a5279489b26c1d7ed4
+proposal_sha256: c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8
+scope: fixed tensors only
+science: false
+timeout_seconds: 900
+queue_seconds: 300
+setup_seconds: 235
+allocated_t4_max: 2
+active_t4: 1
+workers: 1
+python: 3.13.16
+torch: 2.11.0+cu130
+image: gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf
+pins:
+  numpy: 2.1.3
+  scipy: 1.16.3
+  astropy: 8.0.3
+  lenstronomy: 1.14.3
+  pyyaml: 6.0.3
+  scikit-learn: 1.7.2
+  numba: 0.68.1
+  coverage: 7.13.4
+  llvmlite: 0.50.0
+  threadpoolctl: 3.8.0
+  pyerfa: 2.0.1.5
+  astropy-iers-data: 0.2026.12.28.0.32.20
+  joblib: 1.6.0
+  packaging: '26.4'
+  pyxdg: '0.28'
+input_sha256:
+  counts: 23022864daed02491bc49f61651b1064608422fdd8cd0595a8f2efc564765b3f
+  targets: a2ca89a422b17713dd13f9a37d014cdec896499e45f6251f518f24d0d9a0e335
+  matrix: 4f914c57f2847a57f3f1e9171d865d1690fb8bab83f61a9d9f88887add6b2eed
+  projection: 461b60cadf1d8886dff518a83aff356cbd4436d2a7f553e3964f9bacfaec968e
+  grid: adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50
+disposable_seed: 3285742848
+order:
+- paired
+- swapped
+- disk
+- rival
+timing_repeats: 3
+atol: 1.0e-08
+rtol: 1.0e-06
+artifacts:
+  astropy:
+    filename: astropy-8.0.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+    sha256: 9ca5ea49d7146fdbf53bb9052a01362f33314a102d8af412874c14e935a7e9ee
+    size: 10420869
+    url: https://files.pythonhosted.org/packages/67/f4/8bf2d9d66da3f5fb15e8f1df588dbcd981932e99b3681b95222b177ae03a/astropy-8.0.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+  astropy-iers-data:
+    filename: astropy_iers_data-0.2026.12.28.0.32.20-py3-none-any.whl
+    sha256: 99eb69997d51dd81ec8667bc5645037ea9774cba26fa8d17a7fbcacbdb3f3857
+    size: 2012952
+    url: https://files.pythonhosted.org/packages/42/db/8e06673659e5906ce3ee9b04d252a6f71615d0a972898ed9ffcb39782ee8/astropy_iers_data-0.2026.12.28.0.32.20-py3-none-any.whl
+  coverage:
+    filename: coverage-7.13.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+    sha256: b720ce6a88a2755f7c697c23268ddc47a571b88052e6b155224347389fdf6a3b
+    size: 253434
+    url: https://files.pythonhosted.org/packages/e4/dc/b2442d10020c2f52617828862d8b6ee337859cd8f3a1f13d607dddda9cf7/coverage-7.13.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+  joblib:
+    filename: joblib-1.6.0-py3-none-any.whl
+    sha256: 3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba
+    size: 306115
+    url: https://files.pythonhosted.org/packages/18/53/84099323c2ec4be98d935f63c033ac4151ee83836ca1050ede3b3aadf155/joblib-1.6.0-py3-none-any.whl
+  lenstronomy:
+    filename: lenstronomy-1.14.3.tar.gz
+    sha256: 407f9c2a40e51d4ec74476ffc0ca5b07c6757d4d3f5590a4bb114f3f66bfa273
+    size: 883533
+    url: https://files.pythonhosted.org/packages/ad/55/c6ddb07456adba046e216b3f88f5222787b876df06a000f1941f877ac8f0/lenstronomy-1.14.3.tar.gz
+  llvmlite:
+    filename: llvmlite-0.50.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+    sha256: 425845f415a06dc50db08db033c6b568e0d85c4937e932c605a4d49e1514b2da
+    size: 59696589
+    url: https://files.pythonhosted.org/packages/ed/c2/5e9d0773f1589397a3ea3dcfa4bbee36e2855ad938d738dd6ff9f505a59b/llvmlite-0.50.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+  numba:
+    filename: numba-0.68.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+    sha256: 4d1b544f37fc237d16698a4266bb3d5b3c40ec8aa4c925a191ff09ec6d115310
+    size: 3850592
+    url: https://files.pythonhosted.org/packages/3a/69/21a7b7abc7327044be15b4f9258a10901ae339bb1d9fe354d662f16d466e/numba-0.68.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+  numpy:
+    filename: numpy-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+    sha256: 5641516794ca9e5f8a4d17bb45446998c6554704d888f86df9b200e66bdcce56
+    size: 16039822
+    url: https://files.pythonhosted.org/packages/70/50/73f9a5aa0810cdccda9c1d20be3cbe4a4d6ea6bfd6931464a44c95eef731/numpy-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  packaging:
+    filename: packaging-26.4-py3-none-any.whl
+    sha256: 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+    size: 140049
+    url: https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl
+  pyerfa:
+    filename: pyerfa-2.0.1.5-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+    sha256: 0e43c7194e3242083f2350b46c09fd4bf8ba1bcc0ebd1460b98fc47fe2389906
+    size: 738711
+    url: https://files.pythonhosted.org/packages/e5/e0/050018d855d26d3c0b4a7d1b2ed692be758ce276d8289e2a2b44ba1014a5/pyerfa-2.0.1.5-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  pyxdg:
+    filename: pyxdg-0.28-py2.py3-none-any.whl
+    sha256: bdaf595999a0178ecea4052b7f4195569c1ff4d344567bccdc12dfdf02d545ab
+    size: 49520
+    url: https://files.pythonhosted.org/packages/e5/8d/cf41b66a8110670e3ad03dab9b759704eeed07fa96e90fdc0357b2ba70e2/pyxdg-0.28-py2.py3-none-any.whl
+  pyyaml:
+    filename: pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+    sha256: 0f29edc409a6392443abf94b9cf89ce99889a1dd5376d94316ae5145dfedd5d6
+    size: 801626
+    url: https://files.pythonhosted.org/packages/74/27/e5b8f34d02d9995b80abcef563ea1f8b56d20134d8f4e5e81733b1feceb2/pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+  scikit-learn:
+    filename: scikit_learn-1.7.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+    sha256: 502c18e39849c0ea1a5d681af1dbcf15f6cce601aebb657aabbfe84133c1907f
+    size: 9434180
+    url: https://files.pythonhosted.org/packages/46/af/c5e286471b7d10871b811b72ae794ac5fe2989c0a2df07f0ec723030f5f5/scikit_learn-1.7.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  scipy:
+    filename: scipy-1.16.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+    sha256: 7dc1360c06535ea6116a2220f760ae572db9f661aba2d88074fe30ec2aa1ff88
+    size: 35697297
+    url: https://files.pythonhosted.org/packages/21/f6/4bfb5695d8941e5c570a04d9fcd0d36bce7511b7d78e6e75c8f9791f82d0/scipy-1.16.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  threadpoolctl:
+    filename: threadpoolctl-3.8.0-py3-none-any.whl
+    sha256: f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da
+    size: 32091
+    url: https://files.pythonhosted.org/packages/54/1b/831f2de4840a25db1dd7b1afea433ccafe6bb10aca07e13264f2079462d0/threadpoolctl-3.8.0-py3-none-any.whl

@@ -6612,3 +6612,13 @@ The guard adds checks around the frozen detector. Its scientific
 performance and cost on unseen images remain unmeasured. Submit the
 [bounded synthetic comparison](research/P6_D471_screen_request.md)
 for owner review. No device launch, scientific draw or training.
+
+### D-471 · Register isolated GPU readiness only
+
+The owner approved the [fixed-input device check](research/P6_D471_readiness.md)
+from `4f68161`. Package only inspected files. Start the conservative
+wall clock at issuance and include setup and queue time inside the
+internal execution limit. Verify the queue ceiling separately. Require
+agreement with independent derivatives, unchanged CPU/GPU tolerances
+and complete receipts. A scheduler success alone has no scientific
+meaning. Stop on a failed control and before any further experiment.

@@ -517,3 +517,19 @@ use BSD-style licences, Astropy and Numba use BSD licences and PyYAML
 uses MIT. These are installed dependencies. Their distributions and CUDA
 libraries are excluded from the projection. Keep their original notices.
 The [scope](research/P6_D471_fixture.md) grants no real-source credit.
+
+### D-471 · Readiness
+
+Original Lenser algebra and MIT code only. Include LICENSE in the
+private projection. No upstream source, data, weights, binaries or
+external identity records are bundled. Use the pinned private Kaggle
+image and its installed Torch (BSD-style) and CUDA under platform terms.
+The Kaggle client is Apache-2.0. Internet access is for installation of
+[locked PyPI artifacts](../configs/p6_s3_d471_readiness_v1.yaml)
+only. Install to temporary storage with hashes, no dependency resolution
+or index and the image's own build tools for lenstronomy. Keep notices.
+Alongside the previously listed dependencies, Coverage uses Apache-2.0,
+llvmlite BSD-2-Clause and Apache-2.0 with LLVM exception, PyXDG LGPLv2,
+packaging Apache-2.0 or BSD-2-Clause, and threadpoolctl, pyerfa,
+astropy-iers-data and joblib BSD-style terms. No software redistribution
+or rights inference for future galaxy work.

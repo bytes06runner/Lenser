@@ -2104,3 +2104,12 @@ calculations should be rejected. To find out whether the model can
 locate a smaller halo more often, we still need the [blind comparison](../research/P6_D471_screen_request.md).
 It counts every injected halo and checks false alarms on galaxies
 without one. Those results would apply to the tested simulations.
+
+### D-471 · Why check the hardware?
+
+Give both machines the same made-up numbers and the same starting model.
+Check which wrong location each would penalize and how it would change
+every weight. Calculate the expected penalty and its direction separately.
+A fast update is useful only when these checks agree. Throw away the
+updated weights. This exercise cannot tell us how often the detector
+will find a halo. [Protocol](../research/P6_D471_readiness.md)
