@@ -180,3 +180,10 @@ the row-level separation and conditional index exclusions under the
 specified reference assumptions. Historical engine identity, internal
 arithmetic and attributable cause remain UNCLEAR. Original readiness
 FAIL. Proposed tests remain UNEXECUTED. No gain in detection measured.
+
+[D-471 capture decision](research/P6_D471_capture.md) ·
+[Cost and stored-update counts](generated/P6_D471_budget.md) ·
+[Independent audit](audits/P6_D471_capture_review.md). BLOCKED for
+required live capture. PASS for budget arithmetic and the archived
+recount only. Future throughput and historical cause remain UNCLEAR.
+No evidence of improved localization. Prior readiness FAIL remains.

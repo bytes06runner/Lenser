@@ -6672,3 +6672,19 @@ design](research/P6_D471_transparent_plan.md) as `d471-transparent-plan-v1`.
 Both records freeze designs only. No launch permission. Require owner
 approval and demonstrated instrumentability before any submission.
 Stop if that evidence is unavailable. No readiness or training release.
+
+### D-471 · Close the live capture route at the precondition
+
+From `440be5d`, [host and instrumentation review](research/P6_D471_capture.md)
+and [independent audit](audits/P6_D471_capture_review.md). The exact
+hosted build has no verified observer meeting the registered requirements.
+Stop the primitive without implementation or submission. Both design
+tags and all historical evidence remain unchanged.
+
+Reader `6b6d1a0` [prices the alternative](generated/P6_D471_budget.md)
+by debiting prior reservations, counting auxiliary reversals, and
+charging GPU wall time on both ledgers. Its additional AdamW counts
+come from archived common-gradient comparisons. The cost examples
+are conditional. Only the proposed isolated filter-gradient cost test
+is up for owner review. No alternative code, timing, readiness or
+science is approved.

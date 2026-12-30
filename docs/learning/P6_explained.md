@@ -2155,3 +2155,18 @@ enough to add exactly in any order. A different answer would tell us
 that ordinary rearrangement alone cannot explain that calculation.
 We would also need a record of exactly which GPU operation ran.
 The test has not run. How often the model finds a halo is still open.
+
+### Why the proposed GPU check stopped
+
+The [records](../research/P6_D471_capture.md) tell us which software
+was installed. They cannot connect a particular calculation to the
+memory that held its inputs and answer. We couldn't verify a way to
+collect that evidence on this machine before spending GPU time.
+
+The [budget table](../generated/P6_D471_budget.md) counts time on
+every allocated card. The host clock runs too. With the proposed
+fixed order of sums, we could time one expensive calculation repeated
+throughout training. A slow result could rule out this schedule. A fast
+one would still leave most of the work to measure. Even with identical
+gradients, some changes to weights missed the reference. We still need
+to check the entire model before testing it on simulated halos.
