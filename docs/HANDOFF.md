@@ -1,7 +1,24 @@
 # HANDOFF
-Updated: 2026-12-30 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-30 22:03 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-471 · Attempt closed. INCONCLUSIVE.** From `a06d091` the owner
+  approved one isolated GPU cost test. [Protocol](research/P6_D471_dw.md)
+  and `d471-dw-cost-v1` at `652df3b` were pushed before submission.
+  [Verifier](../scripts/s3_d471_dw_report.py) `9ffb8a5`,
+  [queue receipt](generated/P6_D471_dw.md) and
+  [independent review](audits/P6_D471_dw_review.md) `cab8db0`.
+- Implemented the separate fixed-tree GPU filter gradient, independent
+  CPU, emulator and exact references, controls, reviewed projection and
+  time limits. Source matched the returned private version. Kaggle never
+  reported RUNNING. Cancelled during the queue and confirmed within the
+  registered deadline. Empty output list. No GPU timing or numerical
+  decision. Charge the full reserved amount from the linked ledger.
+  The screen cannot be repeated under this approval.
+- Prior readiness FAIL, historical attribution UNRESOLVED. No new
+  model result, training, science draws, real observations or v3 access.
+
+### Prior checkpoint
 - **D-471 · NO-GO. Live capture route closed.** From `440be5d`,
   budget reader `6b6d1a0`, reviewed findings `9b24738`.
   [Decision](research/P6_D471_capture.md) · [Joint ledger and optimizer
@@ -1428,21 +1445,21 @@ Updated: 2026-12-30 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3. Stopped for owner decision. No active job. Neither old
-  batch may be reused. No implementation or timing authority.
+- P6 Stage 3 paused. No active Kaggle job. No permission for further
+  submissions, a new readiness run or training.
 
 ## Next 3 steps
-1. Review the [single proposed cost test](research/P6_D471_capture.md#one-feasibility-test-for-owner-approval-only).
-   Stop without separate explicit approval. Do not retry the closed
-   primitive, launch a preflight or revisit either previous diagnostic.
-2. Only if approved, freeze and independently verify the isolated
-   transparent `decoder_2_0` filter-gradient test, fresh algebra,
-   build, arithmetic checks, charges and cancellation limits before
-   execution. A slow block can reject the proposed schedule. A faster
-   block cannot establish end-to-end feasibility. Stop after the test.
-   Preserve full accuracy checks including AdamW, joint costs including
-   protected fits and replay, and separate approvals for readiness and
-   training. Preserve all [scientific gates](research/P6_D471_screen_request.md).
+1. Read the [queue record](generated/P6_D471_dw.md) and
+   [review](audits/P6_D471_dw_review.md#after-submission). Stop here.
+   No retry of the cancelled version, CPU replacement, reopening of
+   the cuDNN primitive, change to thresholds or closed-input replay.
+2. If the owner separately authorizes a new plan, first establish a
+   viable supervised allocation, account for the remaining joint budget
+   and correct terminal-state handling in any new supervisor. No device
+   arithmetic or cost evidence was obtained. Preserve all reference
+   checks including AdamW, full protected fit costs, independent review,
+   and separate readiness and training gates. Keep the original
+   [blind localization objective](research/P6_D471_screen_request.md).
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1452,11 +1469,15 @@ Updated: 2026-12-30 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- Whether to approve preparation and one capped private cost test
-  only. No readiness, model training, new data or screening included.
+- No pending action under the current authorization. Any further
+  empirical study needs separate scope, review and approval.
 
 ## Kaggle jobs
-- No submission for this analysis. Keep both prior batches closed.
+- [Private dW version](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-dw-cost-v1/versions/1)
+  CANCEL_ACKNOWLEDGED. No output files. Private receipts under
+  `logs/private/d471dw/`. Preserve the one-submission lock. The local
+  watcher missed the terminal spelling and was manually stopped after
+  cancellation was independently confirmed. Both prior batches stay closed.
 - [Private backward diagnostic](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-backward-v1/versions/1)
   COMPLETE at the service. Measurement collected, attribution unresolved.
   Full reservation charged in the [ledger](generated/P6_D471_backward.md#execution-and-reservations).
@@ -1486,6 +1507,11 @@ Updated: 2026-12-30 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent preflight and post-cancellation reviews complete. Local
+  focused tests passed, including cancellation refusal cases. Submitted
+  script and downloaded source matched byte for byte. The public receipt
+  reconciles with the private version and reproduces the report. No
+  GPU correctness or speed measurement. Check CI for this handoff.
 - Independent host, instrumentation and cost reviews complete. Both
   archived report comparisons and focused tests passed. See the
   [verification commands](audits/P6_D471_capture_review.md#reproducibility)
@@ -1584,6 +1610,11 @@ Updated: 2026-12-30 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# Closed submission. Read-only verification only.
+git rev-parse d471-dw-cost-v1
+cat docs/generated/P6_D471_dw.md docs/audits/P6_D471_dw_review.md
+.venv/bin/python scripts/s3_d471_dw_report.py | diff -u docs/generated/P6_D471_dw.md -
+.venv/bin/python -m pytest -q tests/test_d471_dw*.py tests/test_d471_tree_index.py
 # Review only. No new tensors or device execution.
 cat docs/research/P6_D471_capture.md docs/audits/P6_D471_capture_review.md
 .venv/bin/python scripts/s3_d471_budget_report.py | diff -u docs/generated/P6_D471_budget.md -

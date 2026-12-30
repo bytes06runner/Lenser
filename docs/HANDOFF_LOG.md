@@ -1908,3 +1908,13 @@ No new source assignment, model change or sealed access.
 - Stop for separate approval of one isolated transparent dW cost test.
   Joint budget conditional, stored-update discrepancy preserved. No
   benchmark implementation, GPU charge, readiness, training or v3 access.
+
+## 2026-12-30 22:03 IST | P6 Stage 3 | D-471 queue cancellation | cab8db0
+
+- `a06d091` → [registered isolated dW test](research/P6_D471_dw.md)
+  `652df3b` → verifier `9ffb8a5` → [receipt](generated/P6_D471_dw.md)
+  `cab8db0`. [Independent audit](audits/P6_D471_dw_review.md).
+- One submission. Confirmed cancellation within the queue limit. No
+  measured device timing. Full project reservation debited. Poller
+  stopped manually after acknowledgement. No outstanding job, retry,
+  training or holdout access. Stop pending separate authorization.
