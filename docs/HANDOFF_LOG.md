@@ -1898,3 +1898,13 @@ No new source assignment, model change or sealed access.
   and a [separate transparent design](research/P6_D471_transparent_plan.md).
   Stop for approval. Live instrumentation and joint cost feasibility
   remain unverified. No new compute reservation, training or v3 access.
+
+## 2026-12-30 21:09 IST | P6 Stage 3 | D-471 capture NO-GO | 9b24738
+
+- From `440be5d`, [archive budget reader](generated/P6_D471_budget.md)
+  `6b6d1a0`, [reviewed decision](research/P6_D471_capture.md)
+  `9b24738`. [Independent review](audits/P6_D471_capture_review.md).
+  Close the primitive. Exact hosted observer and permissions unverified.
+- Stop for separate approval of one isolated transparent dW cost test.
+  Joint budget conditional, stored-update discrepancy preserved. No
+  benchmark implementation, GPU charge, readiness, training or v3 access.

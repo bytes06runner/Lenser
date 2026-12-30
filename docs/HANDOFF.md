@@ -1,7 +1,20 @@
 # HANDOFF
-Updated: 2026-12-30 20:47 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-30 21:09 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-471 · NO-GO. Live capture route closed.** From `440be5d`,
+  budget reader `6b6d1a0`, reviewed findings `9b24738`.
+  [Decision](research/P6_D471_capture.md) · [Joint ledger and optimizer
+  counts](generated/P6_D471_budget.md) · [Independent audit](audits/P6_D471_capture_review.md).
+  No verified observer linking each actual plan to its buffers on the
+  exact hosted build. No primitive implementation or submission.
+- The alternative remains a design. On the saved identical-gradient
+  control both devices agree but some stored changes miss the ideal
+  update. A convolution speed check cannot clear the numerical gate.
+  Original readiness FAIL, attribution UNRESOLVED. No detector gain,
+  new inputs, GPU work, budget charge or v3 access.
+
+### Prior checkpoint
 - **D-471 · One decisive test proposed. No execution.** From `bd9fb7c`,
   [source trace](research/P6_D471_execution.md) · [generated comparisons
   and joint budget](generated/P6_D471_execution.md) · [independent review](audits/P6_D471_execution_review.md).
@@ -1415,24 +1428,21 @@ Updated: 2026-12-30 20:47 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3. Stopped awaiting owner review. No active job or new
-  experiment authorization. Neither design qualifies the model.
+- P6 Stage 3. Stopped for owner decision. No active job. Neither old
+  batch may be reused. No implementation or timing authority.
 
 ## Next 3 steps
-1. Read the [exact primitive proposal](research/P6_D471_primitive_plan.md).
-   Stop without explicit new approval. Before any submission also require
-   independent evidence that the exact hosted build supports live
-   plan-to-buffer capture, permission and licensing, reviewed oracles
-   and byte commitments, and a separately frozen implementation.
-   A mock, heuristic list or profiler name cannot qualify. If unsupported,
-   do not submit. No diagnostic loops, closed inputs or readiness retry.
-2. The [transparent design](research/P6_D471_transparent_plan.md) is
-   paper-only with unresolved cost. A single backend cannot replace the
-   existing gate. Preserve all thresholds, the original joint ledger,
-   full guarded timing, rights, leakage checks, independent review and
-   separate owner approvals. A future [screen](research/P6_D471_screen_request.md)
-   still needs a valid numerical path and readiness. Keep the blind
-   localization target at the fixed alarm rate and positional tolerance.
+1. Review the [single proposed cost test](research/P6_D471_capture.md#one-feasibility-test-for-owner-approval-only).
+   Stop without separate explicit approval. Do not retry the closed
+   primitive, launch a preflight or revisit either previous diagnostic.
+2. Only if approved, freeze and independently verify the isolated
+   transparent `decoder_2_0` filter-gradient test, fresh algebra,
+   build, arithmetic checks, charges and cancellation limits before
+   execution. A slow block can reject the proposed schedule. A faster
+   block cannot establish end-to-end feasibility. Stop after the test.
+   Preserve full accuracy checks including AdamW, joint costs including
+   protected fits and replay, and separate approvals for readiness and
+   training. Preserve all [scientific gates](research/P6_D471_screen_request.md).
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1442,9 +1452,8 @@ Updated: 2026-12-30 20:47 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- Whether to approve the narrowly scoped primitive proposal subject
-  to its capture prerequisites. No execution, readiness, scientific
-  draw, model training, real-image or holdout approval is implied.
+- Whether to approve preparation and one capped private cost test
+  only. No readiness, model training, new data or screening included.
 
 ## Kaggle jobs
 - No submission for this analysis. Keep both prior batches closed.
@@ -1477,6 +1486,10 @@ Updated: 2026-12-30 20:47 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent host, instrumentation and cost reviews complete. Both
+  archived report comparisons and focused tests passed. See the
+  [verification commands](audits/P6_D471_capture_review.md#reproducibility)
+  and check GitHub Actions on this handoff commit.
 - Independent numerical, instrumentation and scientific reviews agreed
   on design scope and the stop. The new receipt-only tests and report
   comparison passed locally. Check CI for the current GitHub commit.
@@ -1571,7 +1584,10 @@ Updated: 2026-12-30 20:47 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Archived metadata and paper-only arithmetic. No generation or device execution.
+# Review only. No new tensors or device execution.
+cat docs/research/P6_D471_capture.md docs/audits/P6_D471_capture_review.md
+.venv/bin/python scripts/s3_d471_budget_report.py | diff -u docs/generated/P6_D471_budget.md -
+# Prior designs for context only. The primitive is closed.
 git rev-parse d471-primitive-plan-v1 d471-transparent-plan-v1
 cat docs/research/P6_D471_execution.md docs/audits/P6_D471_execution_review.md
 cat docs/research/P6_D471_primitive_plan.md docs/research/P6_D471_transparent_plan.md
