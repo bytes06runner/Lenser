@@ -2181,3 +2181,9 @@ shape against sums we can compute exactly with integers. Only then
 can we time the calculation. If this part would use the entire training
 allowance at that speed, the proposed schedule is too risky. A shorter
 time leaves the cost of all other operations open.
+
+The [service record](../generated/P6_D471_dw.md) shows we cancelled
+while waiting. The clock in that record measures waiting and responding
+to the queue. The calculation itself has no recorded duration. Giving
+it a time of zero would falsely make the method look fast. The receipt
+reader requires an absent measurement and leaves feasibility open.

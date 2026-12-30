@@ -6699,3 +6699,13 @@ checks guard the cost measurement. The private packer projects only
 the reviewed calculation. A single-use supervisor alerts the operator
 for cancellation. The comparison uses the joint ledger's unrounded
 limit. No readiness, historical replay or training permission.
+
+### D-471 · Close the queued version without a timing result
+
+[Operational record](generated/P6_D471_dw.md) and [post-submission review](audits/P6_D471_dw_review.md#after-submission).
+The tagged script and returned source match. Stop Session was requested
+and acknowledged on time. The [receipt reader](../scripts/s3_d471_dw_report.py)
+verifies the submission, ordering and empty inventory. It rejects any
+measured time or performance verdict. Preserve the full project debit
+independently from platform billing. No retry or alternate backend.
+Keep all prior decisions and the sealed holdout intact.

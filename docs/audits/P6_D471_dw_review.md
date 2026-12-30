@@ -21,3 +21,34 @@ to the new code and disjoint toy controls.
 Review does not establish hosted compatibility. Check the service's
 terminal record, build, returned source, all output digests, instructions
 and both clocks before interpreting the time. Preserve failures.
+
+## After submission
+
+**INCONCLUSIVE for cost. PASS for cancellation and source integrity.**
+[Operational record](../generated/P6_D471_dw.md) · [reader](../../scripts/s3_d471_dw_report.py)
+· [closed receipt](../../results/p6/s3_d471_dw_v1.json).
+
+Independent reviewers compared the returned private version with the
+registered source at `652df3b`. They checked the digest of every
+projected file, the launcher, image metadata, private setting and empty
+attachments. The archive reader also verified the parentless Git tree.
+The image field establishes the requested configuration only.
+
+Each reviewer checked the recorded cancellation request and acknowledgement
+against the issuance clock and the separate final status. The web panel
+showed Cancelled with no active jobs. The status polls showed only queue
+and cancellation states. Kaggle listed no output files. The registered
+monitor lacked the SDK terminal spelling `CANCEL_ACKNOWLEDGED` and kept
+polling. The operator stopped only the local poller after repeated
+acknowledgements and a separate status query. Its termination signal
+does not indicate an error in the remote computation. Keep this
+limitation in the record and recognize the SDK spelling in any future
+separately authorized supervisor.
+
+The [verifier tests](../../tests/test_d471_dw_receipt.py) reject late
+or ambiguous cancellation, conflicting output files, edited hashes,
+and any numerical decision from this record. The public receipt stores
+relative observations and digests. Raw logs and returned source remain
+private. Actual GPU usage cannot be inferred. Apply the full registered
+reservation. There is no basis for a throughput claim, numerical pass
+or rejection of the arithmetic design. The attempt is closed.

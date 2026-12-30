@@ -187,3 +187,9 @@ FAIL. Proposed tests remain UNEXECUTED. No gain in detection measured.
 required live capture. PASS for budget arithmetic and the archived
 recount only. Future throughput and historical cause remain UNCLEAR.
 No evidence of improved localization. Prior readiness FAIL remains.
+
+[D-471 dW operation](generated/P6_D471_dw.md) ·
+[Independent review](audits/P6_D471_dw_review.md#after-submission).
+PASS for the submitted source match and confirmed queue cancellation.
+INCONCLUSIVE for numerical correctness and cost. No timing, model fit,
+localization gain or training release.
