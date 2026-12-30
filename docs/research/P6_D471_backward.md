@@ -129,3 +129,51 @@ Charge the full cap against the [previous balance](../generated/P6_D471_readines
 No retries, threshold changes, training, screening, real imagery or
 holdout. Unchanged blind localization, false-alarm and independent
 observational gates. Separate owner approval remains mandatory.
+
+## Outcome after registration
+
+**UNRESOLVED. Stop.** [Measured trace](../generated/P6_D471_backward.md)
+· [Independent review](../audits/P6_D471_backward_review.md).
+The earlier [readiness failure](../generated/P6_D471_readiness.md)
+stands. The comparison below concerns only the new fixed patterns.
+
+* **Forward.** Normalization by division gives the earliest recorded
+  numerical difference. The initial encoder convolution is the first
+  tensor outside tolerance. Supply identical local operands and the
+  first breach moves to `encoder_0_2`. Both devices agree with the
+  reference on activation masks and pool indices. They nominate the
+  same positions.
+* **Backward.** The derivative at the scores differs within tolerance.
+  The head weight derivative also stays within tolerance. Its peer
+  `head.bias` fails. The discrepancy survives both supplying a shared
+  score derivative and isolating the operation on identical operands.
+  The [saved sum](../generated/P6_D471_backward.md)
+  shows the input difference contributes little. Adding in flat order
+  reproduces the native CPU value. This identifies the local reduction
+  as the main source of that gap. It does not identify either kernel's
+  internal ordering. The native bias update agrees exactly.
+* **Limits of attribution.** In reverse graph order, the isolated
+  input derivative of `decoder_2_2` already exceeds the conditional
+  model on CUDA. The derivative received at `decoder_2_1` also exceeds
+  it. These tests concern overlapping arrays. The cross-device tolerance
+  can still hold where the conditional scale is much smaller. A kernel
+  that transforms the convolution before reducing could have a different
+  scale. Backend dispatch alone cannot identify such an algorithm.
+  Neither a primitive error nor a complete rounding explanation follows.
+* **Update.** The largest step difference occurs in a different layer.
+  Evaluating the first-step formula on each measured small gradient
+  recovers nearly all of this difference. Identical supplied gradients
+  yield cross-device steps within tolerance. Both devices still differ
+  from the ideal FP64 step on some coordinates. A stored change computed
+  by subtracting FP32 weights and the ideal real-valued step are distinct
+  quantities. Agreement across devices alone cannot certify accuracy.
+
+The veto in the [registered rule](#interpretation-fixed-before-measurement)
+applies. No correction, revised threshold, new readiness check or further
+run is justified. Attributing the unexplained derivatives would require
+independent evidence of the actual convolution algorithm, its arithmetic
+and the operands at the excess coordinates. The archive records backend
+families and summary errors there. It saves complete summands only for
+the selected parameter reductions. The earlier batch lacks those
+witnesses entirely. Leave both closed. No result about halo recovery,
+false alarms or real galaxies follows.

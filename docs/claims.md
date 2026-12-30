@@ -165,3 +165,11 @@ deployment identity, discrete choices and independent logit algebra on
 the measured update. FAIL for CPU/GPU parameter gradient and update
 parity. Full guarded cost and sustained throughput remain UNCLEAR.
 No trained model, blind localization gain or observational claim.
+
+[D-471 fixed backward trace](generated/P6_D471_backward.md) ·
+[Review](audits/P6_D471_backward_review.md). PASS for receipt integrity,
+the independently summed bias witness, routing and common-gradient
+cross-device update tolerance. FAIL for native gradient and update
+parity and for complete coverage by the conditional direct-sum model.
+Cause UNCLEAR. The earlier readiness failure remains in force. No
+detector performance, real-data or comparison claim.

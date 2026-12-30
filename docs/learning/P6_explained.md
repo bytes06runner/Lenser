@@ -2129,3 +2129,15 @@ switch which pixel wins, so we need to check those choices too. The
 operation the same numbers, then adds the contributions independently
 at higher precision. We also check how much the model would change.
 All inputs are fixed patterns and every change is discarded.
+
+The [saved comparison](../generated/P6_D471_backward.md) separates
+the inputs to a sum from the way a machine adds them. Both machines
+still disagreed when they added the same list. Adding that list in order
+gave the CPU answer. The model would have taken the same step for that
+particular bias. Elsewhere a tiny difference near zero changed a step
+more, because the optimizer divides by a small number there.
+
+Some other differences are larger than our calculation allows for
+ordinary direct sums. We cannot see exactly how the GPU grouped those
+operations. That leaves the cause open. We stopped without changing
+the detector or testing it on galaxies.

@@ -1,7 +1,22 @@
 # HANDOFF
-Updated: 2026-12-30 07:12 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-30 08:05 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-471 backward diagnostic · UNRESOLVED. Stop.** [Findings](research/P6_D471_backward.md)
+  · [Signed measurements and budget](generated/P6_D471_backward.md)
+  · [Independent review](audits/P6_D471_backward_review.md).
+  From `78b01a1`, registered `d471-backward-v1` at `219d841`.
+  Verifier `786e57e`, Mac and Kaggle archives `80a46f3`.
+  The authorized fixed-input comparison is complete and closed.
+- The output bias is the first parameter derivative outside tolerance.
+  Its gap persisted on identical inputs, with identical native steps
+  there. Elsewhere CUDA convolution derivatives exceeded the conditional
+  direct-sum bounds. Common-gradient updates met cross-device tolerance.
+  Neither a concrete defect nor a general rounding explanation follows.
+  No corrected model or evidence of improved localization. Prior
+  readiness FAIL, historical batch closed, current science blocked.
+
+### Prior checkpoint
 - D-471 **BLOCKED on CPU/GPU parity. Stop.** [Registration](research/P6_D471_readiness.md) ·
   [Generated comparison](generated/P6_D471_readiness.md) · [Independent review](audits/P6_D471_readiness_review.md).
   Base `4f68161`, tag `d471-readiness-v1` at `679cb14`, verifier
@@ -1385,20 +1400,21 @@ Updated: 2026-12-30 07:12 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3. No active job. Readiness failed. No science authorization.
+- P6 Stage 3. No active experiment. Attribution unresolved. No science approval.
 
 ## Next 3 steps
-1. Review the [device evidence](generated/P6_D471_readiness.md) and
-   [audit](audits/P6_D471_readiness_review.md). Do not relaunch or
-   repeat any old control, Mac fixture, cancelled job or readiness batch.
-2. Only with new approval, register a bounded diagnostic on fresh
-   fixed algebra. Trace backward from a common output derivative and
-   compare layer activations, activation signs, pooling choices and
-   per-layer gradients against double precision to locate divergence.
-   Use the same tolerances. No training, alternate device or science
-   samples. Require a separate readiness decision, full cost including
-   protected fits, lineage, leakage and rights review plus independent
-   sign-off and separate approval before any [screen](research/P6_D471_screen_request.md).
+1. Stop at the [registered veto](research/P6_D471_backward.md#interpretation-fixed-before-measurement).
+   Use the read-only archive commands below. Never replay controls,
+   submit another probe, restart cancelled jobs or change thresholds.
+2. Reopen only with materially new evidence and owner approval.
+   Missing evidence includes the executed convolution algorithm and
+   operands at the excess coordinates, sufficient for a justified
+   numerical bound or a verified specific fault. No new readiness
+   check is justified now. Any future [screen](research/P6_D471_screen_request.md)
+   still requires readiness, protected-fit cost and sustained throughput,
+   the original budget, rights, lineage and leakage checks, independent
+   sign-off and explicit separate training authorization. The target
+   remains blind small-halo localization at the fixed false-alarm cap.
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1408,10 +1424,15 @@ Updated: 2026-12-30 07:12 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- A new, fixed-input backward-path investigation would require approval.
-  No screen, full training, real-image work or unsealing authorized.
+- None pending. No diagnostic retry, full training, screening, science
+  draw, real-image intake or unsealing authorized.
 
 ## Kaggle jobs
+- [Private backward diagnostic](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-backward-v1/versions/1)
+  COMPLETE at the service. Measurement collected, attribution unresolved.
+  Full reservation charged in the [ledger](generated/P6_D471_backward.md#execution-and-reservations).
+  Private returned code and operational logs stay in `logs/private/d471back/`.
+  No pending job.
 - [Private readiness](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-readiness-v1/versions/1)
   COMPLETE at the service, FAIL in both receipts. Account for the full
   reservation in the [budget record](generated/P6_D471_readiness.md).
@@ -1436,6 +1457,10 @@ Updated: 2026-12-30 07:12 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent numerical, operational and scientific reviews agreed on
+  the diagnostic stop. Focused tests pass and both the new evidence
+  report and the original readiness report reproduce from the archives.
+  Registration checks passed on GitHub. Check CI on the latest main.
 - Independent checks agree on identity, rights, resource controls and
   the parity stop. Focused tests and the read-only report comparison
   pass locally. Registration CI exposed a platform-specific grid test.
@@ -1523,6 +1548,11 @@ Updated: 2026-12-30 07:12 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# Closed diagnostic. Read saved evidence only. No archive mode or device launch.
+git rev-parse d471-backward-v1
+cat docs/research/P6_D471_backward.md docs/audits/P6_D471_backward_review.md
+.venv/bin/python scripts/s3_d471_back_report.py | diff -u docs/generated/P6_D471_backward.md -
+.venv/bin/python -m pytest -q tests/test_d471_back_receipt.py
 # Read-only hardware evidence. No launch, archive, draw or fitting.
 git rev-parse d471-readiness-v1
 cat docs/research/P6_D471_readiness.md docs/audits/P6_D471_readiness_review.md

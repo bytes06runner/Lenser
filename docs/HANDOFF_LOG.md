@@ -1876,3 +1876,14 @@ No new source assignment, model change or sealed access.
 - Closed without retry. No scientific sample, saved model, full fitting
   cost, trained comparison or holdout access. Any new investigation
   needs separate approval. Keep the original thresholds and budget.
+
+## 2026-12-30 08:05 IST | P6 Stage 3 | D-471 diagnostic closed | 80a46f3
+
+- From `78b01a1`, registered `219d841`, verified with `786e57e`,
+  archived `80a46f3`. [Measurements](generated/P6_D471_backward.md)
+  · [Review](audits/P6_D471_backward_review.md). The bias reduction
+  discrepancy persists on shared inputs. Other derivative comparisons
+  exceed the conditional error model. Independent reviews agree that
+  attribution remains unresolved. The original readiness failure stands.
+- No new readiness run, scientific data, detector change, training or v3
+  access. No pending job. Preserve the full charges and frozen gates.

@@ -6642,3 +6642,16 @@ before the sole permitted GPU probe. Measure the real gradient path
 and cut operations apart with common operands. Compare against explicit
 double precision, release no weights and stop on ambiguous evidence.
 Measured means trace collected. No readiness attempt or science approval.
+
+### D-471 · Close the backward investigation without attribution
+
+[Protocol and findings](research/P6_D471_backward.md) ·
+[Measurements](generated/P6_D471_backward.md) · [Audit](audits/P6_D471_backward_review.md).
+Tag `d471-backward-v1` at `219d841`, read-only verifier and archive
+writer `786e57e`, receipts `80a46f3`. Common operands locate the
+head-bias discrepancy in a reduction. Other CUDA convolution derivatives
+exceed the registered direct-sum model. A specific implementation error
+is unestablished. The verifier checks the saved signatures of the sums,
+the step formula, deployment and resource account. Preserve the failed
+gate, close this diagnostic and make no detector or tolerance change.
+Do not schedule another readiness run or any scientific work.
