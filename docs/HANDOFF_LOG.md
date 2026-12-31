@@ -1955,3 +1955,16 @@ No new source assignment, model change or sealed access.
   budget. Full screen NO-GO. No new science or GPU work. Holdout sealed.
 - [D-473 scheduling proposal](research/P6_D472.md#one-alternative-for-separate-approval)
   awaits separate approval. No retries or automatic advancement.
+
+## 2026-12-31 23:20 IST | P6 Stage 3 | D-473 schedule fits the artificial workload | 0c43313
+
+- `fca58c8` → [tagged protocol](research/P6_D473_cpu.md) `d89642b` →
+  [measurements](../results/p6/s3_d473_cpu_v1.json) `88ac2ef` →
+  [reader](../scripts/s3_d473_report.py) `6636426` →
+  [ledger](../results/p6/s3_d473_review_v1.json) `cf0558f` →
+  [report](generated/P6_D473.md) and [audit](audits/P6_D473_review.md).
+- Single CPU check consumed. Exact serial and reversed assignment
+  agreement. Scheduling GO. Full scientific screen NO-GO. No GPU,
+  scientific inputs, learner training, real observations or v3 access.
+- [D-474](research/P6_D474_request.md) pending separate approval for
+  excluded physical controls only. No automatic follow-up or retry.

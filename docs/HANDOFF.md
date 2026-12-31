@@ -1,7 +1,26 @@
 # HANDOFF
-Updated: 2026-12-31 22:52 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-31 23:20 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-473 · CPU scheduling GO on artificial arrays, scientific screen NO-GO.**
+  Start `fca58c8`. [Registration](research/P6_D473_cpu.md) tagged
+  `d473-cpu-schedule-v1` at `d89642b`, verified remotely before use.
+  [Receipt](../results/p6/s3_d473_cpu_v1.json) `88ac2ef` →
+  [reader](../scripts/s3_d473_report.py) `6636426` →
+  [ledger](../results/p6/s3_d473_review_v1.json) `cf0558f` →
+  [report](generated/P6_D473.md), [findings](research/P6_D473.md)
+  and [review](audits/P6_D473_review.md) `0c43313`.
+- Exact score bytes, peak decisions, identities and fit attempts matched
+  serial on both worker assignments. All independent reviews passed
+  for scheduling only. The whole reservation was charged. No new
+  galaxies, scientific fitting, GPU use, estimation of recovery or
+  holdout access. No budget guarantee for physical inputs.
+- The sole check is closed. Leave the lock in `logs/private/d473_schedule_v1`
+  and preserve the local stdout, stderr and exit records. See
+  [D-474 request](research/P6_D474_request.md) for the only proposed
+  next step. Neither that proposal nor training is authorized.
+
+### Prior checkpoint
 - **D-472 · Engineering PASS, full scientific screen NO-GO.**
   Start `2998681`, targeted metadata `90a2d8d`, [fixed CPU protocol](research/P6_D472_cpu.md)
   tagged `d472-fixed-cpu-v1` at `e0a1df1` before the sole run.
@@ -1501,33 +1520,31 @@ Updated: 2026-12-31 22:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3 paused. D-471 and the sole D-472 CPU check are closed.
-  No job running. No blind halo recovery result from this work.
+- Phase 6, Stage 3. D-471, D-472 CPU algebra and D-473 scheduling
+  are closed. No active job. No evidence of better halo localization.
 
 ## Next 3 steps
-1. Read the [decision](research/P6_D472.md), [audit](audits/P6_D472_review.md)
-   and [prospective screen](research/P6_D472_screen.md). Verify the
-   saved report only. Do not rerun a launcher, change a tag or start
-   the full screen.
-2. Only after explicit approval for the proposed D-473 scope, register
-   a single CPU concurrency check on fresh artificial inputs. Debit it
-   first. Require exact serial agreement, complete histories, memory
-   and wall ceilings at full precision, and independent review. Keep
-   the protected fits and mass banks unchanged. No scientific draws
-   or fitting without all remaining checks and separate approval.
-3. Even a full synthetic pass contributes zero real groups. Preserve
-   [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
-   [D-459 geometry](research/P6_D459_director.md), and
-   [D-453](research/P6_D453_comparison.md). Require unseen rights-cleared
-   observations with controlled injections, then independent evidence
-   on real lenses where available. Separate DeepLense classification,
-   matched blind localization and real discoveries. Keep v3 sealed.
+1. Verify [the saved D-473 evidence](generated/P6_D473.md) with the
+   read-only commands below. Read [the audit](audits/P6_D473_review.md)
+   and [the prospective screen](research/P6_D472_screen.md). Never
+   rerun a spent launcher or move a tag.
+2. Await separate authorization for [D-474](research/P6_D474_request.md).
+   If approved, reconcile permitted provenance, rights and independence
+   before any draw. Freeze a reviewed physical-fixture-only contract,
+   debit the reservation and stop on any failed control. No learner,
+   calibration, accuracy preview or full launch. Unpriced stages block.
+3. Preserve all [scientific gates](research/P6_D472_screen.md) and
+   [matched comparisons](research/P6_D453_comparison.md). Even a future
+   synthetic pass would supply no real-source credits. Require unseen
+   rights-cleared observations, controlled injections and independent
+   support for real lenses. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- Whether to approve the bounded [D-473 scheduling check only](research/P6_D472.md#one-alternative-for-separate-approval).
-  No scientific or GPU authorization.
+- Whether to authorize the [D-474 physical check only](research/P6_D474_request.md)
+  under its proposed local CPU cap. The full screen needs later approval.
 
 ## Kaggle jobs
+- No D-473 submission. The local reservation is spent.
 - No D-472 Kaggle submission. The local CPU attempt is spent.
   Keep `logs/private/d472_cpu_v1/` and the private exit and stdout
   records. Use the [post-write acknowledgement](../results/p6/s3_d472_review_v1.json)
@@ -1574,6 +1591,10 @@ Updated: 2026-12-31 22:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-473 independent numerical, timing and leakage reviews passed.
+  The focused tests, receipt reproduction, paper language and offline
+  reference checks passed. Check Actions for the handoff revision.
+  Earlier notes are historical.
 - Independent science, numerical and resource reviewers cleared the
   D-472 evidence for reporting only. Focused tests, receipt-only
   reproduction, online research references and offline paper checks
@@ -1676,6 +1697,10 @@ Updated: 2026-12-31 22:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   independently checked teacher comparison, validation reuse, bank pilot, and remaining questions.
 
 ## Risks / things the next session must not forget
+- The fast ratio against the previous slowest call spans different
+  inputs. Use the matched ratio for this scheduling comparison only.
+  The physical controls are much simpler than the intended screen.
+  Neither duration nor solver success transfers automatically.
 - Push only to `bytes06runner/Lenser` with the repo's existing author identity. Leave the untracked `AGENTS.md`
   alone. Never move existing preregistration or freeze tags.
 - Treat v1 and v2 results used for design as development evidence for Stage 3. Preserve the audited claims and
@@ -1688,6 +1713,11 @@ Updated: 2026-12-31 22:52 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# D-473 closed. Read-only archive commands.
+git rev-parse d473-cpu-schedule-v1
+cat docs/research/P6_D473.md docs/audits/P6_D473_review.md docs/research/P6_D474_request.md
+.venv/bin/python scripts/s3_d473_report.py | diff -u docs/generated/P6_D473.md -
+.venv/bin/python -m pytest -q tests/test_d473.py tests/test_d473_archive.py
 # D-472 closed. These only verify saved measurements.
 git rev-parse d472-fixed-cpu-v1
 cat docs/research/P6_D472.md docs/audits/P6_D472_review.md docs/research/P6_D472_screen.md
