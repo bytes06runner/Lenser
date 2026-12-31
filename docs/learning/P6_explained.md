@@ -2217,3 +2217,26 @@ small set of measurements of the shapes of arcs can help find a halo.
 During fitting we would compare the same scene with and without a halo.
 At the test the detector would see only one picture. It must point to
 the right place while keeping false alarms low. That test has yet to run.
+
+### D-472 · Why the new method passed its check and still has to wait
+
+Imagine matching a small bend in a line. You can measure how quickly
+brightness changes and how sharply the line turns. The new method
+looks at those changes with several amounts of blur. When learning,
+it can compare the bend with the same picture before a change.
+When tested, it gets one picture and must find the right place alone.
+
+A [second calculation](../research/P6_D472_cpu.md) checked the answer
+by a different route. The first kept running sums. The second reduced
+small batches of equations, preserving their squared errors. We also
+changed which pictures were paired. Where we measure a bend matters
+because the same picture can have different bright spots inside
+different regions.
+
+The [timed check](../generated/P6_D472.md) used invented patterns.
+Both calculations agreed. We still need the original methods for a
+fair comparison, and they spend most of the time rebuilding the light
+in each picture. The [next proposal](../research/P6_D472.md#one-alternative-for-separate-approval)
+would give separate pictures to separate workers. Each must reach
+the same answer as before. We still have no evidence here that the
+new method finds a halo.

@@ -207,3 +207,11 @@ examples and conditional workload arithmetic. UNRESOLVED for complete
 attribution and actual full-graph speed. NO-GO under the current ledger.
 [D-472](research/P6_D472_proposal.md) is a proposal without empirical
 results. No evidence of better localization or a real detection.
+
+[D-472 engineering evidence](generated/P6_D472.md) ·
+[Independent review](audits/P6_D472_review.md).
+PASS for agreement on the fixed artificial panel, replay and the
+conditional cost calculation. FAIL for the current complete CPU schedule.
+Unmeasured scientific runtime and blind recovery remain UNCLEAR.
+The proposed concurrent schedule has no timing or accuracy result.
+No galaxy performance, comparative win or paper claim is authorized.

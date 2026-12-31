@@ -6748,3 +6748,23 @@ Test on a single anonymous image. Preserve both protected controls and
 the matched learner comparisons, all original decision rules and the
 observational gates. Require approval before any new implementation
 or fixed-input cost study. No grant for scientific draws or training.
+
+### D-472 · Paired arc contrasts pass fixed algebra, full screen closed on cost
+
+[Tagged contract](research/P6_D472_cpu.md) ·
+[Measurements](generated/P6_D472.md) · [Audit](audits/P6_D472_review.md).
+The [streaming estimator](../src/lenser/d472.py) and independently written
+[QR reference](../src/lenser/d472_reference.py) agree on the artificial
+panel. The [controls](../src/lenser/d472_checks.py) expose pairing effects
+and changes in the smooth penalty under different recipient masks.
+Keep the [screen rules](research/P6_D472_screen.md) and
+[decision arithmetic](../src/lenser/d472_decision.py) prospective.
+
+The [wall watchdog](../scripts/s3_d472_watch.py) and
+[single-use CPU supervisor](../scripts/s3_d472_cpu.py) are spent.
+The [receipt reader](../scripts/s3_d472_report.py) verifies provenance
+and applies the [original budget calculation](../scripts/s3_d472_budget.py).
+The protected comparison exceeds the available time including replay,
+stress and common overhead even if learning were free. Stop before draws.
+Only a separately approved [scheduling study](research/P6_D472.md#one-alternative-for-separate-approval)
+could test the alternative. No efficiency trade for a weaker baseline.

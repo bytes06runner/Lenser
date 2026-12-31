@@ -182,3 +182,15 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Adverse threshold comparison** — give the candidate the stricter
   alarm threshold and the rival the more permissive one. A win must
   survive that disadvantage.
+
+### D-472
+
+- **Spatial contrast** means a score at one site minus the score at
+  another site in the same picture. Adding a constant changes neither
+  the contrast nor the order.
+- **Channel rank** counts the independent directions in the measurements.
+  Full rank on an artificial panel gives no assurance that a measurement
+  contains information about a halo.
+- **Streaming QR** reduces successive blocks of equations to triangular
+  form while preserving the least-squares problem. It avoids keeping
+  all the measurements in memory together.
