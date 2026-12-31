@@ -1,0 +1,137 @@
+{
+  "provenance": {
+    "config": {
+      "checks": {
+        "analytic_limit": 1e-10,
+        "atol": 1e-08,
+        "condition": 100000.0,
+        "derivative_step": 0.000244140625,
+        "failures_allowed": 0,
+        "rank_rtol": 1e-07,
+        "residual": 1e-10,
+        "rtol": 1e-06,
+        "separation": 4,
+        "warning_policy": "record_guard_matmul_only_and_check_all_materialized_values"
+      },
+      "cost": {
+        "extrapolation": "slowest_complete_cycle_with_factor",
+        "failed_fit_policy": "charge_elapsed_and_stop",
+        "full_data_authorized": false,
+        "non_learning_cpu_s": 7200,
+        "overhead_bytes": 1000000000,
+        "parent_receipt": "results/p6/s3_d471_close_v1.json",
+        "scale_factor": 2,
+        "scoring_passes": 2
+      },
+      "future": {
+        "block_order": "ascending",
+        "leakage": "pending",
+        "master": 4723112,
+        "namespace": "lenser/D472/procedural/screen/v1",
+        "parties_per_screen_group": 1,
+        "real_groups_credited": 0,
+        "registered": false,
+        "status": "proposal_only"
+      },
+      "holdout": "sealed",
+      "inherit": {
+        "configs/p6_s3_d471_close_v1.yaml": "739b64bc318cd6abe27690ddf3b055c63fc2737ca95945013266dd6742652ccb",
+        "configs/p6_s3_d471_proposal_v1.yaml": "c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8"
+      },
+      "inputs": [],
+      "panel": {
+        "augmented_row_order": "block",
+        "blind": 4,
+        "blocks": 8,
+        "crop_order": [
+          "smooth",
+          "injected"
+        ],
+        "derivatives": "centered_single_step",
+        "feature_padding": "symmetric",
+        "gaussian": "sample_separable",
+        "indefinite": "stop",
+        "namespace": "lenser/D472/algebra/dec31/v1",
+        "participants_per_block": 2,
+        "passes": 2,
+        "protected": 2,
+        "seed": 4723101,
+        "support_sigma": 6,
+        "versions": [
+          "normal_equations",
+          "independent_qr"
+        ]
+      },
+      "parent": "2998681a4a8333bf454cd004cf288090f0ae0429",
+      "registration": "d472-fixed-cpu-v1",
+      "runtime": {
+        "backend": "accelerate",
+        "cpu": "Apple M5",
+        "disk_bytes": 4000000000,
+        "gpu": 0,
+        "hard_seconds": 900,
+        "machine": "arm64",
+        "os": "Darwin",
+        "packages": {
+          "astropy": "8.0.2",
+          "joblib": "1.6.0",
+          "lenstronomy": "1.14.3",
+          "llvmlite": "0.50.0",
+          "numba": "0.68.1",
+          "numpy": "2.4.6",
+          "psutil": "7.2.2",
+          "pyerfa": "2.0.1.5",
+          "pyyaml": "6.0.3",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.17.1",
+          "threadpoolctl": "3.8.0"
+        },
+        "peak_bytes": 4000000000,
+        "python": "3.11.16",
+        "release": "27.0.0",
+        "reserve_receipt_s": 25,
+        "workers": 1
+      },
+      "science": false,
+      "scope": "one_artificial_cpu_check",
+      "training": false
+    },
+    "config_sha256": "c9f263d6c5f66a499fc781a048e252a6cadcc19876097229c35b0d88ef85973a",
+    "created_utc": "2026-12-31T17:05:52+00:00",
+    "dataset_version": "D472 algebra only e0a1df126d72a31a4e3a199fb3589a7dada82019",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d472_watch.py",
+      "sha256": "6c9c2f90f168afb1721e0761558511b62626e1928a496cc422a7859e82824bfa",
+      "tracked": true
+    },
+    "git_commit": "e0a1df126d72a31a4e3a199fb3589a7dada82019",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "joblib": "1.6.0",
+      "lenstronomy": "1.14.3",
+      "llvmlite": "0.50.0",
+      "numba": "0.68.1",
+      "numpy": "2.4.6",
+      "psutil": "7.2.2",
+      "pyerfa": "2.0.1.5",
+      "pyyaml": "6.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 4723101
+  },
+  "results": {
+    "code": 0,
+    "complete": true,
+    "disk_bytes": 606661,
+    "receipt": "1a69858d6a9c2769e660914e372c8fde03ee777dda24d81667885691af17a5a9",
+    "supervisor_peak": 27951104,
+    "timed_out": false,
+    "wall_s": 18.094344416000013
+  },
+  "schema": "lenser.results/v1"
+}
