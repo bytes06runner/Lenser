@@ -1,0 +1,108 @@
+{
+  "provenance": {
+    "config": {
+      "policy": "74f6cc0ccc20767f5f8c54c159aa68b67c3be43d5cc6525c607f4af97a7b26e0",
+      "tag": "e0a1df126d72a31a4e3a199fb3589a7dada82019"
+    },
+    "config_sha256": "f2719043aad999c5b281039a85f60f14e95895d7cd5b2bb74e4baccaebb7a777",
+    "created_utc": "2026-12-31T17:19:41+00:00",
+    "dataset_version": "D472 closed CPU and post-write receipts",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d472_report.py",
+      "sha256": "45023fb92a1aa5cb80db42434465d3c4013593ce6ddb50c06b3fb75f565c5b59",
+      "tracked": true
+    },
+    "git_commit": "c510e4d0d7168e12f49c2455c8393f4b80ddcdb5",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "ack": {
+      "exit": 0,
+      "post": {
+        "exit_code": 0,
+        "receipt": "3fd74638893b09073ae67d91ea5e3b4ffa85d783e585b8e72e914667a0a059e7",
+        "wall_with_receipts": 18.095494832999975
+      }
+    },
+    "clock": "3fd74638893b09073ae67d91ea5e3b4ffa85d783e585b8e72e914667a0a059e7",
+    "cpu": "1a69858d6a9c2769e660914e372c8fde03ee777dda24d81667885691af17a5a9",
+    "decision": "NO-GO",
+    "guard_limit_s": 4.214432611983181,
+    "margin_s": -3833.169787679326,
+    "plan": {
+      "attempted_guard_s": 16.89310991499974,
+      "blocks_factor": 512.0,
+      "channels": 24,
+      "checks_passed": true,
+      "contrast_max": 11468800,
+      "debit": 900,
+      "design": {
+        "alarm": 41,
+        "arms": 6,
+        "c": 128,
+        "fits": 1424,
+        "floor": 161,
+        "gain": 96,
+        "images": 1408,
+        "learned_steps": 40960,
+        "lift": 360,
+        "loose": 25,
+        "n": 640,
+        "nodes": 280,
+        "spend": 0.046,
+        "steps": 10240,
+        "strict": 4,
+        "tails": 46,
+        "train": 8192,
+        "trials": 788480
+      },
+      "estimated_s": 35333.169787679326,
+      "failures": [
+        "CPU envelope"
+      ],
+      "fit_estimate_s": 259.85484595177695,
+      "forecast_bytes": 1492030405,
+      "gpu": 10800,
+      "guard_room": 3.634129213483146,
+      "guard_s": 27838.577945535522,
+      "guards_complete": 4,
+      "guards_started": 4,
+      "images_bytes": 446767104,
+      "learning_ceiling": 3600,
+      "learning_s": 294.59184214380366,
+      "peak": 1348681728,
+      "pixel_rows": 51380224,
+      "prediction_estimate_s": 34.73699619202671,
+      "remaining": 31500,
+      "reserve": 7200,
+      "ridge_rows": 96,
+      "score_factor": 356.0,
+      "scores_bytes": 44656640,
+      "scratch": 606661,
+      "transfer_scratch_allowance": 1000000000,
+      "unscaled_guard_room": 14.536516853932584
+    },
+    "proposal": {
+      "approved": false,
+      "guard_room_s": 20400,
+      "naive_peak_bytes": 2640199680,
+      "required_speedup": 1.3646361738007609,
+      "reservation_s": 300,
+      "seconds_per_image": 3.581460674157303,
+      "workers": 2
+    },
+    "required_guard_speedup": 1.1596794256724543
+  },
+  "schema": "lenser.results/v1"
+}
