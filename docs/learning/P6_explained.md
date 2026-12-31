@@ -2204,3 +2204,16 @@ as it goes. The [reader](../../scripts/s3_d471_dw2_report.py) checks
 the machine results and the ideal reference separately. The next cost
 question concerns everything left outside this block. Detecting a halo
 would require a separate blind test with a limit on false alarms.
+
+The [offline review](../research/P6_D471_close.md) found a second
+problem. The computer saves a weight after several steps. Rounding it
+partway through can change the last digit. When we subtract the old
+weight to measure a tiny update, that digit can matter. This explains
+the saved failure examples. The archive lacks enough detail to check
+every failure. The whole network would also need unverified speedups.
+
+The [next proposal](../research/P6_D472_proposal.md) asks whether a
+small set of measurements of the shapes of arcs can help find a halo.
+During fitting we would compare the same scene with and without a halo.
+At the test the detector would see only one picture. It must point to
+the right place while keeping false alarms low. That test has yet to run.

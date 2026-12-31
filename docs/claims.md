@@ -199,3 +199,11 @@ localization gain or training release.
 PASS for fixed arithmetic controls and BELOW_CEILING for one block.
 INCONCLUSIVE for full schedule cost. The earlier readiness failure and
 unresolved attribution stand. No halo performance result.
+
+[D-471 closure](generated/P6_D471_close.md) ·
+[Independent review](audits/P6_D471_close_review.md).
+PASS for scalar reproduction of the retained failing Kaggle update
+examples and conditional workload arithmetic. UNRESOLVED for complete
+attribution and actual full-graph speed. NO-GO under the current ledger.
+[D-472](research/P6_D472_proposal.md) is a proposal without empirical
+results. No evidence of better localization or a real detection.

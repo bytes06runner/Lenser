@@ -6729,3 +6729,22 @@ checks service and local provenance, the output hashes, timing and
 integer budget comparison. Preserve the service size discrepancy
 alongside matching repeated downloads and HTTP body lengths. Stop as
 registered. No extra attempt, training decision or localization claim.
+
+### D-471 · Close the full method after offline feasibility review
+
+[Evidence](generated/P6_D471_close.md) · [Reasoning](research/P6_D471_close.md)
+· [Review](audits/P6_D471_close_review.md). Staged FP32 rounding
+reproduces each retained failing Kaggle optimizer example. The archive
+cannot attribute every failure. Even the fast projection misses the
+observed allocation's limit. The single-card exception depends on
+unverified rates and allocation. No new readiness registration or run.
+Retain the failed gate and the isolated derivative pass separately.
+
+### D-472 · Proposed paired spatial contrasts
+
+[Paper design only](research/P6_D472_proposal.md). Change what is
+learned by using same-site contrast differences across training twins.
+Test on a single anonymous image. Preserve both protected controls and
+the matched learner comparisons, all original decision rules and the
+observational gates. Require approval before any new implementation
+or fixed-input cost study. No grant for scientific draws or training.
