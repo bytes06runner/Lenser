@@ -6709,3 +6709,13 @@ verifies the submission, ordering and empty inventory. It rejects any
 measured time or performance verdict. Preserve the full project debit
 independently from platform billing. No retry or alternate backend.
 Keep all prior decisions and the sealed holdout intact.
+
+### D-471 · Register an independently charged GPU cost attempt
+
+[Protocol](research/P6_D471_dw2.md). Preserve the closed submission.
+Charge the new private job separately, which tightens the affordable
+wall time. Use the identical artificial operands and kernel. Check that
+a GPU context exists before loading the code. Require a human-operated
+stop in Active Events if waiting, and recognize the service's terminal
+acknowledgement. [Tests](../tests/test_d471_dw2.py) check the schedule
+boundary, projection, alerts and one-use lock offline. No model run.

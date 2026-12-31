@@ -2187,3 +2187,12 @@ while waiting. The clock in that record measures waiting and responding
 to the queue. The calculation itself has no recorded duration. Giving
 it a time of zero would falsely make the method look fast. The receipt
 reader requires an absent measurement and leaves feasibility open.
+
+### Why a fresh queue attempt changes the timing target
+
+[This cost test](../research/P6_D471_dw2.md) asks how long one part
+of a model update would take. The project sets aside the entire allowed
+time on submission even if the job never reaches a GPU. That leaves
+less time for the same planned work. A queue cancellation gives us
+no speed measurement. A fast result on its own would still leave the
+other operations, the accuracy checks and the halo experiment open.
