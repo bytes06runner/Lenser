@@ -194,3 +194,11 @@ Format: **term** (phase added): meaning. *Analogy.*
 - **Streaming QR** reduces successive blocks of equations to triangular
   form while preserving the least-squares problem. It avoids keeping
   all the measurements in memory together.
+
+### D-473
+
+- **Throughput** is completed work per unit of wall time. Here the
+  work unit is an exposure scored with both comparison banks.
+- **Resident set size (RSS)** is the memory a process has in RAM.
+  Adding each overlapping process's peak is conservative because
+  they can peak at different times and count shared pages twice.

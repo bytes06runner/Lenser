@@ -2240,3 +2240,18 @@ in each picture. The [next proposal](../research/P6_D472.md#one-alternative-for-
 would give separate pictures to separate workers. Each must reach
 the same answer as before. We still have no evidence here that the
 new method finds a halo.
+
+### D-473 · Why scheduling matters
+
+Suppose each person must rebuild the light in one picture and then
+check it twice with different assumptions about halo mass. Giving
+a whole picture to each person lets them work at the same time.
+Splitting the two checks could force them to rebuild the light twice.
+
+We first saved the answers from one worker. Two workers then handled
+different patterns and swapped them on replay. The [evidence](../generated/P6_D473.md)
+shows their answers matched down to the last byte. We included time
+spent waiting for the slower worker, starting the calculation and
+saving the results. The [proposal](../research/P6_D474_request.md)
+would test whether that schedule also works when light bends in a
+simulation. We have yet to test whether a detector finds a small halo.

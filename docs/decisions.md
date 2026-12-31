@@ -6768,3 +6768,21 @@ The protected comparison exceeds the available time including replay,
 stress and common overhead even if learning were free. Stop before draws.
 Only a separately approved [scheduling study](research/P6_D472.md#one-alternative-for-separate-approval)
 could test the alternative. No efficiency trade for a weaker baseline.
+
+### D-473 · Schedule distinct exposures concurrently
+
+The [registered CPU-only test](research/P6_D473_cpu.md) leaves each
+reconstruction and its two mass banks together. The
+[controller](../scripts/s3_d473_cpu.py) gives different images to
+isolated processes. [Map and history checks](../src/lenser/d473.py)
+retain exact bytes, while the [ledger](../scripts/s3_d473_account.py)
+charges the slowest whole batch, full replay and stress.
+The [reader](../scripts/s3_d473_report.py) checks the original receipt
+against registration and the post-write clock.
+
+[Scheduling GO](generated/P6_D473.md) on artificial inputs.
+[Independent audit](audits/P6_D473_review.md) confirms the change in
+projected cost. Historical estimates are preserved. Full scientific
+screen NO-GO. The only proposed next action is a separately authorized
+[excluded physical check](research/P6_D474_request.md). Preserve the
+same decision arms, endpoints, independent-source gates and holdout.

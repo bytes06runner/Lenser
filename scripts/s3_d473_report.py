@@ -155,12 +155,29 @@ def report():
     doc = results_io.read_results(OUT)
     prov, c = doc["provenance"],doc["results"]
     run,cfg,prev,spec = evidence()
-    require(not prov["git_dirty"] and prov["entry_point"]["sha256"]==d.digest(Path(__file__).read_bytes())
+    # Pin the exact producer. Only rendering below this point may change.
+    reader = "6636426cf32e20ba6d6990bdf7e86c95582b53b0"
+    archived = git("show",reader+":scripts/s3_d473_report.py")
+    prefix = archived.split(b"def report():")[0]
+    require(prov["git_commit"]==reader and Path(__file__).read_bytes().startswith(prefix),
+            "producer drift")
+    require(not prov["git_dirty"] and prov["entry_point"]["sha256"]==d.digest(archived)
             and prov["config"]==cfg and prov["seed"]==cfg["seed"]
             and prov["config_sha256"]==provenance.config_sha256(cfg),"analysis provenance")
     require(d.canonical(c)==d.canonical(analyze(c["shell"],run,cfg,prev,spec)),"review drift")
     t,l,s = c["timing"],c["ledger"],c["shell"]
     u,r = s["ack"]["usage"],c["request"]
+    traces = [j["trace"] for b in run["batches"] for j in b["jobs"]]
+    component_count = discarded = ties = 0
+    for row in traces:
+        for plane in ("source","detector"):
+            best = row["attempts"][2]["cost"]
+            for attempt in row["attempts"]:
+                if attempt["stage"]==plane:
+                    component_count += 1
+                    discarded += int(attempt["cost"]>=best)
+                    best = min(best,attempt["cost"])
+        ties += sum(len(q["leaders"])>1 for q in row["scores"]["peaks"].values())
     print("# D-473 · CPU scheduling evidence")
     print(f"""
 **Scheduling {c['schedule']} on artificial functions only. Scientific screen {c['screen']}.**
@@ -171,7 +188,8 @@ def report():
 ## Exposure accounting
 
 Apple M5, FP64, Accelerate. {len(run['manifest']['images'])} distinct inputs.
-{sum(len(b['ids']) for b in c['rows'])} guarded calls, {c['attempts']} valid attempts including discarded components,
+{sum(len(b['ids']) for b in c['rows'])} guarded calls, {c['attempts']} valid attempts.
+{component_count} component candidates, {discarded} discarded, {ties} exact peak ties,
 {c['warnings']} warnings. Exit {s['exit']}. All serial, concurrent and swapped-worker
 copies agreed on complete histories, order, bank bytes, choices and fingerprints.
 Columns are seconds. Fit includes the whole guarded call. Ingress is durable staging.
@@ -195,7 +213,10 @@ Finalization {sec(c['final_ns'])} s including receipt and flushed hash {sec(c['r
 Serial reference {sec(c['serial_ns'])} s. Both concurrent passes including shared overhead
 {sec(c['elapsed_ns']-c['serial_ns'])} s. Total {sec(c['elapsed_ns'])} s of the {l['debit']} s debit.
 Matched throughput ratio over both passes {c['matched_ratio']:.4f}×, comparing one serial
-reference with two concurrent passes per image. No independent repeats or population bounds.
+reference with two concurrent passes per image. Relative to the same serial time,
+the first and reversed pass ratios are {c['serial_ns']/sum(t['batches_ns'][:2]):.4f}× and
+{c['serial_ns']/sum(t['batches_ns'][2:]):.4f}×. Costs include shared setup on the first
+and shutdown on the last. No independent repeats or population bounds.
 
 ## Resource ledger
 

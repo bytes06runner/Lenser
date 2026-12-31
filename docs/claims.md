@@ -215,3 +215,10 @@ conditional cost calculation. FAIL for the current complete CPU schedule.
 Unmeasured scientific runtime and blind recovery remain UNCLEAR.
 The proposed concurrent schedule has no timing or accuracy result.
 No galaxy performance, comparative win or paper claim is authorized.
+
+[D-473 CPU scheduling](generated/P6_D473.md) · [Review](audits/P6_D473_review.md).
+PASS for exact replay on fixed artificial arrays and the conditional
+CPU schedule. The historical ratio uses different inputs. Matched
+throughput applies only to this run. No scientific speed guarantee,
+halo recovery, baseline ranking or observational validation. Full
+screen BLOCKED. The proposal has no empirical result.
