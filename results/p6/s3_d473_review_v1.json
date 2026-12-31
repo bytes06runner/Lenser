@@ -1,0 +1,415 @@
+{
+  "provenance": {
+    "config": {
+      "external_inputs": [],
+      "gpu": 0,
+      "holdout": "sealed",
+      "namespace": "lenser/D473/operator-only/cpu/v1",
+      "parent": "fca58c897ed45d8b675ed3d942b267f86be17ffc",
+      "pins": {
+        "configs/p6_s3_d471_readiness_v1.yaml": "c32b92aa59a173f4c5a7458c2f2a44a13131cf94afdcb6fadec8794b9afa90f9",
+        "configs/p6_s3_d472_cpu_v1.yaml": "74f6cc0ccc20767f5f8c54c159aa68b67c3be43d5cc6525c607f4af97a7b26e0",
+        "results/p6/s3_d471_mac_fixture_v1.json": "2b087a4924a5594479f4ea2d2b3582157f3e6c938d2a65402e90141dbb41e664",
+        "results/p6/s3_d472_cpu_v1.json": "1a69858d6a9c2769e660914e372c8fde03ee777dda24d81667885691af17a5a9",
+        "results/p6/s3_d472_review_v1.json": "0d708559444c1aeeae6c163b4415a0e180d7a49aba5078af785c56d5101dd474"
+      },
+      "registration": "d473-cpu-schedule-v1",
+      "runtime": {
+        "cpu_seconds": 600,
+        "disk_bytes": 4000000000,
+        "inherit_environment": "d472-fixed-cpu-v1",
+        "peak_bytes": 4000000000,
+        "receipt_reserve_seconds": 15,
+        "retries": 0,
+        "sample_interval_seconds": 0.02,
+        "threads": 1,
+        "wall_seconds": 300,
+        "workers": 2
+      },
+      "schedule": {
+        "clock": "cold_first_durable_last",
+        "concurrent": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "criterion": "slowest_complete_concurrent_batch",
+        "serial": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "science": false,
+      "scope": "single_cpu_scheduling_check",
+      "seed": 4730001,
+      "training": false
+    },
+    "config_sha256": "942079eee38356ca086f5f651dafdea37b3dfd8b842db877fae4ae7ae2d2b89c",
+    "created_utc": "2026-12-31T17:46:44+00:00",
+    "dataset_version": "D473 receipts 88ac2efbe84d4f6248a87f49449e56a406e76d59",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d473_report.py",
+      "sha256": "05a361d7c7bdc06cca1488e5032562e9493cf1284e2769588ad978386ea4ed7a",
+      "tracked": true
+    },
+    "git_commit": "6636426cf32e20ba6d6990bdf7e86c95582b53b0",
+    "git_dirty": false,
+    "packages": {
+      "numpy": "2.4.6",
+      "pyyaml": "6.0.3"
+    },
+    "python_version": "3.11.16",
+    "seed": 4730001
+  },
+  "results": {
+    "approved": false,
+    "attempts": 105,
+    "elapsed_ns": 28079214167,
+    "final_ns": 135082083,
+    "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+    "ledger": {
+      "debit": 300,
+      "gpu": 10800,
+      "learning": 3600,
+      "left": 31200,
+      "limit_s": 3.581460674157303,
+      "previous_s": 4.887390790999916,
+      "reserve": 7200,
+      "room": 20400,
+      "storage": 1491423744,
+      "units": 5696
+    },
+    "matched_ratio": 1.5058969136170441,
+    "overlap_ns": [
+      2806706125,
+      1682551458,
+      1746667500,
+      1676932875
+    ],
+    "receipt_ns": 3285500,
+    "registration": "d89642bfabf7eab997055810f4d4933a2a0a0cea",
+    "request": {
+      "authorized": false,
+      "fixtures": 8,
+      "limit_s": 3.423455056179775,
+      "max_joint_ns": 6846910112,
+      "remaining": 30300,
+      "reserve": 900,
+      "room": 19500
+    },
+    "rows": [
+      {
+        "attempts": [
+          8
+        ],
+        "collect_ns": 23549875,
+        "fit_ns": [
+          4228168292
+        ],
+        "ids": [
+          0
+        ],
+        "input_ns": [
+          28083
+        ],
+        "slots": [
+          "S"
+        ],
+        "stage_ns": 187250,
+        "total_ns": 4456187292,
+        "verify_ns": 682708
+      },
+      {
+        "attempts": [
+          10
+        ],
+        "collect_ns": 13097042,
+        "fit_ns": [
+          1653998583
+        ],
+        "ids": [
+          1
+        ],
+        "input_ns": [
+          44542
+        ],
+        "slots": [
+          "S"
+        ],
+        "stage_ns": 137625,
+        "total_ns": 1667773958,
+        "verify_ns": 481333
+      },
+      {
+        "attempts": [
+          8
+        ],
+        "collect_ns": 23963208,
+        "fit_ns": [
+          1490703708
+        ],
+        "ids": [
+          2
+        ],
+        "input_ns": [
+          36625
+        ],
+        "slots": [
+          "S"
+        ],
+        "stage_ns": 122167,
+        "total_ns": 1515352292,
+        "verify_ns": 513667
+      },
+      {
+        "attempts": [
+          9
+        ],
+        "collect_ns": 24506833,
+        "fit_ns": [
+          4272610375
+        ],
+        "ids": [
+          3
+        ],
+        "input_ns": [
+          34709
+        ],
+        "slots": [
+          "S"
+        ],
+        "stage_ns": 171875,
+        "total_ns": 4421623500,
+        "verify_ns": 645167
+      },
+      {
+        "attempts": [
+          8,
+          10
+        ],
+        "collect_ns": 12196709,
+        "fit_ns": [
+          4103354750,
+          2806706125
+        ],
+        "ids": [
+          0,
+          1
+        ],
+        "input_ns": [
+          34541,
+          34708
+        ],
+        "slots": [
+          "L",
+          "R"
+        ],
+        "stage_ns": 286542,
+        "total_ns": 4446472667,
+        "verify_ns": 787375
+      },
+      {
+        "attempts": [
+          8,
+          9
+        ],
+        "collect_ns": 18467167,
+        "fit_ns": [
+          1682568583,
+          4187678791
+        ],
+        "ids": [
+          2,
+          3
+        ],
+        "input_ns": [
+          42709,
+          52125
+        ],
+        "slots": [
+          "L",
+          "R"
+        ],
+        "stage_ns": 272042,
+        "total_ns": 4207293375,
+        "verify_ns": 798042
+      },
+      {
+        "attempts": [
+          10,
+          8
+        ],
+        "collect_ns": 20040583,
+        "fit_ns": [
+          1746667500,
+          3099199334
+        ],
+        "ids": [
+          1,
+          0
+        ],
+        "input_ns": [
+          53667,
+          43125
+        ],
+        "slots": [
+          "L",
+          "R"
+        ],
+        "stage_ns": 298333,
+        "total_ns": 3120364750,
+        "verify_ns": 765917
+      },
+      {
+        "attempts": [
+          9,
+          8
+        ],
+        "collect_ns": 3302667,
+        "fit_ns": [
+          4104678666,
+          1676946750
+        ],
+        "ids": [
+          3,
+          2
+        ],
+        "input_ns": [
+          48417,
+          36834
+        ],
+        "slots": [
+          "L",
+          "R"
+        ],
+        "stage_ns": 309042,
+        "total_ns": 4244146333,
+        "verify_ns": 704542
+      }
+    ],
+    "schedule": "GO",
+    "scratch_forecast": 1493287449,
+    "screen": "NO-GO",
+    "serial_ns": 12060937042,
+    "setup_ns": 154527625,
+    "shell": {
+      "ack": {
+        "sha256": "5d346d9ddae140bc12d422826f1d9a69824359503c5247fee30d1719b65e038f",
+        "start": 3271601422416,
+        "usage": {
+          "cpu": 36.488755999999995,
+          "disk": 1863705,
+          "parallel_peak": 2526543872,
+          "parent_cpu": 0.830625,
+          "parent_peak": 40271872,
+          "peak_sum": 2566815744,
+          "pre_cpu": 0.068978,
+          "pre_peak": 6062080,
+          "rss_sample": 2305458176,
+          "samples": 1127,
+          "serial_peak": 1241235456
+        }
+      },
+      "exit": 0,
+      "post": {
+        "finish": 3299680636583,
+        "timing": {
+          "batches_ns": [
+            4446472667,
+            4207293375,
+            3120364750,
+            4244146333
+          ],
+          "effective_s": 2.2232363335,
+          "fits_budget": true,
+          "guard_s": 12663.554155616,
+          "headroom_s": 7736.445844383999,
+          "projected_s": 23463.554155616002,
+          "ratio": 2.1983226512431933,
+          "worst_ns": 4446472667
+        },
+        "utc_elapsed_ns": 28079168000
+      },
+      "stderr": 0,
+      "stdout_sha256": "df6b0e03a3ce37071e657dfbee593818c7526e3c060a1ac7a738301f606a2767"
+    },
+    "startup_ns": {
+      "LR": 175259792,
+      "S": 203553708
+    },
+    "timing": {
+      "batches_ns": [
+        4446472667,
+        4207293375,
+        3120364750,
+        4244146333
+      ],
+      "effective_s": 2.2232363335,
+      "fits_budget": true,
+      "guard_s": 12663.554155616,
+      "headroom_s": 7736.445844383999,
+      "projected_s": 23463.554155616002,
+      "ratio": 2.1983226512431933,
+      "worst_ns": 4446472667
+    },
+    "warnings": 0,
+    "worker_commit": "88ac2efbe84d4f6248a87f49449e56a406e76d59",
+    "workers": {
+      "L": {
+        "cpu": 11.856458,
+        "exit": 0,
+        "peak": 1316241408,
+        "pid": 4491,
+        "single": true,
+        "stderr": 0,
+        "stdout": 0,
+        "tasks": 4
+      },
+      "R": {
+        "cpu": 12.042753999999999,
+        "exit": 0,
+        "peak": 1210302464,
+        "pid": 4492,
+        "single": true,
+        "stderr": 0,
+        "stdout": 0,
+        "tasks": 4
+      },
+      "S": {
+        "cpu": 11.689941,
+        "exit": 0,
+        "peak": 1241235456,
+        "pid": 4480,
+        "single": true,
+        "stderr": 0,
+        "stdout": 0,
+        "tasks": 4
+      }
+    }
+  },
+  "schema": "lenser.results/v1"
+}
