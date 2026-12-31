@@ -1941,3 +1941,17 @@ No new source assignment, model change or sealed access.
 - [D-472 proposal](research/P6_D472_proposal.md) awaits separate approval
   for fixed algebra and cost checks only. Preserve all real-data gates,
   the original scientific endpoints and sealed v3.
+
+## 2026-12-31 22:52 IST | P6 Stage 3 | D-472 algebra passed, CPU screen blocked | cf7df66
+
+- `2998681` → literature metadata `90a2d8d` → [registration](research/P6_D472_cpu.md)
+  `d472-fixed-cpu-v1` at `e0a1df1` → receipts `ceeb09d` →
+  [reader](../scripts/s3_d472_report.py) `c510e4d` →
+  [reconciliation](../results/p6/s3_d472_review_v1.json) `47f5719` →
+  [report](generated/P6_D472.md) and [audit](audits/P6_D472_review.md).
+- The registered single CPU attempt completed before the interruption.
+  Reviewed the receipts without replaying it. The learned path fits the
+  plan but the protected comparison with overhead exceeds the joint
+  budget. Full screen NO-GO. No new science or GPU work. Holdout sealed.
+- [D-473 scheduling proposal](research/P6_D472.md#one-alternative-for-separate-approval)
+  awaits separate approval. No retries or automatic advancement.

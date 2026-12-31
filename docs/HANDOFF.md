@@ -1,7 +1,27 @@
 # HANDOFF
-Updated: 2026-12-31 08:58 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-31 22:52 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-472 · Engineering PASS, full scientific screen NO-GO.**
+  Start `2998681`, targeted metadata `90a2d8d`, [fixed CPU protocol](research/P6_D472_cpu.md)
+  tagged `d472-fixed-cpu-v1` at `e0a1df1` before the sole run.
+  Worker and watchdog receipts `ceeb09d`. Reader `c510e4d`,
+  [analysis](../results/p6/s3_d472_review_v1.json) `47f5719` and
+  [findings](research/P6_D472.md), [tables](generated/P6_D472.md)
+  and [independent review](audits/P6_D472_review.md) `cf7df66`.
+- Spatial regression and a separately written streaming QR reference
+  agreed on artificial arrays, including reverse replay, score hashes,
+  gradient checks and both frozen mass banks. Re-pairing can affect
+  the smooth marginal when recipient masks differ. No inference about
+  the interaction alone. No scientific targets, images, training,
+  screening, GPU work, real-source credits or v3 access.
+- The [full cost](generated/P6_D472.md#frozen-budget-forecast) exceeds
+  the CPU allowance. The unchanged Guarded comparisons dominate.
+  The entire CPU reservation was charged. Keep all original gates.
+  The only proposed alternative is [D-473 concurrent exposure scheduling](research/P6_D472.md#one-alternative-for-separate-approval).
+  No authorization for its implementation or execution.
+
+### Prior checkpoint
 - **D-471 · NO-GO. Closed after offline review.** From `182a958`,
   [producer](../scripts/s3_d471_close.py) at `8f8c6c9`,
   [receipt](../results/p6/s3_d471_close_v1.json) and report clarification
@@ -1481,19 +1501,20 @@ Updated: 2026-12-31 08:58 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3 paused for owner review of D-472. D-471 is closed.
-  No active job or authority for any further execution.
+- P6 Stage 3 paused. D-471 and the sole D-472 CPU check are closed.
+  No job running. No blind halo recovery result from this work.
 
 ## Next 3 steps
-1. Read the [decision](research/P6_D471_close.md) and
-   [alternative](research/P6_D472_proposal.md). Do not retry a closed
-   control, register D-471 readiness or change thresholds.
-2. Only after separate approval for D-472, specify and register a bounded
-   fixed-input numerical and cost check. Resolve streaming, stability,
-   paired/swap controls, protected evaluation timing and the joint budget.
-   Require independent review before execution. A later scientific
-   run would need fresh provenance, all gates and separate approval.
-   Retain the original [localization decision](research/P6_D471.md#one-shot-decision).
+1. Read the [decision](research/P6_D472.md), [audit](audits/P6_D472_review.md)
+   and [prospective screen](research/P6_D472_screen.md). Verify the
+   saved report only. Do not rerun a launcher, change a tag or start
+   the full screen.
+2. Only after explicit approval for the proposed D-473 scope, register
+   a single CPU concurrency check on fresh artificial inputs. Debit it
+   first. Require exact serial agreement, complete histories, memory
+   and wall ceilings at full precision, and independent review. Keep
+   the protected fits and mass banks unchanged. No scientific draws
+   or fitting without all remaining checks and separate approval.
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1503,10 +1524,14 @@ Updated: 2026-12-31 08:58 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- Whether to authorize the D-472 fixed-algebra and cost stage only.
-  No authorization for training, data generation or evaluation.
+- Whether to approve the bounded [D-473 scheduling check only](research/P6_D472.md#one-alternative-for-separate-approval).
+  No scientific or GPU authorization.
 
 ## Kaggle jobs
+- No D-472 Kaggle submission. The local CPU attempt is spent.
+  Keep `logs/private/d472_cpu_v1/` and the private exit and stdout
+  records. Use the [post-write acknowledgement](../results/p6/s3_d472_review_v1.json)
+  for public replay. Earlier job entries below are historical.
 - None submitted in this review. Keep the [remaining ledger](generated/P6_D471_close.md#joint-scheduling)
   and prior debits. No automatic retry.
 - [Private dW cost v2, version one](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-dw-cost-v2/versions/1)
@@ -1549,6 +1574,10 @@ Updated: 2026-12-31 08:58 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Independent science, numerical and resource reviewers cleared the
+  D-472 evidence for reporting only. Focused tests, receipt-only
+  reproduction, online research references and offline paper checks
+  passed. Verify Actions at this handoff. Earlier notes are historical.
 - Arithmetic, joint budget and scientific reviewers cleared publication
   after the explicit QR row counts were corrected. Offline focused tests
   and exact reproduction passed. Check Actions at the handoff commit.
@@ -1659,6 +1688,11 @@ Updated: 2026-12-31 08:58 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# D-472 closed. These only verify saved measurements.
+git rev-parse d472-fixed-cpu-v1
+cat docs/research/P6_D472.md docs/audits/P6_D472_review.md docs/research/P6_D472_screen.md
+.venv/bin/python scripts/s3_d472_report.py | diff -u docs/generated/P6_D472.md -
+.venv/bin/python -m pytest -q tests/test_d472.py tests/test_d472_archive.py
 # D-471 closed. Read-only scalar checks, no simulation or optimizer runs.
 cat docs/research/P6_D471_close.md docs/audits/P6_D471_close_review.md docs/research/P6_D472_proposal.md
 .venv/bin/python scripts/s3_d471_close.py | diff -u docs/generated/P6_D471_close.md -
