@@ -1,0 +1,32 @@
+registration: d473-cpu-schedule-v1
+parent: fca58c897ed45d8b675ed3d942b267f86be17ffc
+scope: single_cpu_scheduling_check
+namespace: lenser/D473/operator-only/cpu/v1
+seed: 4730001
+science: false
+training: false
+gpu: 0
+holdout: sealed
+external_inputs: []
+pins:
+  configs/p6_s3_d471_readiness_v1.yaml: c32b92aa59a173f4c5a7458c2f2a44a13131cf94afdcb6fadec8794b9afa90f9
+  results/p6/s3_d471_mac_fixture_v1.json: 2b087a4924a5594479f4ea2d2b3582157f3e6c938d2a65402e90141dbb41e664
+  configs/p6_s3_d472_cpu_v1.yaml: 74f6cc0ccc20767f5f8c54c159aa68b67c3be43d5cc6525c607f4af97a7b26e0
+  results/p6/s3_d472_review_v1.json: 0d708559444c1aeeae6c163b4415a0e180d7a49aba5078af785c56d5101dd474
+  results/p6/s3_d472_cpu_v1.json: 1a69858d6a9c2769e660914e372c8fde03ee777dda24d81667885691af17a5a9
+runtime:
+  inherit_environment: d472-fixed-cpu-v1
+  workers: 2
+  threads: 1
+  wall_seconds: 300
+  receipt_reserve_seconds: 15
+  cpu_seconds: 600
+  peak_bytes: 4000000000
+  disk_bytes: 4000000000
+  sample_interval_seconds: 0.02
+  retries: 0
+schedule:
+  serial: [[0], [1], [2], [3]]
+  concurrent: [[0, 1], [2, 3], [1, 0], [3, 2]]
+  clock: cold_first_durable_last
+  criterion: slowest_complete_concurrent_batch
