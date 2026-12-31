@@ -6719,3 +6719,13 @@ a GPU context exists before loading the code. Require a human-operated
 stop in Active Events if waiting, and recognize the service's terminal
 acknowledgement. [Tests](../tests/test_d471_dw2.py) check the schedule
 boundary, projection, alerts and one-use lock offline. No model run.
+
+### D-471 · Close the measured derivative screen
+
+[Result](generated/P6_D471_dw2.md) · [Audit](audits/P6_D471_dw2_review.md).
+The isolated calculation cleared the arithmetic controls and its share
+of the time ceiling. The [reader](../scripts/s3_d471_dw2_report.py)
+checks service and local provenance, the output hashes, timing and
+integer budget comparison. Preserve the service size discrepancy
+alongside matching repeated downloads and HTTP body lengths. Stop as
+registered. No extra attempt, training decision or localization claim.

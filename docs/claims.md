@@ -193,3 +193,9 @@ No evidence of improved localization. Prior readiness FAIL remains.
 PASS for the submitted source match and confirmed queue cancellation.
 INCONCLUSIVE for numerical correctness and cost. No timing, model fit,
 localization gain or training release.
+
+[D-471 isolated dW cost](generated/P6_D471_dw2.md) ·
+[Independent review](audits/P6_D471_dw2_review.md).
+PASS for fixed arithmetic controls and BELOW_CEILING for one block.
+INCONCLUSIVE for full schedule cost. The earlier readiness failure and
+unresolved attribution stand. No halo performance result.

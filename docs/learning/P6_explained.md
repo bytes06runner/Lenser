@@ -2196,3 +2196,11 @@ time on submission even if the job never reaches a GPU. That leaves
 less time for the same planned work. A queue cancellation gives us
 no speed measurement. A fast result on its own would still leave the
 other operations, the accuracy checks and the halo experiment open.
+
+The [measured block](../generated/P6_D471_dw2.md) cleared this check.
+Here the GPU and CPU combined products in the same prescribed order.
+Tiny differences from an ideal sum can arise because the machine rounds
+as it goes. The [reader](../../scripts/s3_d471_dw2_report.py) checks
+the machine results and the ideal reference separately. The next cost
+question concerns everything left outside this block. Detecting a halo
+would require a separate blind test with a limit on false alarms.

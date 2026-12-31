@@ -1,0 +1,765 @@
+{
+  "provenance": {
+    "config": {
+      "payload": "6ed37bcc99ab51f99902216f870b5c6540a0422b88f47ab209d77a739b35f78a",
+      "policy": {
+        "active_t4": 1,
+        "allocated_t4_max": 2,
+        "artifacts": {
+          "numpy": {
+            "filename": "numpy-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "sha256": "5641516794ca9e5f8a4d17bb45446998c6554704d888f86df9b200e66bdcce56",
+            "size": 16039822,
+            "url": "https://files.pythonhosted.org/packages/70/50/73f9a5aa0810cdccda9c1d20be3cbe4a4d6ea6bfd6931464a44c95eef731/numpy-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+          },
+          "nvidia-cuda-nvdisasm": {
+            "filename": "nvidia_cuda_nvdisasm-13.2.51-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "sha256": "5a7acf77c55d6d2911ed6155d4d5bc156ffadf9df7a68a89b0c1155f4b13688c",
+            "size": 4418606,
+            "url": "https://files.pythonhosted.org/packages/ad/34/f19b4dd50158e7dc18c55654f844d87bf188d2a2b230374620e6b126a6c9/nvidia_cuda_nvdisasm-13.2.51-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+          },
+          "nvidia-cuda-nvrtc": {
+            "filename": "nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+            "sha256": "ad9b6d2ead2435f11cbb6868809d2adeeee302e9bb94bcf0539c7a40d80e8575",
+            "size": 90215200,
+            "url": "https://files.pythonhosted.org/packages/c3/68/483a78f5e8f31b08fb1bb671559968c0ca3a065ac7acabfc7cee55214fd6/nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl"
+          },
+          "pyyaml": {
+            "filename": "pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+            "sha256": "0f29edc409a6392443abf94b9cf89ce99889a1dd5376d94316ae5145dfedd5d6",
+            "size": 801626,
+            "url": "https://files.pythonhosted.org/packages/74/27/e5b8f34d02d9995b80abcef563ea1f8b56d20134d8f4e5e81733b1feceb2/pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+          }
+        },
+        "atol": 1e-08,
+        "blocks": {
+          "edge": {
+            "pairs": [
+              [
+                0,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-2"
+              ],
+              [
+                3,
+                "-0x1.0000000000000p+0",
+                "0x1.0000000000000p-1"
+              ],
+              [
+                12,
+                "0x1.0000000000000p-3",
+                "-0x1.0000000000000p-2"
+              ],
+              [
+                15,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p+0"
+              ],
+              [
+                5,
+                "0x1.0000000000000p-2",
+                "0x1.0000000000000p-3"
+              ],
+              [
+                14,
+                "0x1.0000000000000p-3",
+                "-0x1.8000000000000p-1"
+              ]
+            ],
+            "shape": [
+              1,
+              1,
+              4,
+              4
+            ]
+          },
+          "order": {
+            "pairs": [
+              [
+                0,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-4"
+              ],
+              [
+                1,
+                "-0x1.0000000000000p+0",
+                "0x1.0000000000000p-4"
+              ],
+              [
+                2,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-29"
+              ],
+              [
+                3,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-29"
+              ]
+            ],
+            "shape": [
+              1,
+              1,
+              4,
+              4
+            ]
+          },
+          "separate": {
+            "pairs": [
+              [
+                0,
+                "-0x1.0000000000000p-2",
+                "0x1.0000000000000p-2"
+              ],
+              [
+                1,
+                "0x1.0000020000000p-2",
+                "0x1.fffffc0000000p-3"
+              ]
+            ],
+            "shape": [
+              1,
+              1,
+              4,
+              4
+            ]
+          },
+          "tie_even": {
+            "pairs": [
+              [
+                0,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-4"
+              ],
+              [
+                1,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-28"
+              ]
+            ],
+            "shape": [
+              1,
+              1,
+              4,
+              4
+            ]
+          },
+          "tie_odd": {
+            "pairs": [
+              [
+                0,
+                "0x1.0000000000000p+0",
+                "0x1.0000020000000p-4"
+              ],
+              [
+                1,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-28"
+              ]
+            ],
+            "shape": [
+              1,
+              1,
+              4,
+              4
+            ]
+          },
+          "tiny": {
+            "pairs": [
+              [
+                0,
+                "0x1.0000000000000p-126",
+                "0x1.0000000000000p-1"
+              ],
+              [
+                1,
+                "0x1.0000000000000p-149",
+                "0x1.0000000000000p+0"
+              ],
+              [
+                2,
+                "0x1.0000000000000p-149",
+                "0x1.0000000000000p-1"
+              ]
+            ],
+            "shape": [
+              1,
+              1,
+              4,
+              4
+            ]
+          },
+          "upper": {
+            "pairs": [
+              [
+                0,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-4"
+              ],
+              [
+                1024,
+                "-0x1.0000000000000p+0",
+                "0x1.0000000000000p-4"
+              ],
+              [
+                2048,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-29"
+              ],
+              [
+                3072,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-29"
+              ],
+              [
+                98304,
+                "0x1.0000000000000p+0",
+                "0x1.0000000000000p-29"
+              ]
+            ],
+            "shape": [
+              32,
+              1,
+              56,
+              56
+            ]
+          }
+        },
+        "calls": 32,
+        "cpu_flags": [
+          "-O2",
+          "-std=c++17",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-tree-vectorize",
+          "-fno-inline",
+          "-shared",
+          "-fPIC"
+        ],
+        "cuda": "13.0",
+        "cudnn": 92700,
+        "domain": "lenser/d471/dw-cost/v1/fixed",
+        "holdout": "sealed",
+        "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+        "nvrtc_flags": [
+          "--gpu-architecture=sm_75",
+          "--std=c++17",
+          "--ftz=false",
+          "--fmad=false"
+        ],
+        "parent": "d8449c33377a3e7f588ec719aac186b3e6fceaa7",
+        "pins": {
+          "numpy": "2.1.3",
+          "nvidia-cuda-nvdisasm": "13.2.51",
+          "nvidia-cuda-nvrtc": "13.0.88",
+          "pyyaml": "6.0.3"
+        },
+        "protocol": "docs/research/P6_D471_dw2.md",
+        "python": "3.13.16",
+        "queue_seconds": 300,
+        "registration": "d471-dw-cost-v2",
+        "retries": 0,
+        "reverse_passes": 81920,
+        "rtol": 1e-06,
+        "science": false,
+        "scratch_bytes": 4000000000,
+        "seed": 0,
+        "setup_seconds": 235,
+        "sha256": {
+          "dense": [
+            "b7afb7613a3f45eebb0fabe727c3d16757acd1d5184c82aca012ca88676f8ebc",
+            "b6208d5a70b2fbe6a5d93da3a244fb7b1253f17894dccd1d0895f54920fd979c"
+          ],
+          "edge": [
+            "7310c87cbc3ee0e3c4007d859641059b96562ba859e77826ac56079b5a4e366d",
+            "8d7a0ecbbcf35bb5578c34b932d899d3197d7045f812e07330e5144616c987f8"
+          ],
+          "order": [
+            "745c92860867c15cea1ce95530e6e380cb3481f3fae1d05ec2a4e6e4ff43722b",
+            "1c78007636b6a4c03636febd3728468ba3de0a1f5a8e5dacf57ea53704dcd71d"
+          ],
+          "separate": [
+            "b6c38ba8f84ffed4fed302eb15ffb136a52a2fa75964f4a13996da4eeec09a4f",
+            "987f1608bd726b9d9606ed4c0b2b50c2bece4f51ee8655282b152790137c9c2b"
+          ],
+          "tie_even": [
+            "7197650720c1db83d62360026020da9ab631661d0ef6f688083025201af021c9",
+            "344fee3b1406f95e7963e7d589912ef217dda4fda540b2431dda83c7a7869f7b"
+          ],
+          "tie_odd": [
+            "7197650720c1db83d62360026020da9ab631661d0ef6f688083025201af021c9",
+            "58e56e483947eed7c2b7187493a33888329b6ebb88aa36bc794332666eed41f7"
+          ],
+          "tiny": [
+            "93e0938712c4f373c2334970ba21dafb513c792c8dfa0b6e7d09ab72446f1c87",
+            "cf4c55f4c8071234b59e748deb98d8c1c4b58b8062d991c81f980e82eae835cc"
+          ],
+          "upper": [
+            "4c5cdcb4278862d4fa033d09f9b535d48a7349b1d84eb517de4a30f157435123",
+            "0875498d09858f15de60b1b5e1ba5788bb14c13f8ae4c5f272323b49b92780a0"
+          ]
+        },
+        "shape": [
+          32,
+          48,
+          16,
+          56,
+          56
+        ],
+        "stop_child_s": 710,
+        "submit_once": true,
+        "supervise_s": 760,
+        "timeout_seconds": 900,
+        "torch": "2.11.0+cu130",
+        "torch_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+        "training": false,
+        "training_wall_s": 3600,
+        "workers": 1
+      },
+      "projection": "74f5c5e7eeeb28b0b88e22a4d3f43f09042c6049",
+      "registration": "d1bcdf84e2fbd5b2ea1cc65159d604bfc8016ed8"
+    },
+    "config_sha256": "09ea42173e98958117a1a371ef70f68fd99be2e0a2a0ae459c2c36949f00f622",
+    "created_utc": "2026-12-31T02:50:33+00:00",
+    "dataset_version": "lenser/d471/dw-cost/v1/fixed",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d471_dw.py",
+      "sha256": "9e5f3906ce6590dfa38f36f346def203b04fbdc79f309037fc1349f55252f0cf",
+      "tracked": true
+    },
+    "git_commit": "74f5c5e7eeeb28b0b88e22a4d3f43f09042c6049",
+    "git_dirty": false,
+    "packages": {
+      "numpy": "2.1.3",
+      "nvidia-cuda-nvdisasm": "13.2.51",
+      "nvidia-cuda-nvrtc": "13.0.88",
+      "pyyaml": "6.0.3",
+      "torch": "2.11.0+cu130"
+    },
+    "python_version": "3.13.16",
+    "seed": 0
+  },
+  "results": {
+    "builtins_sha": "91dcd944d01da9c0f08fff5d779db136a47f6d62bdb63bae900d2f481e92c3a2",
+    "cards": 2,
+    "compiler_sha": "a49e67e8e74590f1e98de55c39c6287efd3f59e3c3797464d7bbe0fe01349b11",
+    "context_checked": true,
+    "cpu_seconds": 43.326006183,
+    "cpu_threads": 1,
+    "cubin_sha": "058fbded1eeaa6dbcbdc180d7222b422e1256fe5f4c33bcedf14f2c95bbf0913",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "decision": "BELOW_CEILING",
+    "device": "Tesla T4",
+    "disassembler": "nvdisasm: NVIDIA (R) CUDA disassembler\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:52_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0",
+    "disassembler_sha": "723fccdd8a77936df862bf65e3ee4e2925331b396d11978a8c6c301f3e9b979d",
+    "driver": 13000,
+    "host_asm_sha": "a2bc8ac28e28b1abe7ba29e6649f716a51087465c011c7632cd5ad2c29122a36",
+    "host_compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "host_compiler_sha": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+    "host_target": "x86_64-linux-gnu",
+    "instructions": {
+      "leaves": {
+        "ptx_add": 4,
+        "ptx_mul": 8,
+        "sass_add": 4,
+        "sass_mul": 8
+      },
+      "roots": {
+        "ptx_add": 1,
+        "ptx_mul": 0,
+        "sass_add": 1,
+        "sass_mul": 0
+      }
+    },
+    "interop": 1,
+    "loaded_sha": "058fbded1eeaa6dbcbdc180d7222b422e1256fe5f4c33bcedf14f2c95bbf0913",
+    "measured": true,
+    "objdump": "GNU objdump (GNU Binutils for Ubuntu) 2.42",
+    "objdump_sha": "325c4205a4c658a9d1e1ebc469ae55975a2b897a3d3c1e79d9b158612d37f745",
+    "peak_cuda_bytes": 30169600,
+    "process_seconds": 52.91168758999993,
+    "ptx_sha": "acb0d88d4e11fb632c6327308d84228c7b326ff513b5af3666f9ebce120e56e0",
+    "reference_sha": "233d1c2e4bbed5a20642cb111f2f06bb313e9fbca4a5cbc44da11cb674198094",
+    "rounding": "nearest-even and gradual underflow verified",
+    "rows": {
+      "dense": {
+        "comparisons": {
+          "exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          },
+          "fp64": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          },
+          "rounded_exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          }
+        },
+        "cpu": "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+        "cpu_replay": "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+        "destinations": 6912,
+        "emulator": "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+        "event_ms": 597.7615966796875,
+        "exact": "b30160823af43d10b92db98d422f6f3312518f5e410883ee0a5ea9852a5b35b7",
+        "fp64": "b30160823af43d10b92db98d422f6f3312518f5e410883ee0a5ea9852a5b35b7",
+        "gpu": [
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289",
+          "8691ba9f7cd5fe6669332050d8c7fb35298fafd117c1339dc07f400d6365a289"
+        ],
+        "pair": {
+          "max_abs": 0.0,
+          "max_ratio": 0.0,
+          "outside": 0,
+          "unequal": 0
+        },
+        "wall_ns": 597832235,
+        "warmup_ns": [
+          34729902,
+          34732789
+        ]
+      },
+      "edge": {
+        "comparisons": {
+          "exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          },
+          "fp64": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          },
+          "rounded_exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          }
+        },
+        "cpu": "61812c8cecc0f325fae030fe25929e2058391bd21bcb479fae0007fc621f3f36",
+        "cpu_replay": "61812c8cecc0f325fae030fe25929e2058391bd21bcb479fae0007fc621f3f36",
+        "destinations": 9,
+        "emulator": "61812c8cecc0f325fae030fe25929e2058391bd21bcb479fae0007fc621f3f36",
+        "exact": "2c60342c50f39bc094c0e12991dea90dbf3a26247b698190d30af4762ee50443",
+        "fp64": "2c60342c50f39bc094c0e12991dea90dbf3a26247b698190d30af4762ee50443",
+        "gpu": [
+          "61812c8cecc0f325fae030fe25929e2058391bd21bcb479fae0007fc621f3f36",
+          "61812c8cecc0f325fae030fe25929e2058391bd21bcb479fae0007fc621f3f36"
+        ],
+        "pair": {
+          "max_abs": 0.0,
+          "max_ratio": 0.0,
+          "outside": 0,
+          "unequal": 0
+        },
+        "warmup_ns": [
+          97106,
+          76095
+        ]
+      },
+      "order": {
+        "comparisons": {
+          "exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          },
+          "fp64": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          },
+          "rounded_exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          }
+        },
+        "cpu": "e51094c8273966837f5f92654218930cfa6d116d28afe4a46d87a0e5158740fb",
+        "cpu_replay": "e51094c8273966837f5f92654218930cfa6d116d28afe4a46d87a0e5158740fb",
+        "destinations": 9,
+        "emulator": "e51094c8273966837f5f92654218930cfa6d116d28afe4a46d87a0e5158740fb",
+        "exact": "60170ad0a0119994642ead754039399a603111174ee61384f581872d45f32313",
+        "fp64": "60170ad0a0119994642ead754039399a603111174ee61384f581872d45f32313",
+        "gpu": [
+          "e51094c8273966837f5f92654218930cfa6d116d28afe4a46d87a0e5158740fb",
+          "e51094c8273966837f5f92654218930cfa6d116d28afe4a46d87a0e5158740fb"
+        ],
+        "pair": {
+          "max_abs": 0.0,
+          "max_ratio": 0.0,
+          "outside": 0,
+          "unequal": 0
+        },
+        "warmup_ns": [
+          35825,
+          51553
+        ]
+      },
+      "separate": {
+        "comparisons": {
+          "exact": {
+            "max_abs": 8.881784197001252e-16,
+            "max_ratio": 8.881784197000464e-08,
+            "outside": 0,
+            "unequal": 1
+          },
+          "fp64": {
+            "max_abs": 8.881784197001252e-16,
+            "max_ratio": 8.881784197000464e-08,
+            "outside": 0,
+            "unequal": 1
+          },
+          "rounded_exact": {
+            "max_abs": 8.881784197001252e-16,
+            "max_ratio": 8.881784197000464e-08,
+            "outside": 0,
+            "unequal": 1
+          }
+        },
+        "cpu": "7b226c63ba8dd02353741474f1ffe625e569a9a6bce4fcfa2b63bcbd2855d610",
+        "cpu_replay": "7b226c63ba8dd02353741474f1ffe625e569a9a6bce4fcfa2b63bcbd2855d610",
+        "destinations": 9,
+        "emulator": "7b226c63ba8dd02353741474f1ffe625e569a9a6bce4fcfa2b63bcbd2855d610",
+        "exact": "81193fbc7c521d4051b3196170ad81d03a564d984192113af90b4275a6623a29",
+        "fp64": "81193fbc7c521d4051b3196170ad81d03a564d984192113af90b4275a6623a29",
+        "gpu": [
+          "7b226c63ba8dd02353741474f1ffe625e569a9a6bce4fcfa2b63bcbd2855d610",
+          "7b226c63ba8dd02353741474f1ffe625e569a9a6bce4fcfa2b63bcbd2855d610"
+        ],
+        "pair": {
+          "max_abs": 0.0,
+          "max_ratio": 0.0,
+          "outside": 0,
+          "unequal": 0
+        },
+        "warmup_ns": [
+          33216,
+          45094
+        ]
+      },
+      "tie_even": {
+        "comparisons": {
+          "exact": {
+            "max_abs": 3.725290298461914e-09,
+            "max_ratio": 0.05138331182129877,
+            "outside": 0,
+            "unequal": 1
+          },
+          "fp64": {
+            "max_abs": 3.725290298461914e-09,
+            "max_ratio": 0.05138331182129877,
+            "outside": 0,
+            "unequal": 1
+          },
+          "rounded_exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          }
+        },
+        "cpu": "8e55a40f2506bf0528b43b1c9ff5d835c7dda69a26998a0c573f81f8a9a5cc5c",
+        "cpu_replay": "8e55a40f2506bf0528b43b1c9ff5d835c7dda69a26998a0c573f81f8a9a5cc5c",
+        "destinations": 9,
+        "emulator": "8e55a40f2506bf0528b43b1c9ff5d835c7dda69a26998a0c573f81f8a9a5cc5c",
+        "exact": "42aa6a28713f1f3f8c3c943a293e6750f9a5930fd9a76a7d05c5d5e9b801f629",
+        "fp64": "42aa6a28713f1f3f8c3c943a293e6750f9a5930fd9a76a7d05c5d5e9b801f629",
+        "gpu": [
+          "8e55a40f2506bf0528b43b1c9ff5d835c7dda69a26998a0c573f81f8a9a5cc5c",
+          "8e55a40f2506bf0528b43b1c9ff5d835c7dda69a26998a0c573f81f8a9a5cc5c"
+        ],
+        "pair": {
+          "max_abs": 0.0,
+          "max_ratio": 0.0,
+          "outside": 0,
+          "unequal": 0
+        },
+        "warmup_ns": [
+          40176,
+          51371
+        ]
+      },
+      "tie_odd": {
+        "comparisons": {
+          "exact": {
+            "max_abs": 3.725290298461914e-09,
+            "max_ratio": 0.05138330654080985,
+            "outside": 0,
+            "unequal": 1
+          },
+          "fp64": {
+            "max_abs": 3.725290298461914e-09,
+            "max_ratio": 0.05138330654080985,
+            "outside": 0,
+            "unequal": 1
+          },
+          "rounded_exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          }
+        },
+        "cpu": "71d6d5b1f6068dfb354f4bb3530fbae72b96368ffe00df71c1984a28bfdd6db1",
+        "cpu_replay": "71d6d5b1f6068dfb354f4bb3530fbae72b96368ffe00df71c1984a28bfdd6db1",
+        "destinations": 9,
+        "emulator": "71d6d5b1f6068dfb354f4bb3530fbae72b96368ffe00df71c1984a28bfdd6db1",
+        "exact": "15f0aa852b5edaaf1027b2e6842b99b12eccf3d92e4af2cd8d68820d5be69552",
+        "fp64": "15f0aa852b5edaaf1027b2e6842b99b12eccf3d92e4af2cd8d68820d5be69552",
+        "gpu": [
+          "71d6d5b1f6068dfb354f4bb3530fbae72b96368ffe00df71c1984a28bfdd6db1",
+          "71d6d5b1f6068dfb354f4bb3530fbae72b96368ffe00df71c1984a28bfdd6db1"
+        ],
+        "pair": {
+          "max_abs": 0.0,
+          "max_ratio": 0.0,
+          "outside": 0,
+          "unequal": 0
+        },
+        "warmup_ns": [
+          38420,
+          44841
+        ]
+      },
+      "tiny": {
+        "comparisons": {
+          "exact": {
+            "max_abs": 7.006492321624085e-46,
+            "max_ratio": 7.006492321624085e-38,
+            "outside": 0,
+            "unequal": 3
+          },
+          "fp64": {
+            "max_abs": 7.006492321624085e-46,
+            "max_ratio": 7.006492321624085e-38,
+            "outside": 0,
+            "unequal": 3
+          },
+          "rounded_exact": {
+            "max_abs": 1.401298464324817e-45,
+            "max_ratio": 1.401298464324817e-37,
+            "outside": 0,
+            "unequal": 2
+          }
+        },
+        "cpu": "d2960467491e21ce4b9978414df797fb1df9239966a8a4d5969891b84f944329",
+        "cpu_replay": "d2960467491e21ce4b9978414df797fb1df9239966a8a4d5969891b84f944329",
+        "destinations": 9,
+        "emulator": "d2960467491e21ce4b9978414df797fb1df9239966a8a4d5969891b84f944329",
+        "exact": "45d8299bebac5bcc6b040f5227f291c5869ea402ca50a1155525099cbf1dfd19",
+        "fp64": "45d8299bebac5bcc6b040f5227f291c5869ea402ca50a1155525099cbf1dfd19",
+        "gpu": [
+          "d2960467491e21ce4b9978414df797fb1df9239966a8a4d5969891b84f944329",
+          "d2960467491e21ce4b9978414df797fb1df9239966a8a4d5969891b84f944329"
+        ],
+        "pair": {
+          "max_abs": 0.0,
+          "max_ratio": 0.0,
+          "outside": 0,
+          "unequal": 0
+        },
+        "warmup_ns": [
+          34331,
+          45791
+        ]
+      },
+      "upper": {
+        "comparisons": {
+          "exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          },
+          "fp64": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          },
+          "rounded_exact": {
+            "max_abs": 0.0,
+            "max_ratio": 0.0,
+            "outside": 0,
+            "unequal": 0
+          }
+        },
+        "cpu": "85ddedfa21f34a56ae566354912fd04d39f8658070f073d7780d6354501097d2",
+        "cpu_replay": "85ddedfa21f34a56ae566354912fd04d39f8658070f073d7780d6354501097d2",
+        "destinations": 9,
+        "emulator": "85ddedfa21f34a56ae566354912fd04d39f8658070f073d7780d6354501097d2",
+        "exact": "ac7445b36a8a9183ab7d2e55d51e280a88faa132ed2af27470f1012f22d3b576",
+        "fp64": "ac7445b36a8a9183ab7d2e55d51e280a88faa132ed2af27470f1012f22d3b576",
+        "gpu": [
+          "85ddedfa21f34a56ae566354912fd04d39f8658070f073d7780d6354501097d2",
+          "85ddedfa21f34a56ae566354912fd04d39f8658070f073d7780d6354501097d2"
+        ],
+        "pair": {
+          "max_abs": 0.0,
+          "max_ratio": 0.0,
+          "outside": 0,
+          "unequal": 0
+        },
+        "warmup_ns": [
+          70497,
+          75891
+        ]
+      }
+    },
+    "rss_bytes": 821403648,
+    "sass_sha": "9508020cb6bed88109ab2077773745645fb89f9d07fdeebb14cdb7b8d32747b3",
+    "setup_seconds": 19.80731094300006,
+    "stage": "complete",
+    "torch": "2.11.0+cu130",
+    "torch_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45"
+  },
+  "schema": "lenser.results/v1"
+}
