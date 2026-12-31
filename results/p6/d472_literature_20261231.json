@@ -1,0 +1,212 @@
+{
+  "provenance": {
+    "config": {
+      "known_ids": [
+        "1408.6297",
+        "1709.08603",
+        "1710.11469",
+        "2009.06639",
+        "2111.08718",
+        "2209.10566",
+        "2310.10714",
+        "2401.16624",
+        "2405.05095",
+        "2512.06642"
+      ]
+    },
+    "config_sha256": "b9cdc6b70fae0c26d69718ac901a1dca6edbcf6dd4295dedb3ed057bd0a79981",
+    "created_utc": "2026-12-31T16:53:36+00:00",
+    "dataset_version": "arXiv API, queried 2026-12-31 UTC",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/lit_search.py",
+      "sha256": "ed1779828b72fd860c9009dd4d3faf7482ce181eeb11d79fa1f409b2fbc9d1aa",
+      "tracked": true
+    },
+    "git_commit": "95ef024b7cceb2a1c7b644afa8a4fee6c9fddf23",
+    "git_dirty": false,
+    "packages": {
+      "lenser": "0.0.1",
+      "lenstronomy": "1.14.3",
+      "numpy": "2.4.6",
+      "pyHalo": "1.4.6",
+      "pyyaml": "6.0.3",
+      "torch": "2.15.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "known_ids": [
+      "1408.6297",
+      "1709.08603",
+      "1710.11469",
+      "2009.06639",
+      "2111.08718",
+      "2209.10566",
+      "2310.10714",
+      "2401.16624",
+      "2405.05095",
+      "2512.06642"
+    ],
+    "missing_known_ids": [],
+    "n_queries": 0,
+    "n_unique_papers": 10,
+    "papers": {
+      "1408.6297": {
+        "abstract": "Gravitational lens modeling of spatially resolved sources is a challenging inverse problem with many observational constraints and model parameters. We examine established pixel-based source reconstruction algorithms for de-lensing the source and constraining lens model parameters. Using test data for four canonical lens configurations, we explore statistical and systematic uncertainties associated with gridding, source regularisation, interpolation errors, noise, and telescope pointing. Specifically, we compare two gridding schemes in the source plane: a fully adaptive grid that follows the lens mapping but is irregular, and an adaptive Cartesian grid. We also consider regularisation schemes that minimise derivatives of the source (using two finite difference methods) and introduce a scheme that minimises deviations from an analytic source profile. Careful choice of gridding and regularisation can reduce \"discreteness noise\" in the $\u03c7^2$ surface that is inherent in the pixel-based methodology. With a gridded source, some degree of interpolation is unavoidable, and errors due to interpolation need to be taken into account (especially for high signal-to-noise data). Different realisations of the noise and telescope pointing lead to slightly different values for lens model parameters, and the scatter between different \"observations\" can be comparable to or larger than the model uncertainties themselves. The same effects create scatter in the lensing magnification at the level of a few percent for a peak signal-to-noise ratio of 10, which decreases as the data quality improves.",
+        "arxiv_id": "1408.6297",
+        "authors": [
+          "Amitpal Tagore",
+          "Charles Keeton"
+        ],
+        "doi": "10.1093/mnras/stu1671",
+        "journal_ref": "",
+        "primary_category": "astro-ph.CO",
+        "published": "2014-08-27",
+        "title": "Statistical and systematic uncertainties in pixel-based source reconstruction algorithms for gravitational lensing"
+      },
+      "1709.08603": {
+        "abstract": "Scale selection methods based on local extrema over scale of scale-normalized derivatives have been primarily developed to be applied sparsely --- at image points where the magnitude of a scale-normalized differential expression additionally assumes local extrema over the domain where the data are defined. This paper presents a methodology for performing dense scale selection, so that hypotheses about local characteristic scales in images, temporal signals and video can be computed at every image point and every time moment. A critical problem when designing mechanisms for dense scale selection is that the scale at which scale-normalized differential entities assume local extrema over scale can be strongly dependent on the local order of the locally dominant differential structure. To address this problem, we propose a methodology where local extrema over scale are detected of a quasi quadrature measure involving scale-space derivatives up to order two and propose two independent mechanisms to reduce the phase dependency of the local scale estimates by: (i) introducing a second layer of post-smoothing prior to the detection of local extrema over scale and (ii) performing local phase compensation based on a model of the phase dependency of the local scale estimates depending on the relative strengths between first- vs. second-order differential structure. This general methodology is applied over three types of domains: (i) spatial images, (ii) temporal signals and (iii) spatio-temporal video. Experiments show that the proposed methodology leads to intuitively reasonable results with local scale estimates that reflect variations in the characteristic scales of locally dominant structures over space and time.",
+        "arxiv_id": "1709.08603",
+        "authors": [
+          "Tony Lindeberg"
+        ],
+        "doi": "10.1137/17M114892X",
+        "journal_ref": "SIAM Journal on Imaging Sciences, 11(1): 407-441, 2018",
+        "primary_category": "cs.CV",
+        "published": "2017-09-25",
+        "title": "Dense scale selection over space, time and space-time"
+      },
+      "1710.11469": {
+        "abstract": "When training a deep neural network for image classification, one can broadly distinguish between two types of latent features of images that will drive the classification. We can divide latent features into (i) \"core\" or \"conditionally invariant\" features $X^\\text{core}$ whose distribution $X^\\text{core}\\vert Y$, conditional on the class $Y$, does not change substantially across domains and (ii) \"style\" features $X^{\\text{style}}$ whose distribution $X^{\\text{style}} \\vert Y$ can change substantially across domains. Examples for style features include position, rotation, image quality or brightness but also more complex ones like hair color, image quality or posture for images of persons. Our goal is to minimize a loss that is robust under changes in the distribution of these style features. In contrast to previous work, we assume that the domain itself is not observed and hence a latent variable. We do assume that we can sometimes observe a typically discrete identifier or \"$\\mathrm{ID}$ variable\". In some applications we know, for example, that two images show the same person, and $\\mathrm{ID}$ then refers to the identity of the person. The proposed method requires only a small fraction of images to have $\\mathrm{ID}$ information. We group observations if they share the same class and identifier $(Y,\\mathrm{ID})=(y,\\mathrm{id})$ and penalize the conditional variance of the prediction or the loss if we condition on $(Y,\\mathrm{ID})$. Using a causal framework, this conditional variance regularization (CoRe) is shown to protect asymptotically against shifts in the distribution of the style variables. Empirically, we show that the CoRe penalty improves predictive accuracy substantially in settings where domain changes occur in terms of image quality, brightness and color while we also look at more complex changes such as changes in movement and posture.",
+        "arxiv_id": "1710.11469",
+        "authors": [
+          "Christina Heinze-Deml",
+          "Nicolai Meinshausen"
+        ],
+        "doi": "",
+        "journal_ref": "",
+        "primary_category": "stat.ML",
+        "published": "2017-10-31",
+        "title": "Conditional Variance Penalties and Domain Shift Robustness"
+      },
+      "2009.06639": {
+        "abstract": "Detecting substructure within strongly lensed images is a promising route to shed light on the nature of dark matter. However, it is a challenging task, which traditionally requires detailed lens modeling and source reconstruction, taking weeks to analyze each system. We use machine-learning to circumvent the need for lens and source modeling and develop a neural network to both locate subhalos in an image as well as determine their mass using the technique of image segmentation. The network is trained on images with a single subhalo located near the Einstein ring across a wide range of apparent source magnitudes. The network is then able to resolve subhalos with masses $m\\gtrsim 10^{8.5} M_{\\odot}$. Training in this way allows the network to learn the gravitational lensing of light, and remarkably, it is then able to detect entire populations of substructure, even for locations further away from the Einstein ring than those used in training. Over a wide range of the apparent source magnitude, the false-positive rate is around three false subhalos per 100 images, coming mostly from the lightest detectable subhalo for that signal-to-noise ratio. With good accuracy and a low false-positive rate, counting the number of pixels assigned to each subhalo class over multiple images allows for a measurement of the subhalo mass function (SMF). When measured over three mass bins from $10^9M_{\\odot}$--$10^{10} M_{\\odot}$ the SMF slope is recovered with an error of 36% for 50 images, and this improves to 10% for 1000 images with Hubble Space Telescope-like noise.",
+        "arxiv_id": "2009.06639",
+        "authors": [
+          "Bryan Ostdiek",
+          "Ana Diaz Rivero",
+          "Cora Dvorkin"
+        ],
+        "doi": "10.3847/1538-4357/ac2d8d",
+        "journal_ref": "",
+        "primary_category": "astro-ph.CO",
+        "published": "2020-09-14",
+        "title": "Extracting the Subhalo Mass Function from Strong Lens Images with Image Segmentation"
+      },
+      "2111.08718": {
+        "abstract": "This paper aims to quantify how the lowest halo mass that can be detected with galaxy-galaxy strong gravitational lensing depends on the quality of the observations and the characteristics of the observed lens systems. Using simulated data, we measure the lowest detectable NFW mass at each location of the lens plane, in the form of detailed \\emph{sensitivity maps}. In summary, we find that: (i) the lowest detectable mass $M_{\\rm low}$ decreases linearly as the signal-to-noise ratio (SNR) increases and the sensitive area is larger when we decrease the noise; (ii) a moderate increase in angular resolution (0.07\" vs 0.09\") and pixel scale (0.01\" vs 0.04\") improves the sensitivity by on average 0.25 dex in halo mass, with more significant improvement around the most sensitive regions; (iii) the sensitivity to low-mass objects is largest for bright and complex lensed galaxies located inside the caustic curves and lensed into larger Einstein rings (i.e $r_{E}\\geq1.0\"$). We find that for the sensitive mock images considered in this work, the minimum mass that we can detect at the redshift of the lens lies between $1.5\\times10^{8}$ and $3\\times10^{9}M_{\\odot}$. We derive analytic relations between $M_{\\rm low}$, the SNR and resolution and discuss the impact of the lensing configuration and source structure. Our results start to fill the gap between approximate predictions and real data and demonstrate the challenging nature of calculating precise forecasts for gravitational imaging. In light of our findings, we discuss possible strategies for designing strong lensing surveys and the prospects for HST, Keck, ALMA, Euclid and other future observations.",
+        "arxiv_id": "2111.08718",
+        "authors": [
+          "Giulia Despali",
+          "Simona Vegetti",
+          "Simon D. M. White",
+          "Devon M. Powell",
+          "Hannah R. Stacey",
+          "Christopher D. Fassnacht",
+          "Francesca Rizzo",
+          "Wolfgang Enzi"
+        ],
+        "doi": "10.1093/mnras/stab3537",
+        "journal_ref": "",
+        "primary_category": "astro-ph.GA",
+        "published": "2021-11-16",
+        "title": "Detecting low-mass haloes with strong gravitational lensing I: the effect of data quality and lensing configuration"
+      },
+      "2209.10566": {
+        "abstract": "The cold dark matter (DM) model predicts that every galaxy contains thousands of DM subhalos; almost all other DM models include a physical process that smooths away the subhalos. The subhalos are invisible, but could be detected via strong gravitational lensing, if they lie on the line of sight to a multiply-imaged background source, and perturb its apparent shape. We present a predominantly automated strong lens analysis framework, and scan for DM subhalos in Hubble Space Telescope imaging of 54 strong lenses. We identify five DM subhalo candidates, including two especially compelling candidates (one previously known in SLACS0946+1006) where a subhalo is favoured after all of our tests for systematics. We find that the detectability of subhalos depends upon the assumed parametric form for the lens galaxy's mass distribution, especially its degree of azimuthal freedom. Using separate components for dark matter and stellar mass reveals two DM subhalo candidates and removes four false-positives compared to the single power-law mass model that is common in the literature. We identify 45 lenses without substructures, the number of which is key to statistical tests able to rule out models of e.g. warm or self-interacting DM. Our full analysis results are available at https://github.com/Jammy2211/autolens_subhalo.",
+        "arxiv_id": "2209.10566",
+        "authors": [
+          "James W. Nightingale",
+          "Qiuhan He",
+          "Xiaoyue Cao",
+          "Aristeidis Amvrosiadis",
+          "Amy Etherington",
+          "Carlos S. Frenk",
+          "Richard G. Hayes",
+          "Andrew Robertson",
+          "Shaun Cole",
+          "Samuel Lange",
+          "Ran Li",
+          "Richard Massey"
+        ],
+        "doi": "",
+        "journal_ref": "",
+        "primary_category": "astro-ph.CO",
+        "published": "2022-09-21",
+        "title": "Scanning For Dark Matter Subhalos in Hubble Space Telescope Imaging of 54 Strong Lenses"
+      },
+      "2310.10714": {
+        "abstract": "Strong gravitational lensing can be used to find otherwise invisible dark matter subhaloes. In such an analysis, the lens galaxy mass model is a significant source of systematic uncertainty. In this paper we analyse the effect of angular complexity in the lens model. We use multipole perturbations which introduce low-order deviations from pure ellipticity in the isodensity contours, keeping the radial density profile fixed. We find that, in HST-like data, multipole perturbations consistent with those seen in galaxy isophotes are very effective at causing false positive substructure detections. We show that the effectiveness of this degeneracy depends on the deviation from a pure ellipse and the lensing configuration. We find that, when multipoles of one per cent are allowed in the lens model, the area in the observation where a subhalo could be detected drops by a factor of three. Sensitivity away from the lensed images is mostly lost. However, the mass limit of detectable objects on or close to the lensed images does not change. We do not expect the addition of multipole perturbations to lens models to have a significant effect on the ability of strong lensing to constrain the underlying dark matter model. However, given the high rate of false positive detections, angular complexity beyond the elliptical power-law should be included for such studies to be reliable. We discuss implications for previous detections and future work.",
+        "arxiv_id": "2310.10714",
+        "authors": [
+          "Conor M. O'Riordan",
+          "Simona Vegetti"
+        ],
+        "doi": "",
+        "journal_ref": "",
+        "primary_category": "astro-ph.CO",
+        "published": "2023-10-16",
+        "title": "Angular complexity in strong lens substructure detection"
+      },
+      "2401.16624": {
+        "abstract": "Tens of thousands of galaxy-galaxy strong lensing systems are expected to be discovered by the end of the decade. These will form a vast new dataset that can be used to probe subgalactic dark matter structures through its gravitational effects, which will in turn allow us to study the nature of dark matter at small length scales. This work shows how we can leverage machine learning to search through the data and identify which systems are most likely to contain dark matter substructure and thus can be studied in greater depth. We use a UNet, an image segmentation architecture, on a simulated strongly-lensed dataset with realistic sources (COSMOS galaxies), lenses (power-law elliptical profiles with multipoles and external shear), and noise. Our machine learning algorithm is able to quickly detect most substructure at high image resolution and subhalo concentration. At a false positive rate of $10\\%$, we are able to identify systems with substructure at a true positive rate of $71\\%$ for a subhalo mass range of $10^{9}\\text{-}10^{9.5}\\,M_\\odot$. While recent detections are consistent with higher concentrations, we find that our algorithm fails at detecting subhalos with lower concentrations (expected from $\u039b$CDM simulations).",
+        "arxiv_id": "2401.16624",
+        "authors": [
+          "Arthur Tsang",
+          "At\u0131n\u00e7 \u00c7a\u011fan \u015eeng\u00fcl",
+          "Cora Dvorkin"
+        ],
+        "doi": "",
+        "journal_ref": "",
+        "primary_category": "astro-ph.CO",
+        "published": "2024-01-29",
+        "title": "Substructure Detection in Realistic Strong Lensing Systems with Machine Learning"
+      },
+      "2405.05095": {
+        "abstract": "This paper presents an analysis of properties of two hybrid discretization methods for Gaussian derivatives, based on convolutions with either the normalized sampled Gaussian kernel or the integrated Gaussian kernel followed by central differences. The motivation for studying these discretization methods is that in situations when multiple spatial derivatives of different order are needed at the same scale level, they can be computed significantly more efficiently compared to more direct derivative approximations based on explicit convolutions with either sampled Gaussian kernels or integrated Gaussian kernels. While these computational benefits do also hold for the genuinely discrete approach for computing discrete analogues of Gaussian derivatives, based on convolution with the discrete analogue of the Gaussian kernel followed by central differences, the underlying mathematical primitives for the discrete analogue of the Gaussian kernel, in terms of modified Bessel functions of integer order, may not be available in certain frameworks for image processing, such as when performing deep learning based on scale-parameterized filters in terms of Gaussian derivatives, with learning of the scale levels. In this paper, we present a characterization of the properties of these hybrid discretization methods, in terms of quantitative performance measures concerning the amount of spatial smoothing that they imply, as well as the relative consistency of scale estimates obtained from scale-invariant feature detectors with automatic scale selection, with an emphasis on the behaviour for very small values of the scale parameter, which may differ significantly from corresponding results obtained from the fully continuous scale-space theory, as well as between different types of discretization methods.",
+        "arxiv_id": "2405.05095",
+        "authors": [
+          "Tony Lindeberg"
+        ],
+        "doi": "10.3389/frsip.2024.1447841",
+        "journal_ref": "Frontiers in Signal Processing, 4: 144784, 2025",
+        "primary_category": "math.NA",
+        "published": "2024-05-08",
+        "title": "Approximation properties relative to continuous scale space for hybrid discretizations of Gaussian derivative operators"
+      },
+      "2512.06642": {
+        "abstract": "Strong gravitational lensing can reveal the influence of dark-matter substructure in galaxies, but analyzing these effects from noisy, low-resolution images poses a significant challenge. In this work, we propose a masked autoencoder (MAE) pretraining strategy on simulated strong-lensing images from the DeepLense ML4SCI benchmark to learn generalizable representations for two downstream tasks: (i) classifying the underlying dark matter model (cold dark matter, axion-like, or no substructure) and (ii) enhancing low-resolution lensed images via super-resolution. We pretrain a Vision Transformer encoder using a masked image modeling objective, then fine-tune the encoder separately for each task. Our results show that MAE pretraining, when combined with appropriate mask ratio tuning, yields a shared encoder that matches or exceeds a ViT trained from scratch. Specifically, at a 90% mask ratio, the fine-tuned classifier achieves macro AUC of 0.968 and accuracy of 88.65%, compared to the scratch baseline (AUC 0.957, accuracy 82.46%). For super-resolution (16x16 to 64x64), the MAE-pretrained model reconstructs images with PSNR ~33 dB and SSIM 0.961, modestly improving over scratch training. We ablate the MAE mask ratio, revealing a consistent trade-off: higher mask ratios improve classification but slightly degrade reconstruction fidelity. Our findings demonstrate that MAE pretraining on physics-rich simulations provides a flexible, reusable encoder for multiple strong-lensing analysis tasks.",
+        "arxiv_id": "2512.06642",
+        "authors": [
+          "Achmad Ardani Prasha",
+          "Clavino Ourizqi Rachmadi",
+          "Muhamad Fauzan Ibnu Syahlan",
+          "Naufal Rahfi Anugerah",
+          "Nanda Garin Raditya",
+          "Putri Amelia",
+          "Sabrina Laila Mutiara",
+          "Hilman Syachr Ramadhan"
+        ],
+        "doi": "",
+        "journal_ref": "",
+        "primary_category": "cs.CV",
+        "published": "2025-12-07",
+        "title": "Masked Autoencoder Pretraining on Strong-Lensing Images for Joint Dark-Matter Model Classification and Super-Resolution"
+      }
+    },
+    "queries": []
+  },
+  "schema": "lenser.results/v1"
+}
