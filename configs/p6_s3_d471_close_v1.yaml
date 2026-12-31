@@ -1,0 +1,31 @@
+# Offline audit assumptions only. No executable job or new experiment.
+parent: 182a9586da8270ba3d5122b8a747d117fab97b11
+authorized: false
+holdout: sealed
+optimizer:
+  betas: ['0.9', '0.999']
+  epsilon: '1e-8'
+  initial_fraction_bits: 24
+  fp64_error_units: 32
+# Sensitivity inputs. These costs are unknown, not fitted to a measured step.
+planning:
+  # Both Guarded banks share one fit. Include all stages of the protected path.
+  protected_wall_s_per_image: [10, 15]
+  # Gradient checks, nonlinear layers, synchronization, training transfers, losses.
+  other_ms_per_update: 5
+  optimizer_ms_per_update: 2
+  # Sensitivity only. Applies to unmeasured convolution terms and bias work.
+  faster_unmeasured_factor: 10
+  full_replay_factor: 2
+  assumed_allocations: [1, 2]
+  remaining_readiness_reservation: 1
+  # FP32 logical traffic per scalar in the explicit single-tensor AdamW path.
+  # mul, lerp, mul, addcmul, sqrt, div, add, addcdiv. No cache model.
+  adamw_scalar_touches: [2, 3, 2, 4, 2, 2, 2, 4]
+alternative:
+  status: proposal_only
+  scales_psf_sigma: [1, 2, 4]
+  channels_per_scale: 8
+  ridge: 0.001
+  cpu_learning_envelope_s: 3600
+  new_science: false
