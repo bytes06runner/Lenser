@@ -1918,3 +1918,14 @@ No new source assignment, model change or sealed access.
   measured device timing. Full project reservation debited. Poller
   stopped manually after acknowledgement. No outstanding job, retry,
   training or holdout access. Stop pending separate authorization.
+
+## 2026-12-31 08:28 IST | P6 Stage 3 | D-471 isolated GPU cost measured | eafd6c7
+
+- `d8449c3` → [registration](research/P6_D471_dw2.md) `d1bcdf8` →
+  reader `2c9bf50` → [measurements](generated/P6_D471_dw2.md) and
+  [independent review](audits/P6_D471_dw2_review.md) `eafd6c7`.
+- COMPLETE within both deadlines. BELOW_CEILING for the single
+  filter derivative. Fixed controls passed. Full debit applied.
+  Receipt preserves the inventory discrepancy and matching transfers.
+  Stop. Full cost unknown, prior readiness failed, no authorization
+  for another job or training. Scientific endpoints and v3 unchanged.

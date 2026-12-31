@@ -1,7 +1,22 @@
 # HANDOFF
-Updated: 2026-12-30 22:03 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-31 08:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-471 · Isolated GPU measurement closed. BELOW_CEILING.**
+  From `d8449c3`, owner approved one new attempt. Registered and
+  pushed [protocol](research/P6_D471_dw2.md) `d471-dw-cost-v2` at
+  `d1bcdf8`. [Verifier](../scripts/s3_d471_dw2_report.py) `2c9bf50`.
+  [Measurement and remaining budget](generated/P6_D471_dw2.md) and
+  [independent audit](audits/P6_D471_dw2_review.md) at `eafd6c7`.
+- The GPU matched the prescribed CPU summation on every fixed output.
+  The measured block fits its isolated time ceiling. Sustained speed,
+  full-graph parity and end-to-end cost are unverified. Use the latest
+  ledger after both reservations. No replays, readiness run, model
+  training, scientific draws, real images or v3 access.
+- **Stop here.** Readiness still FAIL, historical attribution UNRESOLVED.
+  No evidence of better blind halo localization from this test.
+
+### Prior checkpoint
 - **D-471 · Attempt closed. INCONCLUSIVE.** From `a06d091` the owner
   approved one isolated GPU cost test. [Protocol](research/P6_D471_dw.md)
   and `d471-dw-cost-v1` at `652df3b` were pushed before submission.
@@ -1449,16 +1464,15 @@ Updated: 2026-12-30 22:03 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   submissions, a new readiness run or training.
 
 ## Next 3 steps
-1. Read the [queue record](generated/P6_D471_dw.md) and
-   [review](audits/P6_D471_dw_review.md#after-submission). Stop here.
-   No retry of the cancelled version, CPU replacement, reopening of
-   the cuDNN primitive, change to thresholds or closed-input replay.
-2. If the owner separately authorizes a new plan, first establish a
-   viable supervised allocation, account for the remaining joint budget
-   and correct terminal-state handling in any new supervisor. No device
-   arithmetic or cost evidence was obtained. Preserve all reference
-   checks including AdamW, full protected fit costs, independent review,
-   and separate readiness and training gates. Keep the original
+1. Review the [timing decision](generated/P6_D471_dw2.md) and
+   [audit](audits/P6_D471_dw2_review.md) offline. Preserve both closed
+   submissions. No retries, new benchmarks or change to prior gates.
+2. If separately approved, cost the remaining graph against the
+   conditional time left. Include the other forward and backward
+   operations, actual optimizer, protected fits, setup and screening.
+   Require independent numerical checks including AdamW and a credible
+   all-in budget before proposing a separately authorized readiness
+   test. Full training requires its own approval. Keep the
    [blind localization objective](research/P6_D471_screen_request.md).
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
@@ -1473,6 +1487,12 @@ Updated: 2026-12-30 22:03 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   empirical study needs separate scope, review and approval.
 
 ## Kaggle jobs
+- [Private dW cost v2, version one](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-dw-cost-v2/versions/1)
+  COMPLETE. [Device result](../results/kaggle/p6_s3_d471_dw2/v1/results.json)
+  and [transfer receipt](../results/p6/s3_d471_dw_v2.json). Private
+  listings, service responses and one-use lock in `logs/private/d471dw2/`.
+  Preserve the file-list size anomaly alongside the matching HTTP
+  lengths and hashes. No active job or remaining submission permission.
 - [Private dW version](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-dw-cost-v1/versions/1)
   CANCEL_ACKNOWLEDGED. No output files. Private receipts under
   `logs/private/d471dw/`. Preserve the one-submission lock. The local
@@ -1507,6 +1527,10 @@ Updated: 2026-12-30 22:03 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Separate preflight, arithmetic and transfer reviews passed for
+  the isolated measurement. Both historical cancellation and new timing
+  reports reproduce from the archive. Focused tests passed. Verify
+  GitHub Actions on this handoff. Prior versions below are historical.
 - Independent preflight and post-cancellation reviews complete. Local
   focused tests passed, including cancellation refusal cases. Submitted
   script and downloaded source matched byte for byte. The public receipt
@@ -1610,7 +1634,11 @@ Updated: 2026-12-30 22:03 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
-# Closed submission. Read-only verification only.
+# Both submissions closed. Read-only verification only.
+git rev-parse d471-dw-cost-v2
+cat docs/generated/P6_D471_dw2.md docs/audits/P6_D471_dw2_review.md
+.venv/bin/python scripts/s3_d471_dw2_report.py | diff -u docs/generated/P6_D471_dw2.md -
+# Prior cancelled attempt
 git rev-parse d471-dw-cost-v1
 cat docs/generated/P6_D471_dw.md docs/audits/P6_D471_dw_review.md
 .venv/bin/python scripts/s3_d471_dw_report.py | diff -u docs/generated/P6_D471_dw.md -
