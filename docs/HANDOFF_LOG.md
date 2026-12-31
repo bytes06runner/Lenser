@@ -1929,3 +1929,15 @@ No new source assignment, model change or sealed access.
   Receipt preserves the inventory discrepancy and matching transfers.
   Stop. Full cost unknown, prior readiness failed, no authorization
   for another job or training. Scientific endpoints and v3 unchanged.
+
+## 2026-12-31 08:58 IST | P6 Stage 3 | D-471 NO-GO and D-472 paper design | 88272c5
+
+- `182a958` → offline calculation `8f8c6c9` → archive and QR
+  clarification `bf75bc8` → [decision](research/P6_D471_close.md),
+  [report](generated/P6_D471_close.md) and [review](audits/P6_D471_close_review.md).
+- Staged rounding accounts for the saved failing Kaggle examples.
+  Full attribution and a complete affordable schedule remain unsupported.
+  No full-graph readiness, new device use, training or localization result.
+- [D-472 proposal](research/P6_D472_proposal.md) awaits separate approval
+  for fixed algebra and cost checks only. Preserve all real-data gates,
+  the original scientific endpoints and sealed v3.

@@ -1,7 +1,28 @@
 # HANDOFF
-Updated: 2026-12-31 08:28 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2026-12-31 08:58 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-471 · NO-GO. Closed after offline review.** From `182a958`,
+  [producer](../scripts/s3_d471_close.py) at `8f8c6c9`,
+  [receipt](../results/p6/s3_d471_close_v1.json) and report clarification
+  at `bf75bc8`, [findings](research/P6_D471_close.md),
+  [numbers](generated/P6_D471_close.md) and
+  [independent audit](audits/P6_D471_close_review.md) at `88272c5`.
+- The identical-gradient failures coincide across devices. Staged FP32
+  rounding reproduces the retained failing Kaggle examples. Rounding
+  only the final weight would have passed those examples. Individual
+  attribution remains unavailable for the rest. Preserve the separate
+  Mac representability limit, failed readiness and unresolved backward
+  cause. The isolated cost pass stands.
+- The measured allocation cannot support the full plan on the reviewed
+  assumptions. A hypothetical single-card case needs unverified rates.
+  No readiness registration. No new compute debit, scientific draws,
+  training, screening, real images, holdout access or performance gain.
+- **D-472 · [Proposal only](research/P6_D472_proposal.md).** Learn
+  spatial contrast changes across simulated training twins. Evaluate
+  on one blind crop. No implementation or test authorized.
+
+### Prior checkpoint
 - **D-471 · Isolated GPU measurement closed. BELOW_CEILING.**
   From `d8449c3`, owner approved one new attempt. Registered and
   pushed [protocol](research/P6_D471_dw2.md) `d471-dw-cost-v2` at
@@ -1460,20 +1481,19 @@ Updated: 2026-12-31 08:28 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- P6 Stage 3 paused. No active Kaggle job. No permission for further
-  submissions, a new readiness run or training.
+- P6 Stage 3 paused for owner review of D-472. D-471 is closed.
+  No active job or authority for any further execution.
 
 ## Next 3 steps
-1. Review the [timing decision](generated/P6_D471_dw2.md) and
-   [audit](audits/P6_D471_dw2_review.md) offline. Preserve both closed
-   submissions. No retries, new benchmarks or change to prior gates.
-2. If separately approved, cost the remaining graph against the
-   conditional time left. Include the other forward and backward
-   operations, actual optimizer, protected fits, setup and screening.
-   Require independent numerical checks including AdamW and a credible
-   all-in budget before proposing a separately authorized readiness
-   test. Full training requires its own approval. Keep the
-   [blind localization objective](research/P6_D471_screen_request.md).
+1. Read the [decision](research/P6_D471_close.md) and
+   [alternative](research/P6_D472_proposal.md). Do not retry a closed
+   control, register D-471 readiness or change thresholds.
+2. Only after separate approval for D-472, specify and register a bounded
+   fixed-input numerical and cost check. Resolve streaming, stability,
+   paired/swap controls, protected evaluation timing and the joint budget.
+   Require independent review before execution. A later scientific
+   run would need fresh provenance, all gates and separate approval.
+   Retain the original [localization decision](research/P6_D471.md#one-shot-decision).
 3. Even a full synthetic pass contributes zero real groups. Preserve
    [D-465](research/P6_D465.md), [D-466](research/P6_D466.md),
    [D-459 geometry](research/P6_D459_director.md), and
@@ -1483,10 +1503,12 @@ Updated: 2026-12-31 08:28 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
    matched blind localization and real discoveries. Keep v3 sealed.
 
 ## Open questions for Srijeet
-- No pending action under the current authorization. Any further
-  empirical study needs separate scope, review and approval.
+- Whether to authorize the D-472 fixed-algebra and cost stage only.
+  No authorization for training, data generation or evaluation.
 
 ## Kaggle jobs
+- None submitted in this review. Keep the [remaining ledger](generated/P6_D471_close.md#joint-scheduling)
+  and prior debits. No automatic retry.
 - [Private dW cost v2, version one](https://www.kaggle.com/code/srijeetbanerjee/lenser-d471-dw-cost-v2/versions/1)
   COMPLETE. [Device result](../results/kaggle/p6_s3_d471_dw2/v1/results.json)
   and [transfer receipt](../results/p6/s3_d471_dw_v2.json). Private
@@ -1527,6 +1549,9 @@ Updated: 2026-12-31 08:28 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- Arithmetic, joint budget and scientific reviewers cleared publication
+  after the explicit QR row counts were corrected. Offline focused tests
+  and exact reproduction passed. Check Actions at the handoff commit.
 - Separate preflight, arithmetic and transfer reviews passed for
   the isolated measurement. Both historical cancellation and new timing
   reports reproduce from the archive. Focused tests passed. Verify
@@ -1634,6 +1659,10 @@ Updated: 2026-12-31 08:28 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# D-471 closed. Read-only scalar checks, no simulation or optimizer runs.
+cat docs/research/P6_D471_close.md docs/audits/P6_D471_close_review.md docs/research/P6_D472_proposal.md
+.venv/bin/python scripts/s3_d471_close.py | diff -u docs/generated/P6_D471_close.md -
+.venv/bin/python -m pytest -q tests/test_d471_close.py tests/test_d471_closure_archive.py
 # Both submissions closed. Read-only verification only.
 git rev-parse d471-dw-cost-v2
 cat docs/generated/P6_D471_dw2.md docs/audits/P6_D471_dw2_review.md
