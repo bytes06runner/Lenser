@@ -1,0 +1,71 @@
+registration: d472-fixed-cpu-v1
+parent: 2998681a4a8333bf454cd004cf288090f0ae0429
+scope: one_artificial_cpu_check
+holdout: sealed
+science: false
+training: false
+inputs: []
+inherit:
+  configs/p6_s3_d471_proposal_v1.yaml: c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8
+  configs/p6_s3_d471_close_v1.yaml: 739b64bc318cd6abe27690ddf3b055c63fc2737ca95945013266dd6742652ccb
+runtime:
+  os: Darwin
+  release: 27.0.0
+  machine: arm64
+  cpu: Apple M5
+  python: '3.11.16'
+  packages: {scikit-learn: 1.9.1, joblib: 1.6.0, threadpoolctl: 3.8.0, psutil: 7.2.2, numpy: 2.4.6, scipy: 1.17.1, pyyaml: 6.0.3, astropy: 8.0.2, lenstronomy: 1.14.3, numba: 0.68.1, llvmlite: 0.50.0, pyerfa: 2.0.1.5}
+  backend: accelerate
+  workers: 1
+  gpu: 0
+  hard_seconds: 900
+  reserve_receipt_s: 25
+  peak_bytes: 4000000000
+  disk_bytes: 4000000000
+checks:
+  atol: 1.0e-8
+  rtol: 1.0e-6
+  rank_rtol: 1.0e-7
+  condition: 1.0e+5
+  residual: 1.0e-10
+  # Difference must exceed the summed elementwise error envelope times this factor.
+  separation: 4
+  derivative_step: 0.000244140625
+  analytic_limit: 1.0e-10
+  warning_policy: record_guard_matmul_only_and_check_all_materialized_values
+  failures_allowed: 0
+panel:
+  namespace: lenser/D472/algebra/dec31/v1
+  seed: 4723101
+  blocks: 8
+  blind: 4
+  protected: 2
+  passes: 2
+  participants_per_block: 2
+  crop_order: [smooth, injected]
+  versions: [normal_equations, independent_qr]
+  feature_padding: symmetric
+  support_sigma: 6
+  gaussian: sample_separable
+  derivatives: centered_single_step
+  augmented_row_order: block
+  indefinite: stop
+cost:
+  parent_receipt: results/p6/s3_d471_close_v1.json
+  non_learning_cpu_s: 7200
+  scale_factor: 2
+  scoring_passes: 2
+  overhead_bytes: 1000000000
+  # Allow for setup and screening but require evidence for all unmeasured items.
+  failed_fit_policy: charge_elapsed_and_stop
+  extrapolation: slowest_complete_cycle_with_factor
+  full_data_authorized: false
+future:
+  status: proposal_only
+  namespace: lenser/D472/procedural/screen/v1
+  master: 4723112
+  block_order: ascending
+  parties_per_screen_group: 1
+  leakage: pending
+  registered: false
+  real_groups_credited: 0
