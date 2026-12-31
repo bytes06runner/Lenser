@@ -330,9 +330,16 @@ def save():
 def report():
     doc = results_io.read_results(OUT)
     p, r = doc["provenance"], doc["results"]
+    # Bind the original producer and every byte before the presentation function.
+    producer = "8f8c6c9b187ae52f668aea8616a72614e7dca184"
+    source = subprocess.check_output(["git", "show", producer+":scripts/s3_d471_close.py"], cwd=ROOT)
+    marker = b"\ndef report():"
+    require(p["git_commit"] == producer and marker in source and
+            source.partition(marker)[0] == Path(__file__).read_bytes().partition(marker)[0],
+            "producer drift")
     require(p["config"] == PARAM and p["config_sha256"] == provenance.config_sha256(PARAM)
             and p["dataset_version"] == LABEL and not p["git_dirty"]
-            and p["entry_point"]["sha256"] == sha256(Path(__file__).read_bytes()).hexdigest()
+            and p["entry_point"]["sha256"] == sha256(source).hexdigest()
             and r == calculate(), "receipt mismatch")
     c, options, alt = r["cost"], PARAM["planning"], PARAM["alternative"]
     print("# D-471 · Offline closure\n")
@@ -443,7 +450,10 @@ def report():
     v,t = r["design"],r["target"]
     print(f"Unpriced design · {r['features']} channels, {r['features']+1} coefficients per "
           f"learner, {v['train']:,} pairs, {r['pixels']:,} pixel rows, "
-          f"{r['max_contrasts']:,} possible contrast rows before masks per objective. "
+          f"up to {r['max_contrasts']:,} contrast rows per penalty term before masking. "
+          f"Explicit QR contrast rows per learner · Disk 0, Rival {r['max_contrasts']:,}, "
+          f"Paired and Swapped each {2*r['max_contrasts']:,} before masking. "
+          f"Each fit also needs the pixel rows and {r['features']} ridge rows. "
           f"Materialized FP64 features {r['feature_bytes']/1e9:.3f} GB. Stream them. "
           f"With {alt['cpu_learning_envelope_s']} CPU seconds provisionally set aside for fitting "
           f"and inference plus the existing CPU reserve and no GPU session, at most "
