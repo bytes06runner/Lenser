@@ -1,0 +1,44 @@
+# External comparison design only. No runner or draws authorized.
+registration: d476-external-design-v1
+parent: 8e46c65ec651e496ccde98d83cbd798ced00d18a
+executable: false
+holdout: sealed
+classification:
+  document: docs/research/P6_D476_classification.md
+  upstream: e2eaf8d5cb2a9d690bfb8c1525ef0fa4e426b10b
+  dlens: a23a3243d0016e86f749d4acdd31c7f825c86ae0
+  target: resnet18_scratch
+  primary: cnn_medium_s4
+  required_also: [resnet18_projected, equivariant, cvt, levit]
+  canonical: [no_sub, cdm, axion]
+  card_to_canonical: [2, 1, 0]
+  cards:
+    i: aa6351890933c24187077209f7b56a29d2caaac3
+    ii: bff5f25e714763a59f74515f9391d720e2e2d2c9
+    iii: 69a8160d34f5c4e2efb99b6589541aa695286db7
+    iv: b47b8bc553b8b5b65cbf4f81ee3c46cdbebf5644
+  authorized_data: []
+  eligible_weights: []
+localization:
+  document: docs/research/P6_D476_localization.md
+  candidate: paired
+  core: [disk, rival, swapped, paired, both_fine, small_fine]
+  external: [tsang_style_disk, blind_grid_evidence]
+  paper_workspace: 6537736571db428e01a7b04a6dfe682e3886d628
+  rank_tail: '0.00085'
+  extra_outcome_tail: '0.0000375'
+  upper_contrast: paired_H_minus_swapped_H
+  external_lift_against_both: true
+  sampler:
+    live_points: 400
+    stop_dlogz: 0.1
+    likelihood_calls_cap_per_fit: 1000000
+    maximum_reported_logz_error: 0.25
+    refinement_live_points: 800
+    seeds: [476010, 476011]
+  approval: withheld
+resources:
+  # Quote request only. Never credit this to the ledger.
+  conditional_extra_cpu_wall_s: 21600
+  gpu_reserved_s: 3600
+  authorized_extra_s: 0
