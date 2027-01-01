@@ -240,3 +240,12 @@ screen NO-GO. No new detection, priority or superiority claim.
 [Manuscript evidence](generated/P6_D475_evidence.md) indexes existing
 classification findings with their original status. Class refusals are
 post hoc evidence transcribed from an earlier audit. No new evaluation.
+
+[D-476 design](research/P6_D476.md) · [Evidence map](audits/P6_D476_review.md).
+PASS for archived arithmetic, prospective multiplicity allocation and
+internal drafting only. The C017 control includes brightness and spatial
+shape features. No isolated flux-only result is available. Retain the
+C023 class-specific refusals as post hoc and the C024 fresh replication
+as prespecified descriptive evidence. No new experiment or change to
+any historical verdict. BLOCKED for a matched external score, fitted
+paired detector, observational inference or scientific superiority.

@@ -577,3 +577,24 @@ The [manifest](../configs/p6_s3_d475_manifest_v1.json) pins installed
 versions and notice hashes. Verify them in the controller and worker
 environments. No third-party assets, model weights, surveys or
 redistribution. The software and source restrictions above still apply.
+
+### D-476 · Classification and localization design review only
+
+[New official card links, pinned releases, schemas and licence links](research/P6_D476_classification.md).
+The historical inventory describes what was accessible then. On this review
+the ML4SCI index links Model I–IV cards. Their documentation names splits
+and filename stems. It does not provide a verified physical source/lens
+partition or establish permission to use the image archives. Check Galaxy10
+DECaLS parent rights separately for Model IV. Exclude all four releases
+and all external checkpoints pending a rights and independence record.
+
+Code review only. ML4SCI DeepLense domain adaptation and Transformer
+subprojects and the DLens companion project provide separate MIT notices
+at the linked revisions. Keep the respective notices with any permitted
+derivative. No presumption of checkpoint, input, dependency or distribution
+rights. The [physical workspace and dependency notices](research/P6_D474_evidence.md#reproducibility-limits)
+remain the review pins. No verified licence for an author segmentation
+detector or weights. The [proposed adaptations](research/P6_D476_localization.md)
+are specified from published methods. No software, weights or datasets
+were imported into the project. See the U6 attribution record above for
+observed source light. Recheck all grants before release.

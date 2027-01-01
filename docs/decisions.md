@@ -6815,3 +6815,23 @@ Limit the [manuscript outline](research/P6_D475_outline.md) to the
 [previously audited classification evidence](generated/P6_D475_evidence.md).
 Retain the paired-control detector as an untested question. No claim
 about the effect of the intervention follows from this engineering stop.
+
+### D-476 · Register the external comparison design and withhold execution
+
+The [decision package](research/P6_D476.md) separates [classifier
+reliability](research/P6_D476_classification.md) from [blind localization](research/P6_D476_localization.md).
+Tag `d476-external-design-v1` freezes a design only. Paired must pass
+against the source exchange and physical controls. The extra comparisons
+use the remaining error budget. The added upper bound asks whether even
+the useful size of gain over exchange can be ruled out.
+
+The [reader](../scripts/s3_d476.py) checks fixed historical aggregates,
+calculates exact binomial rank risks and accounts for replay and timing
+stress. The [ledger](generated/P6_D476.md) leaves the spent attempts
+closed. A serial funding scenario gives no timing credit for sharing or
+concurrency. External execution costs are unresolved. No scientific run.
+
+The [anonymous manuscript](generated/P6_D476_manuscript.md) and
+[coverage figure](generated/P6_D476_coverage.svg) draw only on historical
+simulation results. The control included shape summaries. Preserve
+class-specific refusal counts as post hoc. See the [independent review](audits/P6_D476_review.md).

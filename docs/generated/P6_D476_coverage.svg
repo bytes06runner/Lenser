@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="317" viewBox="0 0 960 317" role="img" aria-labelledby="title desc">
+<title id="title">Who gets an answer under a subhalo population shift?</title>
+<desc id="desc">Errors and answer rates among all classes, followed by post hoc refusals within true CDM. Fractions printed beside each bar.</desc>
+<rect width="960" height="317" fill="white"/><g font-family="sans-serif" fill="#162941">
+<text x="20" y="32" font-size="23" font-weight="700">Who gets an answer under a simulated subhalo population shift?</text>
+<text x="210" y="75" font-size="15" font-weight="700">Original error</text>
+<text x="395" y="75" font-size="15" font-weight="700">Answered</text>
+<text x="580" y="75" font-size="15" font-weight="700">Error if answered</text>
+<text x="765" y="75" font-size="15" font-weight="700">True CDM refused</text>
+<text x="20" y="110" font-size="15" font-weight="400">Pretrained residual</text>
+<rect x="210" y="99" width="98" height="12" fill="#e3e9ef"/>
+<rect x="210" y="99" width="33.1240" height="12" fill="#415771"/>
+<text x="314" y="110" font-size="14" font-weight="400">0.3380</text>
+<rect x="395" y="99" width="98" height="12" fill="#e3e9ef"/>
+<rect x="395" y="99" width="60.4333" height="12" fill="#147569"/>
+<text x="499" y="110" font-size="14" font-weight="400">0.6167</text>
+<rect x="580" y="99" width="98" height="12" fill="#e3e9ef"/>
+<rect x="580" y="99" width="0.1059" height="12" fill="#415771"/>
+<text x="684" y="110" font-size="14" font-weight="400">0.00108</text>
+<rect x="765" y="99" width="98" height="12" fill="#e3e9ef"/>
+<rect x="765" y="99" width="97.9608" height="12" fill="#ab4d1c"/>
+<text x="869" y="110" font-size="14" font-weight="400">0.9996</text>
+<text x="20" y="160" font-size="15" font-weight="400">Scratch residual</text>
+<rect x="210" y="149" width="98" height="12" fill="#e3e9ef"/>
+<rect x="210" y="149" width="33.5944" height="12" fill="#415771"/>
+<text x="314" y="160" font-size="14" font-weight="400">0.3428</text>
+<rect x="395" y="149" width="98" height="12" fill="#e3e9ef"/>
+<rect x="395" y="149" width="56.1997" height="12" fill="#147569"/>
+<text x="499" y="160" font-size="14" font-weight="400">0.5735</text>
+<rect x="580" y="149" width="98" height="12" fill="#e3e9ef"/>
+<rect x="580" y="149" width="0.5241" height="12" fill="#415771"/>
+<text x="684" y="160" font-size="14" font-weight="400">0.00535</text>
+<rect x="765" y="149" width="98" height="12" fill="#e3e9ef"/>
+<rect x="765" y="149" width="98.0000" height="12" fill="#ab4d1c"/>
+<text x="869" y="160" font-size="14" font-weight="400">1.0000</text>
+<text x="20" y="210" font-size="15" font-weight="400">Small transformer</text>
+<rect x="210" y="199" width="98" height="12" fill="#e3e9ef"/>
+<rect x="210" y="199" width="33.5813" height="12" fill="#415771"/>
+<text x="314" y="210" font-size="14" font-weight="400">0.3427</text>
+<rect x="395" y="199" width="98" height="12" fill="#e3e9ef"/>
+<rect x="395" y="199" width="86.8019" height="12" fill="#147569"/>
+<text x="499" y="210" font-size="14" font-weight="400">0.8857</text>
+<rect x="580" y="199" width="98" height="12" fill="#e3e9ef"/>
+<rect x="580" y="199" width="35.4057" height="12" fill="#415771"/>
+<text x="684" y="210" font-size="14" font-weight="400">0.36128</text>
+<text x="765" y="210" font-size="15" font-weight="400">Unavailable</text>
+<text x="20" y="260" font-size="15" font-weight="400">Each bar spans 0 to 1. Original error and answer rate use all images. Conditional error uses answered images only.</text>
+<text x="20" y="287" font-size="15" font-weight="400">The last column shows post hoc refusal within true CDM. The transformer breakdown is unavailable. Point estimates only.</text>
+</g></svg>

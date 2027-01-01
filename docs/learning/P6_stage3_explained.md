@@ -600,3 +600,19 @@ comparisons matter. With different noise, subtraction did better than
 comparing two halo-free images. It gave no average position gain over
 searching the injected image alone. A difference between images can
 contain information without making a single-image search more useful.
+
+### D-476 · Who still gets a prediction?
+
+Suppose we want lenses with cold dark matter. A system can be accurate
+on the images it accepts and still reject nearly every example we wanted.
+The [coverage figure](../generated/P6_D476_coverage.svg) measures how
+often that happened in an earlier simulation. Compare error among answers
+with the share of the target class that never got one.
+
+Finding a halo adds another requirement. The alarm has to land near the
+halo. The [next design](../research/P6_D476_localization.md) asks whether
+learning from the same galaxy helps more than learning from a different
+galaxy behind the same lens. A missed image stays in the denominator.
+The [reader](../../scripts/s3_d476.py) checks archived counts and the
+chance of making incorrect decisions across comparisons. It cannot
+locate a halo. The cost of carrying out the comparison is still unknown.

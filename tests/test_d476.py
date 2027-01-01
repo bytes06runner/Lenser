@@ -59,3 +59,26 @@ def test_class_mapping_and_no_release():
         assert len(rev) == 40 and rev in source
     assert policy["localization"]["paper_workspace"] in (
         reader.ROOT/"docs/research/P6_D474_evidence.md").read_text()
+
+
+@pytest.mark.parametrize("render, name", [
+    (reader.ledger, "P6_D476.md"),
+    (reader.manuscript, "P6_D476_manuscript.md"),
+    (reader.figure, "P6_D476_coverage.svg"),
+])
+def test_public_aggregate_exports(render, name, capsys):
+    import xml.etree.ElementTree as ET
+    render()
+    data = capsys.readouterr().out
+    assert data == (reader.ROOT/"docs/generated"/name).read_text()
+    if name.endswith("svg"):
+        root = ET.fromstring(data)
+        labels = [e.text for e in root.findall(".//{*}text")]
+        assert labels.count("Unavailable") == 1
+        assert "0.9996" in labels and "1.0000" in labels
+    if "manuscript" in name:
+        assert "github.com/" not in data and "/Users/" not in data
+        assert "AI Disclosure Statement" in data
+        fm = data.split("## IAU FM12 draft")[1].split("**Presenter note")[0]
+        icml = data.split("## ICML abstract")[1].split("## ICML main text")[0]
+        assert all("2,499" not in part for part in [icml, fm])
