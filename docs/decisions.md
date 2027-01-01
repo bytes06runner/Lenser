@@ -6786,3 +6786,13 @@ projected cost. Historical estimates are preserved. Full scientific
 screen NO-GO. The only proposed next action is a separately authorized
 [excluded physical check](research/P6_D474_request.md). Preserve the
 same decision arms, endpoints, independent-source gates and holdout.
+
+### D-474 · Close the excluded physical check on the configuration warning
+
+[Registered](research/P6_D474_cpu.md) before use. An uncreated private
+configuration directory stopped the controller during cosmology import.
+Preserve [the failure and ledger](generated/P6_D474.md), [audit](audits/P6_D474_review.md)
+and [evidence table](generated/P6_D474_evidence.md). Charge the entire
+reservation. No image, scoring time, recovery result or scientific release.
+No retry. [Startup-only proposal](research/P6_D474.md#smallest-next-decision)
+requires separate approval. Never reopen v3 or a spent attempt.

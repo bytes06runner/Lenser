@@ -222,3 +222,11 @@ CPU schedule. The historical ratio uses different inputs. Matched
 throughput applies only to this run. No scientific speed guarantee,
 halo recovery, baseline ranking or observational validation. Full
 screen BLOCKED. The proposal has no empirical result.
+
+[D-474 check](generated/P6_D474.md) · [Independent audit](audits/P6_D474_review.md).
+PASS only for the recorded preliminary algebra and resource debit.
+FAIL for configuration. Physical-pair validity, protected timing and
+localization remain unmeasured. Scientific screen BLOCKED. The
+[historical comparison](generated/P6_D474_evidence.md) is exploratory
+simulation with observed source light. No matched external, novel
+detection or genuine observational result is established.
