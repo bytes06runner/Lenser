@@ -129,6 +129,9 @@ def evidence():
         rec=json.loads(raw)
         require(not rec["provenance"]["git_dirty"],"dirty inputs")
         return rec["results"]
+    from scripts import s3_d475_index as key
+    idx=key.verified()
+    require(idx==source("p6/s3_d475_index"),"index drift")
     c=source("p5/confirmatory")["confirmatory"]
     desc=source("p5/descriptive")
     s=source("p6/stage2_stats_confirm")
@@ -176,21 +179,29 @@ answers pooled over CDM and vortex images. C2 tests the share of CDM
 images below the refit S/N cutoff.
 
 {c['n_tests']} tests, Holm family level {c['alpha']}, {c['bootstrap_resamples']:,}
-paired bootstrap resamples for applicable contrasts. The P-3 missing count includes the planned information subset restriction. Intervals are pointwise.
+paired bootstrap resamples for applicable contrasts. Intervals are pointwise.
+P-3 includes {idx['p3_used']:,} lens-condition rows. The planned F2 subset
+excluded {idx['p3_outside']:,} rows. Nonfinite exclusions numbered {idx['p3_nonfinite']}.
+[Secondary index](../../results/p6/s3_d475_index_v1.json) ·
+[underflow and missingness audit](../audits/P5_audit.md#low).
 Resample lenses within class and keep repeated conditions together for
 pooled analyses. The seed column counts members with the specified effect.
-A dash indicates an inapplicable measure or missing interval. A stored zero is a numerical output of the exact test. The underlying probability can be positive.
+A dash indicates an inapplicable measure or missing interval. C2 uses an exact upper bound on the adjusted binomial tail.
+Supported model comparisons reached the bootstrap resolution floor.
+Adjusted p-values are rounded for display.
 
-|Hypothesis|Model|Estimate [95% interval]|Holm p|Seeds|Supported|Missing information rows|
+|Hypothesis|Model|Estimate [95% interval]|Holm p|Seeds|Supported|Nonfinite exclusions|
 |---|---|---:|---:|---:|---|---:|""")
     require(len(c["tests"])==c["n_tests"],"incomplete registered family")
     for row in c["tests"]:
         ci=row.get("gap_part",row)
         span=f" [{ci['lo']:.4f}, {ci['hi']:.4f}]" if 'lo' in ci else ""
         seeds=f"{row['seeds_with_effect']}/{row['n_seeds']}" if 'n_seeds' in row else "—"
-        adj=f"{row['p_holm']:.5g}" if row['p_holm'] else "stored as zero"
+        adj=(f"&lt; 1e{idx['c2_adjusted_p_below_power']}" if row["hypothesis"]=="C2"
+             else f"{row['p_holm']:.3g}")
+        missing=idx["p3_nonfinite"] if row["hypothesis"]=="P-3" else row.get("n_missing_information","—")
         print(f"|{row['hypothesis']}|{row['model'] or '—'}|{row['estimate']:.4f}{span}|{adj}|{seeds}|"
-              f"{row['supported']}|{row.get('n_missing_information','—')}|")
+              f"{row['supported']}|{missing}|")
     print("""
 ## A2 · Fresh simulated evaluation
 
@@ -222,6 +233,7 @@ clustered by source on F4 and R4. Models are fixed. Require agreement
 in at least four of five seeds for directional labels. Family counts below
 apply the additional fix criteria. M1 and M6 use area under the generalized risk–coverage curve.
 M5 and M6 counts cover unseen families only. M6 inherits the M5 clean gate.
+M1 leaves probabilities unchanged and has no clean non-inferiority test.
 
 |Method|Families fixed by architecture or unseen count|Clean gate|Overall criterion|
 |---|---|---|---|""")
@@ -229,7 +241,8 @@ M5 and M6 counts cover unseen families only. M6 inherits the M5 clean gate.
         for name,row in s[section].items():
             counts=(", ".join(f"{u} {row['families_fixed'][u]}" for u in units)
                     if "families_fixed" in row else str(row["unseen_families_fixed"]))
-            print(f"|{name}|{counts}|{row['r0_ok']}|{row['yes']}|")
+            gate="N/A" if name=="M1" else row["r0_ok"]
+            print(f"|{name}|{counts}|{gate}|{row['yes']}|")
     print("""
 M1 on F5-fiducial illustrates why conditional error needs coverage.
 These are all-class summaries. Class composition is a separate
@@ -241,6 +254,16 @@ These are all-class summaries. Class composition is a separate
         r=s["m1_fix"]["M1/"+unit+"/F5_pyhalo_0.025"]
         risk="undefined" if r["selective_risk"] is None else f"{r['selective_risk']:.5f}"
         print(f"|{unit}|{r['coverage']:.4f}|{risk}|{r['error_rate']:.4f}|")
+    print("""
+The following counts transcribe [the original audit, C023](../audits/P6_recheck.md)
+via the [secondary index](../../scripts/s3_d475_index.py). They are
+post hoc, without a new analysis of predictions. Clean percentages
+are approximate. The audit lacks an equivalent transformer breakdown.
+
+|M1 model|True CDM declined on F5-fiducial|Clean true CDM declined|
+|---|---:|---:|""")
+    for unit,rec in idx["refusals_from_posthoc_audit"].items():
+        print(f"|{unit}|{rec['refused']:,} / {rec['total']:,}|about {rec['clean_approx_pct']}%|")
     print("""
 ## A4 · Can a pooled ranking hide different class behaviour?
 
@@ -258,11 +281,25 @@ membership and oracle signal estimates cannot serve as deployment inputs.
                 return f"{x['auc_confidence']:.4f} / {x['auc_information']:.4f}"
             print(f"|{row['model']}|{pair(row)}|{pair(row['per_class']['cdm'])}|{pair(row['per_class']['axion'])}|")
     print("""
-P-4 concerns the composition of predictions labelled CDM. On the
-fiducial subhalo condition the true CDM images were assigned to the
-smooth class. Low signal after a flexible refit coexisted with high
-oracle and prior-aware signal under the fixed lens. See the composition
-and C2 context in the linked post hoc record.
+P-4 tests a change in the gap among CDM predictions. The table below
+examines their composition post hoc. All true CDM images on the fiducial
+condition were assigned to the smooth class. Low signal after a flexible
+refit coexisted with high oracle and approximate linear-Gaussian prior-aware
+signal under the fixed lens. See the C2 context in the linked record.
+
+|Model|Condition|Predicted CDM|True smooth|True CDM|True vortex|
+|---|---|---:|---:|---:|---:|""")
+    post=source("p5/posthoc")
+    require(post["classes"]==["no_sub","cdm","axion"],"class order")
+    for unit in units:
+        for rung in ("R0","F5_pyhalo_0.025"):
+            row=post["composition"][unit][rung]
+            pred=row["predicted"]["1"]
+            counts=pred["true_class_counts"]
+            require(sum(counts)==pred["n"] and (rung=="R0" or
+                    row["true"]["1"]["predicted_shares"][0]==1),"composition")
+            print(f"|{unit}|{rung}|{pred['n']}|{'|'.join(map(str,counts))}|")
+    print("""
 
 ## A5 · Calibration methods
 
@@ -302,8 +339,8 @@ The clean safeguard failed. No matched new brightness-only comparison
 was available for these fresh images. The instrument-grid and contrast
 decisions are in the same confirmation record under `control_reading`.
 The additional augmentation comparison did not meet its joint criterion.
-The pooled result on the optical survey simulation disagreed with the
-seed rule. See [C028](../audits/P6_recheck.md).
+On the optical survey simulation the pooled comparison was significant
+but lacked agreement across seeds. See [C028](../audits/P6_recheck.md).
 
 ## A7 · Limits on generalization
 
@@ -328,7 +365,7 @@ galaxies were separate. The binary auxiliary experiment fixed the lens.
 The [earlier table](P6_D474_evidence.md) supplies the development
 denominators and uncertainty. The [comparison inventory](../research/P6_D474_evidence.md)
 specifies implementation and licensing limitations. No paired external
-comparison has been run. [Frozen screen](../research/P6_D472_screen.md).
+comparison has been run. [Prospective screen specification](../research/P6_D472_screen.md).
 The calibration and shift findings in A1–A7 stand independently of this proposal.""")
 
 
