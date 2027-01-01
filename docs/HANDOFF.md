@@ -1,7 +1,26 @@
 # HANDOFF
-Updated: 2027-01-01 15:37 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2027-01-01 16:10 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-476 external comparison design complete. Execution NO-GO.**
+  From verified main `8e46c65` through design and reader `46fcfc2`
+  and [decision package](research/P6_D476.md) `a7f0b2e`.
+  Tag `d476-external-design-v1` freezes design only.
+  [Classification](research/P6_D476_classification.md) and
+  [localization](research/P6_D476_localization.md) have separate
+  estimands, candidate definitions and access conditions.
+- [Resource and statistical ledger](generated/P6_D476.md) preserves all
+  prior debits and reserves. The serial alternative is an unfunded core
+  scenario. No speed or caching credit. Missing parity, representative
+  costs, numerical readiness and ancestry remain blockers.
+- [Anonymous ICML outline and IAU FM12 abstract](generated/P6_D476_manuscript.md)
+  and [coverage figure](generated/P6_D476_coverage.svg) use authorized
+  historical summaries only. See the [internal evidence map](audits/P6_D476_review.md).
+  The scalar control included shape. Keep post hoc true-class refusal
+  counts outside the abstracts. No external win, new detector score,
+  observation, training, GPU use, protected-data access or submission.
+
+### Prior checkpoint
 - **D-475 closed at the protected time limit. D-472 scientific screen NO-GO.**
   From `3c11dc2`, [startup registration](research/P6_D475_start.md)
   `d475-startup-v1` at `a9a9b97` → [cold receipt](../results/p6/s3_d475_start_v1.json)
@@ -1555,27 +1574,31 @@ Updated: 2027-01-01 15:37 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- Phase 6, Stage 3. No active job. D-474 and both D-475 registrations
-  are spent. The paired-control hypothesis remains untested.
+- Phase 6, Stage 3. No active job. Stop before any scored experiment.
+  D-474 and D-475 remain closed. The scientific hypothesis is untested.
 
 ## Next 3 steps
-1. Keep the [D-472 scientific screen](research/P6_D472_screen.md)
-   blocked. There is no authorization for another experiment.
-2. Use the read-only receipt commands below for verification. Keep
-   the public table and anonymous outline separate. Prioritize a human
-   evidence and rights review of the calibration manuscript before any
-   circulation. Post hoc class coverage belongs outside the abstract.
-3. Preserve the original source independence, six-arm protocol, blind
-   localization tolerance, false-alarm and uncertainty requirements.
-   Reopening requires independent support for the missing concurrent
-   parity, representative end-to-end cost and a new owner decision.
-   Observed-source injections and real-lens validation remain separate
-   future requirements. Never release v3 on this evidence.
+1. Use the [decision](research/P6_D476.md) and static verification below.
+   Do not repeat engineering attempts or inspect reserved material.
+2. Obtain a supported all-in allocation for one blind paired-source
+   exchange experiment. Include all frozen controls, both external
+   adaptations, independent verification and double-ledger charges.
+   Keep missing prices unknown. The core scenario cannot fund the whole
+   comparison. The separate classification comparison lacks disjoint
+   lens evidence and rights clearance.
+3. Require reviewed numerical, physical, lineage, cost and rights evidence,
+   a separately registered executable protocol and explicit owner approval
+   before any draw. Publish uncertainty, misses and failures. If successful,
+   unseen observed-source injections and independent real lenses follow
+   under separate gates. Never release v3 on this evidence.
 
 ## Open questions for Srijeet
-- No outstanding run or retry. No submission or outreach authorized.
+- One future decision only. Review a fully costed paired-source comparison
+  when all prerequisites are supported. No present execution, submission
+  or external communication is authorized.
 
 ## Kaggle jobs
+- No D-476 launch, card usage or change to the scientific ledger.
 - No D-475 submission or GPU debit. The single local attempt stopped.
 - No D-474 Kaggle job. The approved Mac check is closed.
 - No D-473 submission. The local reservation is spent.
@@ -1625,6 +1648,10 @@ Updated: 2027-01-01 15:37 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-476 automated reviews accepted the corrected design only. Focused
+  D-476 and hygiene tests, byte-exact document and figure regeneration,
+  local links, language checks and offline bibliography passed.
+  No new evaluation. Human authorship, rights and anonymity review remain.
 - D-475 public receipt and private serial checks reconciled. Independent
   public reviews confirmed the control maxima, supervisor stop and full
   charge. The previous offline path error remains recorded. The focused
@@ -1740,6 +1767,10 @@ Updated: 2027-01-01 15:37 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   independently checked teacher comparison, validation reuse, bank pilot, and remaining questions.
 
 ## Risks / things the next session must not forget
+- Preserve the six original arms and error allocation. The additions
+  have separately budgeted bounds. The same observed gain can pass or
+  fail depending on discordant groups. The external physical fit count
+  is a workload, never a measured time. The circular batch was censored.
 - Keep both D-475 namespaces and all previous exclusions closed. Preserve
   local `logs/private/d475*` and the additive registry sidecar. Never
   join moment records, output maps or peak choices to the private truth.
@@ -1767,6 +1798,18 @@ Updated: 2027-01-01 15:37 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# Current checkpoint. Static summaries only. Stop here.
+git rev-parse d476-external-design-v1
+cat docs/research/P6_D476.md docs/audits/P6_D476_review.md
+.venv/bin/python -I -B scripts/s3_d476.py ledger | diff -u docs/generated/P6_D476.md -
+.venv/bin/python -I -B scripts/s3_d476.py manuscript | diff -u docs/generated/P6_D476_manuscript.md -
+.venv/bin/python -I -B scripts/s3_d476.py figure | diff -u docs/generated/P6_D476_coverage.svg -
+.venv/bin/python -B -m pytest -q tests/test_d476.py tests/test_repo_hygiene.py
+make check-language verify-bib
+```
+
+Historical command archive only. Earlier commands confer no authority.
+```
 # D-475 closed. Check committed receipts only. Never run the launchers.
 git rev-parse d475-startup-v1 d475-physical-v1
 cat docs/research/P6_D475.md docs/audits/P6_D475_review.md

@@ -1994,3 +1994,16 @@ No new source assignment, model change or sealed access.
 - [Anonymous draft](research/P6_D475_outline.md) with a separate
   [evidence key](generated/P6_D475_evidence.md). Keep the untested
   detector outside empirical claims. No approval for circulation.
+
+## 2027-01-01 16:10 IST | P6 Stage 3 | D-476 design only · NO-GO | a7f0b2e
+
+- `8e46c65` → `46fcfc2` → `a7f0b2e` · `d476-external-design-v1`.
+  [Decision](research/P6_D476.md) · [Audit](audits/P6_D476_review.md)
+  · [Ledger](generated/P6_D476.md).
+- Retained the full core protocol and locked external comparisons before
+  any outcomes. Classification rights and physical identities unresolved.
+  No evidence of executable cost or parity for the full blind comparison.
+  No D-475 retry, new scoring, GPU, intake or v3 access.
+- [Anonymous drafts](generated/P6_D476_manuscript.md) and
+  [coverage figure](generated/P6_D476_coverage.svg) use earlier results.
+  Require separate owner approval after all execution gates clear.
