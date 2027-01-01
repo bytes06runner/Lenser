@@ -1,0 +1,7 @@
+namespace: lenser/D475/excluded/physical/v1
+entry:
+  base_seed: 4750101001
+  split_id: 0
+  dataset: d475_circular_v1
+  split: fixture
+  role: sanity

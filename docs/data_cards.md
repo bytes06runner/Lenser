@@ -568,3 +568,12 @@ General Public License. Narwhals and setuptools carry MIT notices.
 Python and system Accelerate are used on the licensed host only.
 No proprietary dynamics packages enter the worker projection. This
 assessment grants no redistribution or observational data rights.
+
+### D-475 · Isolated physical check
+
+The [new excluded reservation](../configs/p6_s3_d475_split_v1.yaml)
+uses the original procedural fixture law. Same local-use terms as D-474.
+The [manifest](../configs/p6_s3_d475_manifest_v1.json) pins installed
+versions and notice hashes. Verify them in the controller and worker
+environments. No third-party assets, model weights, surveys or
+redistribution. The software and source restrictions above still apply.

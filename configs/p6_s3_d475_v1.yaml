@@ -1,0 +1,66 @@
+registration: d475-physical-v1
+parent: 32601cc9e57aa38a801538720072b986b120d322
+scope: excluded_physical_pairs_only
+training: false
+science: false
+gpu: 0
+holdout: sealed
+inputs: []
+runtime:
+  workers: 2
+  threads: 1
+  wall_seconds: 900
+  receipt_reserve_seconds: 15
+  cpu_seconds: 1800
+  peak_bytes: 4000000000
+  disk_bytes: 4000000000
+  sample_interval_seconds: 0.02
+  retries: 0
+controls:
+  pair_count: 8
+  algebra_tolerance: 1.0e-12
+  deflection: 0.0001
+  flux: 1.0e-10
+  clean: 0.01
+  change: 0.1
+  radial_tests:
+  - 0.1
+  - 1.0
+  - 10.0
+  sampling:
+  - 4
+  - 8
+  analytic_noise: true
+  allow_unexpected_warnings: false
+  authorized_role: fixture
+  family: check
+  release_recovery: false
+schedule:
+  order: ascending_anonymous_crop_sha256
+  serial: ascending
+  concurrent: consecutive_then_exchange
+  timings: shared_first_durable_last
+  stage_generation_separate: true
+  replay: 2
+  stress: 2
+  protected_count: 1424
+  reserve_seconds: 7200
+  learning_seconds: 3600
+  max_joint_ns: 6488764044
+  per_exposure_s: 3.24438202247191
+  full_screen_authorized: false
+pins:
+  configs/p6_s3_d474_manifest_v1.json: b0b4f3a4bebff6ff0ddd4cee140b5d43fa22597ed0b7789946b37b6c5f9bc2d3
+  configs/p6_s3_d471_proposal_v1.yaml: c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8
+  configs/p6_s3_d472_cpu_v1.yaml: 74f6cc0ccc20767f5f8c54c159aa68b67c3be43d5cc6525c607f4af97a7b26e0
+  configs/p6_s3_d473_cpu_v1.yaml: 20cf8512acc092b4700d94632c6311cd32b49152a8ac722c23d0179f1ca6e91a
+  configs/split_registry.yaml: f9ae1173e78c54a2993bb4ac76cc268b19d8597ec7adbf75cb67559141ad3e8f
+  results/p6/s3_d473_review_v1.json: 681641c4c98d28e7fda1a95d0eec0f2d6f0f4f235d47d958af20f7372195acd6
+  results/p6/s3_d472_review_v1.json: 0d708559444c1aeeae6c163b4415a0e180d7a49aba5078af785c56d5101dd474
+  LICENSE: 84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439
+  configs/p6_s3_d474_v1.yaml: 714d2d9382599112bcdc50e41e7727be5d570d7803d2437efc33a8209be99a65
+  configs/p6_s3_d475_start_v1.yaml: efc8f79c7674e9a1238144671a5e2c1c99c97c32b44c45c7e68b1954d5ebf160
+  configs/p6_s3_d475_manifest_v1.json: c54a9096bf2ce92dd3eafeabac85bbf850ebde629266356bd8ac11416dca027c
+  configs/p6_s3_d475_split_v1.yaml: 2b24d80d46f0e36ab742b097db911732462fcb72816729711b878cb8de23e1d5
+  results/p6/s3_d475_start_v1.json: 9905d653ccb04e5aa913511b9a294dd9a8b7762a35e3c4b8203c6e802161c365
+  results/p6/s3_d474_review_v1.json: 36bed0d48019366f37bed50b930a8fe80ec46427fdea9ff2ae0d7bc4f7a5ca33
