@@ -1,0 +1,3474 @@
+{
+  "provenance": {
+    "config": {
+      "controls": {
+        "algebra_tolerance": 1e-12,
+        "allow_unexpected_warnings": false,
+        "analytic_noise": true,
+        "authorized_role": "fixture",
+        "change": 0.1,
+        "clean": 0.01,
+        "deflection": 0.0001,
+        "family": "check",
+        "flux": 1e-10,
+        "pair_count": 8,
+        "radial_tests": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "release_recovery": false,
+        "sampling": [
+          4,
+          8
+        ]
+      },
+      "gpu": 0,
+      "holdout": "sealed",
+      "inputs": [],
+      "parent": "32601cc9e57aa38a801538720072b986b120d322",
+      "pins": {
+        "LICENSE": "84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439",
+        "configs/p6_s3_d471_proposal_v1.yaml": "c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8",
+        "configs/p6_s3_d472_cpu_v1.yaml": "74f6cc0ccc20767f5f8c54c159aa68b67c3be43d5cc6525c607f4af97a7b26e0",
+        "configs/p6_s3_d473_cpu_v1.yaml": "20cf8512acc092b4700d94632c6311cd32b49152a8ac722c23d0179f1ca6e91a",
+        "configs/p6_s3_d474_manifest_v1.json": "b0b4f3a4bebff6ff0ddd4cee140b5d43fa22597ed0b7789946b37b6c5f9bc2d3",
+        "configs/p6_s3_d474_v1.yaml": "714d2d9382599112bcdc50e41e7727be5d570d7803d2437efc33a8209be99a65",
+        "configs/p6_s3_d475_manifest_v1.json": "c54a9096bf2ce92dd3eafeabac85bbf850ebde629266356bd8ac11416dca027c",
+        "configs/p6_s3_d475_split_v1.yaml": "2b24d80d46f0e36ab742b097db911732462fcb72816729711b878cb8de23e1d5",
+        "configs/p6_s3_d475_start_v1.yaml": "efc8f79c7674e9a1238144671a5e2c1c99c97c32b44c45c7e68b1954d5ebf160",
+        "configs/split_registry.yaml": "f9ae1173e78c54a2993bb4ac76cc268b19d8597ec7adbf75cb67559141ad3e8f",
+        "results/p6/s3_d472_review_v1.json": "0d708559444c1aeeae6c163b4415a0e180d7a49aba5078af785c56d5101dd474",
+        "results/p6/s3_d473_review_v1.json": "681641c4c98d28e7fda1a95d0eec0f2d6f0f4f235d47d958af20f7372195acd6",
+        "results/p6/s3_d474_review_v1.json": "36bed0d48019366f37bed50b930a8fe80ec46427fdea9ff2ae0d7bc4f7a5ca33",
+        "results/p6/s3_d475_start_v1.json": "9905d653ccb04e5aa913511b9a294dd9a8b7762a35e3c4b8203c6e802161c365"
+      },
+      "registration": "d475-physical-v1",
+      "runtime": {
+        "cpu_seconds": 1800,
+        "disk_bytes": 4000000000,
+        "peak_bytes": 4000000000,
+        "receipt_reserve_seconds": 15,
+        "retries": 0,
+        "sample_interval_seconds": 0.02,
+        "threads": 1,
+        "wall_seconds": 900,
+        "workers": 2
+      },
+      "schedule": {
+        "concurrent": "consecutive_then_exchange",
+        "full_screen_authorized": false,
+        "learning_seconds": 3600,
+        "max_joint_ns": 6488764044,
+        "order": "ascending_anonymous_crop_sha256",
+        "per_exposure_s": 3.24438202247191,
+        "protected_count": 1424,
+        "replay": 2,
+        "reserve_seconds": 7200,
+        "serial": "ascending",
+        "stage_generation_separate": true,
+        "stress": 2,
+        "timings": "shared_first_durable_last"
+      },
+      "science": false,
+      "scope": "excluded_physical_pairs_only",
+      "training": false
+    },
+    "config_sha256": "a2f341286c7a7945dfe796e455cdb0da4b6b461bfe8b4e38cba868d71a5ea5b8",
+    "created_utc": "2027-01-01T05:36:51+00:00",
+    "dataset_version": "lenser/D475/excluded/physical/v1",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d475_cpu.py",
+      "sha256": "ea30068d2101e262aeb4d9f628ead94b93abd605993afd077d8241c13ca89d13",
+      "tracked": true
+    },
+    "git_commit": "9001a571105b23545e762c34a7a8de39faebe882",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "joblib": "1.6.0",
+      "lenstronomy": "1.14.3",
+      "llvmlite": "0.50.0",
+      "numba": "0.68.1",
+      "numpy": "2.4.6",
+      "psutil": "7.2.2",
+      "pyerfa": "2.0.1.5",
+      "pyyaml": "6.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 4750101001
+  },
+  "results": {
+    "batches": [
+      {
+        "committed": 3037643724208,
+        "dispatch": 3031947973458,
+        "jobs": [
+          {
+            "digest": "c007787ab02a518944b0a6c50658babc5f61e1e894f311e6f4d0e9439aacf2bb",
+            "end": 3037632539625,
+            "index": 0,
+            "pid": 5966,
+            "received": 3031947989958,
+            "slot": "S",
+            "start": 3031948058458,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1744.6030391022887,
+                  "evaluations": 7,
+                  "fun_sha256": "f073881b234f518c8c305923daa4aef79186bcd067643044a72c950aa15d303e",
+                  "grad_sha256": "9338cebf7bbedc1f72caaea05de88cdfc7c4e3f45952c36ed877ac1532bb4828",
+                  "jac_sha256": "33a951830d7ad86ef76954487a48868d496fc26d910f34c8af7e70bd02478e07",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.6160321009594261,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "7661b4ec7ac93bb6d9b08662f8143c23e0ca29c628f946c364b996bcfba9ea9a",
+                  "x_sha256": "7661b4ec7ac93bb6d9b08662f8143c23e0ca29c628f946c364b996bcfba9ea9a"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1629.7433176225995,
+                  "evaluations": 4,
+                  "fun_sha256": "df3ba542b247908715216739789e8b16b21900920ae0e3194501cb1b17486b5e",
+                  "grad_sha256": "6c35716bb60604a6ff8b839c80cbe8ebb64f81cb62be500bfb54d19c0e264f52",
+                  "jac_sha256": "a515160ac7abba6bf9f3a19f6feeb51963dfda4978bcd4a33bee96d1d60338c8",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.5668654462814848,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "5f98c5188ba68aa08435d41b850f68bed3d3aeef1867eacfc90fbaba5ec71692",
+                  "x_sha256": "5f98c5188ba68aa08435d41b850f68bed3d3aeef1867eacfc90fbaba5ec71692"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1512.1612256825717,
+                  "evaluations": 4,
+                  "fun_sha256": "6a64b6c131d1ff84742d9b666de2cc53e4d8e973a44d898d397aaefdad4c602e",
+                  "grad_sha256": "bb8d8908c98d2d11e9144ee2c74d4d4d8bbe8c9e37c4b3f771aea1ad953c917f",
+                  "jac_sha256": "d3175a697ba88c5b933fff8ce75c280dd44b5c5175a98936732412851d428491",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.5356543364009502,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "b6724af1da7de1aa5ed72dc40235a580945d144ac8753c45fd8864e253c3d1cb",
+                  "x_sha256": "b6724af1da7de1aa5ed72dc40235a580945d144ac8753c45fd8864e253c3d1cb"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1208.8362571952414,
+                  "evaluations": 77,
+                  "jac_sha256": "bcb2bd3e73d3107a677f4e3b01ea76d96d87318a5de7c0c45f0eb05a7bc5d065",
+                  "jacobian_evaluations": 77,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 74,
+                  "success": true,
+                  "vector_sha256": "5319bd6f8d1ac2c8abaaf072d1749c2fcfe250c5becc259fedc0220da07b0b7d",
+                  "x_sha256": "79dddddcc5172019a24b09e4758956f8ecb928a81cd6186e1ea2b5656d13bca0"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1208.8339261874369,
+                  "evaluations": 3,
+                  "jac_sha256": "6556f8afdc49a8d9c48d4c3b93648a37e97897baa672d5b9b0dca5c7172f4e21",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "7a9f24f7abe14c214ebbf013efbf42239c1f7b95b2b3afda18b040feecb1f39f",
+                  "x_sha256": "df38205bfa321db7dc64887434f4a635ce2ca65315c109b8b99e1532e48b3687"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "09dcc0778a5ff673189a1d0179f111e990c622c350b7d8f5cdfa7d2371d66320",
+              "null": "5319bd6f8d1ac2c8abaaf072d1749c2fcfe250c5becc259fedc0220da07b0b7d",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "b6724af1da7de1aa5ed72dc40235a580945d144ac8753c45fd8864e253c3d1cb",
+                "source": "b6724af1da7de1aa5ed72dc40235a580945d144ac8753c45fd8864e253c3d1cb"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "7417873519a81d9c26eaade391659be3dfdd573d6898952c3bd78fb5899c3a70",
+                  "raw": "85df0dfd70e4456b5203c5fb4ea13ac444dadd7a5d32b4ea12cd04974a0fb9c8",
+                  "reference_coarse": "c56637a8ebf0cb8cd6caddc98ece13b67cc0355ea27050d1a0c0809a2917bd1e",
+                  "small_fine": "412ff2898de8c71e4fe905a10706ef2d505410bd9c288d6598656549543dfbb7"
+                },
+                "peak_digest": "fb1bb51e514e5939bb3de7474054b1d736335b1968e2910e13d8101563cb2b08"
+              },
+              "terms": "4bdf19d4ad0cd7eec893bf68fd546b2d331fb241c68edcd70b529063e39feb57",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3037641260666,
+        "staging": 3031947776416
+      },
+      {
+        "committed": 3042910620500,
+        "dispatch": 3037643884666,
+        "jobs": [
+          {
+            "digest": "6d4497217905d9a41e2e0f10a192c358e7e27d4b8759fe0a2ccd438b3a36cbe0",
+            "end": 3042887063791,
+            "index": 1,
+            "pid": 5966,
+            "received": 3037643899916,
+            "slot": "S",
+            "start": 3037643987875,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2124.0285341427466,
+                  "evaluations": 7,
+                  "fun_sha256": "9d3d3ca1cfbcab08016c6b6e4951d1310514047237a132ef97ce9b91ea99ff1e",
+                  "grad_sha256": "3348cb14a599c022987058f2cfb2fbb60701483ed856488ff5037f77a4e3d1e6",
+                  "jac_sha256": "dfb20dc3a5b6605f69fa093da8980564b001c0e902fb28c7e45c54154cec088c",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 4.751440581300693,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "0d2f981445347c0b545496dbfa02f334499a450cb6a9cbf0d92c705ae1e5485a",
+                  "x_sha256": "0d2f981445347c0b545496dbfa02f334499a450cb6a9cbf0d92c705ae1e5485a"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1879.755854556884,
+                  "evaluations": 5,
+                  "fun_sha256": "f3570f101b4fbe33ead692bb03f594388b1e97ab81af84782a84f648a10ea3f2",
+                  "grad_sha256": "e6f75dbc2c9f32eb5e1e74346602755a6944e8cd97381914eb1ef7a8dc524f30",
+                  "jac_sha256": "020be48d22e7631b79ef0785dab94ba2c2cc093bb8e48913487ae545863d0894",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.07875824769290576,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "154db7e47cdd1f58da0688f811f2a420e11aa57ea30e5655abd08366c5d8074d",
+                  "x_sha256": "154db7e47cdd1f58da0688f811f2a420e11aa57ea30e5655abd08366c5d8074d"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1570.4217659866683,
+                  "evaluations": 4,
+                  "fun_sha256": "6bed88ec112d3f538b8cdbdafd7d9a19f44710884afb9f2bc25ec7a5e7755097",
+                  "grad_sha256": "a2a7b58b79d6ca49c6f3092a69ee29e133bfe9437e83b0d8bde3d11a53af35ca",
+                  "jac_sha256": "1e7cbb426e025e9242dc5d78fa812cb6b3a358d5fbf9e3fc7c68d25af5765080",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 22.080404185840973,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "fb70250257889babeacf61405a8731518852bf552b5d40e4b3b10e9a911ca9e8",
+                  "x_sha256": "fb70250257889babeacf61405a8731518852bf552b5d40e4b3b10e9a911ca9e8"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1236.6638069560747,
+                  "evaluations": 154,
+                  "jac_sha256": "04dcbe3799c9d7b582cb7e32f964ab8bee4898fa38d2d5fcb4f3862e44357d89",
+                  "jacobian_evaluations": 154,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 149,
+                  "success": true,
+                  "vector_sha256": "bac1f3142d7d3bfcc8d7c06408e6a45262ac0f3fc9fc02a4405d56c7b4bd7a7b",
+                  "x_sha256": "aacf068160310d0176c1c4d1128ac37acad0cdfed58be15cc13f14a5f2b51874"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1236.6612965524178,
+                  "evaluations": 3,
+                  "jac_sha256": "9e5df278549805b2373356195f5e991ea4b39a55dd065b219bc75849cdd59e68",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "241e8989fb4ea0b3331644aa8733177ae33ce70ddff32cc06728f8b689441158",
+                  "x_sha256": "b4a18c2f68000231de447a7a07e2d56afcbe274270ecdbf4237be4decba3978a"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "14220211b35284071af42719d16a22ac6e6e076def144bec71f6bbc2fbae38d1",
+              "null": "bac1f3142d7d3bfcc8d7c06408e6a45262ac0f3fc9fc02a4405d56c7b4bd7a7b",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "fb70250257889babeacf61405a8731518852bf552b5d40e4b3b10e9a911ca9e8",
+                "source": "fb70250257889babeacf61405a8731518852bf552b5d40e4b3b10e9a911ca9e8"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "6fae64b4bced2645018fcae5c22110596284a879049547a0f62ad5e6d8f024a5",
+                  "raw": "805c80d86e83b95d0163a3afbfe01c655b15445df4ce452dd63e179acf3dcbe9",
+                  "reference_coarse": "c8865f2783cb3237f47cce5454b040b50e9fce9a710c9af3cb976082bbe76da3",
+                  "small_fine": "642c93eaf4acde6cc46086e12a3fcbe8a17095ca9aa38b2af447b0d6a1faa30a"
+                },
+                "peak_digest": "5f38302a29ff992a1ff0b6e36c8dd1ea8f2b37bd31a0502e030373d67def7c0f"
+              },
+              "terms": "66a69001664665727c6195f93aaaba8c742bb8085363bc1ea70cd16dbaae3f24",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3042908130791,
+        "staging": 3037643730125
+      },
+      {
+        "committed": 3045081266666,
+        "dispatch": 3042910790041,
+        "jobs": [
+          {
+            "digest": "19ec2ea7f40340c8412157c69e99ae4e2886ce8794e7d4b9e082f3253d1f65a1",
+            "end": 3045066085208,
+            "index": 2,
+            "pid": 5966,
+            "received": 3042910801541,
+            "slot": "S",
+            "start": 3042910890166,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2666.7692729402324,
+                  "evaluations": 7,
+                  "fun_sha256": "8461ac479d1b40f9ab961e6bfa775ae4593bf6e1600052f8a033fa8d28f9b73a",
+                  "grad_sha256": "f187051e51c19e93866fade0222716f2c50bf149c218965bfa64c3ce59b65f6c",
+                  "jac_sha256": "e3ebf1aea29c638ad523f59a0485226b6f58dbb0bfb2a92fd142f25ab072c9ef",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 10.211556923304853,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "0ba99d4f496620ea74c10c588aaf567dcb3b97571ae82d60380612b3556945df",
+                  "x_sha256": "0ba99d4f496620ea74c10c588aaf567dcb3b97571ae82d60380612b3556945df"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2639.2818951620866,
+                  "evaluations": 3,
+                  "fun_sha256": "af4d69127d5db51ac344b97f2ef9bbd38ee39a030e109feb89c086c981f546ac",
+                  "grad_sha256": "8c48191b22ad5eddf1159b4ab0ad90d430a9abb2a85eee6a7031aefb7d0f2c56",
+                  "jac_sha256": "7a604a93544c06eec916c61b2bae9ea4c7698a8678a4dad4f01dde70c3d4e352",
+                  "jacobian_evaluations": 3,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 4.362996804980944,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "4354bd0db54d882950680f0dce2662e6a1316f9a71afdedaaa435deb18c65246",
+                  "x_sha256": "4354bd0db54d882950680f0dce2662e6a1316f9a71afdedaaa435deb18c65246"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1623.5227664154374,
+                  "evaluations": 5,
+                  "fun_sha256": "006486015784e99fee49e9256d9420d4578834b00bff5c21fcc7c88afa8a4894",
+                  "grad_sha256": "c8e1b2d99e7a787c057341db6b7c27856ddec69f7b71c3933ecd6e1d3298cfef",
+                  "jac_sha256": "447248681c794ff06789959b693da153274ec1b111020df99fd322dc179c395d",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 3.2540753984287627,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "b3bf71a2520a84ad7718b188ba427bae3c068100f2fb8a24add06f3b21dd4524",
+                  "x_sha256": "b3bf71a2520a84ad7718b188ba427bae3c068100f2fb8a24add06f3b21dd4524"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1334.3635993614423,
+                  "evaluations": 194,
+                  "jac_sha256": "d559fe720e60903d975c38a62c1f9f8c08e90a95ce8564bed7c85b234299c121",
+                  "jacobian_evaluations": 194,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 190,
+                  "success": true,
+                  "vector_sha256": "213b554d83994730fe4dda1700f65c6c520a6b1332c5e52c5fe46045b414c619",
+                  "x_sha256": "8bfcf0c2d59a0fc2a285f74aeefdb8b3ff42332f5813f38124c02ef46646682f"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1334.3547654014765,
+                  "evaluations": 4,
+                  "jac_sha256": "98970fea1bd071de84130ff783243594822b4855e9653296ed228d8588fd44dd",
+                  "jacobian_evaluations": 4,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 2,
+                  "success": true,
+                  "vector_sha256": "3bc3f2768a9314448bc108104462cd49ddf02522f3cf643cde3a9f367afd67f1",
+                  "x_sha256": "ca1bea8d03e939ff0432cec026b6d506582407de32d35975bed84471d8d22f51"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "297135b0bfae9a2a8b5929feb52f74284d71d7393dd3abcd71ea8d4878a4cfff",
+              "null": "213b554d83994730fe4dda1700f65c6c520a6b1332c5e52c5fe46045b414c619",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "b3bf71a2520a84ad7718b188ba427bae3c068100f2fb8a24add06f3b21dd4524",
+                "source": "b3bf71a2520a84ad7718b188ba427bae3c068100f2fb8a24add06f3b21dd4524"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "80f5ce3eeabb6d2f0dd2f278c44982e0292afe3bbbe7e05f31b653c359472b1f",
+                  "raw": "5e6630448dc2e9fb9651a3f60019a6ae24e313905a76d433da3f82f1482ea31f",
+                  "reference_coarse": "f797887ec328a1d1a22af2e4306fcccb6ff48710d04cef75eb631e7dbef747eb",
+                  "small_fine": "61f3641bdd46b38d152c7a5926fca789b479db4f7e44197a578fd12a5ecbcf92"
+                },
+                "peak_digest": "473ca90e8ff26b7351b0b06c1c2b47970dfc0175cba39a06b30767b61e990b37"
+              },
+              "terms": "fcfa8113b6f9ec07bbf7ad71d9f676c8ee011b5216731d85b88eab173bed571b",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3045078981916,
+        "staging": 3042910623583
+      },
+      {
+        "committed": 3047276147416,
+        "dispatch": 3045081425125,
+        "jobs": [
+          {
+            "digest": "f0c9790618c48233b20c137e97c1f86e20da7e5ffe7ecf0db05f5124be3ae02e",
+            "end": 3047263637250,
+            "index": 3,
+            "pid": 5966,
+            "received": 3045081436833,
+            "slot": "S",
+            "start": 3045081511541,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2639.6926238325223,
+                  "evaluations": 7,
+                  "fun_sha256": "35169c0ea76d9e783b8c2703e1d60a4166910cd301e05821308b70dcc5a491ae",
+                  "grad_sha256": "ce48dd5a2c6d66fa21087da993f07312d0420a9205d29adadc24a35ae22d57ba",
+                  "jac_sha256": "4c6aaf047af214240e87501e04c000f277afc65f3fa679fd73f0cc0073650d4d",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 11.495183414636701,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "78f5d58faa51809977cfdb3640f1aa9cafbec5d15c06de2e7ec881436fcc961e",
+                  "x_sha256": "78f5d58faa51809977cfdb3640f1aa9cafbec5d15c06de2e7ec881436fcc961e"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2594.3398835942958,
+                  "evaluations": 3,
+                  "fun_sha256": "f090a4e0c3fa9112077a322280b97f0a0666377c92996be9f336f2acae72e00d",
+                  "grad_sha256": "ef948e976faf33283f90bc7cb36aa33d85f20af34bdd22ed3e896e0072b6d531",
+                  "jac_sha256": "d525914e95c34d61e30666ca81fd23f1f8d5b27c498370c1d40da09cba77b0fb",
+                  "jacobian_evaluations": 3,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 9.134963183810994,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "22e3a8703b1643a2db189172d85d4d9dc8e36f07074184d3acd17a437364dbf3",
+                  "x_sha256": "22e3a8703b1643a2db189172d85d4d9dc8e36f07074184d3acd17a437364dbf3"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1604.8467084041972,
+                  "evaluations": 5,
+                  "fun_sha256": "cb3bbe88a40f997ca3e0440138cfaf93b38e2fc5e72d741c7cbfb5008273c85b",
+                  "grad_sha256": "960ec4d1de320595a82d37f046541ebddc6f7d051cc2d18f0c1be02589789b53",
+                  "jac_sha256": "e4460c018000d4307747d044a9ae273bcd19bdc32d0f26d642e4d010bf379dba",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 1.5788548652200618,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "111a909ff2a181378b4fcbe6e5abb021c472afb072d01273561eb69850a51169",
+                  "x_sha256": "111a909ff2a181378b4fcbe6e5abb021c472afb072d01273561eb69850a51169"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1325.6943082267576,
+                  "evaluations": 200,
+                  "jac_sha256": "b40bad90e114485496115969dc2a463259737ade9d835c1f82411e98b91fd275",
+                  "jacobian_evaluations": 200,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 197,
+                  "success": true,
+                  "vector_sha256": "eb0880b1ff3d310a85305a3f96afe06d05290703eec9cb9e2f51e86e85e03c3f",
+                  "x_sha256": "1f7709e34ecb928897da6c5ec5ca0d69c27a01c86242f7c4f2d5dbb5887d6906"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1325.6915006418135,
+                  "evaluations": 3,
+                  "jac_sha256": "674cf71b305093887db734a25c91e7f7b6d50d6d0325838484f422c8dd2e5ff1",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "51a565dfc50ea34446e54102e179d38853156569e94c46a9479b6102a47ca9b7",
+                  "x_sha256": "b925a1af2f9e4184329fc6876ec80e70222e1654557bcab0dc853708cd4b1df9"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "2a6e57db73d7166f5763d2b71b508bc5f22722084310bfa6202a6f7912bd5a2a",
+              "null": "eb0880b1ff3d310a85305a3f96afe06d05290703eec9cb9e2f51e86e85e03c3f",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "111a909ff2a181378b4fcbe6e5abb021c472afb072d01273561eb69850a51169",
+                "source": "111a909ff2a181378b4fcbe6e5abb021c472afb072d01273561eb69850a51169"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "7f63071c7815bbe00d597d41440b883cb3f18cfaa395974fa2f289c1c4bfb0a8",
+                  "raw": "1bc7427f6ea2389773443ef94ae09f98811481e6ec0afe3cc312be3a2f65b6cc",
+                  "reference_coarse": "d704e1a7c565f7b61911cb4687c89f26f1fda94f62cc0491a21c7814e423e452",
+                  "small_fine": "7df68e9d3bcb6312a9792dee8c95b7d9bd046d6655995ef010e4f787b56617d2"
+                },
+                "peak_digest": "fac11d8cc89f2c89d8152c99939c82f8a39e36f0ade592a0a10315711b3ca90c"
+              },
+              "terms": "90221e1f9f72f397750ec9686d5a3b2d911ba8835e4ba36e22d4ed68b23992b0",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3047273818583,
+        "staging": 3045081269416
+      },
+      {
+        "committed": 3052497076041,
+        "dispatch": 3047276301541,
+        "jobs": [
+          {
+            "digest": "a07e36141b9a29373f9d7e7c46d4b70e26aac590381865753163945036914bd1",
+            "end": 3052473161458,
+            "index": 4,
+            "pid": 5966,
+            "received": 3047276313000,
+            "slot": "S",
+            "start": 3047276386125,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1672.8786795387969,
+                  "evaluations": 8,
+                  "fun_sha256": "d644158ab09fb0dfbbb30f0b2ea1769e09c5232011bab604fdc65c14c6cbeaf2",
+                  "grad_sha256": "7298afb44048406e9ecd82be5ae3f4b1698b1770f5adca401b2ab806e8a46cb5",
+                  "jac_sha256": "6d4ee541c3b86cd1796e7492ed3006affb559460150c66eb22afd0476f05a774",
+                  "jacobian_evaluations": 8,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.6485730934704093,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "c6d346011a0e59f018eaf4a68165d48464732f0c50731e547b624e863fbcf6fb",
+                  "x_sha256": "c6d346011a0e59f018eaf4a68165d48464732f0c50731e547b624e863fbcf6fb"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1607.4394411197418,
+                  "evaluations": 4,
+                  "fun_sha256": "580a14ed49ac69e28ef44aac71ea8adc7e129f0e3a65940d4802c09adcd0771d",
+                  "grad_sha256": "98c6240a4cc898db6a5924c09d478fe24cb4e24801a952bd6010311f87a1a022",
+                  "jac_sha256": "55881c93634fb5151a97cb378c042286445c760495ccf7757c6b963f1f66ca1c",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.0699445855182712,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "5233dec19170b0f25874091defd60d52600eabfcfa5999f3a0c5a99aa77853a1",
+                  "x_sha256": "5233dec19170b0f25874091defd60d52600eabfcfa5999f3a0c5a99aa77853a1"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1543.9630871936974,
+                  "evaluations": 4,
+                  "fun_sha256": "d0b1db5fc62715482b874e3926d80de0f8e7ce8b64d4997a347eaf6b345880c6",
+                  "grad_sha256": "209c8d90fb4b0ee31aed16bc77e9faacced7f973ca2457bcfb5ffbd08206db88",
+                  "jac_sha256": "21c7b30df4492b8cd73ac4908d98f5c914e81dbd87f9aecb297d436e48685921",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 8.229471683626606,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "b386b3689d94d530ed2523b60c21098db29f377225e0b95d102aab9846cb142a",
+                  "x_sha256": "b386b3689d94d530ed2523b60c21098db29f377225e0b95d102aab9846cb142a"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1514.4400336091303,
+                  "evaluations": 235,
+                  "jac_sha256": "e1a20b219e0721d037a2731cd169896685eba6999bd6b642acb015977fb30d19",
+                  "jacobian_evaluations": 235,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 228,
+                  "success": true,
+                  "vector_sha256": "3ebc3cb84fb5d1d44876c9218d13407cd29ccbcc8999a71684bf5956c5f9cbef",
+                  "x_sha256": "a48259da6a328ff87a629bcdb5fb389662a538bac5c70cd921afb8aa98e7e5d5"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1514.438223549108,
+                  "evaluations": 3,
+                  "jac_sha256": "e00b3d2945072efdf8b4172d1b20f76c32de297c5501f60b734607f44b3a2874",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "fda1e6f600940284e5daef1fbbce3e418768c012d2055f0c6211429726faffc0",
+                  "x_sha256": "dda375f76c84940035fd6a5e3a06051250f864ccd8dc0bff49d0552dc31a48e5"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "341bc5939e2714aaf8eff3d111394abc919d191e3b016f116a961b0088914023",
+              "null": "3ebc3cb84fb5d1d44876c9218d13407cd29ccbcc8999a71684bf5956c5f9cbef",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "b386b3689d94d530ed2523b60c21098db29f377225e0b95d102aab9846cb142a",
+                "source": "b386b3689d94d530ed2523b60c21098db29f377225e0b95d102aab9846cb142a"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "9cf4c6b12f38cf184e4c96d2f3d80fe7beb07fb1b52b9916c52e8db9573155fd",
+                  "raw": "415c86bf8801b2fbe702534e61a224be7a427f7876fd68938022223835447ea4",
+                  "reference_coarse": "5d3b967f4de209a974f0670e1aa1d18b2c900b9f56badbd3d969eb735e7a4b55",
+                  "small_fine": "a45a3904836053beb00d5f389f3bdf8d147c41f64133f2f3ef162145a88930c3"
+                },
+                "peak_digest": "e66ed10e9163c3443edd889b1512a5abe9e588a68ea90a026af576a96b351f69"
+              },
+              "terms": "289a47a12aeac7f532af07b7ef4077f81db13824e2eb42ee332e26e051362f82",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3052494598500,
+        "staging": 3047276150208
+      },
+      {
+        "committed": 3056697085208,
+        "dispatch": 3052497239583,
+        "jobs": [
+          {
+            "digest": "fc19db67fcdf954b31962b581973d793646f922e0479f0127cc89d02853409a1",
+            "end": 3056675660666,
+            "index": 5,
+            "pid": 5966,
+            "received": 3052497252458,
+            "slot": "S",
+            "start": 3052497355250,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2098.3443710810566,
+                  "evaluations": 7,
+                  "fun_sha256": "8cbdd2386de1fa3c4e2eaad27ffa588846311d1ab44e1920cba5b1995b6729a7",
+                  "grad_sha256": "e89fa662710119ca21831cd360925cfa8f3c5e3f07d2bf77ace5e6be03b1c505",
+                  "jac_sha256": "9f125117fb93bcaaf18bfb61c6458dfef41b64ca6bf6b33b299c8b23cc135ef6",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 9.82305527569104,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "373b847da80d2cf80264d1c9fd1c4533c8ac75b9a5b6e6b185d93b8ab8d12f9f",
+                  "x_sha256": "373b847da80d2cf80264d1c9fd1c4533c8ac75b9a5b6e6b185d93b8ab8d12f9f"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1904.2964192533234,
+                  "evaluations": 5,
+                  "fun_sha256": "3d6eaeabe98237c3427b39553cceff26c3ad307db6ab95587e0854b28509c110",
+                  "grad_sha256": "d99e22b148b0453e034e6c01c9561cfb19d50fe35a3568c15c3c7902c76b1476",
+                  "jac_sha256": "9182ff47f191c8dd75b32b7956ffd7fc6fb127b0f832865a47d9c7ba69efef18",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.9610460837172372,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "b80ce4a340fde3ee7a9227bcd7b0422f85e982a96603cde3b422e070550a5cc6",
+                  "x_sha256": "b80ce4a340fde3ee7a9227bcd7b0422f85e982a96603cde3b422e070550a5cc6"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1587.2691676850868,
+                  "evaluations": 5,
+                  "fun_sha256": "2b9a556e1789ff7fd18a6a29076aee85d5c52c672e94a8904120a8af4fcd4705",
+                  "grad_sha256": "ef0ad6bbd5016ddcd5328c5fe36d7f5e8062d8b6447bfe99c8a3db7b08d77a96",
+                  "jac_sha256": "f017b9a9e534a986b1f515028cf7096015ad1f41b2b70dcc4378f02885959959",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.027199083781005044,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "3226f00cdf056e312f0e772046b0743bae290f90b17990d6f1575a045fe1b490",
+                  "x_sha256": "3226f00cdf056e312f0e772046b0743bae290f90b17990d6f1575a045fe1b490"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1262.2680926928683,
+                  "evaluations": 60,
+                  "jac_sha256": "86de11bb092b1c382c12acbef934cf4b40498e484a61313d10e483948098ba74",
+                  "jacobian_evaluations": 60,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 58,
+                  "success": true,
+                  "vector_sha256": "aec3942a427fead0311e792fae27698b5386720aca0de9955183fd562d931747",
+                  "x_sha256": "34e00da00ff62f97065f1b0bcb2444b344c82cdfacdd1413f7c7c8401062591f"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1262.2489840077913,
+                  "evaluations": 4,
+                  "jac_sha256": "79294b84f8fb67a11bfd3ea2bd6859574f70a6a58a12151a9b5c3fad3e1dcaf5",
+                  "jacobian_evaluations": 4,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 2,
+                  "success": true,
+                  "vector_sha256": "57ebb3471723d031d2e7a4dc5c9ffe400c30ec6a2591e3ff911469fce3f808dc",
+                  "x_sha256": "405b3712c758da2cb15d094a27e62653167f510e110874a594ccb0e8eafb7d8e"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "49f99de2df354d0045c6d668f57f7f213544416a4c1bc9cea1dc0f8381ba19c2",
+              "null": "aec3942a427fead0311e792fae27698b5386720aca0de9955183fd562d931747",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "3226f00cdf056e312f0e772046b0743bae290f90b17990d6f1575a045fe1b490",
+                "source": "3226f00cdf056e312f0e772046b0743bae290f90b17990d6f1575a045fe1b490"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "0cd6b1cd58d8ae23e08354946c67b457b076ba2bb3cf72f0c46405a087ec2f5a",
+                  "raw": "c524f581eb3f8a984d003ebe84a1e8fdc2cc8f5ecb0cf9aab3480b49e5b844d5",
+                  "reference_coarse": "a691b4b209319b1418b16acd9b5a5d06ea94786eb830d9d2c06e8f8a9ee2160e",
+                  "small_fine": "2f98965ae35a938e2cf2041bcefcc2601e32c6a05f074a57ec16adeb65373eb3"
+                },
+                "peak_digest": "12d90fa20458b58352b41bc39d565cfe3a3817e5639d739bb945b68bb61b411e"
+              },
+              "terms": "029b6054c2a5d693672b065f50922af6d6f25f369b11b75503e5f32e0395e871",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3056694521041,
+        "staging": 3052497081416
+      },
+      {
+        "committed": 3062176728625,
+        "dispatch": 3056697248375,
+        "jobs": [
+          {
+            "digest": "7419286c14c59ad202e9c0a1acd4828f43c8248c0cadc0c23a3cbf54680fa5e3",
+            "end": 3062144149583,
+            "index": 6,
+            "pid": 5966,
+            "received": 3056697259708,
+            "slot": "S",
+            "start": 3056697343083,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2908.792428338707,
+                  "evaluations": 7,
+                  "fun_sha256": "5f8a4199c64102b718787b199bd683d9a785525cd3b5b3ac63e1120991e3012e",
+                  "grad_sha256": "12c221caa0af03de7da05bcdabc305eca1d4a12ec7569d2fd9789572ac870570",
+                  "jac_sha256": "e607fda7764d4fe406bb3a9882020daacc52a550527e4a053be304fa4db6bc15",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 4.792608140781005,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "453c7e42f9024d3d08c7fb329f7e5a798741d98f750bc49c835832bec3a2e032",
+                  "x_sha256": "453c7e42f9024d3d08c7fb329f7e5a798741d98f750bc49c835832bec3a2e032"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2778.671511499524,
+                  "evaluations": 4,
+                  "fun_sha256": "d9833c26fe462e6cfff91459d13b3d2d2ce20ea161b3f29eb7f763e515abfb53",
+                  "grad_sha256": "f640e8c1ebf26818cac6aef548ab3a37c089dcb6ae9cc549fd9e77698f32aa11",
+                  "jac_sha256": "0901fa9c91d5b8ab19135f48c473a60bd0d290573b36a4b8076ac00acd98e5d0",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.6709190820742271,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "40144240e7dcd4cf77f6d4fbadaefd1424e6ec5321070b50742eb162e960dbec",
+                  "x_sha256": "40144240e7dcd4cf77f6d4fbadaefd1424e6ec5321070b50742eb162e960dbec"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1532.3264548303084,
+                  "evaluations": 5,
+                  "fun_sha256": "73d468cd42f38989dd062a3efba959274854c37cef4ea6055c6942789750d27b",
+                  "grad_sha256": "d4d953d5cf9906d1525f6744d2b781f1cb0b40a11f8c89407df2942f4d422c53",
+                  "jac_sha256": "e8ca5b29a9ba0de9a1679b83c23367a2667a944bb77fa285a02d0b4ab454912b",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.1233323861721498,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "5be51aa932a63cfb5e0ecccc36c1b72fc764f4541d96a49ae55c72c03b91a459",
+                  "x_sha256": "5be51aa932a63cfb5e0ecccc36c1b72fc764f4541d96a49ae55c72c03b91a459"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1275.298511267892,
+                  "evaluations": 103,
+                  "jac_sha256": "e6a8be93f5ed1b636436d94902d4a7412245840fd7b72c52357d4d3e7bf487ec",
+                  "jacobian_evaluations": 103,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 100,
+                  "success": true,
+                  "vector_sha256": "6684dde1d146c95d390ef2090d3acd962722189d93196e01970051bfe3919be9",
+                  "x_sha256": "089506ed792a0fbacf811afb57ed14936598d5f4ef8f2381f529aa721c873a1c"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1275.2877154729806,
+                  "evaluations": 4,
+                  "jac_sha256": "27830b0b7e113299238b7a63589e0916c2b7d50bd814a8cb0f7c44b0e28cd9c3",
+                  "jacobian_evaluations": 4,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 2,
+                  "success": true,
+                  "vector_sha256": "bfa5de355a0725acdfcc4e41d0603d857ae2daf0726b8cfc9d7b08ff95ab776b",
+                  "x_sha256": "0e39c75793297cd58b34c138d625ae9cae2208391d39f9dd9a13478572a9d371"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "4ab20300fe83fb4e238c2822e41a42ba5d3bf430496cf10bb1410f99c26c8efd",
+              "null": "6684dde1d146c95d390ef2090d3acd962722189d93196e01970051bfe3919be9",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "5be51aa932a63cfb5e0ecccc36c1b72fc764f4541d96a49ae55c72c03b91a459",
+                "source": "5be51aa932a63cfb5e0ecccc36c1b72fc764f4541d96a49ae55c72c03b91a459"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "54dbda0ee9bda43db2b4c4c1f9e08b487f0a19637a8e229ccb7b04e25e9d0062",
+                  "raw": "5b2141263d5faf4c9d44b5d3228dd568ec7a51528c58f18c16d2107f7058fe88",
+                  "reference_coarse": "213c4c7ce8d4e63f3dc320fb33243700f7282a98ac56206ed2b81da2346b9122",
+                  "small_fine": "c57233ff686c39b3712aa370d9c78639f142740b24d41d03580db406bd5af9ca"
+                },
+                "peak_digest": "732b9d2e175d1b993c515484d65c9118b50239353b890fad92434b01c3da8a98"
+              },
+              "terms": "403dffe942808b11a55f62a24b25fe7c82c0b49b35882f62951230a6b63310ca",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3062174227250,
+        "staging": 3056697087458
+      },
+      {
+        "committed": 3067783483166,
+        "dispatch": 3062176870083,
+        "jobs": [
+          {
+            "digest": "7ce91097e2d6ae10adac1a6b4ed551808df80aa25443a35f5c568445e7a03bfe",
+            "end": 3067765211916,
+            "index": 7,
+            "pid": 5966,
+            "received": 3062176884083,
+            "slot": "S",
+            "start": 3062176980375,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1705.9494648789614,
+                  "evaluations": 8,
+                  "fun_sha256": "9516742e4ed8811756bc3e2146025a0f28bb8b44bc88413e8758b649ee9e2856",
+                  "grad_sha256": "ce6646561b8eebf6eb9f7ecb6796fda7b4f533987b32ee2377622fb49a296c49",
+                  "jac_sha256": "11572dcac91400e5dbafe24fcff3ca9b6253378c69e1c1ce21a8947143b4421c",
+                  "jacobian_evaluations": 8,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.3793292562087462,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "363536f677f5436bc70e5928482a0cf2b0255f12c3b46b02566751f636eb84ed",
+                  "x_sha256": "363536f677f5436bc70e5928482a0cf2b0255f12c3b46b02566751f636eb84ed"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1611.7922677915058,
+                  "evaluations": 4,
+                  "fun_sha256": "a6b8c7196fecfbf4cc1d53f5bd4f829954c5e60d53f94c8373c26783f6264199",
+                  "grad_sha256": "075a15bb36c9dab55a64149f53f10b90b7598ff6331075b3e8f032c3f1d1a629",
+                  "jac_sha256": "8c09750be482be20b2c0433edcbd772faaa7a9fbc78d7bae002150350466cd01",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.2743030144435264,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "6255a5f569538b0358a10767d210a847b5e3aad5d7dfbab9c6eca9e67ff883b4",
+                  "x_sha256": "6255a5f569538b0358a10767d210a847b5e3aad5d7dfbab9c6eca9e67ff883b4"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1541.9798650873768,
+                  "evaluations": 4,
+                  "fun_sha256": "01141139913eb7f7f4d27aef9bd8377da91a30ff9237f17fbf1c81b90b31eaad",
+                  "grad_sha256": "4711da7b52da58c61a6e082333ce3ee11eec5d643daa222a51f029f0956cac2f",
+                  "jac_sha256": "986bb2fa97cb4d78dfdaa4e8daf299305530915a8fcf4ad62e380abad695b4c5",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 11.567454861980424,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "f0450dd488f74f3da1199fd40fbd6ccfc5cf41a32a99b9557b9c3db482f324dd",
+                  "x_sha256": "f0450dd488f74f3da1199fd40fbd6ccfc5cf41a32a99b9557b9c3db482f324dd"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1509.4847059543063,
+                  "evaluations": 213,
+                  "jac_sha256": "e00c470bfb6a62db36c777c5c37a9df3d8f28752cdf6f9ce1e42fb83e505be74",
+                  "jacobian_evaluations": 213,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 211,
+                  "success": true,
+                  "vector_sha256": "7d260fc0eb8e0bd16ddfb0f43ad9da482f0a5ad3b1ff19eff4a6e99c43c92a3a",
+                  "x_sha256": "73c3dfd98b370e87b50f696b64256c1dcc0097c89db1fc4d15ebda2c0c28613a"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1509.4820125723536,
+                  "evaluations": 3,
+                  "jac_sha256": "6e87d82d2e008cd60ba8058c3d28e6201f7cfdad63b4678f8bcca52874389864",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "6718c25ea73adc54fcfbbe01772b513b9adf03881c2ca7a1fea8f268aead09c2",
+                  "x_sha256": "c1fb0b9f8229e0851341e6ed283cda328fd6a88f0331ad3d472423071ffc04e4"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "5cf994ee8e5db1d19d3677585c229bff0289dc03259ba5f3627f9d801beea194",
+              "null": "7d260fc0eb8e0bd16ddfb0f43ad9da482f0a5ad3b1ff19eff4a6e99c43c92a3a",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "f0450dd488f74f3da1199fd40fbd6ccfc5cf41a32a99b9557b9c3db482f324dd",
+                "source": "f0450dd488f74f3da1199fd40fbd6ccfc5cf41a32a99b9557b9c3db482f324dd"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "c19ab99ef3990a0cf1b354e09db3da9c93948e6a50614d9a58296192589c6037",
+                  "raw": "094514460b831568c65d707768b6627722627f5a83bb57f25a0645bde82f230d",
+                  "reference_coarse": "883d07738cc5ebedf380030822a1bc62014cb2bb78fdc46aa1b6768e8b131220",
+                  "small_fine": "09d3d67bc91463ef991a25ac05c3b544dc2bac1f2a39914f7778d59205336358"
+                },
+                "peak_digest": "de10d8649900a523902034349440e277d2653c962a7981b0af651e4a21c4f0b2"
+              },
+              "terms": "9eb0240a16fe88f764ff1239bc78e51218ea7b374be4f1949a2a2cd745236958",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3067781232000,
+        "staging": 3062176730625
+      },
+      {
+        "committed": 3070658975541,
+        "dispatch": 3067783634250,
+        "jobs": [
+          {
+            "digest": "d53406a8edd2f5ffb5035129d6a05c03b9258377e24d387f2663017d0c20ece7",
+            "end": 3070631726583,
+            "index": 8,
+            "pid": 5966,
+            "received": 3067783645541,
+            "slot": "S",
+            "start": 3067783731916,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2894.8309580942005,
+                  "evaluations": 8,
+                  "fun_sha256": "754b3fa5f51b6b7cd7b9b38bed15a9c755cbfef82b571c7d38465f97d7edd20e",
+                  "grad_sha256": "fba67419fa9319f0e7f4efd0440fe145e26f25bf90af9050c841bbb5d4943409",
+                  "jac_sha256": "040265b8d1112356d7105697935cad6034ad0c046fcb893a44d1356b7094de43",
+                  "jacobian_evaluations": 8,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.4748898817014972,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "1062552e51177d4be3a20655182cd3c5d39ea7c06227cf38fdaffe65d43c0000",
+                  "x_sha256": "1062552e51177d4be3a20655182cd3c5d39ea7c06227cf38fdaffe65d43c0000"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1895.2236245039032,
+                  "evaluations": 5,
+                  "fun_sha256": "4418e1a2d263750adeee64dec3754ff0e05c79675541a6818ffb02668d8ac932",
+                  "grad_sha256": "d7db5358accb90962805a2609011161bf6e1439b070fff28261161e6a1ab269a",
+                  "jac_sha256": "6043145e3f19e483df14c74003e4db6a307e21e5eadbc6c98bdfbf4a8c09108f",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.3905739984596177,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "81be0aea7a6a233a03e55d297c56367c2204dbdf8f429ec5c06e5ee44d5c33d8",
+                  "x_sha256": "81be0aea7a6a233a03e55d297c56367c2204dbdf8f429ec5c06e5ee44d5c33d8"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1574.9482979285167,
+                  "evaluations": 4,
+                  "fun_sha256": "8751144d176f58485ee174b7c7275a3146639b565b472d1fdaca5a8b5c531eaa",
+                  "grad_sha256": "bc371f1ea80e2da5083b3e5c43b9bd0293ecf64f876086fa70050ef3fd190dfc",
+                  "jac_sha256": "3df90b008c78b0a75def9f17d6108ad62468a6a4e414483fadd9cdc590e33346",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 54.367800988591526,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "7152a38e7565d96737f24e1f13d38dbff850f637481dca2d1ea948490aea97cb",
+                  "x_sha256": "7152a38e7565d96737f24e1f13d38dbff850f637481dca2d1ea948490aea97cb"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1277.1104398980417,
+                  "evaluations": 161,
+                  "jac_sha256": "3c62c75ba24df5fc8727feb02d5d30d9e02cd0827512e21f63b67a849335645a",
+                  "jacobian_evaluations": 161,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 159,
+                  "success": true,
+                  "vector_sha256": "735faa7afeffb9a3e5c67c8afeb8601d6d645b231ba29411acfc1c1a37f7b3fd",
+                  "x_sha256": "60afa46be0ccf2689e227ec2e10bf692625a9545edf32fc92d3b07c228e69a9d"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1277.1076204765857,
+                  "evaluations": 3,
+                  "jac_sha256": "ff0cf440a86f2ba751e8d7e469e92a0f0eb26c5754b016a4635f41ad455344e3",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "7bae629b046a4cdd295b68951be0bbb89b50149501bb363e95d6fa093d3a4f50",
+                  "x_sha256": "ec9f1f62bd9417a189cb90776cad09c6599cf7c6f5f91766ff76ae8857255d68"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "73fba24665d1d14d2626bc56e4bd3445c5cabc7912be1484c63723af4894da19",
+              "null": "735faa7afeffb9a3e5c67c8afeb8601d6d645b231ba29411acfc1c1a37f7b3fd",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "7152a38e7565d96737f24e1f13d38dbff850f637481dca2d1ea948490aea97cb",
+                "source": "7152a38e7565d96737f24e1f13d38dbff850f637481dca2d1ea948490aea97cb"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "100a2068931731add53bcc6d8bad88baa4746cb98d0e7788fe7bbb32c47406ed",
+                  "raw": "abbf2234d3f330455ebd6ce9c3ac6ee799ca7847e0eb9b868ff7360a63d98b1d",
+                  "reference_coarse": "fcb851f9c938cd4bf83279508cff4b8d22dcdc75f5b063d426a09e866f9e0c60",
+                  "small_fine": "02b4c733560523aa51538bc245fae05d5c4df9380e7b61d647ade25ef083f2ee"
+                },
+                "peak_digest": "d584bc7799f6bbfb1cae5ab56d719f24ecd56b22374ae5e84481860611e73fcd"
+              },
+              "terms": "a7835a8f37248cf520f244a0f54f40a97daab01d83eac6f679f6f8c582ad6989",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3070656543416,
+        "staging": 3067783485166
+      },
+      {
+        "committed": 3076460106208,
+        "dispatch": 3070659139625,
+        "jobs": [
+          {
+            "digest": "67195c231ac0cf3e12dd0871a62c251566076ba38d67f11916d8ae669f1b3c9e",
+            "end": 3076432198791,
+            "index": 9,
+            "pid": 5966,
+            "received": 3070659150625,
+            "slot": "S",
+            "start": 3070659230083,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1745.0005823249737,
+                  "evaluations": 7,
+                  "fun_sha256": "ce7b3415ba4f18adbfc3b73b1e04962e2b80e225cbc617a296466dd4721870fe",
+                  "grad_sha256": "1c5db7184e5b34e8fc38e8351a79a84ce304f318979b4ccb1c27b73249c9ac24",
+                  "jac_sha256": "4d005277418986fe2f0787b53b5bc9c39cd5bd5d970af951797658cd55c6d693",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.5598729939620899,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "2a42d1c118f884f4988209f1dd541a514f192ad4e452285c0df5f95be9b57901",
+                  "x_sha256": "2a42d1c118f884f4988209f1dd541a514f192ad4e452285c0df5f95be9b57901"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1626.5511764403107,
+                  "evaluations": 4,
+                  "fun_sha256": "438f534cff6ee3ec2901760536eb5281c76493a526eb20ced98fa80722f9e9b4",
+                  "grad_sha256": "95e6654d24ad2a0cf59e4fe94d0930c6643ab1ea549f262075138cb5444f8e5e",
+                  "jac_sha256": "6e60c6f958ed1ad1c19d910c74d723ccb48c38c1ce447ff46d3aba729e2cac2c",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.6761868376175784,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "288422cd0c921bc9d80f9c95a3cecead671367155aac3555a1bcb045ecf83695",
+                  "x_sha256": "288422cd0c921bc9d80f9c95a3cecead671367155aac3555a1bcb045ecf83695"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1509.779614823663,
+                  "evaluations": 4,
+                  "fun_sha256": "f79c39007ac4ce5827237b614168e7096bd843e7250249a9af96f302b2d90006",
+                  "grad_sha256": "80b9d858a4b6436d061b59e3f95e6f6935cbb048363d91b977472623844353d5",
+                  "jac_sha256": "737fd60eca8b87c91e6b4fa74111e9dffee3b9be0495230fdb5055b87077b752",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.5242833599320083,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "8e8cca972abf53649a175ee8e661418ec3ef9813e6aedf64c8c44e50f10e2a70",
+                  "x_sha256": "8e8cca972abf53649a175ee8e661418ec3ef9813e6aedf64c8c44e50f10e2a70"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1208.0911116526584,
+                  "evaluations": 78,
+                  "jac_sha256": "13198bdfd9a964f8ab93d6d1b02dd9e99f78cb710298f7dc4583407a4d8d6607",
+                  "jacobian_evaluations": 78,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 74,
+                  "success": true,
+                  "vector_sha256": "ee57c858ecab2ff6b56146a6277f9c5763f0e5823303178108c4738b95e590cc",
+                  "x_sha256": "dbdf47247d7b941ff972322a8b1a3ad432d3b7fd3e1fbfee6cae5e946a30619c"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1208.0884421006515,
+                  "evaluations": 3,
+                  "jac_sha256": "ba83d3c7c29748b6efb63a65f4a0373990ab38874794ebdbccc35c75b7cee26e",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "e8fa06e616b73f5927bcc2ae26cdeb0602392468b6744c4a92c00cae79a1a477",
+                  "x_sha256": "30ee70d0399dfce1b181ac8a48eaaf7490bdf74ba6fc2652638888a555ea8d87"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "80209ee2e443dd1b5f1f88fb6352082dc3116ce88c3dc6dfaf71c61efb005137",
+              "null": "ee57c858ecab2ff6b56146a6277f9c5763f0e5823303178108c4738b95e590cc",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "8e8cca972abf53649a175ee8e661418ec3ef9813e6aedf64c8c44e50f10e2a70",
+                "source": "8e8cca972abf53649a175ee8e661418ec3ef9813e6aedf64c8c44e50f10e2a70"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "3f7a619749962f62ca8be21410f97783bfebb810b077260d1b5ba9c136f6744b",
+                  "raw": "ad66790043a29b9ef87b7134df9ced32cb3d6e68b00cdd96872db0d4e6e48b92",
+                  "reference_coarse": "7e1ee270c9ccb9cc258a534b710a1bef4ba968fdb72df70b0f462ec52ffe4295",
+                  "small_fine": "d0afcd6c78c68e8a098069a97769c58e9d4a44a6f4bbe4f9f5663a436a242a8f"
+                },
+                "peak_digest": "8aed51f4efeada42937c21a3af2d49670c46e1c1812cea4566565eef04d240e9"
+              },
+              "terms": "a4832240b7c96ea2edb31987b4f2c9ac9996cc06db0623cc13336193d31efdca",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3076457621250,
+        "staging": 3070658978041
+      },
+      {
+        "committed": 3081342951791,
+        "dispatch": 3076460281375,
+        "jobs": [
+          {
+            "digest": "b08c3e4e887bff991b2bf655d5db7b0241ced28dc94b39ab1364787877596171",
+            "end": 3081329232041,
+            "index": 10,
+            "pid": 5966,
+            "received": 3076460295333,
+            "slot": "S",
+            "start": 3076460380416,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2117.8859352420704,
+                  "evaluations": 7,
+                  "fun_sha256": "858f399447b04ddc6c5fa84bd54c8931dd6aafed1d80fcb0c44e56607d3caaff",
+                  "grad_sha256": "41259dfa50a22164cf9161e892e75f99382034fbbd431626061eeee90fca5c64",
+                  "jac_sha256": "67f18ea87a5e007ef4570d68c2fe5b77f96475489a38cf2e4fbafbfd84ca793b",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 12.816741586404392,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "6ab5fa35f7ed38f65a404fa87248da902d15d77eea74dcc31063d08c02e6e838",
+                  "x_sha256": "6ab5fa35f7ed38f65a404fa87248da902d15d77eea74dcc31063d08c02e6e838"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1913.2362061962795,
+                  "evaluations": 5,
+                  "fun_sha256": "2ddb0696adebfa580c6ff2770b7b4cba61eefe35dbd17169e9ed84f8ad1b756d",
+                  "grad_sha256": "9ca7f428e79274f4bcb3e5fbecf698dbdae57faacc388e7f31dbfbfa9bd81a9a",
+                  "jac_sha256": "e8817c7430629769a243c1dfe255dfb7cfaff11ce27c321a4d3f07e5612cd1d4",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 1.4029243318030902,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "8a719757f512cc38e97b55d595a775e300acd81bfccb68ee5c92c83e0875e5d2",
+                  "x_sha256": "8a719757f512cc38e97b55d595a775e300acd81bfccb68ee5c92c83e0875e5d2"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1585.4264951962555,
+                  "evaluations": 5,
+                  "fun_sha256": "e72f8128308c6b7035a54088d496938ea6bacd3fc51e74435d07a322cb88a1ae",
+                  "grad_sha256": "bb82b955ae26e9cfd4d3f7bf533488f14cd4fe4de8a19259a9e989093eb0c6d9",
+                  "jac_sha256": "308f09fd061a4ae71e88c654960e707cf7d7881398ce4e8fd9d7778dca660787",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.03991074682683504,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "5f7bbd9a235f4904a640d62933bae62d73d52d2d09529c31df1e5747899286c0",
+                  "x_sha256": "5f7bbd9a235f4904a640d62933bae62d73d52d2d09529c31df1e5747899286c0"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1260.9093413758255,
+                  "evaluations": 67,
+                  "jac_sha256": "a4af054d74a136fd6c30d244988b5418d645a8562cc7dd0396be304bfc413698",
+                  "jacobian_evaluations": 67,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 64,
+                  "success": true,
+                  "vector_sha256": "36c1aae4ef123e222d42f2b3a81c21eca984f97b23aa057f471243d209845474",
+                  "x_sha256": "203b4978b4aa6a7e56a2ab9c7d6bf10934b34765f6339908cfa3d0023e2d4237"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1260.8989991251053,
+                  "evaluations": 4,
+                  "jac_sha256": "b41c1182cd47f64017d762eb3fe971f6978da4a8d8c928d0f78657ed590d2228",
+                  "jacobian_evaluations": 4,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 2,
+                  "success": true,
+                  "vector_sha256": "51ec37480348493ec7fa7080374b1f1c4cc1b44b1398b58677ed0702ed2e1d76",
+                  "x_sha256": "ba4b109dec02c858229a8e0cebb11f1727527310e2acac9c048340bd0956c4ef"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "8242cc3802fb2df4c004dfcf75358e463ad8b0f7b5fc710e14e6978707c439b2",
+              "null": "36c1aae4ef123e222d42f2b3a81c21eca984f97b23aa057f471243d209845474",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "5f7bbd9a235f4904a640d62933bae62d73d52d2d09529c31df1e5747899286c0",
+                "source": "5f7bbd9a235f4904a640d62933bae62d73d52d2d09529c31df1e5747899286c0"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "04ee4daf01139ea4dd47715d107501911c08ba9fa6fcdeed03061f721bd5cb65",
+                  "raw": "880fe30ff29f64275ae925507a8e3198a784c87c0a36d5126a65482c2a92b007",
+                  "reference_coarse": "febe5cfd59663e192fe0b42d790a3e7545c8f0983d85d9e6bc00ebb33a872ab0",
+                  "small_fine": "a1dc4bfb1805b21d844f5a55366a7d6ec6b1d08564cb015366901eb661ff7770"
+                },
+                "peak_digest": "448f02b4ec0352cd9a531b1fd4a99c23f72fbe445c7bb6e8f371335422f176af"
+              },
+              "terms": "c5e277e79db29bd4d7798e63575560e8a5e69da8f9d6d9a1a804d00db16039bd",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3081340639500,
+        "staging": 3076460109000
+      },
+      {
+        "committed": 3085819615708,
+        "dispatch": 3081343113416,
+        "jobs": [
+          {
+            "digest": "7637fd5643c86f3f156bd51395b1bec737358cbbcfe75d388c3521304e1fdb76",
+            "end": 3085795291458,
+            "index": 11,
+            "pid": 5966,
+            "received": 3081343124833,
+            "slot": "S",
+            "start": 3081343212000,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1926.8262496024734,
+                  "evaluations": 7,
+                  "fun_sha256": "5281f3416e4fb30f6b1985e72458b4370f8f7985ddc71a0ea0bdd8dd2035ed65",
+                  "grad_sha256": "27c95d17bf203eb9403e991d6dd5da421d68ea418995cd82d8ec82319e4918e6",
+                  "jac_sha256": "e1a6a243e6cda75f178a466acbd0234a3549c9018c02ce945c9ba34ada00025f",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.8295390224393563,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "572cf91a6286f2d2429a9cf6bc0f7109d596b37bc8c035a0fadaea9c14c963ed",
+                  "x_sha256": "572cf91a6286f2d2429a9cf6bc0f7109d596b37bc8c035a0fadaea9c14c963ed"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1677.885853737065,
+                  "evaluations": 4,
+                  "fun_sha256": "c3b623f7ebf8cb7b13c3d510500f1ecd8bf226b777d0b401e5a6d59f4c06adc1",
+                  "grad_sha256": "7bd8946e17f4155a8b524890b5e5225a497e642ca4baad357111d15181568864",
+                  "jac_sha256": "b066e9d2050c94730894f52ad464abf79674df29d2c387f7913f9b48af7acfdf",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 1.4839972958052312,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "79d22fbb5dd03aea2f7191445211cdfd706e66b7787eac7a616d260746788233",
+                  "x_sha256": "79d22fbb5dd03aea2f7191445211cdfd706e66b7787eac7a616d260746788233"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1587.30856658515,
+                  "evaluations": 4,
+                  "fun_sha256": "033540680cdb00c84097195058842d9be81d827e6b50ac3d5b9846df6b81428c",
+                  "grad_sha256": "39fbda9e01f8eb1339969150ae8cc1177685dda71b5f7d8025616a8cd7c1d8b8",
+                  "jac_sha256": "c5ba23f8b91f949054f9158d97a9121e48f5e5bc7921aa7761c4a957271bd96f",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.511261413021643,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "e8a4b7c35f8c9f5fdd328b34e08dd91737b7a8d286c803726abdcec85a4deebe",
+                  "x_sha256": "e8a4b7c35f8c9f5fdd328b34e08dd91737b7a8d286c803726abdcec85a4deebe"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1214.4150172722468,
+                  "evaluations": 214,
+                  "jac_sha256": "d6c5afd736ae917ab9ed831ec21ba7c6860c8e3920986cc95e2e4799676db5f4",
+                  "jacobian_evaluations": 214,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 212,
+                  "success": true,
+                  "vector_sha256": "9a1ca1adb74ea927444045ae6be6ac4b47c84270e7cda78fd59a7045fbe33349",
+                  "x_sha256": "cf2b5a639e5f87b505a2e4a1aa3ec1f7b4186d5dc916926d76002a7a0c1f7e5f"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1214.3967128376285,
+                  "evaluations": 4,
+                  "jac_sha256": "8cfd05d7ccb2253bc048bfba7ecf8199100e072224089a5e6f548e3729991a32",
+                  "jacobian_evaluations": 4,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 2,
+                  "success": true,
+                  "vector_sha256": "bb23bf46a09f772e818a290b8cff30802564c44be9d02df34e5762d6e9aef1ab",
+                  "x_sha256": "2a61e12784ff6dcc471dd7b2dd103762fcdab8811e155c89fd6f314bc4df90c1"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "9e2bd59b7fba9c18783abef421631cc24a663e132917700c1e49ba8ca713f0a1",
+              "null": "9a1ca1adb74ea927444045ae6be6ac4b47c84270e7cda78fd59a7045fbe33349",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "e8a4b7c35f8c9f5fdd328b34e08dd91737b7a8d286c803726abdcec85a4deebe",
+                "source": "e8a4b7c35f8c9f5fdd328b34e08dd91737b7a8d286c803726abdcec85a4deebe"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "08abeea6c9bdbb9b0515d926d7a0e2d1fc0d3489b3e9d0b99fba9a84a38aabcf",
+                  "raw": "93268afaff62836d98eb87b308c8cbb9721ddf8ba4eb1cf3e4bcb2f76f761060",
+                  "reference_coarse": "b8c868d31f22d279e47354bbb00e496a0b58e0f9794a89cbe848974d31cf7a09",
+                  "small_fine": "87a519ab6b6b09afe14c5d93a6c74cad4b6205a7a1973aa14f679cc1660e1bb6"
+                },
+                "peak_digest": "840005f91b9e28069e5fdc7cdc23ebd219f2acc9966ef17d184450e3100ee46d"
+              },
+              "terms": "f87ebd16c3b8a3e07998edeb5e5598c50ac5b45c0ddb215e75f2841efc3d321c",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3085817171708,
+        "staging": 3081342954416
+      },
+      {
+        "committed": 3090317108958,
+        "dispatch": 3085819803125,
+        "jobs": [
+          {
+            "digest": "c7c6fdee1feae3365db08e7cdd0fe1d332d881002744932260dd6d7b2c1acfd0",
+            "end": 3090302654708,
+            "index": 12,
+            "pid": 5966,
+            "received": 3085819813541,
+            "slot": "S",
+            "start": 3085819891125,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1923.1665897808107,
+                  "evaluations": 7,
+                  "fun_sha256": "3ac82a9150eea304653490877ed42df832067c6b245f702405c07d4eddd7ec95",
+                  "grad_sha256": "268f29c950f92a6366a856567bc8cbaef337cbd459c003d3787b7aa119866646",
+                  "jac_sha256": "d4f4393ce691f96c52dfe2cbc588c8d6517bfb23b7a8303abffcadb8432f20aa",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.6599436369681342,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "3d1d0aac93b4de0299317b55faf2e020dd73361bffcbb71f08a2cbb494958d0e",
+                  "x_sha256": "3d1d0aac93b4de0299317b55faf2e020dd73361bffcbb71f08a2cbb494958d0e"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1668.6797500542293,
+                  "evaluations": 4,
+                  "fun_sha256": "0c947087ae53dcfe194d83721263360df5fbbbbc7befa1e3a3922fed5816832a",
+                  "grad_sha256": "b55aa1bbba361bfac9d4231e1dfae87f140580711bce304d2e58ee04b7df7461",
+                  "jac_sha256": "3f1dc0f9990f057cad839880a1e38acd9b11f20c8a94fbbb9ff78555dbbb9aeb",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 1.6795247660223283,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "4c6b9e3524325450b62f67749e879b135de295990fb16d3ffc0e14b904831d0e",
+                  "x_sha256": "4c6b9e3524325450b62f67749e879b135de295990fb16d3ffc0e14b904831d0e"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1578.0536426580622,
+                  "evaluations": 4,
+                  "fun_sha256": "d58f00b3ae1f2d1b35625447d4ad3a5b81374d739460675a03582845e186ef52",
+                  "grad_sha256": "cffe6ad1d47101bbf346c99e862944377d794ce676d3a3514e5ee596a8c2aea8",
+                  "jac_sha256": "a838389d015c6eb1ad25fb3d8154ae81539cea7abdb5969085c2ff1f46cf380a",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.503562600991578,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "6ad797f8f621f741e82a3106a58b3f18586c7b670da53093128292e123b6cc14",
+                  "x_sha256": "6ad797f8f621f741e82a3106a58b3f18586c7b670da53093128292e123b6cc14"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1212.4563105431375,
+                  "evaluations": 238,
+                  "jac_sha256": "b9590d7b60e04c749e1f06e52a0fa6c98f8e0b6733162e16a61f116df29ecefe",
+                  "jacobian_evaluations": 238,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 234,
+                  "success": true,
+                  "vector_sha256": "5ceb1f2aaed4959ca335ef2c45d98f7a2f16a1b42809229b39f092145ddd1a69",
+                  "x_sha256": "a81277713b85d15689fe8dd7a14519dbb14128e505ead737eeb37867918d83ec"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1212.4540956601397,
+                  "evaluations": 3,
+                  "jac_sha256": "bae797cb37cc61913c0cbf6cd41cb2d9f0058736b745436c78f945694c2d47c8",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "708acbfe8d7adb1c81687a832eee40bd49713d98b1602774fa966381d5486823",
+                  "x_sha256": "48aa62960082a60aac4d3cb45b0b1b8a48214110df5e89b3e8abf10b1c08ea44"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "a7e16356db23bb4a5338dfd4868ce40ecadbd567e7644a48d7e014e86bd08675",
+              "null": "5ceb1f2aaed4959ca335ef2c45d98f7a2f16a1b42809229b39f092145ddd1a69",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "6ad797f8f621f741e82a3106a58b3f18586c7b670da53093128292e123b6cc14",
+                "source": "6ad797f8f621f741e82a3106a58b3f18586c7b670da53093128292e123b6cc14"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "05d26bb1b8c297467a6c065dfd710991c22ba5a5ffcf84aeb2261e0f56ec57e4",
+                  "raw": "935f2936cc7cda399a237de84b1fe5ed838bce28884088c506449eb93a805b12",
+                  "reference_coarse": "b580dce54923c5184cca0f669d3c413b0af6d55f6521a166a4c2fc05caf30958",
+                  "small_fine": "1d6d45e6a75768d1274776182d828f705a85557149ad2f335c5319b2a1068fc1"
+                },
+                "peak_digest": "ab450bca77af8d149404fb0400382abb2498ebd2d4c2c8b2aa14e02cf1ea7b6f"
+              },
+              "terms": "2cd48c9d21d1349c9269e7ab6de370edb7af01015e3af62acf6a06bfc93c7c24",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3090314821291,
+        "staging": 3085819618083
+      },
+      {
+        "committed": 3093077187541,
+        "dispatch": 3090317269250,
+        "jobs": [
+          {
+            "digest": "76eb10d03f97dc3e2d5b1f0b515e092e14d49975f5e0e1c7f6827d68b0ed184f",
+            "end": 3093050999500,
+            "index": 13,
+            "pid": 5966,
+            "received": 3090317282208,
+            "slot": "S",
+            "start": 3090317381125,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 3006.1710853719833,
+                  "evaluations": 8,
+                  "fun_sha256": "2993036ef3a5969aff4a9fa5b159bedd03ba0bc275acae8beb857d26a3449100",
+                  "grad_sha256": "800ee179c4c6e931c6873556b835fc2dac76a21a0bad19ff66b52881738a3499",
+                  "jac_sha256": "9f5cdc4bef97d4565250579be842e4029354a3f9e31fcf9d9504dadb9ae96636",
+                  "jacobian_evaluations": 8,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.40344561776698523,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "5fe8bf781dd9d4ba538bb8539a65e0444190eeda04d1c91e469805eca4d25975",
+                  "x_sha256": "5fe8bf781dd9d4ba538bb8539a65e0444190eeda04d1c91e469805eca4d25975"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1869.2291696848877,
+                  "evaluations": 5,
+                  "fun_sha256": "7762eae01467dcaf3d71b9db0b42ab59a3b9cd8537631a11caec5021e6c39802",
+                  "grad_sha256": "8df8b2c4e07a88d5e3af1c2692a287c09903459faf55fe06c4194499a98815f8",
+                  "jac_sha256": "c16c3e04a2cfbd5f1c182a9f9d16830ee8e7aeb684c1b43037eace3d48094496",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.32746308900626075,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "f16404f63d0ff8be08976dfd0c4192abb221f78f3b46713c76fb771a30173741",
+                  "x_sha256": "f16404f63d0ff8be08976dfd0c4192abb221f78f3b46713c76fb771a30173741"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1579.222084464993,
+                  "evaluations": 4,
+                  "fun_sha256": "96dc9b72f7f5ed8be59fe021ca3fcd0992edc61bd6e1059b005b42835d8ce430",
+                  "grad_sha256": "943641918876c5b8c3ddb48acf4e96830d0da26657691ef61821260c306665ac",
+                  "jac_sha256": "c52ccaf822d5ec0e209c3365ad734a8e970a795a1731c592a8e48dbf560354c5",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 38.15525300521273,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "0ba862665bec9e03525f22083a8d57af051b899e06d070b668182aaaff32e1e2",
+                  "x_sha256": "0ba862665bec9e03525f22083a8d57af051b899e06d070b668182aaaff32e1e2"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1273.0784563448913,
+                  "evaluations": 164,
+                  "jac_sha256": "e057d9c087bbe49fa810ace39a1bb76a59b3f64d035cdd140fb241779fa1a14b",
+                  "jacobian_evaluations": 164,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 161,
+                  "success": true,
+                  "vector_sha256": "a3c6d8a8d388cdceb7acbffbb8663da1253f9de7e75a4ecd9d5ec63e113e0fa6",
+                  "x_sha256": "5281f9be1bfa8162aaaf40229f7e42a6ce107dd1d3016de5dd49ff0ec4597247"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1273.0762181080804,
+                  "evaluations": 3,
+                  "jac_sha256": "4ae3ef875724b8217dd9a799675419125a49611a702a0cbf915ca5451e1d5cdd",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "f534f469f9f7b4cc075acc3d1914cbc1cb65c3295ace1feb3cb51dc1788e19b6",
+                  "x_sha256": "c74c4b0d5d72207fc4ace9a7a26dfd3d06e8042d6ff22177466e3f70b876a8cc"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "cc1e657282b8b9dc270b1812a160887de5b6eaa731ee36108055eb6ac93b41c8",
+              "null": "a3c6d8a8d388cdceb7acbffbb8663da1253f9de7e75a4ecd9d5ec63e113e0fa6",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "0ba862665bec9e03525f22083a8d57af051b899e06d070b668182aaaff32e1e2",
+                "source": "0ba862665bec9e03525f22083a8d57af051b899e06d070b668182aaaff32e1e2"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "c182a6e498364e130413256b9f0651861bdda47ceabab980f3e4ae5265a6e1ae",
+                  "raw": "c7b5167a4ee40a18d5f007f05040e6efc800ac161e1a7fec2d3cc2dec0da24f0",
+                  "reference_coarse": "c244c82a474c8dcdfc54831d8766eca7d2098206cc36ea87d49cc9b8a83803a0",
+                  "small_fine": "9cb3e04dcbff9d69013ac3527a248c7dd8b4574a335d3a25639ac1579fa8e390"
+                },
+                "peak_digest": "8e2d2f6e4ff8f0f8e894ad542f1b1ac03294d7603c2b451b04c69a5a7713d9d8"
+              },
+              "terms": "6338bf3dc35275615aa2747de2eb84e59c23be335983eb7f2d3d3e545607011c",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3093074717375,
+        "staging": 3090317111375
+      },
+      {
+        "committed": 3098493575250,
+        "dispatch": 3093077352291,
+        "jobs": [
+          {
+            "digest": "e2da0b2285734298dbc8b8f653eed66a7a7f9457553846b110e86b6d4bcffc85",
+            "end": 3098477488208,
+            "index": 14,
+            "pid": 5966,
+            "received": 3093077363250,
+            "slot": "S",
+            "start": 3093077457041,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2900.447686589084,
+                  "evaluations": 7,
+                  "fun_sha256": "b226bab6eacbdc766a1ff55d21240ac5f00de3328a9127442c570f881a699cb1",
+                  "grad_sha256": "abf3fc3601e60d8c553babfc656d888351cbb7d55b472c6a44c7029057f04710",
+                  "jac_sha256": "bf23fb5e5e0e98a119f91594e950c4f4a923c3bbc818d175f96fbfbe838a09a4",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 4.715332320620212,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "8f2a09f080f97ba6b2ef2dafdedfbe28a7e40df718e98b67c02b6931f0f475a9",
+                  "x_sha256": "8f2a09f080f97ba6b2ef2dafdedfbe28a7e40df718e98b67c02b6931f0f475a9"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2793.794290504933,
+                  "evaluations": 4,
+                  "fun_sha256": "ad6994e96cd23f6315165b86d5fab23d647ea3a83249a3a0de984a8ba6b18f38",
+                  "grad_sha256": "c503f74ed5c5171a3db79743e710cf637e6a442e5bc81699eea542854b89692c",
+                  "jac_sha256": "f38cce1b3ad4ff7812c9d58c943d717cc946280e8033e8a0bfa550b8c26f67be",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.34517148816115895,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "c2165220999f3650baa83ad60aaf643197bee37d99a4da93c0068d51fb707632",
+                  "x_sha256": "c2165220999f3650baa83ad60aaf643197bee37d99a4da93c0068d51fb707632"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1533.5446934925756,
+                  "evaluations": 5,
+                  "fun_sha256": "d7b88ef90967a2ab356648ae5256a48f797a13b448ed927491f523a76ae3fc4b",
+                  "grad_sha256": "3828b397ccbd49bcfd054241bbde731f5e8dea688c8db8edfedb1609f919159c",
+                  "jac_sha256": "ae7d1dc1f421ad20548a40ed753065598c9d52660191507361d573006a2c92c1",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.19706766402417036,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "fd6cbc8e240600493a360e3b7c1bbe6ed9459a0a4c3b5e6b3dacc1c00adeceed",
+                  "x_sha256": "fd6cbc8e240600493a360e3b7c1bbe6ed9459a0a4c3b5e6b3dacc1c00adeceed"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1275.90401073073,
+                  "evaluations": 106,
+                  "jac_sha256": "02f03f3c0b9c76e77a0cd9baf7f811096c45f4e80d65ae0dad1148624084e891",
+                  "jacobian_evaluations": 106,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 103,
+                  "success": true,
+                  "vector_sha256": "ea51fd75e4f2bc37cf6266b537271a83b0423178234689253e280a15763192b7",
+                  "x_sha256": "3ea080c832febf92b920f1d7d0d21148ad55083bf9e447acf4130c5f9175113b"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1275.8978563280416,
+                  "evaluations": 3,
+                  "jac_sha256": "a8543d4e148b7b0574858fadbe7e28356612dce677c503a9ec345b3c5cc7c7f3",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "e9c5aa6a4f3e4bea5a1b627a312e2297783d5b1e94b1bd0fbf77a5e881ec6c1a",
+                  "x_sha256": "f84c6746954a373dc2c338dd765a1e7c416a901d656345ba55bfc2676d926f0b"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "ef0d569a830fe593f720954ee05fb6217e6d79f2c5b2a3cedb0ca451c5a0b8ad",
+              "null": "ea51fd75e4f2bc37cf6266b537271a83b0423178234689253e280a15763192b7",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "fd6cbc8e240600493a360e3b7c1bbe6ed9459a0a4c3b5e6b3dacc1c00adeceed",
+                "source": "fd6cbc8e240600493a360e3b7c1bbe6ed9459a0a4c3b5e6b3dacc1c00adeceed"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "4e7a5f8c710804fa20fa919b688b2a04da7d6255ef71a6aa2a98b7d3903a8083",
+                  "raw": "f4555ab3937f2e172f34f611b9d263b59af1a8ab4fb8216a8ad41932d5e82309",
+                  "reference_coarse": "0609f7022291fe97400ee947dec039da7f74b010b1bbef5dc46967d55335cbf6",
+                  "small_fine": "969c6c0ca45af955134019f1871d03bd940a082ee4b3d5614b85af0e6f355e7a"
+                },
+                "peak_digest": "fc9a89a4c22bdc57d559c0c75fb915021ed474105d22d1a82cf05a0a87599305"
+              },
+              "terms": "0afcab317a2277d87cafef1ac688c986b693b6e1861c853e710218d13cbaa651",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3098491255833,
+        "staging": 3093077189791
+      },
+      {
+        "committed": 3103742871833,
+        "dispatch": 3098493736791,
+        "jobs": [
+          {
+            "digest": "908433de59526e81dac56a6aa6c82010ab2d02530dcaa2fd3dbc0948cc19d9a7",
+            "end": 3103719027333,
+            "index": 15,
+            "pid": 5966,
+            "received": 3098493747958,
+            "slot": "S",
+            "start": 3098493825000,
+            "trace": {
+              "attempts": [
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 2125.9852762169685,
+                  "evaluations": 7,
+                  "fun_sha256": "6dc300f73b135dfa3d7f0256dbd4057e20076d9d58da9986ea02cb353f22b679",
+                  "grad_sha256": "7cf65498fa6acbbd2f5bb2c1df04c14f6c3fea5182cd74cd933b69c3e010bcbc",
+                  "jac_sha256": "0f82261268ebe15ecb2b8cc9904a2992206f725839d18cfd0217222f43c42dcd",
+                  "jacobian_evaluations": 7,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 5.778348349053818,
+                  "stage": "rigid",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "acbc4fdaa3d1ccd68b0da7f81b65c5e2a08d18decf058ba0efc0d1439392e46d",
+                  "x_sha256": "acbc4fdaa3d1ccd68b0da7f81b65c5e2a08d18decf058ba0efc0d1439392e46d"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1886.4496225337534,
+                  "evaluations": 5,
+                  "fun_sha256": "20618035d2090d86a7a31921b134d7d54f9e50131e057f88375ebfb1295dbf0c",
+                  "grad_sha256": "2f9fbe9cb5622b72dd5ad7df9cf7729e0f2ac786f3fe49a43d27ff79af5c4ef4",
+                  "jac_sha256": "5dfed2212353c98f3b0b8e970b1156f5ce26913461e32836d7d999e58a82b22f",
+                  "jacobian_evaluations": 5,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 0.07767034115728945,
+                  "stage": "flexible",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "1f3790e0cd4cc0c5ccdfb1ba10d2dac19c68c5f1772c0f1cc86ff78969d5a697",
+                  "x_sha256": "1f3790e0cd4cc0c5ccdfb1ba10d2dac19c68c5f1772c0f1cc86ff78969d5a697"
+                },
+                {
+                  "accepted": true,
+                  "active": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "cost": 1568.573088770591,
+                  "evaluations": 4,
+                  "fun_sha256": "7dd82973df5c4400bb7fc8e1218173371b10a50b1045c418a1acb9a4f0d6f3c6",
+                  "grad_sha256": "48877d3263f0bde019c8691a45b53470805c32e1bc87fcca199efcc7348844d2",
+                  "jac_sha256": "87b6961c7b439f74dc39e70f2e9df7a338a9b0b3b5210937b8a09cfceab89efc",
+                  "jacobian_evaluations": 4,
+                  "message": "`ftol` termination condition is satisfied.",
+                  "optimality": 24.24176025200523,
+                  "stage": "slope",
+                  "status": 2,
+                  "success": true,
+                  "vector_sha256": "10576b23b4fff39beea03d70277cef790d4e98b20c7c1adc0f2d47ae102c05c6",
+                  "x_sha256": "10576b23b4fff39beea03d70277cef790d4e98b20c7c1adc0f2d47ae102c05c6"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1237.6449363560187,
+                  "evaluations": 134,
+                  "jac_sha256": "b433eb6f1e53572457fcd031d33ed8bc0b41e7cb9a544bd53466008b898e6233",
+                  "jacobian_evaluations": 134,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "initial",
+                  "status": 0,
+                  "steps": 130,
+                  "success": true,
+                  "vector_sha256": "d1468053c41d4112bdc4e49696acda7e14300c993fd7f1214eedda74fe01e841",
+                  "x_sha256": "d82d531f59aee338e03de0b31bd07a7ee6a0330eaabeb423b95162809f641937"
+                },
+                {
+                  "accepted": true,
+                  "cost": 1237.642274316702,
+                  "evaluations": 3,
+                  "jac_sha256": "c3782f037397f8106b0600ce0be3b5c43fc05e30d6ec065b7eef14a6cd73ce97",
+                  "jacobian_evaluations": 3,
+                  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                  "stage": "continued",
+                  "status": 0,
+                  "steps": 1,
+                  "success": true,
+                  "vector_sha256": "0833621945fc5f57f2632b56dc6642a0de76260dfaa727ea55da1a35faee7551",
+                  "x_sha256": "f8d3c9273873f4938d0b4a573e8b399ec32695c447909c34b2ac577d0450d046"
+                }
+              ],
+              "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+              "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+              "image": "f0046c358a86ee52c89fc1d4b32cd6f538ead85908c9cfa3f7d91ae3a71f63b8",
+              "null": "d1468053c41d4112bdc4e49696acda7e14300c993fd7f1214eedda74fe01e841",
+              "operators": 1,
+              "replay": {
+                "identical_winners": true,
+                "max_abs_error": 0.0,
+                "within_tolerance": true
+              },
+              "retained": {
+                "detector": "10576b23b4fff39beea03d70277cef790d4e98b20c7c1adc0f2d47ae102c05c6",
+                "source": "10576b23b4fff39beea03d70277cef790d4e98b20c7c1adc0f2d47ae102c05c6"
+              },
+              "scores": {
+                "fp": {
+                  "both_fine": "a17aa0c10c41a89679b7b052d0b14358a0a08e06d0f398fca53cd2829a65d1ba",
+                  "raw": "d4946afe68cba217a3239adf6fed5107bfa4726dc53bbee792e479d5cb87d7c0",
+                  "reference_coarse": "689c2bc5a72921fda7e8ea8378260f905fd6ea2c9572f8955fae0799eebe7e08",
+                  "small_fine": "c18ba08a330a53e9d3d835a3f84db92e0232ed11f404c77eeea2deb38c787622"
+                },
+                "peak_digest": "4a0676df4e84bd961d0def115f64a20d88d19a96431c676f7b30282a85dffa10"
+              },
+              "terms": "3ec1a2cf6bb4a00f7cb7824c898285388c14fc259123f915d5f8434ec02121a5",
+              "warnings": []
+            }
+          }
+        ],
+        "pids": {
+          "S": 5966
+        },
+        "received": 3103740329333,
+        "staging": 3098493577583
+      },
+      {
+        "dispatch": 3104785113791,
+        "jobs": [],
+        "pids": {
+          "L": 6027,
+          "R": 6028
+        },
+        "staging": 3104784795083
+      }
+    ],
+    "complete": false,
+    "controls": {
+      "count": 0.0,
+      "intensity": 4.440892098500626e-16,
+      "noise": 0.0,
+      "optics": [
+        {
+          "axis": 0.0,
+          "corner": 8.326672684688674e-17,
+          "outside": 1.1102230246251565e-16
+        },
+        {
+          "axis": 0.0,
+          "corner": 1.1102230246251565e-16,
+          "outside": 5.551115123125783e-17
+        }
+      ],
+      "ray": 1.1102230246251565e-16
+    },
+    "directories": 36,
+    "environment": {
+      "C": {
+        "cache": "cache/astropy",
+        "config": "config/astropy",
+        "default_lens": true,
+        "jit": "jit",
+        "pins": 18,
+        "private_paths": [
+          "home",
+          "config",
+          "cache",
+          "jit",
+          "tmp",
+          "config/astropy",
+          "cache/astropy",
+          "config/lenstronomy"
+        ],
+        "slot": "C",
+        "threads": 1,
+        "verified": true
+      },
+      "L": {
+        "cache": "cache/astropy",
+        "config": "config/astropy",
+        "default_lens": true,
+        "jit": "jit",
+        "pins": 18,
+        "private_paths": [
+          "home",
+          "config",
+          "cache",
+          "jit",
+          "tmp",
+          "config/astropy",
+          "cache/astropy",
+          "config/lenstronomy"
+        ],
+        "slot": "L",
+        "threads": 1,
+        "verified": true
+      },
+      "R": {
+        "cache": "cache/astropy",
+        "config": "config/astropy",
+        "default_lens": true,
+        "jit": "jit",
+        "pins": 18,
+        "private_paths": [
+          "home",
+          "config",
+          "cache",
+          "jit",
+          "tmp",
+          "config/astropy",
+          "cache/astropy",
+          "config/lenstronomy"
+        ],
+        "slot": "R",
+        "threads": 1,
+        "verified": true
+      },
+      "S": {
+        "cache": "cache/astropy",
+        "config": "config/astropy",
+        "default_lens": true,
+        "jit": "jit",
+        "pins": 18,
+        "private_paths": [
+          "home",
+          "config",
+          "cache",
+          "jit",
+          "tmp",
+          "config/astropy",
+          "cache/astropy",
+          "config/lenstronomy"
+        ],
+        "slot": "S",
+        "threads": 1,
+        "verified": true
+      }
+    },
+    "failure": "TimeoutError",
+    "fields": {
+      "fields": "5f3ff4cc4c7d6a5ab41eae0138cf2015642bcdc29c3c27cc2df06c6910df25d8",
+      "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+      "prefix": 80
+    },
+    "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+    "ledger": {
+      "debit": 900,
+      "earlier": 60,
+      "gpu": 10800,
+      "learning": 3600,
+      "left": 29280,
+      "limit_s": 3.24438202247191,
+      "max_joint_ns": 6488764044,
+      "previous_ns": 4446472667,
+      "reserve": 7200,
+      "room": 18480,
+      "startup": 60,
+      "storage": 1491423744,
+      "units": 5696
+    },
+    "manifest": {
+      "images": [
+        "09dcc0778a5ff673189a1d0179f111e990c622c350b7d8f5cdfa7d2371d66320",
+        "14220211b35284071af42719d16a22ac6e6e076def144bec71f6bbc2fbae38d1",
+        "297135b0bfae9a2a8b5929feb52f74284d71d7393dd3abcd71ea8d4878a4cfff",
+        "2a6e57db73d7166f5763d2b71b508bc5f22722084310bfa6202a6f7912bd5a2a",
+        "341bc5939e2714aaf8eff3d111394abc919d191e3b016f116a961b0088914023",
+        "49f99de2df354d0045c6d668f57f7f213544416a4c1bc9cea1dc0f8381ba19c2",
+        "4ab20300fe83fb4e238c2822e41a42ba5d3bf430496cf10bb1410f99c26c8efd",
+        "5cf994ee8e5db1d19d3677585c229bff0289dc03259ba5f3627f9d801beea194",
+        "73fba24665d1d14d2626bc56e4bd3445c5cabc7912be1484c63723af4894da19",
+        "80209ee2e443dd1b5f1f88fb6352082dc3116ce88c3dc6dfaf71c61efb005137",
+        "8242cc3802fb2df4c004dfcf75358e463ad8b0f7b5fc710e14e6978707c439b2",
+        "9e2bd59b7fba9c18783abef421631cc24a663e132917700c1e49ba8ca713f0a1",
+        "a7e16356db23bb4a5338dfd4868ce40ecadbd567e7644a48d7e014e86bd08675",
+        "cc1e657282b8b9dc270b1812a160887de5b6eaa731ee36108055eb6ac93b41c8",
+        "ef0d569a830fe593f720954ee05fb6217e6d79f2c5b2a3cedb0ca451c5a0b8ad",
+        "f0046c358a86ee52c89fc1d4b32cd6f538ead85908c9cfa3f7d91ae3a71f63b8"
+      ],
+      "shaped": [
+        "7243943bd2a9665aff20d78982167dbf371a43246113bf82e62c18a39f2e9efd",
+        "b6e3b40f9d51688343b9fcc6a3b8258fdb05881903428a2f8600aea9b227f902",
+        "4dd7dd4347267b97e49a903e41caa3d588b91d1db16c9b7f3e17f8e0f3d5acb0",
+        "e5e2ecd87524d2a7e7994f88f54e33b78e75f86a62002bdbd00c87e137cd563d",
+        "1b7fb111858ec1107bd8aaf4e7634d991f2ea4c4b798514e5c4e39e48a5dd86f",
+        "43d5256bd6909d3ea035a06c5dad164918ec42db710d3563be9fa9c06af72a35",
+        "44f8780bc5790eca4e6087ff2f67b5803eda6456f62a178b5a9ce95a0da1853b",
+        "9be7492a79c397a1b756e2666f7ceebb3dbe4f04674d5bff9e8c201cb4fcd617",
+        "4472c12896018cb0f2e0348165656903a0541adb7647c8e334ee6808b86e18ed",
+        "449a056bc46bd8c35426b3a37b80f9b451073ca8712de0f19e815df6431cf1df",
+        "4936675ebca09f903b277da93b81c219ab32f6b694524ca4b0d3722b5055e119",
+        "38a6f5513f9c2c63abb402b6205df909ae115d22f532690434a35d037e10f5b0",
+        "434148a072cfd3f69ee0b5025a7b5019092c6a69721082ec4c28424e64a36d73",
+        "a79a20d8089b8524277970148b52006e7c1641d545a97505906848281c4fe396",
+        "0948446f6edf5887118b1d40518426aeb77f8f848b079de6a91b25034152bffe",
+        "6a03cbecae4f10d70b1baeee4c6c3d55758bcd1c838d32322991e3bd4a9ff3c2"
+      ]
+    },
+    "optics_end": 3029234983583,
+    "physical": [
+      {
+        "background_variance_e2": 1021.9438360038191,
+        "change_relative": 0.005122653145931081,
+        "checks": {
+          "centred_4x": true,
+          "centred_8x": true,
+          "change_4x": true,
+          "clean_4x": true,
+          "deflection": true,
+          "finite_images": true,
+          "noise_moments": true,
+          "pixel_area_4x": true,
+          "pixel_area_8x": true,
+          "resolved": true,
+          "unit_flux": true,
+          "zero_mass_4x": true,
+          "zero_mass_8x": true
+        },
+        "clean_relative": [
+          0.000578730156073677,
+          0.0005788943968346649
+        ],
+        "commitment": "89c434e79b445fba3718f033e6f29adbaa6e664f4146075b65895e5402841e53",
+        "deflection_relative": [
+          4.728700779775442e-10,
+          2.870146093775135e-10,
+          2.2438143235281347e-11
+        ],
+        "generate_ns": 409583917,
+        "passed": true,
+        "render_ns": {
+          "4": 200768042,
+          "8": 199679000
+        },
+        "total_ns": 413748042,
+        "unit_flux": 1.0,
+        "violations": []
+      },
+      {
+        "background_variance_e2": 1021.9438360038191,
+        "change_relative": 0.001269090014906386,
+        "checks": {
+          "centred_4x": true,
+          "centred_8x": true,
+          "change_4x": true,
+          "clean_4x": true,
+          "deflection": true,
+          "finite_images": true,
+          "noise_moments": true,
+          "pixel_area_4x": true,
+          "pixel_area_8x": true,
+          "resolved": true,
+          "unit_flux": true,
+          "zero_mass_4x": true,
+          "zero_mass_8x": true
+        },
+        "clean_relative": [
+          0.0003547813662824608,
+          0.0003548596343012942
+        ],
+        "commitment": "f904791927a01775f613b5f30a4d60789ae4e77794d5c3dca36d1132d1fade9b",
+        "deflection_relative": [
+          4.730777532573989e-10,
+          2.871413916401652e-10,
+          2.2511583598742425e-11
+        ],
+        "generate_ns": 239994667,
+        "passed": true,
+        "render_ns": {
+          "4": 42807666,
+          "8": 191890334
+        },
+        "total_ns": 244143875,
+        "unit_flux": 1.0,
+        "violations": []
+      },
+      {
+        "background_variance_e2": 1021.9438360038191,
+        "change_relative": 0.0011461352208588336,
+        "checks": {
+          "centred_4x": true,
+          "centred_8x": true,
+          "change_4x": true,
+          "clean_4x": true,
+          "deflection": true,
+          "finite_images": true,
+          "noise_moments": true,
+          "pixel_area_4x": true,
+          "pixel_area_8x": true,
+          "resolved": true,
+          "unit_flux": true,
+          "zero_mass_4x": true,
+          "zero_mass_8x": true
+        },
+        "clean_relative": [
+          0.00042179053885271767,
+          0.00042236855619414484
+        ],
+        "commitment": "0b9ee5a039e13c14a0aaa862798d52821f283b34fb7fa02612ba164fb8bc91fb",
+        "deflection_relative": [
+          4.733021139550201e-10,
+          2.914838000775767e-10,
+          2.5378516310933748e-11
+        ],
+        "generate_ns": 206176875,
+        "passed": true,
+        "render_ns": {
+          "4": 36162709,
+          "8": 164468750
+        },
+        "total_ns": 210659208,
+        "unit_flux": 1.0,
+        "violations": []
+      },
+      {
+        "background_variance_e2": 1021.9438360038191,
+        "change_relative": 0.005162945734505672,
+        "checks": {
+          "centred_4x": true,
+          "centred_8x": true,
+          "change_4x": true,
+          "clean_4x": true,
+          "deflection": true,
+          "finite_images": true,
+          "noise_moments": true,
+          "pixel_area_4x": true,
+          "pixel_area_8x": true,
+          "resolved": true,
+          "unit_flux": true,
+          "zero_mass_4x": true,
+          "zero_mass_8x": true
+        },
+        "clean_relative": [
+          0.0007442751438090163,
+          0.0007486238154734442
+        ],
+        "commitment": "a7e597b91525a29475e2cbd3e44eb3e24505dbdd8ff522bd1ca642d84d971eb9",
+        "deflection_relative": [
+          4.703423644783204e-10,
+          2.612380637042609e-10,
+          1.340532841019126e-11
+        ],
+        "generate_ns": 207244417,
+        "passed": true,
+        "render_ns": {
+          "4": 35864583,
+          "8": 166126458
+        },
+        "total_ns": 211496167,
+        "unit_flux": 0.9999999999999998,
+        "violations": []
+      },
+      {
+        "background_variance_e2": 1021.9438360038191,
+        "change_relative": 0.0024191144997141646,
+        "checks": {
+          "centred_4x": true,
+          "centred_8x": true,
+          "change_4x": true,
+          "clean_4x": true,
+          "deflection": true,
+          "finite_images": true,
+          "noise_moments": true,
+          "pixel_area_4x": true,
+          "pixel_area_8x": true,
+          "resolved": true,
+          "unit_flux": true,
+          "zero_mass_4x": true,
+          "zero_mass_8x": true
+        },
+        "clean_relative": [
+          0.0004935550674811102,
+          0.0004929743851528182
+        ],
+        "commitment": "7d8b236a1dc9edf025729dc0ab08cab9178bf811bf79f669256784cc12b51a6d",
+        "deflection_relative": [
+          4.745378788635414e-10,
+          3.004153212352042e-10,
+          3.43489947721749e-11
+        ],
+        "generate_ns": 193328875,
+        "passed": true,
+        "render_ns": {
+          "4": 33180791,
+          "8": 154814125
+        },
+        "total_ns": 197737250,
+        "unit_flux": 1.0,
+        "violations": []
+      },
+      {
+        "background_variance_e2": 1021.9438360038191,
+        "change_relative": 0.003692534876291838,
+        "checks": {
+          "centred_4x": true,
+          "centred_8x": true,
+          "change_4x": true,
+          "clean_4x": true,
+          "deflection": true,
+          "finite_images": true,
+          "noise_moments": true,
+          "pixel_area_4x": true,
+          "pixel_area_8x": true,
+          "resolved": true,
+          "unit_flux": true,
+          "zero_mass_4x": true,
+          "zero_mass_8x": true
+        },
+        "clean_relative": [
+          0.0004606403611569813,
+          0.00046142381268055147
+        ],
+        "commitment": "ee45c1bebbc93046801a157ff4ecc4074f34ebd58d0391a1ead6d62272c6f1b7",
+        "deflection_relative": [
+          4.710781146647865e-10,
+          2.6677716839581306e-10,
+          1.468558393403422e-11
+        ],
+        "generate_ns": 236637083,
+        "passed": true,
+        "render_ns": {
+          "4": 42097083,
+          "8": 189206708
+        },
+        "total_ns": 240719042,
+        "unit_flux": 1.0,
+        "violations": []
+      },
+      {
+        "background_variance_e2": 1021.9438360038191,
+        "change_relative": 0.0014940195277347698,
+        "checks": {
+          "centred_4x": true,
+          "centred_8x": true,
+          "change_4x": true,
+          "clean_4x": true,
+          "deflection": true,
+          "finite_images": true,
+          "noise_moments": true,
+          "pixel_area_4x": true,
+          "pixel_area_8x": true,
+          "resolved": true,
+          "unit_flux": true,
+          "zero_mass_4x": true,
+          "zero_mass_8x": true
+        },
+        "clean_relative": [
+          0.000385193483761472,
+          0.0003850478071957701
+        ],
+        "commitment": "0b2b8ea6e5bd4600dcfea62af1c10300587dca679ad488722994e9c79027b434",
+        "deflection_relative": [
+          4.740059425059147e-10,
+          2.983845030695482e-10,
+          3.179552670737904e-11
+        ],
+        "generate_ns": 247836291,
+        "passed": true,
+        "render_ns": {
+          "4": 44043083,
+          "8": 197950416
+        },
+        "total_ns": 251833666,
+        "unit_flux": 1.0,
+        "violations": []
+      },
+      {
+        "background_variance_e2": 1021.9438360038191,
+        "change_relative": 0.0013215771143476995,
+        "checks": {
+          "centred_4x": true,
+          "centred_8x": true,
+          "change_4x": true,
+          "clean_4x": true,
+          "deflection": true,
+          "finite_images": true,
+          "noise_moments": true,
+          "pixel_area_4x": true,
+          "pixel_area_8x": true,
+          "resolved": true,
+          "unit_flux": true,
+          "zero_mass_4x": true,
+          "zero_mass_8x": true
+        },
+        "clean_relative": [
+          0.00035824027996397633,
+          0.0003581164563637162
+        ],
+        "commitment": "843082b65b4fa578fab574e1597815d5faed0ea968c1775335c13c3929607fd6",
+        "deflection_relative": [
+          4.72807677166412e-10,
+          2.837299682004337e-10,
+          2.0676094967188793e-11
+        ],
+        "generate_ns": 252460125,
+        "passed": true,
+        "render_ns": {
+          "4": 44748791,
+          "8": 202317291
+        },
+        "total_ns": 256530625,
+        "unit_flux": 1.0,
+        "violations": []
+      }
+    ],
+    "preliminary": {
+      "offline": {
+        "inventory": {
+          "elapsed_ns": 5405276750,
+          "exit": 1,
+          "name": "inventory"
+        },
+        "layout": {
+          "elapsed_ns": 242267875,
+          "exit": 0,
+          "name": "layout"
+        },
+        "manifest": {
+          "elapsed_ns": 5304875042,
+          "exit": 0,
+          "name": "manifest"
+        },
+        "preflight_receipts": {
+          "elapsed_ns": 132861375,
+          "exit": 0,
+          "name": "preflight_receipts"
+        },
+        "pretest": {
+          "elapsed_ns": 3116074000,
+          "exit": 0,
+          "name": "pretest"
+        },
+        "recheck": {
+          "elapsed_ns": 5441490084,
+          "exit": 0,
+          "name": "recheck"
+        }
+      },
+      "startup": {
+        "elapsed_ns": 3394522792,
+        "receipt": "9905d653ccb04e5aa913511b9a294dd9a8b7762a35e3c4b8203c6e802161c365"
+      }
+    },
+    "processes": {
+      "L": {
+        "cpu": 6.1104579999999995,
+        "exit": -9,
+        "peak": 987611136,
+        "pid": 6027,
+        "stderr": 0,
+        "stdout": 0
+      },
+      "R": {
+        "cpu": 6.122694,
+        "exit": -9,
+        "peak": 954105856,
+        "pid": 6028,
+        "stderr": 0,
+        "stdout": 0
+      },
+      "S": {
+        "cpu": 72.178731,
+        "exit": 0,
+        "peak": 1935261696,
+        "pid": 5966,
+        "single": true,
+        "stderr": 0,
+        "stdout": 0,
+        "tasks": 16
+      }
+    },
+    "projection": {
+      "LICENSE": "84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439",
+      "limits.json": "82ed8035e26a499a3ffa5a2a9dcb6bd5c7b590e32acb264d7640f4655484a1ff",
+      "pins.json": "e3ffaf2e16c15d4d24cede416ce7e8f0e817867698fb62a5e65db959ea2c18d0",
+      "scripts/s3_d474_worker.py": "3829c5af99a7d14ea2d7ccd92a8b0d2187813b3d3afb22abb55de3893827d1a8",
+      "scripts/s3_d475_env.py": "95c598c2a8177e51a7d65e4fe0d6ccd29b44ad9e39b410c0a5ff047f6152e610",
+      "scripts/s3_d475_worker.py": "355cd611735e2790817ad0e736d4ae01c482fe38afc4e7a9251bf91633228571",
+      "spec.yaml": "c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8",
+      "src/lenser/__init__.py": "697091a2efec43589843788d5655ba56b82f11f22b2165a1e2257a1d4d35e5eb",
+      "src/lenser/arc_null.py": "598cdbb743bde7355f911630650c61b2c506af130739b4f11e15d30c877ce997",
+      "src/lenser/arc_prediction.py": "35b021a1d5ed759d533184d8ba6167d207ce0d0d722a7fc70dfe57e293fe70df",
+      "src/lenser/arc_scale.py": "1ff2b963afe4acb7b24c9c9ff93cd674396fa96a65b03768cc4d359f2a30fe2a",
+      "src/lenser/d471_guard.py": "41fc4735177ea311977e6231d42047d225a3bc6710c2a2901b58e0c4584d3530",
+      "src/lenser/d471_safety.py": "e21d3342c4bce05b8972d5897d0e47e116f58880f8c4f3731b61d357264c7bb0",
+      "src/lenser/d473.py": "8def9beb8a14689fb725269b42c195b5637ea07fb59ef7e709eb57080406eb52",
+      "src/lenser/halo_scan.py": "690428f89d719a7b88564a65a4c8c15a178ae2749198f20db0d19b0ea7d657d2",
+      "src/lenser/hashing.py": "cad6cfd33b1540224861d6374919ac0ea414c6d326b779fbcad055e6d27beec1",
+      "src/lenser/inference_gate.py": "a4bdf9f4c04f5e4d01d76e47fe1fc20f76ace9af6d47fff98ed13afea89dead3",
+      "src/lenser/joint_light.py": "0699a3372b8e0769be62c4a6f855540769821e84871466e63f81a707bb5c9627",
+      "src/lenser/local_sensitivity.py": "d27ea2e4ecac596372e633d08af8017cd6a64021388ea71d5eaae810703686e3",
+      "src/lenser/positive_refit.py": "56074ac346a31effa936ce1feda95e30801fea3cbc971a15b5b88a305509390d",
+      "src/lenser/provenance.py": "7c1c1f9d9211ddee895c6f30b981b81b539023e6b604ee2b0ce14e87694de0e0",
+      "src/lenser/refinement.py": "680cdea7638273ac45e8befaf30255f698ecd3a2499d81d1ebd9784410f250e8",
+      "src/lenser/results_io.py": "a5379816cd56f596135f38802955be7cf5d2f987549f807ac120fca79287719f",
+      "src/lenser/source_grid.py": "3388db73b25886a495ccab168087a2c752d4be52dd1eb37be8e8274fc7cad8bb"
+    },
+    "reason": "running protected batch cost",
+    "render_start": 3027492619500,
+    "serial_end": 3103852309750,
+    "serial_start": 3031263873791,
+    "start": 3027307149416,
+    "start_utc_ns": 1798781810987108000,
+    "startup_ns": {
+      "LR": 932474042,
+      "S": 683898417
+    },
+    "tag": "d475-physical-v1",
+    "timeout_ns": 6494863542,
+    "usage_before_write": {
+      "cpu": 93.40650099999999,
+      "disk": 3340646,
+      "parallel_peak": 1941716992,
+      "parent_cpu": 8.915783,
+      "parent_peak": 655360000,
+      "peak_sum": 2597076992,
+      "pre_cpu": 0.07883499999999999,
+      "pre_peak": 5881856,
+      "rss_sample": 2540994560,
+      "samples": 3073,
+      "serial_peak": 1935261696
+    },
+    "writing": 3110184026416
+  },
+  "schema": "lenser.results/v1"
+}
