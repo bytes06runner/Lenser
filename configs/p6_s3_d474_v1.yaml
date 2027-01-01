@@ -1,0 +1,55 @@
+registration: d474-physical-cpu-v1
+parent: 0d63a80fad765efac22cab622585ab3c200a9adc
+scope: excluded_physical_pairs_only
+training: false
+science: false
+gpu: 0
+holdout: sealed
+inputs: []
+runtime:
+  workers: 2
+  threads: 1
+  wall_seconds: 900
+  receipt_reserve_seconds: 15
+  cpu_seconds: 1800
+  peak_bytes: 4000000000
+  disk_bytes: 4000000000
+  sample_interval_seconds: 0.02
+  retries: 0
+controls:
+  pair_count: 8
+  algebra_tolerance: 1.0e-12
+  deflection: 0.0001
+  flux: 1.0e-10
+  clean: 0.01
+  change: 0.10
+  radial_tests: [0.1, 1.0, 10.0]
+  sampling: [4, 8]
+  analytic_noise: true
+  allow_unexpected_warnings: false
+  authorized_role: fixture
+  family: check
+  release_recovery: false
+schedule:
+  order: ascending_anonymous_crop_sha256
+  serial: ascending
+  concurrent: consecutive_then_exchange
+  timings: shared_first_durable_last
+  stage_generation_separate: true
+  replay: 2
+  stress: 2
+  protected_count: 1424
+  reserve_seconds: 7200
+  learning_seconds: 3600
+  max_joint_ns: 6846910112
+  per_exposure_s: 3.423455056179775
+  full_screen_authorized: false
+pins:
+  configs/p6_s3_d474_manifest_v1.json: b0b4f3a4bebff6ff0ddd4cee140b5d43fa22597ed0b7789946b37b6c5f9bc2d3
+  configs/p6_s3_d471_proposal_v1.yaml: c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8
+  configs/p6_s3_d472_cpu_v1.yaml: 74f6cc0ccc20767f5f8c54c159aa68b67c3be43d5cc6525c607f4af97a7b26e0
+  configs/p6_s3_d473_cpu_v1.yaml: 20cf8512acc092b4700d94632c6311cd32b49152a8ac722c23d0179f1ca6e91a
+  configs/split_registry.yaml: f9ae1173e78c54a2993bb4ac76cc268b19d8597ec7adbf75cb67559141ad3e8f
+  results/p6/s3_d473_review_v1.json: 681641c4c98d28e7fda1a95d0eec0f2d6f0f4f235d47d958af20f7372195acd6
+  results/p6/s3_d472_review_v1.json: 0d708559444c1aeeae6c163b4415a0e180d7a49aba5078af785c56d5101dd474
+  LICENSE: 84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439

@@ -121,3 +121,5 @@ entries:
   - {base_seed: 20261301, split_id: 6, dataset: p6_ladder_v2_timing, split: design, role: sanity}
   # D-471 KDF uses "fixture", not a P2 integer stream. Reserve its root as sanity only.
   - {base_seed: 20261229471, split_id: 0, dataset: d471_procedural_v1, split: fixture, role: sanity}
+  # D-474 reserves the excluded D-472 physical role only. No science allocation.
+  - {base_seed: 4723112, split_id: 0, dataset: d472_procedural_v1, split: fixture, role: sanity}

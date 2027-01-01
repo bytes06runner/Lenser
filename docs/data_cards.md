@@ -548,3 +548,23 @@ and [utility terms](https://docs.nvidia.com/cuda/archive/13.2.0/eula/index.html)
 Use only on NVIDIA hardware. Inspect only the project's own standalone
 device code. No redistribution of tools, installed libraries or private
 service logs. Keep full listings private.
+
+### D-474 · Excluded procedural calibration of the pipeline
+
+Local use only. The [split reservation](../configs/split_registry.yaml)
+covers the fixture role. No download, observation, source stamp, model,
+bank pixel or external code enters it. The scorer projection contains
+Lenser code under the repository licence, frozen numerical settings and
+the original proposal. No dependency distribution or binary is bundled.
+See the [notice digests](../configs/p6_s3_d474_manifest_v1.json)
+for this installed environment. Retain those notices in situ.
+
+The installed numerical stack includes the BSD-family packages listed
+under D-471, PyERFA, the Astropy time tables, joblib, threadpoolctl,
+psutil and cloudpickle. NumPy also carries component notices. llvmlite
+includes the LLVM exception to Apache terms alongside BSD terms.
+Packaging offers a BSD or Apache choice. PyXDG includes the GNU Library
+General Public License. Narwhals and setuptools carry MIT notices.
+Python and system Accelerate are used on the licensed host only.
+No proprietary dynamics packages enter the worker projection. This
+assessment grants no redistribution or observational data rights.

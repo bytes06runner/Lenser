@@ -1,0 +1,408 @@
+{
+  "base": "0d63a80fad765efac22cab622585ab3c200a9adc",
+  "dependencies": {
+    "astropy": {
+      "notices": {
+        "astropy-8.0.2.dist-info/licenses/LICENSE.rst": "97d28d33c40cadc630cddfca53969fdd9dc44ede20faa2d892ba730933e9a20e",
+        "astropy-8.0.2.dist-info/licenses/licenses/AURA_LICENSE.rst": "eb4a8c8791f6caab1cf36df26db2b6f4e2ddda52657b060ff7f02abc63910aef",
+        "astropy-8.0.2.dist-info/licenses/licenses/CONFIGOBJ_LICENSE.rst": "89981666c14286fb00ea46d74af52594f7f60c0ca18538114ccccc9332ede313",
+        "astropy-8.0.2.dist-info/licenses/licenses/DATATABLES_LICENSE.rst": "443854d1ba3c0a57d1a6160f57544eff8356e0a38d9d643e836d7255a40bbeeb",
+        "astropy-8.0.2.dist-info/licenses/licenses/EXPAT_LICENSE.rst": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c",
+        "astropy-8.0.2.dist-info/licenses/licenses/GATSPY_LICENSE.rst": "d35e9fe2a82cc517eb3277cc697723f251fdbef8dabd33fddfa9210cd01df55c",
+        "astropy-8.0.2.dist-info/licenses/licenses/JQUERY_LICENSE.rst": "44254c9a91a4647b9192584f17b2d27bf43696ba1ea16b0e88ac7bd6bf0780f1",
+        "astropy-8.0.2.dist-info/licenses/licenses/NUMPY_LICENSE.rst": "5a91226ddfd61461d8dd6bca70ce98e1037af9db5ffa1f8357bcf71f28eb727f",
+        "astropy-8.0.2.dist-info/licenses/licenses/PLY_LICENSE.rst": "70783ee4a64cd080f2cc5701c4c34f53e237f0b3771e30c141e2b589ae6aa312",
+        "astropy-8.0.2.dist-info/licenses/licenses/WCSLIB_LICENSE.rst": "9ccf26cfe845e0eb8bb58053e47366e7ab6b697ae010f7650978d4b71b7d1fc1"
+      },
+      "version": "8.0.2"
+    },
+    "astropy-iers-data": {
+      "notices": {
+        "astropy_iers_data-0.2026.11.9.0.35.9.dist-info/licenses/LICENSE.rst": "05d8ec3643773431cb5447b10711f119d79955470cdfbb8ca2e670a4432a153c"
+      },
+      "version": "0.2026.11.9.0.35.9"
+    },
+    "cloudpickle": {
+      "notices": {
+        "cloudpickle-3.1.2.dist-info/licenses/LICENSE": "3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5"
+      },
+      "version": "3.1.2"
+    },
+    "joblib": {
+      "notices": {
+        "joblib-1.6.0.dist-info/licenses/LICENSE.txt": "42612911c1872c5e4b43f6ae0e8ee59467cd350332241cf72ce90640264fae6a"
+      },
+      "version": "1.6.0"
+    },
+    "lenstronomy": {
+      "notices": {
+        "lenstronomy-1.14.3.dist-info/licenses/LICENSE": "52d129cbc053c9e844cc202fea527a8a6a5c43f869feb330b88b38f2c5de4abe"
+      },
+      "version": "1.14.3"
+    },
+    "llvmlite": {
+      "notices": {
+        "llvmlite-0.50.0.dist-info/licenses/LICENSE": "5d0772f4dc4cb16e6bee2419bfa57c0a129808400e341b87fd9f87cbe6a5963d",
+        "llvmlite-0.50.0.dist-info/licenses/LICENSE.thirdparty": "dc527293cfc2e4b4d59042e0b204667162845d8548651932f5a9d2f4adfc928b"
+      },
+      "version": "0.50.0"
+    },
+    "narwhals": {
+      "notices": {
+        "narwhals-2.28.0.dist-info/licenses/LICENSE.md": "811445f30147b8f0c9d444c9025fd528f9532c54b7b83f6e2368473dc91cfdf0"
+      },
+      "version": "2.28.0"
+    },
+    "numba": {
+      "notices": {
+        "numba-0.68.1.dist-info/licenses/LICENSE": "3a70e0a21cad03147246f6363d07bf76fae216c72779707f4ae5db06bcacf067",
+        "numba-0.68.1.dist-info/licenses/LICENSES.third-party": "fdc60ca21d827beb3835ffc6b7a99bda14a5cfcb379d0c82c05e3c1ff4a482f2"
+      },
+      "version": "0.68.1"
+    },
+    "numpy": {
+      "notices": {
+        "numpy-2.4.6.dist-info/licenses/LICENSE.txt": "649a589ab31076e79e9ce62ba24eae9959598124176640dbc95f87bd10f34fcf",
+        "numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+        "numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98",
+        "numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+        "numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt": "f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c",
+        "numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910",
+        "numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE": "c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9",
+        "numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+        "numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55",
+        "numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+        "numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+        "numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face",
+        "numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156",
+        "numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918",
+        "numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800",
+        "numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f",
+        "numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9"
+      },
+      "version": "2.4.6"
+    },
+    "packaging": {
+      "notices": {
+        "packaging-26.3.dist-info/licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "packaging-26.3.dist-info/licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "packaging-26.3.dist-info/licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      },
+      "version": "26.3"
+    },
+    "psutil": {
+      "notices": {
+        "psutil-7.2.2.dist-info/LICENSE": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10"
+      },
+      "version": "7.2.2"
+    },
+    "pyerfa": {
+      "notices": {
+        "pyerfa-2.0.1.5.dist-info/LICENSE.rst": "0d404371a5d7d1478307ab142962091ec258b92a71f8cab3736fdb46b03cc716"
+      },
+      "version": "2.0.1.5"
+    },
+    "pyxdg": {
+      "notices": {
+        "pyxdg-0.28.dist-info/COPYING": "d7bf9d064ac3e5840f9dd02422b7eeec4f1fd03f37fadbd043602be5e882304f"
+      },
+      "version": "0.28"
+    },
+    "pyyaml": {
+      "notices": {
+        "pyyaml-6.0.3.dist-info/licenses/LICENSE": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+      },
+      "version": "6.0.3"
+    },
+    "scikit-learn": {
+      "notices": {
+        "scikit_learn-1.9.1.dist-info/licenses/COPYING": "fc8dc597df0e3f51da65e2a71021e7f92e0b481998ec572a53c03ac0441db040"
+      },
+      "version": "1.9.1"
+    },
+    "scipy": {
+      "notices": {
+        "scipy-1.17.1.dist-info/LICENSE.txt": "60a7d05d729ed5c763852a324a1cb4223d665d4ad3f4b8a0c130ae5c60c93e49"
+      },
+      "version": "1.17.1"
+    },
+    "setuptools": {
+      "notices": {
+        "setuptools-84.2.1.dist-info/licenses/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+        "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+        "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+        "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+        "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+        "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+        "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d"
+      },
+      "version": "84.2.1"
+    },
+    "threadpoolctl": {
+      "notices": {
+        "threadpoolctl-3.8.0.dist-info/licenses/LICENSE": "ecd5f3320c3064582c4ebd53e413d8cd3ee5bb85f039e4137a3e9d3497a43cd4"
+      },
+      "version": "3.8.0"
+    }
+  },
+  "development_records": 330,
+  "edges": {
+    "allowed_global": "structural law and optics only",
+    "cross_block": "none",
+    "increment": "shot-extra only at brighter pixel, neither on ties",
+    "injection": "injected only",
+    "shared": [
+      "lens",
+      "centroid",
+      "magnitude",
+      "morphology",
+      "shot-common",
+      "sky"
+    ]
+  },
+  "files": 1271,
+  "fixture_keys": [
+    {
+      "centroid": "577f8d2b9dd44932a5c15e806ca48453eace4543674a4436d927966cd20ae04a",
+      "injection": "14f2ccda58efa1c1f4107647e4a90b3365028703261831437821c6323c6111b5",
+      "lens": "e1a10c4028d90a6f4ee5deb4117bc64a4b38d20bc93bb600505d6f3e6e44795c",
+      "magnitude": "5e68692ed40e02461cbe3e5af4529ac6c3d7ba02052c08fb18326aa03d5f1f32",
+      "morphology": "d7a20aa6fd3fca216e6bbd2d8043b732ac86a224fed3536adc1efaba3af3979b",
+      "shot-common": "fbe6de166def478c77b4e601a8a83bb2106f47e3a5add0b233ee8b105e0a9be5",
+      "shot-extra": "fd564acc8357041e5657f4be4984a245fcd935a749c36c4f64f56e2b35f248cc",
+      "sky": "feed903bc50e3235f2281355ad61606967077ba2448210617a7afaa9641590bb"
+    },
+    {
+      "centroid": "cf2cee676b21e479dd8ca2242ab7a9d6bab7cd8744755898b2595c93b75e3e42",
+      "injection": "ba84659596a15432d66061b7542f3c835405473f903b77d6c656c91ca62cf82a",
+      "lens": "45be787e8f5ef2aa1b3d6ee80ca1e42579908a54e2e6898505595221b6d3174b",
+      "magnitude": "54699fe9d86f1ce241eaad57879c7e9e3e82a7aa42522f2427947c9f9130d2fd",
+      "morphology": "12db9d3424c929575a27331d4de6dc49b69eb8a7653884c1b56bfa148e34f1f7",
+      "shot-common": "2a5a3ff20decac00114337d37fc20f0677b0f3867197b017c7e506b0382b4817",
+      "shot-extra": "73c8f1e778a5ca1bea534f8e5dc957968a4287f0f606a3a17e226d10553b1150",
+      "sky": "ef16542b2a16c25bece4a3f9c43e22a3b730aa7686769bab20dbd047e60e4f03"
+    },
+    {
+      "centroid": "222c9a52a33fb93e391ab6c33015d62b56cb5482417b0f24af9c0d0ba31cd42a",
+      "injection": "694c5b7d247f8928eabc7798d55c73cf686b61587eab8ffe97fdecdf136179e1",
+      "lens": "10929c1f96fdc35e940a6ef253517e5378ccdd0c93ad2fb036ad2a537b3decb9",
+      "magnitude": "c398a4920f6a6ae9b425c4d62aafbbb827ce2d823fe70d52654404029ee26acd",
+      "morphology": "be8b0830677bb326773b2d25124c8f8f4ab7c048ccd42acd2f42417aa81e2d43",
+      "shot-common": "edb2ddb01a23ba6b559850b048c931d103348285b8eadef63fdb35a335342f8f",
+      "shot-extra": "9596d803972841eb93d3be64000fc3f75d6d8203ee4ea0cace9555d9530df233",
+      "sky": "f1a71f2d2ce803361b51b9abd033ac195b963651bd67d7ffcf772159f13f68f9"
+    },
+    {
+      "centroid": "13c477eb82752f83c8b1106590bb9ad648d3fc05cf542a89cb347186dd3dbc24",
+      "injection": "2ccd748d2ffdec5ca9f24da1e4ea4beb690b36240f4223bb7ff4ba0bd840df86",
+      "lens": "2855bd65b21499367d972bc0fdd915b57f70c876bb060456f0efe1357ae15701",
+      "magnitude": "17fcfe4face437bf92106e42135743bc7cad9be0fa1e7d9e8418cd42166efed5",
+      "morphology": "bffb4074b58feb64a723daf9959cd5de85a5eed08724a2151774d7b46ac21c71",
+      "shot-common": "7a709075c13ae4450e24ed999a4cd2ec327769df367e68b18b78777bda8c83bd",
+      "shot-extra": "526c9f8f634481690d3c40a281cd191f5a1502db4e55e2e610f06084980221ef",
+      "sky": "c1b9d07035928d3b148c6ff499c09a1b17ed51c77e9a3c4e9f46382f3cd00309"
+    },
+    {
+      "centroid": "c952a71c9a3a9ca6209f729e575ccb22d1a875339376443f1c9a74c16cf9b55b",
+      "injection": "94810fe2cd65c858d749a3c98fe6b0daf1ed579760c55965d0ed305547f97e79",
+      "lens": "dd46ed14d6f00c56f432cfd01234bd36e07441a5901b2b4bfe2df006571b243b",
+      "magnitude": "31c6f6d6f88765ec4b620798236421736239bd71fcc4565329a1ea55fbe50c5b",
+      "morphology": "600b65d24ebaf06bcc0c3dd840096869e4c2e3b7670f90568fc91d99ba13a444",
+      "shot-common": "02c27252f62b3eb621fb26e3b0cda21b96794282a5552f03e5e9d6940f4b76ee",
+      "shot-extra": "cca6fd377751dce508f31fead92bd97ebc1f9e5590dc864e38944501ec210624",
+      "sky": "5e40ef34a67ae388f36f2514698033d6a60b28fd999db763c1e6fb3b5f7ad9bb"
+    },
+    {
+      "centroid": "b3b5e0c61139e28be5373406dee678c558852e9e263fb82399c19bdea8575ab1",
+      "injection": "a437b7e8a74670331a3ebd6c47f7db255ea52de81c65f7e8923776dd54fcf14b",
+      "lens": "4ba6194d46ab4f259b8d4f98808460ca1661fd40ce27aba63acabaac334330c4",
+      "magnitude": "7ff44cf2206c2385bb5f43d6dc48aed693c9230ce207b6831768ad667b1585f2",
+      "morphology": "26da666056a6d3e678f13003fa9d0bc1557a4fe5466532acdbe4ecbad7f89822",
+      "shot-common": "02fc45b7d0e820f94fe8d9d7a95a0a689b2d75fcfaae61b34182bb0da0e71709",
+      "shot-extra": "01e1628d77307f70cb62d32397ff104b1e877c7a51f12ca274d2941144d834ee",
+      "sky": "6efe30eebf7ef19a4096edb011bf79891fd3f97a9179ed60e938d71c86f9e8fc"
+    },
+    {
+      "centroid": "81aed6157e0ab186c61e68cd7b0a4b8e34c8b8baaa8ad60303ad794769bd027d",
+      "injection": "b5cd67d6ea6e60d31eb08a7f1fd3145aa6db0b2de4e0a3ec214b580c55d68787",
+      "lens": "09c262b5830a439023f5a046bd532e64eb6fbd702ee5fb2b9e335ade0198567a",
+      "magnitude": "119933260a8e3c6aa2083387f7185dd3afddd5b7388b3e5d3443752b2687541f",
+      "morphology": "70062792706fce1f8e49094f2b91a363d7336581afc6b71a384a52dc795a43de",
+      "shot-common": "a2556963c1c0b649edae73e07a28baca2303870dfa0ea0c2b6d6e5b6ccce6360",
+      "shot-extra": "c033ed04b9c8e720f0710fc094340d0d5ef55a00a01b39d6287d51e0397db476",
+      "sky": "b3b5fdc6cbc988b1366a540aa1aa5e69a8ddd72eab336d902789f820ac5ff4fb"
+    },
+    {
+      "centroid": "5edc90f6b03a44171de327a1ee617a56ddac03b29fdf8d77e1da734875c6c8f4",
+      "injection": "e67ba0a7436dacf3d17e432fcd280f008acc122a75faa7a48d79fce85cdc6cd2",
+      "lens": "f1f1d5de554880a655bc8991abaf76f2ed76b08d525464b8a46f7aaa17232994",
+      "magnitude": "23528db3ad783cdced45842f9847aba890b418f7c517c552980b6f9c5e9d0bee",
+      "morphology": "623be4c9b256df194f0bc9f18ed8054871e2e45cea68a84ea2b6d5e7d1e69cc5",
+      "shot-common": "6216ee8920445c5ca37a35a7e2d4fad553e3e6be32a2364e515cc9f566d6d774",
+      "shot-extra": "468eb175f952d8cb8d30dbc365c5fba3091f6560a1c87d334ba243085be701dd",
+      "sky": "c40ed4085293553e7e3209be307dd368f5aae4c26c73a072784c816336fbb261"
+    }
+  ],
+  "groups": [
+    {
+      "block": 0,
+      "id": "f794ddff9f01bd672c2a7842a66b866d8111a68771f6c2a0fe3d11a840f53fa5",
+      "members": [
+        "smooth",
+        "injected"
+      ]
+    },
+    {
+      "block": 1,
+      "id": "dd1ca68d8678c3eaed2dabdcb65229bbace37f74a95866bcbf5c93c3661eed4e",
+      "members": [
+        "smooth",
+        "injected"
+      ]
+    },
+    {
+      "block": 2,
+      "id": "a2a36baf305c5b6af6300d0b691a6623b5f4c6fb1af5acb0b371bc8c7ed3ed0b",
+      "members": [
+        "smooth",
+        "injected"
+      ]
+    },
+    {
+      "block": 3,
+      "id": "74dc40da402c47593daac7b7122aab4aa22d34f444c6767599c83d28a79f0e03",
+      "members": [
+        "smooth",
+        "injected"
+      ]
+    },
+    {
+      "block": 4,
+      "id": "fbe23dbb8822445c8a6a6a53858d7be0c6652d47f4c44b31de685b6841c56b71",
+      "members": [
+        "smooth",
+        "injected"
+      ]
+    },
+    {
+      "block": 5,
+      "id": "0a8f64fcce4759ece7cbad4afe4d154a7010bad6142b613899c7a5872b281c90",
+      "members": [
+        "smooth",
+        "injected"
+      ]
+    },
+    {
+      "block": 6,
+      "id": "f00384ef31e232f778418dae91d5b294081b842f3d4c7a9f58b7910a1e8f5201",
+      "members": [
+        "smooth",
+        "injected"
+      ]
+    },
+    {
+      "block": 7,
+      "id": "725bd2d8e364ac93b36badc7bd80205b14246f14f462b69ffc701d4aaedc5763",
+      "members": [
+        "smooth",
+        "injected"
+      ]
+    }
+  ],
+  "history_count": 32312,
+  "history_sha256": "37c4f8eb5e686b8e0dc6a20ba5bbd05b94a3d036e963fcfe2bfe245b8075caa8",
+  "master": 4723112,
+  "namespace": "lenser/D472/procedural/screen/v1",
+  "prior_declarations": [
+    "configs/p6_s3_d472_cpu_v1.yaml",
+    "results/p6/s3_d472_cpu_v1.json",
+    "results/p6/s3_d472_wall_v1.json"
+  ],
+  "registry": "f9ae1173e78c54a2993bb4ac76cc268b19d8597ec7adbf75cb67559141ad3e8f",
+  "roles": {
+    "calibration": {
+      "authorized": false,
+      "blocks": 128,
+      "individual": [
+        "morphology",
+        "shot-smooth",
+        "sky-smooth"
+      ],
+      "keys": 768,
+      "ordered_sha256": "fe717d35cbeee4c3b7dac30d21fbd74de6f042942fc20db134fb17462359265d",
+      "per_block": 1,
+      "shared": [
+        "lens",
+        "centroid",
+        "magnitude"
+      ]
+    },
+    "fixture": {
+      "authorized": true,
+      "blocks": 8,
+      "individual": [
+        "morphology",
+        "injection",
+        "shot-common",
+        "shot-extra",
+        "sky"
+      ],
+      "keys": 64,
+      "ordered_sha256": "caddd4411534b2e74729964f736362ca3d8284f2ec558b74ba54003a1e2a6466",
+      "per_block": 1,
+      "shared": [
+        "lens",
+        "centroid",
+        "magnitude"
+      ]
+    },
+    "learn": {
+      "authorized": false,
+      "blocks": 4096,
+      "individual": [
+        "morphology",
+        "injection",
+        "shot-smooth",
+        "shot-halo",
+        "sky-smooth",
+        "sky-halo"
+      ],
+      "keys": 61440,
+      "ordered_sha256": "d94f4b0ad81f3c4d88f85f6ac120ebdd31683f4ee0a609ca8f8e45cfe9dbb7de",
+      "per_block": 2,
+      "shared": [
+        "lens",
+        "centroid",
+        "magnitude"
+      ]
+    },
+    "screen": {
+      "authorized": false,
+      "blocks": 640,
+      "individual": [
+        "morphology",
+        "injection",
+        "shot-common",
+        "shot-extra",
+        "sky"
+      ],
+      "keys": 5120,
+      "ordered_sha256": "f71cb77811cba2bf09cac3609e2b96fbefdbc5b59314c8ada52f2032721c8881",
+      "per_block": 1,
+      "shared": [
+        "lens",
+        "centroid",
+        "magnitude"
+      ]
+    }
+  },
+  "tree_sha256": "51f06da08ab6bde8936164ced337ef5d9b630bec36201c4e5e8cb5678b7ad160"
+}
