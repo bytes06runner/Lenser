@@ -147,7 +147,7 @@ noisy image, at a controlled smooth-image false-alarm rate?
 
 |Evidence tier|Population and contrast|Supported result|Limit|
 |---|---|---|---|
-|Engineering · [D-472](P6_D472.md) and [D-473](P6_D473.md)|Artificial algebra and independent synthetic array schedules|{p['channels']} feature channels passed the numerical check. Exact schedule parity, worst effective {prior['timing']['effective_s']:.9f} s per exposure.|No physical timing or recovery estimate.|
+|Engineering · [D-472](P6_D472.md) and [D-473](P6_D473.md)|Algebra, then serial and concurrent schedules on the same artificial arrays|{p['channels']} feature channels passed the numerical check. Exact schedule parity, worst effective {prior['timing']['effective_s']:.9f} s per exposure.|No physical timing or recovery estimate.|
 |Engineering · [D-474](P6_D474.md)|Excluded circular physical controls|{v['physical']}, {v['completed_pairs']}/{v['planned']} completed. Astropy configuration stopped startup.|No field or fit validation.|
 |Prospective simulation recovery · [D-472](../research/P6_D472_screen.md)|Independent procedural source blocks, blind search|Unmeasured. No learner trained or calibrated.|No estimate for the candidate.|
 |Observed-source injection · [D-267](P6_arc_scale.md#guarded)|Previously examined COSMOS light in simulated lenses. Hidden injected mass {mass:g} solar masses before truncation.|Paired change in located fraction {delta[2]}. Smooth alarm change {delta[4]}.|Development only. Historical masks, cohorts and cutoffs.|
@@ -165,7 +165,7 @@ noisy image, at a controlled smooth-image false-alarm rate?
 The historical threshold used descending rank {base['calibration_flags']+1}
 on {base['cal_groups']} separate smooth calibration images, floored at zero.
 Located means a strict exceedance and position within {base['localization']} arcsec.
-The interval compares {cand} minus {ref} in fractions. Exploratory 95%
+The intervals compare {cand} minus {ref} in fractions. Exploratory 95%
 percentile intervals use {base['bootstrap']:,} whole-galaxy resamples
 with calibration refitted separately, without multiplicity correction.
 The rows share controls and cannot be pooled.
