@@ -230,3 +230,13 @@ localization remain unmeasured. Scientific screen BLOCKED. The
 [historical comparison](generated/P6_D474_evidence.md) is exploratory
 simulation with observed source light. No matched external, novel
 detection or genuine observational result is established.
+
+[D-475 ledger](generated/P6_D475.md) · [Review](audits/P6_D475_review.md).
+PASS for the isolated startup regression, recorded excluded circular
+controls and private serial arithmetic. FAIL for the registered live
+protected time limit. The incomplete batch is right-censored. Parallel
+parity, production cost and paired recovery are unknown. D-472 scientific
+screen NO-GO. No new detection, priority or superiority claim.
+[Manuscript evidence](generated/P6_D475_evidence.md) indexes existing
+classification findings with their original status. Class refusals are
+post hoc evidence transcribed from an earlier audit. No new evaluation.

@@ -1,7 +1,26 @@
 # HANDOFF
-Updated: 2027-01-01 10:41 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2027-01-01 15:37 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-475 closed at the protected time limit. D-472 scientific screen NO-GO.**
+  From `3c11dc2`, [startup registration](research/P6_D475_start.md)
+  `d475-startup-v1` at `a9a9b97` → [cold receipt](../results/p6/s3_d475_start_v1.json)
+  `32601cc`. [Physical registration](research/P6_D475_cpu.md)
+  `d475-physical-v1` at `9001a57` → [single receipt](../results/p6/s3_d475_cpu_v1.json)
+  `1f97985` → reader `961bb47` → [review receipt](../results/p6/s3_d475_review_v1.json)
+  `a594006`. Both registrations were reviewed and checked remotely before use.
+- The corrected private paths passed. Excluded circular physics checks and
+  serial Guarded records completed. The first concurrent dispatch exceeded
+  the integer ceiling before acceptance. No exchanged-worker pass, completed
+  timing, training, recovery, accelerator, observation or holdout access.
+  Full preliminary and physical charges stand. Do not retry.
+- [Finding](research/P6_D475.md), [resource ledger](generated/P6_D475.md),
+  [audit](audits/P6_D475_review.md), [anonymous outline](research/P6_D475_outline.md)
+  and [internal evidence key](generated/P6_D475_evidence.md) at `ee80e21`.
+  The [secondary index](../results/p6/s3_d475_index_v1.json) records
+  previously audited refusal counts and planned missingness, without
+  accessing individual classifications. Earlier entries are historical.
+
 - **D-474 closed. Physical check NO-GO. Full D-472 scientific screen NO-GO.**
   Started at `0d63a80`. [Protocol](research/P6_D474_cpu.md) and
   [manifest](../configs/p6_s3_d474_manifest_v1.json) registered at
@@ -1536,28 +1555,28 @@ Updated: 2027-01-01 10:41 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- Phase 6, Stage 3. All prior attempts through D-474 are closed.
-  No active job, training approval or registered scientific screen.
+- Phase 6, Stage 3. No active job. D-474 and both D-475 registrations
+  are spent. The paired-control hypothesis remains untested.
 
 ## Next 3 steps
-1. Read [the failure](research/P6_D474.md), [resource ledger](generated/P6_D474.md)
-   and [audit](audits/P6_D474_review.md). Verify the saved records
-   using the read-only commands below. No reruns or tag moves.
-2. Await a separate decision on the [environment-only proposal](research/P6_D474.md#smallest-next-decision).
-   Any future work must create isolated configuration and cache paths
-   before imports, clear inherited overrides, preserve fatal warnings
-   and account for its own charge. No generation or fits in that check.
-3. Keep the [scientific screen](research/P6_D472_screen.md) blocked.
-   Unmeasured physics, noncircular rendering, staging, solver tails,
-   sustained throughput, resource margins and independence require
-   evidence and new authorization. Preserve both banks, all arms,
-   thresholds, uncertainty, blind endpoints and real-observation gates.
+1. Keep the [D-472 scientific screen](research/P6_D472_screen.md)
+   blocked. There is no authorization for another experiment.
+2. Use the read-only receipt commands below for verification. Keep
+   the public table and anonymous outline separate. Prioritize a human
+   evidence and rights review of the calibration manuscript before any
+   circulation. Post hoc class coverage belongs outside the abstract.
+3. Preserve the original source independence, six-arm protocol, blind
+   localization tolerance, false-alarm and uncertainty requirements.
+   Reopening requires independent support for the missing concurrent
+   parity, representative end-to-end cost and a new owner decision.
+   Observed-source injections and real-lens validation remain separate
+   future requirements. Never release v3 on this evidence.
 
 ## Open questions for Srijeet
-- Whether to approve startup validation only in a separate registration.
-  Nothing further is released.
+- No outstanding run or retry. No submission or outreach authorized.
 
 ## Kaggle jobs
+- No D-475 submission or GPU debit. The single local attempt stopped.
 - No D-474 Kaggle job. The approved Mac check is closed.
 - No D-473 submission. The local reservation is spent.
 - No D-472 Kaggle submission. The local CPU attempt is spent.
@@ -1606,6 +1625,11 @@ Updated: 2027-01-01 10:41 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-475 public receipt and private serial checks reconciled. Independent
+  public reviews confirmed the control maxima, supervisor stop and full
+  charge. The previous offline path error remains recorded. The focused
+  D-472 through D-475 and repository hygiene tests passed, along with the
+  paper language and offline bibliography checks. See the linked audit.
 - D-474 independent reviewers confirmed the startup diagnosis, debit,
   absence of scoring and limits on reporting. The public reader,
   private digest check, focused tests and paper checks passed. Check
@@ -1716,6 +1740,10 @@ Updated: 2027-01-01 10:41 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   independently checked teacher comparison, validation reuse, bank pilot, and remaining questions.
 
 ## Risks / things the next session must not forget
+- Keep both D-475 namespaces and all previous exclusions closed. Preserve
+  local `logs/private/d475*` and the additive registry sidecar. Never
+  join moment records, output maps or peak choices to the private truth.
+  The timeout excess is a lower bound only. It does not price another run.
 - Keep the D-474 namespace closed. Retain local
   `logs/private/d474_physical_v1/`, exit, stdout, stderr, history
   digests and `results/p6/s3_d474_cpu_v1.json`. Its exception includes
@@ -1739,6 +1767,14 @@ Updated: 2027-01-01 10:41 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# D-475 closed. Check committed receipts only. Never run the launchers.
+git rev-parse d475-startup-v1 d475-physical-v1
+cat docs/research/P6_D475.md docs/audits/P6_D475_review.md
+.venv/bin/python -I -B scripts/s3_d475_report.py
+.venv/bin/python -I -B scripts/s3_d475_index.py
+.venv/bin/python -I -B scripts/s3_d475_tables.py ledger | diff -u docs/generated/P6_D475.md -
+.venv/bin/python -I -B scripts/s3_d475_tables.py evidence | diff -u docs/generated/P6_D475_evidence.md -
+.venv/bin/python -B -m pytest -q tests/test_d475*.py
 # D-474 spent. Read-only receipt and table checks only.
 git rev-parse d474-physical-cpu-v1
 cat docs/research/P6_D474.md docs/audits/P6_D474_review.md

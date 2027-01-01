@@ -1981,3 +1981,16 @@ No new source assignment, model change or sealed access.
 - Keep receipts private where indicated. No retry. The [smallest
   proposed action](research/P6_D474.md#smallest-next-decision) is an
   environment-only check subject to new approval and registration.
+
+## 2027-01-01 15:37 IST | P6 Stage 3 | D-475 closed at protected timeout | ee80e21
+
+- `3c11dc2` → `d475-startup-v1` at `a9a9b97` → `32601cc` →
+  `d475-physical-v1` at `9001a57` → `1f97985` → `a594006`.
+  [Review](audits/P6_D475_review.md) · [Resource ledger](generated/P6_D475.md).
+- Isolated imports, excluded circular controls and serial records
+  passed. The first simultaneous dispatch exceeded the live ceiling.
+  Physical schedule and scientific screen NO-GO. All charges stand.
+  No retry, further draws, training, GPU, real data or v3 access.
+- [Anonymous draft](research/P6_D475_outline.md) with a separate
+  [evidence key](generated/P6_D475_evidence.md). Keep the untested
+  detector outside empirical claims. No approval for circulation.

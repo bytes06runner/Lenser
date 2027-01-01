@@ -6796,3 +6796,22 @@ and [evidence table](generated/P6_D474_evidence.md). Charge the entire
 reservation. No image, scoring time, recovery result or scientific release.
 No retry. [Startup-only proposal](research/P6_D474.md#smallest-next-decision)
 requires separate approval. Never reopen v3 or a spent attempt.
+
+### D-475 · Close physical recovery at the protected time limit
+
+The [isolated startup](research/P6_D475_start.md) reproduced the missing
+configuration warning and verified the corrected cold environments.
+The separately [registered CPU attempt](research/P6_D475_cpu.md)
+completed the excluded physical controls and serial references.
+The first concurrent batch exceeded the live integer limit before
+acceptance. Preserve the [failed receipt](../results/p6/s3_d475_cpu_v1.json),
+[full debits](generated/P6_D475.md) and [audit](audits/P6_D475_review.md).
+Do not treat time at interruption as completion time. Keep both
+reservations and the earlier offline charge spent. No resubmission,
+replacement schedule, training or holdout access.
+
+**Decision — keep the prospective D-472 scientific screen closed.**
+Limit the [manuscript outline](research/P6_D475_outline.md) to the
+[previously audited classification evidence](generated/P6_D475_evidence.md).
+Retain the paired-control detector as an untested question. No claim
+about the effect of the intervention follows from this engineering stop.
