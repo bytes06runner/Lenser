@@ -1,0 +1,336 @@
+{
+  "provenance": {
+    "config": {
+      "controls": {
+        "algebra_tolerance": 1e-12,
+        "allow_unexpected_warnings": false,
+        "analytic_noise": true,
+        "authorized_role": "fixture",
+        "change": 0.1,
+        "clean": 0.01,
+        "deflection": 0.0001,
+        "family": "check",
+        "flux": 1e-10,
+        "pair_count": 8,
+        "radial_tests": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "release_recovery": false,
+        "sampling": [
+          4,
+          8
+        ]
+      },
+      "gpu": 0,
+      "holdout": "sealed",
+      "inputs": [],
+      "parent": "0d63a80fad765efac22cab622585ab3c200a9adc",
+      "pins": {
+        "LICENSE": "84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439",
+        "configs/p6_s3_d471_proposal_v1.yaml": "c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8",
+        "configs/p6_s3_d472_cpu_v1.yaml": "74f6cc0ccc20767f5f8c54c159aa68b67c3be43d5cc6525c607f4af97a7b26e0",
+        "configs/p6_s3_d473_cpu_v1.yaml": "20cf8512acc092b4700d94632c6311cd32b49152a8ac722c23d0179f1ca6e91a",
+        "configs/p6_s3_d474_manifest_v1.json": "b0b4f3a4bebff6ff0ddd4cee140b5d43fa22597ed0b7789946b37b6c5f9bc2d3",
+        "configs/split_registry.yaml": "f9ae1173e78c54a2993bb4ac76cc268b19d8597ec7adbf75cb67559141ad3e8f",
+        "results/p6/s3_d472_review_v1.json": "0d708559444c1aeeae6c163b4415a0e180d7a49aba5078af785c56d5101dd474",
+        "results/p6/s3_d473_review_v1.json": "681641c4c98d28e7fda1a95d0eec0f2d6f0f4f235d47d958af20f7372195acd6"
+      },
+      "registration": "d474-physical-cpu-v1",
+      "runtime": {
+        "cpu_seconds": 1800,
+        "disk_bytes": 4000000000,
+        "peak_bytes": 4000000000,
+        "receipt_reserve_seconds": 15,
+        "retries": 0,
+        "sample_interval_seconds": 0.02,
+        "threads": 1,
+        "wall_seconds": 900,
+        "workers": 2
+      },
+      "schedule": {
+        "concurrent": "consecutive_then_exchange",
+        "full_screen_authorized": false,
+        "learning_seconds": 3600,
+        "max_joint_ns": 6846910112,
+        "order": "ascending_anonymous_crop_sha256",
+        "per_exposure_s": 3.423455056179775,
+        "protected_count": 1424,
+        "replay": 2,
+        "reserve_seconds": 7200,
+        "serial": "ascending",
+        "stage_generation_separate": true,
+        "stress": 2,
+        "timings": "shared_first_durable_last"
+      },
+      "science": false,
+      "scope": "excluded_physical_pairs_only",
+      "training": false
+    },
+    "config_sha256": "d2c9a5dfd0ba3852b798b9a63be80b47f52522a8b483c8aa4f5fdfa33381bfb5",
+    "created_utc": "2027-01-01T05:06:20+00:00",
+    "dataset_version": "D474 private receipt 0466561cd562bcd03d16023400f1de857837b701c1b6d1dba7142cfea7ac048e",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d474_report.py",
+      "sha256": "14f53868c44765ac694fb8173b3e3b9a7ec11978c756d29f9d333fef68ca3f0d",
+      "tracked": true
+    },
+    "git_commit": "119e11262b3602c130af49ef29852ea0279a7002",
+    "git_dirty": false,
+    "packages": {
+      "numpy": "2.4.6",
+      "pyyaml": "6.0.3"
+    },
+    "python_version": "3.11.16",
+    "seed": 4723112
+  },
+  "results": {
+    "approved": false,
+    "completed_pairs": 0,
+    "effective_s": null,
+    "groups": 8960,
+    "guard_s": null,
+    "ledger": {
+      "debit": 900,
+      "gpu": 10800,
+      "learning": 3600,
+      "left": 30300,
+      "limit_s": 3.423455056179775,
+      "max_joint_ns": 6846910112,
+      "previous_ns": 4446472667,
+      "reserve": 7200,
+      "room": 19500,
+      "storage": 1491423744,
+      "units": 5696
+    },
+    "max_algebra_error": 4.440892098500626e-16,
+    "partial_check_ns": 814606917,
+    "peak_partial": 223346688,
+    "physical": "NO-GO",
+    "planned": 8,
+    "projection_s": null,
+    "receipt_ns": 721666,
+    "receipts": {
+      "ack": {
+        "sha256": "0466561cd562bcd03d16023400f1de857837b701c1b6d1dba7142cfea7ac048e",
+        "start": 1260112951541,
+        "usage": {
+          "cpu": 0.7462279999999999,
+          "disk": 207488,
+          "parallel_peak": 0,
+          "parent_cpu": 0.6771499999999999,
+          "parent_peak": 217268224,
+          "peak_sum": 223346688,
+          "pre_cpu": 0.069078,
+          "pre_peak": 6078464,
+          "rss_sample": 0,
+          "samples": 0,
+          "serial_peak": 0
+        }
+      },
+      "archive": {
+        "provenance": {
+          "config": {
+            "controls": {
+              "algebra_tolerance": 1e-12,
+              "allow_unexpected_warnings": false,
+              "analytic_noise": true,
+              "authorized_role": "fixture",
+              "change": 0.1,
+              "clean": 0.01,
+              "deflection": 0.0001,
+              "family": "check",
+              "flux": 1e-10,
+              "pair_count": 8,
+              "radial_tests": [
+                0.1,
+                1.0,
+                10.0
+              ],
+              "release_recovery": false,
+              "sampling": [
+                4,
+                8
+              ]
+            },
+            "gpu": 0,
+            "holdout": "sealed",
+            "inputs": [],
+            "parent": "0d63a80fad765efac22cab622585ab3c200a9adc",
+            "pins": {
+              "LICENSE": "84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439",
+              "configs/p6_s3_d471_proposal_v1.yaml": "c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8",
+              "configs/p6_s3_d472_cpu_v1.yaml": "74f6cc0ccc20767f5f8c54c159aa68b67c3be43d5cc6525c607f4af97a7b26e0",
+              "configs/p6_s3_d473_cpu_v1.yaml": "20cf8512acc092b4700d94632c6311cd32b49152a8ac722c23d0179f1ca6e91a",
+              "configs/p6_s3_d474_manifest_v1.json": "b0b4f3a4bebff6ff0ddd4cee140b5d43fa22597ed0b7789946b37b6c5f9bc2d3",
+              "configs/split_registry.yaml": "f9ae1173e78c54a2993bb4ac76cc268b19d8597ec7adbf75cb67559141ad3e8f",
+              "results/p6/s3_d472_review_v1.json": "0d708559444c1aeeae6c163b4415a0e180d7a49aba5078af785c56d5101dd474",
+              "results/p6/s3_d473_review_v1.json": "681641c4c98d28e7fda1a95d0eec0f2d6f0f4f235d47d958af20f7372195acd6"
+            },
+            "registration": "d474-physical-cpu-v1",
+            "runtime": {
+              "cpu_seconds": 1800,
+              "disk_bytes": 4000000000,
+              "peak_bytes": 4000000000,
+              "receipt_reserve_seconds": 15,
+              "retries": 0,
+              "sample_interval_seconds": 0.02,
+              "threads": 1,
+              "wall_seconds": 900,
+              "workers": 2
+            },
+            "schedule": {
+              "concurrent": "consecutive_then_exchange",
+              "full_screen_authorized": false,
+              "learning_seconds": 3600,
+              "max_joint_ns": 6846910112,
+              "order": "ascending_anonymous_crop_sha256",
+              "per_exposure_s": 3.423455056179775,
+              "protected_count": 1424,
+              "replay": 2,
+              "reserve_seconds": 7200,
+              "serial": "ascending",
+              "stage_generation_separate": true,
+              "stress": 2,
+              "timings": "shared_first_durable_last"
+            },
+            "science": false,
+            "scope": "excluded_physical_pairs_only",
+            "training": false
+          },
+          "config_sha256": "d2c9a5dfd0ba3852b798b9a63be80b47f52522a8b483c8aa4f5fdfa33381bfb5",
+          "created_utc": "2027-01-01T05:04:42+00:00",
+          "dataset_version": "lenser/D472/procedural/screen/v1",
+          "entry_point": {
+            "clean": true,
+            "path": "scripts/s3_d474_cpu.py",
+            "sha256": "682e0344d65be75262907d3b718d3acb6c4042a2d184e385d18c7b5be97e8033",
+            "tracked": true
+          },
+          "git_commit": "e69b85d5f33484909c1213ade123239a9415e1d3",
+          "git_dirty": false,
+          "packages": {
+            "astropy": "8.0.2",
+            "joblib": "1.6.0",
+            "lenstronomy": "1.14.3",
+            "llvmlite": "0.50.0",
+            "numba": "0.68.1",
+            "numpy": "2.4.6",
+            "psutil": "7.2.2",
+            "pyerfa": "2.0.1.5",
+            "pyyaml": "6.0.3",
+            "scikit-learn": "1.9.1",
+            "scipy": "1.17.1",
+            "threadpoolctl": "3.8.0"
+          },
+          "python_version": "3.11.16",
+          "seed": 4723112
+        },
+        "results": {
+          "batches": [],
+          "complete": false,
+          "controls": {
+            "count": 0.0,
+            "intensity": 4.440892098500626e-16,
+            "noise": 0.0,
+            "optics": [
+              {
+                "axis": 0.0,
+                "corner": 8.326672684688674e-17,
+                "outside": 1.1102230246251565e-16
+              },
+              {
+                "axis": 0.0,
+                "corner": 1.1102230246251565e-16,
+                "outside": 5.551115123125783e-17
+              }
+            ],
+            "ray": 1.1102230246251565e-16
+          },
+          "failure": "AstropyUserWarning",
+          "grid": "adee87072227958df7d5228057262d51539e8d27054456c4afef80ee61268a50",
+          "ledger": {
+            "debit": 900,
+            "gpu": 10800,
+            "learning": 3600,
+            "left": 30300,
+            "limit_s": 3.423455056179775,
+            "max_joint_ns": 6846910112,
+            "previous_ns": 4446472667,
+            "reserve": 7200,
+            "room": 19500,
+            "storage": 1491423744,
+            "units": 5696
+          },
+          "physical": [],
+          "processes": {},
+          "projection": {
+            "LICENSE": "84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439",
+            "limits.json": "82ed8035e26a499a3ffa5a2a9dcb6bd5c7b590e32acb264d7640f4655484a1ff",
+            "scripts/s3_d474_worker.py": "3829c5af99a7d14ea2d7ccd92a8b0d2187813b3d3afb22abb55de3893827d1a8",
+            "spec.yaml": "c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8",
+            "src/lenser/__init__.py": "697091a2efec43589843788d5655ba56b82f11f22b2165a1e2257a1d4d35e5eb",
+            "src/lenser/arc_null.py": "598cdbb743bde7355f911630650c61b2c506af130739b4f11e15d30c877ce997",
+            "src/lenser/arc_prediction.py": "35b021a1d5ed759d533184d8ba6167d207ce0d0d722a7fc70dfe57e293fe70df",
+            "src/lenser/arc_scale.py": "1ff2b963afe4acb7b24c9c9ff93cd674396fa96a65b03768cc4d359f2a30fe2a",
+            "src/lenser/d471_guard.py": "41fc4735177ea311977e6231d42047d225a3bc6710c2a2901b58e0c4584d3530",
+            "src/lenser/d471_safety.py": "e21d3342c4bce05b8972d5897d0e47e116f58880f8c4f3731b61d357264c7bb0",
+            "src/lenser/d473.py": "8def9beb8a14689fb725269b42c195b5637ea07fb59ef7e709eb57080406eb52",
+            "src/lenser/halo_scan.py": "690428f89d719a7b88564a65a4c8c15a178ae2749198f20db0d19b0ea7d657d2",
+            "src/lenser/hashing.py": "cad6cfd33b1540224861d6374919ac0ea414c6d326b779fbcad055e6d27beec1",
+            "src/lenser/inference_gate.py": "a4bdf9f4c04f5e4d01d76e47fe1fc20f76ace9af6d47fff98ed13afea89dead3",
+            "src/lenser/joint_light.py": "0699a3372b8e0769be62c4a6f855540769821e84871466e63f81a707bb5c9627",
+            "src/lenser/local_sensitivity.py": "d27ea2e4ecac596372e633d08af8017cd6a64021388ea71d5eaae810703686e3",
+            "src/lenser/positive_refit.py": "56074ac346a31effa936ce1feda95e30801fea3cbc971a15b5b88a305509390d",
+            "src/lenser/provenance.py": "7c1c1f9d9211ddee895c6f30b981b81b539023e6b604ee2b0ce14e87694de0e0",
+            "src/lenser/refinement.py": "680cdea7638273ac45e8befaf30255f698ecd3a2499d81d1ebd9784410f250e8",
+            "src/lenser/results_io.py": "a5379816cd56f596135f38802955be7cf5d2f987549f807ac120fca79287719f",
+            "src/lenser/source_grid.py": "3388db73b25886a495ccab168087a2c752d4be52dd1eb37be8e8274fc7cad8bb"
+          },
+          "reason": "XDG_CONFIG_HOME is set to <checkout>/logs/private/d474_physical_v1/config, but no such file or directory was found. This environment variable will be ignored.",
+          "render_start": 1260265211333,
+          "start": 1260112951541,
+          "start_utc_ns": 1798779882150189000,
+          "startup_ns": {},
+          "tag": "d474-physical-cpu-v1",
+          "usage_before_write": {
+            "cpu": 0.745355,
+            "disk": 200239,
+            "parallel_peak": 0,
+            "parent_cpu": 0.676277,
+            "parent_peak": 217268224,
+            "peak_sum": 223346688,
+            "pre_cpu": 0.069078,
+            "pre_peak": 6078464,
+            "rss_sample": 0,
+            "samples": 0,
+            "serial_peak": 0
+          },
+          "writing": 1261079818250
+        },
+        "schema": "lenser.results/v1"
+      },
+      "exit": 1,
+      "post": {
+        "finish": 1261080539916,
+        "timing": null,
+        "utc_elapsed_ns": 967585000
+      },
+      "stderr": 0,
+      "stdout_sha256": "8d33347886ba161a0df9927fb64513cc26a4e389563daecc2cc36627f826b72a",
+      "trace_sha256": "ee0c488fa76c8e919532b17805a27fe2a6e04abe4dfbe09d21aeaf6cc9c6420e",
+      "traceback": "Traceback (most recent call last):\n  File \"<checkout>/scripts/s3_d474_cpu.py\", line 363, in supervise\n    images=render(cfg,prev,spec,info,w)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>/scripts/s3_d474_cpu.py\", line 290, in render\n    run[\"fields\"]=physics.check_fields(spec)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>/src/lenser/d474_physics.py\", line 90, in check_fields\n    model,cosmo=g._model(b,p)\n                ^^^^^^^^^^^^^\n  File \"<checkout>/src/lenser/d471_guard.py\", line 73, in _model\n    from astropy.cosmology import FlatLambdaCDM\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/__init__.py\", line 199, in <module>\n    log = _init_log()\n          ^^^^^^^^^^^\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/logger.py\", line 122, in _init_log\n    log._set_defaults()\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/logger.py\", line 505, in _set_defaults\n    self.setLevel(conf.log_level)\n                  ^^^^^^^^^^^^^^\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/config/configuration.py\", line 358, in __get__\n    return self()\n           ^^^^^^\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/config/configuration.py\", line 487, in __call__\n    sec = get_config(self.module, rootname=self.rootname)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/config/configuration.py\", line 624, in get_config\n    get_config_dir_path(rootname, ensure_exists=False)\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/config/paths.py\", line 486, in get_config_dir_path\n    node = _finders.config.find_namespaced_node(rootname)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/config/paths.py\", line 261, in find_namespaced_node\n    return self.find_directory_elements(namespace).join()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<checkout>/.venv/lib/python3.11/site-packages/astropy/config/paths.py\", line 239, in find_directory_elements\n    warn(err, AstropyUserWarning, stacklevel=2)\nastropy.utils.exceptions.AstropyUserWarning: XDG_CONFIG_HOME is set to <checkout>/logs/private/d474_physical_v1/config, but no such file or directory was found. This environment variable will be ignored.\n"
+    },
+    "reserve_per_unit_s": 0.20089285714285715,
+    "screen": "NO-GO",
+    "screen_storage": 1491423744,
+    "setup_ns": 152259792,
+    "stress": 4,
+    "training": false,
+    "wall_ns": 967588375,
+    "worker_peak": null
+  },
+  "schema": "lenser.results/v1"
+}
