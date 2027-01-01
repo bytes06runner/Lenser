@@ -66,3 +66,7 @@ results/**/*.chunks/
 
 # local run logs (long Mac runs)
 logs/
+
+# D-474 raw exception contains the local account path. Publish the audited
+# projection and original digest in s3_d474_review_v1.json only.
+/results/p6/s3_d474_cpu_v1.json
