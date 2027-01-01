@@ -1,0 +1,205 @@
+{
+  "provenance": {
+    "config": {
+      "limits": {
+        "bytes": 4000000000,
+        "earlier_offline_checks": 60,
+        "gpu": 0,
+        "physical_conditional_wall": 900,
+        "retries": 0,
+        "startup_wall": 60,
+        "thread_count": 1
+      },
+      "one_launch": true,
+      "parent": "3c11dc2c4189d5e1d59b528398ad20177ee98208",
+      "prior_ledger": "results/p6/s3_d474_review_v1.json",
+      "registration": "d475-startup-v1",
+      "scientific_inputs": [],
+      "scope": "pinned_imports_only",
+      "slots": [
+        "C",
+        "S",
+        "L",
+        "R"
+      ],
+      "warning_policy": "error"
+    },
+    "config_sha256": "7b8572ac475124f6bc7b9328f354d5fab784e588b9abe3c762e9c24d316df759",
+    "created_utc": "2027-01-01T05:29:36+00:00",
+    "dataset_version": "D475 imports only",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d475_start.py",
+      "sha256": "91ff281732322d8cb96291f71f00db827595514df600f0d39d49fc83e0740db3",
+      "tracked": true
+    },
+    "git_commit": "a9a9b97c6da766d16b72886dc8aced954bf04166",
+    "git_dirty": false,
+    "packages": {
+      "astropy": "8.0.2",
+      "astropy-iers-data": "0.2026.11.9.0.35.9",
+      "cloudpickle": "3.1.2",
+      "joblib": "1.6.0",
+      "lenstronomy": "1.14.3",
+      "llvmlite": "0.50.0",
+      "narwhals": "2.28.0",
+      "numba": "0.68.1",
+      "numpy": "2.4.6",
+      "packaging": "26.3",
+      "psutil": "7.2.2",
+      "pyerfa": "2.0.1.5",
+      "pyxdg": "0.28",
+      "pyyaml": "6.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "setuptools": "84.2.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "complete": true,
+    "controller": {
+      "cache": "cache/astropy",
+      "config": "config/astropy",
+      "default_lens": true,
+      "jit": "jit",
+      "pins": 18,
+      "private_paths": [
+        "home",
+        "config",
+        "cache",
+        "jit",
+        "tmp",
+        "config/astropy",
+        "cache/astropy",
+        "config/lenstronomy"
+      ],
+      "slot": "C",
+      "threads": 1,
+      "verified": true
+    },
+    "cpu": 3.0826789999999997,
+    "directories": 36,
+    "disk": 144012,
+    "elapsed_ns": 3393891209,
+    "limits": {
+      "bytes": 4000000000,
+      "earlier_offline_checks": 60,
+      "gpu": 0,
+      "physical_conditional_wall": 900,
+      "retries": 0,
+      "startup_wall": 60,
+      "thread_count": 1
+    },
+    "negative": {
+      "exit": 1,
+      "expected_error": "astropy.utils.exceptions.AstropyUserWarning: XDG_CONFIG_HOME is set to <absent>, but no such file or directory was found. This environment variable will be ignored.",
+      "trace_sha256": "d41c955fe0f81d7fca5a51a22535bdc153e9fa7ce564d2982747a559f694ea23"
+    },
+    "peak": 384253952,
+    "projection": {
+      "LICENSE": "84acf1956454a9b052bd6e867d5ee70190fd71f54dad967061a2c3ce4ff67439",
+      "limits.json": "82ed8035e26a499a3ffa5a2a9dcb6bd5c7b590e32acb264d7640f4655484a1ff",
+      "pins.json": "e3ffaf2e16c15d4d24cede416ce7e8f0e817867698fb62a5e65db959ea2c18d0",
+      "scripts/s3_d474_worker.py": "3829c5af99a7d14ea2d7ccd92a8b0d2187813b3d3afb22abb55de3893827d1a8",
+      "scripts/s3_d475_env.py": "95c598c2a8177e51a7d65e4fe0d6ccd29b44ad9e39b410c0a5ff047f6152e610",
+      "scripts/s3_d475_worker.py": "355cd611735e2790817ad0e736d4ae01c482fe38afc4e7a9251bf91633228571",
+      "spec.yaml": "c9e36c80e21f51b013b66282023df45536d51ee7c4aaa3845778924ad159bbd8",
+      "src/lenser/__init__.py": "697091a2efec43589843788d5655ba56b82f11f22b2165a1e2257a1d4d35e5eb",
+      "src/lenser/arc_null.py": "598cdbb743bde7355f911630650c61b2c506af130739b4f11e15d30c877ce997",
+      "src/lenser/arc_prediction.py": "35b021a1d5ed759d533184d8ba6167d207ce0d0d722a7fc70dfe57e293fe70df",
+      "src/lenser/arc_scale.py": "1ff2b963afe4acb7b24c9c9ff93cd674396fa96a65b03768cc4d359f2a30fe2a",
+      "src/lenser/d471_guard.py": "41fc4735177ea311977e6231d42047d225a3bc6710c2a2901b58e0c4584d3530",
+      "src/lenser/d471_safety.py": "e21d3342c4bce05b8972d5897d0e47e116f58880f8c4f3731b61d357264c7bb0",
+      "src/lenser/d473.py": "8def9beb8a14689fb725269b42c195b5637ea07fb59ef7e709eb57080406eb52",
+      "src/lenser/halo_scan.py": "690428f89d719a7b88564a65a4c8c15a178ae2749198f20db0d19b0ea7d657d2",
+      "src/lenser/hashing.py": "cad6cfd33b1540224861d6374919ac0ea414c6d326b779fbcad055e6d27beec1",
+      "src/lenser/inference_gate.py": "a4bdf9f4c04f5e4d01d76e47fe1fc20f76ace9af6d47fff98ed13afea89dead3",
+      "src/lenser/joint_light.py": "0699a3372b8e0769be62c4a6f855540769821e84871466e63f81a707bb5c9627",
+      "src/lenser/local_sensitivity.py": "d27ea2e4ecac596372e633d08af8017cd6a64021388ea71d5eaae810703686e3",
+      "src/lenser/positive_refit.py": "56074ac346a31effa936ce1feda95e30801fea3cbc971a15b5b88a305509390d",
+      "src/lenser/provenance.py": "7c1c1f9d9211ddee895c6f30b981b81b539023e6b604ee2b0ce14e87694de0e0",
+      "src/lenser/refinement.py": "680cdea7638273ac45e8befaf30255f698ecd3a2499d81d1ebd9784410f250e8",
+      "src/lenser/results_io.py": "a5379816cd56f596135f38802955be7cf5d2f987549f807ac120fca79287719f",
+      "src/lenser/source_grid.py": "3388db73b25886a495ccab168087a2c752d4be52dd1eb37be8e8274fc7cad8bb"
+    },
+    "slots": {
+      "L": {
+        "elapsed_ns": 736856958,
+        "env": {
+          "cache": "cache/astropy",
+          "config": "config/astropy",
+          "default_lens": true,
+          "jit": "jit",
+          "pins": 18,
+          "private_paths": [
+            "home",
+            "config",
+            "cache",
+            "jit",
+            "tmp",
+            "config/astropy",
+            "cache/astropy",
+            "config/lenstronomy"
+          ],
+          "slot": "L",
+          "threads": 1,
+          "verified": true
+        },
+        "exit": 0
+      },
+      "R": {
+        "elapsed_ns": 715222083,
+        "env": {
+          "cache": "cache/astropy",
+          "config": "config/astropy",
+          "default_lens": true,
+          "jit": "jit",
+          "pins": 18,
+          "private_paths": [
+            "home",
+            "config",
+            "cache",
+            "jit",
+            "tmp",
+            "config/astropy",
+            "cache/astropy",
+            "config/lenstronomy"
+          ],
+          "slot": "R",
+          "threads": 1,
+          "verified": true
+        },
+        "exit": 0
+      },
+      "S": {
+        "elapsed_ns": 770706667,
+        "env": {
+          "cache": "cache/astropy",
+          "config": "config/astropy",
+          "default_lens": true,
+          "jit": "jit",
+          "pins": 18,
+          "private_paths": [
+            "home",
+            "config",
+            "cache",
+            "jit",
+            "tmp",
+            "config/astropy",
+            "cache/astropy",
+            "config/lenstronomy"
+          ],
+          "slot": "S",
+          "threads": 1,
+          "verified": true
+        },
+        "exit": 0
+      }
+    },
+    "start": 2592796195416
+  },
+  "schema": "lenser.results/v1"
+}
