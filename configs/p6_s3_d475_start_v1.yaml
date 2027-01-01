@@ -1,0 +1,16 @@
+registration: d475-startup-v1
+parent: 3c11dc2c4189d5e1d59b528398ad20177ee98208
+one_launch: true
+scope: pinned_imports_only
+scientific_inputs: []
+prior_ledger: results/p6/s3_d474_review_v1.json
+limits:
+  startup_wall: 60
+  earlier_offline_checks: 60
+  physical_conditional_wall: 900
+  bytes: 4000000000
+  thread_count: 1
+  gpu: 0
+  retries: 0
+slots: [C, S, L, R]
+warning_policy: error
