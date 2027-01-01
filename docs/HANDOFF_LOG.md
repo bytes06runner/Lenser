@@ -1968,3 +1968,16 @@ No new source assignment, model change or sealed access.
   scientific inputs, learner training, real observations or v3 access.
 - [D-474](research/P6_D474_request.md) pending separate approval for
   excluded physical controls only. No automatic follow-up or retry.
+
+## 2027-01-01 10:41 IST | P6 Stage 3 | D-474 closed during startup | 81d4b5f
+
+- `0d63a80` → `d474-physical-cpu-v1` at `e69b85d`, verified on
+  GitHub before the single execution. [Archive](../results/p6/s3_d474_review_v1.json)
+  `4eecc31` and [ledger](generated/P6_D474.md) with
+  [review](audits/P6_D474_review.md) and [evidence table](generated/P6_D474_evidence.md).
+- NO-GO. The private configuration root was absent. Strict warnings
+  stopped startup before fixture generation. Full debit, no parity
+  timing, no training or scoring, no holdout or observational work.
+- Keep receipts private where indicated. No retry. The [smallest
+  proposed action](research/P6_D474.md#smallest-next-decision) is an
+  environment-only check subject to new approval and registration.

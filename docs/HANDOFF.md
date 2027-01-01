@@ -1,7 +1,23 @@
 # HANDOFF
-Updated: 2026-12-31 23:20 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
+Updated: 2027-01-01 10:41 IST | Account: bytes06runner | Phase: P6 Stage 3 development | Last commit: see `git log -1`
 
 ## Done this session
+- **D-474 closed. Physical check NO-GO. Full D-472 scientific screen NO-GO.**
+  Started at `0d63a80`. [Protocol](research/P6_D474_cpu.md) and
+  [manifest](../configs/p6_s3_d474_manifest_v1.json) registered at
+  `e69b85d`, tag `d474-physical-cpu-v1` verified remotely before use.
+  [Reader](../scripts/s3_d474_report.py) `119e112` →
+  [receipt and ledger](../results/p6/s3_d474_review_v1.json) `4eecc31` →
+  [report](generated/P6_D474.md), [paper evidence](generated/P6_D474_evidence.md),
+  [external comparisons](research/P6_D474_evidence.md) and
+  [independent audit](audits/P6_D474_review.md) `81d4b5f`.
+- The controller supplied a nonexistent configuration directory.
+  Astropy raised a fatal warning during the preliminary field check.
+  No physical pair or score was produced. The reservation is spent
+  in full. No worker timing, scientific recovery or new-source credit.
+  No retry, training, GPU, real data or holdout access.
+- Earlier entries below describe previous checkpoints.
+
 - **D-473 · CPU scheduling GO on artificial arrays, scientific screen NO-GO.**
   Start `fca58c8`. [Registration](research/P6_D473_cpu.md) tagged
   `d473-cpu-schedule-v1` at `d89642b`, verified remotely before use.
@@ -1520,30 +1536,29 @@ Updated: 2026-12-31 23:20 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   Private Kaggle outputs are in `data/cache/s3_runs_20261215/spatial-v1`.
 
 ## In progress
-- Phase 6, Stage 3. D-471, D-472 CPU algebra and D-473 scheduling
-  are closed. No active job. No evidence of better halo localization.
+- Phase 6, Stage 3. All prior attempts through D-474 are closed.
+  No active job, training approval or registered scientific screen.
 
 ## Next 3 steps
-1. Verify [the saved D-473 evidence](generated/P6_D473.md) with the
-   read-only commands below. Read [the audit](audits/P6_D473_review.md)
-   and [the prospective screen](research/P6_D472_screen.md). Never
-   rerun a spent launcher or move a tag.
-2. Await separate authorization for [D-474](research/P6_D474_request.md).
-   If approved, reconcile permitted provenance, rights and independence
-   before any draw. Freeze a reviewed physical-fixture-only contract,
-   debit the reservation and stop on any failed control. No learner,
-   calibration, accuracy preview or full launch. Unpriced stages block.
-3. Preserve all [scientific gates](research/P6_D472_screen.md) and
-   [matched comparisons](research/P6_D453_comparison.md). Even a future
-   synthetic pass would supply no real-source credits. Require unseen
-   rights-cleared observations, controlled injections and independent
-   support for real lenses. Keep v3 sealed.
+1. Read [the failure](research/P6_D474.md), [resource ledger](generated/P6_D474.md)
+   and [audit](audits/P6_D474_review.md). Verify the saved records
+   using the read-only commands below. No reruns or tag moves.
+2. Await a separate decision on the [environment-only proposal](research/P6_D474.md#smallest-next-decision).
+   Any future work must create isolated configuration and cache paths
+   before imports, clear inherited overrides, preserve fatal warnings
+   and account for its own charge. No generation or fits in that check.
+3. Keep the [scientific screen](research/P6_D472_screen.md) blocked.
+   Unmeasured physics, noncircular rendering, staging, solver tails,
+   sustained throughput, resource margins and independence require
+   evidence and new authorization. Preserve both banks, all arms,
+   thresholds, uncertainty, blind endpoints and real-observation gates.
 
 ## Open questions for Srijeet
-- Whether to authorize the [D-474 physical check only](research/P6_D474_request.md)
-  under its proposed local CPU cap. The full screen needs later approval.
+- Whether to approve startup validation only in a separate registration.
+  Nothing further is released.
 
 ## Kaggle jobs
+- No D-474 Kaggle job. The approved Mac check is closed.
 - No D-473 submission. The local reservation is spent.
 - No D-472 Kaggle submission. The local CPU attempt is spent.
   Keep `logs/private/d472_cpu_v1/` and the private exit and stdout
@@ -1591,6 +1606,10 @@ Updated: 2026-12-31 23:20 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   teacher settings and need review before reuse.
 
 ## Verification status
+- D-474 independent reviewers confirmed the startup diagnosis, debit,
+  absence of scoring and limits on reporting. The public reader,
+  private digest check, focused tests and paper checks passed. Check
+  GitHub Actions for the handoff revision. Older entries follow.
 - D-473 independent numerical, timing and leakage reviews passed.
   The focused tests, receipt reproduction, paper language and offline
   reference checks passed. Check Actions for the handoff revision.
@@ -1697,6 +1716,13 @@ Updated: 2026-12-31 23:20 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
   independently checked teacher comparison, validation reuse, bank pilot, and remaining questions.
 
 ## Risks / things the next session must not forget
+- Keep the D-474 namespace closed. Retain local
+  `logs/private/d474_physical_v1/`, exit, stdout, stderr, history
+  digests and `results/p6/s3_d474_cpu_v1.json`. Its exception includes
+  the account path. Publish only the existing redacted review. No
+  zero-time inference from an incomplete attempt. The data registry
+  hash is pinned to registration. Verify on the registered history if
+  that append-only file later changes.
 - The fast ratio against the previous slowest call spans different
   inputs. Use the matched ratio for this scheduling comparison only.
   The physical controls are much simpler than the intended screen.
@@ -1713,6 +1739,13 @@ Updated: 2026-12-31 23:20 IST | Account: bytes06runner | Phase: P6 Stage 3 devel
 cd ~/Desktop/projects/Lenser
 git status --short --branch
 git log -6 --oneline
+# D-474 spent. Read-only receipt and table checks only.
+git rev-parse d474-physical-cpu-v1
+cat docs/research/P6_D474.md docs/audits/P6_D474_review.md
+.venv/bin/python -I -B scripts/s3_d474_report.py
+.venv/bin/python -I -B scripts/s3_d474_tables.py | diff -u docs/generated/P6_D474.md -
+.venv/bin/python -I -B scripts/s3_d474_tables.py --evidence | diff -u docs/generated/P6_D474_evidence.md -
+.venv/bin/python -B -m pytest -q tests/test_d474.py tests/test_d474_archive.py
 # D-473 closed. Read-only archive commands.
 git rev-parse d473-cpu-schedule-v1
 cat docs/research/P6_D473.md docs/audits/P6_D473_review.md docs/research/P6_D474_request.md
