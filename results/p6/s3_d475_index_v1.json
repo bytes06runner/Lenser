@@ -1,0 +1,45 @@
+{
+  "provenance": {
+    "config": {
+      "commit": "7d5244578fd5af4e535eefa5c4991f44211c5224",
+      "source_sha256": {
+        "docs/audits/P6_recheck.md": "296862ac28f932e12b8897fb601b0f69dc12d1698c4ee55ac0bccd731086e217",
+        "results/p5/confirmatory_v1.json": "ba235f5d8abb826ead7dc7fa40cd798e7f78af7645cb5d3bc675b71bdb50f0b6"
+      }
+    },
+    "config_sha256": "ed96643a7cfd5a1b72dc4f790978f1d28538be4fa9c3c85f82457796678e626b",
+    "created_utc": "2027-01-01T10:05:36+00:00",
+    "dataset_version": "D475 aggregate evidence index only",
+    "entry_point": {
+      "clean": true,
+      "path": "scripts/s3_d475_index.py",
+      "sha256": "c490f6534d76738a93677b9e5ea2630ee3b22ada8933330a96c28be1aa698a48",
+      "tracked": true
+    },
+    "git_commit": "740fcc25a823beee7e15eb5d18f7531e92b4afdf",
+    "git_dirty": false,
+    "packages": {},
+    "python_version": "3.11.16",
+    "seed": 0
+  },
+  "results": {
+    "c2_adjusted_p_below_power": -300,
+    "p3_nonfinite": 0,
+    "p3_outside": 9000,
+    "p3_used": 26000,
+    "refusals_from_posthoc_audit": {
+      "resnet18_pt": {
+        "clean_approx_pct": 45,
+        "refused": 2499,
+        "total": 2500
+      },
+      "resnet18_scratch": {
+        "clean_approx_pct": 33,
+        "refused": 2500,
+        "total": 2500
+      }
+    },
+    "secondary_only": true
+  },
+  "schema": "lenser.results/v1"
+}
